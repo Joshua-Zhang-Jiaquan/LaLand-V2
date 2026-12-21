@@ -1,0 +1,581 @@
+{
+  "name": "LaLanD-Muir-1B-v2-NexN3-30B",
+  "status": "proposed plan, untrained, corpus not materialized",
+  "as_of": "2026-12-21",
+  "target_context": 1048576,
+  "primary_architecture": "Muir token and denoiser layers, softmax only over compressed state summaries and vocabulary",
+  "paper": "https://arxiv.org/html/2611.08376v1",
+  "backbone": {
+    "layer_type": "muir_paper_eq8_static_gain",
+    "head_dim": 128,
+    "conv_kernel": 4,
+    "conv_bias": false,
+    "ffn": "GELU",
+    "norm": "pre_RMSNorm",
+    "gate_ranks": {
+      "f": 64,
+      "b": 64,
+      "g": 128,
+      "w": 256,
+      "q": 0
+    },
+    "gate_up_bias": true,
+    "other_linear_bias": false,
+    "vocab": 65536,
+    "tie_embeddings": true,
+    "layers": 32,
+    "width": 1536,
+    "heads": 12,
+    "ffn_width": 5120,
+    "absolute_positions": false,
+    "rope": false,
+    "decay_band_head_counts": [
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  "decoder": {
+    "layer_type": "muir_paper_eq8_static_gain",
+    "head_dim": 128,
+    "conv_kernel": 4,
+    "conv_bias": false,
+    "ffn": "GELU",
+    "norm": "pre_RMSNorm",
+    "gate_ranks": {
+      "f": 64,
+      "b": 64,
+      "g": 128,
+      "w": 256,
+      "q": 0
+    },
+    "gate_up_bias": true,
+    "other_linear_bias": false,
+    "layers": 3,
+    "width": 768,
+    "heads": 6,
+    "ffn_width": 2560,
+    "decay_band_head_counts": [
+      2,
+      1,
+      1,
+      2
+    ],
+    "tokens": 16,
+    "position_queries": 16,
+    "input_feedback": false,
+    "tie_bridge": true,
+    "reset_per_block": true,
+    "passes": 1,
+    "commit": "clean_backbone_scan_of_emitted_tokens_once",
+    "slot_input_width": 256,
+    "slots": 16,
+    "slot_per_position": true
+  },
+  "numerics": {
+    "norm_epsilon": 0.000001,
+    "qk_l2_floor": 0.000001,
+    "exp_a_log_band_edges": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "softplus_f_bias_band_edges": [
+      0.001,
+      0.004,
+      0.015,
+      0.05,
+      0.15
+    ],
+    "state": "float32",
+    "gate_log_decay_and_cumulative_sum": "float32",
+    "ridge_and_final_logits": "float32",
+    "projections_and_conv_history": "bfloat16",
+    "parallel_scan_chunk": 256,
+    "read_geometry": "float32 with FP64 control",
+    "cache": "bfloat16 for keys, values and tails",
+    "router_scores": "float32"
+  },
+  "reader": {
+    "tap_layer_1_based": 27,
+    "tap_head_ids_0_based": [
+      0,
+      2,
+      4,
+      5,
+      6,
+      8,
+      9,
+      11
+    ],
+    "prefix_probes": 24,
+    "probe_width": 1024,
+    "P_shape": [
+      256,
+      1024
+    ],
+    "shared_P": true,
+    "readout_width": 256,
+    "denoised_coordinates": 32,
+    "probe_fit": "training-only uncentered PCA of normalized pre-gain queries and normalized readouts separately, then frozen",
+    "input": "24 memory probes plus eight attention reads, each width 256",
+    "ridge_relative": 0.0001,
+    "ridge_floor": 1e-8,
+    "training_target": "whitened regularized coordinates of a stopped clean teacher read projected onto the prefix dictionary",
+    "inference": "D solve(G,Z) after undoing a global training-only RMS scale, G upper Cholesky of regularized D^T D",
+    "column_normalization": "Unit L2 normalize each nonzero column of D before all uses. Keep zero columns zero."
+  },
+  "history": {
+    "commit_stride": 16,
+    "stored_token_keys": false,
+    "recent_retained_min_when_full": 32,
+    "recent_capacity": 40,
+    "move_oldest_when_full": 8,
+    "archive_pages": 8192,
+    "page_tokens": 128,
+    "page_subkeys": 4,
+    "tokens_per_subkey": 32,
+    "local_key": 64,
+    "local_value": 256,
+    "remote_key": 64,
+    "remote_code": 64,
+    "share_code_decode_transpose": true,
+    "router_query_count": 1,
+    "attention_queries": 8,
+    "query_width": 64,
+    "archive_top_pages": 8,
+    "rank": "max over four paired unit keys per page by cosine, recent wins ties",
+    "attention": "one union of all completed recent states and 4 records per selected remote page",
+    "cosine_multiplier": 16,
+    "age_penalty": 0.1,
+    "evict": "FIFO",
+    "selection_per_generated_block": 1,
+    "prefill_queries": 0,
+    "record": "unit(P @ mean of 16 normalized pre-output-gate reads)",
+    "subkey": "normalize the sum of two normalized 64-D keys",
+    "code": "linear projection of mean of paired records, then decode with tied transpose and normalize",
+    "archive_retention": "evict 1 oldest page on overflow, keep accumulator across partial blocks",
+    "age_measure": "committed tokens since record end / 16"
+  },
+  "denoiser": {
+    "layer_type": "muir_paper_eq8_static_gain",
+    "head_dim": 128,
+    "conv_kernel": 4,
+    "conv_bias": false,
+    "ffn": "GELU",
+    "norm": "pre_RMSNorm",
+    "gate_ranks": {
+      "f": 64,
+      "b": 64,
+      "g": 128,
+      "w": 256,
+      "q": 0
+    },
+    "gate_up_bias": true,
+    "other_linear_bias": false,
+    "layers": 4,
+    "width": 512,
+    "heads": 4,
+    "ffn_width": 1536,
+    "absolute_positions": false,
+    "rope": false,
+    "decay_band_head_counts": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "sequence": 16,
+    "sample_width": 32,
+    "forward_reverse_order": [
+      "forward",
+      "reverse",
+      "forward",
+      "reverse"
+    ],
+    "timestep_features": 128,
+    "reset_each_evaluation": true,
+    "conditioning_additions": [
+      "slot_position",
+      "projected_final_feature",
+      "projected_flattened_dictionary",
+      "projected_sinusoidal_time"
+    ],
+    "shared_across_evaluations": true,
+    "noise": "cosine VP velocity",
+    "reverse_times": [
+      1,
+      0.75,
+      0.5,
+      0.25,
+      0
+    ],
+    "no_persistent_write": true
+  },
+  "parameters": {
+    "backbone_tied": 957286272,
+    "decoder": 22669074,
+    "probes": 286720,
+    "router": 917504,
+    "denoiser": 17711632,
+    "total": 998871202
+  },
+  "stream_bytes": {
+    "state": 25165824,
+    "convolutions": 884736,
+    "last": 3072,
+    "recent": 25600,
+    "archive": 8388608,
+    "running_sum": 4096,
+    "counters": 64,
+    "total": 34472000
+  },
+  "training": {
+    "data": {
+      "repo": "nex-agi/Nex-N3-266B-Base-PretrainData",
+      "split": "train",
+      "revision": null,
+      "tokenizer": {
+        "type": "train-only byte-level BPE",
+        "vocab": 65536,
+        "includes_special_ids": true,
+        "sha256": null,
+        "fitting_sample": "stratify by training family and language, target 2 GiB of normalized UTF-8, leakage-clean training split only",
+        "special_ids": "reserve control IDs inside 65536 for document, message, role, reasoning, answer, passage and query boundaries"
+      },
+      "exclude": [
+        "code_repo_list"
+      ],
+      "mix_percent": {
+        "en_cc": 45,
+        "zh_cc": 22,
+        "math_l4_nemotron": 7,
+        "math_l4_megamath": 5,
+        "math_l4_ultradata": 3,
+        "math_l5_megamath": 3,
+        "math_l5_ultradata": 2,
+        "qa_llama_nemotron_messages": 5,
+        "qa_llama_nemotron_text": 1,
+        "qa_nemotron_specialized": 4,
+        "qa_megascience_longcot": 3
+      },
+      "quota_tokens": {
+        "en_cc": 13499891712,
+        "zh_cc": 6599947059,
+        "math_l4_nemotron": 2099983155,
+        "math_l4_megamath": 1499987968,
+        "math_l4_ultradata": 899992781,
+        "math_l5_megamath": 899992781,
+        "math_l5_ultradata": 599995187,
+        "qa_llama_nemotron_messages": 1499987968,
+        "qa_llama_nemotron_text": 299997594,
+        "qa_nemotron_specialized": 1199990374,
+        "qa_megascience_longcot": 899992781
+      },
+      "gated": true,
+      "accounting": "non-padding student input positions after serialization and LaLanD tokenization, prompts, separators and repeated evidence counted",
+      "other_training_corpora": false,
+      "validation_excluded": true,
+      "metadata_status": "public dataset card checked, gated file schemas and usable quotas must be validated",
+      "sampling": "seeded shuffled split clusters, token quota without replacement, charge structural tokens to associated source",
+      "category": "Nex-N3 only, English-led bilingual research base"
+    },
+    "input_tokens": 29999759360,
+    "updates": 45805,
+    "seed": 20261221,
+    "optimizer": {
+      "name": "AdamW",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-8,
+      "weight_decay_matrices": 0.1,
+      "exclude_from_decay": [
+        "norm",
+        "bias",
+        "gamma_static",
+        "a_log",
+        "frozen_weights"
+      ],
+      "clip_global_norm": 1,
+      "lr": "stage cosine after optional local warmup; take warmup after any frozen interval; carry optimizer state on stepped parameters"
+    },
+    "schedule": [
+      {
+        "id": "A",
+        "name": "Causal backbone",
+        "first_update": 1,
+        "last_update": 36000,
+        "updates": 36000,
+        "global_input_tokens_per_update": 524288,
+        "input_tokens": 18874368000,
+        "updates_by_sequence_length": {
+          "4096": 36000
+        },
+        "quota_tokens": {
+          "en_cc": 9405726720,
+          "zh_cc": 4454665421,
+          "math_l4_nemotron": 1344484147,
+          "math_l4_megamath": 943718400,
+          "math_l4_ultradata": 566231040,
+          "math_l5_megamath": 413034087,
+          "math_l5_ultradata": 234776166,
+          "qa_llama_nemotron_messages": 679267533,
+          "qa_llama_nemotron_text": 188743680,
+          "qa_nemotron_specialized": 643720806,
+          "qa_megascience_longcot": 0
+        },
+        "freeze_backbone_steps": 0,
+        "backbone_lr": {
+          "warmup_updates": 360,
+          "start_or_peak": 0.0004,
+          "final": 0.0001
+        },
+        "head_lr": {
+          "warmup_updates": 0,
+          "start_or_peak": 0,
+          "final": 0
+        }
+      },
+      {
+        "id": "B",
+        "name": "Paired read learning",
+        "first_update": 36001,
+        "last_update": 42000,
+        "updates": 6000,
+        "global_input_tokens_per_update": 1048576,
+        "input_tokens": 6291456000,
+        "updates_by_sequence_length": {
+          "4096": 2400,
+          "16384": 3600
+        },
+        "quota_tokens": {
+          "en_cc": 2389494989,
+          "zh_cc": 1258291200,
+          "math_l4_nemotron": 440401920,
+          "math_l4_megamath": 314572800,
+          "math_l4_ultradata": 188743680,
+          "math_l5_megamath": 251658240,
+          "math_l5_ultradata": 188743680,
+          "qa_llama_nemotron_messages": 440401920,
+          "qa_llama_nemotron_text": 62914560,
+          "qa_nemotron_specialized": 314572800,
+          "qa_megascience_longcot": 441660211
+        },
+        "freeze_backbone_steps": 500,
+        "backbone_lr": {
+          "warmup_updates": 100,
+          "start_or_peak": 0.0001,
+          "final": 0.00008
+        },
+        "head_lr": {
+          "warmup_updates": 300,
+          "start_or_peak": 0.0003,
+          "final": 0.0002
+        }
+      },
+      {
+        "id": "C",
+        "name": "Delayed evidence",
+        "first_update": 42001,
+        "last_update": 45000,
+        "updates": 3000,
+        "global_input_tokens_per_update": 1048576,
+        "input_tokens": 3145728000,
+        "updates_by_sequence_length": {
+          "4096": 750,
+          "16384": 750,
+          "65536": 1500
+        },
+        "quota_tokens": {
+          "en_cc": 1101004800,
+          "zh_cc": 566231040,
+          "math_l4_nemotron": 220200960,
+          "math_l4_megamath": 157286400,
+          "math_l4_ultradata": 94371840,
+          "math_l5_megamath": 157286400,
+          "math_l5_ultradata": 125829120,
+          "qa_llama_nemotron_messages": 251658240,
+          "qa_llama_nemotron_text": 31457280,
+          "qa_nemotron_specialized": 157286400,
+          "qa_megascience_longcot": 283115520
+        },
+        "freeze_backbone_steps": 0,
+        "backbone_lr": {
+          "warmup_updates": 0,
+          "start_or_peak": 0.00008,
+          "final": 0.00004
+        },
+        "head_lr": {
+          "warmup_updates": 0,
+          "start_or_peak": 0.0002,
+          "final": 0.0001
+        }
+      },
+      {
+        "id": "D",
+        "name": "Long streams",
+        "first_update": 45001,
+        "last_update": 45500,
+        "updates": 500,
+        "global_input_tokens_per_update": 2097152,
+        "input_tokens": 1048576000,
+        "updates_by_sequence_length": {
+          "16384": 100,
+          "65536": 100,
+          "262144": 200,
+          "524288": 100
+        },
+        "quota_tokens": {
+          "en_cc": 367001600,
+          "zh_cc": 199229440,
+          "math_l4_nemotron": 62914560,
+          "math_l4_megamath": 52428800,
+          "math_l4_ultradata": 31457280,
+          "math_l5_megamath": 52428800,
+          "math_l5_ultradata": 31457280,
+          "qa_llama_nemotron_messages": 83886080,
+          "qa_llama_nemotron_text": 10485760,
+          "qa_nemotron_specialized": 52428800,
+          "qa_megascience_longcot": 104857600
+        },
+        "freeze_backbone_steps": 0,
+        "backbone_lr": {
+          "warmup_updates": 0,
+          "start_or_peak": 0.00004,
+          "final": 0.00002
+        },
+        "head_lr": {
+          "warmup_updates": 0,
+          "start_or_peak": 0.0001,
+          "final": 0.00005
+        }
+      },
+      {
+        "id": "E",
+        "name": "Gated 1M extension",
+        "first_update": 45501,
+        "last_update": 45805,
+        "updates": 305,
+        "global_input_tokens_per_update": 2097152,
+        "input_tokens": 639631360,
+        "updates_by_sequence_length": {
+          "16384": 61,
+          "131072": 122,
+          "1048576": 122
+        },
+        "quota_tokens": {
+          "en_cc": 236663603,
+          "zh_cc": 121529958,
+          "math_l4_nemotron": 31981568,
+          "math_l4_megamath": 31981568,
+          "math_l4_ultradata": 19188941,
+          "math_l5_megamath": 25585254,
+          "math_l5_ultradata": 19188941,
+          "qa_llama_nemotron_messages": 44774195,
+          "qa_llama_nemotron_text": 6396314,
+          "qa_nemotron_specialized": 31981568,
+          "qa_megascience_longcot": 70359450
+        },
+        "freeze_backbone_steps": 0,
+        "backbone_lr": {
+          "warmup_updates": 0,
+          "start_or_peak": 0.00002,
+          "final": 0.00001
+        },
+        "head_lr": {
+          "warmup_updates": 0,
+          "start_or_peak": 0.00005,
+          "final": 0.00002
+        }
+      }
+    ],
+    "stages_allowing_auxiliary_heads": [
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "paired_decoder_conditioning": {
+      "clean": 0.5,
+      "paired_denoised": 0.4,
+      "absent": 0.1,
+      "paired_max_time": 0.5
+    },
+    "loss_weights_joint": {
+      "ar": 1,
+      "block_ce": 1,
+      "velocity": 0.1,
+      "router": 0.1
+    },
+    "independent_sample_single_gold_ce": false,
+    "segment": 16384,
+    "archive_gradients": "recompute sampled source segments for positive and hard negative routing losses",
+    "router_loss": "negative log total probability on positive pages at remote-evidence training boundaries",
+    "label_stop_gradient": true,
+    "block_ce_grad_through_denoiser_initial": false,
+    "teacher": "Frozen foundation end checkpoint through layer 27. Reuse clean student activations while identical.",
+    "auxiliary_sample_stride_in_eligible_blocks": {
+      "B": 4,
+      "C": 8,
+      "D": 16,
+      "E": 16
+    },
+    "always_include_answer_start_blocks": true,
+    "probe_sampling": "sampled block boundaries only",
+    "linked_sequence_fraction_of_windows_by_length": {
+      "4096": 0,
+      "16384": 0.25,
+      "65536": 0.5,
+      "131072": 1,
+      "262144": 1,
+      "524288": 1,
+      "1048576": 1
+    },
+    "if_1M_gate_fails": {
+      "substitute_length": 131072,
+      "replace_all_updates_of_length": 1048576,
+      "same_position_budget": true
+    },
+    "if_128K_gate_fails": {
+      "substitute_length": 65536,
+      "above": 65536,
+      "same_position_budget": true
+    },
+    "qa_loss": "prompts and instructions have zero loss, valid reasoning and answer spans have loss, quarantine ambiguous boundaries",
+    "prevent_cross_example_state": true,
+    "inference_timing": "four evals per generated block, include commit and retrieval",
+    "validation": {
+      "snapshot_intervals": {
+        "A": 1000,
+        "B": 500,
+        "C": 250,
+        "D": 50,
+        "E": 25
+      },
+      "lengths": [
+        4096,
+        16384,
+        65536,
+        131072,
+        262144,
+        524288,
+        1048576
+      ],
+      "min_pilot_page_recall_at_8": 0.7,
+      "min_accuracy_drop_on_removing_evidence_points": 10,
+      "max_short_validation_nll_relative_regression": 0.02
+    },
+    "block_loss_mask": "only fully supported paired spans or explicit partial-EOS masks; never cross unrelated segments or score prompts",
+    "tested_on_training_data": false,
+    "external_teacher": false,
+    "input_capacity_milestones": {
+      "without_long_gate_65536": true,
+      "substitute_1m_if_unsupported": 131072
+    }
+  }
+}
