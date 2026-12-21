@@ -1,12 +1,20 @@
 """Run parameter, forward/backward and stream capacity checks without downloading data."""
 
 import argparse
+import json
+import math
+from pathlib import Path
 
 import torch
 
 from .config import recipe
+from .data import Corpus
 from .evaluate import finite
 from .model import LaLand, Stream
+from .objective import backward_example, plan
+from .packing import Example, Sampler, unique_evidence
+from .schedule import allocate
+from .train import optimizer_for
 
 
 def counts(size):
@@ -58,14 +66,135 @@ def capacity(device):
     print("Passed 1,048,576 tokens and FIFO rollover at reduced width")
 
 
+def mixed_smoke(corpus, size, device):
+    """One independent foundation update including all sources and intact QA masks."""
+    c = recipe(size)
+    c["backbone"]["vocab"] = corpus.manifest["vocab"]
+    examples = []
+    sources = {}
+    for src in c["training"]["data"]["quota_tokens"]:
+        qa = src.startswith("qa_")
+        doc = None
+        for idx in range(256):
+            doc = corpus.get(src, "train", idx)
+            if not doc or not qa or len(doc["ids"]) <= 16384:
+                break
+        if not doc or (qa and len(doc["ids"]) > 16384):
+            raise ValueError(f"Need one usable train example from {src}")
+        ex = Example()
+        ex.add(doc, end=None if qa else 256)
+        active = sum(ex.mask[1:])
+        if not active or (qa and active == len(ex.ids) - 1):
+            raise ValueError(f"Invalid source mask for {src}")
+        examples.append(ex)
+        sources[src] = dict(inputs=len(ex.ids), labels=active)
+    model = LaLand(c).to(device)
+    optimizer = optimizer_for(model)
+    row = next(allocate(c, 65536))
+    for group in optimizer.param_groups:
+        group["lr"] = float(row["backbone_lr"]) if group["base"] else 0.0
+    tasks, totals = plan(examples, row, c, "full")
+    for src, task in zip(sources, tasks):
+        sums = backward_example(model, None, task, totals, 2048, device.type == "cuda")
+        nll = float(sums["ar"]) / sources[src]["labels"]
+        if not math.isfinite(nll):
+            raise FloatingPointError(src)
+        sources[src]["nll"] = nll
+    norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
+    if norm <= 0:
+        raise ValueError("Inactive mixed-source optimizer step")
+    optimizer.step()
+    return dict(size=size, grad_norm=float(norm), sources=sources)
+
+
+def packing_audit(corpus, cap=1048576, complete=False):
+    """Replay the whole schedule or independently sample one maximal batch per stage."""
+    c = recipe()
+    training = c["training"]
+    sampler = Sampler(corpus, training)
+    selected = {}
+    for row in allocate(c, cap):
+        stage = row["stage"]
+        if not complete:
+            # An isolated batch cannot be used for a stage-end reconciliation.
+            if stage in selected and selected[stage]["context"] >= row["context"]:
+                continue
+            selected[stage] = row
+        else:
+            sampler.batch(row)
+    if complete:
+        return dict(
+            complete=True,
+            inputs=sampler.used,
+            labels=sampler.labels,
+            linked=sampler.linked,
+            linked_shortfalls=sampler.shortfalls(),
+        )
+    result = {}
+    for stage, row in selected.items():
+        # The same underlying train split can be used across independent packing probes.
+        sampler = Sampler(corpus, training)
+        examples = sampler.batch(dict(row, local_step=1))
+        if sum(len(e.ids) for e in examples) != row["inputs"]:
+            raise ValueError(f"Position mismatch in stage {stage}")
+        links = [e for e in examples if e.answers]
+        if len(links) != row["linked_streams"] or not all(
+            e.task == "math" or unique_evidence(e) for e in links
+        ):
+            raise ValueError(f"Unverified linked context in stage {stage}")
+        if any(
+            not e.mask[p] or not all(0 <= i < p for i in refs)
+            for e in links
+            for p, refs in e.answers.items()
+        ):
+            raise ValueError(f"Invalid evidence in stage {stage}")
+        inputs = sampler.used[stage]
+        labels = sampler.labels[stage]
+        if sum(labels.values()) != sum(sum(e.mask[1:]) for e in examples):
+            raise ValueError(f"Incorrect active label count in stage {stage}")
+        missing = [
+            k for k, n in sampler.stages[stage]["quota_tokens"].items() if n and not inputs[k]
+        ]
+        result[stage] = dict(
+            context=row["context"],
+            positions=row["inputs"],
+            inputs=inputs,
+            labels=labels,
+            missing_sources=missing,
+            linked=sampler.linked,
+            linked_shortfalls=sampler.shortfalls(),
+        )
+    return dict(complete=False, stages=result)
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--smoke", choices=["tiny", "pilot", "1b"])
     cli.add_argument("--capacity", action="store_true")
     cli.add_argument("--device", default="cpu")
+    cli.add_argument("--data", type=Path, help="verify prepared real corpus and probe packing")
+    cli.add_argument("--pack-all", action="store_true", help="replay every window and check quotas")
+    cli.add_argument("--cap", type=int, choices=[65536, 131072, 524288, 1048576], default=1048576)
+    cli.add_argument("--out", type=Path, help="write packing report as JSON")
     args = cli.parse_args()
     torch.manual_seed(42)
     torch.set_num_threads(4 if args.smoke == "1b" else 1)
+    if args.data:
+        corpus = Corpus(args.data, verify=True)
+        if corpus.manifest["fixture"]:
+            cli.error("schedule packing requires real data")
+        result = packing_audit(corpus, args.cap, args.pack_all)
+        if args.smoke:
+            result["mixed_update"] = mixed_smoke(corpus, args.smoke, torch.device(args.device))
+        report = json.dumps(result, indent=2)
+        if args.out:
+            args.out.parent.mkdir(exist_ok=True, parents=True)
+            args.out.write_text(report)
+        else:
+            print(report)
+        raise SystemExit
+    if args.pack_all or args.out:
+        cli.error("--pack-all and --out require --data")
     print(counts("1b"))
     if args.smoke:
         smoke(args.smoke, torch.device(args.device))

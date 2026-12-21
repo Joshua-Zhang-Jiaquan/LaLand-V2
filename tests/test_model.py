@@ -106,3 +106,18 @@ def test_zero_prompt_gradient(model):
     loss.backward()
     assert torch.count_nonzero(x.grad[:, :2]) == 0
     assert x.grad[:, 2:].abs().sum() > 0
+
+
+def test_depthwise_cpu_gradients():
+    from laland.muir import depthwise
+
+    conv = torch.nn.Conv1d(32, 32, 4, groups=32, bias=False).double()
+    x = torch.randn(2, 21, 32, dtype=torch.double).transpose(1, 2).requires_grad_()
+    ref = conv(x)
+    out = depthwise(conv, x)
+    torch.testing.assert_close(out, ref)
+    g = torch.randn_like(out)
+    for a, b in zip(
+        torch.autograd.grad(out, (x, conv.weight), g), torch.autograd.grad(ref, (x, conv.weight), g)
+    ):
+        torch.testing.assert_close(a, b)

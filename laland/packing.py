@@ -1,8 +1,9 @@
 """Deterministic source-debt sampling. Evidence metadata stays outside the token stream."""
 
 import re
+from array import array
 from collections import Counter, defaultdict
-from copy import deepcopy
+from copy import copy, deepcopy
 from dataclasses import dataclass, field
 from heapq import heappop, heappush
 
@@ -69,7 +70,7 @@ def anchor(doc, kind, peer=None, tok=None):
         candidates = [m.end() for m in boundaries if 8 <= m.end() <= len(text) - 6]
         if not candidates:
             return None
-        premise = text[: candidates[-1]]
+        premise = text[: candidates[-1]].rstrip()
         count = len(tok.encode(premise).ids)
         split = user + count
         if tok.decode(x[user:split]) != premise or not re.search(r"[0-9=+∑∫]", premise):
@@ -126,6 +127,26 @@ def anchor(doc, kind, peer=None, tok=None):
     return prefix, tail
 
 
+def unique_evidence(ex):
+    """Check eight-token exact answers across the entire finished stream, including joins."""
+    data = array("H", ex.ids).tobytes()
+    for pos, expected in ex.answers.items():
+        needle = data[2 * pos : 2 * (pos + 8)]
+        if len(needle) != 16:
+            return False
+        offset = 0
+        matches = []
+        while (found := data.find(needle, offset, 2 * pos)) != -1:
+            if found % 2 == 0:
+                matches.append(found // 2)
+                if len(matches) > 1:
+                    return False
+            offset = found + 1
+        if matches != expected:
+            return False
+    return True
+
+
 class Sampler:
     def __init__(self, corpus, training, state=None):
         self.corpus = corpus
@@ -136,6 +157,7 @@ class Sampler:
         self.used = defaultdict(Counter)
         self.labels = defaultdict(Counter)
         self.linked = Counter()
+        self.requested = Counter()
         if state:
             self.cursor.update(state["cursor"])
             self.pending.update(state["pending"])
@@ -143,12 +165,21 @@ class Sampler:
             for key in ("used", "labels"):
                 getattr(self, key).update({k: Counter(v) for k, v in state[key].items()})
             self.linked.update(state["linked"])
+            self.requested.update(state.get("requested", state["linked"]))
 
     def state(self):
         return deepcopy(
             {
                 key: dict(getattr(self, key))
-                for key in ("cursor", "pending", "deferred", "used", "labels", "linked")
+                for key in (
+                    "cursor",
+                    "pending",
+                    "deferred",
+                    "used",
+                    "labels",
+                    "linked",
+                    "requested",
+                )
             }
         )
 
@@ -159,6 +190,12 @@ class Sampler:
         waiting = self.deferred[src]
         if limit is None:
             limit = self.context
+        if src.startswith("qa_"):
+            # A 4K window may follow a 16K window. Requeue pending long answers by index.
+            for j in reversed(range(len(q))):
+                if len(q[j]["ids"]) > self.context:
+                    doc = q.pop(j)
+                    heappush(waiting, (len(doc["ids"]), doc["index"]))
         while len(q) < n:
             if waiting and waiting[0][0] <= limit:
                 _, i = heappop(waiting)
@@ -172,6 +209,8 @@ class Sampler:
                 if src.startswith("qa_") and len(doc["ids"]) > self.context:
                     heappush(waiting, (len(doc["ids"]), i))
                     continue
+            if src.startswith("qa_"):
+                doc = dict(doc, index=i)
             q.append(doc)
         return q
 
@@ -200,6 +239,7 @@ class Sampler:
                 return q.pop(max(sizes)[1])
             if q and split is None and not src.startswith("qa_"):
                 split = (src, limit)
+                break
         if split is None:
             # QA responses are indivisible. At a stage tail fill residual space
             # from web sources only within the runbook's 0.1% tolerance.
@@ -217,14 +257,16 @@ class Sampler:
         part = dict(doc, ids=doc["ids"][:n], mask=doc["mask"][:n])
         if n == len(doc["ids"]):
             return self.pending[src].pop(0)
-        doc["ids"] = doc["ids"][n:]
-        doc["mask"] = doc["mask"][n:]
-        doc["offset"] = doc.get("offset", 0) + n
+        self.pending[src][0] = dict(
+            doc, ids=doc["ids"][n:], mask=doc["mask"][n:], offset=doc.get("offset", 0) + n
+        )
         return part
 
-    def support(self, length):
+    def support(self, length, excluded):
         total = sum(self.linked.values()) + length
-        kinds = sorted(TASKS, key=lambda k: self.linked[k] - total * TASKS[k])
+        # Service each task's target share even when one task repeatedly falls back.
+        # Otherwise unavailable updates can starve eligible math and related pairs.
+        kinds = sorted(TASKS, key=lambda k: self.requested[k] - total * TASKS[k])
         for kind in dict.fromkeys((kinds[0], "span")):
             for src in self.sources():
                 if kind == "math" and not src.startswith("qa_"):
@@ -238,6 +280,8 @@ class Sampler:
                     else []
                 )
                 for i, doc in enumerate(pool):
+                    if doc["ref"] in excluded:
+                        continue
                     peer = None
                     if kind == "math":
                         question = self.corpus.tok.decode(
@@ -267,13 +311,39 @@ class Sampler:
                         pool.remove(peer)
                     for e in pair:
                         self.charge(e)
+                    self.requested[kinds[0]] += length
                     self.linked[kind] += length
                     return pair
         raise ValueError("No viable linked source within the remaining web/QA quotas")
 
+    def shortfalls(self):
+        return dict(self.requested - self.linked)
+
     def window(self, length, linked):
+        if not linked:
+            return self._pack(length, False, None)
+        # Commit a linked stream only once the completed prefix passes the copy check.
+        # Record token lists are immutable. Copy the queues, not their payloads.
+        excluded = set()
+        for _ in range(12):
+            trial = copy(self)
+            trial.pending = defaultdict(list, {s: q.copy() for s, q in self.pending.items()})
+            trial.deferred = defaultdict(list, {s: q.copy() for s, q in self.deferred.items()})
+            trial.cursor = self.cursor.copy()
+            trial.linked = self.linked.copy()
+            trial.requested = self.requested.copy()
+            trial.used = deepcopy(self.used)
+            trial.labels = deepcopy(self.labels)
+            (ex,) = trial._pack(length, True, excluded)
+            if ex.task == "math" or unique_evidence(ex):
+                self.__dict__.update(vars(trial))
+                return [ex]
+            excluded.add(ex.provenance[-1][3])
+        raise ValueError("Repeated answer in linked context after 12 candidate anchors")
+
+    def _pack(self, length, linked, excluded):
         if linked:
-            support, tail = self.support(length)
+            support, tail = self.support(length, excluded)
             length -= len(support.ids) + len(tail.ids)
             prefix = Example(task=support.task)
             # Vary evidence depth while leaving space to archive it.
@@ -295,7 +365,7 @@ class Sampler:
             doc = self.take(room)
             ex = Example()
             ex.add(doc)
-            if linked and ex.mask[0]:
+            if linked and prefix.ids and ex.mask[0]:
                 # Fragments continue inside one linked example.
                 self.labels[self.stage][doc["src"]] += 1
             self.charge(ex)

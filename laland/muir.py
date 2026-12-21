@@ -65,6 +65,14 @@ def scan(q, k, value, log_alpha, erase, state, chunk):
     return torch.cat(ys, -2), state
 
 
+def depthwise(conv, raw):
+    """Avoid launching one scalar CPU convolution per channel on short streams."""
+    if raw.device.type != "cpu":
+        return conv(raw)
+    windows = raw.unfold(-1, conv.kernel_size[0], 1)
+    return (windows * conv.weight.to(raw.dtype)).sum(-1)
+
+
 class Muir(nn.Module):
     def __init__(self, spec, chunk=256):
         super().__init__()
@@ -109,7 +117,7 @@ class Muir(nn.Module):
         else:
             memory, tail = past
             raw = torch.cat([tail, raw], -1)
-        conv = F.silu(self.conv(raw).transpose(1, 2))
+        conv = F.silu(depthwise(self.conv, raw).transpose(1, 2))
         gates = self.down(u).split(self.ranks, -1)
         shape = (batch, t, self.heads, self.dim)
         f, b, g, w = [proj(h).view(shape).float() for proj, h in zip(self.up, gates)]

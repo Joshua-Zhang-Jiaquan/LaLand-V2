@@ -8,27 +8,35 @@ import os
 import time
 from collections import Counter
 from pathlib import Path
+from uuid import uuid4
 
 import torch
 import torch.distributed as dist
 
+from .checkpoints import check_identity, gate, save_snapshot
 from .config import recipe
 from .data import Corpus, checksum
 from .model import VARIANTS, LaLand
 from .objective import backward_example, calibrate, plan
 from .packing import Sampler
+from .parallel import Distribution
 from .schedule import allocate, scan_inventory, table, verify
 
 
-def small_run(c):
+def small_run(c, real=False):
     """Six actual optimizer updates, including both B teacher paths."""
     t = c["training"]
-    t["segment"] = 256
+    t["segment"] = 2048 if real else 256
     t["schedule"] = []
     t["linked_sequence_fraction_of_windows_by_length"] = {"512": 0, "1024": 1}
+    if real:
+        t["linked_sequence_fraction_of_windows_by_length"] = {"4096": 0, "16384": 1}
     first = 1
     for stage, n in zip("ABCDE", [1, 2, 1, 1, 1]):
         length = 512 if stage in "AB" else 1024
+
+        if real:
+            length = 4096 if stage in "AB" else 16384
 
         def lr(peak):
             return dict(start_or_peak=peak, final=peak / 2, warmup_updates=0)
@@ -54,6 +62,12 @@ def small_run(c):
         stage["input_tokens"] = sum(stage["quota_tokens"].values())
         totals.update(stage["quota_tokens"])
     t["input_tokens"] = sum(totals.values())
+    if real:
+        c["name"] = "LaLand real data sanity run"
+        c["history"]["archive_pages"] = 8192
+        c["backbone"]["vocab"] = t["data"]["tokenizer"]["vocab"] = 65536
+        t["data"].update(quota_tokens=dict(totals), mix_percent={"en_cc": 75, "zh_cc": 25})
+        return
     t["data"].update(
         repo="fixture",
         quota_tokens=dict(totals),
@@ -90,10 +104,32 @@ def frozen_teacher(model):
     return b.eval().requires_grad_(False)
 
 
-def save(path, payload):
-    temp = path.with_suffix(".part")
-    torch.save(payload, temp)
-    temp.replace(path)
+def preflight(c, corpus, path, cap=1048576):
+    """Always check full source volume in production, even on a bounded launch."""
+    t = c["training"]
+    if not corpus.manifest["fixture"]:
+        if not c["sanity"]:
+            scan_inventory(path / "inventory.csv", t)
+            cumulative = Counter()
+            for stage in t["schedule"]:
+                cumulative.update(stage["quota_tokens"])
+                length = min(cap, max(map(int, stage["updates_by_sequence_length"])))
+                for src, n in cumulative.items():
+                    if n and src.startswith("qa_"):
+                        profile = corpus.manifest["profile"].get(f"{src}.train", {})
+                        above = profile.get("mass_above", {}).get(str(length))
+                        if above is None or profile["tokens"] - above < n:
+                            raise ValueError(
+                                f"Insufficient intact {src} responses through stage {stage['id']} at context {length}"
+                            )
+            for src in ("en_cc", "zh_cc"):
+                for split in ("val", "test"):
+                    if corpus.manifest["profile"].get(f"{src}.{split}", {}).get("records", 0) < 20:
+                        raise ValueError(f"Insufficient held-out records for {src}.{split}")
+    for src, target in t["data"]["quota_tokens"].items():
+        actual = corpus.manifest["profile"].get(f"{src}.train", {}).get("tokens", 0)
+        if actual < target:
+            raise ValueError(f"Insufficient manifest tokens for {src}: {actual} < {target}")
 
 
 def train(args):
@@ -108,16 +144,27 @@ def train(args):
         dist.init_process_group("nccl" if device.type == "cuda" else "gloo")
     c = recipe(args.size)
     tiny = args.size == "tiny"
-    if tiny:
-        small_run(c)
+    sanity = c["sanity"] = getattr(args, "sanity", False)
+    short = tiny or sanity
+    if short:
+        small_run(c, sanity)
     else:
         verify(c)
     t = c["training"]
     corpus = Corpus(args.data, verify=args.verify_data)
-    if corpus.manifest["vocab"] != c["backbone"]["vocab"] or corpus.manifest["fixture"] != tiny:
+    if corpus.manifest["vocab"] != c["backbone"]["vocab"] or corpus.manifest["fixture"] != (
+        tiny and not sanity
+    ):
         raise ValueError("Model and corpus preset mismatch")
-    if not tiny and not args.until:
-        scan_inventory(args.data / "inventory.csv", t)
+    preflight(c, corpus, args.data, args.cap)
+    if args.until is not None and not 1 <= args.until <= t["updates"]:
+        raise ValueError("Invalid stop update")
+    keep = getattr(args, "keep", 2)
+    if keep < 1:
+        raise ValueError("keep must be positive")
+    run_id = uuid4().hex
+    reference_sha256 = None
+    current = args.resume
     fingerprint = checksum(args.data / "manifest.json")
     t["data"]["revision"] = corpus.manifest["revision"]
     t["data"]["tokenizer"]["sha256"] = corpus.manifest["sha256"]["tokenizer.json"]
@@ -135,6 +182,18 @@ def train(args):
         if (ck["manifest"], ck["variant"], ck["config"]) != (fingerprint, args.variant, c):
             raise ValueError("Snapshot model, variant or corpus mismatch")
         start = ck["step"]
+        run_id = ck["run_id"]
+        reference_sha256 = ck["reference_sha256"]
+        if start == t["schedule"][1]["last_update"] and not short:
+            reference_sha256 = checksum(args.resume)
+        if start >= (args.until or t["updates"]):
+            raise ValueError("Requested updates already completed")
+        if (out / "checkpoints.json").exists():
+            registry = json.loads((out / "checkpoints.json").read_text())
+            if registry["run_id"] != run_id or any(
+                name > args.resume.name for name in registry["milestones"] + registry["periodic"]
+            ):
+                raise ValueError("Resume the most recent snapshot or use a fresh output directory")
         if start >= t["schedule"][3]["first_update"] and ck["cap"] != args.cap:
             if start != t["schedule"][3]["last_update"] or min(ck["cap"], args.cap) < 524288:
                 raise ValueError("Cannot rewrite the length schedule of completed updates")
@@ -148,30 +207,38 @@ def train(args):
     elif any(out.glob("*.pt")):
         raise ValueError("Choose a fresh output path or resume an existing snapshot")
     sampler = Sampler(corpus, t, state)
-    for row in allocate(c, args.cap):
+    distribution = Distribution(world, rank, not getattr(args, "data_parallel_only", False))
+    for row in allocate(c, args.cap, args.variant):
         step, stage = row["step"], row["stage"]
         if step <= start:
             continue
         if args.until and step > args.until:
             break
-        if not tiny and (
+        if not short and (
             (step == 45001 and args.cap > 65536) or (step == 45501 and args.cap > 524288)
         ):
-            from .evaluate import gate
-
             length = 131072 if stage == "D" else 524288
             path = out / f"gate-{length}.json"
-            if not path.exists() or not gate(
-                json.loads(path.read_text()), length, step - 1, fingerprint, args.variant
-            ):
+            passed = torch.zeros((), dtype=torch.int, device=device)
+            if rank == 0 and path.exists():
+                passed.fill_(
+                    int(gate(json.loads(path.read_text()), check_identity(current), length))
+                )
+            if world > 1:
+                dist.broadcast(passed, src=0)
+            if not passed.item():
                 raise ValueError(
                     f"Missing or failed {path}. Resume with --cap {65536 if stage == 'D' else 524288}."
                 )
+        if device.type == "cuda":
+            torch.cuda.reset_peak_memory_stats(device)
         now = time.perf_counter()
         # Each update has a deterministic random stream, independent of checkpoint I/O.
         torch.manual_seed(t["seed"] + step * world + rank)
         batch = sampler.batch(row)
         tasks, totals = plan(batch, row, c, args.variant)
+        if not sum(totals.values()):
+            raise ValueError(f"Update {step} has no eligible labels")
         m.backbone.requires_grad_(not row["backbone_frozen"])
         for group in opt.param_groups:
             group["lr"] = float(row["backbone_lr" if group["base"] else "head_lr"])
@@ -182,8 +249,13 @@ def train(args):
         elif teacher is None:
             raise RuntimeError("Missing calibrated foundation")
         sums = Counter()
-        for task in tasks[rank::world]:
-            sums.update(backward_example(m, active, task, totals, t["segment"], amp))
+        indices, group = distribution.assign(tasks, t["segment"])
+        for i in indices:
+            # Give every stream and segment a stable noise sequence across process layouts.
+            seed = t["seed"] + step * 1_000_003 + i * 65_537
+            sums.update(
+                backward_example(m, active, tasks[i], totals, t["segment"], amp, group, seed)
+            )
         if world > 1:
             # Global label counts are already known from the shared sampler. Sum,
             # never average per-rank means or apply AdamW to globally unused weights.
@@ -204,7 +276,7 @@ def train(args):
         final = row["local_step"] == sampler.stages[stage]["updates"]
         if final and stage == "A" and args.variant != "baseline":
             if rank == 0:
-                calibrate(m, corpus, 4 if tiny else 256)
+                calibrate(m, corpus, 4 if short else 256, limit=256 if sanity else 1024)
             if world > 1:
                 # PCA signs and bases must agree even across different GPU implementations.
                 for tensor in m.probes.state_dict().values():
@@ -219,7 +291,13 @@ def train(args):
                 grad_norm=float(grad),
                 seconds=time.perf_counter() - now,
                 linked=sampler.linked,
+                linked_shortfalls=sampler.shortfalls(),
+                context_workers=group.size if group else 1,
+                peak_bytes=torch.cuda.max_memory_allocated(device)
+                if device.type == "cuda"
+                else None,
             )
+            record["positions_per_second"] = row["inputs"] / record["seconds"]
             if final or step % 100 == 0:
                 record.update(
                     inputs_by_source=sampler.used[stage], labels_by_source=sampler.labels[stage]
@@ -246,9 +324,9 @@ def train(args):
                     ),
                 )
             interval = t["validation"]["snapshot_intervals"][stage]
-            if tiny or final or step % interval == 0 or step == args.until:
-                save(
-                    out / f"step-{step:05}.pt",
+            if short or final or step % interval == 0 or step == args.until:
+                current = save_snapshot(
+                    out,
                     dict(
                         step=step,
                         config=c,
@@ -261,8 +339,14 @@ def train(args):
                         cap=args.cap,
                         rng=torch.get_rng_state(),
                         world=world,
+                        run_id=run_id,
+                        reference_sha256=reference_sha256,
                     ),
+                    final,
+                    keep,
                 )
+                if final and stage == "B" and not short:
+                    reference_sha256 = checksum(current)
         if world > 1:
             dist.barrier()
     if world > 1:
@@ -277,9 +361,22 @@ def main():
     cli.add_argument("--variant", choices=VARIANTS, default="full")
     cli.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     cli.add_argument("--until", type=int)
+    cli.add_argument(
+        "--keep", type=int, default=2, help="periodic snapshots retained in addition to stage ends"
+    )
+    cli.add_argument(
+        "--sanity",
+        action="store_true",
+        help="six bounded real-data validation updates, separate from production",
+    )
     cli.add_argument("--resume", type=Path)
     cli.add_argument("--cap", type=int, choices=[65536, 131072, 524288, 1048576], default=1048576)
     cli.add_argument("--bf16", action="store_true")
+    cli.add_argument(
+        "--data-parallel-only",
+        action="store_true",
+        help="disable automatic segmentation across workers",
+    )
     cli.add_argument("--verify-data", action="store_true")
     cli.add_argument("--threads", type=int, default=1)
     train(cli.parse_args())

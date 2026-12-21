@@ -5,6 +5,7 @@ from argparse import Namespace
 import pytest
 import torch
 
+from laland.checkpoints import protocol, save_snapshot
 from laland.config import recipe
 from laland.data import MARK, Corpus, build, encode, spans
 from laland.evaluate import evaluate, gate
@@ -77,29 +78,95 @@ def test_sampler_and_offsets(corpus):
     assert snapshot["cursor"]
 
 
-def test_gates():
-    r = dict(
-        step=45000,
+@pytest.mark.parametrize(("length", "step"), [(131072, 45000), (524288, 45500)])
+def test_gates(length, step):
+    student = dict(
+        run_id="run",
+        size="1b",
+        step=step,
         manifest="corpus",
         variant="full",
-        reference_step=42000,
-        split="val",
+        sha256="a" * 64,
+        reference_sha256="b" * 64,
+    )
+    reference = dict(student, step=42000, sha256="b" * 64, reference_sha256=None)
+    rows = [
+        dict(
+            source=src,
+            depth=(i + 0.5) / 10,
+            eligible=True,
+            finite=True,
+            supports=1,
+            hits=int(i < 7),
+            full=int(i < 5),
+            removed=int(i < 4),
+        )
+        for i in range(10)
+        for src in ["en_cc", "zh_cc"]
+    ]
+    r = dict(
+        identity=student,
+        reference=reference,
+        protocol=protocol(length),
+        fixture=False,
         reference_nll=dict(en_cc=2, zh_cc=3),
         nll=dict(en_cc=2.04, zh_cc=3),
-        retrieval=dict(
-            length=131072,
-            eligible=20,
-            keys=1,
-            finite=True,
-            page_recall=0.7,
-            exact=0.5,
-            removed_exact=0.4,
-        ),
+        retrieval=dict(length=length, keys=1, trials=rows),
+        million_dry_run=True,
     )
-    assert gate(r, 131072, 45000, "corpus", "full")
-    r["nll"]["zh_cc"] = 3.061
-    assert not gate(r, 131072, 45000, "corpus", "full")
-    assert not gate({}, 524288, 45500, "corpus", "full")
+    assert gate(r, student, length)
+    assert gate(dict(r, million_dry_run=False), student, length) == (length == 131072)
+    assert not gate(dict(r, protocol=dict(r["protocol"], seed=7)), student, length)
+    assert not gate(dict(r, reference=dict(reference, sha256="c" * 64)), student, length)
+    for field, value in [
+        ("size", "pilot"),
+        ("run_id", "another"),
+        ("sha256", "d" * 64),
+        ("variant", "mlp"),
+    ]:
+        assert not gate(r, dict(student, **{field: value}), length)
+    assert not gate(dict(r, nll=dict(en_cc=float("nan"), zh_cc=3)), student, length)
+    assert not gate(dict(r, nll=dict(en_cc=2, zh_cc=3.061)), student, length)
+    rows[0]["hits"] = 0
+    assert not gate(r, student, length)
+    assert not gate({}, student, length)
+
+
+def test_retention(tmp_path):
+    for i in range(1, 7):
+        save_snapshot(tmp_path, dict(step=i, run_id="abc"), i in (1, 4), 2)
+    assert sorted(p.name for p in tmp_path.glob("*.pt")) == [
+        f"step-{i:05}.pt" for i in (1, 4, 5, 6)
+    ]
+    with pytest.raises(ValueError):
+        save_snapshot(tmp_path, dict(step=7, run_id="other"), False, 2)
+    with pytest.raises(FileExistsError):
+        save_snapshot(tmp_path, dict(step=6, run_id="abc"), False, 2)
+
+
+def test_baseline_live_updates(corpus):
+    from laland.objective import plan
+
+    c = recipe("tiny")
+    small_run(c)
+    sampler = Sampler(corpus, c["training"])
+    for row in allocate(c, 1048576, "baseline"):
+        assert not row["backbone_frozen"] and float(row["backbone_lr"]) > 0
+        assert row["teacher_source"] == "off" and not row["auxiliary_block_stride"]
+        _, counts = plan(sampler.batch(row), row, c, "baseline")
+        assert set(counts) == {"ar"} and counts["ar"] > 0
+
+
+def test_guard_partial_production(tmp_path):
+    from types import SimpleNamespace
+
+    from laland.train import preflight
+
+    (tmp_path / "inventory.csv").write_text("config_name,usable_tokens\nen_cc,5\n")
+    with pytest.raises(ValueError, match="Insufficient post-filter"):
+        preflight(
+            dict(recipe(), sanity=False), SimpleNamespace(manifest=dict(fixture=False)), tmp_path
+        )
 
 
 def test_end_to_end(tmp_path, corpus):
@@ -239,3 +306,60 @@ def test_sampler_restore_after_partial_records(corpus):
     target = [sampler.batch(r) for r in jobs[1:]]
     restored = Sampler(corpus, c["training"], snapshot)
     assert [restored.batch(r) for r in jobs[1:]] == target
+
+
+def test_mixed_source_masks(corpus):
+    from laland.audit import mixed_smoke
+
+    result = mixed_smoke(corpus, "tiny", torch.device("cpu"))
+    assert result["grad_norm"] > 0 and len(result["sources"]) == 11
+    for src, r in result["sources"].items():
+        assert r["nll"] > 0 and 0 < r["labels"] < r["inputs"]
+        if src.startswith("qa_"):
+            assert r["labels"] < r["inputs"] - 1
+
+
+def test_matched_retrieval_controls(corpus):
+    from array import array
+
+    from laland.evaluate import aligned_matches, matched_trial
+
+    full, changed, removed, query, offsets, answer, alternate = matched_trial(
+        corpus, "en_cc", "val", 1024, 2, 0, 0.5, random.Random(1)
+    )
+    assert len(full) == len(changed) == len(removed) == 1024
+    assert full[-len(query) :] == changed[-len(query) :] == removed[-len(query) :] == query
+    for i, pos in enumerate(offsets):
+        a = answer[4 * i : 4 * i + 4]
+        b = alternate[4 * i : 4 * i + 4]
+        for ids, expected in [(full, ([pos], [])), (changed, ([], [pos])), (removed, ([], []))]:
+            data = array("H", ids).tobytes()
+            assert (aligned_matches(data, a), aligned_matches(data, b)) == expected
+        assert full[pos - 8 : pos] == changed[pos - 8 : pos]
+
+
+def test_preflight_qa_context_limits(tmp_path):
+    from types import SimpleNamespace
+
+    from laland.train import preflight
+
+    c = dict(recipe(), sanity=False)
+    quotas = c["training"]["data"]["quota_tokens"]
+    profile = {
+        f"{src}.train": dict(
+            tokens=n, mass_above={str(k): 0 for k in (4096, 16384, 65536, 131072, 524288, 1048576)}
+        )
+        for src, n in quotas.items()
+    }
+    for src in ["en_cc", "zh_cc"]:
+        for split in ("val", "test"):
+            profile[f"{src}.{split}"] = dict(records=20)
+    (tmp_path / "inventory.csv").write_text(
+        "config_name,usable_tokens\n" + "".join(f"{src},{n}\n" for src, n in quotas.items())
+    )
+    corpus = SimpleNamespace(manifest=dict(fixture=False, profile=profile))
+    preflight(c, corpus, tmp_path)
+    src = "qa_llama_nemotron_text"
+    profile[src + ".train"]["mass_above"]["4096"] = quotas[src]
+    with pytest.raises(ValueError, match="Insufficient intact"):
+        preflight(c, corpus, tmp_path)

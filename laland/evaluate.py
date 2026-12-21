@@ -5,6 +5,7 @@ import json
 import math
 import random
 import time
+from array import array
 from collections import defaultdict
 from copy import copy
 from dataclasses import fields
@@ -15,33 +16,9 @@ import torch
 import torch.nn.functional as F
 
 from .benchmarks import adapt, correct
+from .checkpoints import check_identity, gate
 from .data import MARK, Corpus, checksum
 from .model import LaLand, Stream, cosine
-
-
-def gate(report, length, step, manifest, variant):
-    try:
-        baseline = report["reference_nll"]
-        long = report["retrieval"]
-        return (
-            report["step"] == step
-            and report["manifest"] == manifest
-            and report["variant"] == variant
-            and report["reference_step"] == 42000
-            and report["split"] == "val"
-            and long["length"] == length
-            and long["keys"] == 1
-            and long["eligible"] >= 10
-            and long["finite"]
-            and long["page_recall"] >= 0.70
-            and long["exact"] - long["removed_exact"] >= 0.10 - 1e-8
-            and all(
-                0 < report["nll"][k] <= 1.02 * baseline[k] < math.inf for k in ("en_cc", "zh_cc")
-            )
-            and (length < 524288 or report["million_dry_run"])
-        )
-    except (KeyError, TypeError):
-        return False
 
 
 def restore(path, device, manifest):
@@ -133,53 +110,95 @@ def diagnostics(model, corpus, split, steps, path):
     return result
 
 
+def aligned_matches(data, tokens):
+    """Return up to two matching uint16 offsets, ignoring unaligned byte matches."""
+    needle = array("H", tokens).tobytes()
+    start = 0
+    hits = []
+    while (i := data.find(needle, start)) != -1:
+        if i % 2 == 0:
+            hits.append(i // 2)
+            if len(hits) == 2:
+                break
+        start = i + 1
+    return hits
+
+
+def matched_trial(corpus, src, split, length, keys, trial, depth, rng):
+    """Construct matched original, replacement and deletion trials from held-out text."""
+    count = corpus.manifest["profile"][src + "." + split]["records"]
+    if count <= keys:
+        raise ValueError("More held-out documents needed for retrieval")
+    n = length - (10 * keys + 1)
+    if n < 128 * keys:
+        raise ValueError("Context too short for requested key count")
+    offsets = [int((j + depth) * (n - 128) / keys) // 128 * 128 + 8 for j in range(keys)]
+    if len(set(offsets)) != keys:
+        raise ValueError("Increase context to avoid overlapping evidence")
+    for attempt in range(64):
+        start = trial + attempt
+        docs = [corpus.get(src, split, (start + j) % count)["ids"][1:-1] for j in range(keys)]
+        if min(map(len, docs)) < 16:
+            continue
+        facts = []
+        query = []
+        for doc in docs:
+            pos = rng.randint(0, len(doc) - 16)
+            fact = doc[pos : pos + 16]
+            facts.append(fact)
+            query.extend([MARK["query"], *fact[:8], MARK["gap"]])
+        query.append(MARK["answer"])
+        spans = [f[j : j + 4] for j in (8, 12) for f in facts]
+        if len({tuple(a) for a in spans}) != len(spans):
+            continue
+        filler = []
+        for j in range(keys, min(count, keys + 2048)):
+            doc = corpus.get(src, split, (start + j) % count)["ids"]
+            buf = array("H", doc).tobytes()
+            if not any(aligned_matches(buf, a) for a in spans):
+                filler.extend(doc)
+            if len(filler) >= n:
+                break
+        if not filler:
+            continue
+        background = (filler * math.ceil(n / len(filler)))[:n] + query
+        clean, changed = background.copy(), background.copy()
+        for pos, fact in zip(offsets, facts):
+            clean[pos - 8 : pos + 4] = fact[:12]
+            changed[pos - 8 : pos + 4] = fact[:8] + fact[12:]
+        # Screen the final inputs, including joins, query and altered evidence.
+        for text, targets in [
+            (background, [[]] * (2 * keys)),
+            (clean, [[p] for p in offsets] + [[]] * keys),
+            (changed, [[]] * keys + [[p] for p in offsets]),
+        ]:
+            buf = array("H", text).tobytes()
+            if any(aligned_matches(buf, a) != goal for a, goal in zip(spans, targets)):
+                break
+        else:
+            return (
+                clean,
+                changed,
+                background,
+                query,
+                offsets,
+                sum(spans[:keys], []),
+                sum(spans[keys:], []),
+            )
+    raise ValueError(f"No unique matched retrieval examples in {src}.{split}")
+
+
 def retrieve(model, corpus, split, length, keys, trials, steps, seed):
     """Depth-stratified exact copying from held-out passages with matched ablations."""
     rng = random.Random(seed)
     records = []
     for trial in range(trials):
         src = ("en_cc", "zh_cc")[(trial // 10 + trial) % 2]
-        count = corpus.manifest["profile"][src + "." + split]["records"]
-        docs = [corpus.get(src, split, (trial + j) % count)["ids"][1:-1] for j in range(keys)]
-        if count <= keys or min(map(len, docs)) < 12:
-            raise ValueError("More held-out documents needed for retrieval")
-        query = []
-        answer = []
-        facts = []
-        for doc in docs:
-            start = rng.randint(0, len(doc) - 12)
-            fact = doc[start : start + 12]
-            facts.append(fact)
-            query.extend([MARK["query"], *fact[:8], MARK["gap"]])
-            answer.extend(fact[8:])
-        query.append(MARK["answer"])
-        n = length - len(query)
-        if n < 128 * keys:
-            raise ValueError("Context too short for requested key count")
-        # Fill with held-out distractors. Suppress accidental repeats of targets.
-        filler = []
-        for i in range(keys, min(count, keys + 2048)):
-            doc = corpus.get(src, split, (trial + i) % count)["ids"]
-            if not any(
-                any(doc[j : j + 4] == fact[8:] for j in range(len(doc) - 3)) for fact in facts
-            ):
-                filler.extend(doc)
-            if len(filler) >= n:
-                break
-        if not filler:
-            raise ValueError("No uncontaminated distractors")
-        background = (filler * math.ceil(n / len(filler)))[:n]
-        clean = background.copy()
-        offsets = []
         depth = (trial % 10 + 0.5) / 10
-        for j, fact in enumerate(facts):
-            pos = int((j + depth) * (n - 128) / keys)
-            pos = pos // 128 * 128
-            clean[pos : pos + 12] = fact
-            offsets.append(pos + 8)
-        if len(set(offsets)) != keys:
-            raise ValueError("Increase context to avoid overlapping evidence")
-        s = model.prefill(ids(model, clean + query))
+        clean, changed, background, query, offsets, answer, alternate = matched_trial(
+            corpus, src, split, length, keys, trial, depth, rng
+        )
+        s = model.prefill(ids(model, clean))
         pages = [s.history.page_index(pos) for pos in offsets]
         valid = all(p is not None for p in pages)
         chosen = model.condition(s).selected[0].tolist() if valid else []
@@ -191,13 +210,15 @@ def retrieve(model, corpus, split, length, keys, trials, steps, seed):
             hits=sum(p in chosen for p in pages),
             supports=keys,
         )
-        donor = model.prefill(ids(model, background + query))
-        row["finite"] &= finite(donor)
-        for mode in ("full", "removed", "recent", "swapped", "oracle"):
+        donor = model.prefill(ids(model, background))
+        altered = model.prefill(ids(model, changed))
+        query_only = model.prefill(ids(model, query))
+        row["finite"] &= finite(donor) and finite(altered) and finite(query_only)
+        for mode in ("full", "removed", "altered", "query_only", "recent", "swapped", "oracle"):
             if mode == "oracle" and not valid:
                 continue
             torch.manual_seed(seed + trial)
-            base = donor if mode == "removed" else s
+            base = {"removed": donor, "altered": altered, "query_only": query_only}.get(mode, s)
             # commit replaces tensor fields, so a shallow history copy isolates the branch.
             branch = Stream(base.cache, base.last, copy(base.history))
             if mode == "swapped":
@@ -209,7 +230,7 @@ def retrieve(model, corpus, split, length, keys, trials, steps, seed):
                 mode="recent" if mode == "recent" else "full",
                 oracle=pages if mode == "oracle" else None,
             )
-            row[mode] = int(generated[0].tolist() == answer)
+            row[mode] = int(generated[0].tolist() == (alternate if mode == "altered" else answer))
         records.append(row)
     eligible = [r for r in records if r["eligible"]]
     hits = [r for r in eligible if r["hits"] == keys]
@@ -223,6 +244,15 @@ def retrieve(model, corpus, split, length, keys, trials, steps, seed):
         conditional_exact=mean(r["full"] for r in hits) if hits else None,
         exact=mean(r["full"] for r in records),
         removed_exact=mean(r["removed"] for r in records),
+        altered_exact=mean(r["altered"] for r in records),
+        query_only_exact=mean(r["query_only"] for r in records),
+        by_source={
+            src: {
+                mode: mean(r[mode] for r in records if r["source"] == src)
+                for mode in ("full", "removed", "altered", "query_only", "recent", "swapped")
+            }
+            for src in sorted({r["source"] for r in records})
+        },
         trials=records,
     )
 
@@ -322,6 +352,8 @@ def performance(model, prompt, batch, steps, length=64):
 
 @torch.inference_mode()
 def evaluate(args):
+    if min(args.keys, args.limit, args.trials) < 1:
+        raise ValueError("keys, limit and trials must be positive")
     torch.set_num_threads(args.threads)
     torch.manual_seed(args.seed)
     corpus = Corpus(args.data)
@@ -356,6 +388,15 @@ def evaluate(args):
                 finite(s) and s.history.total_pages == 8188 and s.history.recent.size(1) == 32
             )
         if args.reference:
+            report["identity"] = check_identity(args.checkpoint)
+            report["reference"] = check_identity(args.reference)
+            report["protocol"] = dict(
+                version=1,
+                **{
+                    k: getattr(args, k)
+                    for k in ("steps", "seed", "limit", "trials", "keys", "length", "split")
+                },
+            )
             ref, ref_step = restore(args.reference, args.device, manifest)
             if ref.variant != m.variant or ref.config["size"] != m.config["size"]:
                 raise ValueError("Use a matching stage B checkpoint")
@@ -363,7 +404,7 @@ def evaluate(args):
                 reference_nll=validation(ref, corpus, args.split, args.limit),
                 reference_step=ref_step,
             )
-            report["gate_passed"] = gate(report, args.length, step, manifest, m.variant)
+            report["gate_passed"] = gate(report, report["identity"], args.length)
     args.out.parent.mkdir(exist_ok=True, parents=True)
     args.out.write_text(json.dumps(report, indent=2, allow_nan=False))
     print(args.out, report["nll"], "gate", report.get("gate_passed", "not requested"))

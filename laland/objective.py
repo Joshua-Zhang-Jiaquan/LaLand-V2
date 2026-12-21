@@ -53,7 +53,7 @@ def plan(examples, row, c, variant):
     tasks = []
     for ex in examples:
         blocks = eligible(ex, stride, rng)
-        if not row["backbone_frozen"]:
+        if variant == "baseline" or not row["backbone_frozen"]:
             totals["ar"] += sum(ex.mask[1:])
         for pos, n in blocks:
             totals["block_ce"] += n
@@ -227,7 +227,7 @@ def segment_losses(
     return losses, teacher_cache
 
 
-def backward_example(model, teacher, task, totals, segment, amp):
+def backward_example(model, teacher, task, totals, segment, amp, parallel=None, seed=None):
     """Carry clean states through TBPTT. Keep answer spans within one segment."""
     ex, blocks = task
     device = model.backbone.embed.weight.device
@@ -238,7 +238,9 @@ def backward_example(model, teacher, task, totals, segment, amp):
     stream = Stream()
     teacher_cache = None
     sums = Counter()
-    start = idx = 0
+    start = idx = number = 0
+    pending = None
+    width = parallel.size if parallel else 1
     while start < len(ex.ids):
         if start and ex.answers:
             starts[start] = [(s.cpu(), t.cpu()) for s, t in stream.cache[: model.backbone.tap + 1]]
@@ -250,26 +252,38 @@ def backward_example(model, teacher, task, totals, segment, amp):
                 end = p
                 break
             idx += 1
-        with torch.autocast(device.type, dtype=torch.bfloat16, enabled=amp):
-            losses, teacher_cache = segment_losses(
-                model,
-                teacher,
-                stream,
-                teacher_cache,
-                ids,
-                labels,
-                start,
-                end,
-                blocks[first:idx],
-                ex,
-                starts,
-                totals["ar"] > 0,
-            )
-            loss = sum(v * weights[k] / totals[k] for k, v in losses.items() if totals[k])
-        if torch.is_tensor(loss) and loss.requires_grad:
-            loss.backward()
-        for k, v in losses.items():
-            sums[k] += v.detach()
-        stream.detach()
+        owner = number % width
+        if parallel is None or parallel.rank == owner:
+            if seed is not None and first < idx:
+                torch.manual_seed(seed + number)
+            with torch.autocast(device.type, dtype=torch.bfloat16, enabled=amp):
+                losses, teacher_cache = segment_losses(
+                    model,
+                    teacher,
+                    stream,
+                    teacher_cache,
+                    ids,
+                    labels,
+                    start,
+                    end,
+                    blocks[first:idx],
+                    ex,
+                    starts,
+                    totals["ar"] > 0,
+                )
+                loss = sum(v * weights[k] / totals[k] for k, v in losses.items() if totals[k])
+            pending = loss
+            for k, v in losses.items():
+                sums[k] += v.detach()
+            stream.detach()
+            del losses, loss
+        if parallel is not None and end < len(ex.ids):
+            stream, teacher_cache = parallel.transfer(owner, stream, teacher_cache, device)
+        # One graph per rank at most. All ranks in the wave backpropagate concurrently.
+        if owner + 1 == width or end == len(ex.ids):
+            if torch.is_tensor(pending) and pending.requires_grad:
+                pending.backward()
+            pending = None
+        number += 1
         start = end
     return sums

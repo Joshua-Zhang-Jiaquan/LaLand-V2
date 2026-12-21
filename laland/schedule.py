@@ -31,7 +31,7 @@ def curve(spec, i, n):
     return b + 0.5 * (a - b) * (1 + math.cos(math.pi * x))
 
 
-def allocate(config, cap):
+def allocate(config, cap, variant="full"):
     t = config["training"]
     cadence = t["auxiliary_sample_stride_in_eligible_blocks"]
     for s in t["schedule"]:
@@ -54,7 +54,16 @@ def allocate(config, cap):
             check(int(linked) == linked, "Non-integral number of linked windows")
             freeze = s["freeze_backbone_steps"]
             core = curve(s["backbone_lr"], k - freeze, s["updates"] - freeze)
+            if variant == "baseline":
+                # No planner to warm up. Keep causal learning live for the entire stage.
+                freeze = 0
+                if s["id"] == "B":
+                    core = curve(dict(s["backbone_lr"], warmup_updates=0), k, s["updates"])
+
             head = curve(s["head_lr"], k, s["updates"])
+            baseline = variant == "baseline"
+            if baseline:
+                head = 0.0
             yield dict(
                 step=s["first_update"] + k - 1,
                 stage=s["id"],
@@ -66,9 +75,13 @@ def allocate(config, cap):
                 backbone_lr=f"{core:.10g}",
                 head_lr=f"{head:.10g}",
                 backbone_frozen=int(k <= freeze),
-                auxiliary_block_stride=cadence.get(s["id"], 0),
+                auxiliary_block_stride=0 if baseline else cadence.get(s["id"], 0),
                 teacher_source=(
-                    "off" if s["id"] == "A" else "same_scan" if k <= freeze else "frozen_A_to_27"
+                    "off"
+                    if baseline or s["id"] == "A"
+                    else "same_scan"
+                    if k <= freeze
+                    else "frozen_A_to_27"
                 ),
             )
 
