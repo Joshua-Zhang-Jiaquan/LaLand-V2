@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+from copy import deepcopy
 from pathlib import Path
 
 import torch
@@ -13,7 +14,7 @@ from .evaluate import finite
 from .model import LaLand, Stream
 from .objective import backward_example, plan
 from .packing import Example, Sampler, unique_evidence
-from .release import check_data, identity, validate_packing
+from .release import check_data, fallback_caps, identity, validate_packing
 from .schedule import allocate
 from .train import optimizer_for, preflight
 
@@ -108,33 +109,55 @@ def mixed_smoke(corpus, size, device):
     return dict(size=size, grad_norm=float(norm), sources=sources)
 
 
+def replay_packing(corpus, config, cap):
+    """Share the exact sampler prefix up to the first differing stage of each cap."""
+    training = config["training"]
+    sampler = Sampler(corpus, training)
+    alternatives = fallback_caps(cap)
+    snapshots = {}
+
+    def summary(current, limit):
+        return dict(
+            complete=True,
+            identity=identity(corpus, limit),
+            inputs=current.used,
+            labels=current.labels,
+            linked=current.linked,
+            linked_shortfalls=current.shortfalls(),
+        )
+
+    for row in allocate(config, cap):
+        if alternatives and row["local_step"] == 1 and row["stage"] in ("D", "E"):
+            snapshots[row["stage"]] = (row["step"], sampler.state())
+        sampler.batch(row)
+    report = summary(sampler, cap)
+    report["fallbacks"] = {}
+    for limit in alternatives:
+        # The 524288 schedule changes only E. The other two first differ in D.
+        first, state = snapshots["E" if limit == 524288 else "D"]
+        branch = Sampler(corpus, training, deepcopy(state))
+        for row in allocate(config, limit):
+            if row["step"] >= first:
+                branch.batch(row)
+        report["fallbacks"][str(limit)] = summary(branch, limit)
+    return report
+
+
 def packing_audit(corpus, cap=1048576, complete=False):
     """Replay the whole schedule or independently sample one maximal batch per stage."""
     c = recipe()
     training = c["training"]
-    sampler = Sampler(corpus, training)
     if complete:
         preflight(dict(c, sanity=False), corpus, corpus.root, cap)
         check_data(corpus.manifest)
+        return replay_packing(corpus, c, cap)
     selected = {}
     for row in allocate(c, cap):
         stage = row["stage"]
-        if not complete:
-            # An isolated batch cannot be used for a stage-end reconciliation.
-            if stage in selected and selected[stage]["context"] >= row["context"]:
-                continue
-            selected[stage] = row
-        else:
-            sampler.batch(row)
-    if complete:
-        return dict(
-            complete=True,
-            identity=identity(corpus, cap),
-            inputs=sampler.used,
-            labels=sampler.labels,
-            linked=sampler.linked,
-            linked_shortfalls=sampler.shortfalls(),
-        )
+        # An isolated batch cannot be used for a stage-end reconciliation.
+        if stage in selected and selected[stage]["context"] >= row["context"]:
+            continue
+        selected[stage] = row
     result = {}
     for stage, row in selected.items():
         # The same underlying train split can be used across independent packing probes.

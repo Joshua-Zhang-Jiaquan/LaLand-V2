@@ -2,13 +2,19 @@
 
 import argparse
 import json
-import math
+import os
 from pathlib import Path
+
+import torch
+import torch.distributed as dist
 
 from .config import recipe
 from .curation import POLICY_VERSION
 from .data import MIX, REVISION, Corpus, checksum, digest
+from .model import VARIANTS
 from .prepare import BPE_BYTES, check_inspection
+from .probe import live_target, require_probe
+from .probe import validate_probe as validate_probe
 from .schedule import allocate
 
 
@@ -37,6 +43,8 @@ def check_data(manifest):
 def identity(corpus, cap):
     root = Path(__file__).parent
     files = (
+        "audit.py",
+        "prepare.py",
         "data.py",
         "curation.py",
         "dependencies.py",
@@ -51,7 +59,25 @@ def identity(corpus, cap):
     )
 
 
+def fallback_caps(cap):
+    """D can fall back to 64K. E can replace 1M windows with 128K."""
+    if cap not in (65536, 131072, 524288, 1048576):
+        raise ValueError("Unrecognized packing cap")
+    if cap == 1048576:
+        return (65536, 131072, 524288)
+    return (65536,) if cap > 65536 else ()
+
+
 def validate_packing(report, expected):
+    validate_schedule(report, expected)
+    for cap in fallback_caps(expected["cap"]):
+        fallback = report.get("fallbacks", {}).get(str(cap))
+        if not fallback:
+            raise ValueError(f"Missing packing proof for fallback cap {cap}")
+        validate_schedule(fallback, dict(expected, cap=cap))
+
+
+def validate_schedule(report, expected):
     if report.get("complete") is not True or report.get("identity") != expected:
         raise ValueError("Full packing report does not match this corpus, cap or sampler")
     c = recipe()
@@ -69,78 +95,94 @@ def validate_packing(report, expected):
 
 def require_packing(corpus, cap, path=None):
     check_data(corpus.manifest)
-    path = path or corpus.root / f"packing-{cap}.json"
+    if path is None:
+        path = corpus.root / f"packing-{cap}.json"
+        if not path.is_file():
+            path = corpus.root / "packing-1048576.json"
     if not path.is_file():
-        raise ValueError(f"Missing {path}. Run laland.audit --pack-all for this cap first.")
-    validate_packing(json.loads(path.read_text()), identity(corpus, cap))
+        raise ValueError(f"Missing {path}. Run laland.audit --pack-all first.")
+    report = json.loads(path.read_text())
+    primary = report["identity"]["cap"]
+    if cap != primary and cap not in fallback_caps(primary):
+        raise ValueError(f"No packing evidence for cap {cap} in {path}")
+    validate_packing(report, identity(corpus, primary))
 
 
-def validate_probe(rows, manifest, workers, size, variant):
-    if len(rows) < 4 or [r["step"] for r in rows[:4]] != [1, 2, 3, 4]:
-        raise ValueError("Run a fresh hardware probe including a restart")
-    rows = rows[:4]
-    if len({r["run_id"] for r in rows}) != 1 or rows[1].get("resumed_from") != 1:
-        raise ValueError("Probe must restart from the foundation checkpoint")
-    for r in rows:
-        if not (
-            r["device"] == "cuda"
-            and r["bf16"]
-            and r["world"] == workers
-            and r["manifest"] == manifest
-            and r["size"] == size
-            and r["variant"] == variant
-            and r["segment"] == 16384
-            and r["peak_bytes"]
-            and r["peak_bytes"] > 0
-        ):
-            raise ValueError(
-                "Probe must use CUDA BF16 on the intended world size, corpus and model"
-            )
-        if (
-            not r["loss"]
-            or not all(
-                math.isfinite(v) for v in (*r["loss"].values(), r["grad_norm"], r["seconds"])
-            )
-            or r["grad_norm"] <= 0
-            or r["cholesky_failures"]
-            or r["positions_per_second"] <= 0
-        ):
-            raise ValueError("Inactive or unstable hardware probe")
-    linked = rows[-1]
-    if linked["context"] != 65536 or not linked["linked_streams"]:
-        raise ValueError("Missing representative linked update")
-    if variant not in ("baseline", "no_history") and not (
-        linked["replayed_pages"] and linked["counts"].get("router") and linked["replay_positions"]
-    ):
-        raise ValueError("Hardware probe did not exercise remote writer replay")
+def check_target(directory, manifest, size, variant, target):
+    # Read the large checkpoint once. No rank may proceed before verification.
+    error = [None]
+    if not dist.is_initialized() or dist.get_rank() == 0:
+        try:
+            require_probe(directory, manifest, size, variant, target)
+        except (OSError, KeyError, ValueError, RuntimeError, TypeError) as exc:
+            error[0] = str(exc)
+    if dist.is_initialized():
+        dist.broadcast_object_list(error, src=0)
+    if error[0] is not None:
+        raise ValueError(f"Probe verification failed. {error[0]}")
 
 
 def main():
     from .train import preflight
 
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--data", required=True, type=Path)
-    cli.add_argument("--probe", required=True, type=Path, help="hardware probe output directory")
+    cli.add_argument(
+        "--hardware-only",
+        action="store_true",
+        help="exercise BF16 and worker communication without data or training",
+    )
+    cli.add_argument("--data", type=Path)
+    cli.add_argument("--probe", type=Path, help="hardware probe output directory")
     cli.add_argument("--packing-report", type=Path)
-    cli.add_argument("--workers", type=int, required=True)
     cli.add_argument("--cap", type=int, choices=[65536, 131072, 524288, 1048576], default=1048576)
     cli.add_argument("--size", choices=["pilot", "1b"], default="1b")
-    cli.add_argument("--variant", default="full")
+    cli.add_argument("--variant", choices=VARIANTS, default="full")
+    cli.add_argument("--data-parallel-only", action="store_true")
     args = cli.parse_args()
-    corpus = Corpus(args.data, verify=True)
-    preflight(dict(recipe(args.size), sanity=False), corpus, args.data, args.cap)
-    require_packing(corpus, args.cap, args.packing_report)
-    rows = [json.loads(r) for r in (args.probe / "train.jsonl").read_text().splitlines()]
-    validate_probe(
-        rows, checksum(args.data / "manifest.json"), args.workers, args.size, args.variant
-    )
-    print(
-        "Verified data, packing and hardware probe for",
-        args.size,
-        args.variant,
-        args.workers,
-        "workers",
-    )
+    world = int(os.environ.get("WORLD_SIZE", "1"))
+    rank = int(os.environ.get("RANK", "0"))
+    if not args.hardware_only:
+        if not args.data or not args.probe:
+            cli.error("The release check requires --data and --probe")
+        corpus = Corpus(args.data, verify=rank == 0)
+        preflight(dict(recipe(args.size), sanity=False), corpus, args.data, args.cap)
+        require_packing(corpus, args.cap, args.packing_report)
+    if not torch.cuda.is_available():
+        raise ValueError("Run hardware checks on the intended CUDA devices")
+    device = torch.device("cuda", int(os.environ.get("LOCAL_RANK", "0")))
+    torch.cuda.set_device(device)
+    if world > 1:
+        dist.init_process_group("nccl")
+    try:
+        target = live_target(device, args.data_parallel_only)
+        if args.hardware_only:
+            x = torch.ones((128, 128), device=device, dtype=torch.bfloat16)
+            product = x @ x
+            if world > 1:
+                dist.all_reduce(product)
+            if not torch.all(product == 128 * world):
+                raise ValueError("BF16 device or collective check failed")
+            if rank == 0:
+                print(json.dumps(dict(hardware_only=True, target=target), indent=2))
+            return
+        check_target(
+            args.probe,
+            checksum(args.data / "manifest.json"),
+            args.size,
+            args.variant,
+            target,
+        )
+        if rank == 0:
+            print(
+                "Verified data, packing and hardware probe for",
+                args.size,
+                args.variant,
+                world,
+                "workers",
+            )
+    finally:
+        if world > 1:
+            dist.destroy_process_group()
 
 
 if __name__ == "__main__":

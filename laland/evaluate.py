@@ -110,44 +110,35 @@ def diagnostics(model, corpus, split, steps, path):
     return result
 
 
-def aligned_matches(data, tokens):
-    """Return up to two matching uint16 offsets, ignoring unaligned byte matches."""
+def aligned_matches(data, tokens, limit=2):
+    """Return up to limit matching uint16 offsets, ignoring unaligned byte matches."""
     needle = array("H", tokens).tobytes()
     start = 0
     hits = []
     while (i := data.find(needle, start)) != -1:
         if i % 2 == 0:
             hits.append(i // 2)
-            if len(hits) == 2:
+            if len(hits) == limit:
                 break
         start = i + 1
     return hits
 
 
-def matched_trial(corpus, src, split, length, keys, trial, depth, rng):
-    """Construct matched original, replacement and deletion trials from held-out text."""
+def trial_candidates(corpus, src, split, n, keys, trial, rng):
+    """Draw distinct held-out documents and screen distractors for answer leakage."""
     count = corpus.manifest["profile"][src + "." + split]["records"]
     if count <= keys:
         raise ValueError("More held-out documents needed for retrieval")
-    n = length - (10 * keys + 1)
-    if n < 128 * keys:
-        raise ValueError("Context too short for requested key count")
-    offsets = [int((j + depth) * (n - 128) / keys) // 128 * 128 + 8 for j in range(keys)]
-    if len(set(offsets)) != keys:
-        raise ValueError("Increase context to avoid overlapping evidence")
     for attempt in range(64):
         start = trial + attempt
         docs = [corpus.get(src, split, (start + j) % count)["ids"][1:-1] for j in range(keys)]
         if min(map(len, docs)) < 16:
             continue
         facts = []
-        query = []
         for doc in docs:
             pos = rng.randint(0, len(doc) - 16)
             fact = doc[pos : pos + 16]
             facts.append(fact)
-            query.extend([MARK["query"], *fact[:8], MARK["gap"]])
-        query.append(MARK["answer"])
         spans = [f[j : j + 4] for j in (8, 12) for f in facts]
         if len({tuple(a) for a in spans}) != len(spans):
             continue
@@ -161,7 +152,24 @@ def matched_trial(corpus, src, split, length, keys, trial, depth, rng):
                 break
         if not filler:
             continue
-        background = (filler * math.ceil(n / len(filler)))[:n] + query
+        yield facts, spans, (filler * math.ceil(n / len(filler)))[:n]
+    raise ValueError(f"No unique matched retrieval examples in {src}.{split}")
+
+
+def matched_trial(corpus, src, split, length, keys, trial, depth, rng):
+    """Construct matched original, replacement and deletion trials from held-out text."""
+    n = length - (10 * keys + 1)
+    if n < 128 * keys:
+        raise ValueError("Context too short for requested key count")
+    offsets = [int((j + depth) * (n - 128) / keys) // 128 * 128 + 8 for j in range(keys)]
+    if len(set(offsets)) != keys:
+        raise ValueError("Increase context to avoid overlapping evidence")
+    for facts, spans, body in trial_candidates(corpus, src, split, n, keys, trial, rng):
+        query = []
+        for fact in facts:
+            query.extend([MARK["query"], *fact[:8], MARK["gap"]])
+        query.append(MARK["answer"])
+        background = body + query
         clean, changed = background.copy(), background.copy()
         for pos, fact in zip(offsets, facts):
             clean[pos - 8 : pos + 4] = fact[:12]
@@ -185,7 +193,104 @@ def matched_trial(corpus, src, split, length, keys, trial, depth, rng):
                 sum(spans[:keys], []),
                 sum(spans[keys:], []),
             )
-    raise ValueError(f"No unique matched retrieval examples in {src}.{split}")
+
+
+def order_trial(corpus, src, split, length, trial, depth, rng):
+    """Two displayed versions of an opaque key and one unchanged, unrelated fact."""
+    n = length - 10  # latest marker, eight key tokens and answer marker
+    if n < 3 * 128:
+        raise ValueError("Order controls require three separate evidence pages")
+    offsets = [int((j + depth) * (n // 128) / 3) * 128 + 9 for j in range(3)]
+    for facts, spans, body in trial_candidates(corpus, src, split, n, 2, trial, rng):
+        key, unrelated = (f[:8] for f in facts)
+        first, fixed, last = spans[:3]
+        queries = [[MARK["latest"], *k, MARK["answer"]] for k in (key, unrelated)]
+        for pos, k, v in zip(offsets, (key, unrelated, key), (first, fixed, last)):
+            body[pos - 9 : pos + 5] = [MARK["passage"], *k, *v, MARK["eos"]]
+        reverse = body.copy()
+        a, b, c = offsets
+        reverse[a : a + 4], reverse[c : c + 4] = last, first
+        # Only value slots move. Reject ambiguous keys and cross-boundary answer leaks.
+        valid = True
+        for context, expected in ((body, (a, b, c)), (reverse, (c, b, a))):
+            buf = array("H", context).tobytes()
+            if aligned_matches(buf, unrelated) != [b - 8] or aligned_matches(buf, key, limit=3) != [
+                a - 8,
+                c - 8,
+            ]:
+                valid = False
+                break
+            for query in queries:
+                data = buf + array("H", query).tobytes()
+                if any(
+                    aligned_matches(data, value) != [pos] for value, pos in zip(spans[:3], expected)
+                ):
+                    valid = False
+                    break
+        if valid:
+            return (body, reverse), queries, (last, first), fixed, offsets
+
+
+def score_order(predictions, latest, fixed):
+    """Same wrong answers in both orders never earn the paired control point."""
+    (forward, unrelated), (backward, other) = predictions
+    update = (forward, backward) == latest
+    control = unrelated == other == fixed
+    return dict(
+        forward_exact=int(forward == latest[0]),
+        reverse_exact=int(backward == latest[1]),
+        changed=int(forward != backward),
+        both_latest_exact=int(update),
+        unrelated_stable=int(unrelated == other),
+        both_unrelated_exact=int(control),
+        joint_exact=int(update and control),
+    )
+
+
+def order_controls(model, corpus, split, length, trials, steps, seed):
+    rng = random.Random(seed)
+    records = []
+    for trial in range(trials):
+        src = ("en_cc", "zh_cc")[(trial // 10 + trial) % 2]
+        depth = (trial % 10 + 0.5) / 10
+        contexts, queries, latest, fixed, offsets = order_trial(
+            corpus, src, split, length, trial, depth, rng
+        )
+        predictions = []
+        for body in contexts:
+            base = model.prefill(ids(model, body))
+            if not finite(base):
+                raise FloatingPointError("Nonfinite order-control state")
+            pair = []
+            for j, query in enumerate(queries):
+                branch = Stream(base.cache, base.last, copy(base.history))
+                model.prefill(ids(model, query), branch)
+                # Match the diffusion noise across the two display orders.
+                torch.manual_seed(seed + 2 * trial + j)
+                generated = model.generate(branch, 4, steps)
+                if not finite(branch):
+                    raise FloatingPointError("Nonfinite order-control prediction")
+                pair.append(generated[0].tolist())
+            predictions.append(pair)
+        scores = score_order(predictions, latest, fixed)
+        records.append(dict(source=src, depth=depth, offsets=offsets, **scores))
+
+    def aggregate(items):
+        return {
+            k: mean(r[k] for r in items)
+            for k in items[0]
+            if k not in ("source", "depth", "offsets")
+        }
+
+    return dict(
+        length=length,
+        **aggregate(records),
+        by_source={
+            src: aggregate([r for r in records if r["source"] == src])
+            for src in sorted({r["source"] for r in records})
+        },
+        trials=records,
+    )
 
 
 def retrieve(model, corpus, split, length, keys, trials, steps, seed):
@@ -381,6 +486,9 @@ def evaluate(args):
         if args.length:
             report["retrieval"] = retrieve(
                 m, corpus, args.split, args.length, args.keys, args.trials, args.steps, args.seed
+            )
+            report["order_controls"] = order_controls(
+                m, corpus, args.split, args.length, args.trials, args.steps, args.seed
             )
         if args.million_dry_run:
             s = m.prefill(ids(m, (prompt * (1048576 // len(prompt) + 1))[:1048576]))

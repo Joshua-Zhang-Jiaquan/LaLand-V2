@@ -32,7 +32,7 @@ INSPECT = 10000
 
 
 def requirements(training, reserve):
-    """Independent targets for cumulative intact QA demand and overall train supply."""
+    """One frozen store for the planned schedule and every context fallback."""
     targets = {
         s: {"all": math.ceil(q * (1 + reserve))}
         for s, q in training["data"]["quota_tokens"].items()
@@ -40,10 +40,14 @@ def requirements(training, reserve):
     cumulative = Counter()
     for part in training["schedule"]:
         cumulative.update(part["quota_tokens"])
-        length = str(max(map(int, part["updates_by_sequence_length"])))
+        length = max(map(int, part["updates_by_sequence_length"]))
         for src, n in cumulative.items():
             if n and src.startswith("qa_"):
-                targets[src][length] = math.ceil(n * (1 + reserve))
+                # The 64K fallback must finish D and E with the same tokenizer
+                # and corpus as A-C. Longer records cannot pay this debt.
+                needed = math.ceil(n * (1 + reserve))
+                targets[src][str(length)] = needed
+                targets[src][str(min(length, 65536))] = needed
     return targets
 
 
@@ -158,8 +162,10 @@ def prepare(local, out, exclude, reserve=0.1):
     c = recipe()
     training = c["training"]
     seed = training["seed"]
+    targets = requirements(training, reserve)
     identity = dict(
         revision=REVISION,
+        targets=targets,
         policy=POLICY_VERSION,
         recipe=digest(json.dumps(c, sort_keys=True)),
         exclusion_digest=digest(json.dumps(exclusions)),
@@ -176,7 +182,7 @@ def prepare(local, out, exclude, reserve=0.1):
             )
         )
     db = sqlite3.connect(work / "raw.sqlite", check_same_thread=False)
-    progress = Progress(db, identity, requirements(training, reserve))
+    progress = Progress(db, identity, targets)
     schema_path = work / "inspection.json"
     if schema_path.exists():
         cached = json.loads(schema_path.read_text())

@@ -20,7 +20,9 @@ from .model import VARIANTS, LaLand
 from .objective import backward_example, calibrate, plan
 from .packing import Sampler
 from .parallel import Distribution
-from .release import require_packing
+from .prepare import requirements
+from .probe import live_target
+from .release import check_target, require_packing
 from .schedule import allocate, scan_inventory, table, verify
 from .telemetry import Metrics
 
@@ -113,18 +115,18 @@ def preflight(c, corpus, path, cap=1048576):
     if not corpus.manifest["fixture"]:
         if not c["sanity"]:
             scan_inventory(path / "inventory.csv", t)
-            cumulative = Counter()
-            for stage in t["schedule"]:
-                cumulative.update(stage["quota_tokens"])
-                length = min(cap, max(map(int, stage["updates_by_sequence_length"])))
-                for src, n in cumulative.items():
-                    if n and src.startswith("qa_"):
-                        profile = corpus.manifest["profile"].get(f"{src}.train", {})
-                        above = profile.get("mass_above", {}).get(str(length))
-                        if above is None or profile["tokens"] - above < n:
-                            raise ValueError(
-                                f"Insufficient intact {src} responses through stage {stage['id']} at context {length}"
-                            )
+            # Check the shortest fallback even before the first full-context run.
+            for src, targets in requirements(t, 0).items():
+                profile = corpus.manifest["profile"].get(f"{src}.train", {})
+                for length, n in targets.items():
+                    if length == "all":
+                        continue
+                    above = profile.get("mass_above", {}).get(length)
+                    if above is None or profile["tokens"] - above < n:
+                        raise ValueError(
+                            f"Insufficient intact {src} responses at context {length}. "
+                            f"Need {n} positions including fallback demand. Rebuild before training."
+                        )
             for src in ("en_cc", "zh_cc"):
                 for split in ("val", "test"):
                     if corpus.manifest["profile"].get(f"{src}.{split}", {}).get("records", 0) < 20:
@@ -146,8 +148,6 @@ def train(args):
             raise ValueError("This training configuration needs CUDA BF16 support")
     else:
         torch.set_num_threads(args.threads)
-    if world > 1:
-        dist.init_process_group("nccl" if device.type == "cuda" else "gloo")
     c = recipe(args.size)
     tiny = args.size == "tiny"
     profile = getattr(args, "profile", False)
@@ -158,7 +158,7 @@ def train(args):
     else:
         verify(c)
     t = c["training"]
-    corpus = Corpus(args.data, verify=args.verify_data)
+    corpus = Corpus(args.data, verify=rank == 0 and (args.verify_data or not short))
     if corpus.manifest["vocab"] != c["backbone"]["vocab"] or corpus.manifest["fixture"] != (
         tiny and not sanity
     ):
@@ -175,6 +175,13 @@ def train(args):
     reference_sha256 = None
     current = args.resume
     fingerprint = checksum(args.data / "manifest.json")
+    if world > 1:
+        dist.init_process_group("nccl" if device.type == "cuda" else "gloo")
+    target = None
+    if not short or (profile and device.type == "cuda"):
+        target = live_target(device, getattr(args, "data_parallel_only", False))
+        if not short:
+            check_target(getattr(args, "probe", None), fingerprint, args.size, args.variant, target)
     t["data"]["revision"] = corpus.manifest["revision"]
     t["data"]["tokenizer"]["sha256"] = corpus.manifest["sha256"]["tokenizer.json"]
     out = args.out
@@ -190,6 +197,8 @@ def train(args):
         ck = torch.load(args.resume, map_location="cpu", weights_only=True)
         if (ck["manifest"], ck["variant"], ck["config"]) != (fingerprint, args.variant, c):
             raise ValueError("Snapshot model, variant or corpus mismatch")
+        if profile and ck.get("probe_target") != target:
+            raise ValueError("Probe restart must use the original code and worker layout")
         start = ck["step"]
         run_id = ck["run_id"]
         reference_sha256 = ck["reference_sha256"]
@@ -335,9 +344,6 @@ def train(args):
                 record.update(
                     inputs_by_source=sampler.used[stage], labels_by_source=sampler.labels[stage]
                 )
-            print(json.dumps(record), flush=True)
-            with (out / "train.jsonl").open("a") as f:
-                f.write(json.dumps(record) + "\n")
             # Provenance and evidence sidecar. No gold offsets enter forward().
             ledger = out / "ledger"
             ledger.mkdir(exist_ok=True)
@@ -374,12 +380,21 @@ def train(args):
                         world=world,
                         run_id=run_id,
                         reference_sha256=reference_sha256,
+                        probe_target=target if profile else None,
                     ),
                     final,
                     keep,
                 )
                 if final and stage == "B" and not short:
                     reference_sha256 = checksum(current)
+            if profile:
+                record["probe_target"] = target
+                if step == 4:
+                    record["snapshot_sha256"] = checksum(current)
+            # Publish the probe row only after snapshot and registry publication.
+            print(json.dumps(record), flush=True)
+            with (out / "train.jsonl").open("a") as f:
+                f.write(json.dumps(record) + "\n")
         if world > 1:
             dist.barrier()
     if world > 1:
@@ -410,6 +425,7 @@ def main():
     cli.add_argument(
         "--packing-report", type=Path, help="complete packing proof for the selected production cap"
     )
+    cli.add_argument("--probe", type=Path, help="completed CUDA restart probe for production")
     cli.add_argument("--resume", type=Path)
     cli.add_argument("--cap", type=int, choices=[65536, 131072, 524288, 1048576], default=1048576)
     cli.add_argument("--bf16", action="store_true")

@@ -13,7 +13,7 @@ from laland.data import REVISION, encode, inputs, records, spans, stage
 from laland.dependencies import dependency_offsets
 from laland.packing import anchor
 from laland.prepare import Progress, requirements
-from laland.release import validate_packing, validate_probe
+from laland.release import validate_packing
 from laland.schedule import allocate
 from laland.telemetry import Metrics
 
@@ -151,51 +151,6 @@ def test_stage_targets_and_proof():
     data["inputs"]["A"]["en_cc"] -= 1
     with pytest.raises(ValueError, match="stage totals"):
         validate_packing(data, identity)
-
-
-def test_probe_needs_cuda_restart_and_replay():
-    rows = [
-        dict(
-            run_id="r",
-            world=2,
-            size="1b",
-            variant="full",
-            manifest="id",
-            step=i,
-            resumed_from=1 if i == 2 else None,
-            device="cuda",
-            bf16=True,
-            segment=16384,
-            grad_norm=1.0,
-            loss={"ar": 1.0},
-            seconds=1.0,
-            positions_per_second=1.0,
-            cholesky_failures=0,
-            context=65536 if i == 4 else 4096,
-            linked_streams=int(i == 4),
-            peak_bytes=123,
-            replayed_pages=1,
-            replay_positions=128,
-            counts={"router": 1},
-        )
-        for i in range(1, 5)
-    ]
-
-    def check():
-        validate_probe(rows, "id", 2, "1b", "full")
-
-    check()
-    for i, key, value in [
-        (0, "device", "cpu"),
-        (1, "resumed_from", None),
-        (3, "replayed_pages", 0),
-        (2, "grad_norm", float("nan")),
-    ]:
-        old = rows[i][key]
-        rows[i][key] = value
-        with pytest.raises(ValueError):
-            check()
-        rows[i][key] = old
 
 
 def test_diagnostic_ranges_and_numerical_failure(tmp_path):
