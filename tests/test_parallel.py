@@ -56,3 +56,62 @@ def worker(rank, init):
 @pytest.mark.skipif(not dist.is_gloo_available(), reason="requires Gloo")
 def test_segment_parallel(tmp_path):
     mp.spawn(worker, args=((tmp_path / "group").as_uri(),), nprocs=2)
+
+
+def launch_worker(rank, init, root):
+    """Real Gloo collectives. No model, probe run or optimizer is needed."""
+    from types import SimpleNamespace
+    from unittest.mock import patch
+
+    from laland.release import check_launch, check_target
+
+    if sys.platform == "darwin":
+        os.environ.setdefault("GLOO_SOCKET_IFNAME", "lo0")
+    dist.init_process_group("gloo", init_method=init, rank=rank, world_size=2)
+    try:
+        common = dict(
+            size="1b", variant="full", cap=1048576, until=45000, resume=root / "a", out=root
+        )
+        check_launch(SimpleNamespace(**common), "train", "manifest")
+        for field, different in [
+            ("size", "pilot"),
+            ("variant", "baseline"),
+            ("cap", 65536),
+            ("until", 20),
+            ("out", root / "other"),
+            ("resume", root / "b"),
+            ("resume", None),
+            ("resume", root / "missing"),
+            ("data_parallel_only", True),
+        ]:
+            args = SimpleNamespace(**common)
+            if rank:
+                setattr(args, field, different)
+            with pytest.raises(ValueError, match="rank 1 differs"):
+                check_launch(args, "train", "manifest")
+        with pytest.raises(ValueError, match="phase"):
+            check_launch(SimpleNamespace(**common), "probe" if rank else "train", "manifest")
+        with patch("laland.release.require_probe") as validate:
+            for field in ("manifest", "size", "variant", "target", "directory"):
+                info = dict(
+                    manifest="manifest", size="1b", variant="full", target={}, directory=root
+                )
+                if rank:
+                    info[field] = "other"
+                with pytest.raises(ValueError, match="Distributed launch mismatch"):
+                    check_target(**info)
+            validate.assert_not_called()
+            check_target(root, "manifest", "1b", "full", {})
+            assert validate.call_count == int(rank == 0)
+            validate.side_effect = ValueError("invalid evidence")
+            with pytest.raises(ValueError, match="invalid evidence"):
+                check_target(root, "manifest", "1b", "full", {})
+    finally:
+        dist.destroy_process_group()
+
+
+@pytest.mark.skipif(not dist.is_gloo_available(), reason="requires Gloo")
+def test_launch_agreement(tmp_path):
+    (tmp_path / "a").write_bytes(b"first checkpoint")
+    (tmp_path / "b").write_bytes(b"other checkpoint")
+    mp.spawn(launch_worker, args=((tmp_path / "launch").as_uri(), tmp_path), nprocs=2)

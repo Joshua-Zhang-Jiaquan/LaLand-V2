@@ -226,6 +226,7 @@ def test_order_pair_keeps_distractors_and_scores_both_queries():
 def test_packing_replays_only_changed_suffixes(tmp_path, monkeypatch):
     """Exercise the full planner with a counting sampler, without a 30B corpus."""
     from laland import audit
+    from laland.packing import next_task
     from laland.release import identity, validate_packing
 
     corpus = SimpleNamespace(root=tmp_path)
@@ -236,7 +237,7 @@ def test_packing_replays_only_changed_suffixes(tmp_path, monkeypatch):
         def __init__(self, corpus, training, state=None):
             self.used = {s["id"]: s["quota_tokens"] for s in training["schedule"]}
             self.labels = {}
-            self.linked = {"total": 0}
+            self.linked = {}
             self.next = 1
             self.prefix = []
             if state:
@@ -249,7 +250,9 @@ def test_packing_replays_only_changed_suffixes(tmp_path, monkeypatch):
             visited.append(row["stage"])
             assert row["step"] == self.next
             self.next += 1
-            self.linked["total"] += row["context"] * row["linked_streams"]
+            for _ in range(row["linked_streams"]):
+                task = next_task(self.linked, row["context"])
+                self.linked[task] = self.linked.get(task, 0) + row["context"]
             if row["local_step"] == 1:
                 self.prefix.append(row["stage"])
 
@@ -262,7 +265,7 @@ def test_packing_replays_only_changed_suffixes(tmp_path, monkeypatch):
     assert len(visited) == 45805 + 2 * 805 + 305
     expected = identity(corpus, 1048576)
     validate_packing(report, expected)
-    report["fallbacks"]["65536"]["linked"]["total"] -= 1
+    report["fallbacks"]["65536"]["linked"]["span"] -= 1
     with pytest.raises(ValueError, match="linked"):
         validate_packing(report, expected)
     del report["fallbacks"]["65536"]

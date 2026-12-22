@@ -13,8 +13,7 @@ from laland.data import REVISION, encode, inputs, records, spans, stage
 from laland.dependencies import dependency_offsets
 from laland.packing import anchor
 from laland.prepare import Progress, requirements
-from laland.release import validate_packing
-from laland.schedule import allocate
+from laland.release import requested_positions, validate_packing
 from laland.telemetry import Metrics
 
 
@@ -138,13 +137,22 @@ def test_stage_targets_and_proof():
     assert targets[src]["all"] >= 1.1 * t["data"]["quota_tokens"][src]
     assert targets["qa_megascience_longcot"].get("4096", 0) == 0
     identity = dict(manifest="id", cap=65536)
-    linked = sum(r["linked_streams"] * r["context"] for r in allocate(recipe(), 65536))
+    linked = requested_positions(65536)
     data = dict(
         identity=identity,
         complete=True,
         inputs={s["id"]: s["quota_tokens"] for s in t["schedule"]},
-        linked={"span": linked},
+        linked=dict(linked),
+        linked_shortfalls={},
     )
+    validate_packing(data, identity)
+    with pytest.raises(ValueError, match="No examples"):
+        validate_packing(dict(data, linked={"span": sum(linked.values())}), identity)
+    data["linked"]["update"] -= 16384
+    data["linked"]["span"] += 16384
+    with pytest.raises(ValueError, match="Unreconciled"):
+        validate_packing(data, identity)
+    data["linked_shortfalls"] = {"update": 16384}
     validate_packing(data, identity)
     with pytest.raises(ValueError, match="match"):
         validate_packing(data, dict(identity, cap=1048576))
@@ -207,3 +215,91 @@ def test_prepare_with_frozen_codec(tmp_path, monkeypatch):
         assert corpus.get(src, "train", 0)["ref"].startswith(src + "/")
     with pytest.raises(FileExistsError):
         prep.prepare(local, out, excluded)
+
+
+def test_worked_solution_requires_premise_and_exact_final():
+    premise = "A crate has 8 rows with 12 items per row. Workers remove 17 items."
+    query = "How many items remain?"
+    source = r"8 \times 12 = 96. Then 96 - 17 = 79. The answer is \boxed{79}."
+    offsets = dependency_offsets(premise, query, source)
+    assert offsets == [premise.index(str(i)) for i in (8, 12, 17)]
+    for invalid in (
+        source.replace("96 - 17", "96 - 15"),
+        source.replace("96.", "98."),
+        source.replace("{79}", "{80}"),
+        "96 - 17 = 79 #### 79",
+    ):
+        assert not dependency_offsets(premise, query, invalid)
+    assert not dependency_offsets(premise, "What is 96 minus 17?", source)
+    assert not dependency_offsets("Sales were 8.5 and 12 units.", query, "8+12=20 #### 20")
+    assert dependency_offsets(
+        "仓库有36件商品，分给9个商店。", "每个商店分到多少件？", "36÷9=4 #### 4"
+    )
+
+
+def test_value_pair_uses_only_the_latest_displayed_value():
+    from laland.packing import unique_evidence
+
+    tok = CharacterTokenizer()
+
+    def pair(a, b):
+        text = f"Earlier report. Lake level: {a} meters above the baseline. Later report. Lake level: {b} meters above the baseline."
+        ids, mask = encode(tok, list(spans("en_cc", dict(text=text))))
+        return anchor(
+            dict(src="en_cc", ids=ids, mask=mask, ref="report", family="1" * 64), "update", tok=tok
+        )
+
+    for a, b in (("112", "205"), ("205", "112")):
+        head, tail = pair(a, b)
+        position, evidence = next(iter(tail.answers.items()))
+        assert len(evidence) == 1
+        assert head.ids[evidence[0] : evidence[0] + 8] == tail.ids[position:]
+        assert tok.decode(tail.ids[position:]).startswith(b)
+        assert not any(head.mask) and not any(tail.mask[:position]) and all(tail.mask[position:])
+        head.extend(tail)
+        assert unique_evidence(head)
+        head, tail = pair(a, b)
+        head.ids.extend(tok.encode("Lake level: 333 meters.").ids)
+        head.extend(tail)
+        assert not unique_evidence(head)
+    assert pair("112", "112") is None
+    assert pair("112", "112.0") is None
+
+
+def test_reserved_evidence_survives_restore_and_is_never_reused():
+    from laland.packing import Sampler
+
+    src = "qa_llama_nemotron_text"
+
+    class Corpus:
+        tok = CharacterTokenizer()
+
+        def get(self, source, split, i):
+            assert source == src and split == "train"
+            if i >= 31:
+                return None
+            row = dict(question="How many colors?", answer="unknown")
+            if i == 24:
+                row = dict(
+                    question="There are 7 red balls and 6 blue balls. How many balls in total?",
+                    answer="13",
+                )
+            ids, mask = encode(self.tok, list(spans(src, row)))
+            return dict(src=src, ids=ids, mask=mask, ref=str(i), family=f"{i:064x}")
+
+    corpus = Corpus()
+    t = dict(schedule=[dict(id="B", quota_tokens={src: 10000})])
+    sampler = Sampler(corpus, t)
+    sampler.stage = "B"
+    sampler.quotas = t["schedule"][0]["quota_tokens"]
+    assert sampler.search_ahead("math", src, 16384, {"24"}) is None
+    pair = sampler.search_ahead("math", src, 16384, set())
+    assert pair[1].provenance[-1][3] == "24"
+    assert sampler.search_ahead("math", src, 16384, set()) is None
+    snapshot = sampler.state()
+    assert snapshot["claimed"] == {src: [24]}
+    for reader in (sampler, Sampler(corpus, t, snapshot)):
+        reader.context = 16384
+        pending = reader.refill(src, 40)
+        assert [d["ref"] for d in pending] == [str(i) for i in range(31) if i != 24]
+        assert not reader.state()["claimed"]

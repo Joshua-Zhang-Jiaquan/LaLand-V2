@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+from collections import Counter
 from pathlib import Path
 
 import torch
@@ -12,6 +13,7 @@ from .config import recipe
 from .curation import POLICY_VERSION
 from .data import MIX, REVISION, Corpus, checksum, digest
 from .model import VARIANTS
+from .packing import TASKS, next_task
 from .prepare import BPE_BYTES, check_inspection
 from .probe import live_target, require_probe
 from .probe import validate_probe as validate_probe
@@ -77,6 +79,16 @@ def validate_packing(report, expected):
         validate_schedule(fallback, dict(expected, cap=cap))
 
 
+def requested_positions(cap):
+    """Reconstruct demand without reading any training records."""
+    demand = Counter()
+    for row in allocate(recipe(), cap):
+        for _ in range(row["linked_streams"]):
+            length = row["context"]
+            demand[next_task(demand, length)] += length
+    return demand
+
+
 def validate_schedule(report, expected):
     if report.get("complete") is not True or report.get("identity") != expected:
         raise ValueError("Full packing report does not match this corpus, cap or sampler")
@@ -88,9 +100,20 @@ def validate_schedule(report, expected):
         for src, n in stage["quota_tokens"].items():
             if abs(n - actual.get(src, 0)) > n // 1000:
                 raise ValueError(f"Packing report violates {stage['id']} quota for {src}")
-    target = sum(r["context"] * r["linked_streams"] for r in allocate(c, expected["cap"]))
-    if sum(report["linked"].values()) != target:
+    demand = requested_positions(expected["cap"])
+    linked = report["linked"]
+    if sum(linked.values()) != sum(demand.values()):
         raise ValueError("Incomplete linked packing")
+    missing = [k for k in TASKS if not linked.get(k)]
+    if missing:
+        raise ValueError(f"No examples for linked tasks {missing} at cap {expected['cap']}")
+    # A partial shortage can transfer to span. All other transfers are invalid.
+    if set(linked) != set(TASKS) or any(
+        type(n) is not int or n <= 0 or (k != "span" and n > demand[k]) for k, n in linked.items()
+    ):
+        raise ValueError("Invalid linked task allocations")
+    if report.get("linked_shortfalls") != dict(demand - Counter(linked)):
+        raise ValueError("Unreconciled linked task shortfalls")
 
 
 def require_packing(corpus, cap, path=None):
@@ -108,7 +131,57 @@ def require_packing(corpus, cap, path=None):
     validate_packing(report, identity(corpus, primary))
 
 
+def agree(**fields):
+    """All workers see the same differences and fail before any model collective."""
+    if not dist.is_initialized():
+        return
+    gathered = [None] * dist.get_world_size()
+    dist.all_gather_object(gathered, fields)
+    leader = gathered[0]
+    differences = []
+    for rank, other in enumerate(gathered[1:], 1):
+        keys = leader.keys() ^ other.keys()
+        keys.update(k for k in leader.keys() & other.keys() if leader[k] != other[k])
+        if keys:
+            differences.append(f"rank {rank} differs from rank 0 in {', '.join(sorted(keys))}")
+    if differences:
+        raise ValueError("Distributed launch mismatch. " + ". ".join(differences))
+
+
+def check_launch(args, mode, manifest, *, bf16=True):
+    """Compare effective settings, including the bytes of each rank's resume file."""
+    if not dist.is_initialized():
+        return
+    resume = getattr(args, "resume", None)
+    try:
+        resume_sha256 = checksum(resume) if resume is not None else None
+    except OSError:
+        # Finish the collective on every worker even for a missing local mount.
+        resume_sha256 = "unreadable"
+    agree(
+        phase=mode,
+        manifest=manifest,
+        size=args.size,
+        variant=args.variant,
+        cap=args.cap,
+        until=getattr(args, "until", None),
+        resume_sha256=resume_sha256,
+        bf16=bf16,
+        data_parallel_only=getattr(args, "data_parallel_only", False),
+        output=str(getattr(args, "out", None)),
+    )
+    if resume_sha256 == "unreadable":
+        raise ValueError("Cannot read the resume checkpoint on the training workers")
+
+
 def check_target(directory, manifest, size, variant, target):
+    agree(
+        manifest=manifest,
+        size=size,
+        variant=variant,
+        probe=str(directory),
+        target=digest(json.dumps(target, sort_keys=True)),
+    )
     # Read the large checkpoint once. No rank may proceed before verification.
     error = [None]
     if not dist.is_initialized() or dist.get_rank() == 0:
@@ -144,7 +217,7 @@ def main():
     if not args.hardware_only:
         if not args.data or not args.probe:
             cli.error("The release check requires --data and --probe")
-        corpus = Corpus(args.data, verify=rank == 0)
+        corpus = Corpus(args.data, verify=int(os.environ.get("LOCAL_RANK", "0")) == 0)
         preflight(dict(recipe(args.size), sanity=False), corpus, args.data, args.cap)
         require_packing(corpus, args.cap, args.packing_report)
     if not torch.cuda.is_available():
@@ -154,6 +227,8 @@ def main():
     if world > 1:
         dist.init_process_group("nccl")
     try:
+        fingerprint = None if args.hardware_only else checksum(args.data / "manifest.json")
+        check_launch(args, "hardware" if args.hardware_only else "check", fingerprint)
         target = live_target(device, args.data_parallel_only)
         if args.hardware_only:
             x = torch.ones((128, 128), device=device, dtype=torch.bfloat16)
@@ -167,7 +242,7 @@ def main():
             return
         check_target(
             args.probe,
-            checksum(args.data / "manifest.json"),
+            fingerprint,
             args.size,
             args.variant,
             target,

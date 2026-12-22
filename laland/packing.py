@@ -5,10 +5,11 @@ from array import array
 from collections import Counter, defaultdict
 from copy import copy, deepcopy
 from dataclasses import dataclass, field
+from functools import lru_cache
 from heapq import heappop, heappush
 
 from .data import MARK, MIX
-from .dependencies import dependency_offsets
+from .dependencies import dependency_offsets, displayed_update
 
 
 @dataclass
@@ -53,6 +54,13 @@ class Example:
 TASKS = {"span": 0.4, "related": 0.25, "math": 0.20, "update": 0.15}
 
 
+def next_task(requested, length):
+    # Track demand independently of substitutions so a shortage cannot starve
+    # the other constructors. Break ties in the fixed order in TASKS.
+    total = sum(requested.values()) + length
+    return min(TASKS, key=lambda k: requested.get(k, 0) - total * TASKS[k])
+
+
 def anchor(doc, kind, peer=None, tok=None):
     """Return a continuous evidence prefix and a delayed question/answer suffix."""
     x = doc["ids"]
@@ -61,13 +69,17 @@ def anchor(doc, kind, peer=None, tok=None):
     if kind == "math":
         if not doc["src"].startswith("qa_") or MARK["answer"] not in x:
             return None
-        end = x.index(MARK["assistant"])
         if x.count(MARK["user"]) != 1 or x.count(MARK["assistant"]) != 1:
             return None
-        # Retain complete premise sentences. No arbitrary split through math or a BPE character.
+        end = x.index(MARK["assistant"])
+        # Split only at a complete sentence or an explicit final question clause.
         user = x.index(MARK["user"]) + 1
         text = tok.decode(x[user:end])
-        boundaries = list(re.finditer(r"(?:[.!?]\s+|[。！？]|\n+)", text))
+        boundaries = re.finditer(
+            r"(?:[.!?]\s+|[。！？]|\n+|[,，;；]\s*(?=how |what |求|问|请问|计算))",
+            text,
+            re.I,
+        )
         candidates = [m.end() for m in boundaries if 8 <= m.end() <= len(text) - 6]
         if not candidates:
             return None
@@ -88,7 +100,7 @@ def anchor(doc, kind, peer=None, tok=None):
             for i, (a, b) in enumerate(encoding.offsets)
             if any(a <= pos < b for pos in chars)
         ]
-        if not evidence or any(i >= split for i in evidence):
+        if len(evidence) < 2 or any(i >= split for i in evidence):
             return None
         prefix.add(doc, 0, split, True)
         tail.marker("query", doc)
@@ -104,7 +116,16 @@ def anchor(doc, kind, peer=None, tok=None):
     # two related passages. A repeated fragment invalidates the cloze.
     start = len(x) // 2
     stop = min(start + 8, len(x) - 1)
-    if kind in ("related", "update"):
+    query_start = None
+    if kind == "update" and peer is None:
+        if x[0] != MARK["doc"] or x[-1] != MARK["eos"]:
+            return None
+        found = displayed_update(tok, x)
+        if not found:
+            return None
+        query_start, start = found
+        stop = start + 8
+    elif kind in ("related", "update"):
         if peer is None or peer["family"] == doc["family"]:
             return None
         prefix.marker("passage", peer)
@@ -138,7 +159,7 @@ def anchor(doc, kind, peer=None, tok=None):
     prefix.marker("passage", doc)
     prefix.add(doc, masked=True)
     tail.marker("latest" if kind == "update" else "query", doc)
-    tail.add(doc, max(1, start - 16), start, True)
+    tail.add(doc, query_start or max(1, start - 16), start, True)
     if kind == "span":
         tail.marker("gap", doc)
         tail.add(doc, stop, min(stop + 16, len(x) - 1), True)
@@ -165,6 +186,27 @@ def unique_evidence(ex):
             offset = found + 1
         if matches != expected:
             return False
+        if ex.task == "update":
+            # A distractor can repeat the field with a third, later value.
+            # The requested key must occur exactly twice before the query
+            # and its last occurrence must lead to the supervised value.
+            marker = next(
+                (i for i in range(pos - 2, max(-1, pos - 35), -1) if ex.ids[i] == MARK["latest"]),
+                None,
+            )
+            if marker is None or marker + 2 >= pos:
+                return False
+            key = data[2 * (marker + 1) : 2 * (pos - 1)]
+            offset = 0
+            ends = []
+            while (found := data.find(key, offset, 2 * marker)) != -1:
+                if found % 2 == 0:
+                    ends.append((found + len(key)) // 2)
+                    if len(ends) > 2:
+                        return False
+                offset = found + 1
+            if len(ends) != 2 or ends[-1:] != expected:
+                return False
     return True
 
 
@@ -179,8 +221,23 @@ class Sampler:
         self.labels = defaultdict(Counter)
         self.linked = Counter()
         self.requested = Counter()
+        # Rare evidence can be claimed ahead of the ordinary cursor. Do not
+        # keep entire candidate documents or consume unsuccessful candidates.
+        self.claimed = defaultdict(set)
+
+        @lru_cache(maxsize=4096)
+        def candidate_size(src, index):
+            doc = corpus.get(src, "train", index)
+            if doc is None:
+                return None
+            kind = "math" if src.startswith("qa_") else "update"
+            pair = anchor(doc, kind, tok=corpus.tok)
+            return sum(len(e.ids) for e in pair) if pair else 0
+
+        self.candidate_size = candidate_size
         if state:
             self.cursor.update(state["cursor"])
+            self.claimed.update({k: set(v) for k, v in state.get("claimed", {}).items()})
             self.pending.update(state["pending"])
             self.deferred.update(state["deferred"])
             for key in ("used", "labels"):
@@ -189,7 +246,7 @@ class Sampler:
             self.requested.update(state.get("requested", state["linked"]))
 
     def state(self):
-        return deepcopy(
+        snapshot = deepcopy(
             {
                 key: dict(getattr(self, key))
                 for key in (
@@ -203,6 +260,9 @@ class Sampler:
                 )
             }
         )
+
+        snapshot["claimed"] = {s: sorted(indices) for s, indices in self.claimed.items() if indices}
+        return snapshot
 
     def refill(self, src, n=4, limit=None):
         q = self.pending[src]
@@ -223,6 +283,10 @@ class Sampler:
                 doc = self.corpus.get(src, "train", i)
             else:
                 i = self.cursor[src]
+                while i in self.claimed[src]:
+                    self.claimed[src].remove(i)
+                    i += 1
+                self.cursor[src] = i
                 doc = self.corpus.get(src, "train", i)
                 if doc is None:
                     break
@@ -283,77 +347,104 @@ class Sampler:
         )
         return part
 
+    def search_ahead(self, kind, src, length, excluded):
+        limit = min(self.remaining(src), length // 2)
+        start = self.cursor[src]
+        for index in range(start, start + (128 if kind == "math" else 256)):
+            if index in self.claimed[src]:
+                continue
+            size = self.candidate_size(src, index)
+            if size is None:
+                break
+            if not 0 < size <= limit:
+                continue
+            doc = self.corpus.get(src, "train", index)
+            if doc["ref"] in excluded:
+                continue
+            pair = anchor(doc, kind, tok=self.corpus.tok)
+            self.claimed[src].add(index)
+            return pair
+        return None
+
+    def from_pending(self, kind, src, length, excluded):
+        pool = self.refill(src, 12)
+        texts = (
+            [self.corpus.tok.decode(p["ids"]).lower() for p in pool]
+            if kind in ("related", "update")
+            else []
+        )
+        for i, doc in enumerate(pool):
+            if doc["ref"] in excluded:
+                continue
+            peer = None
+            if kind == "update":
+                single = anchor(doc, kind, tok=self.corpus.tok)
+                if single and sum(len(e.ids) for e in single) <= min(
+                    self.remaining(src), length // 2
+                ):
+                    pool.pop(i)
+                    return single
+            if kind in ("related", "update"):
+                words = set(re.findall(r"[a-z]{5,}|[\u4e00-\u9fff]{2,4}", texts[i]))
+                words -= {
+                    "there",
+                    "their",
+                    "which",
+                    "would",
+                    "about",
+                    "these",
+                    "other",
+                    "where",
+                    "those",
+                    "after",
+                    "could",
+                }
+                matches = []
+                for p, other in zip(pool, texts):
+                    if p is doc or p["family"] == doc["family"]:
+                        continue
+                    if kind == "update" and doc["ids"][1:5] != p["ids"][1:5]:
+                        continue
+                    score = sum(w in other for w in words)
+                    if score:
+                        matches.append((score, p))
+                pair = None
+                for _, peer in sorted(matches, key=lambda m: -m[0]):
+                    pair = anchor(doc, kind, peer, self.corpus.tok)
+                    if pair and sum(len(e.ids) for e in pair) <= min(
+                        self.remaining(src), length // 2
+                    ):
+                        break
+            else:
+                pair = anchor(doc, kind, peer, self.corpus.tok)
+            if not pair:
+                continue
+            n = sum(len(e.ids) for e in pair)
+            if n > min(self.remaining(src), length // 2):
+                continue
+            pool.pop(i)
+            if peer:
+                pool.remove(peer)
+            return pair
+        return None
+
     def support(self, length, excluded):
-        total = sum(self.linked.values()) + length
-        # Service each task's target share even when one task repeatedly falls back.
-        # Otherwise unavailable updates can starve eligible math and related pairs.
-        kinds = sorted(TASKS, key=lambda k: self.requested[k] - total * TASKS[k])
-        for kind in dict.fromkeys((kinds[0], "span")):
+        requested = next_task(self.requested, length)
+        for kind in dict.fromkeys((requested, "span")):
             for src in self.sources():
                 if kind == "math" and not src.startswith("qa_"):
                     continue
                 if kind != "math" and src not in ("en_cc", "zh_cc"):
                     continue
-                pool = self.refill(src, 12)
-                texts = (
-                    [self.corpus.tok.decode(p["ids"]).lower() for p in pool]
-                    if kind in ("related", "update")
-                    else []
-                )
-                for i, doc in enumerate(pool):
-                    if doc["ref"] in excluded:
-                        continue
-                    peer = None
-                    if kind == "math":
-                        question = self.corpus.tok.decode(
-                            doc["ids"][: doc["ids"].index(MARK["assistant"])]
-                        )
-                        if not re.search(r"[0-9=+∑∫]", question):
-                            continue
-                    if kind in ("related", "update"):
-                        words = set(re.findall(r"[a-z]{5,}|[\u4e00-\u9fff]{2,4}", texts[i]))
-                        words -= {
-                            "there",
-                            "their",
-                            "which",
-                            "would",
-                            "about",
-                            "these",
-                            "other",
-                            "where",
-                            "those",
-                            "after",
-                            "could",
-                        }
-                        matches = []
-                        for p, other in zip(pool, texts):
-                            if p is doc or p["family"] == doc["family"]:
-                                continue
-                            if kind == "update" and doc["ids"][1:5] != p["ids"][1:5]:
-                                continue
-                            score = sum(w in other for w in words)
-                            if score:
-                                matches.append((score, p))
-                        pair = None
-                        for _, peer in sorted(matches, key=lambda m: -m[0]):
-                            pair = anchor(doc, kind, peer, self.corpus.tok)
-                            if pair and sum(len(e.ids) for e in pair) <= min(
-                                self.remaining(src), length // 2
-                            ):
-                                break
-                    else:
-                        pair = anchor(doc, kind, peer, self.corpus.tok)
-                    if not pair:
-                        continue
-                    n = sum(len(e.ids) for e in pair)
-                    if n > min(self.remaining(src), length // 2):
-                        continue
-                    pool.pop(i)
-                    if peer:
-                        pool.remove(peer)
-                    for e in pair:
-                        self.charge(e)
-                    self.requested[kinds[0]] += length
+                pair = None
+                if kind in ("math", "update"):
+                    pair = self.search_ahead(kind, src, length, excluded)
+                if not pair:
+                    pair = self.from_pending(kind, src, length, excluded)
+                if pair:
+                    for ex in pair:
+                        self.charge(ex)
+                    self.requested[requested] += length
                     self.linked[kind] += length
                     return pair
         raise ValueError("No viable linked source within the remaining web/QA quotas")
@@ -372,6 +463,7 @@ class Sampler:
             trial.pending = defaultdict(list, {s: q.copy() for s, q in self.pending.items()})
             trial.deferred = defaultdict(list, {s: q.copy() for s, q in self.deferred.items()})
             trial.cursor = self.cursor.copy()
+            trial.claimed = deepcopy(self.claimed)
             trial.linked = self.linked.copy()
             trial.requested = self.requested.copy()
             trial.used = deepcopy(self.used)

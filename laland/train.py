@@ -22,7 +22,7 @@ from .packing import Sampler
 from .parallel import Distribution
 from .prepare import requirements
 from .probe import live_target
-from .release import check_target, require_packing
+from .release import check_launch, check_target, require_packing
 from .schedule import allocate, scan_inventory, table, verify
 from .telemetry import Metrics
 
@@ -158,7 +158,8 @@ def train(args):
     else:
         verify(c)
     t = c["training"]
-    corpus = Corpus(args.data, verify=rank == 0 and (args.verify_data or not short))
+    local_leader = int(os.environ.get("LOCAL_RANK", "0")) == 0
+    corpus = Corpus(args.data, verify=local_leader and (args.verify_data or not short))
     if corpus.manifest["vocab"] != c["backbone"]["vocab"] or corpus.manifest["fixture"] != (
         tiny and not sanity
     ):
@@ -175,8 +176,11 @@ def train(args):
     reference_sha256 = None
     current = args.resume
     fingerprint = checksum(args.data / "manifest.json")
+    amp = args.bf16 or device.type == "cuda"
     if world > 1:
         dist.init_process_group("nccl" if device.type == "cuda" else "gloo")
+        mode = "probe" if profile else "sanity" if sanity else "train"
+        check_launch(args, mode, fingerprint, bf16=amp)
     target = None
     if not short or (profile and device.type == "cuda"):
         target = live_target(device, getattr(args, "data_parallel_only", False))
@@ -189,7 +193,6 @@ def train(args):
     torch.manual_seed(t["seed"])
     m = LaLand(c, args.variant).to(device)
     opt = optimizer_for(m)
-    amp = args.bf16 or device.type == "cuda"
     start = 0
     teacher = None
     state = None
