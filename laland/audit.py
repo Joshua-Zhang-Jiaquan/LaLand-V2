@@ -14,7 +14,14 @@ from .evaluate import finite
 from .model import LaLand, Stream
 from .objective import backward_example, plan
 from .packing import Example, Sampler, unique_evidence
-from .release import check_data, fallback_caps, identity, validate_packing
+from .release import (
+    check_data,
+    check_linked_coverage,
+    fallback_caps,
+    identity,
+    requested_positions,
+    validate_packing,
+)
 from .schedule import allocate
 from .train import optimizer_for, preflight
 
@@ -116,7 +123,17 @@ def replay_packing(corpus, config, cap):
     alternatives = fallback_caps(cap)
     snapshots = {}
 
-    def summary(current, limit):
+    def replay(current, limit, first=1):
+        demand = requested_positions(limit)
+        for row in allocate(config, limit):
+            if row["step"] < first:
+                continue
+            stage = row["stage"]
+            if limit == cap and alternatives and row["local_step"] == 1 and stage in ("D", "E"):
+                snapshots[stage] = (row["step"], current.state())
+            current.batch(row)
+            if row["linked_streams"]:
+                check_linked_coverage(limit, demand, current.shortfalls())
         return dict(
             complete=True,
             identity=identity(corpus, limit),
@@ -126,20 +143,13 @@ def replay_packing(corpus, config, cap):
             linked_shortfalls=current.shortfalls(),
         )
 
-    for row in allocate(config, cap):
-        if alternatives and row["local_step"] == 1 and row["stage"] in ("D", "E"):
-            snapshots[row["stage"]] = (row["step"], sampler.state())
-        sampler.batch(row)
-    report = summary(sampler, cap)
+    report = replay(sampler, cap)
     report["fallbacks"] = {}
     for limit in alternatives:
         # The 524288 schedule changes only E. The other two first differ in D.
         first, state = snapshots["E" if limit == 524288 else "D"]
         branch = Sampler(corpus, training, deepcopy(state))
-        for row in allocate(config, limit):
-            if row["step"] >= first:
-                branch.batch(row)
-        report["fallbacks"][str(limit)] = summary(branch, limit)
+        report["fallbacks"][str(limit)] = replay(branch, limit, first)
     return report
 
 
@@ -150,7 +160,9 @@ def packing_audit(corpus, cap=1048576, complete=False):
     if complete:
         preflight(dict(c, sanity=False), corpus, corpus.root, cap)
         check_data(corpus.manifest)
-        return replay_packing(corpus, c, cap)
+        result = replay_packing(corpus, c, cap)
+        validate_packing(result, identity(corpus, cap))
+        return result
     selected = {}
     for row in allocate(c, cap):
         stage = row["stage"]
@@ -213,7 +225,6 @@ if __name__ == "__main__":
             cli.error("schedule packing requires real data")
         result = packing_audit(corpus, args.cap, args.pack_all)
         if args.pack_all:
-            validate_packing(result, identity(corpus, args.cap))
             args.out = args.out or args.data / f"packing-{args.cap}.json"
         if args.smoke:
             result["mixed_update"] = mixed_smoke(corpus, args.smoke, torch.device(args.device))

@@ -255,9 +255,10 @@ def test_packing_replays_only_changed_suffixes(tmp_path, monkeypatch):
                 self.linked[task] = self.linked.get(task, 0) + row["context"]
             if row["local_step"] == 1:
                 self.prefix.append(row["stage"])
+            if row["step"] == 45805:
+                assert self.next == 45806 and self.prefix == list("ABCDE")
 
         def shortfalls(self):
-            assert self.next == 45806 and self.prefix == list("ABCDE")
             return {}
 
     monkeypatch.setattr(audit, "Sampler", CountingSampler)
@@ -271,6 +272,45 @@ def test_packing_replays_only_changed_suffixes(tmp_path, monkeypatch):
     del report["fallbacks"]["65536"]
     with pytest.raises(ValueError, match="fallback"):
         validate_packing(report, expected)
+
+
+def test_packing_stops_when_coverage_becomes_unreachable(monkeypatch):
+    from laland import audit
+    from laland.packing import next_task
+    from laland.release import requested_positions
+
+    cap = 65536
+    budget = requested_positions(cap)["math"] // 10
+    skipped = []
+
+    def pack_without_math(self, row):
+        for _ in range(row["linked_streams"]):
+            task = next_task(self.requested, row["context"])
+            self.requested[task] += row["context"]
+            self.linked["span" if task == "math" else task] += row["context"]
+        if row["linked_streams"]:
+            skipped.append(self.shortfalls().get("math", 0))
+
+    monkeypatch.setattr(audit.Sampler, "batch", pack_without_math)
+    with pytest.raises(ValueError, match="90%.*65536.*math"):
+        audit.replay_packing(None, recipe(), cap)
+    # A poor early mix is recoverable until the full schedule's allowance is spent.
+    assert skipped[-2] <= budget < skipped[-1]
+
+
+def test_restored_substitutions_count_against_the_selected_cap():
+    from laland.packing import Sampler
+    from laland.release import check_linked_coverage, requested_positions
+
+    training = recipe()["training"]
+    sampler = Sampler(None, training)
+    # These substitutions fit the 1M schedule's allowance but exceed the 64K allowance.
+    sampler.requested["update"] = 42 * 1048576
+    sampler.linked["span"] = sampler.requested["update"]
+    restored = Sampler(None, training, sampler.state())
+    check_linked_coverage(1048576, requested_positions(1048576), restored.shortfalls())
+    with pytest.raises(ValueError, match="90%.*65536.*update"):
+        check_linked_coverage(65536, requested_positions(65536), restored.shortfalls())
 
 
 def test_evaluator_reads_latest_without_changing_the_control(monkeypatch):

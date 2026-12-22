@@ -22,7 +22,13 @@ from .packing import Sampler
 from .parallel import Distribution
 from .prepare import requirements
 from .probe import live_target
-from .release import check_launch, check_target, require_packing
+from .release import (
+    check_launch,
+    check_linked_coverage,
+    check_target,
+    requested_positions,
+    require_packing,
+)
 from .schedule import allocate, scan_inventory, table, verify
 from .telemetry import Metrics
 
@@ -167,6 +173,7 @@ def train(args):
     preflight(c, corpus, args.data, args.cap)
     if not short:
         require_packing(corpus, args.cap, getattr(args, "packing_report", None))
+        demand = requested_positions(args.cap)
     if args.until is not None and not 1 <= args.until <= t["updates"]:
         raise ValueError("Invalid stop update")
     keep = getattr(args, "keep", 2)
@@ -228,6 +235,8 @@ def train(args):
     elif any(out.glob("*.pt")):
         raise ValueError("Choose a fresh output path or resume an existing snapshot")
     sampler = Sampler(corpus, t, state)
+    if not short:
+        check_linked_coverage(args.cap, demand, sampler.shortfalls())
     distribution = Distribution(world, rank, not getattr(args, "data_parallel_only", False))
     for row in allocate(c, args.cap, args.variant):
         step, stage = row["step"], row["stage"]
@@ -257,6 +266,8 @@ def train(args):
         # Each update has a deterministic random stream, independent of checkpoint I/O.
         torch.manual_seed(t["seed"] + step * world + rank)
         batch = sampler.batch(row)
+        if not short and row["linked_streams"]:
+            check_linked_coverage(args.cap, demand, sampler.shortfalls())
         tasks, totals = plan(batch, row, c, args.variant)
         if not sum(totals.values()):
             raise ValueError(f"Update {step} has no eligible labels")

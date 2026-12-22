@@ -13,7 +13,7 @@ from laland.data import REVISION, encode, inputs, records, spans, stage
 from laland.dependencies import dependency_offsets
 from laland.packing import anchor
 from laland.prepare import Progress, requirements
-from laland.release import requested_positions, validate_packing
+from laland.release import fallback_caps, requested_positions, validate_packing, validate_schedule
 from laland.telemetry import Metrics
 
 
@@ -129,6 +129,16 @@ def test_resume_with_durable_source_cursor(tmp_path):
         Progress(db, {"revision": "other"}, targets)
 
 
+def packing_report(cap):
+    return dict(
+        identity={"cap": cap, "manifest": "id"},
+        complete=True,
+        inputs={s["id"]: s["quota_tokens"] for s in recipe()["training"]["schedule"]},
+        linked=dict(requested_positions(cap)),
+        linked_shortfalls={},
+    )
+
+
 def test_stage_targets_and_proof():
     t = recipe()["training"]
     targets = requirements(t, 0.10)
@@ -136,18 +146,11 @@ def test_stage_targets_and_proof():
     assert targets[src]["4096"] >= 1.1 * t["schedule"][0]["quota_tokens"][src]
     assert targets[src]["all"] >= 1.1 * t["data"]["quota_tokens"][src]
     assert targets["qa_megascience_longcot"].get("4096", 0) == 0
-    identity = dict(manifest="id", cap=65536)
-    linked = requested_positions(65536)
-    data = dict(
-        identity=identity,
-        complete=True,
-        inputs={s["id"]: s["quota_tokens"] for s in t["schedule"]},
-        linked=dict(linked),
-        linked_shortfalls={},
-    )
+    data = packing_report(65536)
+    identity = data["identity"]
     validate_packing(data, identity)
     with pytest.raises(ValueError, match="No examples"):
-        validate_packing(dict(data, linked={"span": sum(linked.values())}), identity)
+        validate_packing(dict(data, linked={"span": sum(data["linked"].values())}), identity)
     data["linked"]["update"] -= 16384
     data["linked"]["span"] += 16384
     with pytest.raises(ValueError, match="Unreconciled"):
@@ -159,6 +162,35 @@ def test_stage_targets_and_proof():
     data["inputs"]["A"]["en_cc"] -= 1
     with pytest.raises(ValueError, match="stage totals"):
         validate_packing(data, identity)
+
+
+def substitute(report, task, positions):
+    report["linked"][task] -= positions
+    report["linked"]["span"] += positions
+    report["linked_shortfalls"][task] = report["linked_shortfalls"].get(task, 0) + positions
+
+
+@pytest.mark.parametrize("task", ["related", "math", "update"])
+def test_linked_coverage_boundary(task):
+    # Keep the overall position budget and substitution ledger exactly balanced.
+    report = packing_report(1048576)
+    requested = report["linked"][task]
+    substitute(report, task, requested // 10)
+    validate_schedule(report, report["identity"])
+    substitute(report, task, 1)
+    with pytest.raises(ValueError, match=rf"90%.*1048576.*{task}"):
+        validate_schedule(report, report["identity"])
+
+
+@pytest.mark.parametrize("cap", [1048576, 65536, 131072, 524288])
+def test_one_window_cannot_satisfy_primary_or_fallback(cap):
+    report = packing_report(1048576)
+    report["fallbacks"] = {str(k): packing_report(k) for k in fallback_caps(1048576)}
+    target = report if cap == 1048576 else report["fallbacks"][str(cap)]
+    for task in ("math", "update"):
+        substitute(target, task, target["linked"][task] - 16384)
+    with pytest.raises(ValueError, match=rf"90%.*{cap}.*math.*update"):
+        validate_packing(report, report["identity"])
 
 
 def test_diagnostic_ranges_and_numerical_failure(tmp_path):

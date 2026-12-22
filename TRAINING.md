@@ -54,7 +54,24 @@ Preparation inspects at least 10,000 rows across multiple shards per source. Rev
 
 Run one preparer per output. If interrupted, rerun the identical preparation command. Selection cursors and family records commit together every 2,048 raw rows. Resuming reopens the current shard and skips its committed rows. Interrupted inspection, BPE fitting or export restarts that phase. Existing completed outputs are protected. Changed inputs or settings need a new staging path. Keep the staging directory private until verification finishes.
 
-Packing reads and hashes the exported store and simulates all 45,805 updates without a model. Review `$DATA/packing-$CAP.json` and the source and task shortfalls. A report binds the corpus digest, cap and sampler sources. At the default cap the audit also replays the 64K and 128K alternatives from the end of C and the 512K alternative from the end of D. This reuses the shared sampler prefix, including queued records. Review all three `fallbacks` entries. Recreate old reports before using this release. A valid report does not establish retrieval quality. The sampler searches for existing worked arithmetic solutions and repeated numeric fields within web passages. It keeps the original answers and skips claimed records on subsequent reads, including after restoration. Review `linked` and `linked_shortfalls` in the main report and each fallback. These are positions, not window counts. A partial shortage can transfer to cloze examples under the same source budgets. A full schedule with an absent task or unexplained transfers fails validation. Small, independent sample batches may omit tasks due to window counts.
+Packing reads and hashes the exported store and simulates all 45,805 updates without a model. Review `$DATA/packing-$CAP.json` and the source and task shortfalls. A report binds the corpus digest, cap and sampler sources. At the default cap the audit also replays the 64K and 128K alternatives from the end of C and the 512K alternative from the end of D. This reuses the shared sampler prefix, including queued records. Review all three `fallbacks` entries. Recreate old reports before using this release. A valid report does not establish retrieval quality. The sampler searches for existing worked arithmetic solutions and repeated numeric fields within web passages. It keeps the original answers and skips claimed records on subsequent reads, including after restoration. Review `linked` and `linked_shortfalls` in the main report and each fallback.
+
+### Minimum curriculum coverage
+
+Each task must retain **at least 90% of its scheduled linked positions** across the full run. This allows limited substitution when the source lacks valid evidence. Only verified cloze examples may replace other tasks. Each transfer must be recorded and preserve the source budgets. The rule applies independently to every required cap. A surplus in another task or schedule cannot cover a deficit.
+
+The [validator](laland/release.py) reconstructs demand by replaying the window lengths and task selection for that cap. It rounds each minimum up to a whole position. The table shows the default 1M schedule.
+
+| Task | Requested positions | Minimum positions |
+| --- | ---: | ---: |
+| Delayed span (cloze) | 1,302,708,224 | 1,172,437,402 |
+| Related passages | 814,006,272 | 732,605,645 |
+| Delayed math | 651,853,824 | 586,668,442 |
+| Changed values | 488,308,736 | 439,477,863 |
+
+During full packing and production, each substitution permanently reduces the achievable total for its task. The run stops as soon as the remaining windows cannot bring a task up to its minimum. Restoring a checkpoint carries forward the substitutions already made. Independent sample batches can omit tasks and cannot certify full coverage.
+
+If a schedule fails, inspect the reported task, cap and position counts. Check the supply of eligible evidence in the relevant sources, correct the data or construction issue and rerun `bash scripts/30b.sh pack`. Regenerate reports from earlier revisions before launching.
 
 ## Hardware validation on the target devices
 

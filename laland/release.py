@@ -19,6 +19,8 @@ from .probe import live_target, require_probe
 from .probe import validate_probe as validate_probe
 from .schedule import allocate
 
+MIN_LINKED_PERCENT = 90
+
 
 def check_data(manifest):
     if manifest["fixture"] or manifest.get("revision") != REVISION or manifest["vocab"] != 65536:
@@ -89,6 +91,22 @@ def requested_positions(cap):
     return demand
 
 
+def check_linked_coverage(cap, demand, shortfalls):
+    """A substitution permanently spends part of that task's full-schedule allowance."""
+    failures = []
+    for task, requested in demand.items():
+        minimum = (requested * MIN_LINKED_PERCENT + 99) // 100
+        attainable = requested - shortfalls.get(task, 0)
+        if attainable < minimum:
+            failures.append(
+                f"{task} can cover at most {attainable}/{requested} positions (need {minimum})"
+            )
+    if failures:
+        raise ValueError(
+            f"Linked coverage below {MIN_LINKED_PERCENT}% at cap {cap}. " + ". ".join(failures)
+        )
+
+
 def validate_schedule(report, expected):
     if report.get("complete") is not True or report.get("identity") != expected:
         raise ValueError("Full packing report does not match this corpus, cap or sampler")
@@ -112,8 +130,10 @@ def validate_schedule(report, expected):
         type(n) is not int or n <= 0 or (k != "span" and n > demand[k]) for k, n in linked.items()
     ):
         raise ValueError("Invalid linked task allocations")
-    if report.get("linked_shortfalls") != dict(demand - Counter(linked)):
+    shortfalls = demand - Counter(linked)
+    if report.get("linked_shortfalls") != dict(shortfalls):
         raise ValueError("Unreconciled linked task shortfalls")
+    check_linked_coverage(expected["cap"], demand, shortfalls)
 
 
 def require_packing(corpus, cap, path=None):
