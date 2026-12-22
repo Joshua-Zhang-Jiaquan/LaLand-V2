@@ -7,6 +7,7 @@ import torch.nn.functional as F
 from torch import Tensor, nn
 
 from .muir import linear
+from .telemetry import active
 
 
 def unit(x):
@@ -131,6 +132,13 @@ class Router(nn.Module):
                         :, : s["archive_top_pages"]
                     ]
                 )
+                metrics = active.get()
+                k = s["archive_top_pages"]
+                if metrics is not None and n > k and len(metrics.ranges["router_margin"]) < 64:
+                    top = scores.detach().topk(k + 1, dim=-1).values
+                    metrics.observe(
+                        "router_margin", (top[:, k - 1] - top[:, k]) * s["cosine_multiplier"]
+                    )
                 if oracle is not None:
                     # Evaluation-only oracle. Never called with gold pages in training.
                     if self.training or b != 1:
@@ -161,7 +169,19 @@ def geometry(dictionary, relative=1e-4, floor=1e-8):
     with torch.autocast(dictionary.device.type, enabled=False):
         d = dictionary.detach()
         gram = d.mT @ d
+        metrics = active.get()
+        if metrics is not None and len(metrics.ranges["dictionary_effective_rank"]) < 64:
+            # Participation ratio of the eigenvalues of the unregularized Gram matrix.
+            rank = gram.diagonal(dim1=-2, dim2=-1).sum(-1).square() / gram.square().sum(
+                (-2, -1)
+            ).clamp_min(1e-20)
+            metrics.observe("dictionary_effective_rank", rank)
         ridge = (gram.diagonal(dim1=-2, dim2=-1).mean(-1) * relative).clamp_min(floor)
         gram.diagonal(dim1=-2, dim2=-1).add_(ridge[..., None])
-        lower = torch.linalg.cholesky(gram)
+        try:
+            lower = torch.linalg.cholesky(gram)
+        except torch.linalg.LinAlgError:
+            if metrics is not None:
+                metrics.counts["cholesky_failures"] += 1
+            raise
         return torch.linalg.solve_triangular(lower, d.mT, upper=False).mT

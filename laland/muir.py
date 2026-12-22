@@ -7,6 +7,8 @@ import torch.nn.functional as F
 from torch import nn
 from torch.utils.checkpoint import checkpoint
 
+from .telemetry import active
+
 
 def linear(i, o):
     return nn.Linear(i, o, bias=False)
@@ -127,6 +129,12 @@ class Muir(nn.Module):
             log_a = -self.a_log.exp()[:, None] * F.softplus(f)
             args = (q * self.gamma.view(self.heads, -1), k, w.sigmoid() * v, log_a, 2 * b.sigmoid())
             o, memory = scan(*(z.transpose(1, 2) for z in args), memory, self.chunk)
+            metrics = active.get()
+            if metrics is not None and len(metrics.ranges["log_decay"]) < 64:
+                metrics.observe("log_decay", log_a)
+                metrics.observe(
+                    "state_norm", torch.linalg.vector_norm(memory.detach(), dim=(-2, -1))
+                )
             reads = F.rms_norm(
                 o.transpose(1, 2), (self.dim,), eps=1e-6
             ) * self.head_norm.weight.view(self.heads, -1)

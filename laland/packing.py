@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from heapq import heappop, heappush
 
 from .data import MARK, MIX
+from .dependencies import dependency_offsets
 
 
 @dataclass
@@ -61,7 +62,7 @@ def anchor(doc, kind, peer=None, tok=None):
         if not doc["src"].startswith("qa_") or MARK["answer"] not in x:
             return None
         end = x.index(MARK["assistant"])
-        if end < 16 or x.count(MARK["assistant"]) != 1:
+        if x.count(MARK["user"]) != 1 or x.count(MARK["assistant"]) != 1:
             return None
         # Retain complete premise sentences. No arbitrary split through math or a BPE character.
         user = x.index(MARK["user"]) + 1
@@ -76,7 +77,18 @@ def anchor(doc, kind, peer=None, tok=None):
         if tok.decode(x[user:split]) != premise or not re.search(r"[0-9=+∑∫]", premise):
             return None
         final = tok.decode(x[x.index(MARK["answer"]) + 1 : -1]).strip()
-        if final and final in text[candidates[-1] :]:
+        chars = dependency_offsets(premise, text[len(premise) :], final)
+        if not chars:
+            return None
+        encoding = tok.encode(text)
+        if encoding.ids != x[user:end]:
+            return None
+        evidence = [
+            user + i
+            for i, (a, b) in enumerate(encoding.offsets)
+            if any(a <= pos < b for pos in chars)
+        ]
+        if not evidence or any(i >= split for i in evidence):
             return None
         prefix.add(doc, 0, split, True)
         tail.marker("query", doc)
@@ -84,7 +96,7 @@ def anchor(doc, kind, peer=None, tok=None):
         tail.add(doc, end)
         if not any(tail.mask):
             return None
-        tail.answers[tail.mask.index(True)] = [user]
+        tail.answers[tail.mask.index(True)] = evidence
         return prefix, tail
     if len(x) < 24 or doc["src"] not in ("en_cc", "zh_cc"):
         return None
@@ -108,6 +120,15 @@ def anchor(doc, kind, peer=None, tok=None):
                 return None
             start = n + 1
             stop = start + 8
+            if tok is not None:
+                key = tok.decode(x[max(1, start - 16) : start]).strip()
+                a, b = (tok.decode(ids[start:stop]) for ids in (x, peer["ids"]))
+                # Two actual values of the same stated attribute, ordered by display.
+                values = [re.match(r"\s*[+\-]?\d+(?:[.,]\d+)?", value) for value in (a, b)]
+                if not all(values) or values[0][0].strip() == values[1][0].strip():
+                    return None
+                if not re.search(r"(?:[:：=]|\bis|\bwas|为|是)$", key, re.I):
+                    return None
     answer = x[start:stop]
     if sum(x[i : i + len(answer)] == answer for i in range(len(x))) != 1:
         return None
@@ -290,17 +311,38 @@ class Sampler:
                         if not re.search(r"[0-9=+∑∫]", question):
                             continue
                     if kind in ("related", "update"):
-                        text = self.corpus.tok.decode(doc["ids"])
-                        words = set(re.findall(r"\w{4,}|[\u4e00-\u9fff]{2,}", text.lower()))
-                        peer = next(
-                            (
-                                p
-                                for p, other in zip(pool, texts)
-                                if p is not doc and any(w in other for w in words)
-                            ),
-                            None,
-                        )
-                    pair = anchor(doc, kind, peer, self.corpus.tok)
+                        words = set(re.findall(r"[a-z]{5,}|[\u4e00-\u9fff]{2,4}", texts[i]))
+                        words -= {
+                            "there",
+                            "their",
+                            "which",
+                            "would",
+                            "about",
+                            "these",
+                            "other",
+                            "where",
+                            "those",
+                            "after",
+                            "could",
+                        }
+                        matches = []
+                        for p, other in zip(pool, texts):
+                            if p is doc or p["family"] == doc["family"]:
+                                continue
+                            if kind == "update" and doc["ids"][1:5] != p["ids"][1:5]:
+                                continue
+                            score = sum(w in other for w in words)
+                            if score:
+                                matches.append((score, p))
+                        pair = None
+                        for _, peer in sorted(matches, key=lambda m: -m[0]):
+                            pair = anchor(doc, kind, peer, self.corpus.tok)
+                            if pair and sum(len(e.ids) for e in pair) <= min(
+                                self.remaining(src), length // 2
+                            ):
+                                break
+                    else:
+                        pair = anchor(doc, kind, peer, self.corpus.tok)
                     if not pair:
                         continue
                     n = sum(len(e.ids) for e in pair)
@@ -335,7 +377,10 @@ class Sampler:
             trial.used = deepcopy(self.used)
             trial.labels = deepcopy(self.labels)
             (ex,) = trial._pack(length, True, excluded)
-            if ex.task == "math" or unique_evidence(ex):
+            distinct = {ref for _, _, _, ref, _, _ in ex.provenance}
+            if ex.task == "math" or (
+                unique_evidence(ex) and (ex.task != "update" or len(distinct) >= 3)
+            ):
                 self.__dict__.update(vars(trial))
                 return [ex]
             excluded.add(ex.provenance[-1][3])

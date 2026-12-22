@@ -20,23 +20,26 @@ from .model import VARIANTS, LaLand
 from .objective import backward_example, calibrate, plan
 from .packing import Sampler
 from .parallel import Distribution
+from .release import require_packing
 from .schedule import allocate, scan_inventory, table, verify
+from .telemetry import Metrics
 
 
-def small_run(c, real=False):
+def small_run(c, real=False, profile=False):
     """Six actual optimizer updates, including both B teacher paths."""
     t = c["training"]
-    t["segment"] = 2048 if real else 256
+    t["segment"] = 16384 if profile else 2048 if real else 256
+    linked_length = 65536 if profile else 16384
     t["schedule"] = []
     t["linked_sequence_fraction_of_windows_by_length"] = {"512": 0, "1024": 1}
     if real:
-        t["linked_sequence_fraction_of_windows_by_length"] = {"4096": 0, "16384": 1}
+        t["linked_sequence_fraction_of_windows_by_length"] = {"4096": 0, str(linked_length): 1}
     first = 1
     for stage, n in zip("ABCDE", [1, 2, 1, 1, 1]):
         length = 512 if stage in "AB" else 1024
 
         if real:
-            length = 4096 if stage in "AB" else 16384
+            length = 4096 if stage in "AB" else linked_length
 
         def lr(peak):
             return dict(start_or_peak=peak, final=peak / 2, warmup_updates=0)
@@ -137,17 +140,21 @@ def train(args):
     rank = int(os.environ.get("RANK", "0"))
     device = torch.device(args.device)
     if device.type == "cuda":
-        torch.cuda.set_device(int(os.environ.get("LOCAL_RANK", "0")))
+        device = torch.device("cuda", int(os.environ.get("LOCAL_RANK", device.index or 0)))
+        torch.cuda.set_device(device)
+        if not torch.cuda.is_bf16_supported():
+            raise ValueError("This training configuration needs CUDA BF16 support")
     else:
         torch.set_num_threads(args.threads)
     if world > 1:
         dist.init_process_group("nccl" if device.type == "cuda" else "gloo")
     c = recipe(args.size)
     tiny = args.size == "tiny"
-    sanity = c["sanity"] = getattr(args, "sanity", False)
+    profile = getattr(args, "profile", False)
+    sanity = c["sanity"] = getattr(args, "sanity", False) or profile
     short = tiny or sanity
     if short:
-        small_run(c, sanity)
+        small_run(c, sanity, profile)
     else:
         verify(c)
     t = c["training"]
@@ -157,6 +164,8 @@ def train(args):
     ):
         raise ValueError("Model and corpus preset mismatch")
     preflight(c, corpus, args.data, args.cap)
+    if not short:
+        require_packing(corpus, args.cap, getattr(args, "packing_report", None))
     if args.until is not None and not 1 <= args.until <= t["updates"]:
         raise ValueError("Invalid stop update")
     keep = getattr(args, "keep", 2)
@@ -250,12 +259,18 @@ def train(args):
             raise RuntimeError("Missing calibrated foundation")
         sums = Counter()
         indices, group = distribution.assign(tasks, t["segment"])
-        for i in indices:
-            # Give every stream and segment a stable noise sequence across process layouts.
-            seed = t["seed"] + step * 1_000_003 + i * 65_537
-            sums.update(
-                backward_example(m, active, tasks[i], totals, t["segment"], amp, group, seed)
-            )
+        telemetry = Metrics(device, out, step, rank)
+        with telemetry.collecting():
+            for i in indices:
+                # Give every stream and segment a stable noise sequence across process layouts.
+                seed = t["seed"] + step * 1_000_003 + i * 65_537
+                sums.update(
+                    backward_example(m, active, tasks[i], totals, t["segment"], amp, group, seed)
+                )
+        diagnostics = telemetry.finish()
+        if device.type == "cuda":
+            torch.cuda.synchronize(device)
+        sync_start = time.perf_counter()
         if world > 1:
             # Global label counts are already known from the shared sampler. Sum,
             # never average per-rank means or apply AdamW to globally unused weights.
@@ -271,6 +286,9 @@ def train(args):
                 value = torch.as_tensor(sums[k], dtype=torch.float32, device=device)
                 dist.all_reduce(value)
                 sums[k] = value
+        if device.type == "cuda":
+            torch.cuda.synchronize(device)
+        sync_seconds = time.perf_counter() - sync_start
         grad = torch.nn.utils.clip_grad_norm_(m.parameters(), 1.0, error_if_nonfinite=True)
         opt.step()
         final = row["local_step"] == sampler.stages[stage]["updates"]
@@ -282,10 +300,25 @@ def train(args):
                 for tensor in m.probes.state_dict().values():
                     dist.broadcast(tensor, src=0)
             teacher = frozen_teacher(m)
+        if device.type == "cuda":
+            torch.cuda.synchronize(device)
+            peak = torch.tensor(torch.cuda.max_memory_allocated(device), device=device)
+            if world > 1:
+                dist.all_reduce(peak, op=dist.ReduceOp.MAX)
+            diagnostics["peak_bytes"] = int(peak)
         if rank == 0:
             metrics = {k: float(sums[k]) / n for k, n in totals.items() if n}
             record = dict(
                 **row,
+                run_id=run_id,
+                world=world,
+                variant=args.variant,
+                size=args.size,
+                manifest=fingerprint,
+                device=device.type,
+                bf16=amp,
+                segment=t["segment"],
+                resumed_from=start if step == start + 1 else None,
                 loss=metrics,
                 counts=dict(totals),
                 grad_norm=float(grad),
@@ -293,11 +326,11 @@ def train(args):
                 linked=sampler.linked,
                 linked_shortfalls=sampler.shortfalls(),
                 context_workers=group.size if group else 1,
-                peak_bytes=torch.cuda.max_memory_allocated(device)
-                if device.type == "cuda"
-                else None,
+                **diagnostics,
+                gradient_sync_seconds=sync_seconds,
             )
             record["positions_per_second"] = row["inputs"] / record["seconds"]
+            record["context_bytes_per_second"] = diagnostics["context_bytes"] / record["seconds"]
             if final or step % 100 == 0:
                 record.update(
                     inputs_by_source=sampler.used[stage], labels_by_source=sampler.labels[stage]
@@ -368,6 +401,14 @@ def main():
         "--sanity",
         action="store_true",
         help="six bounded real-data validation updates, separate from production",
+    )
+    cli.add_argument(
+        "--profile",
+        action="store_true",
+        help="bounded 4K/64K hardware check with production gradient segments",
+    )
+    cli.add_argument(
+        "--packing-report", type=Path, help="complete packing proof for the selected production cap"
     )
     cli.add_argument("--resume", type=Path)
     cli.add_argument("--cap", type=int, choices=[65536, 131072, 524288, 1048576], default=1048576)

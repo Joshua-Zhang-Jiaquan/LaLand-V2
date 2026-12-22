@@ -2,6 +2,7 @@
 
 import random
 from collections import Counter
+from contextlib import nullcontext
 from dataclasses import fields
 
 import torch
@@ -10,6 +11,7 @@ from torch.utils.checkpoint import checkpoint
 
 from .memory import unit
 from .model import Condition, Stream, cosine
+from .telemetry import active
 
 
 def eligible(example, stride, rng):
@@ -166,13 +168,23 @@ def routing_loss(model, stream, cond, positives, ids, starts, segment_start):
     if segment_start and model.backbone.embed.weight.requires_grad:
         ranking = scores.detach().argsort(descending=True).tolist()
         hard = next((j for j in ranking if j not in indexes), None)
-        selected = indexes + ([] if hard is None else [hard])
         q = unit(model.router.query(cond.last).view(1, -1, h.keys.size(-1)))[:, 0]
         scores = scores.clone()
+        # At most two positive pages and one competing page per boundary.
+        metrics = active.get()
+        if metrics is not None:
+            metrics.counts["skipped_replays"] += max(0, len(indexes) - 2)
+        selected = indexes[:2] + ([] if hard is None else [hard])
         for j in selected:
             page = first + j
             if page * 128 < segment_start:
-                keys = replay(model, ids, starts, page)
+                origin = max(k for k in starts if k <= page * 128)
+                with (
+                    metrics.replay((page + 1) * 128 - origin)
+                    if metrics is not None
+                    else nullcontext()
+                ):
+                    keys = replay(model, ids, starts, page)
                 scores[j] = (q[:, None] * keys).sum(-1).amax() * model.router.spec[
                     "cosine_multiplier"
                 ]
@@ -201,6 +213,8 @@ def segment_losses(
         positives = remote(ex, pos, model.config["history"])
         if positives and model.variant != "no_history":
             losses["router"] += routing_loss(model, stream, cond, positives, ids, starts, start)
+        # Drop the dense routing graph after scoring. Only fixed-width reads feed the decoder.
+        cond.scores = cond.selected = None
     if train_ar:
         y = labels[:, start + 1 : end + 1]
         if y.numel():
@@ -244,6 +258,11 @@ def backward_example(model, teacher, task, totals, segment, amp, parallel=None, 
     while start < len(ex.ids):
         if start and ex.answers:
             starts[start] = [(s.cpu(), t.cpu()) for s, t in stream.cache[: model.backbone.tap + 1]]
+            metrics = active.get()
+            if metrics is not None and device.type == "cuda":
+                metrics.counts["host_cache_bytes"] += sum(
+                    x.numel() * x.element_size() for pair in starts[start] for x in pair
+                )
         end = min(len(ex.ids), start + segment)
         first = idx
         while idx < len(blocks) and blocks[idx][0] < end:

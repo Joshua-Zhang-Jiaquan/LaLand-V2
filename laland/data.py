@@ -6,7 +6,7 @@ import json
 import random
 import re
 import sqlite3
-import unicodedata
+import zlib
 from collections import Counter
 from contextlib import closing
 from hashlib import sha256
@@ -16,6 +16,7 @@ import numpy as np
 from tokenizers import Tokenizer, decoders, models, pre_tokenizers, trainers
 
 from .config import recipe
+from .curation import POLICY_VERSION, Exclusions, load_exclusions, normalized, problem_stem
 
 REVISION = "752b566eeaf60d94b133d604c6619d28f1e7cb1d"
 DATA = recipe()["training"]["data"]
@@ -34,10 +35,6 @@ def checksum(path):
         for block in iter(lambda: f.read(2**20), b""):
             h.update(block)
     return h.hexdigest()
-
-
-def normalized(s):
-    return " ".join(unicodedata.normalize("NFKC", s).casefold().split())
 
 
 def spans(source, row):
@@ -140,7 +137,9 @@ def fit(texts, vocab):
     return tok
 
 
-def inputs(root, revision, limit, seed, inspect=False, *, stream=False, web_limit=None):
+def inputs(
+    root, revision, limit, seed, inspect=False, *, stream=False, web_limit=None, progress=None
+):
     """Use a pinned revision and deterministic shard order. Stream Parquet batches."""
     if root is None:
         from huggingface_hub import HfApi, HfFileSystem, hf_hub_download
@@ -151,7 +150,9 @@ def inputs(root, revision, limit, seed, inspect=False, *, stream=False, web_limi
         api.auth_check(DATA["repo"], repo_type="dataset")
         files = api.list_repo_files(DATA["repo"], repo_type="dataset", revision=revision)
     default_limit = limit
-    for src in MIX:
+    for src in progress.targets if progress else MIX:
+        if progress and progress.full(src):
+            continue
         limit = web_limit if web_limit and src.endswith("_cc") else default_limit
         if root is None:
             paths = sorted(
@@ -167,7 +168,14 @@ def inputs(root, revision, limit, seed, inspect=False, *, stream=False, web_limi
             if inspect and limit and paths
             else None
         )
+        resume = progress.cursor.get(src) if progress else None
+        if resume:
+            shard, offset = resume.rsplit(":", 1)
+            names = [f"{src}/{Path(name).name}" for name in paths]
+            paths = paths[names.index(shard) :]
         for name in paths:
+            if progress and progress.full(src):
+                break
             if limit and count >= limit:
                 break
             if root is not None:
@@ -181,10 +189,15 @@ def inputs(root, revision, limit, seed, inspect=False, *, stream=False, web_limi
                 rows = read_file(path)
             with closing(rows):
                 for i, row in enumerate(rows):
+                    if resume and i <= int(offset):
+                        continue
                     yield src, f"{src}/{Path(name).name}:{i}", row
+                    if progress and progress.full(src):
+                        break
                     count += 1
                     if (limit and count >= limit) or (portion and i + 1 >= portion):
                         break
+            resume = None
 
 
 def remote_rows(fs, name, revision):
@@ -215,36 +228,55 @@ def signatures(text):
     return sorted(shingles)[:64]
 
 
-def stage(db, rows, seed, exclude, fixture):
-    db.executescript("""
+def stage(db, rows, seed, exclude, fixture, progress=None):
+    if progress is None or not progress.initialized:
+        db.executescript("""
+    BEGIN;
     CREATE TABLE raw(family TEXT PRIMARY KEY, src TEXT, split TEXT, provenance TEXT, parts TEXT, ordering TEXT);
     CREATE INDEX stratified ON raw(split,src,ordering);
     CREATE TABLE seen(hash TEXT PRIMARY KEY);
     CREATE TABLE near(band TEXT, signature TEXT);
     CREATE INDEX candidates ON near(band);
     """)
-    stats = Counter()
+    stats = progress.stats if progress else Counter()
 
-    def duplicate(text, family):
-        hashes = [digest(normalized(text)), digest(normalized(family))]
-        if db.execute("SELECT 1 FROM seen WHERE hash IN (?,?)", hashes).fetchone():
+    exclude = tuple(x for x in exclude if x.strip())
+    blocked = Exclusions(exclude)
+
+    def duplicate(text, keys):
+        hashes = [digest(key) for key in keys]
+        params = ",".join("?" for _ in hashes)
+        if db.execute(f"SELECT 1 FROM seen WHERE hash IN ({params})", hashes).fetchone():
             return True
-        sig = signatures(text)
-        if len(sig) >= 12:
+        # Index whole records and canonical stems. Explicit metadata must not mask
+        # a shared question across levels, different URLs or generated answers.
+        fingerprints = []
+        for value in dict.fromkeys([text, keys[0]]):
+            sig = signatures(value)
+            if len(sig) < 12:
+                continue
             bands = sig[:3]
+            a = set(sig)
             for (other,) in db.execute("SELECT signature FROM near WHERE band IN (?,?,?)", bands):
-                a, b = set(sig), set(json.loads(other))
+                b = set(json.loads(other))
                 if len(a & b) >= 0.8 * len(a | b):
                     return True
-            db.executemany(
-                "INSERT INTO near VALUES (?,?)", [(key, json.dumps(sig)) for key in bands]
-            )
+            fingerprints.extend((band, json.dumps(sig)) for band in bands)
+        db.executemany("INSERT INTO near VALUES (?,?)", fingerprints)
         db.executemany("INSERT OR IGNORE INTO seen VALUES (?)", [(h,) for h in hashes])
         return False
 
-    for s in exclude:
-        duplicate(s, s)
+    if progress is None or not progress.initialized:
+        for item in exclude:
+            duplicate(normalized(item), [problem_stem(item), normalized(item)])
+        if progress:
+            progress.initialized = True
+            progress.save(db)
     for i, (src, ref, row) in enumerate(rows):
+        if progress:
+            if i and i % 2048 == 0:
+                progress.save(db)
+            progress.cursor[src] = ref
         try:
             parts = list(spans(src, row))
         except (TypeError, ValueError, AttributeError, KeyError):
@@ -255,30 +287,47 @@ def stage(db, rows, seed, exclude, fixture):
             (parts[j + 1][0] for j, (x, _) in enumerate(parts) if x == MARK["user"]), None
         )
         url = str(row.get("url") or "").split("?")[0].rstrip("/")
-        family = (
-            row.get("family")
-            or row.get("problem")
-            or row.get("question")
-            or question
-            or url
-            or text
+        raw = normalized(text)
+        prompts = [row.get("problem"), row.get("question"), question]
+        if src.startswith("math_"):
+            prompts.append(text)
+        stems = [problem_stem(q) for q in prompts if isinstance(q, str) and q.strip()]
+        keys = list(
+            dict.fromkeys(
+                k
+                for k in [*stems, normalized(str(row.get("family") or "")), normalized(url), raw]
+                if k
+            )
         )
-        family = str(family)
-        if duplicate(text, family):
+        if not keys:
+            stats[src + ".quarantined"] += 1
+            continue
+        if blocked.matches(raw, keys):
+            stats[src + ".excluded"] += 1
+            continue
+        if duplicate(raw, keys):
             stats[src + ".duplicates"] += 1
             continue
-        key = digest(normalized(family))
+        key = digest(keys[0])
         bucket = int(key[:12], 16) % 1000
         split = {0: "val", 1: "test"}.get(bucket, "train")
         if fixture:
             split = row.get("split", "train")
+        payload = json.dumps(parts, ensure_ascii=False)
+        if progress:
+            if not progress.accept(src, split, parts):
+                stats[src + ".quarantined"] += 1
+                continue
+            payload = zlib.compress(payload.encode(), level=1)
         db.execute(
             "INSERT INTO raw VALUES(?,?,?,?,?,?)",
-            (key, src, split, ref, json.dumps(parts, ensure_ascii=False), digest(f"{seed}/{key}")),
+            (key, src, split, ref, payload, digest(f"{seed}/{key}")),
         )
         stats[src + "." + split] += 1
-        if i % 10000 == 0:
+        if not progress and i % 10000 == 0:
             db.commit()
+    if progress:
+        progress.save(db)
     db.commit()
     return stats
 
@@ -291,19 +340,27 @@ def build(out, rows, revision, *, size="1b", sample_bytes=2**31, exclude=(), fix
     db = sqlite3.connect(out / "raw.sqlite", check_same_thread=False)
     stats = stage(db, rows, seed, exclude, fixture)
 
-    def records(src, split):
-        for key, ref, parts in db.execute(
-            "SELECT family,provenance,parts FROM raw WHERE split=? AND src=? ORDER BY ordering",
-            (split, src),
-        ):
-            yield key, ref, json.loads(parts)
+    tok, fitted = train_tokenizer(db, sample_bytes, cfg["backbone"]["vocab"])
+    return export_store(db, out, tok, stats, revision, exclude, seed, fixture, sample_bytes, fitted)
 
+
+def records(db, src, split):
+    for key, ref, parts in db.execute(
+        "SELECT family,provenance,parts FROM raw WHERE split=? AND src=? ORDER BY ordering",
+        (split, src),
+    ):
+        if isinstance(parts, bytes):
+            parts = zlib.decompress(parts)
+        yield key, ref, json.loads(parts)
+
+
+def train_tokenizer(db, sample_bytes, vocab):
     fitted = Counter()
 
     def sample():
         for src, weight in MIX.items():
             left = sample_bytes * weight // 100
-            for _, _, parts in records(src, "train"):
+            for _, _, parts in records(db, src, "train"):
                 for x, _ in parts:
                     if isinstance(x, str):
                         yield x
@@ -313,7 +370,13 @@ def build(out, rows, revision, *, size="1b", sample_bytes=2**31, exclude=(), fix
                 if left <= 0:
                     break
 
-    tok = fit(sample(), cfg["backbone"]["vocab"])
+    tok = fit(sample(), vocab)
+    return tok, fitted
+
+
+def export_store(
+    db, out, tok, stats, revision, exclude, seed, fixture, sample_bytes, fitted, inspection=None
+):
     tok.save(str(out / "tokenizer.json"))
     store = sqlite3.connect(out / "index.sqlite")
     store.execute(
@@ -327,7 +390,7 @@ def build(out, rows, revision, *, size="1b", sample_bytes=2**31, exclude=(), fix
                 lengths = Counter()
                 metrics = Counter()
                 active = total = count = 0
-                for key, ref, parts in records(src, split):
+                for key, ref, parts in records(db, src, split):
                     try:
                         x, m = encode(tok, parts)
                     except ValueError:
@@ -387,6 +450,9 @@ def build(out, rows, revision, *, size="1b", sample_bytes=2**31, exclude=(), fix
     }
     manifest = dict(
         revision=revision,
+        curation_version=POLICY_VERSION,
+        inspection=inspection,
+        exclusion_count=len(exclude),
         tokenizer_sample_bytes=sample_bytes,
         tokenizer_bytes_by_source=dict(fitted),
         exclusion_digest=digest(json.dumps(list(exclude))),
@@ -397,7 +463,9 @@ def build(out, rows, revision, *, size="1b", sample_bytes=2**31, exclude=(), fix
         stats=stats,
         profile=profile,
     )
-    (out / "manifest.json").write_text(json.dumps(manifest, indent=2))
+    temp = out / "manifest.part"
+    temp.write_text(json.dumps(manifest, indent=2))
+    temp.replace(out / "manifest.json")
     return manifest
 
 
@@ -497,7 +565,7 @@ if __name__ == "__main__":
         args.out.mkdir(parents=True, exist_ok=True)
         (args.out / "schema.json").write_text(json.dumps(inspect_rows(rows), indent=2))
         raise SystemExit
-    excluded = args.exclude.read_text().splitlines() if args.exclude else []
+    excluded = load_exclusions(args.exclude) if args.exclude else []
     print(
         build(
             args.out, rows, args.revision, exclude=excluded, sample_bytes=args.sample_mib * 2**20

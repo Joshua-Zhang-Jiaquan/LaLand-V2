@@ -13,8 +13,9 @@ from .evaluate import finite
 from .model import LaLand, Stream
 from .objective import backward_example, plan
 from .packing import Example, Sampler, unique_evidence
+from .release import check_data, identity, validate_packing
 from .schedule import allocate
-from .train import optimizer_for
+from .train import optimizer_for, preflight
 
 
 def counts(size):
@@ -112,6 +113,9 @@ def packing_audit(corpus, cap=1048576, complete=False):
     c = recipe()
     training = c["training"]
     sampler = Sampler(corpus, training)
+    if complete:
+        preflight(dict(c, sanity=False), corpus, corpus.root, cap)
+        check_data(corpus.manifest)
     selected = {}
     for row in allocate(c, cap):
         stage = row["stage"]
@@ -125,6 +129,7 @@ def packing_audit(corpus, cap=1048576, complete=False):
     if complete:
         return dict(
             complete=True,
+            identity=identity(corpus, cap),
             inputs=sampler.used,
             labels=sampler.labels,
             linked=sampler.linked,
@@ -184,12 +189,17 @@ if __name__ == "__main__":
         if corpus.manifest["fixture"]:
             cli.error("schedule packing requires real data")
         result = packing_audit(corpus, args.cap, args.pack_all)
+        if args.pack_all:
+            validate_packing(result, identity(corpus, args.cap))
+            args.out = args.out or args.data / f"packing-{args.cap}.json"
         if args.smoke:
             result["mixed_update"] = mixed_smoke(corpus, args.smoke, torch.device(args.device))
         report = json.dumps(result, indent=2)
         if args.out:
             args.out.parent.mkdir(exist_ok=True, parents=True)
-            args.out.write_text(report)
+            temp = args.out.with_suffix(".json.part")
+            temp.write_text(report)
+            temp.replace(args.out)
         else:
             print(report)
         raise SystemExit

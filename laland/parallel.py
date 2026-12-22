@@ -9,6 +9,7 @@ import torch.distributed as dist
 
 from .memory import History
 from .model import Stream
+from .telemetry import active
 
 
 @dataclass
@@ -44,6 +45,9 @@ class ContextGroup:
             else:
                 buffer = torch.empty(sum(sizes), dtype=dtype, device=device)
             dist.broadcast(buffer, src=source, group=self.group)
+            metrics = active.get()
+            if metrics is not None and not sending:
+                metrics.counts["context_bytes"] += buffer.numel() * buffer.element_size()
             for i, piece in zip(indices, buffer.split(sizes)):
                 received[i] = piece.view(spec[i][1])
         h = History(count, pages, *received[1:6])
