@@ -14,7 +14,7 @@ The [model](laland/hl_model.py) reuses the stock Muir layers. The full L stack d
 
 ## Install and verify without training
 
-Use Python 3.11 or newer and a compatible PyTorch build. Install the target platform's CUDA PyTorch first. The following commands perform no optimizer steps. The paired check temporarily writes both sets of untrained weights, about 2.2 GB for the pilot or 22 GB for full FP32.
+Use Python 3.11 or newer and a compatible PyTorch build. Install the target platform's CUDA PyTorch first. The wheel constrains tokenizers to the 0.21–0.23 series because 1.0 lacks the trainer import used by the V2 reader. The following commands perform no optimizer steps. The paired check temporarily writes both sets of untrained weights, about 2.2 GB for the pilot or 22 GB for full FP32.
 
 ```bash
 umask 077
