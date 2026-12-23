@@ -13,7 +13,7 @@ hub = ["pyarrow>=17", "huggingface-hub>=0.30", "socksio"]
 test = ["pytest>=8", "ruff"]
 
 [tool.setuptools.package-data]
-laland = ["recipe.json"]
+laland = ["recipe.json", "hl_recipe.json", "hl.sh"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
