@@ -100,7 +100,7 @@ class High(nn.Module):
         self.gate = nn.Parameter(torch.tensor([0.05]))
 
     def observe(self, mid, s, save, history=True):
-        obs = self.bridge(mid)
+        obs = self.bridge(mid).float()
         if s.history and history:
             obs = obs + self.archive(mid, s)
         x, s.high = run(self.layers, obs, s.high, save)

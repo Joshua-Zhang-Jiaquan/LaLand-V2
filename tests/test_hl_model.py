@@ -73,3 +73,15 @@ def test_generation():
         assert solo[0] == out[idx]
         assert len(p.generate([prompt], limit=9, eos=solo[0][0], documents=[ids[idx]])[0]) == 1
     assert p.generate([[1]], limit=0) == [[]]
+
+
+@pytest.mark.parametrize("mode", VARIANTS)
+@torch.no_grad()
+def test_mixed_precision_state(mode):
+    p = Pair(recipe("tiny"), mode).eval()
+    with torch.autocast("cpu", dtype=torch.bfloat16):
+        logits, state = p.prefill(torch.randint(101, (2, 140)))
+    assert torch.isfinite(logits).all()
+    assert all(
+        memory.dtype == torch.float32 for memory, _ in (*state.early, *state.high, *state.late)
+    )

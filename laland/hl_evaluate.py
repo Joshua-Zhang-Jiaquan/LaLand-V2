@@ -117,23 +117,34 @@ def retrieval(pair, corpus, split, length, trials):
         raise ValueError("Unaligned retrieval length")
     rows = []
     for src in ["en_cc", "zh_cc"]:
-        raw = heldout(corpus, split, src, length + trials * 64)
+        raw = heldout(corpus, split, src, length + trials * 1024)
+        distractors = np.asarray(raw[:length], dtype="<u4").tobytes()
         for j in range(trials):
             base = raw[:length].copy()
-            tail = raw[length + 64 * j : length + 64 * (j + 1)]
-            key = tail[:8]
-            answer = tail[8:12]
-            other = tail[12:16]
-            fixed = tail[16:20]
-            key2 = tail[20:28]
-            if (
-                len({tuple(answer), tuple(other), tuple(fixed)}) != 3
-                or len({tuple(key), tuple(key2)}) < 2
-            ):
-                raise ValueError("Ambiguous held-out controls")
-            for pat in (key, answer):
-                if any(base[i : i + len(pat)] == pat for i in range(length - len(pat) + 1)):
-                    raise ValueError("Ambiguous evidence in distractors")
+            start = length + j * 1024
+            for off in range(start, start + 1024 - 28, 4):
+                tail = raw[off : off + 28]
+                key, answer, other, fixed, key2 = (
+                    tail[:8],
+                    tail[8:12],
+                    tail[12:16],
+                    tail[16:20],
+                    tail[20:28],
+                )
+                probes = (key, answer, other, fixed, key2)
+                if len(set(map(tuple, probes))) != len(probes):
+                    continue
+                if any(np.asarray(pat, dtype="<u4").tobytes() in distractors for pat in probes):
+                    continue
+                if any(
+                    np.asarray(pat, dtype="<u4").tobytes()
+                    in np.asarray(key + key2, dtype="<u4").tobytes()
+                    for pat in (answer, other, fixed)
+                ):
+                    continue
+                break
+            else:
+                raise ValueError("Insufficient unambiguous held-out evidence")
             pos = page * int(((j % 10) + 0.5) / 10 * (length // page - 2))
             idx = pos // page
             base[-8:] = key

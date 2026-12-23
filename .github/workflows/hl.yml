@@ -1,0 +1,30 @@
+name: H/L non-training checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    env:
+      OMP_NUM_THREADS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip wheel --no-deps . -w "$RUNNER_TEMP/wheels"
+      - run: |
+          wheel=$(find "$RUNNER_TEMP/wheels" -name '*.whl')
+          python -m pip install "$wheel[hl,test]"
+          python -m pip check
+          python -m ruff check laland tests
+          python -m ruff format --check laland tests
+          bash -n scripts/hl.sh
+          bash -n laland/hl.sh
+          cd "$RUNNER_TEMP"
+          python -m laland.audit
+          python -m laland.schedule --out "$RUNNER_TEMP/planned"
+          python -m laland.hl_audit --size full
+          python -m pytest -q "$GITHUB_WORKSPACE"/tests/test_hl*.py
