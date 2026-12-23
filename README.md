@@ -1,5 +1,7 @@
 # LaLand-V2
 
+**H/L Revision 1** has a [separate setup and verification guide](HL.md), uint32 data format, paired checkpoints and opt-in launcher. The sections below describe original V2.
+
 A PyTorch research implementation of the [LaLanD-Muir v2 design and Nex-N3 curriculum](https://chatgpt.com/share/6b29069b-c560-83ee-b16a-599a4c00fff1). The [original runbook configuration](laland/recipe.json) defines the 998,871,202-parameter model and 29,999,759,360 student input positions. The repository includes no pretrained weights or Nex-N3 records.
 
 For the full schedule, follow the [cluster preparation and launch guide](TRAINING.md). Installation does not start training. CUDA throughput, full-corpus packing and long-context quality require validation on the target devices.
