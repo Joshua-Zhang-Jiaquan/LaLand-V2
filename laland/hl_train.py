@@ -1,0 +1,500 @@
+"""H/L trainer. All stop steps are cumulative. No training runs on import."""
+
+import argparse
+import json
+import math
+import time
+from collections import Counter
+from pathlib import Path
+from uuid import uuid4
+
+import torch
+import torch.distributed as dist
+
+from .hl_checkpoint import (
+    exclusive,
+    gather,
+    loadfile,
+    publish,
+    publish_pair,
+    rank,
+    together,
+    verify,
+    world,
+)
+from .hl_config import SIZES, VARIANTS, digest, identity, ownership, recipe, seed
+from .hl_data import DOMAINS, Corpus, fixture, pack
+from .hl_model import Low, Pair
+from .hl_objective import (
+    Objective,
+    calibration,
+    collate,
+    counts,
+    group_batch,
+    group_parameters,
+    rates,
+    targets,
+)
+from .hl_parallel import buckets, full_state, initialize, layout, synchronize_count, wrap
+from .release import agree
+
+
+def options(p):
+    p.add_argument("--size", choices=SIZES, required=True)
+    p.add_argument("--variant", choices=VARIANTS, required=True)
+    p.add_argument("--history", action=argparse.BooleanOptionalAction, default=None)
+    p.add_argument("--stride", type=int, choices=[4, 8, 16], default=8)
+    p.add_argument("--rounds", type=int, choices=[1, 2, 4], default=2)
+    p.add_argument("--context", type=int)
+    p.add_argument("--larger-low", action="store_true")
+    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--micro", type=int, default=1)
+    p.add_argument("--data", type=Path)
+    p.add_argument("--out", type=Path)
+    p.add_argument("--resume", type=Path)
+    p.add_argument("--foundation", type=Path)
+    p.add_argument("--probe", type=Path)
+    p.add_argument("--profile", type=Path)
+    p.add_argument("--horizon", type=int, default=3815)
+    p.add_argument("--steps", type=int, default=3815)
+    p.add_argument("--save-every", type=int)
+    p.add_argument("--fixture", action="store_true")
+    p.add_argument("--no-velocity", action="store_true")
+    p.add_argument("--dry-run", action="store_true")
+    return p
+
+
+def configuration(a):
+    c = recipe(a.size, stride=a.stride, rounds=a.rounds, capacity=8192 // a.stride)
+    if a.context:
+        if a.context not in (4096, 16384, 65536, 131072, 262144, 524288, 1048576):
+            raise ValueError("Unsupported context")
+        c.update(context=a.context, capacity=max(c["capacity"], a.context // (16 * a.stride)))
+    if a.larger_low:
+        if a.variant != "low":
+            raise ValueError("Larger causal control only")
+        c["low"][1] += max(2, c["low"][1] // 2)
+    if a.no_velocity and a.variant != "diffusion":
+        raise ValueError("Velocity loss applies to diffusion only")
+    if a.variant == "low" and a.history:
+        raise ValueError("L-only bypasses H")
+    if not (1 <= a.steps <= a.horizon) or (a.save_every is not None and a.save_every < 1):
+        raise ValueError("Invalid horizon or cadence")
+    if a.fixture and (a.size != "tiny" or a.data):
+        raise ValueError("Fixture requires tiny and no other data")
+    return c
+
+
+def prepare(a, phase):
+    c = configuration(a)
+    device, target = initialize(a.size == "tiny")
+    shape = layout(c, a.micro)
+    if a.fixture:
+        if a.out is None:
+            raise ValueError("Need an output root")
+        path = a.out / "fixture"
+
+        def build():
+            if not path.exists():
+                pack(fixture(a.out / "raw"), path, c["context"], a.seed)
+
+        together(build, True)
+    else:
+        path = a.data
+    if path is None:
+        raise ValueError("Need a released H/L corpus")
+    corpus = Corpus(path)
+    if (
+        corpus.width != c["context"]
+        or corpus.report["vocab"] != c["vocab"]
+        or corpus.report["fixture"] != (a.size == "tiny")
+    ):
+        raise ValueError("Wrong token store or context")
+    hist = a.variant in ("iterative", "diffusion") if a.history is None else a.history
+    run = dict(
+        config=c,
+        variant=a.variant,
+        history=hist,
+        seed=a.seed,
+        data=corpus.digest,
+        target=target,
+        source=identity(),
+        precision="fp32" if device.type == "cpu" else "bf16-fp32-scan",
+        dtype="<u4",
+        horizon=a.horizon,
+        velocity=a.variant == "diffusion" and not a.no_velocity,
+        world=world(),
+        layout=shape,
+        phase=phase,
+        foundation=None,
+        branch=0,
+    )
+    if a.foundation:
+        base = verify(a.foundation, training=True)
+        old = base["run"]
+        if (
+            old["variant"] != "low"
+            or old["phase"] != "train"
+            or any(old[k] != run[k] for k in ("data", "target", "seed", "horizon", "layout"))
+            or old["config"]["low"] != c["low"]
+            or old["config"]["split"] != c["split"]
+        ):
+            raise ValueError("Incompatible L foundation")
+        run.update(foundation=base["files"]["L.pt"], branch=base["step"])
+    if run["velocity"] and not a.foundation and not a.fixture:
+        raise ValueError("Diffusion requires a frozen L foundation")
+    if a.variant != "low" and a.size != "tiny" and not a.foundation:
+        raise ValueError("Branch H from the shared L foundation")
+    agree(
+        run=digest(run),
+        out=str(a.out),
+        resume=str(a.resume),
+        until=a.steps,
+        probe=str(a.probe),
+        profile=str(a.profile),
+    )
+    return c, device, corpus, run
+
+
+def state_rng(device):
+    return dict(
+        cpu=torch.get_rng_state(),
+        cuda=torch.cuda.get_rng_state(device) if device.type == "cuda" else None,
+    )
+
+
+def restore_rng(s, device):
+    torch.set_rng_state(s["cpu"])
+    if device.type == "cuda":
+        torch.cuda.set_rng_state(s["cuda"], device)
+
+
+def restore_optimizer(opt, stored, fork):
+    if not fork:
+        opt.load_state_dict(stored)
+        return
+    # Preserve the L moments exactly. H and interface parameters have no prior state.
+    fresh = opt.state_dict()
+    for source in stored["param_groups"]:
+        if source["owner"] != "L":
+            continue
+        target = next(
+            g
+            for g in fresh["param_groups"]
+            if g["owner"] == "L" and g["weight_decay"] == source["weight_decay"]
+        )
+        for src, dest in zip(source["params"], target["params"], strict=True):
+            if src in stored["state"]:
+                fresh["state"][dest] = stored["state"][src]
+    opt.load_state_dict(fresh)
+
+
+def instance(a, c, device, corpus, run):
+    torch.manual_seed(seed("weights", a.seed))
+    pair = Pair(c, a.variant, run["history"])
+    owners = ownership(pair)
+    checkpoint = a.resume or a.foundation
+    start = cursor = spent = 0
+    saved = None
+    if checkpoint:
+        prior = verify(checkpoint, run if a.resume else None, True)
+        agree(snapshot=digest(prior))
+        saved = loadfile(checkpoint / f"rank-{rank()}.pt")
+        pair.low.load_state_dict(loadfile(checkpoint / "L.pt"))
+        if a.resume:
+            pair.high.load_state_dict(loadfile(checkpoint / "H.pt"))
+        start = prior["step"]
+        cursor, spent = saved["cursor"], saved["tokens"]
+        if cursor != start * c["windows"] or saved["scheduler"] != [start, run["horizon"]]:
+            raise ValueError("Sampler or scheduler mismatch")
+    sharded = run["layout"]["sharded"]
+    groups = group_parameters(pair)
+    model = wrap(Objective(pair), device, sharded)
+    optimizer = torch.optim.AdamW(
+        groups, lr=0.0, betas=(0.9, 0.999), eps=1e-8, fused=device.type == "cuda"
+    )
+    if saved:
+        restore_optimizer(optimizer, saved["optimizer"], not a.resume)
+    teacher = pca = None
+    if run["velocity"]:
+        low = Low(c)
+        if a.foundation:
+            low.load_state_dict(loadfile(a.foundation / "L.pt"))
+        else:
+            low.load_state_dict(
+                loadfile(a.out / "fixture-teacher.pt") if a.resume else pair.low.state_dict()
+            )
+        if not a.foundation and not a.resume:
+            together(lambda: torch.save(low.state_dict(), a.out / "fixture-teacher.pt"), True)
+        teacher = wrap(low.requires_grad_(False).eval(), device, sharded, True)
+        if a.resume:
+            pca = loadfile(checkpoint / "pca.pt")
+        else:
+            pca = calibration(teacher, corpus, c, device, 256 if a.fixture else 32768)
+            pca["teacher"] = run["foundation"]
+        if pca["teacher"] != run["foundation"] or pca["data"] != corpus.digest:
+            raise ValueError("Wrong teacher calibration")
+        pca = {k: v.to(device) if torch.is_tensor(v) else v for k, v in pca.items()}
+        if world() > 1:
+            for key in ("mean", "scale", "basis"):
+                dist.broadcast(pca[key], 0)
+    if saved:
+        restore_rng(saved["rng"], device)
+    return pair, owners, model, optimizer, teacher, pca, start, cursor, spent
+
+
+def batch_args(pieces, device, run, draw):
+    return (
+        *collate(pieces, device),
+        [p["document"] for p in pieces],
+        [p["offset"] for p in pieces],
+        seed("plan", run["seed"]),
+        draw,
+    )
+
+
+@torch.no_grad()
+def validate(model, corpus, device, run):
+    model.eval()
+    sums = Counter()
+    denom = Counter()
+    # Same dev subset on every worker, including FSDP collectives.
+    for i in range(min(32, corpus.windows("dev"))):
+        for group in group_batch(corpus.window(i, "dev")).values():
+            args = batch_args(group, device, run, 0)
+            with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
+                losses = model(*args)[0]
+            for p, loss in zip(group, losses.tolist()):
+                by = counts([p])
+                denom.update(by)
+                sums[next(iter(by))] += loss
+    model.train()
+    if not sum(denom.values()) or any(not math.isfinite(v) for v in sums.values()):
+        raise ValueError("Invalid validation loss")
+    return {k: sums[k] / n for k, n in denom.items() if n}
+
+
+def reduce_stats(data, op, device):
+    t = torch.tensor(data, dtype=torch.float64, device=device)
+    if world() > 1:
+        dist.all_reduce(t, op)
+    return t.tolist()
+
+
+def update(pair, model, opt, teacher, pca, device, run, pieces, step):
+    c = run["config"]
+    layout = run["layout"]
+    labels = counts(pieces)
+    total = synchronize_count(sum(labels.values()), device)
+    if not total:
+        raise ValueError("No active targets")
+    # DDP/FSDP average across ranks. Each microbatch contributes its sum exactly once.
+    factor = world() / total
+    lr_l, lr_h = rates(step, run["horizon"], run["branch"])
+    pair.gate_scale = min(1.0, (step - run["branch"]) / 200)
+    for g in opt.param_groups:
+        g["lr"] = lr_l if g["owner"] == "L" else lr_h
+    opt.zero_grad(set_to_none=True)
+    amounts = Counter()
+    aux_sum = plan_sum = hit_sum = calls = teacher_work = anchor_count = 0
+    for index in range(layout["accumulation"]):
+        bucket = [p for p in pieces if p["acc"] == index]
+        for batch, real in buckets(group_batch(bucket), layout["sharded"]):
+            args = batch_args(batch, device, run, step)
+            clean = targets(teacher, pca, args[0]) if teacher is not None else None
+            with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
+                ce, aux, pnorm, hits = model(*args, clean)
+                loss = ce.sum() * factor + 0.1 * aux * factor
+            if not torch.isfinite(loss):
+                raise FloatingPointError("Nonfinite H/L objective")
+            loss.backward()
+            if real:
+                for p, lval in zip(batch, ce.detach().tolist()):
+                    amounts[next(iter(counts([p])))] += lval
+                aux_sum += float(aux.detach())
+                plan_sum += float(pnorm)
+                hit_sum += float(hits)
+                calls += 1
+                if run["variant"] != "low":
+                    anchor_count += sum(math.ceil(len(p["ids"]) / c["stride"]) for p in batch)
+                if clean is not None:
+                    teacher_work += args[0].numel()
+    squares = Counter()
+    for group in opt.param_groups:
+        squares[group["owner"]] += sum(
+            float(g.grad.detach().float().norm() ** 2)
+            for g in group["params"]
+            if g.grad is not None
+        )
+    keys = ["L", "H", "interface"]
+    grad = reduce_stats([squares[k] for k in keys], dist.ReduceOp.SUM, device)
+    copies = world() / (8 if layout["sharded"] else 1)
+    grad = {k: math.sqrt(v / copies) for k, v in zip(keys, grad)}
+    if any(not math.isfinite(v) for v in grad.values()):
+        raise FloatingPointError("Nonfinite gradient")
+    if layout["sharded"]:
+        model.clip_grad_norm_(1.0)
+    else:
+        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
+    opt.step()
+    sums = reduce_stats(
+        [amounts[d] for d in DOMAINS]
+        + [labels[d] for d in DOMAINS]
+        + [aux_sum, plan_sum, hit_sum, calls, teacher_work, anchor_count],
+        dist.ReduceOp.SUM,
+        device,
+    )
+    losses = {d: sums[i] / sums[4 + i] for i, d in enumerate(DOMAINS) if sums[4 + i]}
+    return dict(
+        ce_by_domain=losses,
+        ce=sum(sums[:4]) / total,
+        aux=sums[8] / total,
+        plan_norm=sums[9] / sums[11],
+        history_read_rate=sums[10] / sums[11],
+        teacher_positions=int(sums[12]),
+        anchors=int(sums[13]),
+        grad=grad,
+        active_targets=total,
+        lr_L=lr_l,
+        lr_H=lr_h,
+    )
+
+
+def run_steps(a, phase="train", attempt=None):
+    c, device, corpus, run = prepare(a, phase)
+    if a.out is None:
+        raise ValueError("Need --out")
+    stop = a.steps
+    if not run["branch"] < stop <= min(a.horizon, corpus.windows("train") // c["windows"]):
+        raise ValueError("Incomplete inventory or invalid cumulative stop")
+    if phase == "train" and a.size != "tiny":
+        from .hl_release import require
+
+        require(a, run)
+    attempt = gather(attempt or uuid4().hex)[0]
+    out = a.out
+    with exclusive(out, attempt):
+
+        def guard():
+            record = out / "run.json"
+            if a.resume:
+                if (
+                    a.resume.parent.resolve() != out.resolve()
+                    or json.loads(record.read_text()) != run
+                ):
+                    raise ValueError("Resume in the original output root")
+                if max(out.glob("step-*/complete.json")).parent != a.resume:
+                    raise ValueError("Resume latest complete pair")
+            elif record.exists() or any(out.glob("step-*")):
+                raise ValueError("Use an empty run directory")
+            else:
+                publish(record, run)
+
+        together(guard, True)
+        pair, owners, model, opt, teacher, pca, start, cursor, spent = instance(
+            a, c, device, corpus, run
+        )
+        if start >= stop:
+            raise ValueError("No remaining updates")
+        snapshot = None
+        for step in range(start + 1, stop + 1):
+            if device.type == "cuda":
+                torch.cuda.synchronize(device)
+                torch.cuda.reset_peak_memory_stats(device)
+            t0 = time.perf_counter()
+            parts = []
+            for j in range(rank(), c["windows"], world()):
+                for piece in corpus.window(cursor + j):
+                    parts.append(dict(piece, acc=j // (world() * a.micro)))
+            cursor += c["windows"]
+            sources = Counter()
+            for p in parts:
+                sources[p["source"]] += len(p["ids"])
+            combined = Counter()
+            for stats in gather(sources):
+                combined.update(stats)
+            n = sum(combined.values())
+            spent += n
+            stats = update(pair, model, opt, teacher, pca, device, run, parts, step)
+            if device.type == "cuda":
+                torch.cuda.synchronize(device)
+            elapsed, peak = reduce_stats(
+                [
+                    time.perf_counter() - t0,
+                    torch.cuda.max_memory_reserved(device) if device.type == "cuda" else 0,
+                ],
+                dist.ReduceOp.MAX,
+                device,
+            )
+            if elapsed <= 0:
+                raise ValueError("Invalid update time")
+            val = step == stop or step % (1000 if a.size == "full" else 250) == 0
+            metrics = validate(model, corpus, device, run) if val else {}
+            score = sum(metrics.values()) / len(metrics) if metrics else None
+            save = val or step % (a.save_every or (500 if a.size == "full" else 250)) == 0
+            gate = reduce_stats(
+                [float(pair.high.gate.detach().float().abs().sum())], dist.ReduceOp.SUM, device
+            )[0] / (world() / (8 if run["layout"]["sharded"] else 1))
+            record = dict(
+                step=step,
+                attempt=attempt,
+                restored=start if step == start + 1 else None,
+                **stats,
+                positions=n,
+                total=spent,
+                sources=combined,
+                padding=c["windows"] * c["context"] - n,
+                seconds=elapsed,
+                peak_reserved=peak,
+                validation=metrics,
+                gate=gate * pair.gate_scale,
+                examples_per_second=synchronize_count(len(parts), device) / elapsed,
+                tokens_per_second=n / elapsed,
+            )
+            if save:
+                local = dict(
+                    cursor=cursor,
+                    tokens=spent,
+                    optimizer=opt.state_dict(),
+                    rng=state_rng(device),
+                    scheduler=[step, a.horizon],
+                )
+                snapshot = publish_pair(
+                    out,
+                    run,
+                    step,
+                    full_state(model),
+                    local,
+                    owners,
+                    pair.gate_scale,
+                    run["foundation"] if pca else None,
+                    pca,
+                    score,
+                    step == stop,
+                )
+            if not rank():
+                with (out / "train.jsonl").open("a") as f:
+                    f.write(json.dumps(record, allow_nan=False) + "\n")
+                if step % 10 == 0 or save:
+                    print(json.dumps(record), flush=True)
+        return snapshot
+
+
+def main():
+    a = options(argparse.ArgumentParser(description=__doc__)).parse_args()
+    if a.dry_run:
+        from .hl_audit import audit
+
+        print(
+            json.dumps(audit(configuration(a), variant=a.variant, history=a.history is not False))
+        )
+        return
+    try:
+        run_steps(a)
+    finally:
+        if dist.is_initialized():
+            dist.destroy_process_group()
+
+
+if __name__ == "__main__":
+    main()
