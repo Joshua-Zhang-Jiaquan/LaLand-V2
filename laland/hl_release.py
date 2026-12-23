@@ -13,15 +13,17 @@ from .data import checksum
 from .hl_checkpoint import gather, publish, rank, verify
 from .hl_config import digest, identity
 from .hl_parallel import initialize
-from .hl_train import options, prepare, run_steps
+from .hl_train import bounds, options, prepare, run_steps
 
 
 def validate_rows(rows, run, n):
     if len(rows) != n or not rows[0]["attempt"] or len({r["attempt"] for r in rows}) != 1:
         raise ValueError("Need one complete attempt")
     for i, row in enumerate(rows, 1):
-        step = i + run["branch"]
-        expected = step - 1 if i == 2 or (i == 1 and run["branch"]) else None
+        step = i + max(run["branch"], run.get("origin", 0))
+        expected = (
+            step - 1 if i == 2 or (i == 1 and max(run["branch"], run.get("origin", 0))) else None
+        )
         if row["step"] != step or row["restored"] != expected:
             raise ValueError("Missing actual restart")
         if not all(
@@ -67,10 +69,10 @@ def verify_proof(path, run, phase, n):
         raise ValueError("Changed log")
     rows = [json.loads(x) for x in (path / "train.jsonl").read_text().splitlines()]
     validate_rows(rows, run, n)
-    step = path / f"step-{run['branch'] + n:08d}"
+    step = path / f"step-{max(run['branch'], run.get('origin', 0)) + n:08d}"
     state = verify(step, dict(run, phase=phase), True)
     if (
-        state["step"] != run["branch"] + n
+        state["step"] != max(run["branch"], run.get("origin", 0)) + n
         or digest(state) != info["pair"]
         or info["attempt"] != rows[0]["attempt"]
     ):
@@ -93,9 +95,9 @@ def experiment(a, phase):
     n = 2 if phase == "probe" else 120
     attempt = gather(uuid4().hex)[0]
     t0 = time.perf_counter()
-    a.steps = run["branch"] + 1
+    a.steps = max(run["branch"], run.get("origin", 0)) + 1
     a.resume = run_steps(a, phase, attempt)
-    a.steps = run["branch"] + n
+    a.steps = max(run["branch"], run.get("origin", 0)) + n
     last = run_steps(a, phase, attempt)
     wall = max(gather(time.perf_counter() - t0))
     if not rank():
@@ -134,7 +136,7 @@ def main():
                 print(json.dumps(dict(source=identity(), target=target)))
         elif a.phase == "check":
             c, _, data, run = prepare(a, "train")
-            if not run["branch"] < a.steps <= min(data.windows("train") // c["windows"], a.horizon):
+            if not bounds(run, data)[0] < a.steps <= bounds(run, data)[1]:
                 raise ValueError("Insufficient positions or invalid horizon")
             if a.out and (a.out / ".writer").exists():
                 raise ValueError("Output already active")

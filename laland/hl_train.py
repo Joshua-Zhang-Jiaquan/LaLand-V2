@@ -53,6 +53,8 @@ def options(p):
     p.add_argument("--out", type=Path)
     p.add_argument("--resume", type=Path)
     p.add_argument("--foundation", type=Path)
+    p.add_argument("--extension", type=Path)
+    p.add_argument("--parent", type=Path)
     p.add_argument("--probe", type=Path)
     p.add_argument("--profile", type=Path)
     p.add_argument("--horizon", type=int, default=3815)
@@ -70,6 +72,8 @@ def configuration(a):
         if a.context not in (4096, 16384, 65536, 131072, 262144, 524288, 1048576):
             raise ValueError("Unsupported context")
         c.update(context=a.context, capacity=max(c["capacity"], a.context // (16 * a.stride)))
+    if c["context"] > 4096:
+        c["windows"] = max(16, 524288 // c["context"])
     if a.larger_low:
         if a.variant != "low":
             raise ValueError("Larger causal control only")
@@ -89,6 +93,17 @@ def prepare(a, phase):
     c = configuration(a)
     device, target = initialize(a.size == "tiny")
     shape = layout(c, a.micro)
+    agree(
+        config=digest(c),
+        phase=phase,
+        out=str(a.out),
+        fixture=a.fixture,
+        seed=a.seed,
+        variant=a.variant,
+        layout=digest(shape),
+        target=digest(target),
+        source=identity(),
+    )
     if a.fixture:
         if a.out is None:
             raise ValueError("Need an output root")
@@ -103,7 +118,7 @@ def prepare(a, phase):
         path = a.data
     if path is None:
         raise ValueError("Need a released H/L corpus")
-    corpus = Corpus(path)
+    corpus = together(lambda: Corpus(path))
     if (
         corpus.width != c["context"]
         or corpus.report["vocab"] != c["vocab"]
@@ -117,6 +132,8 @@ def prepare(a, phase):
         history=hist,
         seed=a.seed,
         data=corpus.digest,
+        tokenizer=digest(corpus.manifest.get("tokenizer")),
+        origin=0,
         target=target,
         source=identity(),
         precision="fp32" if device.type == "cpu" else "bf16-fp32-scan",
@@ -135,7 +152,14 @@ def prepare(a, phase):
         if (
             old["variant"] != "low"
             or old["phase"] != "train"
-            or any(old[k] != run[k] for k in ("data", "target", "seed", "horizon", "layout"))
+            or any(
+                old[k] != run[k]
+                for k in (
+                    ("tokenizer", "target", "seed", "horizon")
+                    if a.parent
+                    else ("data", "target", "seed", "horizon", "layout")
+                )
+            )
             or old["config"]["low"] != c["low"]
             or old["config"]["split"] != c["split"]
         ):
@@ -145,6 +169,13 @@ def prepare(a, phase):
         raise ValueError("Diffusion requires a frozen L foundation")
     if a.variant != "low" and a.size != "tiny" and not a.foundation:
         raise ValueError("Branch H from the shared L foundation")
+    if c["context"] > 4096:
+        from .hl_context import extension
+
+        run["extension"] = extension(a, corpus, run)
+        run["origin"] = run["extension"]["origin"]
+    elif a.extension or a.parent:
+        raise ValueError("Context extension requires a new length")
     agree(
         run=digest(run),
         out=str(a.out),
@@ -193,7 +224,7 @@ def instance(a, c, device, corpus, run):
     torch.manual_seed(seed("weights", a.seed))
     pair = Pair(c, a.variant, run["history"])
     owners = ownership(pair)
-    checkpoint = a.resume or a.foundation
+    checkpoint = a.resume or a.parent or a.foundation
     start = cursor = spent = 0
     saved = None
     if checkpoint:
@@ -201,12 +232,16 @@ def instance(a, c, device, corpus, run):
         agree(snapshot=digest(prior))
         saved = loadfile(checkpoint / f"rank-{rank()}.pt")
         pair.low.load_state_dict(loadfile(checkpoint / "L.pt"))
-        if a.resume:
+        if a.resume or a.parent:
             pair.high.load_state_dict(loadfile(checkpoint / "H.pt"))
         start = prior["step"]
         cursor, spent = saved["cursor"], saved["tokens"]
-        if cursor != start * c["windows"] or saved["scheduler"] != [start, run["horizon"]]:
+        if cursor != (start - prior["run"]["origin"]) * prior["run"]["config"]["windows"] or saved[
+            "scheduler"
+        ] != [start, run["horizon"]]:
             raise ValueError("Sampler or scheduler mismatch")
+        if a.parent and not a.resume:
+            cursor = 0
     sharded = run["layout"]["sharded"]
     groups = group_parameters(pair)
     model = wrap(Objective(pair), device, sharded)
@@ -214,7 +249,7 @@ def instance(a, c, device, corpus, run):
         groups, lr=0.0, betas=(0.9, 0.999), eps=1e-8, fused=device.type == "cuda"
     )
     if saved:
-        restore_optimizer(optimizer, saved["optimizer"], not a.resume)
+        restore_optimizer(optimizer, saved["optimizer"], not (a.resume or a.parent))
     teacher = pca = None
     if run["velocity"]:
         low = Low(c)
@@ -227,12 +262,12 @@ def instance(a, c, device, corpus, run):
         if not a.foundation and not a.resume:
             together(lambda: torch.save(low.state_dict(), a.out / "fixture-teacher.pt"), True)
         teacher = wrap(low.requires_grad_(False).eval(), device, sharded, True)
-        if a.resume:
+        if a.resume or a.parent:
             pca = loadfile(checkpoint / "pca.pt")
         else:
             pca = calibration(teacher, corpus, c, device, 256 if a.fixture else 32768)
             pca["teacher"] = run["foundation"]
-        if pca["teacher"] != run["foundation"] or pca["data"] != corpus.digest:
+        if pca["teacher"] != run["foundation"] or (not a.parent and pca["data"] != corpus.digest):
             raise ValueError("Wrong teacher calibration")
         pca = {k: v.to(device) if torch.is_tensor(v) else v for k, v in pca.items()}
         if world() > 1:
@@ -321,11 +356,11 @@ def update(pair, model, opt, teacher, pca, device, run, pieces, step):
                     teacher_work += args[0].numel()
     squares = Counter()
     for group in opt.param_groups:
-        squares[group["owner"]] += sum(
-            float(g.grad.detach().float().norm() ** 2)
-            for g in group["params"]
-            if g.grad is not None
-        )
+        entries = [
+            g.grad.detach().float().norm().square() for g in group["params"] if g.grad is not None
+        ]
+        if entries:
+            squares[group["owner"]] += float(torch.stack(entries).sum())
     keys = ["L", "H", "interface"]
     grad = reduce_stats([squares[k] for k in keys], dist.ReduceOp.SUM, device)
     copies = world() / (8 if layout["sharded"] else 1)
@@ -360,12 +395,19 @@ def update(pair, model, opt, teacher, pca, device, run, pieces, step):
     )
 
 
+def bounds(run, corpus):
+    first = max(run["branch"], run["origin"])
+    stop = run["origin"] + corpus.windows("train") // run["config"]["windows"]
+    return first, min(run["horizon"], stop, run.get("extension", {}).get("limit", stop))
+
+
 def run_steps(a, phase="train", attempt=None):
     c, device, corpus, run = prepare(a, phase)
     if a.out is None:
         raise ValueError("Need --out")
     stop = a.steps
-    if not run["branch"] < stop <= min(a.horizon, corpus.windows("train") // c["windows"]):
+    first, last = bounds(run, corpus)
+    if not first < stop <= last:
         raise ValueError("Incomplete inventory or invalid cumulative stop")
     if phase == "train" and a.size != "tiny":
         from .hl_release import require
@@ -400,7 +442,8 @@ def run_steps(a, phase="train", attempt=None):
         for step in range(start + 1, stop + 1):
             if device.type == "cuda":
                 torch.cuda.synchronize(device)
-                torch.cuda.reset_peak_memory_stats(device)
+                if step > start + 1:
+                    torch.cuda.reset_peak_memory_stats(device)
             t0 = time.perf_counter()
             parts = []
             for j in range(rank(), c["windows"], world()):
@@ -411,8 +454,10 @@ def run_steps(a, phase="train", attempt=None):
             for p in parts:
                 sources[p["source"]] += len(p["ids"])
             combined = Counter()
+            sync_start = time.perf_counter()
             for stats in gather(sources):
                 combined.update(stats)
+            source_sync = time.perf_counter() - sync_start
             n = sum(combined.values())
             spent += n
             stats = update(pair, model, opt, teacher, pca, device, run, parts, step)
@@ -471,6 +516,28 @@ def run_steps(a, phase="train", attempt=None):
                     pca,
                     score,
                     step == stop,
+                )
+            wall, peak_all, sync = reduce_stats(
+                [
+                    time.perf_counter() - t0,
+                    torch.cuda.max_memory_reserved(device) if device.type == "cuda" else 0,
+                    source_sync,
+                ],
+                dist.ReduceOp.MAX,
+                device,
+            )
+            record.update(
+                wall_seconds=wall,
+                source_gather_seconds=sync,
+                peak_reserved=max(peak_all, peak),
+                gpu_hours=wall * world() / 3600 if device.type == "cuda" else 0.0,
+                gradient_payload_bytes=sum(
+                    p.numel() * p.element_size() for p in model.parameters() if p.grad is not None
+                ),
+            )
+            if isinstance(model, torch.nn.parallel.DistributedDataParallel):
+                record["ddp_backward_comm_ns"] = model._get_ddp_logging_data().get(
+                    "backward_comm_time"
                 )
             if not rank():
                 with (out / "train.jsonl").open("a") as f:

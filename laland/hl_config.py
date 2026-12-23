@@ -42,7 +42,7 @@ def recipe(size="full", **changes):
 
 
 def validate(c):
-    if c["family"] != "hl_v1" or c["size"] not in SIZES:
+    if c["family"] != "hl_v1" or c["size"] not in SIZES or c["version"] != 1:
         raise ValueError("Wrong model family or size")
     for name, n in (("low", 3), ("high", 3), ("ref", 2), ("ranks", 4), ("ref_ranks", 4)):
         if len(c[name]) != n or any(type(i) is not int or i <= 0 for i in c[name]):

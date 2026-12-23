@@ -150,7 +150,7 @@ def group_parameters(pair):
             if name.startswith("high.layers.")
             else "interface"
         )
-        decay = param.ndim >= 2 and not name.endswith(".slot")
+        decay = param.ndim >= 2
         groups[owner, decay].append(param)
     if seen != {id(p) for p in pair.parameters() if p.requires_grad}:
         raise ValueError("Missing parameter")

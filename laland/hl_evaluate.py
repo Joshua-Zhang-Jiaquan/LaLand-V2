@@ -1,0 +1,311 @@
+"""Held-out H/L losses, cached incremental scoring and controlled retrieval."""
+
+import argparse
+import math
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from .hl_checkpoint import model_at, publish
+from .hl_config import digest, seed
+from .hl_data import Corpus, domain
+from .hl_objective import chunk_ce, collate
+
+
+def dev(pair, corpus, split, limit, draws, controls=()):
+    device = pair.low.embed.weight.device
+    output = []
+    words = Counter()
+    losses = Counter()
+    byte_totals = Counter()
+    changed = Counter()
+    queries = 0
+    for i in range(min(limit, corpus.windows(split))):
+        for piece in corpus.window(i, split):
+            ids, valid = collate([piece], device)
+            count = int(valid.sum())
+            if count == 0:
+                continue
+            label = domain(piece["source"])
+            sample = digest([piece["document"], piece["offset"]])
+            item = dict(id=sample, domain=label, tokens=count, losses=defaultdict(list))
+            raw = piece["ids"]
+            if corpus.tokenizer:
+                mask = piece["active"]
+                spans = np.where(np.diff(np.r_[False, mask, False]))[0].reshape(-1, 2)
+                item["bytes"] = sum(
+                    len(
+                        corpus.tokenizer.decode(
+                            raw[a:b].tolist(), skip_special_tokens=False
+                        ).encode()
+                    )
+                    for a, b in spans
+                )
+                byte_totals[label] += item["bytes"]
+            for draw in range(draws):
+                state = pair.initial(1, [piece["document"]], [piece["offset"]], seed("eval"), draw)
+                for mode in ("full", *controls):
+                    h, _, _, _ = pair.hidden(ids, state, False, control=mode)
+                    if controls:
+                        response = int(pair.low.logits(h[:, -1]).argmax())
+                        if mode == "full":
+                            base = response
+                            queries += 1
+                        else:
+                            changed[mode] += int(response != base)
+                    loss = chunk_ce(h, pair.low.embed.weight, ids, valid)[0].item()
+                    if not math.isfinite(loss):
+                        raise ValueError("Nonfinite evaluation loss")
+                    item["losses"][mode].append(loss)
+            item["nll"] = float(np.mean(item["losses"]["full"])) / count
+            losses[label] += count * item["nll"]
+            words[label] += count
+            output.append(item)
+    if not output:
+        raise ValueError("Empty held-out split")
+    domains = {k: losses[k] / n for k, n in words.items()}
+    return dict(
+        split=split,
+        domains=domains,
+        mean=float(np.mean(list(domains.values()))),
+        items=output,
+        changed_fraction={k: v / queries for k, v in changed.items()},
+        bits_per_byte={k: losses[k] / math.log(2) / v for k, v in byte_totals.items() if v},
+    )
+
+
+def incremental(pair, ids, identity, limit=1, chunk=256, control=None):
+    device = pair.low.embed.weight.device
+    s = pair.initial(1, [identity], seed=seed("eval"))
+    for i in range(0, len(ids), chunk):
+        x = torch.tensor(ids[i : i + chunk], dtype=torch.long, device=device)[None]
+        h, s, _, _ = pair.hidden(x, s, control=control)
+    selected = s.selected
+    predictions = []
+    for i in range(limit):
+        next_id = int(pair.low.logits(h[:, -1]).argmax())
+        predictions.append(next_id)
+        if i + 1 < limit:
+            h, s, _, _ = pair.hidden(torch.tensor([[next_id]], device=device), s, control=control)
+    return predictions, selected, s
+
+
+def finite(s):
+    tensors = [s.keys, s.values, s.pending, s.guide] + [
+        t for layer in (*s.early, *s.high, *s.late) for t in layer
+    ]
+    return all(t is None or bool(torch.isfinite(t).all()) for t in tensors)
+
+
+def heldout(corpus, split, src, n):
+    buf = []
+    for idx in range(corpus.windows(split)):
+        for p in corpus.window(idx, split):
+            if p["source"] == src:
+                buf.extend(p["ids"].tolist())
+            if len(buf) >= n:
+                return buf[:n]
+    raise ValueError(f"Insufficient {src} held-out positions for {n}")
+
+
+def retrieval(pair, corpus, split, length, trials):
+    k = pair.config["stride"]
+    page = k * pair.config["page"]
+    if length < page * 4 or length % k:
+        raise ValueError("Unaligned retrieval length")
+    rows = []
+    for src in ["en_cc", "zh_cc"]:
+        raw = heldout(corpus, split, src, length + trials * 64)
+        for j in range(trials):
+            base = raw[:length].copy()
+            tail = raw[length + 64 * j : length + 64 * (j + 1)]
+            key = tail[:8]
+            answer = tail[8:12]
+            other = tail[12:16]
+            fixed = tail[16:20]
+            key2 = tail[20:28]
+            if (
+                len({tuple(answer), tuple(other), tuple(fixed)}) != 3
+                or len({tuple(key), tuple(key2)}) < 2
+            ):
+                raise ValueError("Ambiguous held-out controls")
+            for pat in (key, answer):
+                if any(base[i : i + len(pat)] == pat for i in range(length - len(pat) + 1)):
+                    raise ValueError("Ambiguous evidence in distractors")
+            pos = page * int(((j % 10) + 0.5) / 10 * (length // page - 2))
+            idx = pos // page
+            base[-8:] = key
+            full = base.copy()
+            full[pos : pos + 12] = key + answer
+            identity = (src, j)
+            pred, ids, s = incremental(pair, full, identity, 4)
+            removed, _, state = incremental(pair, base, identity, 4)
+            if not finite(s) or not finite(state):
+                raise ValueError("Nonfinite archive state")
+            ranked = ids[0, -1].tolist() if ids is not None else []
+            # Two orders, fixed unrelated evidence, identical query and stochastic stream.
+            changed = unchanged = True
+            for old, new in ((answer, other), (other, answer)):
+                prompt = base.copy()
+                prompt[pos : pos + 12] = key + old
+                prompt[-page * 2 : -page * 2 + 12] = key2 + fixed
+                prompt[-page : -page + 12] = key + new
+                changed &= incremental(pair, prompt, identity, 4)[0] == new
+                prompt[-8:] = key2
+                unchanged &= incremental(pair, prompt, identity, 4)[0] == fixed
+            rows.append(
+                dict(
+                    lang=src,
+                    depth=j % 10,
+                    hit=idx in ranked,
+                    hit4=idx in ranked[:4],
+                    hit8=idx in ranked[:8] if pair.config["topk"] >= 8 else None,
+                    exact=pred == answer,
+                    removed=removed == answer,
+                    latest=changed,
+                    unrelated=unchanged,
+                    prediction=pred,
+                    target=answer,
+                )
+            )
+    return rows
+
+
+def promotion(rows, dev_now, reference, length, capacity):
+    required = {"english", "chinese"}
+    if not required <= dev_now.keys() or not required <= reference.keys():
+        raise ValueError("Need both languages")
+    if length not in (131072, 524288):
+        raise ValueError("Invalid promotion length")
+    if length == 524288 and not capacity:
+        return False
+    for field, lang in [("english", "en_cc"), ("chinese", "zh_cc")]:
+        group = [r for r in rows if r["lang"] == lang]
+        if len(group) != 20 or Counter(r["depth"] for r in group) != Counter(
+            {i: 2 for i in range(10)}
+        ):
+            return False
+        if not (0 < dev_now[field] <= 1.02 * reference[field] < math.inf):
+            return False
+        if (
+            sum(r["hit"] for r in group) < 14
+            or sum(int(r["exact"]) - int(r["removed"]) for r in group) < 2
+        ):
+            return False
+    return True
+
+
+@torch.inference_mode()
+def evaluate(a):
+    model, m = model_at(a.checkpoint, a.device)
+    corpus = Corpus(a.data)
+    if (
+        m["run"]["tokenizer"] != digest(corpus.manifest.get("tokenizer"))
+        or corpus.manifest["vocab"] != model.config["vocab"]
+    ):
+        raise ValueError("Different vocabulary")
+    if a.out.exists():
+        raise FileExistsError(a.out)
+    if min(a.draws, a.limit, a.trials) < 1:
+        raise ValueError("Invalid sample count")
+    report = dict(
+        checkpoint=digest(m),
+        data=corpus.digest,
+        model=m["run"]["variant"],
+        config=model.config,
+        size=model.config["size"],
+        seed=m["run"]["seed"],
+        suite=a.suite,
+        draws=a.draws,
+        history=model.history,
+        fixture=corpus.report["fixture"],
+        step=m["step"],
+    )
+    if a.suite in ("panel", "cost") and corpus.digest != m["run"]["data"]:
+        raise ValueError("Unmatched evaluation inputs")
+    with torch.autocast(
+        torch.device(a.device).type, dtype=torch.bfloat16, enabled=a.device.startswith("cuda")
+    ):
+        if a.suite in ("development", "confirmation", "test", "gate"):
+            split = "dev" if a.suite in ("development", "gate") else a.suite
+            if a.suite != "gate" and corpus.digest != m["run"]["data"]:
+                raise ValueError("Different corpus")
+            controls = ("zero_gate", "shuffle", "no_history") if a.controls else ()
+            report.update(dev(model, corpus, split, a.limit, a.draws, controls))
+            if a.length:
+                model.high.archive.capacity = max(
+                    model.high.archive.capacity,
+                    math.ceil(a.length / (model.config["stride"] * model.config["page"])),
+                )
+                report["archive_pages"] = model.high.archive.capacity
+                report["length"] = a.length
+                report["retrieval"] = retrieval(model, corpus, split, a.length, a.trials)
+            if a.suite == "gate":
+                if (
+                    a.length not in (131072, 524288)
+                    or a.trials != 20
+                    or corpus.width != 4096
+                    or a.limit != 100
+                    or a.draws != 1
+                ):
+                    raise ValueError(
+                        "Use default reference evaluation, 20 trials per language and 4K store"
+                    )
+                reference, rm = model_at(a.reference, a.device)
+                if rm["run"]["data"] != corpus.digest or any(
+                    rm["run"][k] != m["run"][k] for k in ("variant", "seed", "history")
+                ):
+                    raise ValueError("Wrong frozen reference")
+                baseline = dev(reference, corpus, split, a.limit, 1)
+                capacity = False
+                if a.length == 524288:
+                    model.high.archive.capacity = 1048576 // (16 * model.config["stride"])
+                    _, _, state = incremental(
+                        model, heldout(corpus, split, "en_cc", 1048576), "capacity"
+                    )
+                    capacity = finite(state) and state.position == 1048576
+                report.update(capacity=capacity, reference=digest(rm), baseline=baseline["domains"])
+                report["passed"] = promotion(
+                    report["retrieval"], report["domains"], report["baseline"], a.length, capacity
+                )
+        else:
+            from .hl_panel import panel, performance
+
+            if not corpus.tokenizer:
+                raise ValueError("Need an actual tokenizer")
+            if a.suite == "panel":
+                report.update(panel(model, corpus.tokenizer, a.cases, a.track, a.batch))
+            else:
+                report.update(performance(model, corpus, a.batch, a.requests, a.repeats))
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    publish(a.out, report)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ("checkpoint", "data", "out"):
+        p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument(
+        "--suite",
+        choices=["development", "confirmation", "test", "gate", "panel", "cost"],
+        default="development",
+    )
+    p.add_argument("--track", choices=["base", "post"], default="base")
+    p.add_argument("--reference", type=Path)
+    p.add_argument("--cases", type=Path)
+    p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    p.add_argument("--limit", type=int, default=100)
+    p.add_argument("--trials", type=int, default=20)
+    p.add_argument("--length", type=int)
+    p.add_argument("--batch", type=int, choices=[1, 8], default=1)
+    p.add_argument("--requests", type=int, default=100)
+    p.add_argument("--repeats", type=int, default=3)
+    p.add_argument("--draws", type=int, default=1)
+    p.add_argument("--controls", action="store_true")
+    evaluate(p.parse_args())
+
+
+if __name__ == "__main__":
+    main()

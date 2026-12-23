@@ -99,9 +99,9 @@ class High(nn.Module):
         self.feedback = linear(c["plan"], d)
         self.gate = nn.Parameter(torch.tensor([0.05]))
 
-    def observe(self, mid, s, save):
+    def observe(self, mid, s, save, history=True):
         obs = self.bridge(mid)
-        if s.history:
+        if s.history and history:
             obs = obs + self.archive(mid, s)
         x, s.high = run(self.layers, obs, s.high, save)
         return self.final(x)
@@ -166,11 +166,11 @@ class Pair(nn.Module):
             start = (-s.position) % k
             guides = [s.guide[:, s.slot :]] if s.slot else []
             if n > start:
-                features = self.high.observe(mid[:, start::k], s, save)
+                features = self.high.observe(mid[:, start::k], s, save, control != "no_history")
                 a = features.size(1)
                 plan = self.high.direct(features).unsqueeze(2).expand(-1, -1, k, -1)
+                ctx = self.high.context(features)
                 if self.variant != "slow":
-                    ctx = self.high.context(features)
                     diffusion = self.variant == "diffusion"
                     z = (
                         noise(s, a, c["plan"], ids.device)
@@ -217,6 +217,23 @@ class Pair(nn.Module):
         if ids.size(1) != 1:
             raise ValueError("step accepts exactly one token")
         return self.prefill(ids, state)
+
+    @torch.inference_mode()
+    def choice_logits(self, prompts, names):
+        # Right padding is outside every read position. Discard all state after scoring.
+        device = self.low.embed.weight.device
+        rows = [torch.as_tensor(x, device=device, dtype=torch.long) for x in prompts]
+        ids = nn.utils.rnn.pad_sequence(rows, batch_first=True)
+        lengths = torch.tensor(list(map(len, prompts)), device=device)
+        s = self.initial(len(rows), names, seed=seed("eval"))
+        last = self.low.embed.weight.new_zeros(len(rows), self.config["low"][0])
+        for j in range(0, ids.size(1), 256):
+            h, s, _, _ = self.hidden(ids[:, j : j + 256], s)
+            idx = (lengths - 1 - j).clamp(0, h.size(1) - 1)
+            last = torch.where(
+                (lengths > j)[:, None], h[torch.arange(len(rows), device=device), idx], last
+            )
+        return self.low.logits(last)
 
     @torch.inference_mode()
     def generate(self, prompts, limit=32, eos=None, documents=None, **kwargs):

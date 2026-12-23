@@ -10,7 +10,9 @@ dependencies = ["torch>=2.5", "numpy>=1.26", "tokenizers>=0.21", "pyahocorasick>
 
 [project.optional-dependencies]
 hub = ["pyarrow>=17", "huggingface-hub>=0.30", "socksio"]
-test = ["pytest>=8", "ruff"]
+test = ["pytest>=8", "ruff", "pyarrow>=17"]
+hl = ["pyarrow>=17"]
+panel = ["math-verify","nvidia-ml-py","transformers>=5","accelerate","safetensors"]
 
 [tool.setuptools.package-data]
 laland = ["recipe.json", "hl_recipe.json", "hl.sh"]
