@@ -47,9 +47,9 @@ def test_reject_undercovered_extension():
         task = next_task(demand, 65536)
         demand[task] += 65536
         rows.append((65536, task))
-    assert not coverage(rows, 65536)["shortfalls"]
+    assert not coverage(rows, 65536, len(rows) * 65536)["shortfalls"]
     with pytest.raises(ValueError, match="90%"):
-        coverage([(n, "span" if t == "math" else t) for n, t in rows], 65536)
+        coverage([(n, "span" if t == "math" else t) for n, t in rows], 65536, len(rows) * 65536)
 
 
 def test_degraded_panel_is_never_promoted():

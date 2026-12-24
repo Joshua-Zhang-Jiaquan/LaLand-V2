@@ -3,10 +3,12 @@ import torch
 
 from laland.hl_checkpoint import exclusive, model_at, publish_pair, verify
 from laland.hl_config import ownership, recipe
+from laland.hl_data import DOMAINS
 from laland.hl_export import export
 from laland.hl_model import Pair
 from laland.hl_objective import Objective
 from laland.hl_release import validate_rows
+from laland.hl_train import restored_step
 
 
 def checkpoint(out, step):
@@ -59,13 +61,15 @@ def test_incomplete(tmp_path):
     assert verify(path, training=True)["step"] == 1
 
 
-def test_receipt():
-    run = dict(variant="slow", branch=0, velocity=False)
+@pytest.mark.parametrize("branch,origin,n", [(0, 0, 2), (0, 0, 120), (954, 0, 2), (954, 3815, 120)])
+def test_receipt(branch, origin, n):
+    run = dict(variant="slow", branch=branch, origin=origin, velocity=False)
+    start = max(branch, origin)
     rows = [
         dict(
             attempt="x",
-            step=i,
-            restored=i - 1 if i == 2 else None,
+            step=start + i,
+            restored=restored_step(start if i == 1 else start + 1, start + i),
             seconds=1,
             tokens_per_second=32,
             positions=32,
@@ -76,11 +80,17 @@ def test_receipt():
             gate=0.05,
             teacher_positions=0,
             aux=0,
-            validation=dict(english=1.2),
+            validation=dict.fromkeys(DOMAINS, 1.2) if i in (1, n) else {},
         )
-        for i in (1, 2)
+        for i in range(1, n + 1)
     ]
-    validate_rows(rows, run, 2)
+    validate_rows(rows, run, n)
+    assert rows[0]["restored"] == (start or None) and rows[1]["restored"] == start + 1
+    with pytest.raises(ValueError, match="restart"):
+        validate_rows([dict(rows[0], restored=0), *rows[1:]], run, n)
+    for bad in (dict(english=1.2), dict(rows[0]["validation"], qa=float("nan"))):
+        with pytest.raises(ValueError, match="four domains"):
+            validate_rows([dict(rows[0], validation=bad), *rows[1:]], run, n)
     for field, value in [
         ("seconds", 0),
         ("restored", None),
@@ -88,4 +98,4 @@ def test_receipt():
         ("attempt", "another"),
     ]:
         with pytest.raises(ValueError):
-            validate_rows([rows[0], dict(rows[1], **{field: value})], run, 2)
+            validate_rows([rows[0], dict(rows[1], **{field: value}), *rows[2:]], run, n)

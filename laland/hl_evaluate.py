@@ -10,7 +10,7 @@ import torch
 
 from .hl_checkpoint import model_at, publish
 from .hl_config import digest, seed
-from .hl_data import Corpus, domain
+from .hl_data import Corpus, check_validation, domain, validation_windows
 from .hl_objective import chunk_ce, collate
 
 
@@ -22,7 +22,7 @@ def dev(pair, corpus, split, limit, draws, controls=()):
     byte_totals = Counter()
     changed = Counter()
     queries = 0
-    for i in range(min(limit, corpus.windows(split))):
+    for i in validation_windows(corpus, split, limit):
         for piece in corpus.window(i, split):
             ids, valid = collate([piece], device)
             count = int(valid.sum())
@@ -30,7 +30,13 @@ def dev(pair, corpus, split, limit, draws, controls=()):
                 continue
             label = domain(piece["source"])
             sample = digest([piece["document"], piece["offset"]])
-            item = dict(id=sample, domain=label, tokens=count, losses=defaultdict(list))
+            item = dict(
+                id=sample,
+                domain=label,
+                tokens=count,
+                mask=digest(piece["active"].tolist()),
+                losses=defaultdict(list),
+            )
             raw = piece["ids"]
             if corpus.tokenizer:
                 mask = piece["active"]
@@ -55,7 +61,7 @@ def dev(pair, corpus, split, limit, draws, controls=()):
                             queries += 1
                         else:
                             changed[mode] += int(response != base)
-                    loss = chunk_ce(h, pair.low.embed.weight, ids, valid)[0].item()
+                    loss = chunk_ce(h, pair.low.text_weight, ids, valid)[0].item()
                     if not math.isfinite(loss):
                         raise ValueError("Nonfinite evaluation loss")
                     item["losses"][mode].append(loss)
@@ -66,6 +72,7 @@ def dev(pair, corpus, split, limit, draws, controls=()):
     if not output:
         raise ValueError("Empty held-out split")
     domains = {k: losses[k] / n for k, n in words.items()}
+    check_validation(domains)
     return dict(
         split=split,
         domains=domains,
@@ -215,6 +222,7 @@ def evaluate(a):
     if (
         m["run"]["tokenizer"] != digest(corpus.manifest.get("tokenizer"))
         or corpus.manifest["vocab"] != model.config["vocab"]
+        or corpus.text_vocab != model.low.text_vocab
     ):
         raise ValueError("Different vocabulary")
     if a.out.exists():
@@ -228,6 +236,14 @@ def evaluate(a):
         config=model.config,
         size=model.config["size"],
         seed=m["run"]["seed"],
+        tokenizer=m["run"]["tokenizer"],
+        phase=m["run"].get("phase"),
+        horizon=m["run"].get("horizon"),
+        branch=m["run"].get("branch"),
+        foundation=m["run"].get("foundation"),
+        velocity=m["run"].get("velocity"),
+        source=m["source"],
+        precision="bf16" if a.device.startswith("cuda") else "fp32",
         suite=a.suite,
         draws=a.draws,
         history=model.history,

@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import math
 import os
 import sqlite3
 import tempfile
@@ -24,6 +25,37 @@ def domain(src):
     if src not in MIX:
         raise ValueError(f"Unknown source {src}")
     return {"en_cc": "english", "zh_cc": "chinese"}.get(src, src.split("_")[0])
+
+
+def validation_windows(corpus, split, limit):
+    """Reserve a scored window for each domain, then fill in original replay order."""
+    missing = set(DOMAINS)
+    required = set()
+    n = corpus.windows(split)
+    for i in range(n):
+        for p in corpus.window(i, split):
+            name = domain(p["source"])
+            if name in missing and np.any(p["active"][1:]):
+                required.add(i)
+                missing.remove(name)
+        if not missing:
+            break
+    if missing or len(required) > limit:
+        raise ValueError("Need scored examples from all four domains within validation budget")
+    for i in range(min(limit, n)):
+        if len(required) == limit:
+            break
+        required.add(i)
+    return sorted(required)
+
+
+def check_validation(metrics):
+    if (
+        not isinstance(metrics, dict)
+        or set(metrics) != set(DOMAINS)
+        or not all(type(v) in (float, int) and 0 < v < math.inf for v in metrics.values())
+    ):
+        raise ValueError("Need finite positive validation losses for all four domains")
 
 
 def integer(n):
@@ -70,7 +102,13 @@ def inputs(path):
                 or tok.decode(ids, skip_special_tokens=False) != text
             ):
                 raise ValueError("Tokenizer probe mismatch")
-        for i in (65536, 248319):
+        # Qwen allocates padded embedding rows beyond its published text IDs.
+        # Keep the original numbering. Only a contiguous, reversible prefix is valid.
+        vocab = tok.get_vocab(with_added_tokens=True)
+        size = len(vocab)
+        if not 65536 < size <= m["vocab"] or set(vocab.values()) != set(range(size)):
+            raise ValueError("Invalid Qwen tokenizer ID range")
+        for i in (65536, size - 1):
             if tok.id_to_token(i) is None or tok.token_to_id(tok.id_to_token(i)) != i:
                 raise ValueError("Narrow tokenizer vocabulary")
     shards = {}
@@ -111,6 +149,7 @@ def index_data(db, path, m, shards, tok, shuffle):
     import pyarrow.parquet as pq
 
     root = path.parent
+    text_vocab = tok.get_vocab_size(with_added_tokens=True) if tok is not None else m["vocab"]
     hold = boundaries(root, m, shards)
     exclude = Exclusions(load_exclusions(verify_file(root, m["exclusions"])))
     db.executescript("""
@@ -132,8 +171,8 @@ def index_data(db, path, m, shards, tok, shuffle):
             if n < 1 or b > len(shards[key]):
                 raise ValueError("Index out of range")
             data = shards[key][a:b]
-            if int(data.max()) >= m["vocab"]:
-                raise ValueError("Text ID outside vocabulary")
+            if int(data.max()) >= text_vocab:
+                raise ValueError("Text ID outside tokenizer vocabulary")
             masked = row["masked"]
             last = 0
             for left, right in masked:
@@ -284,7 +323,9 @@ def pack(path, out, width=4096, shuffle=42):
         raise ValueError("Lost source positions")
     if not m["fixture"]:
         if set(results["train"]["sources"]) != set(MIX) or any(
-            not r["targets"] or set(r["domains"]) != set(DOMAINS) for r in results.values()
+            set(r["domains"]) != set(DOMAINS)
+            or any(not totals["targets"] for totals in r["domains"].values())
+            for r in results.values()
         ):
             raise ValueError("Missing domain, split or source")
         if width == 4096 and set(results["train"]["tasks"]) != {"plain"}:
@@ -301,6 +342,7 @@ def pack(path, out, width=4096, shuffle=42):
         seed=shuffle,
         fixture=m["fixture"],
         vocab=m["vocab"],
+        text_vocab=tok.get_vocab_size(with_added_tokens=True) if tok is not None else m["vocab"],
         excluded=excluded,
         splits=results,
         raw_tokens=m["raw_tokens"],
@@ -327,6 +369,13 @@ class Corpus:
         ):
             raise ValueError("Unreleased, stale or altered H/L corpus")
         self.manifest, self.shards, self.tokenizer = inputs(raw)
+        self.text_vocab = (
+            self.tokenizer.get_vocab_size(with_added_tokens=True)
+            if self.tokenizer is not None
+            else self.manifest["vocab"]
+        )
+        if report.get("text_vocab") != self.text_vocab:
+            raise ValueError("Changed tokenizer ID range")
         for name in ("holdouts", "exclusions", "index"):
             verify_file(raw.parent, self.manifest[name])
         if any(report[k] != self.manifest[k] for k in ("fixture", "vocab", "raw_tokens")):
@@ -425,10 +474,22 @@ def main():
         if a.manifest.is_dir():
             print(json.dumps(Corpus(a.manifest).report, indent=2))
         else:
-            m, x, _ = inputs(a.manifest)
+            m, x, tok = inputs(a.manifest)
             for key in ("index", "holdouts", "exclusions"):
                 verify_file(a.manifest.parent, m[key])
-            print(json.dumps(dict(shards=len(x), raw_tokens=m["raw_tokens"], released=False)))
+            print(
+                json.dumps(
+                    dict(
+                        shards=len(x),
+                        raw_tokens=m["raw_tokens"],
+                        released=False,
+                        vocab=m["vocab"],
+                        text_vocab=tok.get_vocab_size(with_added_tokens=True)
+                        if tok is not None
+                        else m["vocab"],
+                    )
+                )
+            )
     else:
         print(json.dumps(pack(a.manifest, a.out, a.context, a.seed), indent=2))
 

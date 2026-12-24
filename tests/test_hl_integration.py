@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+import pytest
 import torch
 
 from laland.audit import counts
@@ -67,7 +68,12 @@ def test_fixture_through_report(tmp_path):
     )
     r = json.loads(out.read_text())
     assert r["fixture"] and r["changed_fraction"].keys() == {"no_history", "zero_gate", "shuffle"}
-    assert hierarchical([(dict(r, seed=s), dict(r, seed=s)) for s in (42, 43, 44)], draws=50) == [
+    with pytest.raises(ValueError, match="non-fixture"):
+        hierarchical([(dict(r, seed=s), dict(r, seed=s)) for s in (42, 43, 44)], draws=50)
+    dev_result = dict(r, suite="development")
+    assert hierarchical(
+        [(dict(dev_result, seed=s), dict(dev_result, seed=s)) for s in (42, 43, 44)], draws=50
+    ) == [
         0.0,
         0.0,
     ]

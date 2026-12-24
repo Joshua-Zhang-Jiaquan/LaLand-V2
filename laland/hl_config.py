@@ -69,6 +69,9 @@ def validate(c):
         raise ValueError("Invalid split, archive or plan dimensions")
     if c["size"] != "tiny" and (c["vocab"] != 248320 or c["plan"] != 128):
         raise ValueError("Invalid text vocabulary or latent shape")
+    text_vocab = c.get("text_vocab", c["vocab"])
+    if type(text_vocab) is not int or not 0 < text_vocab <= c["vocab"]:
+        raise ValueError("Invalid tokenizer ID range")
 
 
 def spec(c, name):

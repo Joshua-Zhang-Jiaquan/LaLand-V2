@@ -35,7 +35,11 @@ The full 256-position shape trace gives about 2.0185 projection GMAC per positio
 
 ## Supply the Nex input
 
-Use a local pinned export of Nex Qwen3.5 text tokens. Keep every declared path relative to the input JSON or use an absolute path visible to all workers. The reader maps each shard as little-endian unsigned 32-bit IDs, preserves the supplied document boundaries and accepts text IDs 0 through 248319. It never inserts special tokens. It does not download or fit a tokenizer.
+Use a local pinned export of Nex Qwen3.5 text tokens. Keep every declared path relative to the input JSON or use an absolute path visible to all workers. The reader maps little-endian uint32 shards and preserves the supplied document boundaries and special tokens. It never downloads or fits a tokenizer.
+
+The tied embedding has 248,320 physical rows. The packer derives `text_vocab` from the pinned tokenizer including added tokens, requires contiguous IDs starting at zero and verifies the round trip of 65,536 and the highest assigned ID. For example, the [Qwen3.5-35B-A3B-Base tokenizer at 0f08130](https://huggingface.co/Qwen/Qwen3.5-35B-A3B-Base/blob/0f0813072d2358973511097385626f21fcb6d422/tokenizer.json) defines 248,066 IDs. Use the exact tokenizer from the Nex export. The reader rejects unassigned text IDs. Training and evaluation exclude the unused rows from cross-entropy, and generation masks their logits. The checkpoint and serving export preserve the usable range.
+
+H/L stores, release receipts and checkpoints are bound to the source digest. Repack from the pinned inputs into a new directory after this change and retain older artifacts separately. Never edit an old manifest to make it pass.
 
 Generate a small example of the file layout for inspection.
 
@@ -47,7 +51,7 @@ bash scripts/hl.sh pack --manifest "$example/raw/input.json" --context 32 --out 
 bash scripts/hl.sh inspect --manifest "$example/packed"
 ```
 
-The example includes IDs 65536 and 248319. A fixture cannot pass a production release check. For actual data, prepare the input manifest with these fields.
+The fixture tests uint32 storage at 65536 and the physical row boundary 248319. Only IDs assigned by the pinned tokenizer may appear in production text. A fixture cannot pass a production release check. For actual data, prepare the input manifest with these fields.
 
 | Field | Required value |
 | --- | --- |
@@ -73,11 +77,13 @@ The hardware phase tests native BF16 and NCCL without model updates. Configure `
 | --- | --- |
 | probe | Use a fresh `--out`. One update, atomic save, actual restore, second update and validation. Diffusion also checks teacher loss and sampled-plan validation. |
 | profile | Use a new `--out` and `--probe DIR`. Run 20 warmup and 100 measured updates including restart. The memory gate rejects peaks above 70 GiB reserved per worker. |
-| check | Supply `--probe DIR --profile DIR`. Verify the pair, data, inventory, attempts, timing and live layout. Zero updates. |
+| check | Supply `--out RUN_DIR --probe DIR --profile DIR` and the exact proposed training options, including `--resume STEP_DIR` for a restart. This read-only check verifies the destination, pair, inventory, attempts, timing and live layout. Zero updates. |
 | train | Supply both proof directories and a unique output root. Recheck release evidence. `--steps` is the absolute stop. Use `--resume DIR/step-00000954` with the original output root, foundation, seed, horizon and data for recovery. |
 | export | `--checkpoint STEP_DIR --out NEW_DIR` verifies and copies L and H. Only the matched pair and its manifest are served. |
 
 Each experiment uses `--size pilot|full --variant low|slow|iterative|diffusion --data STORE --seed N --micro N --steps STOP --horizon END`. Keep the horizon fixed across arms. Use separate roots for each seed, variant, data revision and attempt. The pilot uses DDP for multiple devices. Full uses FSDP with eight-way sharding on one or two eight-GPU nodes. The code owns whole logical documents on one rank. Context-parallel transfer and resharded restart are disabled. Very long examples may exceed device memory. Test memory before allocating a longer stage.
+
+The trainer rechecks the destination while holding the writer lock. A fresh run must have no existing run metadata, logs, checkpoints or receipts. On resume, use the latest complete pair in the original root with a cumulative stop beyond its step. Workers check the sampler cursor, scheduler and rank state and agree on the snapshot and consumed token count. A fresh log starts with `restored=null`. A fork or restart reports its source step only on the first subsequent update.
 
 The 4K batch has 128 windows and 524,288 scheduled positions. At 16 workers, microbatch one implies eight accumulation rounds. The checkpoint carries the exact cursor and real positions. The log separately reports active targets, padding, source counts, per-domain CE, gradient norms, archive use, teacher work, communication diagnostics, memory and throughput. Use the profile's wall time for end-to-end cost. Gradient payload size estimates exclude transport overhead.
 
@@ -95,9 +101,15 @@ A run writes `run.json`, `train.jsonl`, a checkpoint index and atomic step direc
 
 ## Evaluation and context promotion
 
-Use `evaluate --checkpoint STEP_DIR --data STORE --suite development --controls --out REPORT.json` after supplying a real checkpoint. Confirmation and test are separate suites. Choose `--draws` before a diffusion comparison. Controls change the gate, plan ordering and archive separately. Use `report --runs INDEX.json` with a JSON object whose `pairs` list contains pairs of relative candidate and control report filenames. Optional `failed` entries retain outliers and failed runs. The report resamples paired examples by domain with 10,000 draws and can resample multiple seeds hierarchically. A confirmation quality result still needs a cost decision.
+Packing requires active targets in English, Chinese, math and QA in every production split. Validation first reserves a scored window for each domain, then fills the fixed budget in replay order. A missing domain or an insufficient budget fails validation. Probe and profile receipts must contain finite positive losses for all four domains at each validation point.
 
-Long-context transfers require `--parent STEP_DIR`, the original foundation if applicable, `--context LENGTH` and `--extension PLAN.json`. Preserve the original optimizer horizon. Plan JSON has `cap`, `positions`, and a `stores` map from fallback cap strings to directories relative to that plan. The selected cap uses the current `--data`. Supply separately prepared, non-overlapping records for each extension. Use 16K, 64K, then a 128K gate before longer work. The 512K gate checks capacity for 1M. Use `evaluate --suite gate --reference FROZEN_4K_STEP --data FROZEN_4K_STORE --length LENGTH` with the parent checkpoint. Record the report path in `gate`. The checker recomputes both language decisions. Fallbacks use 64K, or 128K after failing only the 1M gate. Each applicable replay must retain at least 90% of every linked task and preserve its position budget. The H/L schedule reconstructs linked requests in deterministic document order. Use `span`, `related`, `math` and `update` in the index, permitting only documented cloze substitutions. The ordinary 4K comparison makes no long-context claim.
+Use `evaluate --checkpoint STEP_DIR --data STORE --suite development --controls --out REPORT.json` after supplying a real checkpoint. Confirmation and test are separate suites. Choose `--draws` before a diffusion comparison. Controls change the gate, plan ordering and archive separately. Use `report --runs INDEX.json` with a JSON object whose `pairs` list contains pairs of relative candidate and control report filenames. Optional `failed` entries retain outliers and failed runs. The report resamples paired examples by domain with 10,000 draws and can resample multiple seeds hierarchically. For confirmation, use one candidate and one control across seeds 42, 43 and 44. Each pair must share its foundation and milestone. Keep the data, token masks, tokenizer, source, precision, horizon and draws fixed. Each arm must retain its own model, configuration, history and velocity settings. The report rejects fixtures and reused checkpoints. Recreate older reports with the new evaluator to record this metadata. A confirmation quality result still needs a cost decision.
+
+Long-context transfers require `--parent STEP_DIR`, the original foundation if applicable, `--context LENGTH` and `--extension PLAN.json`. Preserve the original optimizer horizon. Plan JSON has `cap`, `positions`, an optional `linked_positions` budget and a `stores` map from other required cap strings to directories relative to that plan. The selected cap uses the current `--data`. Supply separately prepared, non-overlapping records for each extension. Use 16K, 64K, then a 128K gate before longer work. The 512K gate checks capacity for 1M. Use `evaluate --suite gate --reference FROZEN_4K_STEP --data FROZEN_4K_STORE --length LENGTH` with the parent checkpoint. Record the report path in `gate`. The checker recomputes both language decisions. Fallbacks use 64K, or 128K after failing only the 1M gate. Each applicable replay must retain at least 90% of every linked task and preserve its position budget. The ordinary 4K comparison makes no long-context claim.
+
+Freeze `linked_positions` before preparing the stores. Omitting it schedules every position as linked. For a mixed 16K extension, an example plan is `{"cap":16384,"positions":67108864,"linked_positions":16777216,"stores":{}}`. It schedules 1,024 linked windows among 4,096 total. Align total positions to whole updates and linked positions to full windows at every required cap. Reserve enough scheduler horizon to finish the extension.
+
+For each cap, `laland.hl_context.requests(cap, linked_positions)` yields the required task sequence independently of the data. Match it in packed order using `span`, `related`, `math` and `update`. Plain records may fill the rest of the budget. A cloze (`span`) substitution spends part of the requested task’s allowance. Missing or extra linked windows fail replay. Proofs include the budget, task demand, actual counts and shortfalls for each cap. Resume verifies the same plan and store hashes. Finish the prior extension before advancing.
 
 ## Locked comparison
 

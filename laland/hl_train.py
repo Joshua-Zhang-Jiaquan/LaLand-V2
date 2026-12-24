@@ -23,7 +23,7 @@ from .hl_checkpoint import (
     world,
 )
 from .hl_config import SIZES, VARIANTS, digest, identity, ownership, recipe, seed
-from .hl_data import DOMAINS, Corpus, fixture, pack
+from .hl_data import DOMAINS, Corpus, check_validation, fixture, pack, validation_windows
 from .hl_model import Low, Pair
 from .hl_objective import (
     Objective,
@@ -126,6 +126,7 @@ def prepare(a, phase):
     ):
         raise ValueError("Wrong token store or context")
     hist = a.variant in ("iterative", "diffusion") if a.history is None else a.history
+    c["text_vocab"] = corpus.text_vocab
     run = dict(
         config=c,
         variant=a.variant,
@@ -220,7 +221,25 @@ def restore_optimizer(opt, stored, fork):
     opt.load_state_dict(fresh)
 
 
-def instance(a, c, device, corpus, run):
+def continuation(checkpoint, run, *, resume):
+    """Load the local rank metadata with memory mapping, without creating an optimizer."""
+    prior = verify(checkpoint, run if resume else None, training=True)
+    saved = loadfile(checkpoint / f"rank-{rank()}.pt")
+    step = prior["step"]
+    cursor = (step - prior["run"]["origin"]) * prior["run"]["config"]["windows"]
+    if saved.get("cursor") != cursor or saved.get("scheduler") != [step, run["horizon"]]:
+        raise ValueError("Sampler or scheduler mismatch")
+    if (
+        type(saved.get("tokens")) is not int
+        or saved["tokens"] <= 0
+        or not torch.is_tensor(saved.get("rng", {}).get("cpu"))
+        or not {"param_groups", "state"} <= saved.get("optimizer", {}).keys()
+    ):
+        raise ValueError("Incomplete rank recovery state")
+    return prior, saved
+
+
+def instance(a, c, device, corpus, run, resume_state):
     torch.manual_seed(seed("weights", a.seed))
     pair = Pair(c, a.variant, run["history"])
     owners = ownership(pair)
@@ -228,18 +247,12 @@ def instance(a, c, device, corpus, run):
     start = cursor = spent = 0
     saved = None
     if checkpoint:
-        prior = verify(checkpoint, run if a.resume else None, True)
-        agree(snapshot=digest(prior))
-        saved = loadfile(checkpoint / f"rank-{rank()}.pt")
+        prior, saved = resume_state
         pair.low.load_state_dict(loadfile(checkpoint / "L.pt"))
         if a.resume or a.parent:
             pair.high.load_state_dict(loadfile(checkpoint / "H.pt"))
         start = prior["step"]
         cursor, spent = saved["cursor"], saved["tokens"]
-        if cursor != (start - prior["run"]["origin"]) * prior["run"]["config"]["windows"] or saved[
-            "scheduler"
-        ] != [start, run["horizon"]]:
-            raise ValueError("Sampler or scheduler mismatch")
         if a.parent and not a.resume:
             cursor = 0
     sharded = run["layout"]["sharded"]
@@ -294,7 +307,7 @@ def validate(model, corpus, device, run):
     sums = Counter()
     denom = Counter()
     # Same dev subset on every worker, including FSDP collectives.
-    for i in range(min(32, corpus.windows("dev"))):
+    for i in validation_windows(corpus, "dev", 32):
         for group in group_batch(corpus.window(i, "dev")).values():
             args = batch_args(group, device, run, 0)
             with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
@@ -304,9 +317,9 @@ def validate(model, corpus, device, run):
                 denom.update(by)
                 sums[next(iter(by))] += loss
     model.train()
-    if not sum(denom.values()) or any(not math.isfinite(v) for v in sums.values()):
-        raise ValueError("Invalid validation loss")
-    return {k: sums[k] / n for k, n in denom.items() if n}
+    metrics = {k: sums[k] / n for k, n in denom.items() if n}
+    check_validation(metrics)
+    return metrics
 
 
 def reduce_stats(data, op, device):
@@ -401,41 +414,86 @@ def bounds(run, corpus):
     return first, min(run["horizon"], stop, run.get("extension", {}).get("limit", stop))
 
 
+def restored_step(start, step):
+    """Only the first row after an actual resume, parent or foundation load."""
+    return start if start > 0 and step == start + 1 else None
+
+
+def check_destination(a, run, corpus, *, locked=False):
+    """Read-only launch contract, also checked inside the trainer's writer lock."""
+    out = a.out
+    if out is None:
+        raise ValueError("Need --out")
+    first, last = bounds(run, corpus)
+    if not first < a.steps <= last:
+        raise ValueError("Incomplete inventory or invalid cumulative stop")
+    if out.exists() and not out.is_dir():
+        raise ValueError("Output must be a directory")
+    if not locked and (out / ".writer").exists():
+        raise ValueError("Output already active")
+    record = out / "run.json"
+    if not a.resume:
+        if any(
+            (out / name).exists()
+            for name in ("run.json", "checkpoints.json", "train.jsonl", "receipt.json")
+        ) or any(out.glob("step-*")):
+            raise ValueError("Use an empty run directory")
+        parent = a.parent or a.foundation
+        if parent is None:
+            return None
+        state, saved = continuation(parent, run, resume=False)
+        if state["step"] != first:
+            raise ValueError("Parent step changed")
+        return state, saved
+    resume = a.resume.resolve()
+    if (
+        resume.parent != out.resolve()
+        or not record.is_file()
+        or json.loads(record.read_text()) != run
+    ):
+        raise ValueError("Resume in the original output root")
+    steps = [p.parent for p in out.glob("step-*/complete.json") if p.parent.name[5:].isdigit()]
+    if not steps or max(steps, key=lambda p: int(p.name[5:])).resolve() != resume:
+        raise ValueError("Resume latest complete pair")
+    state, saved = continuation(resume, run, resume=True)
+    if resume.name != f"step-{state['step']:08d}" or not first < state["step"] < a.steps:
+        raise ValueError("Wrong checkpoint step or no remaining updates")
+    return state, saved
+
+
+def launch_state(a, run, corpus, *, locked=False):
+    """Wait for every worker's local checks before reporting a successful launch check."""
+
+    def inspect():
+        return check_destination(a, run, corpus, locked=locked)
+
+    recovery = together(inspect) if world() > 1 else inspect()
+    agree(
+        snapshot=digest(recovery[0]) if recovery else None,
+        tokens=recovery[1]["tokens"] if recovery else 0,
+    )
+    return recovery
+
+
 def run_steps(a, phase="train", attempt=None):
     c, device, corpus, run = prepare(a, phase)
     if a.out is None:
         raise ValueError("Need --out")
     stop = a.steps
-    first, last = bounds(run, corpus)
-    if not first < stop <= last:
-        raise ValueError("Incomplete inventory or invalid cumulative stop")
     if phase == "train" and a.size != "tiny":
         from .hl_release import require
 
-        require(a, run)
+        together(lambda: require(a, run))
     attempt = gather(attempt or uuid4().hex)[0]
     out = a.out
     with exclusive(out, attempt):
-
-        def guard():
-            record = out / "run.json"
-            if a.resume:
-                if (
-                    a.resume.parent.resolve() != out.resolve()
-                    or json.loads(record.read_text()) != run
-                ):
-                    raise ValueError("Resume in the original output root")
-                if max(out.glob("step-*/complete.json")).parent != a.resume:
-                    raise ValueError("Resume latest complete pair")
-            elif record.exists() or any(out.glob("step-*")):
-                raise ValueError("Use an empty run directory")
-            else:
-                publish(record, run)
-
-        together(guard, True)
+        resume_state = launch_state(a, run, corpus, locked=True)
+        if not a.resume:
+            together(lambda: publish(out / "run.json", run), True)
         pair, owners, model, opt, teacher, pca, start, cursor, spent = instance(
-            a, c, device, corpus, run
+            a, c, device, corpus, run, resume_state
         )
+        del resume_state
         if start >= stop:
             raise ValueError("No remaining updates")
         snapshot = None
@@ -483,7 +541,7 @@ def run_steps(a, phase="train", attempt=None):
             record = dict(
                 step=step,
                 attempt=attempt,
-                restored=start if step == start + 1 else None,
+                restored=restored_step(start, step),
                 **stats,
                 positions=n,
                 total=spent,

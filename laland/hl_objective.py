@@ -116,7 +116,7 @@ class Objective(nn.Module):
         pair = self.pair
         s = pair.initial(len(ids), documents, offsets, random_seed, draw)
         h, end, ctx, plan = pair.hidden(ids, s, False)
-        ce = chunk_ce(h, pair.low.embed.weight, ids, valid)
+        ce = chunk_ce(h, pair.low.text_weight, ids, valid)
         aux = ce.new_zeros(())
         if clean is not None:
             if pair.variant != "diffusion":

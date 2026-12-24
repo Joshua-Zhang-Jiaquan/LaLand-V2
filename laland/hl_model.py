@@ -36,18 +36,31 @@ class Low(nn.Module):
         super().__init__()
         d, n, _ = c["low"]
         self.embed = nn.Embedding(c["vocab"], d)
+        self.text_vocab = c.get("text_vocab", c["vocab"])
         nn.init.normal_(self.embed.weight, std=0.02)
         self.early = stack(c, "low", c["split"])
         self.late = stack(c, "low", n - c["split"])
         self.final = norm(d)
 
     def forward(self, ids):
-        x, _ = run(self.early, self.embed(ids), (), False)
+        x, _ = run(self.early, self.embedding(ids), (), False)
         x, _ = run(self.late, x, (), False)
         return self.final(x)
 
+    @property
+    def text_weight(self):
+        if self.text_vocab == self.embed.num_embeddings:
+            return self.embed.weight
+        return self.embed.weight[: self.text_vocab]
+
+    def embedding(self, ids):
+        # Restrict inputs as well as outputs without remapping any stored IDs.
+        return F.embedding(ids, self.text_weight)
+
     def logits(self, hidden):
-        return F.linear(hidden, self.embed.weight)
+        logits = F.linear(hidden, self.text_weight)
+        padding = self.embed.num_embeddings - self.text_vocab
+        return F.pad(logits, (0, padding), value=-math.inf) if padding else logits
 
 
 class Refiner(nn.Module):
@@ -158,7 +171,7 @@ class Pair(nn.Module):
         ):
             raise ValueError("Incompatible stream")
         b, n = ids.shape
-        mid, s.early = run(self.low.early, self.low.embed(ids), s.early, save)
+        mid, s.early = run(self.low.early, self.low.embedding(ids), s.early, save)
         x = mid
         ctx = plan = None
         if self.variant != "low":

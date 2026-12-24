@@ -9,6 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from .hl_checkpoint import publish
+from .hl_config import VARIANTS, digest
 
 
 def observations(a, b):
@@ -36,7 +37,7 @@ def observations(a, b):
                 raise ValueError("Invalid binary outcome")
             groups[key[0]].append(((int(x["correct"]) - int(y["correct"])) * 100, 1))
         else:
-            if x["tokens"] != y["tokens"] or x["tokens"] < 1:
+            if x["tokens"] != y["tokens"] or x["tokens"] < 1 or x.get("mask") != y.get("mask"):
                 raise ValueError("Different masks")
             groups[key[0]].append(((y["nll"] - x["nll"]) * x["tokens"], x["tokens"]))
     if set(groups) != {"english", "chinese", "math", "code" if panel else "qa"}:
@@ -69,9 +70,60 @@ def paired(a, b, draws=10000):
     )
 
 
+def confirmation_contract(pairs):
+    """Allow weights and seeds to change, keeping both arms and scored tokens fixed."""
+    common = ("size", "step", "data", "draws", "tokenizer", "source", "horizon", "precision")
+    arm = ("model", "config", "history", "velocity", "branch")
+    checkpoints = set()
+    reference = pairs[0][0]
+
+    def samples(r):
+        return sorted((i["domain"], i["id"], i["tokens"], i.get("mask")) for i in r["items"])
+
+    expected = samples(reference)
+    if not expected or any(not row[-1] for row in expected):
+        raise ValueError("Missing confirmation target masks")
+    for left, right in pairs:
+        for r, first in zip((left, right), pairs[0]):
+            if (
+                r.get("fixture") is not False
+                or r.get("suite") != "confirmation"
+                or r.get("split") != "confirmation"
+                or r.get("phase") != "train"
+                or r.get("size") not in ("pilot", "full")
+                or r.get("model") not in VARIANTS
+                or type(r.get("history")) is not bool
+                or type(r.get("velocity")) is not bool
+                or not isinstance(r.get("config"), dict)
+                or r["config"].get("size") != r["size"]
+                or any(r.get(k) is None for k in common + arm)
+                or (r["branch"] > 0 and not r.get("foundation"))
+                or not 0 <= r["branch"] < r["step"] <= r["horizon"]
+                or type(r.get("seed")) is not int
+                or not r.get("checkpoint")
+                or r["checkpoint"] in checkpoints
+            ):
+                raise ValueError(
+                    "Require distinct non-fixture training checkpoints and full confirmation metadata"
+                )
+            checkpoints.add(r["checkpoint"])
+            if (
+                any(r[k] != reference[k] for k in common)
+                or any(r[k] != first[k] for k in arm)
+                or samples(r) != expected
+            ):
+                raise ValueError("Confirmation arm, protocol or target masks changed")
+        if left.get("foundation") != right.get("foundation") or left["branch"] != right["branch"]:
+            raise ValueError("Unmatched confirmation foundations")
+        if all(left[k] == right[k] for k in arm):
+            raise ValueError("Require distinct candidate and control arms")
+
+
 def hierarchical(pairs, draws=10000):
     """Resample seeds, then the same paired questions for every sampled seed."""
     base = pairs[0][0]
+    if base["suite"] == "confirmation":
+        confirmation_contract(pairs)
 
     def ids(r):
         return sorted((i["domain"], i["id"]) for i in r["items"])
@@ -207,6 +259,10 @@ def main():
             pairs.append(
                 dict(
                     seed=x["seed"],
+                    candidate_model=x.get("model"),
+                    control_model=y.get("model"),
+                    candidate_config=digest(x.get("config")),
+                    control_config=digest(y.get("config")),
                     candidate=x["checkpoint"],
                     control=y["checkpoint"],
                     suite=x["suite"],

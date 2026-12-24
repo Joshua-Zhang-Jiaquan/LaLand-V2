@@ -10,10 +10,11 @@ from uuid import uuid4
 import torch.distributed as dist
 
 from .data import checksum
-from .hl_checkpoint import gather, publish, rank, verify
+from .hl_checkpoint import gather, publish, rank, together, verify
 from .hl_config import digest, identity
+from .hl_data import check_validation
 from .hl_parallel import initialize
-from .hl_train import bounds, options, prepare, run_steps
+from .hl_train import launch_state, options, prepare, run_steps
 
 
 def validate_rows(rows, run, n):
@@ -24,7 +25,11 @@ def validate_rows(rows, run, n):
         expected = (
             step - 1 if i == 2 or (i == 1 and max(run["branch"], run.get("origin", 0))) else None
         )
-        if row["step"] != step or row["restored"] != expected:
+        if (
+            row["step"] != step
+            or row["restored"] != expected
+            or type(row["restored"]) is not type(expected)
+        ):
             raise ValueError("Missing actual restart")
         if not all(
             math.isfinite(row[k]) and row[k] > 0
@@ -50,9 +55,8 @@ def validate_rows(rows, run, n):
             raise ValueError("Missing velocity signal")
         if not run["velocity"] and (row["teacher_positions"] or row["aux"]):
             raise ValueError("Unexpected teacher work")
-    for row in [rows[0], rows[-1]]:
-        if not row["validation"] or not all(0 < v < math.inf for v in row["validation"].values()):
-            raise ValueError("Missing validation")
+        if i in (1, n) or row["validation"]:
+            check_validation(row["validation"])
 
 
 def verify_proof(path, run, phase, n):
@@ -135,16 +139,23 @@ def main():
             if not rank():
                 print(json.dumps(dict(source=identity(), target=target)))
         elif a.phase == "check":
-            c, _, data, run = prepare(a, "train")
-            if not bounds(run, data)[0] < a.steps <= bounds(run, data)[1]:
-                raise ValueError("Insufficient positions or invalid horizon")
-            if a.out and (a.out / ".writer").exists():
-                raise ValueError("Output already active")
-            if a.resume:
-                verify(a.resume, run, True)
-            require(a, run)
+            if a.fixture or a.size == "tiny":
+                raise ValueError("No fixture promotion")
+            _, _, data, run = prepare(a, "train")
+            recovery = launch_state(a, run, data)
+            together(lambda: require(a, run))
             if not rank():
-                print(json.dumps(dict(verified=True, run=run)))
+                print(
+                    json.dumps(
+                        dict(
+                            verified=True,
+                            run=run,
+                            out=str(a.out),
+                            stop=a.steps,
+                            restored=recovery[0]["step"] if recovery else None,
+                        )
+                    )
+                )
         else:
             if a.dry_run:
                 p.error("Use audit or hardware for non-training checks")

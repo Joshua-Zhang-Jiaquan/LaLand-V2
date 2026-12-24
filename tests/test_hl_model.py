@@ -85,3 +85,29 @@ def test_mixed_precision_state(mode):
     assert all(
         memory.dtype == torch.float32 for memory, _ in (*state.early, *state.high, *state.late)
     )
+
+
+@torch.inference_mode()
+def test_reserved_ids_excluded_in_loss_generation_and_restore(tmp_path):
+    from laland.hl_checkpoint import model_at, publish_pair
+    from laland.hl_config import ownership
+    from laland.hl_objective import Objective
+
+    config = dict(recipe("tiny"), text_vocab=97)
+    pair = Pair(config, "low").eval()
+    objective = Objective(pair)
+    x = torch.tensor([[1, 2, 3, 96]])
+    valid = torch.tensor([[False, True, True, True]])
+    pair.low.embed.weight[97:].fill_(10000)
+    logits = pair(x)
+    assert logits.shape[-1] == 101 and logits[..., 97:].isneginf().all()
+    expected = torch.nn.functional.cross_entropy(logits[0, :-1, :97], x[0, 1:], reduction="sum")
+    loss = objective(x, valid, ["a"], [0], 42, 0)[0]
+    torch.testing.assert_close(loss[0], expected)
+    with pytest.raises(IndexError):
+        pair(torch.tensor([[97]]))
+    run = dict(config=config, variant="low", history=False, world=1)
+    saved = publish_pair(tmp_path, run, 0, objective.state_dict(), {}, ownership(pair), 1.0)
+    restored, _ = model_at(saved)
+    assert torch.equal(logits, restored(x))
+    assert max(restored.generate(x, limit=6)[0]) < 97

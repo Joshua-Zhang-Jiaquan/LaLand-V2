@@ -66,3 +66,45 @@ def test_reject_invalid(tmp_path, error):
     with pytest.raises(ValueError):
         pack(raw, tmp_path / "bad", 32)
     assert not (tmp_path / "bad").exists()
+
+
+def test_padded_tokenizer_and_text_inventory(tmp_path):
+    """Exercise the production reader offline with a fixed vocabulary. No fitting."""
+    from tokenizers import Tokenizer, models
+
+    from laland.hl_data import inputs
+
+    raw = fixture(tmp_path / "raw", wide=True)
+    m = json.loads(raw.read_text())
+    texts = {"english": "hello", "chinese": "你好", "math": "2+2", "code": "x=1"}
+    vocabulary = {s: i for i, s in enumerate(texts.values())}
+    vocabulary.update({f"t{i}": i for i in range(len(texts), 248066)})
+    tok = Tokenizer(models.WordLevel(vocabulary))
+    path = raw.parent / "tokenizer.json"
+    tok.save(str(path))
+    probes = {k: dict(text=v, ids=[vocabulary[v]]) for k, v in texts.items()}
+    m.update(
+        fixture=False,
+        revision="offline-test",
+        tokenizer=dict(family="qwen3.5", revision="fixed-test", probes=probes, **describe(path)),
+    )
+    raw.write_text(json.dumps(m))
+    _, _, loaded = inputs(raw)
+    assert loaded.id_to_token(248319) is None
+    assert loaded.id_to_token(65536) == "t65536"
+    # The fixture deliberately put a reserved ID in a document.
+    with pytest.raises(ValueError, match="outside tokenizer"):
+        pack(raw, tmp_path / "reserved")
+    file = raw.parent / "tokens.u32"
+    ids = np.fromfile(file, dtype="<u4")
+    ids[ids == 248319] = 248065
+    ids.tofile(file)
+    m["shards"][0].update(describe(file))
+    raw.write_text(json.dumps(m))
+    report = pack(raw, tmp_path / "packed")
+    assert report["vocab"] == 248320
+    assert report["text_vocab"] == Corpus(tmp_path / "packed").text_vocab == 248066
+    probes["math"]["ids"] = [1]
+    raw.write_text(json.dumps(m))
+    with pytest.raises(ValueError, match="probe mismatch"):
+        inputs(raw)
