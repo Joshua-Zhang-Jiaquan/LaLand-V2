@@ -14,6 +14,14 @@ from .hl_data import Corpus, check_validation, domain, validation_windows
 from .hl_objective import collate, stream_ce
 
 
+def prediction(pair, h):
+    # Padded vocabulary rows deliberately have -inf logits and cannot be chosen.
+    scores = pair.low.logits(h)[..., : pair.low.text_vocab]
+    if not bool(torch.isfinite(scores).all()):
+        raise ValueError("Nonfinite eligible text logits")
+    return int(scores.argmax(-1).item())
+
+
 def dev(pair, corpus, split, limit, draws, controls=()):
     device = pair.low.embed.weight.device
     output = []
@@ -55,7 +63,7 @@ def dev(pair, corpus, split, limit, draws, controls=()):
                 for mode in ("full", *controls):
                     scores, last = stream_ce(pair, ids, valid, state, control=mode)
                     if controls:
-                        response = int(pair.low.logits(last).argmax())
+                        response = prediction(pair, last)
                         if mode == "full":
                             base = response
                             queries += 1
@@ -92,10 +100,12 @@ def incremental(pair, ids, identity, limit=1, chunk=256, control=None):
     selected = s.selected
     predictions = []
     for i in range(limit):
-        next_id = int(pair.low.logits(h[:, -1]).argmax())
+        next_id = prediction(pair, h[:, -1])
         predictions.append(next_id)
         if i + 1 < limit:
             h, s, _, _ = pair.hidden(torch.tensor([[next_id]], device=device), s, control=control)
+    if not finite(s):
+        raise ValueError("Nonfinite archive state")
     return predictions, selected, s
 
 
@@ -162,10 +172,8 @@ def retrieval(pair, corpus, split, length, trials):
             full[pos : pos + 12] = key + answer
             identity = (src, j)
             pred, ids, s = incremental(pair, full, identity, 4)
-            removed, _, state = incremental(pair, base, identity, 4)
-            if not finite(s) or not finite(state):
-                raise ValueError("Nonfinite archive state")
-            ranked = ids[0, -1].tolist() if ids is not None else []
+            removed, _, _ = incremental(pair, base, identity, 4)
+            ranked = [p for p in ids[0, -1].tolist() if p >= 0] if ids is not None else []
             # Two orders, fixed unrelated evidence, identical query and stochastic stream.
             changed = unchanged = True
             for old, new in ((answer, other), (other, answer)):
@@ -179,6 +187,7 @@ def retrieval(pair, corpus, split, length, trials):
             rows.append(
                 dict(
                     lang=src,
+                    trial=j,
                     depth=j % 10,
                     query_end=anchor,
                     read_anchor=(s.anchors - 1) * k,
@@ -191,33 +200,91 @@ def retrieval(pair, corpus, split, length, trials):
                     latest=changed,
                     unrelated=unchanged,
                     prediction=pred,
+                    removed_prediction=removed,
+                    ranked=ranked,
                     target=answer,
                 )
             )
     return rows
 
 
-def promotion(rows, dev_now, reference, length, capacity, stride=8):
+def check_trial(r, length, stride, topk, vocab):
+    if (
+        not isinstance(r, dict)
+        or r.get("lang") not in ("en_cc", "zh_cc")
+        or type(r.get("trial")) is not int
+        or not 0 <= r["trial"] < 20
+        or type(r.get("depth")) is not int
+        or r["depth"] != r["trial"] % 10
+    ):
+        raise ValueError("Invalid retrieval trial")
+    if (
+        any(type(r.get(k)) is not int for k in ("stride", "query_end", "read_anchor"))
+        or r["stride"] != stride
+        or r["query_end"] != length - stride
+        or r["read_anchor"] != r["query_end"]
+    ):
+        raise ValueError("Require retrieval after the complete query at the deployed stride")
+    flags = ("hit", "hit4", "exact", "removed", "latest", "unrelated")
+    if any(type(r.get(k)) is not bool for k in flags):
+        raise ValueError("Require boolean retrieval outcomes")
+    for name in ("target", "prediction", "removed_prediction"):
+        tokens = r.get(name)
+        if (
+            not isinstance(tokens, list)
+            or len(tokens) != 4
+            or any(type(t) is not int or not 0 <= t < vocab for t in tokens)
+        ):
+            raise ValueError("Invalid retrieval tokens")
+    pages = length // (16 * stride)
+    idx = int((r["depth"] + 0.5) / 10 * (pages - 2))
+    ranked = r.get("ranked")
+    if (
+        not isinstance(ranked, list)
+        or len(ranked) > topk
+        or any(type(p) is not int or not 0 <= p < pages - 1 for p in ranked)
+        or len(set(ranked)) != len(ranked)
+    ):
+        raise ValueError("Invalid retrieved pages")
+    if (
+        r["hit"] is not (idx in ranked)
+        or r["hit4"] is not (idx in ranked[:4])
+        or r.get("hit8") is not ((idx in ranked[:8]) if topk >= 8 else None)
+        or r["exact"] is not (r["prediction"] == r["target"])
+        or r["removed"] is not (r["removed_prediction"] == r["target"])
+    ):
+        raise ValueError("Retrieval outcomes disagree with raw evidence")
+
+
+def promotion(rows, dev_now, reference, length, capacity, stride=8, topk=4, vocab=248320):
     required = {"english", "chinese"}
     if not required <= dev_now.keys() or not required <= reference.keys():
         raise ValueError("Need both languages")
-    if length not in (131072, 524288):
+    if type(length) is not int or length not in (131072, 524288):
         raise ValueError("Invalid promotion length")
+    if type(capacity) is not bool:
+        raise ValueError("Require a boolean capacity result")
     if length == 524288 and not capacity:
         return False
-    if stride not in (4, 8, 16) or any(
-        r.get("stride") != stride
-        or r.get("query_end") != length - stride
-        or r.get("read_anchor") != r["query_end"]
-        for r in rows
+    if (
+        type(stride) is not int
+        or stride not in (4, 8, 16)
+        or not isinstance(rows, list)
+        or len(rows) != 40
     ):
-        raise ValueError("Require retrieval after the complete query at the deployed stride")
+        raise ValueError("Require 20 retrieval trials per language at the deployed stride")
+    for r in rows:
+        check_trial(r, length, stride, topk, vocab)
+    if len({(r["lang"], r["trial"]) for r in rows}) != 40:
+        raise ValueError("Repeated retrieval trial")
     for field, lang in [("english", "en_cc"), ("chinese", "zh_cc")]:
         group = [r for r in rows if r["lang"] == lang]
         if len(group) != 20 or Counter(r["depth"] for r in group) != Counter(
             {i: 2 for i in range(10)}
         ):
             return False
+        if any(type(m[field]) not in (float, int) for m in (dev_now, reference)):
+            raise ValueError("Invalid language NLL")
         if not (0 < dev_now[field] <= 1.02 * reference[field] < math.inf):
             return False
         if (
@@ -314,12 +381,16 @@ def evaluate(a):
                     a.length,
                     capacity,
                     model.config["stride"],
+                    model.config["topk"],
+                    model.low.text_vocab,
                 )
         else:
-            from .hl_panel import panel, performance
+            from .hl_panel import checkpoint_track, panel, performance
 
             if not corpus.tokenizer:
                 raise ValueError("Need an actual tokenizer")
+            checkpoint_track(m, a.track)
+            report.update(track=a.track, checkpoint_meta=m)
             if a.suite == "panel":
                 report.update(panel(model, corpus.tokenizer, a.cases, a.track, a.batch))
             else:

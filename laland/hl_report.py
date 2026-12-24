@@ -10,6 +10,7 @@ import numpy as np
 
 from .hl_checkpoint import publish
 from .hl_config import VARIANTS, digest, recipe
+from .hl_panel import checkpoint_track, fingerprint, item_digest, reference_pin
 
 
 def observations(a, b):
@@ -246,6 +247,65 @@ def serving_control(candidate, timing, control):
         raise ValueError("Mismatched serving checkpoints")
 
 
+def verify_panel(a, b, t, low):
+    lock = a.get("lock")
+    if (
+        not isinstance(lock, dict)
+        or not fingerprint(lock.get("contract"))
+        or lock != b.get("lock")
+        or a.get("suite") != "panel"
+        or b.get("suite") != "panel"
+    ):
+        raise ValueError("Missing or inconsistent locked panel")
+    track = lock.get("track")
+    pin = reference_pin(lock.get("references"), track)
+    if any(b.get(k) != pin[k] for k in ("model", "revision", "checkpoint")):
+        raise ValueError("Wrong pinned Qwen reference")
+    for report in (a, b):
+        if (
+            report.get("track") != track
+            or report.get("panel") != digest(lock)
+            or len(report["items"]) != lock.get("count")
+            or item_digest(report["items"]) != lock.get("items")
+        ):
+            raise ValueError("Changed track or locked panel items")
+    posts = []
+    for report in (a, t, low):
+        meta = report.get("checkpoint_meta")
+        if (
+            not isinstance(meta, dict)
+            or digest(meta) != report.get("checkpoint")
+            or report.get("track") != track
+            or meta.get("step") != report.get("step")
+            or meta.get("source") != report.get("source")
+            or not isinstance(meta.get("run"), dict)
+        ):
+            raise ValueError("Changed serving checkpoint identity or track")
+        run = meta["run"]
+        if run.get("variant") != report.get("model") or any(
+            run.get(k) != report.get(k)
+            for k in (
+                "config",
+                "history",
+                "velocity",
+                "phase",
+                "seed",
+                "foundation",
+                "branch",
+                "horizon",
+                "data",
+                "tokenizer",
+            )
+        ):
+            raise ValueError("Report disagrees with checkpoint metadata")
+        posts.append(checkpoint_track(meta, track))
+    if track == "post" and (
+        posts[0]["base_checkpoint"] == posts[2]["base_checkpoint"]
+        or any(posts[0][key] != posts[2][key] for key in ("protocol", "data"))
+    ):
+        raise ValueError("Mismatched post-training provenance")
+
+
 def promote(candidate, reference, timing, low):
     if any(set(r) != {1, 8} for r in (candidate, reference, timing, low)):
         raise ValueError("Require both serving batches")
@@ -253,6 +313,7 @@ def promote(candidate, reference, timing, low):
     for batch in (1, 8):
         a, b, t, lonly = [r[batch] for r in (candidate, reference, timing, low)]
         serving_control(a, t, lonly)
+        verify_panel(a, b, t, lonly)
         if any(r["batch"] != batch for r in (a, b, t, lonly)):
             raise ValueError("Mislabeled serving batch")
         if any(
@@ -267,9 +328,6 @@ def promote(candidate, reference, timing, low):
             raise ValueError("Fixture results cannot promote")
         if b["checkpoint"] != reference[1]["checkpoint"]:
             raise ValueError("Mixed variants across batches")
-        ref_name = "Qwen/Qwen3.5-35B-A3B" + ("-Base" if a["track"] == "base" else "")
-        if b.get("model") != ref_name or not b.get("checkpoint"):
-            raise ValueError("Wrong pinned Qwen reference")
         if any(
             r[batch]["track"] != r[1]["track"] or r[batch]["panel"] != r[1]["panel"]
             for r in (candidate, reference)
@@ -303,6 +361,8 @@ def main():
 
         def cells(key):
             data = [resolve(file) for file in index[key]]
+            if len(data) != 2:
+                raise ValueError("Supply exactly two serving reports per arm")
             return {r["batch"]: r for r in data}
 
         result = promote(*[cells(k) for k in ("panel", "reference", "cost", "low")])

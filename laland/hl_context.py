@@ -3,9 +3,10 @@
 import json
 from collections import Counter
 
+from .data import checksum
 from .hl_checkpoint import verify
 from .hl_config import batch_windows, digest
-from .hl_data import Corpus
+from .hl_data import Corpus, require_scheduled_sources
 from .packing import TASKS, next_task
 from .release import check_linked_coverage
 
@@ -76,6 +77,74 @@ def check_store(data, positions, linked_positions=None):
     return coverage(rows(), data.width, linked_positions)
 
 
+def ancestors(parent, plan, root):
+    """Bind the ordered store history to the parent, including repeated fallback caps."""
+    prior = parent["run"]
+    chain = list(prior["extension"]["ancestors"]) if "extension" in prior else []
+    paths = plan.get("ancestors")
+    if (
+        not isinstance(paths, list)
+        or len(paths) != len(chain) + 1
+        or any(not isinstance(path, str) or not path for path in paths)
+    ):
+        raise ValueError("Supply all ancestor store directories in chronological order")
+    chain.append(
+        dict(
+            data=prior["data"],
+            width=prior["config"]["context"],
+            windows=(parent["step"] - prior["origin"]) * prior["config"]["windows"],
+        )
+    )
+    ledgers = []
+    for name, record in zip(paths, chain, strict=True):
+        manifest = root / name / "manifest.json"
+        ledger = root / name / "ledger.sqlite"
+        if checksum(manifest) != record["data"]:
+            raise ValueError("Wrong ancestor store or order")
+        info = json.loads(manifest.read_text())
+        if (
+            info["width"] != record["width"]
+            or info["complete"] is not True
+            or info["fixture"] is not False
+            or checksum(ledger) != info["ledger"]
+            or not 0 < record["windows"] <= info["splits"]["train"]["windows"]
+        ):
+            raise ValueError("Invalid ancestor ledger or consumed window count")
+        ledgers.append((ledger, record["windows"]))
+    return chain, ledgers
+
+
+def disjoint(store, positions, ledgers):
+    """Compare indexed keys on disk. Unused training tails may be scheduled later."""
+    db = store.db
+    for ledger, consumed in ledgers:
+        db.execute(
+            "ATTACH DATABASE ? AS previous", (ledger.resolve().as_uri() + "?mode=ro&immutable=1",)
+        )
+        try:
+            for field in ("doc", "grp", "content"):
+                overlap = db.execute(
+                    f"""
+                    SELECT 1 FROM main.docs n JOIN previous.docs o ON n.{field}=o.{field}
+                    WHERE (n.split!='train' AND o.split!='train' AND n.split!=o.split)
+                    OR (n.split='train' AND EXISTS (
+                          SELECT 1 FROM main.pieces p WHERE p.doc=n.doc
+                          AND p.split='train' AND p.win<:scheduled)
+                        AND (o.split!='train' OR o.reason IN ('prior_holdout','benchmark')
+                          OR EXISTS (SELECT 1 FROM previous.pieces p WHERE p.doc=o.doc
+                                     AND p.split='train' AND p.win<:consumed)))
+                    OR ((n.split!='train' OR n.reason IN ('prior_holdout','benchmark'))
+                        AND EXISTS (SELECT 1 FROM previous.pieces p WHERE p.doc=o.doc
+                                    AND p.split='train' AND p.win<:consumed))
+                    LIMIT 1""",
+                    dict(scheduled=positions // store.width, consumed=consumed),
+                ).fetchone()
+                if overlap:
+                    raise ValueError("Cross-stage split conflict or repeated training " + field)
+        finally:
+            db.execute("DETACH DATABASE previous")
+
+
 def extension(a, corpus, run):
     from .hl_evaluate import promotion
 
@@ -127,13 +196,20 @@ def extension(a, corpus, run):
         if (
             ev["suite"] != "gate"
             or ev["length"] != length
-            or ev["fixture"]
+            or ev["fixture"] is not False
             or ev["reference"] != ref
             or ev["checkpoint"] != digest(parent)
         ):
             raise ValueError("Stale context gate")
         passed = promotion(
-            ev["retrieval"], ev["domains"], ev["baseline"], length, ev["capacity"], c["stride"]
+            ev["retrieval"],
+            ev["domains"],
+            ev["baseline"],
+            length,
+            ev["capacity"],
+            c["stride"],
+            c["topk"],
+            c["text_vocab"],
         )
         if not passed:
             chosen = 131072 if nominal == 1048576 else 65536
@@ -149,6 +225,7 @@ def extension(a, corpus, run):
     limit = parent["step"] + positions // (cap * c["windows"])
     if limit > run["horizon"]:
         raise ValueError("Extension exceeds the pinned scheduler horizon")
+    chain, ledgers = ancestors(parent, plan, root)
     proofs = {}
     caps = {nominal}
     if nominal > 65536:
@@ -161,10 +238,13 @@ def extension(a, corpus, run):
         store = corpus if size == chosen else Corpus(root / plan["stores"][str(size)])
         if store.width != size or store.manifest["tokenizer"] != corpus.manifest["tokenizer"]:
             raise ValueError("Incompatible fallback store")
-        proofs[str(size)] = dict(
-            data=store.digest, **check_store(store, positions, linked_positions)
-        )
+        coverage_proof = check_store(store, positions, linked_positions)
+        exposure = store.exposure(0, positions // (size * batch_windows(size)))
+        require_scheduled_sources(exposure)
+        proofs[str(size)] = dict(data=store.digest, exposure=exposure, **coverage_proof)
+        disjoint(store, positions, ledgers)
     return dict(
+        ancestors=chain,
         origin=parent["step"],
         parent=digest(parent),
         reference=ref,

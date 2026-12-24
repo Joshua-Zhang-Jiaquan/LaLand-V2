@@ -1,5 +1,6 @@
 """Gloo agreement, rank-local state and uneven objective normalization. No optimizer."""
 
+import argparse
 import os
 import sys
 from copy import deepcopy
@@ -12,11 +13,12 @@ import torch.multiprocessing as mp
 
 from laland.hl_checkpoint import publish_pair, verify
 from laland.hl_config import ownership, recipe
+from laland.hl_data import fixture, pack
 from laland.hl_model import Pair
 from laland.hl_objective import Objective
 from laland.hl_parallel import buckets, synchronize_count
 from laland.hl_segments import align, segment_gradients
-from laland.hl_train import launch_state
+from laland.hl_train import launch_state, options, prepare
 from laland.release import agree
 
 
@@ -27,6 +29,24 @@ def worker(rank, path):
     try:
         with pytest.raises(ValueError, match="rank 1"):
             agree(data="test", variant="low" if rank else "slow")
+        opts = options(argparse.ArgumentParser()).parse_args(
+            [
+                "--size",
+                "tiny",
+                "--variant",
+                "low",
+                "--steps",
+                "4",
+                "--data",
+                str(path / "store"),
+                "--save-every",
+                str(2 + rank),
+            ]
+        )
+        with pytest.raises(ValueError, match="save_every"):
+            prepare(opts, "train")
+        opts.save_every = None if rank else 250
+        assert prepare(opts, "train")[3]["save_every"] == 250
         # A worker seeing a conflicting destination must veto the check on all ranks.
         out = path / f"worker-{rank}"
         out.mkdir()
@@ -75,4 +95,5 @@ def worker(rank, path):
 
 @pytest.mark.skipif(not dist.is_gloo_available(), reason="Gloo unavailable")
 def test_distributed_without_training(tmp_path):
+    pack(fixture(tmp_path / "raw"), tmp_path / "store", 32)
     mp.spawn(worker, args=(tmp_path,), nprocs=2)

@@ -1,6 +1,7 @@
 """Optional offline Qwen reference for the locked text-only panel."""
 
 import argparse
+import json
 from pathlib import Path
 
 import torch
@@ -8,7 +9,25 @@ import torch
 from .data import checksum
 from .hl_checkpoint import publish
 from .hl_config import digest
-from .hl_panel import panel
+from .hl_panel import panel, reference_pin
+
+
+def snapshot_digest(snapshot):
+    weights = sorted(snapshot.glob("*.safetensors"))
+    if not weights:
+        raise ValueError("Missing local reference weights")
+    files = weights + [snapshot / "config.json", snapshot / "tokenizer.json"]
+    files.extend(sorted(snapshot.glob("*.safetensors.index.json")))
+    if (snapshot / "generation_config.json").exists():
+        files.append(snapshot / "generation_config.json")
+    return digest({f.name: checksum(f) for f in files})
+
+
+def verify_snapshot(snapshot, cases, track, revision):
+    pin = reference_pin(json.loads(cases.read_text()).get("references"), track)
+    if pin["revision"] != revision or pin["checkpoint"] != snapshot_digest(snapshot):
+        raise ValueError("Reference revision or local files disagree with locked panel")
+    return pin
 
 
 class Reference:
@@ -57,10 +76,9 @@ def main():
     args = p.parse_args()
     if args.out.exists():
         raise FileExistsError(args.out)
-    files = sorted(args.snapshot.glob("*.safetensors"))
-    if not files or not torch.cuda.is_available():
+    pin = verify_snapshot(args.snapshot, args.cases, args.track, args.revision)
+    if not torch.cuda.is_available():
         raise ValueError("Use a pinned local GPU snapshot")
-    name = "Qwen/Qwen3.5-35B-A3B" + ("-Base" if args.track == "base" else "")
     tok = Tokenizer.from_file(str(args.snapshot / "tokenizer.json"))
     cfg = AutoModelForImageTextToText.from_pretrained(
         args.snapshot,
@@ -81,16 +99,11 @@ def main():
         gpus=len(devices), backend=str(getattr(cfg.config, "_attn_implementation", None))
     )
     result.update(
-        model=name,
-        revision=args.revision,
+        model=pin["model"],
+        revision=pin["revision"],
         fixture=False,
         suite="panel",
-        checkpoint=digest(
-            {
-                f.name: checksum(f)
-                for f in files + [args.snapshot / "config.json", args.snapshot / "tokenizer.json"]
-            }
-        ),
+        checkpoint=pin["checkpoint"],
     )
     publish(args.out, result)
 

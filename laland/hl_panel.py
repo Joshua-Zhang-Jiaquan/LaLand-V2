@@ -16,6 +16,75 @@ from .hl_config import digest, seed
 TASKS = {"mmlu-pro": "english", "ceval": "chinese", "math-500": "math", "humaneval+": "code"}
 
 
+def fingerprint(s):
+    return isinstance(s, str) and bool(re.fullmatch("[0-9a-f]{64}", s))
+
+
+def reference_pin(pins, track):
+    """Read the predeclared snapshot identity independently of the CLI labels."""
+    if track not in ("base", "post") or not isinstance(pins, dict) or track not in pins:
+        raise ValueError("Missing locked reference for track")
+    seen = set()
+    for name, pin in pins.items():
+        expected = "Qwen/Qwen3.5-35B-A3B" + ("-Base" if name == "base" else "")
+        if (
+            name not in ("base", "post")
+            or not isinstance(pin, dict)
+            or pin.get("model") != expected
+            or not isinstance(pin.get("revision"), str)
+            or not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", pin["revision"])
+            or not fingerprint(pin.get("checkpoint"))
+            or pin["checkpoint"] in seen
+        ):
+            raise ValueError("Invalid or reused reference snapshot")
+        seen.add(pin["checkpoint"])
+    return pins[track]
+
+
+def checkpoint_track(meta, track):
+    """Derive eligibility from the verified pair. Base training cannot authorize post."""
+    run = meta["run"]
+    post = run.get("post_training")
+    if track not in ("base", "post") or track != run.get("track") or run.get("phase") != "train":
+        raise ValueError("Wrong checkpoint track or phase")
+    if track == "base":
+        if post is not None:
+            raise ValueError("Unexpected post-training metadata")
+        return None
+    if (
+        not isinstance(post, dict)
+        or any(not fingerprint(post.get(k)) for k in ("base_checkpoint", "data", "protocol"))
+        or post["base_checkpoint"] == digest(meta)
+        or type(post.get("tokens")) is not int
+        or post["tokens"] <= 0
+    ):
+        raise ValueError("Require an audited post-training record")
+    return post
+
+
+def item_digest(items):
+    keys = [(r["domain"], r["id"]) for r in items]
+    if (
+        not keys
+        or any(d not in TASKS.values() or type(i) not in (str, int) for d, i in keys)
+        or len({i for _, i in keys}) != len(keys)
+    ):
+        raise ValueError("Invalid or duplicate panel IDs")
+    return digest(sorted(keys, key=lambda row: json.dumps(row)))
+
+
+def panel_lock(contract, cases, track):
+    reference_pin(contract.get("references"), track)
+    items = [dict(domain=TASKS[r["suite"]], id=r["id"]) for r in cases]
+    return dict(
+        contract=digest(contract),
+        track=track,
+        references=contract["references"],
+        items=item_digest(items),
+        count=len(items),
+    )
+
+
 def elapsed(device):
     if device.type == "cuda":
         torch.cuda.synchronize(device)
@@ -183,6 +252,7 @@ def panel(pair, tok, path, track, batch):
     cases = [json.loads(r) for r in file.read_text().splitlines()]
     if len({r["id"] for r in cases}) != len(cases) or {r["suite"] for r in cases} != set(TASKS):
         raise ValueError("Incomplete or duplicated panel")
+    lock = panel_lock(contract, cases, track)
     device = pair.device if hasattr(pair, "device") else pair.low.embed.weight.device
     rows = []
     for task, domain in TASKS.items():
@@ -232,7 +302,8 @@ def panel(pair, tok, path, track, batch):
     return dict(
         items=rows,
         hardware=hardware(device),
-        panel=digest(contract),
+        panel=digest(lock),
+        lock=lock,
         batch=batch,
         track=track,
         scorers=contract["revisions"],

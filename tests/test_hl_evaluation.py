@@ -6,11 +6,13 @@ import pytest
 import torch
 
 from laland import hl_evaluate
+from laland.hl_checkpoint import publish
 from laland.hl_config import recipe
 from laland.hl_context import coverage
 from laland.hl_data import Corpus, fixture, pack
 from laland.hl_evaluate import dev, finite, incremental, promotion
 from laland.hl_model import Pair
+from laland.hl_reference import snapshot_digest, verify_snapshot
 from laland.hl_report import cost, paired
 from laland.packing import next_task
 
@@ -32,8 +34,17 @@ def test_promotion_is_recomputed():
     rows = [
         dict(
             lang=s,
+            trial=i,
             depth=i % 10,
             hit=i < 14,
+            hit4=i < 14,
+            hit8=None,
+            ranked=[int((i % 10 + 0.5) / 10 * 1022)] if i < 14 else [],
+            target=[1] * 4,
+            prediction=[1 if i < 2 else 2] * 4,
+            removed_prediction=[2] * 4,
+            latest=True,
+            unrelated=True,
             exact=i < 2,
             removed=False,
             stride=8,
@@ -47,11 +58,34 @@ def test_promotion_is_recomputed():
     assert promotion(rows, nll, nll, 131072, False)
     assert not promotion(rows, nll, nll, 524288, False)
     assert not promotion(rows, dict(nll, chinese=2.1), nll, 131072, False)
-    rows[0]["hit"] = False
+    for flag in ("false", 1, None):
+        with pytest.raises(ValueError, match="boolean capacity"):
+            promotion(rows, nll, nll, 524288, flag)
+    for key, bad in (
+        ("hit", 2),
+        ("exact", 1),
+        ("removed", "false"),
+        ("ranked", []),
+        ("prediction", [2] * 4),
+        ("removed_prediction", [1] * 4),
+        ("target", [-1] * 4),
+    ):
+        with pytest.raises(ValueError):
+            promotion([dict(rows[0], **{key: bad}), *rows[1:]], nll, nll, 131072, True)
+    rows[0].update(hit=False, hit4=False, ranked=[])
     assert not promotion(rows, nll, nll, 131072, True)
     rows[0]["read_anchor"] -= 8
     with pytest.raises(ValueError, match="complete query"):
         promotion(rows, nll, nll, 131072, True)
+
+
+@torch.inference_mode()
+def test_invalid_eligible_logits_and_padded_rows():
+    p = Pair(dict(recipe("tiny"), text_vocab=95), "iterative").eval()
+    assert incremental(p, [1, 3, 5], "finite", 4)[0]
+    p.low.final.weight[0] = float("nan")
+    with pytest.raises(ValueError, match="Nonfinite eligible"):
+        incremental(p, [1, 3, 5], "invalid", 4)
 
 
 @pytest.mark.parametrize("stride", [4, 8, 16])
@@ -71,6 +105,8 @@ def test_retrieval_reads_after_complete_query(monkeypatch, stride):
     monkeypatch.setattr(hl_evaluate, "incremental", capture)
     hook = pair.high.archive.q.register_forward_hook(lambda _, x, y: reads.append(y[0, -1].clone()))
     rows = hl_evaluate.retrieval(pair, None, "dev", 1024, 1)
+    for row in rows:
+        hl_evaluate.check_trial(row, 1024, stride, 4, 101)
     assert len(prompts) == 12 and len(rows) == 2
     assert all(r["read_anchor"] == r["query_end"] == 1024 - stride for r in rows)
     assert all(len(p) == 1024 - stride + 1 for p in prompts)
@@ -115,3 +151,25 @@ def test_degraded_panel_is_never_promoted():
     assert not out["quality"] and out["ci95"] == [-100.0, -100.0] and cost(candidate) is None
     with pytest.raises(ValueError):
         paired(candidate, dict(ref, batch=1))
+
+
+def test_reference_snapshot_must_match_track_and_revision(tmp_path):
+    for file in ("weights.safetensors", "config.json", "tokenizer.json", "generation_config.json"):
+        (tmp_path / file).write_bytes(b"fixture")
+    lock = tmp_path / "panel.json"
+    pin = dict(
+        model="Qwen/Qwen3.5-35B-A3B-Base", revision="a" * 40, checkpoint=snapshot_digest(tmp_path)
+    )
+    publish(lock, dict(references={"base": pin}))
+    assert verify_snapshot(tmp_path, lock, "base", pin["revision"]) == pin
+    with pytest.raises(ValueError, match="revision"):
+        verify_snapshot(tmp_path, lock, "base", "b" * 40)
+    with pytest.raises(ValueError, match="track"):
+        verify_snapshot(tmp_path, lock, "post", pin["revision"])
+    publish(lock, dict(references={"base": pin, "post": dict(pin, model="Qwen/Qwen3.5-35B-A3B")}))
+    with pytest.raises(ValueError, match="reused"):
+        verify_snapshot(tmp_path, lock, "base", pin["revision"])
+    publish(lock, dict(references={"base": pin}))
+    (tmp_path / "weights.safetensors").write_bytes(b"changed")
+    with pytest.raises(ValueError, match="local files"):
+        verify_snapshot(tmp_path, lock, "base", pin["revision"])

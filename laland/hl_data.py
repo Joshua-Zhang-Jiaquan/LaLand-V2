@@ -170,6 +170,8 @@ def index_data(db, path, m, shards, tok, shuffle):
         length INTEGER, masks TEXT, rank INTEGER, reason TEXT, content TEXT, task TEXT);
     CREATE TABLE pieces(split TEXT, win INTEGER, doc TEXT, pos INTEGER, n INTEGER,mask TEXT);
     CREATE TABLE batches(batch INTEGER PRIMARY KEY, targets INTEGER NOT NULL CHECK(targets>0));
+    CREATE TABLE exposure(batch INTEGER, src TEXT, positions INTEGER, targets INTEGER,
+        PRIMARY KEY(batch,src)) WITHOUT ROWID;
     CREATE TABLE excluded(grp TEXT PRIMARY KEY,reason TEXT);
     """)
     for record in pq.ParquetFile(verify_file(root, m["index"])).iter_batches(batch_size=2048):
@@ -254,21 +256,48 @@ def index_data(db, path, m, shards, tok, shuffle):
     db.commit()
 
 
+def exposure_totals(sources):
+    domains = defaultdict(Counter)
+    for src, values in sources.items():
+        domains[domain(src)].update(values)
+    return dict(
+        sources=dict(sources),
+        domains=dict(domains),
+        positions=sum(v["positions"] for v in sources.values()),
+        targets=sum(v["targets"] for v in sources.values()),
+    )
+
+
+def require_scheduled_sources(totals):
+    missing = sorted(src for src in MIX if totals["sources"].get(src, {}).get("targets", 0) <= 0)
+    if missing:
+        raise ValueError("No scored targets in scheduled batches for " + ", ".join(missing))
+
+
 def replay(db, width, write):
     """Each row is an independent document or one explicitly linked logical record."""
     result = {}
     windows = batch_windows(width)
-    batch = active = 0
+    batch = 0
+    current = defaultdict(Counter)
+    scheduled = defaultdict(Counter)
     proof = hashlib.sha256()
 
     def finish_batch():
-        nonlocal active, batch
+        nonlocal batch
+        active = sum(v["targets"] for v in current.values())
         if active <= 0:
             raise ValueError(f"No active targets in global batch {batch + 1}")
         if write:
             db.execute("INSERT INTO batches VALUES (?,?)", (batch, active))
+            db.executemany(
+                "INSERT INTO exposure VALUES (?,?,?,?)",
+                ((batch, src, v["positions"], v["targets"]) for src, v in current.items()),
+            )
+        for src, values in current.items():
+            scheduled[src].update(values)
         proof.update(active.to_bytes(8, "little"))
-        active = 0
+        current.clear()
         batch += 1
 
     for split in SPLITS:
@@ -300,7 +329,7 @@ def replay(db, width, write):
                 if split == "train":
                     if count // windows != batch:
                         finish_batch()
-                    active += targets
+                    current[src].update(positions=take, targets=targets)
                 row = (split, count, doc, offset, take, json.dumps(cuts))
                 h.update(bytes.fromhex(digest(row)))
                 if write:
@@ -315,23 +344,21 @@ def replay(db, width, write):
         count += int(pos > 0)
         if split == "train" and count // windows > batch:
             finish_batch()
-        total = sum(v["positions"] for v in stats.values())
-        domains = defaultdict(Counter)
-        for src, values in stats.items():
-            domains[domain(src)].update(values)
+        totals = exposure_totals(stats)
         result[split] = dict(
             windows=count,
-            positions=total,
-            padding=count * width - total,
-            targets=sum(v["targets"] for v in stats.values()),
-            sources=dict(stats),
-            domains=dict(domains),
+            padding=count * width - totals["positions"],
+            **totals,
             tasks=dict(tasks),
             order=h.hexdigest(),
         )
         if split == "train":
             result[split].update(
-                batch_windows=windows, batches=batch, batch_digest=proof.hexdigest()
+                batch_windows=windows,
+                batches=batch,
+                batch_digest=proof.hexdigest(),
+                scheduled=exposure_totals(scheduled),
+                tail=exposure_totals(current),
             )
     return result
 
@@ -351,6 +378,7 @@ def pack(path, out, width=4096, shuffle=42):
         index_data(db, path, m, shards, tok, shuffle)
         results = replay(db, width, True)
         db.execute("CREATE INDEX window_index ON pieces(split,win)")
+        db.execute("CREATE INDEX document_window ON pieces(doc,split,win)")
         db.commit()
         if replay(db, width, False) != results:
             raise ValueError("Non-deterministic replay")
@@ -370,6 +398,8 @@ def pack(path, out, width=4096, shuffle=42):
             raise ValueError("Missing domain, split or source")
         if width == 4096 and set(results["train"]["tasks"]) != {"plain"}:
             raise ValueError("Use independent documents for the pilot")
+        if results["train"]["batches"]:
+            require_scheduled_sources(results["train"]["scheduled"])
     # Reference the raw inputs by relative path so the tree can move together.
     report = dict(
         schema=SCHEMA,
@@ -438,8 +468,20 @@ class Corpus:
             or train["batches"] != count
             or count != expected
             or train["batch_digest"] != proof.hexdigest()
+            or self.exposure(0, count) != train["scheduled"]
         ):
             raise ValueError("Inconsistent global batch proof")
+
+    def exposure(self, start, stop):
+        """Exact totals over complete global batches in [start, stop)."""
+        if not 0 <= start <= stop <= self.report["splits"]["train"]["batches"]:
+            raise ValueError("Invalid scheduled batch range")
+        rows = self.db.execute(
+            """SELECT src,sum(positions),sum(targets) FROM exposure
+               WHERE batch>=? AND batch<? GROUP BY src""",
+            (start, stop),
+        )
+        return exposure_totals({s: dict(positions=n, targets=t) for s, n, t in rows})
 
     def windows(self, split):
         return self.report["splits"][split]["windows"]

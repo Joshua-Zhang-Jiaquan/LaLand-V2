@@ -14,7 +14,7 @@ from .hl_checkpoint import gather, publish, rank, together, verify
 from .hl_config import digest, identity
 from .hl_data import check_validation
 from .hl_parallel import initialize
-from .hl_train import launch_state, options, prepare, run_steps
+from .hl_train import launch_state, options, prepare, run_steps, scheduled_exposure
 
 
 def validate_rows(rows, run, n):
@@ -152,6 +152,7 @@ def main():
                             run=run,
                             out=str(a.out),
                             stop=a.steps,
+                            exposure=scheduled_exposure(a, run, data, recovery),
                             restored=recovery[0]["step"] if recovery else None,
                         )
                     )

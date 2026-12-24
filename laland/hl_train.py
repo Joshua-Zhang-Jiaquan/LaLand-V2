@@ -33,7 +33,15 @@ from .hl_config import (
     recipe,
     seed,
 )
-from .hl_data import DOMAINS, Corpus, check_validation, fixture, pack, validation_windows
+from .hl_data import (
+    DOMAINS,
+    Corpus,
+    check_validation,
+    fixture,
+    pack,
+    require_scheduled_sources,
+    validation_windows,
+)
 from .hl_model import Low, Pair
 from .hl_objective import (
     Objective,
@@ -103,8 +111,10 @@ def prepare(a, phase):
     c = configuration(a)
     device, target = initialize(a.size == "tiny")
     shape = layout(c, a.micro)
+    cadence = a.save_every if a.save_every is not None else (500 if a.size == "full" else 250)
     agree(
         config=digest(c),
+        save_every=cadence,
         phase=phase,
         out=str(a.out),
         fixture=a.fixture,
@@ -155,6 +165,8 @@ def prepare(a, phase):
         world=world(),
         layout=shape,
         phase=phase,
+        save_every=cadence,
+        track="base",
         foundation=None,
         branch=0,
     )
@@ -184,7 +196,7 @@ def prepare(a, phase):
     if c["context"] > 4096:
         from .hl_context import extension
 
-        run["extension"] = extension(a, corpus, run)
+        run["extension"] = together(lambda: extension(a, corpus, run))
         run["origin"] = run["extension"]["origin"]
     elif a.extension or a.parent:
         raise ValueError("Context extension requires a new length")
@@ -438,6 +450,22 @@ def restored_step(start, step):
     return start if start > 0 and step == start + 1 else None
 
 
+def scheduled_exposure(a, run, corpus, recovery):
+    """Separate the cumulative trajectory, remaining work and unused inventory."""
+    origin = run["origin"]
+    start = (recovery[0]["step"] if recovery else origin) - origin
+    stop = a.steps - origin
+    train = corpus.report["splits"]["train"]
+    return dict(
+        start_batch=start,
+        stop_batch=stop,
+        cumulative=corpus.exposure(0, stop),
+        remaining=corpus.exposure(start, stop),
+        unused=corpus.exposure(stop, train["batches"]),
+        tail=train["tail"],
+    )
+
+
 def check_destination(a, run, corpus, *, locked=False):
     """Read-only launch contract, also checked inside the trainer's writer lock."""
     out = a.out
@@ -446,6 +474,10 @@ def check_destination(a, run, corpus, *, locked=False):
     first, last = bounds(run, corpus)
     if not first < a.steps <= last:
         raise ValueError("Incomplete inventory or invalid cumulative stop")
+    # Require coverage across the trajectory, never independently per worker,
+    # per short probe, or over a possibly one-step resume suffix.
+    if run["config"]["size"] != "tiny" and run.get("phase", "train") == "train":
+        require_scheduled_sources(corpus.exposure(first - run["origin"], a.steps - run["origin"]))
     if out.exists() and not out.is_dir():
         raise ValueError("Output must be a directory")
     if not locked and (out / ".writer").exists():
@@ -507,6 +539,13 @@ def run_steps(a, phase="train", attempt=None):
     out = a.out
     with exclusive(out, attempt):
         resume_state = launch_state(a, run, corpus, locked=True)
+        together(
+            lambda recovery=resume_state: publish(
+                out / f"schedule-{attempt}-{stop}.json",
+                scheduled_exposure(a, run, corpus, recovery),
+            ),
+            True,
+        )
         if not a.resume:
             together(lambda: publish(out / "run.json", run), True)
         pair, owners, model, opt, teacher, pca, start, cursor, spent = instance(
@@ -553,7 +592,7 @@ def run_steps(a, phase="train", attempt=None):
             val = step == stop or step % (1000 if a.size == "full" else 250) == 0
             metrics = validate(model, corpus, device, run) if val else {}
             score = sum(metrics.values()) / len(metrics) if metrics else None
-            save = val or step % (a.save_every or (500 if a.size == "full" else 250)) == 0
+            save = val or step % run["save_every"] == 0
             gate = reduce_stats(
                 [float(pair.high.gate.detach().float().abs().sum())], dist.ReduceOp.SUM, device
             )[0] / (world() / (8 if run["layout"]["sharded"] else 1))

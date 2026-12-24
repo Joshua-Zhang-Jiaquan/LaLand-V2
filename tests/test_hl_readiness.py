@@ -14,15 +14,20 @@ from laland import hl_release, hl_report
 from laland.hl_checkpoint import exclusive, publish, publish_pair
 from laland.hl_config import digest, ownership, recipe
 from laland.hl_context import check_store, coverage, requests
-from laland.hl_data import DOMAINS, boundaries, describe, replay, validation_windows
+from laland.hl_data import DOMAINS, MIX, boundaries, describe, replay, validation_windows
 from laland.hl_model import Pair
 from laland.hl_objective import Objective
+from laland.hl_panel import item_digest
 from laland.hl_train import check_destination, validate
 
 
 def test_check_command_rejects_dirty_destination(tmp_path, monkeypatch):
     run = dict(branch=0, origin=0, horizon=3815, config=recipe("pilot"))
-    store = SimpleNamespace(windows=lambda split: 1000000)
+    store = SimpleNamespace(
+        windows=lambda split: 1000000,
+        report={"splits": {"train": {"batches": 7812, "tail": {}}}},
+        exposure=lambda start, stop: dict(sources={s: dict(targets=stop - start) for s in MIX}),
+    )
     monkeypatch.setattr(hl_release, "prepare", lambda *args: (None, None, store, run))
     monkeypatch.setattr(hl_release, "require", lambda *args: None)
     monkeypatch.setattr(hl_release, "run_steps", lambda *args: pytest.fail("Unexpected training"))
@@ -232,7 +237,11 @@ def test_serving_cost_requires_matched_low_and_provenance():
             panel="fixed",
             items=[
                 dict(
-                    domain=d, id=str(i), correct=not ref or i == 0, seconds=1, gpu_seconds=1 / batch
+                    domain=d,
+                    id=d + str(i),
+                    correct=not ref or i == 0,
+                    seconds=1,
+                    gpu_seconds=1 / batch,
                 )
                 for d in ("english", "chinese", "math", "code")
                 for i in range(8)
@@ -263,7 +272,83 @@ def test_serving_cost_requires_matched_low_and_provenance():
             lambda b: timing(b, "low"),
         )
     ]
+    pin = dict(model=reference[1]["model"], revision="a" * 40, checkpoint=digest("base weights"))
+    lock = dict(
+        contract=digest("panel"),
+        track="base",
+        references={"base": pin},
+        count=32,
+        items=item_digest(candidate[1]["items"]),
+    )
+
+    def bind(report, track="base", post=None):
+        run = {
+            k: report[k]
+            for k in (
+                "config",
+                "history",
+                "velocity",
+                "phase",
+                "seed",
+                "foundation",
+                "branch",
+                "horizon",
+                "data",
+                "tokenizer",
+            )
+        }
+        run.update(track=track, variant=report["model"], post_training=post)
+        meta = dict(run=run, step=report["step"], source=report["source"])
+        report.update(track=track, checkpoint_meta=meta, checkpoint=digest(meta))
+
+    for b in (1, 8):
+        for arm_reports in (candidate, clock, low):
+            bind(arm_reports[b])
+        reference[b].update(pin)
+        for r in (candidate[b], reference[b]):
+            r.update(panel=digest(lock), lock=deepcopy(lock))
     assert hl_report.promote(candidate, reference, clock, low)["passed"]
+    smaller, small_ref = deepcopy((candidate, reference))
+    for r in (smaller, small_ref):
+        r[8]["items"] = [i for i in r[8]["items"] if int(i["id"][-1]) < 4]
+    with pytest.raises(ValueError, match="locked panel items"):
+        hl_report.promote(smaller, small_ref, clock, low)
+    smaller[8]["items"] = deepcopy(candidate[8]["items"])
+    smaller[8]["items"][0]["id"] = "replacement"
+    with pytest.raises(ValueError, match="locked panel items"):
+        hl_report.promote(smaller, reference, clock, low)
+    altered = deepcopy(reference)
+    altered[1]["revision"] = "0" * 40
+    with pytest.raises(ValueError, match="pinned Qwen"):
+        hl_report.promote(candidate, altered, clock, low)
+    post = deepcopy((candidate, reference, clock, low))
+    pin = dict(model="Qwen/Qwen3.5-35B-A3B", revision="b" * 40, checkpoint=digest("post weights"))
+    for b in (1, 8):
+        for arm_reports in post:
+            arm_reports[b]["track"] = "post"
+        post[1][b].update(pin)
+        for r in (post[0][b], post[1][b]):
+            r["lock"].update(track="post", references={"post": pin})
+            r["panel"] = digest(r["lock"])
+    with pytest.raises(ValueError, match="track"):
+        hl_report.promote(*post)
+    for i in (0, 2, 3):
+        for b in (1, 8):
+            r = post[i][b]
+            bind(
+                r,
+                "post",
+                dict(
+                    base_checkpoint=r["checkpoint"],
+                    protocol=digest("sft"),
+                    data=digest("supervised"),
+                    tokens=1000,
+                ),
+            )
+    assert hl_report.promote(*post)["passed"]
+    post[0][8]["checkpoint_meta"]["run"]["track"] = "base"
+    with pytest.raises(ValueError, match="checkpoint identity"):
+        hl_report.promote(*post)
     for key, value in (
         ("seed", 43),
         ("step", 100),
@@ -292,6 +377,7 @@ def store_at(cap, tasks):
         width=cap,
         db=db,
         windows=lambda split: len(tasks),
+        exposure=lambda start, stop: dict(sources={s: dict(targets=stop - start) for s in MIX}),
         report={"fixture": False},
         digest="synthetic",
         manifest={"tokenizer": "same"},
@@ -393,11 +479,11 @@ def test_extension_proves_nominal_and_fallback_budgets(tmp_path, monkeypatch, pa
         variant="iterative",
         velocity=False,
         target="same",
-        config=dict(context=chosen, windows=16, stride=8),
+        config=dict(context=chosen, windows=16, stride=8, topk=4, text_vocab=248066),
     )
     prior = dict(
         run,
-        config=dict(context=524288, windows=16, stride=8),
+        config=dict(context=524288, windows=16, stride=8, topk=4, text_vocab=248066),
         extension=dict(reference="4k", limit=300),
     )
     parent = dict(step=300, run=prior)
@@ -427,6 +513,9 @@ def test_extension_proves_nominal_and_fallback_budgets(tmp_path, monkeypatch, pa
         ),
     )
     monkeypatch.setattr(hl_context, "verify", lambda *a, **kw: parent)
+    monkeypatch.setattr(hl_context, "ancestors", lambda *args: ([], []))
+    checked = []
+    monkeypatch.setattr(hl_context, "disjoint", lambda store, *args: checked.append(store.width))
     monkeypatch.setattr(hl_context, "Corpus", lambda p: stores[int(p.name)])
     monkeypatch.setattr("laland.hl_evaluate.promotion", lambda *args: passed)
 
@@ -434,6 +523,7 @@ def test_extension_proves_nominal_and_fallback_budgets(tmp_path, monkeypatch, pa
         return hl_context.extension(args, stores[chosen], run)
 
     ext = proof()
+    assert set(checked) == set(stores)
     assert ext["limit"] == 300 + positions // (16 * chosen)
     assert set(ext["proofs"]) == {str(k) for k in stores}
     assert all(sum(r["requested"].values()) == linked for r in ext["proofs"].values())
