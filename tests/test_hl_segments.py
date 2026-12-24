@@ -5,8 +5,25 @@ import torch
 
 from laland.hl_config import recipe
 from laland.hl_model import Low, Pair
-from laland.hl_objective import Objective, group_batch, stream_ce, targets
+from laland.hl_objective import Objective, chunk_ce, group_batch, stream_ce, targets, velocity_loss
 from laland.hl_segments import segment_gradients
+
+
+def connected_loss(pair, args, clean, segment):
+    """One unbroken graph across the same scan boundaries, without replay or detaches."""
+    ids, valid, *context = args
+    state = pair.initial(len(ids), *context)
+    loss = 0
+    for start in range(0, ids.size(1), segment):
+        end = start + segment
+        h, following, ctx, _ = pair.hidden(ids[:, start:end], state)
+        labels = slice(start, end + 1)
+        mask = valid[:, labels]
+        loss = loss + chunk_ce(h, pair.low.text_weight, ids[:, labels], mask).sum()
+        if clean is not None:
+            loss = loss + 0.1 * velocity_loss(pair, ctx, state, clean[:, labels], mask)
+        state = following
+    return loss
 
 
 @pytest.mark.parametrize("variant", ["low", "slow", "iterative", "diffusion"])
@@ -28,6 +45,9 @@ def test_reverse_replay_matches_full_derivatives(variant):
     expected = torch.autograd.grad(
         (ref[0].sum() + 0.1 * ref[1]) * factor, params, allow_unused=True
     )
+    connected = torch.autograd.grad(
+        connected_loss(pair, args, clean, 8) * factor, params, allow_unused=True
+    )
     seen = []
     hook = pair.low.early[0].register_forward_pre_hook(lambda _, x: seen.append(x[0].size(1)))
     actual = segment_gradients(model, args, clean, factor, c["stride"], segment=8, group=2)
@@ -35,8 +55,11 @@ def test_reverse_replay_matches_full_derivatives(variant):
     assert max(seen) == 8
     for a, b in zip(actual, ref, strict=True):
         torch.testing.assert_close(a, b, atol=2e-5, rtol=2e-5)
-    for p, grad in zip(params, expected, strict=True):
-        torch.testing.assert_close(p.grad, grad, atol=2e-5, rtol=2e-4)
+    for p, grad, direct in zip(params, expected, connected, strict=True):
+        # Isolate replay error from the FP32 reduction order of a different scan.
+        torch.testing.assert_close(p.grad, direct, atol=1e-6, rtol=1e-6)
+        # Same cross-kernel tolerances as test_cached_gradients.
+        torch.testing.assert_close(p.grad, grad, atol=8e-5, rtol=2e-5)
     state = pair.initial(2, *args[2:])
     loss, last = stream_ce(pair, ids, valid, state, segment=8)
     torch.testing.assert_close(loss, ref[0])
