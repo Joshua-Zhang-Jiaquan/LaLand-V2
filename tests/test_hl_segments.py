@@ -44,17 +44,25 @@ def test_reverse_replay_matches_full_derivatives(variant):
         torch.testing.assert_close(last, pair.hidden(ids, state)[0][:, -1], atol=1e-5, rtol=1e-5)
 
 
+@pytest.mark.parametrize("length,segment", [(35, 8), (8193, 4096)])
 @torch.no_grad()
-def test_teacher_projection_and_packed_short_documents():
+def test_teacher_projection(length, segment):
     torch.manual_seed(3)
     c = recipe("tiny")
     teacher = Low(c).eval()
-    ids = torch.randint(101, (2, 35))
-    pca = dict(mean=torch.rand(32), basis=torch.randn(32, 8), scale=torch.rand(8) + 1)
+    ids = torch.randint(101, (2, length))
+    # Calibration returns orthonormal eigenvectors. A dense Gaussian map instead
+    # amplifies differences in the FP32 accumulation order across CPU kernels.
+    pca = dict(
+        mean=torch.rand(32), basis=torch.linalg.qr(torch.randn(32, 8)).Q, scale=torch.rand(8) + 1
+    )
     expected = ((teacher(ids) - pca["mean"]) @ pca["basis"]) / pca["scale"]
     torch.testing.assert_close(
-        targets(teacher, pca, ids, segment=8), expected, atol=2e-5, rtol=2e-5
+        targets(teacher, pca, ids, segment=segment), expected, atol=2e-5, rtol=2e-5
     )
+
+
+def test_packed_short_documents():
     pieces = [dict(ids=range(57)) for _ in range(170)] + [dict(ids=range(5000))] * 2
     groups = group_batch(pieces, bounded=True)
     assert sum(map(len, groups.values())) == len(pieces)
