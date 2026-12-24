@@ -4,6 +4,7 @@ import argparse
 import os
 import sys
 from copy import deepcopy
+from datetime import timedelta
 from types import SimpleNamespace
 
 import pytest
@@ -25,7 +26,13 @@ from laland.release import agree
 def worker(rank, path):
     if sys.platform == "darwin":
         os.environ.setdefault("GLOO_SOCKET_IFNAME", "lo0")
-    dist.init_process_group("gloo", init_method=(path / "rdv").as_uri(), rank=rank, world_size=2)
+    dist.init_process_group(
+        "gloo",
+        init_method=(path / "rdv").as_uri(),
+        rank=rank,
+        world_size=2,
+        timeout=timedelta(seconds=30),
+    )
     try:
         with pytest.raises(ValueError, match="rank 1"):
             agree(data="test", variant="low" if rank else "slow")
@@ -46,7 +53,30 @@ def worker(rank, path):
         with pytest.raises(ValueError, match="save_every"):
             prepare(opts, "train")
         opts.save_every = None if rank else 250
-        assert prepare(opts, "train")[3]["save_every"] == 250
+        c, _, _, base = prepare(opts, "train")
+        assert base["save_every"] == 250
+        # A single bad mount must not leave its peer waiting in agree().
+        low = Pair(c, "low").eval()
+        foundation = publish_pair(
+            path, base, 2, Objective(low).state_dict(), {"rank": rank}, ownership(low), 1.0
+        )
+        opts.foundation = foundation
+        assert prepare(opts, "train")[3]["branch"] == 2
+        if rank:
+            opts.foundation = path / "absent"
+        with pytest.raises(RuntimeError, match="rank 1: FileNotFoundError.*absent"):
+            prepare(opts, "train")
+        opts.foundation = None
+        if rank:
+            opts.data = path / "wrong_width"
+        with pytest.raises(RuntimeError, match="rank 1: ValueError: Wrong token store"):
+            prepare(opts, "train")
+        if rank:
+            opts.data = None
+        with pytest.raises(RuntimeError, match="rank 1: ValueError: Need a released"):
+            prepare(opts, "train")
+        opts.data = path / "store"
+        assert prepare(opts, "train")[3] == base
         # A worker seeing a conflicting destination must veto the check on all ranks.
         out = path / f"worker-{rank}"
         out.mkdir()
@@ -96,4 +126,5 @@ def worker(rank, path):
 @pytest.mark.skipif(not dist.is_gloo_available(), reason="Gloo unavailable")
 def test_distributed_without_training(tmp_path):
     pack(fixture(tmp_path / "raw"), tmp_path / "store", 32)
+    pack(tmp_path / "raw" / "input.json", tmp_path / "wrong_width", 64)
     mp.spawn(worker, args=(tmp_path,), nprocs=2)

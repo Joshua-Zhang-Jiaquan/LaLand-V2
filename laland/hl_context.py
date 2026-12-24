@@ -1,11 +1,13 @@
 """Extension-specific replay. The 4K H/L pilot never inherits V2's A–E proofs."""
 
 import json
+import sqlite3
 from collections import Counter
+from contextlib import closing
 
 from .data import checksum
 from .hl_checkpoint import verify
-from .hl_config import batch_windows, digest
+from .hl_config import PROFILE_STEPS, batch_windows, digest
 from .hl_data import Corpus, require_scheduled_sources
 from .packing import TASKS, next_task
 from .release import check_linked_coverage
@@ -80,7 +82,7 @@ def check_store(data, positions, linked_positions=None):
 def ancestors(parent, plan, root):
     """Bind the ordered store history to the parent, including repeated fallback caps."""
     prior = parent["run"]
-    chain = list(prior["extension"]["ancestors"]) if "extension" in prior else []
+    chain = [dict(x) for x in prior.get("extension", {}).get("ancestors", [])]
     paths = plan.get("ancestors")
     if (
         not isinstance(paths, list)
@@ -110,6 +112,24 @@ def ancestors(parent, plan, root):
             or not 0 < record["windows"] <= info["splits"]["train"]["windows"]
         ):
             raise ValueError("Invalid ancestor ledger or consumed window count")
+        # The 4K prefix can contain padding. Count the actual consumed positions
+        # from the authenticated batch ledger, including every earlier stage.
+        count, tail = divmod(record["windows"], batch_windows(record["width"]))
+        uri = ledger.resolve().as_uri() + "?mode=ro&immutable=1"
+        with closing(sqlite3.connect(uri, uri=True)) as db:
+            batches, positions = db.execute(
+                "SELECT count(DISTINCT batch),sum(positions) FROM exposure WHERE batch>=0 AND batch<?",
+                (count,),
+            ).fetchone()
+        if (
+            tail
+            or batches != count
+            or type(positions) is not int
+            or not 0 < positions <= record["windows"] * record["width"]
+            or record.get("positions", positions) != positions
+        ):
+            raise ValueError("Invalid ancestor position count")
+        record["positions"] = positions
         ledgers.append((ledger, record["windows"]))
     return chain, ledgers
 
@@ -143,6 +163,26 @@ def disjoint(store, positions, ledgers):
                     raise ValueError("Cross-stage split conflict or repeated training " + field)
         finally:
             db.execute("DETACH DATABASE previous")
+
+
+def stage_limits(nominal, positions, start, horizon):
+    """All applicable replays must fit both release evidence and the pinned schedule."""
+    caps = {nominal}
+    if nominal > 65536:
+        caps.add(65536)
+    if nominal == 1048576:
+        caps.add(131072)
+    limits = {}
+    for size in sorted(caps):
+        steps, remainder = divmod(positions, size * batch_windows(size))
+        if remainder:
+            raise ValueError(f"Misaligned extension or fallback budget at {size}")
+        if steps < PROFILE_STEPS:
+            raise ValueError(f"Context {size} needs at least {PROFILE_STEPS} updates for profiling")
+        if start + steps > horizon:
+            raise ValueError(f"Context {size} exceeds the pinned scheduler horizon")
+        limits[size] = start + steps
+    return limits
 
 
 def extension(a, corpus, run):
@@ -222,19 +262,10 @@ def extension(a, corpus, run):
         raise ValueError("Invalid linked position budget")
     if type(positions) is not int or positions <= 0 or positions % (c["windows"] * cap):
         raise ValueError("Misaligned extension budget")
-    limit = parent["step"] + positions // (cap * c["windows"])
-    if limit > run["horizon"]:
-        raise ValueError("Extension exceeds the pinned scheduler horizon")
+    limits = stage_limits(nominal, positions, parent["step"], run["horizon"])
     chain, ledgers = ancestors(parent, plan, root)
     proofs = {}
-    caps = {nominal}
-    if nominal > 65536:
-        caps.add(65536)
-    if nominal == 1048576:
-        caps.add(131072)
-    for size in sorted(caps):
-        if positions % (size * batch_windows(size)):
-            raise ValueError("Misaligned fallback budget")
+    for size in limits:
         store = corpus if size == chosen else Corpus(root / plan["stores"][str(size)])
         if store.width != size or store.manifest["tokenizer"] != corpus.manifest["tokenizer"]:
             raise ValueError("Incompatible fallback store")
@@ -249,7 +280,7 @@ def extension(a, corpus, run):
         parent=digest(parent),
         reference=ref,
         decision=reason,
-        limit=limit,
+        limit=limits[chosen],
         linked_positions=linked_positions,
         proofs=proofs,
         plan=digest(plan),

@@ -11,7 +11,7 @@ import torch.distributed as dist
 
 from .data import checksum
 from .hl_checkpoint import gather, publish, rank, together, verify
-from .hl_config import digest, identity
+from .hl_config import PROBE_STEPS, PROFILE_STEPS, PROFILE_WARMUP, digest, identity
 from .hl_data import check_validation
 from .hl_parallel import initialize
 from .hl_train import launch_state, options, prepare, run_steps, scheduled_exposure
@@ -86,29 +86,39 @@ def verify_proof(path, run, phase, n):
 def require(a, run):
     if run["config"]["size"] == "tiny" or run["target"].get("device") == "cpu":
         raise ValueError("No fixture promotion")
-    for phase, n in (("probe", 2), ("profile", 120)):
+    for phase, n in (("probe", PROBE_STEPS), ("profile", PROFILE_STEPS)):
         verify_proof(getattr(a, phase), run, phase, n)
 
 
-def experiment(a, phase):
-    if a.size == "tiny" or a.fixture or a.resume or a.out is None:
+def check_experiment(a, phase):
+    """Validate the requested stop without starting a run or claiming the output."""
+    _, _, corpus, run = prepare(a, phase)
+    if a.resume or a.out is None:
         raise ValueError("Use a fresh GPU experiment output")
-    _, _, _, run = prepare(a, phase)
     if phase == "profile":
-        verify_proof(a.probe, run, "probe", 2)
-    n = 2 if phase == "probe" else 120
+        together(lambda: verify_proof(a.probe, run, "probe", PROBE_STEPS))
+    n = PROBE_STEPS if phase == "probe" else PROFILE_STEPS
+    start = max(run["branch"], run.get("origin", 0))
+    # Validate the entire experiment before writing even its first snapshot.
+    a.steps = start + n
+    launch_state(a, run, corpus)
+    return run, start, n
+
+
+def experiment(a, phase):
+    run, start, n = check_experiment(a, phase)
     attempt = gather(uuid4().hex)[0]
     t0 = time.perf_counter()
-    a.steps = max(run["branch"], run.get("origin", 0)) + 1
+    a.steps = start + 1
     a.resume = run_steps(a, phase, attempt)
-    a.steps = max(run["branch"], run.get("origin", 0)) + n
+    a.steps = start + n
     last = run_steps(a, phase, attempt)
     wall = max(gather(time.perf_counter() - t0))
     if not rank():
         rows = [json.loads(line) for line in (a.out / "train.jsonl").read_text().splitlines()]
         validate_rows(rows, run, n)
         state = verify(last, run, True)
-        measured = rows[20:] if n == 120 else rows
+        measured = rows[PROFILE_WARMUP:] if phase == "profile" else rows
         publish(
             a.out / "receipt.json",
             dict(

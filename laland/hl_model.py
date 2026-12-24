@@ -14,6 +14,16 @@ from .hl_stream import Stream
 from .muir import Muir, linear, norm
 
 
+def text_scores(scores, text_vocab):
+    """Check only assigned text rows. The physical padding deliberately contains -inf."""
+    if not 0 < text_vocab <= scores.size(-1):
+        raise ValueError("Invalid eligible text vocabulary")
+    eligible = scores[..., :text_vocab]
+    if not bool(torch.isfinite(eligible).all()):
+        raise ValueError("Nonfinite eligible text logits")
+    return eligible
+
+
 def stack(c, key, n):
     return nn.ModuleList(Muir(spec(c, key)) for _ in range(n))
 
@@ -270,7 +280,7 @@ class Pair(nn.Module):
             for j in range(0, length, 256):
                 h, s, _, _ = self.hidden(batch[:, j : j + 256], s)
             for step in range(limit):
-                y = self.low.logits(h[:, -1]).argmax(-1)
+                y = text_scores(self.low.logits(h[:, -1]), self.low.text_vocab).argmax(-1)
                 keep = []
                 for j, idx in enumerate(indices):
                     token = y[j].item()

@@ -173,3 +173,89 @@ def test_reference_snapshot_must_match_track_and_revision(tmp_path):
     (tmp_path / "weights.safetensors").write_bytes(b"changed")
     with pytest.raises(ValueError, match="local files"):
         verify_snapshot(tmp_path, lock, "base", pin["revision"])
+
+
+@pytest.mark.parametrize("bad", [float("nan"), float("inf"), -float("inf")])
+@torch.inference_mode()
+def test_nonfinite_decisions(tmp_path, monkeypatch, bad):
+    import json
+    from types import SimpleNamespace
+
+    from laland.data import checksum
+    from laland.hl_panel import TASKS, panel
+    from laland.hl_reference import Reference
+
+    pair = Pair(dict(recipe("tiny"), text_vocab=97)).eval()
+    logits = pair.low.logits
+
+    def corrupt(hidden):
+        scores = logits(hidden)
+        scores[..., 83] = bad  # even a non-choice text score invalidates the inference
+        return scores
+
+    monkeypatch.setattr(pair.low, "logits", corrupt)
+    with pytest.raises(ValueError, match="Nonfinite"):
+        pair.generate([[2, 3]], 1)
+    with pytest.raises(ValueError, match="Nonfinite"):
+        incremental(pair, [2, 3], "bad")
+    cases = tmp_path / "cases.jsonl"
+    cases.write_text(
+        "".join(
+            json.dumps(dict(id=i, suite=task, prompt="p", labels=["A", "B"], answer="A")) + "\n"
+            for i, task in enumerate(TASKS)
+        )
+    )
+    spec = tmp_path / "panel.json"
+    publish(
+        spec,
+        dict(
+            items=cases.name,
+            sha256=checksum(cases),
+            revisions=dict.fromkeys(TASKS, "r"),
+            limits=dict.fromkeys(TASKS, 1),
+            references=dict(
+                base=dict(model="Qwen/Qwen3.5-35B-A3B-Base", revision="a" * 40, checkpoint="b" * 64)
+            ),
+        ),
+    )
+    tok = SimpleNamespace(encode=lambda text, **kw: SimpleNamespace(ids=[ord(text) % 97]))
+    with pytest.raises(ValueError, match="Nonfinite"):
+        panel(pair, tok, spec, "base", 1)
+    ref = Reference.__new__(Reference)
+    ref.text_vocab = 97
+    scores = torch.zeros(1, 101)
+    scores[:, 97:] = bad
+    assert ref.checked_scores(None, scores)[:, 97:].isneginf().all()
+    scores[:, 0] = bad
+    with pytest.raises(ValueError, match="Nonfinite"):
+        ref.checked_scores(None, scores)
+
+
+@pytest.mark.parametrize("decode", [False, True])
+@torch.inference_mode()
+def test_timing_validates_every_decision(decode):
+    from types import SimpleNamespace
+
+    from laland.hl_panel import performance
+
+    scores = torch.zeros(1, 101)
+    scores[:, 97:] = -torch.inf
+    invalid = scores.clone()
+    invalid[:, 42] = float("nan")
+    state = SimpleNamespace(slot=0)
+    pair = SimpleNamespace(
+        low=SimpleNamespace(
+            embed=SimpleNamespace(weight=scores),
+            text_vocab=97,
+            logits=lambda h: scores if decode else invalid,
+        ),
+        initial=lambda *a, **kw: state,
+        generate=lambda *a, **kw: None,
+        hidden=lambda *a: (scores[:, None], state, None, None),
+        step=lambda *a: (invalid[:, None], state),
+    )
+    store = SimpleNamespace(
+        windows=lambda _: 1, window=lambda *_: [dict(ids=np.zeros(4096, dtype=int))]
+    )
+    with pytest.raises(ValueError, match="Nonfinite"):
+        performance(pair, store, 1, 1, 1)

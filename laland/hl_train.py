@@ -54,6 +54,7 @@ from .hl_objective import (
     targets,
 )
 from .hl_parallel import buckets, full_state, initialize, layout, synchronize_count, wrap
+from .hl_recovery import check_rank, check_shards, consumed, local_shapes
 from .hl_segments import align, segment_gradients
 from .release import agree
 
@@ -108,22 +109,29 @@ def configuration(a):
 
 
 def prepare(a, phase):
-    c = configuration(a)
     device, target = initialize(a.size == "tiny")
-    shape = layout(c, a.micro)
+    c = together(lambda: configuration(a))
+    shape = together(lambda: layout(c, a.micro))
     cadence = a.save_every if a.save_every is not None else (500 if a.size == "full" else 250)
+    source = together(identity)
     agree(
         config=digest(c),
         save_every=cadence,
         phase=phase,
         out=str(a.out),
+        resume=str(a.resume),
+        until=a.steps,
+        probe=str(a.probe),
+        profile=str(a.profile),
         fixture=a.fixture,
         seed=a.seed,
         variant=a.variant,
         layout=digest(shape),
         target=digest(target),
-        source=identity(),
+        source=source,
     )
+    if phase in ("probe", "profile") and (a.size == "tiny" or a.fixture):
+        raise ValueError("Use a fresh GPU experiment output")
     if a.fixture:
         if a.out is None:
             raise ValueError("Need an output root")
@@ -136,9 +144,20 @@ def prepare(a, phase):
         together(build, True)
     else:
         path = a.data
+    # Keep all filesystem-dependent work between the same two collectives.
+    # A failed mount or incompatible local store must veto launch on every rank.
+    corpus, run = together(
+        lambda: local_run(a, phase, c, device, target, shape, cadence, path, source)
+    )
+    agree(run=digest(run))
+    return c, device, corpus, run
+
+
+def local_run(a, phase, c, device, target, shape, cadence, path, source):
+    """Rank-local checks only. Never issue a collective from here."""
     if path is None:
         raise ValueError("Need a released H/L corpus")
-    corpus = together(lambda: Corpus(path))
+    corpus = Corpus(path)
     if (
         corpus.width != c["context"]
         or corpus.report["splits"]["train"]["batch_windows"] != c["windows"]
@@ -157,7 +176,7 @@ def prepare(a, phase):
         tokenizer=digest(corpus.manifest.get("tokenizer")),
         origin=0,
         target=target,
-        source=identity(),
+        source=source,
         precision="fp32" if device.type == "cpu" else "bf16-fp32-scan",
         dtype="<u4",
         horizon=a.horizon,
@@ -196,19 +215,11 @@ def prepare(a, phase):
     if c["context"] > 4096:
         from .hl_context import extension
 
-        run["extension"] = together(lambda: extension(a, corpus, run))
+        run["extension"] = extension(a, corpus, run)
         run["origin"] = run["extension"]["origin"]
     elif a.extension or a.parent:
         raise ValueError("Context extension requires a new length")
-    agree(
-        run=digest(run),
-        out=str(a.out),
-        resume=str(a.resume),
-        until=a.steps,
-        probe=str(a.probe),
-        profile=str(a.profile),
-    )
-    return c, device, corpus, run
+    return corpus, run
 
 
 def state_rng(device):
@@ -244,21 +255,28 @@ def restore_optimizer(opt, stored, fork):
     opt.load_state_dict(fresh)
 
 
-def continuation(checkpoint, run, *, resume):
+def continuation(checkpoint, run, corpus, *, resume, parent=False):
     """Load the local rank metadata with memory mapping, without creating an optimizer."""
     prior = verify(checkpoint, run if resume else None, training=True)
     saved = loadfile(checkpoint / f"rank-{rank()}.pt")
     step = prior["step"]
+    if type(step) is not int or not prior["run"]["origin"] < step <= run["horizon"]:
+        raise ValueError("Wrong checkpoint step")
+    if parent and digest(prior) != run["extension"]["parent"]:
+        raise ValueError("Parent checkpoint changed")
+    if not resume and not parent and prior["files"]["L.pt"] != run["foundation"]:
+        raise ValueError("Foundation checkpoint changed")
     cursor = (step - prior["run"]["origin"]) * prior["run"]["config"]["windows"]
-    if saved.get("cursor") != cursor or saved.get("scheduler") != [step, run["horizon"]]:
-        raise ValueError("Sampler or scheduler mismatch")
     if (
-        type(saved.get("tokens")) is not int
-        or saved["tokens"] <= 0
-        or not torch.is_tensor(saved.get("rng", {}).get("cpu"))
-        or not {"param_groups", "state"} <= saved.get("optimizer", {}).keys()
+        not isinstance(saved, dict)
+        or type(saved.get("cursor")) is not int
+        or saved["cursor"] != cursor
+        or saved.get("scheduler") != [step, run["horizon"]]
+        or any(type(x) is not int for x in saved["scheduler"])
     ):
-        raise ValueError("Incomplete rank recovery state")
+        raise ValueError("Sampler or scheduler mismatch")
+    tokens = consumed(run, corpus, step, parent)
+    saved["_expected_numels"] = check_rank(saved, prior, tokens)
     return prior, saved
 
 
@@ -281,6 +299,14 @@ def instance(a, c, device, corpus, run, resume_state):
     sharded = run["layout"]["sharded"]
     groups = group_parameters(pair)
     model = wrap(Objective(pair), device, sharded)
+    if saved:
+
+        def check_views():
+            previous = groups if a.resume or a.parent else [g for g in groups if g["owner"] == "L"]
+            if local_shapes(previous) != saved["param_shapes"]:
+                raise ValueError("Optimizer checkpoint does not match live parameter shards")
+
+        together(check_views)
     optimizer = torch.optim.AdamW(
         groups, lr=0.0, betas=(0.9, 0.999), eps=1e-8, fused=device.type == "cuda"
     )
@@ -492,7 +518,7 @@ def check_destination(a, run, corpus, *, locked=False):
         parent = a.parent or a.foundation
         if parent is None:
             return None
-        state, saved = continuation(parent, run, resume=False)
+        state, saved = continuation(parent, run, corpus, resume=False, parent=a.parent is not None)
         if state["step"] != first:
             raise ValueError("Parent step changed")
         return state, saved
@@ -506,7 +532,7 @@ def check_destination(a, run, corpus, *, locked=False):
     steps = [p.parent for p in out.glob("step-*/complete.json") if p.parent.name[5:].isdigit()]
     if not steps or max(steps, key=lambda p: int(p.name[5:])).resolve() != resume:
         raise ValueError("Resume latest complete pair")
-    state, saved = continuation(resume, run, resume=True)
+    state, saved = continuation(resume, run, corpus, resume=True)
     if resume.name != f"step-{state['step']:08d}" or not first < state["step"] < a.steps:
         raise ValueError("Wrong checkpoint step or no remaining updates")
     return state, saved
@@ -523,6 +549,9 @@ def launch_state(a, run, corpus, *, locked=False):
         snapshot=digest(recovery[0]) if recovery else None,
         tokens=recovery[1]["tokens"] if recovery else 0,
     )
+    if recovery and run["layout"]["sharded"]:
+        saved = recovery[1]
+        check_shards(saved["param_shapes"], saved["_expected_numels"])
     return recovery
 
 
@@ -614,6 +643,8 @@ def run_steps(a, phase="train", attempt=None):
             )
             if save:
                 local = dict(
+                    rank=rank(),
+                    param_shapes=local_shapes(opt.param_groups),
                     cursor=cursor,
                     tokens=spent,
                     optimizer=opt.state_dict(),

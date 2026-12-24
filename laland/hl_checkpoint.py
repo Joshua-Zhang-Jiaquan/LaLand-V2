@@ -38,10 +38,10 @@ def together(fn, leader=False):
         try:
             result = fn()
         except Exception as exc:
-            error = f"{type(exc).__name__}: {exc}"
+            error = f"rank {rank()}: {type(exc).__name__}: {exc}"
     errors = gather(error)
     if any(errors):
-        raise RuntimeError(f"Collective operation failed {errors}")
+        raise RuntimeError("Collective operation failed on " + " | ".join(filter(None, errors)))
     return result
 
 

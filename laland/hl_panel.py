@@ -12,6 +12,7 @@ import torch
 
 from .data import checksum
 from .hl_config import digest, seed
+from .hl_model import text_scores
 
 TASKS = {"mmlu-pro": "english", "ceval": "chinese", "math-500": "math", "humaneval+": "code"}
 
@@ -147,13 +148,13 @@ def performance(pair, corpus, batch, requests, repeats):
                 for i in range(0, length, 256):
                     h, s, _, _ = pair.hidden(x[:, i : i + 256], s)
                 prefill = elapsed(device)
-                y = pair.low.logits(h[:, -1]).argmax(-1)
+                y = text_scores(pair.low.logits(h[:, -1]), pair.low.text_vocab).argmax(-1)
                 first = last = elapsed(device)
                 anchor, ordinary = [], []
                 for j in range(255):
                     target = anchor if not s.slot else ordinary
                     logits, s = pair.step(y, s)
-                    y = logits[:, 0].argmax(-1)
+                    y = text_scores(logits[:, 0], pair.low.text_vocab).argmax(-1)
                     now = elapsed(device)
                     target.append(now - last)
                     last = now
@@ -270,12 +271,15 @@ def panel(pair, tok, path, track, batch):
             before = energy(device)
             start = elapsed(device)
             if choice:
-                scores = pair.choice_logits(prompts, ids)
+                vocab = pair.text_vocab if hasattr(pair, "text_vocab") else pair.low.text_vocab
+                scores = text_scores(pair.choice_logits(prompts, ids), vocab)
                 results = []
                 for logits, r in zip(scores, block):
                     options = r["labels"]
                     labels = [tok.encode(s, add_special_tokens=False).ids for s in options]
-                    if r["answer"] not in options or any(len(x) != 1 for x in labels):
+                    if r["answer"] not in options or any(
+                        len(x) != 1 or not 0 <= x[0] < vocab for x in labels
+                    ):
                         raise ValueError("Single token option labels required")
                     results.append(labels[int(logits[[x[0] for x in labels]].argmax())])
             else:

@@ -60,6 +60,7 @@ def ledger(path, rows):
     db = sqlite3.connect(file)
     db.executescript(
         "CREATE TABLE docs(doc,grp,content,split,reason);CREATE TABLE pieces(doc,split,win);"
+        "CREATE TABLE exposure(batch,positions);INSERT INTO exposure VALUES (0,524285),(1,524288);"
     )
     for doc, grp, content, split, reason, win in rows:
         db.execute("INSERT INTO docs VALUES (?,?,?,?,?)", (doc, grp, content, split, reason))
@@ -112,6 +113,10 @@ def test_ancestor_conflicts(tmp_path, prior_split, new_split, reason, win, field
             ancestors(parent, dict(ancestors=paths), tmp_path)
     chain, previous = ancestors(parent, dict(ancestors=["first", "second"]), tmp_path)
     assert [a["data"] for a in chain] == [first, second]
+    assert [a["positions"] for a in chain] == [524285, 524285]
+    parent["run"]["extension"]["ancestors"][0]["positions"] = 524288
+    with pytest.raises(ValueError, match="ancestor position"):
+        ancestors(parent, dict(ancestors=["first", "second"]), tmp_path)
     key = field or "content"
     ledger(
         tmp_path / "new",

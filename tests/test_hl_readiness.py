@@ -1,5 +1,6 @@
 """Read-only launch, confirmation and curriculum checks. Never run an optimizer."""
 
+import argparse
 import json
 import sqlite3
 import sys
@@ -13,12 +14,22 @@ import torch
 from laland import hl_release, hl_report
 from laland.hl_checkpoint import exclusive, publish, publish_pair
 from laland.hl_config import digest, ownership, recipe
-from laland.hl_context import check_store, coverage, requests
-from laland.hl_data import DOMAINS, MIX, boundaries, describe, replay, validation_windows
+from laland.hl_context import check_store, coverage, requests, stage_limits
+from laland.hl_data import (
+    DOMAINS,
+    MIX,
+    boundaries,
+    describe,
+    fixture,
+    pack,
+    replay,
+    validation_windows,
+)
 from laland.hl_model import Pair
-from laland.hl_objective import Objective
+from laland.hl_objective import Objective, group_parameters, rates
 from laland.hl_panel import item_digest
-from laland.hl_train import check_destination, validate
+from laland.hl_recovery import check_rank, check_rng, check_shards, consumed, local_shapes
+from laland.hl_train import check_destination, launch_state, options, prepare, validate
 
 
 def test_check_command_rejects_dirty_destination(tmp_path, monkeypatch):
@@ -45,12 +56,72 @@ def test_check_command_rejects_dirty_destination(tmp_path, monkeypatch):
         hl_release.main()
 
 
+def recovery_fixture(pair, run, step):
+    """Synthetic CPU state with the real ownership order. Never instantiate an optimizer."""
+    groups = group_parameters(pair)
+    state = {}
+    packed = []
+    lr_l, lr_h = rates(step, run["horizon"], run["branch"])
+    for g in groups:
+        ids = []
+        low = g["owner"] == "L"
+        for p in g["params"]:
+            ids.append(len(state))
+            state[len(state)] = dict(
+                step=torch.tensor(float(step if low else step - run["branch"])),
+                exp_avg=torch.zeros_like(p),
+                exp_avg_sq=torch.zeros_like(p),
+            )
+        packed.append(
+            dict(
+                g,
+                params=ids,
+                lr=lr_l if low else lr_h,
+                betas=(0.9, 0.999),
+                eps=1e-8,
+                fused=False,
+                amsgrad=False,
+                maximize=False,
+                capturable=False,
+                differentiable=False,
+            )
+        )
+    return dict(
+        cursor=(step - run["origin"]) * run["config"]["windows"],
+        rank=0,
+        scheduler=[step, run["horizon"]],
+        tokens=step * 64,
+        rng=dict(cpu=torch.get_rng_state(), cuda=None),
+        param_shapes=local_shapes(groups),
+        optimizer=dict(param_groups=packed, state=state),
+    )
+
+
+def recovery_run(pair, **kw):
+    return dict(
+        dict(
+            branch=0,
+            origin=0,
+            horizon=10,
+            world=1,
+            config=pair.config,
+            history=pair.history,
+            variant=pair.variant,
+            target=dict(device="cpu"),
+            layout=dict(sharded=False),
+        ),
+        **kw,
+    )
+
+
 @torch.inference_mode()
 def test_resume_destination_and_remaining_steps(tmp_path):
     c = recipe("tiny")
     pair = Pair(c).eval()
-    run = dict(branch=0, origin=0, horizon=10, world=1, config=c, history=True, variant="iterative")
-    corpus = SimpleNamespace(windows=lambda split: 16)
+    run = recovery_run(pair)
+    corpus = SimpleNamespace(
+        windows=lambda split: 16, exposure=lambda a, b: dict(positions=(b - a) * 64)
+    )
     args = SimpleNamespace(out=tmp_path, resume=None, parent=None, foundation=None, steps=8)
     assert check_destination(args, run, corpus) is None
     with exclusive(tmp_path, "probe"):
@@ -60,13 +131,7 @@ def test_resume_destination_and_remaining_steps(tmp_path):
     publish(tmp_path / "run.json", run)
 
     def save(step, **overrides):
-        local = dict(
-            cursor=step * c["windows"],
-            scheduler=[step, 10],
-            tokens=step * 64,
-            rng=dict(cpu=torch.get_rng_state()),
-            optimizer=dict(param_groups=[], state={}),
-        )
+        local = recovery_fixture(pair, run, step)
         local.update(overrides)
         return publish_pair(
             tmp_path, run, step, Objective(pair).state_dict(), local, ownership(pair), 1.0
@@ -94,6 +159,110 @@ def test_resume_destination_and_remaining_steps(tmp_path):
     args.resume = save(3, cursor=0)
     with pytest.raises(ValueError, match="Sampler"):
         check_destination(args, run, corpus)
+    args.steps = 8
+    for step, (overrides, message) in enumerate(
+        [
+            (dict(tokens=10**12), "Token count"),
+            (dict(rng=dict(cpu=torch.tensor([1]))), "RNG"),
+            (dict(optimizer=dict(param_groups=[], state={})), "AdamW"),
+            (dict(rank=1), "rank"),
+        ],
+        4,
+    ):
+        args.resume = save(step, **overrides)
+        with pytest.raises(ValueError, match=message):
+            check_destination(args, run, corpus)
+
+
+@pytest.mark.parametrize("variant", ["low", "slow", "iterative", "diffusion"])
+def test_resume_moments_and_rng(variant):
+    pair = Pair(recipe("tiny"), variant).eval()
+    run = recovery_run(pair, branch=0 if variant == "low" else 2)
+    prior = dict(run=run, step=4)
+    saved = recovery_fixture(pair, run, 4)
+    before = torch.get_rng_state()
+    assert check_rank(saved, prior, 256)
+    assert torch.equal(before, torch.get_rng_state())
+    for cuda, rng in [
+        (True, saved["rng"]),
+        (False, dict(cpu=before[:1])),
+        (False, dict(cpu=torch.zeros_like(before))),
+    ]:
+        with pytest.raises(ValueError, match="RNG"):
+            check_rng(rng, cuda)
+    opt = saved["optimizer"]
+    groups = opt["param_groups"]
+    g = groups[0]
+    state = opt["state"]
+    m = state[0]
+    for obj, key, value in [
+        (g, "owner", "X"),
+        (g, "params", list(reversed(g["params"]))),
+        (g, "weight_decay", 0.8),
+        (g, "eps", float("nan")),
+        (opt, "state", {}),
+        (state, 0, {}),
+        (m, "step", torch.tensor(3.0)),
+        (m, "exp_avg", torch.zeros(1)),
+        (m, "exp_avg", torch.full_like(m["exp_avg"], float("inf"))),
+        (m, "exp_avg_sq", -torch.ones_like(m["exp_avg_sq"])),
+    ]:
+        old = obj[key]
+        obj[key] = value
+        with pytest.raises(ValueError, match="AdamW"):
+            check_rank(saved, prior, 256)
+        obj[key] = old
+
+
+def test_cumulative_positions_and_shards(monkeypatch):
+    run = dict(origin=7, extension=dict(ancestors=[dict(positions=111), dict(positions=100)]))
+    store = SimpleNamespace(exposure=lambda start, stop: dict(positions=stop * 16))
+    assert consumed(run, store, 7, True) == 211
+    assert consumed(run, store, 9, False) == 243
+    parts = [[i, 8 - i] for i in range(8)]
+    monkeypatch.setattr("laland.hl_recovery.gather", lambda _: parts + deepcopy(parts))
+    check_shards([[0], [8]], [28, 36])
+    with pytest.raises(ValueError, match="coverage"):
+        check_shards([[0], [8]], [28, 35])
+    monkeypatch.setattr("laland.hl_recovery.gather", lambda _: parts + parts[::-1])
+    with pytest.raises(ValueError, match="coverage"):
+        check_shards([[0], [8]], [28, 36])
+
+
+@torch.inference_mode()
+def test_fork_uses_foundation_groups_and_exact_exposure(tmp_path):
+    root = tmp_path / "source"
+    root.mkdir()
+    store = tmp_path / "data"
+    pack(fixture(tmp_path / "raw"), store, 32)
+    args = options(argparse.ArgumentParser()).parse_args(
+        [
+            "--size",
+            "tiny",
+            "--variant",
+            "low",
+            "--steps",
+            "4",
+            "--data",
+            str(store),
+            "--out",
+            str(root),
+        ]
+    )
+    c, _, source, run = prepare(args, "train")
+    pair = Pair(c, "low").eval()
+    saved = recovery_fixture(pair, run, 2)
+    saved["tokens"] = source.exposure(0, 2)["positions"]
+    args.foundation = publish_pair(
+        root, run, 2, Objective(pair).state_dict(), saved, ownership(pair), 1.0
+    )
+    args.variant = "iterative"
+    args.out = tmp_path / "child"
+    _, _, corpus, child = prepare(args, "train")
+    prior, rank_state = launch_state(args, child, corpus)
+    assert prior["step"] == child["branch"] == 2
+    assert all(g["owner"] == "L" for g in rank_state["optimizer"]["param_groups"])
+    assert not args.out.exists()
 
 
 def test_fixed_validation_finds_late_domains_and_skips_masked():
@@ -461,7 +630,7 @@ def test_extension_proves_nominal_and_fallback_budgets(tmp_path, monkeypatch, pa
     from laland import hl_context
 
     cap = 1048576
-    positions = 32 * cap
+    positions = 120 * 16 * cap
     linked = 16 * cap
     stores = {}
     for size in (65536, 131072, cap):
@@ -522,6 +691,12 @@ def test_extension_proves_nominal_and_fallback_budgets(tmp_path, monkeypatch, pa
     def proof():
         return hl_context.extension(args, stores[chosen], run)
 
+    nominal = json.loads(args.extension.read_text())
+    for n in (32, 119 * 16):
+        publish(args.extension, dict(nominal, positions=n * cap))
+        with pytest.raises(ValueError, match="120 updates"):
+            proof()
+    publish(args.extension, nominal)
     ext = proof()
     assert set(checked) == set(stores)
     assert ext["limit"] == 300 + positions // (16 * chosen)
@@ -534,3 +709,38 @@ def test_extension_proves_nominal_and_fallback_budgets(tmp_path, monkeypatch, pa
     parent["step"] -= 1
     with pytest.raises(ValueError, match="prior extension"):
         proof()
+
+
+def test_profile_and_horizon_at_each_cap():
+    positions = 120 * 16 * 1048576
+    assert stage_limits(1048576, positions, 300, 2220) == {65536: 2220, 131072: 1260, 1048576: 420}
+    with pytest.raises(ValueError, match="65536.*horizon"):
+        stage_limits(1048576, positions, 300, 2219)
+    with pytest.raises(ValueError, match="120 updates"):
+        stage_limits(16384, 119 * 524288, 300, 5000)
+    assert stage_limits(16384, 120 * 524288, 300, 420) == {16384: 420}
+    with pytest.raises(ValueError, match="Misaligned"):
+        stage_limits(16384, 120 * 524288 + 1, 300, 5000)
+
+
+@pytest.mark.parametrize("phase,steps", [("probe", 2), ("profile", 120)])
+def test_experiment_checks_final_stop_before_first_update(tmp_path, monkeypatch, phase, steps):
+    args = SimpleNamespace(
+        size="pilot",
+        fixture=False,
+        resume=None,
+        out=tmp_path / "unused",
+        parent=None,
+        foundation=None,
+        probe=None,
+        steps=1,
+    )
+    run = dict(config=recipe("pilot"), phase=phase, branch=0, origin=0, horizon=steps)
+    store = SimpleNamespace(windows=lambda _: (steps - 1) * 128)
+    monkeypatch.setattr(hl_release, "prepare", lambda *_: (None, None, store, run))
+    monkeypatch.setattr(hl_release, "verify_proof", lambda *_: None)
+    with pytest.raises(ValueError, match="inventory"):
+        hl_release.check_experiment(args, phase)
+    store.windows = lambda _: steps * 128
+    assert hl_release.check_experiment(args, phase) == (run, 0, steps)
+    assert not args.out.exists()

@@ -11,14 +11,12 @@ import torch
 from .hl_checkpoint import model_at, publish
 from .hl_config import digest, seed
 from .hl_data import Corpus, check_validation, domain, validation_windows
+from .hl_model import text_scores
 from .hl_objective import collate, stream_ce
 
 
 def prediction(pair, h):
-    # Padded vocabulary rows deliberately have -inf logits and cannot be chosen.
-    scores = pair.low.logits(h)[..., : pair.low.text_vocab]
-    if not bool(torch.isfinite(scores).all()):
-        raise ValueError("Nonfinite eligible text logits")
+    scores = text_scores(pair.low.logits(h), pair.low.text_vocab)
     return int(scores.argmax(-1).item())
 
 

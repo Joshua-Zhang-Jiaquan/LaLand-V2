@@ -41,7 +41,7 @@ Use a local pinned export of Nex Qwen3.5 text tokens. Keep every declared path r
 
 The tied embedding has 248,320 physical rows. The packer derives `text_vocab` from the pinned tokenizer including added tokens, requires contiguous IDs starting at zero and verifies the round trip of 65,536 and the highest assigned ID. For example, the [Qwen3.5-35B-A3B-Base tokenizer at 0f08130](https://huggingface.co/Qwen/Qwen3.5-35B-A3B-Base/blob/0f0813072d2358973511097385626f21fcb6d422/tokenizer.json) defines 248,066 IDs. Use the exact tokenizer from the Nex export. The reader rejects unassigned text IDs. Training and evaluation exclude the unused rows from cross-entropy, and generation masks their logits. The checkpoint and serving export preserve the usable range.
 
-H/L stores, release receipts and checkpoints are bound to the source digest. Repack from the pinned inputs into a new directory after this change and retain older artifacts separately. Never edit an old manifest to make it pass.
+H/L stores, release receipts and checkpoints are bound to the source digest. Repack from the pinned inputs into a new directory after this change and retain older artifacts separately. Never edit an old manifest to make it pass. This revision also records the rank and local parameter shapes in every recovery file. Keep an older H/L run on its original revision.
 
 Generate a small example of the file layout for inspection.
 
@@ -93,6 +93,10 @@ Each experiment uses `--size pilot|full --variant low|slow|iterative|diffusion -
 
 The trainer rechecks the destination while holding the writer lock. A fresh run must have no existing run metadata, logs, checkpoints or receipts. On resume, use the latest complete pair in the original root with a cumulative stop beyond its step. Workers check the sampler cursor, scheduler and rank state and agree on the snapshot and consumed token count. A fresh log starts with `restored=null`. A fork or restart reports its source step only on the first subsequent update.
 
+Before launch, every worker opens its store and verifies the foundation and any parent locally. A missing mount or invalid file causes all workers to report the failing rank. Check the file on that worker before retrying. Probe and profile also check their entire planned interval before the first update.
+
+The recovery check compares consumed positions against the current batch ledger and all consumed ancestor prefixes, excluding padding. It tests RNG state on isolated generators and checks AdamW ownership, parameter order, shapes, step counts and finite moments without creating an optimizer. It checks eight-way shard coverage and replica agreement when sharded. The trainer additionally compares the saved shapes with the live parameter views after wrapping. A real interrupted restart on the chosen layout is still required to demonstrate next-update equivalence.
+
 Set the same `--save-every` on all workers, including the probe, profile and subsequent run. The default is 250 steps for pilot and 500 for full. Worker agreement, release evidence and resume bind the effective interval. A checkpoint is also saved at validation and the requested stop.
 
 The 4K batch has 128 windows and 524,288 scheduled positions. At 16 workers, microbatch one implies eight accumulation rounds. The checkpoint carries the exact cursor and real positions. The log separately reports active targets, padding, source counts, per-domain CE, gradient norms, archive use, teacher work, communication diagnostics, memory and throughput. Use the profile's wall time for end-to-end cost. Gradient payload size estimates exclude transport overhead.
@@ -121,6 +125,8 @@ Include `ancestors`, the ordered list of all earlier store directories relative 
 
 Freeze `linked_positions` before preparing the stores. Omitting it schedules every position as linked. For a mixed 16K extension, an example plan is `{"cap":16384,"positions":67108864,"linked_positions":16777216,"ancestors":["../4k"],"stores":{}}`. It schedules 1,024 linked windows among 4,096 total. Align total positions to whole updates and linked positions to full windows at every required cap. Reserve enough scheduler horizon to finish the extension and at least 120 steps for its profile.
 
+Every applicable cap must provide at least 120 complete updates and fit the remaining horizon. Compute updates as `positions / (cap * max(16, 524288 // cap))`. For example, a 1M stage needs at least 2,013,265,920 positions. That budget takes 120 updates at 1M, 960 at 128K and 1,920 at 64K. Reserve at least 1,920 updates after the parent for this example. The profile uses a separate output directory and replays the prefix.
+
 For each cap, `laland.hl_context.requests(cap, linked_positions)` yields the required task sequence independently of the data. Match it in packed order using `span`, `related`, `math` and `update`. Plain records may fill the rest of the budget. A cloze (`span`) substitution spends part of the requested task’s allowance. Missing or extra linked windows fail replay. Proofs include the budget, task demand, actual counts and shortfalls for each cap. Resume verifies the same plan and store hashes. Finish the prior extension before advancing.
 
 Long documents use 4,096-token segments. The [replay implementation](laland/hl_segments.py) saves one state per 16 segments on the host and reconstructs each group on the owning worker. The backward pass propagates derivatives through all recurrent caches, convolution tails and archive state. Each boundary label is predicted exactly once from its preceding input. Diffusion draws use absolute anchor identities. The frozen teacher and validation stream through the same boundaries. Workers align forward and backward counts with masked padding. The extra forward passes and host transfers count toward measured wall time.
@@ -142,6 +148,8 @@ python -c 'from pathlib import Path; import sys; from laland.hl_reference import
 ```
 
 The reference evaluator checks the requested revision and the hashes of the weights, weight indexes, tokenizer, model config and generation config when present. Both candidate and reference reports bind the locked panel, track, reference pins and the full set of domain and item IDs. The report checker validates every cell against this selection. Keep the trusted manifest and raw results with the experiment.
+
+Generation, choice scoring, retrieval and timed decoding reject nonfinite scores in the assigned text vocabulary before selecting a token. Reserved padding rows remain excluded. If this check fails, diagnose the model and precision settings before repeating the evaluation. Discard the incomplete measurement.
 
 Pass the same `--track` to both `panel` and `cost`. This trainer records `run.track` as `base`. A post comparison requires independently post-trained pairs whose verified checkpoint manifests contain `run.track` set to `post` and a `run.post_training` object. Its `base_checkpoint`, `data` and `protocol` fields are SHA-256 digests of the original pair manifest, supervised data manifest and post-training protocol. Its `tokens` field is a positive integer. The two arms must have distinct original checkpoints and share the supervised data and protocol. The evaluator checks the manifest identity against the report. It does not perform post-training.
 

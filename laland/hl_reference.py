@@ -9,6 +9,7 @@ import torch
 from .data import checksum
 from .hl_checkpoint import publish
 from .hl_config import digest
+from .hl_model import text_scores
 from .hl_panel import panel, reference_pin
 
 
@@ -31,9 +32,15 @@ def verify_snapshot(snapshot, cases, track, revision):
 
 
 class Reference:
-    def __init__(self, model):
+    def __init__(self, model, text_vocab):
         self.model = model.eval()
         self.device = model.get_input_embeddings().weight.device
+        self.text_vocab = text_vocab
+
+    def checked_scores(self, input_ids, scores):
+        text_scores(scores, self.text_vocab)
+        scores[..., self.text_vocab :] = -torch.inf
+        return scores
 
     def inputs(self, texts):
         width = max(map(len, texts))
@@ -55,6 +62,7 @@ class Reference:
             max_new_tokens=limit,
             do_sample=False,
             num_beams=1,
+            logits_processor=[self.checked_scores],
             eos_token_id=eos,
             pad_token_id=eos,
             use_cache=True,
@@ -92,7 +100,8 @@ def main():
     if any(d.type != "cuda" for d in devices):
         raise ValueError("CPU offload is outside the measured comparison")
     with torch.autocast("cuda", dtype=torch.bfloat16):
-        result = panel(Reference(cfg), tok, args.cases, args.track, args.batch)
+        reference = Reference(cfg, tok.get_vocab_size(with_added_tokens=True))
+        result = panel(reference, tok, args.cases, args.track, args.batch)
     for row in result["items"]:
         row["gpu_seconds"] *= len(devices)
     result["hardware"].update(
