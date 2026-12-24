@@ -13,6 +13,10 @@ def test_budget(size):
         assert d["refiner"] == 5662216 and d["total"] == 5498166905
         assert abs(d["projection_macs_per_token"] / 1e9 - 2.4747) < 0.0001
         assert d["schedule"][1] == (2000000000, 3815, 2000158720)
+        inputs = d["fp32_layer_input_estimates"][-1]
+        assert inputs["tokens"] == 1048576 and inputs["segments"] == 256
+        assert inputs["unsegmented_bytes"] == 311 * 2**30
+        assert inputs["segmented_bytes"] == inputs["unsegmented_bytes"] // 256
 
 
 @pytest.mark.parametrize(

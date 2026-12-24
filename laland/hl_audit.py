@@ -8,8 +8,37 @@ from unittest.mock import patch
 
 import torch
 
-from .hl_config import EXPECTED, SIZES, VARIANTS, identity, ownership, recipe, schedule
+from .hl_config import (
+    EXPECTED,
+    REPLAY_GROUP,
+    SEGMENT,
+    SIZES,
+    VARIANTS,
+    identity,
+    ownership,
+    recipe,
+    schedule,
+)
 from .hl_model import Pair
+
+
+def layer_inputs(c, variant, length):
+    """FP32 checkpoint inputs for one document. Excludes weights, states and workspace."""
+
+    def size(n):
+        low = c["low"][0] * c["low"][1] * n
+        high = c["high"][0] * c["high"][1] * (-(-n // c["stride"]))
+        return 4 * (low + (high if variant != "low" else 0))
+
+    segments = (length + SEGMENT - 1) // SEGMENT
+    return dict(
+        tokens=length,
+        segments=segments,
+        host_boundaries=(segments - 1) // REPLAY_GROUP,
+        device_boundary_limit=min(segments - 1, REPLAY_GROUP),
+        unsegmented_bytes=size(length),
+        segmented_bytes=size(min(length, SEGMENT)),
+    )
 
 
 def audit(c, length=256, variant="iterative", history=True):
@@ -63,6 +92,9 @@ def audit(c, length=256, variant="iterative", history=True):
         projection_macs_per_token=sum(mac.values()) / length,
         breakdown={k: v / length for k, v in mac.items()},
         schedule=schedule(c),
+        fp32_layer_input_estimates=[
+            layer_inputs(c, variant, n) for n in (4096, 65536, 131072, 524288, 1048576)
+        ],
     )
 
 

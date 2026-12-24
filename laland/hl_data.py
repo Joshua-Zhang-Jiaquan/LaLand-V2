@@ -14,7 +14,7 @@ import numpy as np
 
 from .curation import Exclusions, load_exclusions, normalized, problem_stem
 from .data import MIX, checksum
-from .hl_config import digest, identity, seed
+from .hl_config import batch_windows, digest, identity, seed
 
 SPLITS = ("train", "dev", "confirmation", "test")
 DOMAINS = ("english", "chinese", "math", "qa")
@@ -130,10 +130,21 @@ def inputs(path):
 def boundaries(root, m, shards):
     hold = defaultdict(list)
     contract = json.loads(verify_file(root, m["holdouts"]).read_text())
-    if not contract.get("revision") or not contract.get("complete"):
+    if (
+        not isinstance(contract, dict)
+        or contract.get("complete") is not True
+        or not isinstance(contract.get("revision"), str)
+        or not contract["revision"].strip()
+        or not isinstance(contract.get("intervals"), list)
+        or not isinstance(contract.get("unresolved_shards", []), list)
+    ):
         raise ValueError("Need prior holdout provenance")
     for row in contract["intervals"]:
+        if not isinstance(row, dict) or not {"shard", "start", "end", "split"} <= row.keys():
+            raise ValueError("Invalid holdout interval")
         key = row["shard"]
+        if not isinstance(key, str) or key not in shards:
+            raise ValueError("Unknown holdout shard")
         a, b = integer(row["start"]), integer(row["end"])
         if row["split"] not in ("validation", "confirmation", "production") or not a < b <= len(
             shards[key]
@@ -141,6 +152,8 @@ def boundaries(root, m, shards):
             raise ValueError("Holdout bounds")
         hold[key].append((a, b))
     for key in contract.get("unresolved_shards", []):
+        if not isinstance(key, str) or key not in shards:
+            raise ValueError("Unknown unresolved shard")
         hold[key].append((0, len(shards[key])))
     return hold
 
@@ -156,6 +169,7 @@ def index_data(db, path, m, shards, tok, shuffle):
     CREATE TABLE docs(doc TEXT PRIMARY KEY, grp TEXT, split TEXT, src TEXT, shard TEXT, start INTEGER,
         length INTEGER, masks TEXT, rank INTEGER, reason TEXT, content TEXT, task TEXT);
     CREATE TABLE pieces(split TEXT, win INTEGER, doc TEXT, pos INTEGER, n INTEGER,mask TEXT);
+    CREATE TABLE batches(batch INTEGER PRIMARY KEY, targets INTEGER NOT NULL CHECK(targets>0));
     CREATE TABLE excluded(grp TEXT PRIMARY KEY,reason TEXT);
     """)
     for record in pq.ParquetFile(verify_file(root, m["index"])).iter_batches(batch_size=2048):
@@ -243,6 +257,20 @@ def index_data(db, path, m, shards, tok, shuffle):
 def replay(db, width, write):
     """Each row is an independent document or one explicitly linked logical record."""
     result = {}
+    windows = batch_windows(width)
+    batch = active = 0
+    proof = hashlib.sha256()
+
+    def finish_batch():
+        nonlocal active, batch
+        if active <= 0:
+            raise ValueError(f"No active targets in global batch {batch + 1}")
+        if write:
+            db.execute("INSERT INTO batches VALUES (?,?)", (batch, active))
+        proof.update(active.to_bytes(8, "little"))
+        active = 0
+        batch += 1
+
     for split in SPLITS:
         h = hashlib.sha256()
         count = pos = 0
@@ -267,6 +295,12 @@ def replay(db, width, write):
                     if max(1, a - offset) < min(take, b - offset)
                 ]
                 targets = take - 1 - sum(b - a for a, b in cuts)
+                if task != "plain" and targets <= 0:
+                    raise ValueError("Linked example has no active targets")
+                if split == "train":
+                    if count // windows != batch:
+                        finish_batch()
+                    active += targets
                 row = (split, count, doc, offset, take, json.dumps(cuts))
                 h.update(bytes.fromhex(digest(row)))
                 if write:
@@ -279,6 +313,8 @@ def replay(db, width, write):
                     count += 1
                     pos = 0
         count += int(pos > 0)
+        if split == "train" and count // windows > batch:
+            finish_batch()
         total = sum(v["positions"] for v in stats.values())
         domains = defaultdict(Counter)
         for src, values in stats.items():
@@ -293,6 +329,10 @@ def replay(db, width, write):
             tasks=dict(tasks),
             order=h.hexdigest(),
         )
+        if split == "train":
+            result[split].update(
+                batch_windows=windows, batches=batch, batch_digest=proof.hexdigest()
+            )
     return result
 
 
@@ -382,6 +422,24 @@ class Corpus:
             raise ValueError("Manifest mismatch")
         self.db = sqlite3.connect(ledger.resolve().as_uri() + "?mode=ro&immutable=1", uri=True)
         self.width = report["width"]
+        # Every resume consumes a suffix of this same immutable, globally aligned schedule.
+        train = report["splits"]["train"]
+        windows = batch_windows(self.width)
+        expected = train["windows"] // windows
+        proof = hashlib.sha256()
+        count = 0
+        for batch, active in self.db.execute("SELECT batch,targets FROM batches ORDER BY batch"):
+            if batch != count or active <= 0:
+                raise ValueError("Missing or empty global batch")
+            proof.update(active.to_bytes(8, "little"))
+            count += 1
+        if (
+            train["batch_windows"] != windows
+            or train["batches"] != count
+            or count != expected
+            or train["batch_digest"] != proof.hexdigest()
+        ):
+            raise ValueError("Inconsistent global batch proof")
 
     def windows(self, split):
         return self.report["splits"][split]["windows"]

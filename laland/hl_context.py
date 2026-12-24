@@ -4,7 +4,7 @@ import json
 from collections import Counter
 
 from .hl_checkpoint import verify
-from .hl_config import digest
+from .hl_config import batch_windows, digest
 from .hl_data import Corpus
 from .packing import TASKS, next_task
 from .release import check_linked_coverage
@@ -59,13 +59,15 @@ def check_store(data, positions, linked_positions=None):
 
     def rows():
         total = 0
-        for window, size, task in data.db.execute(
-            """SELECT p.win,p.n,d.task FROM pieces p JOIN docs d ON d.doc=p.doc
+        for window, size, task, mask in data.db.execute(
+            """SELECT p.win,p.n,d.task,p.mask FROM pieces p JOIN docs d ON d.doc=p.doc
           WHERE p.split='train' AND win<? ORDER BY win,p.rowid""",
             (n,),
         ):
             if window != total // data.width or not 0 < size <= data.width - total % data.width:
                 raise ValueError("Missing or overlapping extension window")
+            if task != "plain" and size - 1 <= sum(b - a for a, b in json.loads(mask)):
+                raise ValueError("Linked example has no active targets")
             total += size
             yield size, task
         if total != positions:
@@ -130,7 +132,9 @@ def extension(a, corpus, run):
             or ev["checkpoint"] != digest(parent)
         ):
             raise ValueError("Stale context gate")
-        passed = promotion(ev["retrieval"], ev["domains"], ev["baseline"], length, ev["capacity"])
+        passed = promotion(
+            ev["retrieval"], ev["domains"], ev["baseline"], length, ev["capacity"], c["stride"]
+        )
         if not passed:
             chosen = 131072 if nominal == 1048576 else 65536
             reason = f"failed {length} gate"
@@ -152,7 +156,7 @@ def extension(a, corpus, run):
     if nominal == 1048576:
         caps.add(131072)
     for size in sorted(caps):
-        if positions % (size * max(16, 524288 // size)):
+        if positions % (size * batch_windows(size)):
             raise ValueError("Misaligned fallback budget")
         store = corpus if size == chosen else Corpus(root / plan["stores"][str(size)])
         if store.width != size or store.manifest["tokenizer"] != corpus.manifest["tokenizer"]:

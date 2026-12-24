@@ -42,10 +42,12 @@ class Low(nn.Module):
         self.late = stack(c, "low", n - c["split"])
         self.final = norm(d)
 
-    def forward(self, ids):
-        x, _ = run(self.early, self.embedding(ids), (), False)
-        x, _ = run(self.late, x, (), False)
-        return self.final(x)
+    def forward(self, ids, past=None, *, stream=False):
+        early, late = past if past else ((), ())
+        x, early = run(self.early, self.embedding(ids), early, stream)
+        x, late = run(self.late, x, late, stream)
+        output = self.final(x)
+        return (output, (early, late)) if stream else output
 
     @property
     def text_weight(self):

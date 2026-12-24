@@ -8,7 +8,7 @@ import torch.nn.functional as F
 from torch import nn
 from torch.utils.checkpoint import checkpoint
 
-from .hl_config import seed
+from .hl_config import SEGMENT, seed
 from .hl_data import domain
 from .hl_model import noise
 
@@ -32,7 +32,8 @@ def chunk_ce(h, weight, ids, valid, chunk=64):
         return F.cross_entropy(F.linear(x, w).float(), y, reduction="none")
 
     mask = valid[:, 1:]
-    x = h[:, :-1][mask]
+    # Non-final segments include one lookahead label, never a lookahead input.
+    x = h[:, : mask.size(1)][mask]
     labels = ids[:, 1:][mask]
     loss = []
     for start in range(0, len(x), chunk):
@@ -47,6 +48,17 @@ def chunk_ce(h, weight, ids, valid, chunk=64):
     return h.new_zeros(mask.shape, dtype=torch.float32).masked_scatter(mask, torch.cat(loss)).sum(1)
 
 
+def teacher_blocks(teacher, ids, segment):
+    past = None
+    for start in range(0, ids.size(1), segment):
+        block = ids[:, start : start + segment]
+        if start + segment >= ids.size(1):
+            yield teacher(block, past)
+        else:
+            hidden, past = teacher(block, past, stream=True)
+            yield hidden
+
+
 @torch.no_grad()
 def calibration(teacher, corpus, config, device, limit=32768):
     """Exact covariance of a fixed training prefix. Never read held-out records."""
@@ -55,9 +67,9 @@ def calibration(teacher, corpus, config, device, limit=32768):
     for i in range(corpus.windows("train")):
         for part in corpus.window(i):
             ids = torch.tensor(part["ids"][: limit - count], device=device)[None]
-            x = teacher(ids)[0].float().cpu()
-            samples.append(x)
-            count += len(x)
+            for x in teacher_blocks(teacher, ids, SEGMENT):
+                samples.append(x[0].float().cpu())
+                count += x.size(1)
             if count >= limit:
                 break
         if count >= limit:
@@ -80,9 +92,12 @@ def calibration(teacher, corpus, config, device, limit=32768):
 
 
 @torch.no_grad()
-def targets(teacher, pca, ids):
+def targets(teacher, pca, ids, segment=SEGMENT):
     with torch.autocast(ids.device.type, enabled=False):
-        return ((teacher(ids).float() - pca["mean"]) @ pca["basis"]) / pca["scale"]
+        projected = []
+        for hidden in teacher_blocks(teacher, ids, segment):
+            projected.append(((hidden.float() - pca["mean"]) @ pca["basis"]) / pca["scale"])
+        return torch.cat(projected, dim=1) if len(projected) > 1 else projected[0]
 
 
 def velocity_loss(pair, ctx, state, clean, valid):
@@ -95,7 +110,8 @@ def velocity_loss(pair, ctx, state, clean, valid):
     z = z.masked_fill(~mask[:, :, None], 0)
     eps = noise(state, a, z.size(-1), z.device, "velocity")
     times = [
-        (seed("time", state.seed, doc, off + i * k, state.draw) % 16777215 + 0.5) / 16777216
+        (seed("time", state.seed, doc, off + (state.anchors + i) * k, state.draw) % 16777215 + 0.5)
+        / 16777216
         for doc, off in zip(state.documents, state.offsets)
         for i in range(a)
     ]
@@ -107,15 +123,47 @@ def velocity_loss(pair, ctx, state, clean, valid):
     return ((prediction - v).square().mean(-1) * mask).sum()
 
 
+@torch.no_grad()
+def stream_ce(pair, ids, valid, state, control=None, segment=SEGMENT):
+    """Score across segment boundaries and preserve the final response feature."""
+    total = 0
+    for start in range(0, ids.size(1), segment):
+        stop = min(start + segment, ids.size(1))
+        h, state, _, _ = pair.hidden(ids[:, start:stop], state, stop < ids.size(1), control=control)
+        sl = slice(start, stop + 1)
+        total = total + chunk_ce(h, pair.low.text_weight, ids[:, sl], valid[:, sl])
+    return total, h[:, -1]
+
+
 class Objective(nn.Module):
     def __init__(self, pair):
         super().__init__()
         self.pair = pair
 
-    def forward(self, ids, valid, documents, offsets, random_seed, draw, clean=None):
+    def forward(
+        self,
+        ids,
+        valid,
+        documents,
+        offsets,
+        random_seed,
+        draw,
+        clean=None,
+        *,
+        state=None,
+        span=None,
+        advance=False,
+    ):
         pair = self.pair
-        s = pair.initial(len(ids), documents, offsets, random_seed, draw)
-        h, end, ctx, plan = pair.hidden(ids, s, False)
+        s = state or pair.initial(len(ids), documents, offsets, random_seed, draw)
+        if advance:
+            return pair.hidden(ids, s)[1]
+        if span is None and ids.size(1) > SEGMENT:
+            if torch.is_grad_enabled() or clean is not None:
+                raise ValueError("Long objectives require segment_gradients")
+            ce, _ = stream_ce(pair, ids, valid, s)
+            return ce, *(ce.new_zeros(()) for _ in range(3))
+        h, end, ctx, plan = pair.hidden(ids[:, :span], s, span is not None)
         ce = chunk_ce(h, pair.low.text_weight, ids, valid)
         aux = ce.new_zeros(())
         if clean is not None:
@@ -130,7 +178,9 @@ class Objective(nn.Module):
             if end.selected is not None
             else ce.new_zeros(())
         )
-        return ce, aux, norm, hits
+        if span is None:
+            return ce, aux, norm, hits
+        return ce, aux, norm, hits, end.tensors()
 
 
 def group_parameters(pair):
@@ -169,10 +219,15 @@ def rates(step, horizon, branch=0, warm=200):
     return 2e-4 * multiplier(step), 3e-4 * multiplier(step - branch)
 
 
-def group_batch(pieces):
+def group_batch(pieces, *, bounded=False):
     groups = defaultdict(list)
+    seen = defaultdict(int)
     for part in pieces:
-        groups[(len(part["ids"]) - 1).bit_length()].append(part)
+        power = (len(part["ids"]) - 1).bit_length()
+        # A long packed window may also contain thousands of short documents.
+        lane = seen[power] // max(1, SEGMENT // (1 << power)) if bounded else 0
+        groups[power, lane].append(part)
+        seen[power] += 1
     return groups
 
 

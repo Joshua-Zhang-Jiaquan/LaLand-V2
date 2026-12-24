@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 from .hl_checkpoint import publish
-from .hl_config import VARIANTS, digest
+from .hl_config import VARIANTS, digest, recipe
 
 
 def observations(a, b):
@@ -188,30 +188,88 @@ def fixed(r):
     return result
 
 
+SERVING_SHARED = (
+    "data",
+    "size",
+    "source",
+    "tokenizer",
+    "seed",
+    "branch",
+    "foundation",
+    "horizon",
+    "step",
+    "precision",
+)
+SERVING_ARM = ("checkpoint", "model", "config", "history", "velocity")
+
+
+def serving_control(candidate, timing, control):
+    """Control A shares the actual L architecture and the seed's foundation. F is separate."""
+    if candidate.get("size") not in ("full", "pilot") or candidate.get("model") not in (
+        "slow",
+        "iterative",
+        "diffusion",
+    ):
+        raise ValueError("Expected a production H/L candidate")
+    expected = recipe(candidate["size"])
+    for report in (candidate, timing, control):
+        config = report.get("config")
+        if (
+            not isinstance(config, dict)
+            or any(
+                config.get(k) != expected[k]
+                for k in ("family", "version", "size", "low", "split", "head", "ranks", "vocab")
+            )
+            or type(config.get("text_vocab")) is not int
+            or not 0 < config["text_vocab"] <= config["vocab"]
+        ):
+            raise ValueError("Require the matching L architecture, not the larger causal control")
+        if (
+            report.get("fixture") is not False
+            or report.get("phase") != "train"
+            or not report.get("checkpoint")
+            or not report.get("foundation")
+            or any(report.get(k) is None or report[k] != candidate[k] for k in SERVING_SHARED)
+            or type(report.get("history")) is not bool
+            or type(report.get("velocity")) is not bool
+            or not config.get("context")
+            or any(config.get(k) != candidate["config"].get(k) for k in ("context", "text_vocab"))
+        ):
+            raise ValueError("Unmatched serving provenance")
+    if (
+        control.get("model") != "low"
+        or control["checkpoint"] == candidate["checkpoint"]
+        or control.get("history") is not False
+        or control.get("velocity") is not False
+        or any(timing.get(k) != candidate.get(k) for k in SERVING_ARM)
+    ):
+        raise ValueError("Mismatched serving checkpoints")
+
+
 def promote(candidate, reference, timing, low):
     if any(set(r) != {1, 8} for r in (candidate, reference, timing, low)):
         raise ValueError("Require both serving batches")
     cells = {}
     for batch in (1, 8):
         a, b, t, lonly = [r[batch] for r in (candidate, reference, timing, low)]
-        if (
-            not all(same_hardware(a, r) for r in (b, t, lonly))
-            or t["checkpoint"] != a["checkpoint"]
-            or lonly["model"] != "low"
+        serving_control(a, t, lonly)
+        if any(r["batch"] != batch for r in (a, b, t, lonly)):
+            raise ValueError("Mislabeled serving batch")
+        if any(
+            r[1].get(k) != r[batch].get(k)
+            for r in (candidate, timing, low)
+            for k in SERVING_ARM + SERVING_SHARED
         ):
-            raise ValueError("Check matched hardware and checkpoint")
+            raise ValueError("Serving provenance drift between batches")
+        if not all(same_hardware(a, r) for r in (b, t, lonly)):
+            raise ValueError("Check matched hardware")
         if any(r.get("fixture", False) for r in (a, b, t, lonly)):
             raise ValueError("Fixture results cannot promote")
-        if any(
-            r[batch]["checkpoint"] != r[1]["checkpoint"]
-            for r in (candidate, reference, timing, low)
-        ):
+        if b["checkpoint"] != reference[1]["checkpoint"]:
             raise ValueError("Mixed variants across batches")
         ref_name = "Qwen/Qwen3.5-35B-A3B" + ("-Base" if a["track"] == "base" else "")
         if b.get("model") != ref_name or not b.get("checkpoint"):
             raise ValueError("Wrong pinned Qwen reference")
-        if lonly["data"] != t["data"] or t["data"] != a["data"] or a["size"] != lonly["size"]:
-            raise ValueError("Unmatched timing comparison")
         if any(
             r[batch]["track"] != r[1]["track"] or r[batch]["panel"] != r[1]["panel"]
             for r in (candidate, reference)

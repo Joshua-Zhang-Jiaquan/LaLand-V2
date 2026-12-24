@@ -14,7 +14,7 @@ from laland import hl_release, hl_report
 from laland.hl_checkpoint import exclusive, publish, publish_pair
 from laland.hl_config import digest, ownership, recipe
 from laland.hl_context import check_store, coverage, requests
-from laland.hl_data import DOMAINS, validation_windows
+from laland.hl_data import DOMAINS, boundaries, describe, replay, validation_windows
 from laland.hl_model import Pair
 from laland.hl_objective import Objective
 from laland.hl_train import check_destination, validate
@@ -209,13 +209,85 @@ def test_three_seed_confirmation(tmp_path, monkeypatch):
         hl_report.hierarchical(bad, draws=20)
 
 
+def test_serving_cost_requires_matched_low_and_provenance():
+    hardware = dict(
+        gpus=1, model="synthetic", precision="bf16", context=4096, cuda="test", torch="test"
+    )
+
+    def arm(batch, model):
+        return dict(
+            comparison(42, model),
+            batch=batch,
+            size="full",
+            hardware=hardware,
+            config=dict(recipe("full"), text_vocab=248066),
+        )
+
+    def panel(batch, ref=False):
+        model = "Qwen/Qwen3.5-35B-A3B-Base" if ref else "iterative"
+        return dict(
+            arm(batch, model),
+            suite="panel",
+            track="base",
+            panel="fixed",
+            items=[
+                dict(
+                    domain=d, id=str(i), correct=not ref or i == 0, seconds=1, gpu_seconds=1 / batch
+                )
+                for d in ("english", "chinese", "math", "code")
+                for i in range(8)
+            ],
+        )
+
+    def timing(batch, model):
+        return dict(
+            arm(batch, model),
+            suite="cost",
+            repeats=3,
+            requests=100,
+            output_tokens=256,
+            samples=[
+                dict(repeat=r, length=n, seconds=1)
+                for r in range(3)
+                for n in (512, 2048, 4096)
+                for _ in range((99 // batch) + 1)
+            ],
+        )
+
+    candidate, reference, clock, low = [
+        {b: fn(b) for b in (1, 8)}
+        for fn in (
+            panel,
+            lambda b: panel(b, True),
+            lambda b: timing(b, "iterative"),
+            lambda b: timing(b, "low"),
+        )
+    ]
+    assert hl_report.promote(candidate, reference, clock, low)["passed"]
+    for key, value in (
+        ("seed", 43),
+        ("step", 100),
+        ("source", "changed"),
+        ("foundation", "other"),
+        ("tokenizer", "changed"),
+        ("history", True),
+        ("phase", "profile"),
+    ):
+        with pytest.raises(ValueError, match="serving"):
+            hl_report.serving_control(candidate[1], clock[1], dict(low[1], **{key: value}))
+    for b in (1, 8):
+        low[b]["config"]["low"][1] = 48
+    with pytest.raises(ValueError, match="matching L architecture"):
+        hl_report.promote(candidate, reference, clock, low)
+
+
 def store_at(cap, tasks):
     db = sqlite3.connect(":memory:")
     db.executescript(
-        "CREATE TABLE docs(doc INTEGER PRIMARY KEY,task TEXT); CREATE TABLE pieces(doc INTEGER,n INTEGER,split TEXT,win INTEGER);"
+        "CREATE TABLE docs(doc INTEGER PRIMARY KEY,task TEXT); CREATE TABLE pieces(doc INTEGER,n INTEGER,split TEXT,win INTEGER,mask TEXT);"
     )
     db.executemany("INSERT INTO docs VALUES (?,?)", enumerate(tasks))
-    db.execute("INSERT INTO pieces SELECT doc,?,'train',doc FROM docs", (cap,))
+    db.execute("INSERT INTO pieces SELECT doc,?,'train',doc,'[]' FROM docs", (cap,))
     return SimpleNamespace(
         width=cap,
         db=db,
@@ -237,6 +309,10 @@ def test_linked_budget_independent_of_labels():
     tasks = list(requests(cap, budget))
     mixed = store_at(cap, ["plain"] * 8 + tasks)
     assert sum(check_store(mixed, 208 * cap, budget)["requested"].values()) == budget
+    mixed.db.execute("UPDATE pieces SET mask='[[1,65536]]' WHERE win=8")
+    with pytest.raises(ValueError, match="no active targets"):
+        check_store(mixed, 208 * cap, budget)
+    mixed.db.execute("UPDATE pieces SET mask='[]' WHERE win=8")
     with pytest.raises(ValueError, match="Extra linked"):
         check_store(mixed, 208 * cap, budget - cap)
     with pytest.raises(ValueError, match="Misaligned linked"):
@@ -253,6 +329,45 @@ def test_linked_budget_independent_of_labels():
     tasks[updates[3]] = "span"
     with pytest.raises(ValueError, match="90%"):
         replay()
+
+
+def test_late_masked_global_batch_and_linked_record():
+    db = sqlite3.connect(":memory:")
+    db.execute("CREATE TABLE docs(doc,src,length,masks,task,split,reason,rank)")
+    db.executemany(
+        "INSERT INTO docs VALUES (?, 'en_cc', ?, ?, ?, 'train','',0)",
+        [(1, 120 * 524288, "[]", "plain"), (2, 524288, "[[0,524288]]", "plain")],
+    )
+    with pytest.raises(ValueError, match="global batch 121"):
+        replay(db, 4096, False)
+    db.execute("UPDATE docs SET masks='[[0,524287]]' WHERE doc=2")
+    assert replay(db, 4096, False)["train"]["batches"] == 121
+    db.execute("DELETE FROM docs WHERE doc=1")
+    db.execute("UPDATE docs SET length=16384, task='span', masks='[[1,16384]]'")
+    with pytest.raises(ValueError, match="no active targets"):
+        replay(db, 16384, False)
+
+
+def test_holdout_contract_requires_explicit_completion(tmp_path):
+    path = tmp_path / "holdouts.json"
+
+    def check(**changes):
+        contract = dict(complete=True, revision="rev", intervals=[])
+        path.write_text(json.dumps(contract | changes))
+        return boundaries(tmp_path, dict(holdouts=describe(path)), {})
+
+    assert not check()
+    for value in (False, "false", "true", 1, [], None):
+        with pytest.raises(ValueError, match="holdout provenance"):
+            check(complete=value)
+    for kwargs in (
+        dict(revision=" "),
+        dict(intervals={}),
+        dict(unresolved_shards="shard"),
+        dict(unresolved_shards=["unknown"]),
+    ):
+        with pytest.raises(ValueError):
+            check(**kwargs)
 
 
 @pytest.mark.parametrize("passed", [True, False])
@@ -278,10 +393,12 @@ def test_extension_proves_nominal_and_fallback_budgets(tmp_path, monkeypatch, pa
         variant="iterative",
         velocity=False,
         target="same",
-        config=dict(context=chosen, windows=16),
+        config=dict(context=chosen, windows=16, stride=8),
     )
     prior = dict(
-        run, config=dict(context=524288, windows=16), extension=dict(reference="4k", limit=300)
+        run,
+        config=dict(context=524288, windows=16, stride=8),
+        extension=dict(reference="4k", limit=300),
     )
     parent = dict(step=300, run=prior)
     args = SimpleNamespace(parent="parent", extension=tmp_path / "plan.json")

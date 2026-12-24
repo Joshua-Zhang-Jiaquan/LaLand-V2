@@ -66,6 +66,19 @@ class Stream:
     def detach(self):
         return self._map(torch.Tensor.detach)
 
+    def boundary(self, device, *, gradients=False):
+        """Copy a replay boundary without retaining the graph or diagnostic page IDs."""
+        return replace(self, selected=None)._map(
+            lambda t: t.detach().to(device).requires_grad_(gradients)
+        )
+
+    def tensors(self):
+        """Stable ordering for passing all recurrent and archive derivatives backward."""
+        layers = (*self.early, *self.late, *self.high)
+        return tuple(t for layer in layers for t in layer) + tuple(
+            t for t in (self.keys, self.values, self.pending, self.guide) if t is not None
+        )
+
     def select(self, indices):
         indices = list(map(int, indices))
         out = self._map(

@@ -2,6 +2,7 @@
 
 import os
 import sys
+from copy import deepcopy
 from types import SimpleNamespace
 
 import pytest
@@ -14,6 +15,7 @@ from laland.hl_config import ownership, recipe
 from laland.hl_model import Pair
 from laland.hl_objective import Objective
 from laland.hl_parallel import buckets, synchronize_count
+from laland.hl_segments import align, segment_gradients
 from laland.hl_train import launch_state
 from laland.release import agree
 
@@ -50,6 +52,23 @@ def worker(rank, path):
         )
         assert verify(dest, training=True)["step"] == 1
         assert torch.load(dest / f"rank-{rank}.pt", weights_only=True)["rank"] == rank
+        # Only rank 0 has an active long document. Both ranks must replay the same
+        # segments, and their reduced derivative must match the unpadded reference.
+        objective = Objective(m).eval()
+        ids = torch.arange(33)[None]
+        valid = ids.ne(0)
+        context = (["test"], [0], 42, 0)
+        ref = deepcopy(objective)
+        segment_gradients(ref, (ids, valid, *context), None, 1 / 32, 8, segment=8, group=2)
+        params = [p for p in objective.parameters() if p.requires_grad]
+        gradients = [p.grad for p in ref.parameters() if p.requires_grad]
+        wrapped = torch.nn.parallel.DistributedDataParallel(objective, find_unused_parameters=True)
+        args = (ids, valid, *context) if not rank else (ids[:, :2], valid[:, :2] & False, *context)
+        aligned = align(args, segment=8)
+        assert aligned[0].shape == ids.shape
+        segment_gradients(wrapped, aligned, None, 2 / 32, 8, segment=8, group=2)
+        for p, g in zip(params, gradients, strict=True):
+            torch.testing.assert_close(p.grad, g, atol=1e-6, rtol=1e-6)
     finally:
         dist.destroy_process_group()
 

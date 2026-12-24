@@ -23,10 +23,20 @@ def test_wide_and_replay(tmp_path):
     assert not any(p["active"][0] for p in parts)
     assert sum(int(p["active"].sum()) for p in parts) == a["splits"]["train"]["targets"]
     assert len(a["splits"]["train"]["sources"]) == 11
+    proof = a["splits"]["train"]
+    assert proof["batches"] == c.windows("train") // 2 > 0
+    for batch, targets in c.db.execute("SELECT batch, targets FROM batches"):
+        assert targets == sum(
+            int(p["active"].sum()) for i in (2 * batch, 2 * batch + 1) for p in c.window(i)
+        )
+    proof["batch_digest"] = "altered"
+    (tmp_path / "a" / "manifest.json").write_text(json.dumps(a))
+    with pytest.raises(ValueError, match="batch proof"):
+        Corpus(tmp_path / "a")
     token = raw.parent / "tokens.u32"
     token.write_bytes(token.read_bytes()[:-4])
     with pytest.raises(ValueError):
-        Corpus(tmp_path / "a")
+        Corpus(tmp_path / "b")
 
 
 @pytest.mark.parametrize(

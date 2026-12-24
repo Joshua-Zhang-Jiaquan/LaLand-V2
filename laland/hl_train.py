@@ -22,7 +22,17 @@ from .hl_checkpoint import (
     verify,
     world,
 )
-from .hl_config import SIZES, VARIANTS, digest, identity, ownership, recipe, seed
+from .hl_config import (
+    SEGMENT,
+    SIZES,
+    VARIANTS,
+    batch_windows,
+    digest,
+    identity,
+    ownership,
+    recipe,
+    seed,
+)
 from .hl_data import DOMAINS, Corpus, check_validation, fixture, pack, validation_windows
 from .hl_model import Low, Pair
 from .hl_objective import (
@@ -36,6 +46,7 @@ from .hl_objective import (
     targets,
 )
 from .hl_parallel import buckets, full_state, initialize, layout, synchronize_count, wrap
+from .hl_segments import align, segment_gradients
 from .release import agree
 
 
@@ -72,8 +83,7 @@ def configuration(a):
         if a.context not in (4096, 16384, 65536, 131072, 262144, 524288, 1048576):
             raise ValueError("Unsupported context")
         c.update(context=a.context, capacity=max(c["capacity"], a.context // (16 * a.stride)))
-    if c["context"] > 4096:
-        c["windows"] = max(16, 524288 // c["context"])
+    c["windows"] = batch_windows(c["context"])
     if a.larger_low:
         if a.variant != "low":
             raise ValueError("Larger causal control only")
@@ -121,6 +131,7 @@ def prepare(a, phase):
     corpus = together(lambda: Corpus(path))
     if (
         corpus.width != c["context"]
+        or corpus.report["splits"]["train"]["batch_windows"] != c["windows"]
         or corpus.report["vocab"] != c["vocab"]
         or corpus.report["fixture"] != (a.size == "tiny")
     ):
@@ -308,7 +319,7 @@ def validate(model, corpus, device, run):
     denom = Counter()
     # Same dev subset on every worker, including FSDP collectives.
     for i in validation_windows(corpus, "dev", 32):
-        for group in group_batch(corpus.window(i, "dev")).values():
+        for group in group_batch(corpus.window(i, "dev"), bounded=True).values():
             args = batch_args(group, device, run, 0)
             with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
                 losses = model(*args)[0]
@@ -347,15 +358,23 @@ def update(pair, model, opt, teacher, pca, device, run, pieces, step):
     aux_sum = plan_sum = hit_sum = calls = teacher_work = anchor_count = 0
     for index in range(layout["accumulation"]):
         bucket = [p for p in pieces if p["acc"] == index]
-        for batch, real in buckets(group_batch(bucket), layout["sharded"]):
+        bounded = c["context"] > SEGMENT
+        for batch, real in buckets(group_batch(bucket, bounded=bounded), layout["sharded"]):
             args = batch_args(batch, device, run, step)
+            if bounded:
+                args = align(args)
             clean = targets(teacher, pca, args[0]) if teacher is not None else None
-            with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
-                ce, aux, pnorm, hits = model(*args, clean)
-                loss = ce.sum() * factor + 0.1 * aux * factor
-            if not torch.isfinite(loss):
-                raise FloatingPointError("Nonfinite H/L objective")
-            loss.backward()
+            if args[0].size(1) > SEGMENT:
+                ce, aux, pnorm, hits = segment_gradients(model, args, clean, factor, c["stride"])
+            else:
+                with torch.autocast(
+                    device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"
+                ):
+                    ce, aux, pnorm, hits = model(*args, clean)
+                    loss = ce.sum() * factor + 0.1 * aux * factor
+                if not torch.isfinite(loss):
+                    raise FloatingPointError("Nonfinite H/L objective")
+                loss.backward()
             if real:
                 for p, lval in zip(batch, ce.detach().tolist()):
                     amounts[next(iter(counts([p])))] += lval

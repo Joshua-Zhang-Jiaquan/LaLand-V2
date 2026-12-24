@@ -11,7 +11,7 @@ import torch
 from .hl_checkpoint import model_at, publish
 from .hl_config import digest, seed
 from .hl_data import Corpus, check_validation, domain, validation_windows
-from .hl_objective import chunk_ce, collate
+from .hl_objective import collate, stream_ce
 
 
 def dev(pair, corpus, split, limit, draws, controls=()):
@@ -53,15 +53,15 @@ def dev(pair, corpus, split, limit, draws, controls=()):
             for draw in range(draws):
                 state = pair.initial(1, [piece["document"]], [piece["offset"]], seed("eval"), draw)
                 for mode in ("full", *controls):
-                    h, _, _, _ = pair.hidden(ids, state, False, control=mode)
+                    scores, last = stream_ce(pair, ids, valid, state, control=mode)
                     if controls:
-                        response = int(pair.low.logits(h[:, -1]).argmax())
+                        response = int(pair.low.logits(last).argmax())
                         if mode == "full":
                             base = response
                             queries += 1
                         else:
                             changed[mode] += int(response != base)
-                    loss = chunk_ce(h, pair.low.text_weight, ids, valid)[0].item()
+                    loss = scores[0].item()
                     if not math.isfinite(loss):
                         raise ValueError("Nonfinite evaluation loss")
                     item["losses"][mode].append(loss)
@@ -120,14 +120,17 @@ def heldout(corpus, split, src, n):
 def retrieval(pair, corpus, split, length, trials):
     k = pair.config["stride"]
     page = k * pair.config["page"]
-    if length < page * 4 or length % k:
+    if length < page * 4 or length % k or page < k + 19:
         raise ValueError("Unaligned retrieval length")
+    # The anchor consuming the last query token predicts the first answer.
+    # Keep the nominal length as a cap and the key immediately before the answer.
+    anchor = length - k
     rows = []
     for src in ["en_cc", "zh_cc"]:
         raw = heldout(corpus, split, src, length + trials * 1024)
         distractors = np.asarray(raw[:length], dtype="<u4").tobytes()
         for j in range(trials):
-            base = raw[:length].copy()
+            base = raw[: anchor + 1]
             start = length + j * 1024
             for off in range(start, start + 1024 - 28, 4):
                 tail = raw[off : off + 28]
@@ -168,8 +171,8 @@ def retrieval(pair, corpus, split, length, trials):
             for old, new in ((answer, other), (other, answer)):
                 prompt = base.copy()
                 prompt[pos : pos + 12] = key + old
-                prompt[-page * 2 : -page * 2 + 12] = key2 + fixed
-                prompt[-page : -page + 12] = key + new
+                prompt[length - page * 2 : length - page * 2 + 12] = key2 + fixed
+                prompt[length - page : length - page + 12] = key + new
                 changed &= incremental(pair, prompt, identity, 4)[0] == new
                 prompt[-8:] = key2
                 unchanged &= incremental(pair, prompt, identity, 4)[0] == fixed
@@ -177,6 +180,9 @@ def retrieval(pair, corpus, split, length, trials):
                 dict(
                     lang=src,
                     depth=j % 10,
+                    query_end=anchor,
+                    read_anchor=(s.anchors - 1) * k,
+                    stride=k,
                     hit=idx in ranked,
                     hit4=idx in ranked[:4],
                     hit8=idx in ranked[:8] if pair.config["topk"] >= 8 else None,
@@ -191,7 +197,7 @@ def retrieval(pair, corpus, split, length, trials):
     return rows
 
 
-def promotion(rows, dev_now, reference, length, capacity):
+def promotion(rows, dev_now, reference, length, capacity, stride=8):
     required = {"english", "chinese"}
     if not required <= dev_now.keys() or not required <= reference.keys():
         raise ValueError("Need both languages")
@@ -199,6 +205,13 @@ def promotion(rows, dev_now, reference, length, capacity):
         raise ValueError("Invalid promotion length")
     if length == 524288 and not capacity:
         return False
+    if stride not in (4, 8, 16) or any(
+        r.get("stride") != stride
+        or r.get("query_end") != length - stride
+        or r.get("read_anchor") != r["query_end"]
+        for r in rows
+    ):
+        raise ValueError("Require retrieval after the complete query at the deployed stride")
     for field, lang in [("english", "en_cc"), ("chinese", "zh_cc")]:
         group = [r for r in rows if r["lang"] == lang]
         if len(group) != 20 or Counter(r["depth"] for r in group) != Counter(
@@ -295,7 +308,12 @@ def evaluate(a):
                     capacity = finite(state) and state.position == 1048576
                 report.update(capacity=capacity, reference=digest(rm), baseline=baseline["domains"])
                 report["passed"] = promotion(
-                    report["retrieval"], report["domains"], report["baseline"], a.length, capacity
+                    report["retrieval"],
+                    report["domains"],
+                    report["baseline"],
+                    a.length,
+                    capacity,
+                    model.config["stride"],
                 )
         else:
             from .hl_panel import panel, performance

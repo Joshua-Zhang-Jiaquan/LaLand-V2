@@ -11,6 +11,8 @@ SIZES = ("tiny", "pilot", "full")
 VARIANTS = ("low", "slow", "iterative", "diffusion")
 LIMIT = 4_000_000_000
 EXPECTED = {"pilot": (297911232, 244742217), "full": (2019822080, 3478344825)}
+SEGMENT = 4096
+REPLAY_GROUP = 16
 
 
 def digest(obj):
@@ -26,6 +28,11 @@ def identity():
 
 def seed(*keys):
     return int(digest(keys)[:15], 16)
+
+
+def batch_windows(context):
+    """Global windows per update, independent of microbatching or rank count."""
+    return 2 if context < 4096 else max(16, 524288 // context)
 
 
 def recipe(size="full", **changes):
