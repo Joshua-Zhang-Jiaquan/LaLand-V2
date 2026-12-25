@@ -1,6 +1,6 @@
 # H/L Revision 1
 
-[**Nex-N3 pilot results on 8 H100s**](results/hl-nex-pilot/README.md) include the training curves, per-step metrics, memory benchmarks and checkpoint recovery history.
+[**Nex-N3 pilot results on 8 H100s**](results/hl-nex-pilot/README.md) include the training curves, per-step metrics, memory benchmarks and checkpoint recovery history. See the [recovery and H-gradient audit](results/hl-nex-pilot/REVIEW.md) and [exact pilot trainer](experiments/hl-nex-pilot/README.md).
 
 This branch adds an opt-in model family to the [original V2 baseline](https://github.com/Joshua-Zhang-Jiaquan/LaLand-V2/tree/7552709). Original V2 still uses `laland/recipe.json`, its own tokenizer and `scripts/30b.sh`. Keep historical runs on their original revision because the V2 hardware proof includes the executing code. Use a fresh data and output root for H/L. No existing V2 weights or proofs are compatible.
 
