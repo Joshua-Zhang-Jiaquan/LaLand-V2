@@ -1,6 +1,6 @@
 # LaLand-V2
 
-[**Nex-N3 pilot results on 8 H100s**](results/hl-nex-pilot/README.md) include the training curves, per-step metrics, memory benchmarks and checkpoint recovery history. See the [recovery and H-gradient audit](results/hl-nex-pilot/REVIEW.md) and [exact pilot trainer](experiments/hl-nex-pilot/README.md). [Follow the H contribution tests](results/hl-nex-controls/README.md).
+[**Nex-N3 pilot results on 8 H100s**](results/hl-nex-pilot/README.md) include the training curves, per-step metrics, memory benchmarks and checkpoint recovery history. See the [recovery and H-gradient audit](results/hl-nex-pilot/REVIEW.md) and [exact pilot trainer](experiments/hl-nex-pilot/README.md). [Read the response on H collapse and scaling](results/hl-nex-pilot/RESPONSE.md) or [follow the control experiments](results/hl-nex-controls/README.md).
 
 **H/L Revision 1** has a [separate setup and verification guide](HL.md), uint32 data format, paired checkpoints and opt-in launcher. The sections below describe original V2.
 

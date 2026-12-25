@@ -2,6 +2,8 @@
 
 Snapshot **2026-12-25 11:11 UTC** · [H/L design and training guide](../../HL.md) · [Step metrics](training.csv) · [Run index](runs.csv) · [Recovery and H-path audit](REVIEW.md) · [Exact pilot trainer](../../experiments/hl-nex-pilot/README.md)
 
+[**Training team response on H gradients, feedback and scaling**](RESPONSE.md)
+
 **H/L training resumed with candidate I.** The first update after restore was step 1,251. The latest logged step was 1,507 of 3,815 (790,102,016 positions). The run passed the update where K ran out of memory. The recovery profile logged 120 of 120 updates at 36,550 positions/s after warmup.
 
 The latest saved training checkpoint is **step 1,500** (786,432,000 positions). The target is 3,815 cumulative updates, or 2,000,158,720 positions. Qualification runs are separate from this count.

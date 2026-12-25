@@ -2,6 +2,8 @@
 
 2026-12-25 11:11 UTC · [Pilot results](README.md) · [Exact trainer](../../experiments/hl-nex-pilot/README.md) · [Original snapshot](https://github.com/Joshua-Zhang-Jiaquan/LaLand-V2/commit/68b2ce422891c9d8d325afe5b39456221e8cae91e144339932f2ce3335fa67de)
 
+[**Training team response on H gradients, feedback and scaling**](RESPONSE.md)
+
 **Recovery confirmed through step 1,507.** The original snapshot documented a successful profile but contained no post-restore training rows. Candidate I has since restored step 1,250 on eight H100s, repeated the 11 unsaved updates and completed step 1,262, where K had run out of memory. **Step 1,500 is saved.** Both weight files and all eight optimizer shards passed checksum verification. The next scheduled save is 1,750.
 
 The run has logged **1,507 of 3,815 steps (39.50%)**, covering 790,102,016 positions. At 1,262 training CE was 4.13245 and estimated peak board usage was 72.563 GiB. That CE is for one training batch. The latest development CE is **3.912572** at step 1,500.
