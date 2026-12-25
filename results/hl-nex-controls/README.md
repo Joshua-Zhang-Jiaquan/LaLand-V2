@@ -1,18 +1,18 @@
 # Does H improve the Nex-N3 pilot?
 
-2026-12-25 11:51 UTC · [Methods and scripts](../../experiments/hl-nex-pilot/controls/README.md) · [Training audit](../hl-nex-pilot/REVIEW.md)
+2026-12-25 11:52 UTC · [Methods and scripts](../../experiments/hl-nex-pilot/controls/README.md) · [Training audit](../hl-nex-pilot/REVIEW.md)
 
 The H/L checkpoint at step 1,250 reached **4.068223** macro development CE. The two comparisons below address different questions. Disabling H feedback tests whether the trained model uses it at inference. Training the L-only control tests whether the extra H path helped at the same number of training positions.
 
 ## Run status
 
-The separate control job is **running** on eight H100s at priority 4. Its latest stage is **L-only qualification profile**. The ongoing H/L trajectory reached step 1,676 of 3,815 at this snapshot. The latest saved checkpoint is step 1,500 with development CE 3.912572.
+The separate control job is **running** on eight H100s at priority 4. Its latest stage is **L-only qualification profile**. The ongoing H/L trajectory reached step 1,681 of 3,815 at this snapshot. The latest saved checkpoint is step 1,500 with development CE 3.912572.
 
 | Measurement | Progress |
 |---|---:|
 | H/L step 1,250, full vs zero gate, H100 BF16 | 8 / 8 worker outputs |
 | H/L step 1,250, full vs zero gate, CPU FP32 | 32 / 32 windows |
-| L-only qualification profile | 68 / 120 updates |
+| L-only qualification profile | 74 / 120 updates |
 | L-only continuation from step 954 | 0 / 296 updates |
 | L-only step 1,250, H100 BF16 | 0 / 8 worker outputs |
 
