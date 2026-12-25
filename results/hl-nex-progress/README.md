@@ -1,10 +1,10 @@
 # Nex-N3 H/L pilot and FP8 trial
 
-Updated 2026-12-25 12:04 UTC · [Pilot audit](../hl-nex-pilot/REVIEW.md) · [H contribution tests](../hl-nex-controls/README.md) · [FP8 method](../../experiments/hl-nex-pilot/fp8/README.md)
+Updated 2026-12-25 12:11 UTC · [Pilot audit](../hl-nex-pilot/REVIEW.md) · [H contribution tests](../hl-nex-controls/README.md) · [FP8 method](../../experiments/hl-nex-pilot/fp8/README.md)
 
 ## Main training
 
-The eight-H100 BF16 pilot is **in progress**. It has logged **1,732 of 3,815 steps (45.40%)**, covering 908,066,816 positions. Step **1,500** is the latest verified checkpoint. Both weight files and all eight optimizer shards passed SHA-256 checks. The last 50 updates averaged 36,747 positions/s and 3.89825 training CE.
+The eight-H100 BF16 pilot is **in progress**. It has logged **1,753 of 3,815 steps (45.95%)**, covering 919,076,864 positions. Step **1,750** is the latest verified checkpoint. Both weight files and all eight optimizer shards passed SHA-256 checks. The last 50 updates averaged 36,818 positions/s and 3.87727 training CE.
 
 | Step | English | Chinese | Math | QA | Mean development CE |
 |---:|---:|---:|---:|---:|---:|
@@ -15,6 +15,7 @@ The eight-H100 BF16 pilot is **in progress**. It has logged **1,732 of 3,815 ste
 | 1,000 | 4.936480 | 5.782212 | 3.733838 | 2.806482 | 4.314753 |
 | 1,250 | 4.715024 | 5.459468 | 3.513300 | 2.585099 | 4.068223 |
 | 1,500 | 4.564502 | 5.233174 | 3.378185 | 2.474428 | 3.912572 |
+| 1,750 | 4.429114 | 5.039615 | 3.251632 | 2.363250 | 3.770903 |
 
 The [per-update export](updates.csv) counts each position once and marks coverage by the latest verified save. L-only training ended at step 954. Later rows include extra training positions, so the change in development CE cannot isolate H's effect. QA is language modeling loss on QA text.
 

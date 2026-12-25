@@ -1,19 +1,19 @@
 # Does H improve the Nex-N3 pilot?
 
-2026-12-25 12:04 UTC · [Methods and scripts](../../experiments/hl-nex-pilot/controls/README.md) · [Training audit](../hl-nex-pilot/REVIEW.md)
+2026-12-25 12:11 UTC · [Methods and scripts](../../experiments/hl-nex-pilot/controls/README.md) · [Training audit](../hl-nex-pilot/REVIEW.md)
 
 The H/L checkpoint at step 1,250 reached **4.068223** macro development CE. The two comparisons below address different questions. Disabling H feedback tests whether the trained model uses it at inference. Training the L-only control tests whether the extra H path helped at the same number of training positions.
 
 ## Run status
 
-The separate control job is **running** on eight H100s at priority 4. Its latest stage is **L-only matched continuation**. The ongoing H/L trajectory reached step 1,732 of 3,815 at this snapshot. The latest saved checkpoint is step 1,500 with development CE 3.912572.
+The separate control job is **running** on eight H100s at priority 4. Its latest stage is **L-only matched continuation**. The ongoing H/L trajectory reached step 1,755 of 3,815 at this snapshot. The latest saved checkpoint is step 1,750 with development CE 3.770903.
 
 | Measurement | Progress |
 |---|---:|
 | H/L step 1,250, full vs zero gate, H100 BF16 | 8 / 8 worker outputs |
 | H/L step 1,250, full vs zero gate, CPU FP32 | 32 / 32 windows |
 | L-only qualification profile | 120 / 120 updates |
-| L-only continuation from step 954 | 0 / 296 updates |
+| L-only continuation from step 954 | 29 / 296 updates |
 | L-only step 1,250, H100 BF16 | 0 / 8 worker outputs |
 
 Both original checkpoint manifests, weights and optimizer shards passed checksum checks. The 296 matched updates add 155,189,248 positions to a common foundation of 500,170,752. Both arms then cover 655,360,000 positions. The qualification profile is separate from this count.
