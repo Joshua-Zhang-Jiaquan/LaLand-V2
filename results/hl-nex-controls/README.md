@@ -1,18 +1,18 @@
 # Does H improve the Nex-N3 pilot?
 
-2026-12-25 11:17 UTC · [Methods and scripts](../../experiments/hl-nex-pilot/controls/README.md) · [Training audit](../hl-nex-pilot/REVIEW.md)
+2026-12-25 11:39 UTC · [Methods and scripts](../../experiments/hl-nex-pilot/controls/README.md) · [Training audit](../hl-nex-pilot/REVIEW.md)
 
 The H/L checkpoint at step 1,250 reached **4.068223** macro development CE. The two comparisons below address different questions. Disabling H feedback tests whether the trained model uses it at inference. Training the L-only control tests whether the extra H path helped at the same number of training positions.
 
 ## Run status
 
-The independent eight-H100 control allocation is **queuing** at priority 4. Its latest stage is **awaiting allocation**. The ongoing H/L trajectory reached step 1,532 of 3,815 at this snapshot. The latest saved checkpoint is step 1,500 with development CE 3.912572.
+The separate control job is **running** on eight H100s at priority 4. Its latest stage is **L-only qualification profile**. The ongoing H/L trajectory reached step 1,626 of 3,815 at this snapshot. The latest saved checkpoint is step 1,500 with development CE 3.912572.
 
 | Measurement | Progress |
 |---|---:|
-| H/L step 1,250, full vs zero gate, H100 BF16 | 0 / 8 worker outputs |
-| H/L step 1,250, full vs zero gate, CPU FP32 | 14 / 32 windows |
-| L-only qualification profile | 0 / 120 updates |
+| H/L step 1,250, full vs zero gate, H100 BF16 | 8 / 8 worker outputs |
+| H/L step 1,250, full vs zero gate, CPU FP32 | 32 / 32 windows |
+| L-only qualification profile | 9 / 120 updates |
 | L-only continuation from step 954 | 0 / 296 updates |
 | L-only step 1,250, H100 BF16 | 0 / 8 worker outputs |
 
@@ -22,6 +22,34 @@ Both original checkpoint manifests, weights and optimizer shards passed checksum
 
 Positive differences favor full H/L. Each estimate uses the same 32 development windows. The 95% intervals use 10,000 paired document bootstrap draws within domains. Each domain has equal weight in the macro mean. Single-seed results have limited scope.
 
-No complete paired panel was available at this snapshot. Partial panels are excluded.
+The two step-1,250 evaluations used identical weights, 165 documents, masks and 130,876 active targets. Disabling feedback changed macro CE by less than 0.00002 in both runs. BF16 on H100 leaves the direction unresolved. FP32 on CPU slightly favors disabling feedback. These results address the immediate effect of feedback at this checkpoint. The matched L-only training comparison addresses its effect during learning.
+
+### Step 1,250 · BF16
+
+[Aggregate metrics](bf16-1250.json) · 196 scored pieces
+
+| Domain | Full H/L | Feedback disabled | Difference | 95% interval |
+|---|---:|---:|---:|---:|
+| English | 4.7150238 | 4.7150396 | +0.0000158 | [-0.0001012, +0.0001323] |
+| Chinese | 5.4594677 | 5.4595065 | +0.0000388 | [-0.0000749, +0.0001374] |
+| Math | 3.5133004 | 3.5133549 | +0.0000545 | [-0.0001126, +0.0002219] |
+| QA | 2.5850989 | 2.5850087 | -0.0000902 | [-0.0002168, +0.0000316] |
+| Macro | 4.0682227 | 4.0682274 | +0.0000047 | [-0.0000595, +0.0000684] |
+
+The 95% interval for the macro CE difference includes zero, so this panel cannot resolve a benefit in either direction.
+
+### Step 1,250 · FP32
+
+[Aggregate metrics](fp32-1250.json) · 196 scored pieces
+
+| Domain | Full H/L | Feedback disabled | Difference | 95% interval |
+|---|---:|---:|---:|---:|
+| English | 4.7149443 | 4.7149212 | -0.0000231 | [-0.0000340, -0.0000105] |
+| Chinese | 5.4593950 | 5.4593809 | -0.0000142 | [-0.0000321, +0.0000010] |
+| Math | 3.5134601 | 3.5134302 | -0.0000298 | [-0.0000483, -0.0000118] |
+| QA | 2.5850031 | 2.5849935 | -0.0000096 | [-0.0000332, -0.0000013] |
+| Macro | 4.0682006 | 4.0681815 | -0.0000192 | [-0.0000285, -0.0000122] |
+
+The 95% interval for the macro CE difference favors the comparison arm.
 
 The repository contains aggregate metrics only. Model weights, individual document records and cluster identifiers stay on the training infrastructure.

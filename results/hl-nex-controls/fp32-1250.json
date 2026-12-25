@@ -1,0 +1,93 @@
+{
+  "step": 1250,
+  "precision": "FP32",
+  "windows": 32,
+  "replicates": 10000,
+  "seed": 42,
+  "pieces": 196,
+  "scores": {
+    "english": {
+      "full": 4.714944304899695,
+      "zero_gate": 4.714921222079537,
+      "zero_gate_minus_full": {
+        "delta": -2.308282015750507e-05,
+        "ci95": [
+          -3.401170004591059e-05,
+          -1.0531931560819887e-05
+        ],
+        "leave_one_document_out_range": [
+          -2.5015750201075164e-05,
+          -2.107188285685127e-05
+        ]
+      },
+      "documents": 72,
+      "targets": 34024,
+      "largest_document_share": 0.08532212555842934
+    },
+    "chinese": {
+      "full": 5.45939503285614,
+      "zero_gate": 5.459380870128781,
+      "zero_gate_minus_full": {
+        "delta": -1.4162727358879579e-05,
+        "ci95": [
+          -3.208634360691853e-05,
+          1.0088220229631343e-06
+        ],
+        "leave_one_document_out_range": [
+          -2.1891811191015318e-05,
+          -1.169112076052693e-05
+        ]
+      },
+      "documents": 51,
+      "targets": 35632,
+      "largest_document_share": 0.14750785810507408
+    },
+    "math": {
+      "full": 3.513460053841066,
+      "zero_gate": 3.5134302268697977,
+      "zero_gate_minus_full": {
+        "delta": -2.9826971268409608e-05,
+        "ci95": [
+          -4.825891728448273e-05,
+          -1.184755477914302e-05
+        ],
+        "leave_one_document_out_range": [
+          -3.403372156160168e-05,
+          -2.442961320582089e-05
+        ]
+      },
+      "documents": 19,
+      "targets": 13058,
+      "largest_document_share": 0.17414611732271404
+    },
+    "qa": {
+      "full": 2.5850030986094743,
+      "zero_gate": 2.5849935156894794,
+      "zero_gate_minus_full": {
+        "delta": -9.582919994866046e-06,
+        "ci95": [
+          -3.3157387263932356e-05,
+          -1.27631706775544e-06
+        ],
+        "leave_one_document_out_range": [
+          -2.1792675504229705e-05,
+          -6.379571861040839e-06
+        ]
+      },
+      "documents": 23,
+      "targets": 48162,
+      "largest_document_share": 0.5388688177401271
+    },
+    "macro": {
+      "full": 4.068200622551593,
+      "zero_gate": 4.068181458691899,
+      "zero_gate_minus_full": {
+        "delta": -1.916385969469303e-05,
+        "ci95": [
+          -2.846186916436455e-05,
+          -1.2210504190235396e-05
+        ]
+      }
+    }
+  }
+}
