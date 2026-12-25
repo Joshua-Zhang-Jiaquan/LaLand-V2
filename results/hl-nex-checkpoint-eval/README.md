@@ -7,6 +7,6 @@ Each evaluation uses the same 32 development windows and gives English, Chinese,
 | Backend | Completed checkpoints |
 |---|---:|
 | CPU FP32 | 11 / 21 |
-| H100 BF16 | 17 / 21 |
+| H100 BF16 | 21 / 21 |
 
 [Complete panels and per-domain scores](scores.csv)
