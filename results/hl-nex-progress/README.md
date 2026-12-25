@@ -1,10 +1,10 @@
 # Nex-N3 H/L pilot and FP8 trial
 
-Updated 2026-12-25 12:02 UTC · [Pilot audit](../hl-nex-pilot/REVIEW.md) · [H contribution tests](../hl-nex-controls/README.md) · [FP8 method](../../experiments/hl-nex-pilot/fp8/README.md)
+Updated 2026-12-25 12:04 UTC · [Pilot audit](../hl-nex-pilot/REVIEW.md) · [H contribution tests](../hl-nex-controls/README.md) · [FP8 method](../../experiments/hl-nex-pilot/fp8/README.md)
 
 ## Main training
 
-The eight-H100 BF16 pilot is **in progress**. It has logged **1,723 of 3,815 steps (45.16%)**, covering 903,348,224 positions. Step **1,500** is the latest verified checkpoint. Both weight files and all eight optimizer shards passed SHA-256 checks. The last 50 updates averaged 36,877 positions/s and 3.88901 training CE.
+The eight-H100 BF16 pilot is **in progress**. It has logged **1,732 of 3,815 steps (45.40%)**, covering 908,066,816 positions. Step **1,500** is the latest verified checkpoint. Both weight files and all eight optimizer shards passed SHA-256 checks. The last 50 updates averaged 36,747 positions/s and 3.89825 training CE.
 
 | Step | English | Chinese | Math | QA | Mean development CE |
 |---:|---:|---:|---:|---:|---:|
