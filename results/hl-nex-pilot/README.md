@@ -1,14 +1,14 @@
 # Nex-N3 pilot on eight H100s
 
-Snapshot **2026-12-25 10:48 UTC** · [H/L design and training guide](../../HL.md) · [Step metrics](training.csv) · [Run index](runs.csv) · [Recovery and H-path audit](REVIEW.md) · [Exact pilot trainer](../../experiments/hl-nex-pilot/README.md)
+Snapshot **2026-12-25 11:11 UTC** · [H/L design and training guide](../../HL.md) · [Step metrics](training.csv) · [Run index](runs.csv) · [Recovery and H-path audit](REVIEW.md) · [Exact pilot trainer](../../experiments/hl-nex-pilot/README.md)
 
-**H/L training resumed with candidate I.** The first update after restore was step 1,251. The latest logged step was 1,415 of 3,815 (741,867,520 positions). The run passed the update where K ran out of memory. The recovery profile logged 120 of 120 updates at 36,550 positions/s after warmup.
+**H/L training resumed with candidate I.** The first update after restore was step 1,251. The latest logged step was 1,507 of 3,815 (790,102,016 positions). The run passed the update where K ran out of memory. The recovery profile logged 120 of 120 updates at 36,550 positions/s after warmup.
 
-The latest saved training checkpoint is **step 1,250** (655,360,000 positions). The target is 3,815 cumulative updates, or 2,000,158,720 positions. Qualification runs are separate from this count.
+The latest saved training checkpoint is **step 1,500** (786,432,000 positions). The target is 3,815 cumulative updates, or 2,000,158,720 positions. Qualification runs are separate from this count.
 
 ## Learning progress
 
-The L-only foundation reached **4.3668** mean development cross-entropy at step 954. The iterative H/L model reached **4.0682** at step 1,250. Loss decreased in all four domains. H/L also received 155,189,248 more positions. A comparison at equal token budgets is needed to isolate the effect of the upper model.
+The L-only foundation reached **4.3668** mean development cross-entropy at step 954. The iterative H/L model reached **4.0682** at step 1,250. Loss decreased in all four domains. H/L also received 155,189,248 more positions. The [paired controls](../hl-nex-controls/README.md) compare the models at equal token budgets. Candidate I subsequently reached **3.912572** at step **1,500**.
 
 ![Training loss and development loss by cumulative step, with the H/L transition at step 954](loss.svg)
 
@@ -20,6 +20,7 @@ The L-only foundation reached **4.3668** mean development cross-entropy at step 
 | 954 | L only | 500.17 | 4.9826 | 5.8661 | 3.7773 | 2.8414 | **4.3668** |
 | 1,000 | H/L | 524.29 | 4.9365 | 5.7822 | 3.7338 | 2.8065 | **4.3148** |
 | 1,250 | H/L | 655.36 | 4.7150 | 5.4595 | 3.5133 | 2.5851 | **4.0682** |
+| 1,500 | H/L | 786.43 | 4.5645 | 5.2332 | 3.3782 | 2.4744 | **3.9126** |
 
 Each row uses the same 32 development windows. The trainer averages token loss within each domain, then gives the four domains equal weight. Lower is better. QA here measures token prediction loss on QA text. This pilot has no zero-shot QA accuracy, held-out test score or matched Qwen comparison yet.
 
@@ -29,7 +30,7 @@ Each row uses the same 32 development windows. The trainer averages token loss w
 |---|---:|---:|---:|---:|---:|
 | L only · K | 954 | 47,719 | 10.99 | 69.34 | 72.83 |
 | H/L · K | 307 | 36,871 | 14.22 | 69.49 | 72.84 |
-| H/L · I | 165 | 36,645 | 14.31 | 69.49 | 72.83 |
+| H/L · I | 257 | 36,745 | 14.27 | 69.49 | 72.83 |
 
 Throughput is total positions divided by summed update time over the logged steps. Validation and checkpoint writes contribute to `wall_seconds` separately. The interrupted K run includes 11 completed updates replayed by I. Peak live memory counts active PyTorch tensors. Peak board memory estimates the busiest worker's peak reservation plus memory outside the allocator, in GiB.
 
@@ -92,7 +93,7 @@ Only compare timing within a controlled screen. Sample counts and warmup periods
 | File | Contents |
 |---|---|
 | [runs.csv](runs.csv) | 30 runs with logged updates across six attempts. Each ID combines attempt, stage, candidate and phase. Trials with no completed updates have no row. |
-| [training.csv](training.csv) | 1,426 logged updates. Filter out `discarded` for the current trajectory. `committed` means covered by a saved checkpoint. `in_progress` means completed since the latest save. |
+| [training.csv](training.csv) | 1,518 logged updates. Filter out `discarded` for the current trajectory. `committed` means covered by a saved checkpoint. `in_progress` means completed since the latest save. |
 | [trials.csv](trials.csv) | 639 updates from screens, restart probes and throughput profiles. Profile timing skips 20 warmup updates. |
 | [validation.csv](validation.csv) | Every recorded development evaluation, including trials. Use run IDs ending in `-train` for the table above. |
 | [checkpoints.csv](checkpoints.csv) | Retained training steps, validation scores and SHA-256 digests of paired weights. Imported copies are excluded. |
