@@ -1,6 +1,6 @@
 # Nex-N3 H/L pilot and FP8 trial
 
-Updated 2026-12-25 13:30 UTC · [Pilot audit](../hl-nex-pilot/REVIEW.md) · [H contribution tests](../hl-nex-controls/README.md) · [FP8 method](../../experiments/hl-nex-pilot/fp8/README.md)
+Updated 2026-12-25 13:38 UTC · [Pilot audit](../hl-nex-pilot/REVIEW.md) · [H contribution tests](../hl-nex-controls/README.md) · [FP8 method](../../experiments/hl-nex-pilot/fp8/README.md)
 
 ## Main training
 
