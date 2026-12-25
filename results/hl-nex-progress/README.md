@@ -1,10 +1,10 @@
 # Nex-N3 H/L pilot and FP8 trial
 
-Updated 2026-12-25 12:11 UTC · [Pilot audit](../hl-nex-pilot/REVIEW.md) · [H contribution tests](../hl-nex-controls/README.md) · [FP8 method](../../experiments/hl-nex-pilot/fp8/README.md)
+Updated 2026-12-25 13:03 UTC · [Pilot audit](../hl-nex-pilot/REVIEW.md) · [H contribution tests](../hl-nex-controls/README.md) · [FP8 method](../../experiments/hl-nex-pilot/fp8/README.md)
 
 ## Main training
 
-The eight-H100 BF16 pilot is **in progress**. It has logged **1,753 of 3,815 steps (45.95%)**, covering 919,076,864 positions. Step **1,750** is the latest verified checkpoint. Both weight files and all eight optimizer shards passed SHA-256 checks. The last 50 updates averaged 36,818 positions/s and 3.87727 training CE.
+The eight-H100 BF16 pilot is **in progress**. It has logged **1,975 of 3,815 steps (51.77%)**, covering 1,035,468,800 positions. Step **1,750** is the latest verified checkpoint. Both weight files and all eight optimizer shards passed SHA-256 checks. The last 50 updates averaged 36,981 positions/s and 3.81082 training CE.
 
 | Step | English | Chinese | Math | QA | Mean development CE |
 |---:|---:|---:|---:|---:|---:|
@@ -21,6 +21,6 @@ The [per-update export](updates.csv) counts each position once and marks coverag
 
 ## Separate FP8 training trial
 
-The paired BF16 and FP8 trial is **waiting locally for eight free H100s**. Each arm starts from the same step-1,250 H/L weights, optimizer, random state and data cursor. Both train through step 1,274. The comparison excludes four warmup steps per arm, scores both end states with the same BF16 evaluation path, and leaves the main run untouched.
+The paired BF16 and FP8 trial is **submitted**. Each arm starts from the same step-1,250 H/L weights, optimizer, random state and data cursor. Both train through step 1,274. The comparison excludes four warmup steps per arm, scores both end states with the same BF16 evaluation path, and leaves the main run untouched.
 
 No validated paired FP8 result is available at this snapshot. CPU emulation cannot establish native GPU speed or memory savings.
