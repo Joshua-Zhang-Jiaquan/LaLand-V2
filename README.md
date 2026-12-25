@@ -1,6 +1,6 @@
 # LaLand-V2
 
-[**Latest pilot checkpoints and FP8 training trial**](results/hl-nex-progress/README.md)
+[**Latest pilot checkpoints and FP8 training trial**](results/hl-nex-progress/README.md) · [Consolidated pilot findings](results/NEX-N3-SUMMARY.md)
 
 [**Nex-N3 pilot results on 8 H100s**](results/hl-nex-pilot/README.md) include the training curves, per-step metrics, memory benchmarks and checkpoint recovery history. See the [recovery and H-gradient audit](results/hl-nex-pilot/REVIEW.md) and [exact pilot trainer](experiments/hl-nex-pilot/README.md). [Read the response on H collapse and scaling](results/hl-nex-pilot/RESPONSE.md) or [follow the control experiments](results/hl-nex-controls/README.md).
 
