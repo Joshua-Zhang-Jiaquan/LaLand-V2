@@ -1,5 +1,7 @@
 # Exact trainer for the Nex-N3 H/L pilot
 
+[**Latest pilot checkpoints and FP8 training trial**](../../results/hl-nex-progress/README.md)
+
 [Recovery and H-path audit](../../results/hl-nex-pilot/REVIEW.md) · [Run fingerprints](../../results/hl-nex-pilot/runs.csv) · [H contribution controls](controls/README.md)
 
 Attempts a05 and a06 ran the same trainer. Its `hl_config.identity()` is `477faa9f3af5e1aae411ec361816391988675d10e7b2f305be01946329958a7b`. This covers the package's Python sources, JSON recipes and launcher. The [seven training-side files](overlay/laland) preserve the original bytes, including formatting. The remaining files come from the repository at this revision. The regular package and its release policy remain unchanged.
