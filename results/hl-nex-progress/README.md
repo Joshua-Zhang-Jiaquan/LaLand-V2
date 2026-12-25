@@ -1,10 +1,10 @@
 # Nex-N3 H/L pilot and FP8 trial
 
-Updated 2026-12-25 14:24 UTC · [Pilot audit](../hl-nex-pilot/REVIEW.md) · [H contribution tests](../hl-nex-controls/README.md) · [FP8 method](../../experiments/hl-nex-pilot/fp8/README.md)
+Updated 2026-12-25 14:38 UTC · [Pilot audit](../hl-nex-pilot/REVIEW.md) · [H contribution tests](../hl-nex-controls/README.md) · [FP8 method](../../experiments/hl-nex-pilot/fp8/README.md)
 
 ## Main training
 
-The eight-H100 BF16 pilot is **in progress**. It has logged **2,031 of 3,815 steps (53.24%)**, covering 1,064,828,928 positions. Step **2,000** is the latest verified checkpoint. Both weight files and all eight optimizer shards passed SHA-256 checks. The last 50 updates averaged 36,836 positions/s and 3.77360 training CE.
+The eight-H100 BF16 pilot is **in progress**. It has logged **2,031 of 3,815 steps (53.24%)**, covering 1,064,828,928 positions. Step **2,000** is the latest verified checkpoint. Both weight files and all eight optimizer shards passed SHA-256 checks. The last 50 updates averaged 36,078 positions/s and 3.77359 training CE.
 
 | Step | English | Chinese | Math | QA | Mean development CE |
 |---:|---:|---:|---:|---:|---:|
@@ -22,6 +22,6 @@ The [per-update export](updates.csv) counts each position once and marks coverag
 
 ## Separate FP8 training trial
 
-The paired BF16 and FP8 trial is **submitted**. Each arm starts from the same step-1,250 H/L weights, optimizer, random state and data cursor. Both train through step 1,274. The comparison excludes four warmup steps per arm, scores both end states with the same BF16 evaluation path, and leaves the main run untouched.
+The paired BF16 and FP8 trial is **running BF16**. Each arm starts from the same step-1,250 H/L weights, optimizer, random state and data cursor. Both train through step 1,274. The comparison excludes four warmup steps per arm, scores both end states with the same BF16 evaluation path, and leaves the main run untouched.
 
 No validated paired FP8 result is available at this snapshot. CPU emulation cannot establish native GPU speed or memory savings.

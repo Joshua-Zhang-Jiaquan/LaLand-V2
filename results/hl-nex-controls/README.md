@@ -1,6 +1,6 @@
 # Does H improve the Nex-N3 pilot?
 
-2026-12-25 14:24 UTC · [Methods and scripts](../../experiments/hl-nex-pilot/controls/README.md) · [Training audit](../hl-nex-pilot/REVIEW.md)
+2026-12-25 14:38 UTC · [Methods and scripts](../../experiments/hl-nex-pilot/controls/README.md) · [Training audit](../hl-nex-pilot/REVIEW.md)
 
 The H/L checkpoint at step 1,250 reached **4.068223** macro development CE. The two comparisons below address different questions. Disabling H feedback tests whether the trained model uses it at inference. Training the L-only control tests whether the extra H path helped at the same number of training positions.
 
