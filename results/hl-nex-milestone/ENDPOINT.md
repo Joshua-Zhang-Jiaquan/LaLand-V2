@@ -1,6 +1,6 @@
 # Paired pilot to step 3,815
 
-2026-12-26 19:14 UTC
+2026-12-26 19:57 UTC
 
 [Decision at 2,000](DECISION.md) · [Recovery and FP8](RUN.md) · [Method](../../experiments/hl-nex-pilot/endpoint/README.md)
 
@@ -8,5 +8,11 @@ The first endpoint allocation failed at import before training. The retry bundle
 
 | Arm | Phase | Step | Positions/s | Peak GiB |
 |---|---|---:|---:|---:|
-| iterative | iterative train | 2,120 | — | — |
+| iterative | iterative train | 2,257 | 29,621 | 70.77 |
 | low | Pending | 2,000 | — | — |
+
+[Continuation updates](endpoint-updates.csv)
+
+| Step | H/L CE | L-only CE | L-only minus H/L |
+|---:|---:|---:|---:|
+| 2,250 | 3.5873553 | — | — |
