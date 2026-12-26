@@ -1,8 +1,16 @@
 # Step 2,000 experiment log
 
-December 26, 2026 at 05:55 UTC · [Design and decision rules](README.md) · [Launch and verification](../../experiments/hl-nex-pilot/milestone/README.md)
+Initial launch on December 26, 2026 at 05:55 UTC · [Design and decision rules](README.md) · [Launch and verification](../../experiments/hl-nex-pilot/milestone/README.md)
 
-The eight-H100 allocation started at priority 4. The L-only import and H/L feedback evaluation finished. The L-only restart probe is underway. Both original manifests and all 20 payload hashes passed verification. Qualification updates do not count toward the continuation.
+The eight-H100 allocation started at priority 4. The L-only import and H/L feedback evaluation finished. The L-only restart probe followed. Both original manifests and all 20 payload hashes passed verification. Qualification updates do not count toward the continuation.
+
+## Latest recorded event · 2026-12-26 06:30 UTC
+
+| Experiment | Phase | Logged continuation updates |
+|---|---|---:|
+| L-only control | low check | 0 / 750 |
+| H/L recovery | Pending | 0 / 120 |
+| BF16 and FP8 | Pending | 0 and 0 of 24 each |
 
 ## First result · H feedback at step 2,000
 
@@ -18,8 +26,8 @@ All four point estimates favor full feedback by a small amount. All five interva
 
 [Aggregate scores and intervals](gate2000.json) use 10,000 paired document bootstrap draws within domains on the same 32 development windows. The H100 re-evaluation reproduced the earlier [checkpoint sweep](../hl-nex-checkpoint-eval/scores.csv). The intervals describe sampling uncertainty within seed 42.
 
-## Matched training and follow-up
+## Launch protocol
 
 The primary comparison continues L-only for 750 updates from step 1,250. The H/L logs agree with the training ledger on all 750 per-source counts and active target totals. The comparison must reproduce 393,216,000 scheduled positions and 392,670,583 active targets. H/L used 24.21 H100-hours for the matched suffix including validation and saves.
 
-The recovery rehearsal preserved the H/L checkpoint payloads with the proposed 8 × 2 layout. GPU gradient agreement, the restart probe and the 120-step replay across step 2,032 remain pending. The independent [FP8 restore repair](../../experiments/hl-nex-pilot/fp8/README.md) passed 17 CPU tests. The combined controls, recovery checks and FP8 suite passed 23 CPU tests. Hardware results will be recorded separately. The three allocations are scheduled sequentially, with later submissions conditional on successful predecessor checks.
+The recovery rehearsal preserved the H/L checkpoint payloads with the proposed 8 × 2 layout. GPU gradient agreement, the restart probe and the 120-step replay across step 2,032 are evaluated separately. The independent [FP8 restore repair](../../experiments/hl-nex-pilot/fp8/README.md) passed 17 CPU tests. The combined controls, recovery checks and FP8 suite passed 23 CPU tests. The three allocations are scheduled sequentially, with later submissions conditional on successful predecessor checks.
