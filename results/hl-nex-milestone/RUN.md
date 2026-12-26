@@ -1,0 +1,25 @@
+# Step 2,000 experiment log
+
+December 26, 2026 at 05:55 UTC · [Design and decision rules](README.md) · [Launch and verification](../../experiments/hl-nex-pilot/milestone/README.md)
+
+The eight-H100 allocation started at priority 4. The L-only import and H/L feedback evaluation finished. The L-only restart probe is underway. Both original manifests and all 20 payload hashes passed verification. Qualification updates do not count toward the continuation.
+
+## First result · H feedback at step 2,000
+
+| BF16 development CE | Full H/L | Feedback disabled | Disabled minus full | Paired 95% interval |
+|---|---:|---:|---:|---:|
+| English | 4.350473 | 4.350507 | +0.000034 | [−0.000082, +0.000167] |
+| Chinese | 4.931485 | 4.931497 | +0.000012 | [−0.000091, +0.000126] |
+| Math | 3.192486 | 3.192506 | +0.000020 | [−0.000120, +0.000166] |
+| QA | 2.335727 | 2.335733 | +0.000005 | [−0.000137, +0.000113] |
+| **Macro** | **3.702543** | **3.702560** | **+0.000018** | **[−0.000046, +0.000081]** |
+
+All four point estimates favor full feedback by a small amount. All five intervals include zero. This panel cannot resolve an inference benefit. Disabling feedback at inference cannot tell us whether training with H helped L learn.
+
+[Aggregate scores and intervals](gate2000.json) use 10,000 paired document bootstrap draws within domains on the same 32 development windows. The H100 re-evaluation reproduced the earlier [checkpoint sweep](../hl-nex-checkpoint-eval/scores.csv). The intervals describe sampling uncertainty within seed 42.
+
+## Matched training and follow-up
+
+The primary comparison continues L-only for 750 updates from step 1,250. The H/L logs agree with the training ledger on all 750 per-source counts and active target totals. The comparison must reproduce 393,216,000 scheduled positions and 392,670,583 active targets. H/L used 24.21 H100-hours for the matched suffix including validation and saves.
+
+The recovery rehearsal preserved the H/L checkpoint payloads with the proposed 8 × 2 layout. GPU gradient agreement, the restart probe and the 120-step replay across step 2,032 remain pending. The independent [FP8 restore repair](../../experiments/hl-nex-pilot/fp8/README.md) passed 17 CPU tests. The combined controls, recovery checks and FP8 suite passed 23 CPU tests. Hardware results will be recorded separately. The three allocations are scheduled sequentially, with later submissions conditional on successful predecessor checks.

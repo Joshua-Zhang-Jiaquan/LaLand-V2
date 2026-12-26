@@ -30,6 +30,13 @@ def require(ok, desc):
         raise ValueError(desc)
 
 
+def restore_options(checkpoint, run):
+    require(run["variant"] == "iterative" and run["history"], "wrong restore variant")
+    return SimpleNamespace(
+        resume=checkpoint, foundation=None, parent=None, seed=run["seed"], variant=run["variant"]
+    )
+
+
 def load(pilot, data, target):
     checkpoint = pilot / "a05/iterative/step-00001250"
     prior = lineage.original(checkpoint, "iterative")
@@ -59,7 +66,7 @@ def load(pilot, data, target):
         corpus,
         run,
         saved,
-        SimpleNamespace(resume=checkpoint, foundation=None, parent=None, seed=42),
+        restore_options(checkpoint, run),
     )
 
 
@@ -121,15 +128,15 @@ def run_arm(a):
                 seed=run["seed"],
                 horizon=run["horizon"],
                 start=start,
-                steps=N,
-                warmup=WARMUP,
+                steps=1 if a.probe else N,
+                warmup=0 if a.probe else WARMUP,
             ),
         ),
         True,
     )
     fp = a.mode == "fp8"
     with fp8_training(pair) if fp else nullcontext(Counter()) as stats:
-        for step in range(FIRST, FIRST + N):
+        for step in range(FIRST, FIRST + (1 if a.probe else N)):
             stats.clear()
             dist.barrier()
             torch.cuda.synchronize(dev)
@@ -182,6 +189,8 @@ def run_arm(a):
                 with (a.out / "updates.jsonl").open("a") as log:
                     print(json.dumps(row, allow_nan=False), file=log)
                 print(a.mode, step, row["ce"], row["seconds"], flush=True)
+    if a.probe:
+        return
     # The hook is gone. Evaluate both end states using the same BF16/FP32 pilot path.
     scores = validate(model, corpus, dev, run)
     require(set(scores) == {"english", "chinese", "math", "qa"}, "missing domain")
@@ -191,6 +200,7 @@ def run_arm(a):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--probe", action="store_true")
     parser.add_argument("mode", choices=["bf16", "fp8"])
     for key in ("pilot", "data", "out"):
         parser.add_argument(key, type=Path)

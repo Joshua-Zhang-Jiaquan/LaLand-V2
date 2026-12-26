@@ -22,6 +22,12 @@ cp -r "$pilot/store" "$scratch/store"
 cp -r "$raw" "$scratch/raw"
 cd "$pilot/source"
 for arm in bf16 fp8; do
+    mark "probe-$arm"
+    mkdir "$out/probe-$arm"
+    torchrun --standalone --nnodes=1 --nproc-per-node=8 "$here/screen.py" --probe "$arm" "$pilot" "$scratch/store" "$out/probe-$arm" > "$out/probe-$arm.log" 2>&1
+    test "$(wc -l < "$out/probe-$arm/updates.jsonl")" -eq 1
+done
+for arm in bf16 fp8; do
     mark "$arm"
     mkdir "$out/$arm"
     torchrun --standalone --nnodes=1 --nproc-per-node=8 "$here/screen.py" "$arm" "$pilot" "$scratch/store" "$out/$arm" > "$out/$arm.log" 2>&1

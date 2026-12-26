@@ -2,7 +2,7 @@
 
 [Training progress and paired results](../../../results/hl-nex-progress/README.md) · [Original pilot implementation](../README.md)
 
-This trial tests whether native FP8 matrix multiplication helps the pilot at its existing batch size. The primary eight-H100 BF16 run continues through step 3,815. The two trial arms use one separate eight-H100 allocation sequentially, after the L-only comparison releases its workers.
+This trial tests whether native FP8 matrix multiplication helps the pilot at its existing batch size. The two trial arms run sequentially on one eight-H100 allocation. Before either timed run, the launcher restores the pinned state in each precision and executes one disposable optimizer update. The original launch failed during BF16 restore because the argument object omitted the model variant. The current version supplies the validated variant and seed.
 
 ## What changes
 
@@ -28,13 +28,13 @@ The 20 timed updates measure short-run performance. Longer runs and repeated see
 
 ## Verification
 
-Run the CPU tests from this directory with the reconstructed trainer on the Python path and the H/L test dependencies installed.
+Run the CPU tests from this directory with the reconstructed trainer and the parent pilot helper directory containing import1250.py on the Python path and the H/L test dependencies installed.
 
 ```bash
 OMP_NUM_THREADS=1 python -m pytest -q
 ```
 
-All 14 local tests passed. They cover FP8 casting, zero tensors, padded backward products, parameter ownership, checkpoint recomputation, multiple AdamW updates, a two-worker gradient check and rejection of invalid trial pairs. CPU tests dequantize FP8 operands for reference multiplication. They cannot measure native H100 performance.
+All 17 local tests passed, including the trainer restore and first update on a small CPU model. They cover FP8 casting, zero tensors, padded backward products, parameter ownership, checkpoint recomputation, multiple AdamW updates, a two-worker gradient check and rejection of invalid trial pairs. CPU tests dequantize FP8 operands for reference multiplication. They cannot measure native H100 performance.
 
 Within an existing eight-H100 allocation, the [launcher](launch.sh) accepts a new output directory, the original private pilot root, the raw input directory and the offline wheel directory. The pilot root must contain the exact reconstructed source under `source/`, the original `import1250.py`, released store and matching a05 checkpoint artifacts.
 
