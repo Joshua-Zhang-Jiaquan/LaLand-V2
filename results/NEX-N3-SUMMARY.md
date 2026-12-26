@@ -1,6 +1,6 @@
 # LaLand-V2 Nex-N3 pilot summary
 
-Snapshot taken on December 25, 2026 at 12:37 UTC.
+Historical snapshot from December 25, 2026 at 12:37 UTC. See the [December 26 review and next milestone](hl-nex-milestone/README.md) for the completed controls, checkpoint sweep and training stops.
 
 The project aims to combine two models under 4B parameters each and reach or exceed Qwen3.5-35B quality with low compute cost. This pilot tests a 542.65M-parameter H/L design, with 297.91M in L and 244.74M in H and its interface. The pilot measures language-modeling loss on Nex-N3 development data. A Qwen comparison and zero-shot QA results are still pending.
 

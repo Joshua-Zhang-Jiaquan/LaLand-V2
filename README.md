@@ -1,6 +1,8 @@
 # LaLand-V2
 
-[**Latest pilot checkpoints and FP8 training trial**](results/hl-nex-progress/README.md) · [Consolidated pilot findings](results/NEX-N3-SUMMARY.md)
+[**Pilot review and next milestone**](results/hl-nex-milestone/README.md) · [Checkpoint evaluation](results/hl-nex-checkpoint-eval/README.md) · [Training metrics](results/hl-nex-progress/README.md)
+
+The Nex-N3 pilot stopped after step 2,031. Step 2,000 is recoverable. At the matched step 1,250, L-only scored slightly better at lower training cost. The next proposed comparison extends L-only to step 2,000.
 
 [**Nex-N3 pilot results on 8 H100s**](results/hl-nex-pilot/README.md) include the training curves, per-step metrics, memory benchmarks and checkpoint recovery history. See the [recovery and H-gradient audit](results/hl-nex-pilot/REVIEW.md) and [exact pilot trainer](experiments/hl-nex-pilot/README.md). [Read the response on H collapse and scaling](results/hl-nex-pilot/RESPONSE.md) or [follow the control experiments](results/hl-nex-controls/README.md).
 
