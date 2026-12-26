@@ -1,0 +1,45 @@
+{
+  "start": 1250,
+  "end": 1274,
+  "updates_per_arm": 24,
+  "warmup": 4,
+  "positions_per_arm": 12582912,
+  "results": {
+    "bf16": {
+      "dev_ce": {
+        "chinese": 5.451463878342106,
+        "english": 4.7025550391122986,
+        "math": 3.514559027867106,
+        "qa": 2.602209201836664
+      },
+      "macro_ce": 4.0676967867895435,
+      "train_ce": 4.162656630580524,
+      "positions_per_second": 35898.700586622406,
+      "peak_allocated_GiB": 64.39199638366699,
+      "peak_reserved_GiB": 71.25,
+      "peak_board_GiB": 72.83294677734375,
+      "fp8_forward_calls": 0,
+      "fp8_backward_calls": 0
+    },
+    "fp8": {
+      "dev_ce": {
+        "chinese": 5.450098991394043,
+        "english": 4.702484516993204,
+        "math": 3.514713240027665,
+        "qa": 2.6007695581215886
+      },
+      "macro_ce": 4.067016576634125,
+      "train_ce": 4.164133526933948,
+      "positions_per_second": 34055.157469409074,
+      "peak_allocated_GiB": 64.35103034973145,
+      "peak_reserved_GiB": 69.76171875,
+      "peak_board_GiB": 71.34857177734375,
+      "fp8_forward_calls": 334924,
+      "fp8_backward_calls": 379392
+    }
+  },
+  "throughput_ratio": 0.9486459652553462,
+  "dev_ce_delta": -0.0006802101554184148,
+  "peak_board_delta_GiB": -1.484375,
+  "max_abs_train_ce_delta": 0.0022831729918566523
+}

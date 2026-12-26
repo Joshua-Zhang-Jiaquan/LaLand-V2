@@ -4,13 +4,13 @@ Initial launch on December 26, 2026 at 05:55 UTC · [Design and decision rules](
 
 The eight-H100 allocation started at priority 4. The L-only import and H/L feedback evaluation finished. The L-only restart probe followed. Both original manifests and all 20 payload hashes passed verification. Qualification updates do not count toward the continuation.
 
-## Latest recorded event · 2026-12-26 12:39 UTC
+## Latest recorded event · 2026-12-26 12:46 UTC
 
 | Experiment | Phase | Logged continuation updates |
 |---|---|---:|
 | L-only control | Completed | 750 / 750 |
 | H/L recovery | Completed | 120 / 120 |
-| BF16 and FP8 | fp8 | 24 and 0 of 24 each |
+| BF16 and FP8 | Completed | 24 and 24 of 24 each |
 
 [Per-update training metrics](continuation.csv). Probe and profile updates are excluded.
 
@@ -24,6 +24,8 @@ The eight-H100 allocation started at priority 4. The L-only import and H/L feedb
 **[Matched comparison](comparison.json)** · L-only 3.7032322, H/L 3.7025430. L-only minus H/L was +0.0006892 with paired 95% interval [-0.0008735, +0.0015836]. The difference is unresolved on this single-seed development panel. The matched suffix consumed 18.44 L-only and 24.21 H/L GPU-hours.
 
 **[Recovery](replay.json)** · Step 2,032 used an estimated 67.35 GiB. Peak board estimate across the replay was 67.84 GiB. The step-2,120 checkpoint passed verification.
+
+**[Precision trial](precision.json)** · FP8 throughput was 0.949× BF16. FP8 minus BF16 development CE was -0.000680 over the short trial.
 
 ## First result · H feedback at step 2,000
 
