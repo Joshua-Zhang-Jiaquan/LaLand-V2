@@ -4,7 +4,7 @@
 
 [Decision at 2,000](DECISION.md) · [Recovery and FP8](RUN.md) · [Method](../../experiments/hl-nex-pilot/endpoint/README.md)
 
-H/L resumed from the verified 2,120 replay endpoint. The L-only parent is step 2,000. Both arms use eight H100s sequentially, 8 windows per GPU and two accumulation rounds. The step column includes the parent. Throughput and peak board estimates cover only the current continuation. The common target is 2,000,158,720 scheduled positions.
+The H/L parent is the verified step-2,120 replay endpoint. The L-only parent is step 2,000. Both arms use eight H100s sequentially, 8 windows per GPU and two accumulation rounds. The step column includes the parent. Throughput and peak board estimates cover only the current continuation. The common target is 2,000,158,720 scheduled positions.
 
 | Arm | Phase | Step | Positions/s | Peak GiB |
 |---|---|---:|---:|---:|

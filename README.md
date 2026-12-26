@@ -1,8 +1,8 @@
 # LaLand-V2
 
-[**Pilot review and next milestone**](results/hl-nex-milestone/README.md) · [Checkpoint evaluation](results/hl-nex-checkpoint-eval/README.md) · [Training metrics](results/hl-nex-progress/README.md)
+[**Paired pilot to step 3,815**](results/hl-nex-milestone/ENDPOINT.md) · [Matched training costs](results/hl-nex-milestone/DECISION.md) · [Feedback diagnostics](results/hl-nex-milestone/FEEDBACK.md) · [FP8 and recovery](results/hl-nex-milestone/RUN.md)
 
-The Nex-N3 pilot stopped after step 2,031. Step 2,000 is recoverable. At the matched step 1,250, L-only scored slightly better at lower training cost. [Follow the L-only continuation, recovery and FP8 trials](results/hl-nex-milestone/RUN.md).
+The Nex-N3 H/L pilot recovered through step 2,120. At matched step 2,000, H/L scored 3.702543 and L-only 3.703232 macro development CE. The paired interval included zero and H/L used 30.7% more training GPU-hours from the common foundation. Scaling is on hold. [Pilot review](results/hl-nex-milestone/README.md) · [Earlier checkpoint sweep](results/hl-nex-checkpoint-eval/README.md)
 
 [**Nex-N3 pilot results on 8 H100s**](results/hl-nex-pilot/README.md) include the training curves, per-step metrics, memory benchmarks and checkpoint recovery history. See the [recovery and H-gradient audit](results/hl-nex-pilot/REVIEW.md) and [exact pilot trainer](experiments/hl-nex-pilot/README.md). [Read the response on H collapse and scaling](results/hl-nex-pilot/RESPONSE.md) or [follow the control experiments](results/hl-nex-controls/README.md).
 

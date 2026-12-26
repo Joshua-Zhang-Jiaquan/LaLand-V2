@@ -25,7 +25,20 @@ The eight-H100 allocation started at priority 4. The L-only import and H/L feedb
 
 **[Recovery](replay.json)** · Step 2,032 used an estimated 67.35 GiB. Peak board estimate across the replay was 67.84 GiB. The step-2,120 checkpoint passed verification.
 
-**[Precision trial](precision.json)** · FP8 throughput was 0.949× BF16. FP8 minus BF16 development CE was -0.000680 over the short trial.
+## Native mixed FP8 trial
+
+**Keep BF16 for the [paired pilot](ENDPOINT.md).** The native mixed FP8 implementation reduced estimated peak board use by 1.48 GiB but was 5.14% slower on the same H100 node. The change in peak allocated tensor memory was only 0.04 GiB. Most of the measured difference was in reserved memory.
+
+| Metric | BF16 | Mixed FP8 |
+|---|---:|---:|
+| Positions/s | 35,899 | 34,055 |
+| Peak allocated GiB | 64.39 | 64.35 |
+| Peak reserved GiB | 71.25 | 69.76 |
+| Peak board estimate GiB | 72.83 | 71.35 |
+| Mean training CE | 4.162657 | 4.164134 |
+| Final BF16 development CE | 4.067697 | 4.067017 |
+
+The [paired experiment](precision.json) completed 24 updates per arm, including four warmups. Each restored the same step-1,250 model, optimizer and RNG state. The separate one-update probes reproduced their respective first training CE values. The FP8 run recorded 334,924 native forward calls and 379,392 backward calls. Both arms passed the original 1,262 failure point. The FP8 minus BF16 development difference of −0.000680 across this short trial cannot establish a durable quality gain. [Precision implementation](../../experiments/hl-nex-pilot/fp8/README.md)
 
 ## First result · H feedback at step 2,000
 

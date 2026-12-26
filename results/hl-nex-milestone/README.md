@@ -1,8 +1,10 @@
 # LaLand-V2 H/L pilot review and next milestone
 
-December 26, 2026 UTC · [Step 2,000 decision](DECISION.md) · [Follow the milestone execution](RUN.md) · [Feedback diagnostics](FEEDBACK.md) · [Design and evaluation protocol](../../HL.md) · [Pilot implementation](../../experiments/hl-nex-pilot/README.md)
+December 26, 2026 UTC · [Paired endpoint progress](ENDPOINT.md) · [Step 2,000 decision](DECISION.md) · [Follow the milestone execution](RUN.md) · [Feedback diagnostics](FEEDBACK.md) · [Design and evaluation protocol](../../HL.md) · [Pilot implementation](../../experiments/hl-nex-pilot/README.md)
 
-**Hold scaling. Extend the L-only control to step 2,000 first.** That comparison reuses the best saved H/L checkpoint and costs an estimated 18.4 H100-hours of training. The only completed matched comparison with a document-level interval favors L-only. No new training or FP8 run was submitted for this review.
+**Original recommendation from the pre-run review**
+
+Hold scaling. Extend the L-only control to step 2,000 first. That comparison reuses the best saved H/L checkpoint and costs an estimated 18.4 H100-hours of training. The only completed matched comparison with a document-level interval favors L-only. No new training or FP8 run was submitted for this review.
 
 ## What the pilot establishes
 
