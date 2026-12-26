@@ -1,6 +1,6 @@
 # Paired pilot to step 3,815
 
-2026-12-26 15:43 UTC
+2026-12-26 15:45 UTC
 
 [Decision at 2,000](DECISION.md) · [Recovery and FP8](RUN.md) · [Method](../../experiments/hl-nex-pilot/endpoint/README.md)
 
@@ -8,5 +8,5 @@ The H/L parent is the verified step-2,120 replay endpoint. The L-only parent is 
 
 | Arm | Phase | Step | Positions/s | Peak GiB |
 |---|---|---:|---:|---:|
-| iterative | setup | 2,120 | — | — |
+| iterative | Stopped | 2,120 | — | — |
 | low | Pending | 2,000 | — | — |
