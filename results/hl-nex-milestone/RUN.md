@@ -4,12 +4,12 @@ Initial launch on December 26, 2026 at 05:55 UTC · [Design and decision rules](
 
 The eight-H100 allocation started at priority 4. The L-only import and H/L feedback evaluation finished. The L-only restart probe followed. Both original manifests and all 20 payload hashes passed verification. Qualification updates do not count toward the continuation.
 
-## Latest recorded event · 2026-12-26 09:53 UTC
+## Latest recorded event · 2026-12-26 10:32 UTC
 
 | Experiment | Phase | Logged continuation updates |
 |---|---|---:|
 | L-only control | Completed | 750 / 750 |
-| H/L recovery | iterative train | 0 / 120 |
+| H/L recovery | verify 2120 | 120 / 120 |
 | BF16 and FP8 | Pending | 0 and 0 of 24 each |
 
 [Per-update training metrics](continuation.csv). Probe and profile updates are excluded.
@@ -19,6 +19,7 @@ The eight-H100 allocation started at priority 4. The L-only import and H/L feedb
 | low | 1,500 | 3.9124203 |
 | low | 1,750 | 3.7710599 |
 | low | 2,000 | 3.7032322 |
+| iterative | 2,120 | 3.6316816 |
 
 **[Matched comparison](comparison.json)** · L-only 3.7032322, H/L 3.7025430. L-only minus H/L was +0.0006892 with paired 95% interval [-0.0008735, +0.0015836]. The difference is unresolved on this single-seed development panel. The matched suffix consumed 18.44 L-only and 24.21 H/L GPU-hours.
 
