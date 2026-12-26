@@ -37,3 +37,7 @@ H/L used **30.7% more** H100-hours after the common foundation. Costs include pe
 At nearly equal training cost, L-only at 2,000 achieved **3.703232** CE in 25.91 H100-hours. The nearest saved H/L result was **3.770903** at step 1,750 in 25.79 H100-hours, 0.44% less compute. L-only leads by about 0.06767 CE in that comparison. It includes 250 extra updates and is a checkpoint comparison with a small cost mismatch. The current evidence favors L-only for a fixed compute budget.
 
 The [decision script](../../experiments/hl-nex-pilot/milestone/decision.py) rebuilds cumulative costs from the separate training intervals. It uses the macro confidence interval to choose the next pilot action. The later serving-cost comparison needs fresh latency and accuracy measurements.
+
+## Recovery check at step 2,001
+
+The [one-update comparison](gradient.json) replayed 523,534 active targets in both layouts. The absolute training CE difference was 0.00001223. Aggregate relative L2 gradient error over 739 tensors was 0.383%, inside the proposed 3% tolerance. The global measurement is dominated by L. Pre-clip L norm changed from 0.482771 to 0.482789, H from 0.00005034 to 0.00004626 and the interface from 0.00009576 to 0.00011863. The latter two norm changes were approximately −8.1% and +23.9%. This passes the aggregate check but leaves scope for numerical divergence of the smaller pathways after rebatching. Both endpoint arms should use the same new layout. Follow the [separate memory replay](RUN.md) for the step-2,032 check.
