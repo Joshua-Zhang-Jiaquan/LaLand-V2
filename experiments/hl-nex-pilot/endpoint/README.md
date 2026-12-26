@@ -31,3 +31,7 @@ PYTHONPATH="../controls:$PYTHONPATH" python compare3815.py \
 [compare3815.py](compare3815.py) uses the same 32 development windows and pairs document, offset, mask and active target count. It recomputes macro CE and the 10,000-draw paired bootstrap. Timing joins the nonoverlapping recorded intervals, including replay updates 2,001–2,120 exactly once. Compare training costs at equal positions and compare the L-only endpoint with the nearest H/L checkpoint by realized GPU-hours. The latter has a discrete cost mismatch and cannot establish exact equal-compute superiority.
 
 A positive development lower bound would support further screening. Promotion requires independent confirmation across seeds and a cost decision. Report direct feedback, shuffled plan and archive interventions separately. The code here has no automatic training beyond the pilot.
+
+## Deployment check
+
+The first endpoint allocation exited while importing the comparison helpers before any optimizer update. A local rehearsal had the earlier controls directory on the Python path. The isolated launcher lacked that entry. The endpoint now bundles [compare.py](compare.py), byte-identical to the [original paired helper](../controls/compare.py). On the retry, the launcher imports the bundled module directly. Both imports and both pinned checkpoint preparations passed a rehearsal using only the production source, pilot root and offline wheel directory on the Python path. The endpoint CPU tests also passed in that environment.
