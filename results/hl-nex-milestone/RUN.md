@@ -4,13 +4,19 @@ Initial launch on December 26, 2026 at 05:55 UTC · [Design and decision rules](
 
 The eight-H100 allocation started at priority 4. The L-only import and H/L feedback evaluation finished. The L-only restart probe followed. Both original manifests and all 20 payload hashes passed verification. Qualification updates do not count toward the continuation.
 
-## Latest recorded event · 2026-12-26 06:32 UTC
+## Latest recorded event · 2026-12-26 07:20 UTC
 
 | Experiment | Phase | Logged continuation updates |
 |---|---|---:|
-| L-only control | low train | 0 / 750 |
+| L-only control | low train | 251 / 750 |
 | H/L recovery | Pending | 0 / 120 |
 | BF16 and FP8 | Pending | 0 and 0 of 24 each |
+
+[Per-update training metrics](continuation.csv). Probe and profile updates are excluded.
+
+| Arm | Step | Development CE |
+|---|---:|---:|
+| low | 1,500 | 3.9124203 |
 
 ## First result · H feedback at step 2,000
 
