@@ -1,15 +1,15 @@
 # Paired pilot to step 3,815
 
-2026-12-27 06:34 UTC
+2026-12-27 07:40 UTC
 
 [Decision at 2,000](DECISION.md) · [Recovery and FP8](RUN.md) · [Method](../../experiments/hl-nex-pilot/endpoint/README.md)
 
-The first endpoint allocation failed at import before training. The retry bundles the missing comparison helper. The H/L parent is the verified step-2,120 replay endpoint. The L-only parent is step 2,000. Both arms use eight H100s sequentially, 8 windows per GPU and two accumulation rounds. The step column includes the parent. Throughput and peak board estimates cover only the current continuation. The common target is 2,000,158,720 scheduled positions.
+The first endpoint allocation failed at import before training. The retry bundles the missing comparison helper. The H/L parent is the verified step-2,120 replay endpoint. L-only continued from 2,000, encountered a storage quota failure during the 2,500 save and uses its verified 2,250 checkpoint for the restart. The series excludes the interrupted attempt’s 249 unsaved updates. Both arms use eight H100s sequentially, 8 windows per GPU and two accumulation rounds. The step column includes the parent. Throughput and peak board estimates cover only the current continuation. The common target is 2,000,158,720 scheduled positions.
 
 | Arm | Phase | Step | Positions/s | Peak GiB |
 |---|---|---:|---:|---:|
 | iterative | complete | 3,815 | 29,552 | 71.06 |
-| low | Stopped | 2,499 | 43,804 | 68.82 |
+| low | Submitted | 2,250 | 43,761 | 68.82 |
 
 [Continuation updates](endpoint-updates.csv)
 
