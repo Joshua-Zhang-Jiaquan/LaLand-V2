@@ -39,3 +39,5 @@ The first endpoint allocation exited while importing the comparison helpers befo
 ## L-only restart and evaluation
 
 H/L finished all 3,815 updates with development CE **3.224376**. All checkpoint payloads passed checksum verification. [Disabling feedback at this endpoint](../../../results/hl-nex-milestone/gate3815.json) changed BF16 CE by −0.00000734 with a paired 95% interval of [−0.000122, +0.000088]. The interval includes zero. L-only encountered a storage failure while saving step 2,500. Use the [verified step-2,250 restart and split-log analysis](resume2250/README.md) for this run. The original uninterrupted analysis above applies to jobs with a single L-only continuation log.
+
+A second storage failure interrupted the step-3,815 L-only save. The [final restart from 3,750](resume3750/README.md) adds node-local checkpoint writing, shared space reservation and analysis across all three L-only intervals. Use this version for the paired endpoint.
