@@ -35,3 +35,7 @@ A positive development lower bound would support further screening. Promotion re
 ## Deployment check
 
 The first endpoint allocation exited while importing the comparison helpers before any optimizer update. A local rehearsal had the earlier controls directory on the Python path. The isolated launcher lacked that entry. The endpoint now bundles [compare.py](compare.py), byte-identical to the [original paired helper](../controls/compare.py). On the retry, the launcher imports the bundled module directly. Both imports and both pinned checkpoint preparations passed a rehearsal using only the production source, pilot root and offline wheel directory on the Python path. The endpoint CPU tests also passed in that environment.
+
+## L-only restart and evaluation
+
+H/L finished all 3,815 updates with development CE **3.224376**. All checkpoint payloads passed checksum verification. [Disabling feedback at this endpoint](../../../results/hl-nex-milestone/gate3815.json) changed BF16 CE by −0.00000734 with a paired 95% interval of [−0.000122, +0.000088]. The interval includes zero. L-only encountered a storage failure while saving step 2,500. Use the [verified step-2,250 restart and split-log analysis](resume2250/README.md) for this run. The original uninterrupted analysis above applies to jobs with a single L-only continuation log.
