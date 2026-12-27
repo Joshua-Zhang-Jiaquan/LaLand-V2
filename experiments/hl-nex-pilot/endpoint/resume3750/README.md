@@ -21,3 +21,22 @@ python "$WORK/compare3815.py" "$PILOT_ROOT" "$EARLIER_CONTROL" "$MILESTONE" "$HL
 ```
 
 The tests cover rejected restart digests, gap detection, matched cost totals, preservation of reserved storage and withholding publication after a failed checksum.
+
+## Audit both endpoints
+
+[Final results](../../../../results/hl-nex-milestone/FINAL.md) use the exact job directory names below. The earlier control argument is the directory containing its low subdirectory. Copy the comparison helpers as above and run from the same private environment with the frozen pilot source. The ledger is opened read-only. The audit requires the two final native checkpoints and training logs from all legs.
+
+```bash
+python "$WORK/compare3815.py" "$PILOT_ROOT" "$EARLIER_CONTROL" "$MILESTONE" \
+    "$MILESTONE/h02" "$MILESTONE/b03" > paired3815.json
+OMP_NUM_THREADS=4 python "$WORK/audit.py" "$PILOT_ROOT" "$EARLIER_CONTROL" \
+    "$MILESTONE" paired3815.json > audit3815.json
+```
+
+[audit.py](audit.py) expects H/L logs in r01 and h02 and L-only logs in l01, b01, b02 and b03. It checks both final manifests, ten files each, rank identity, cursor, position and scheduler state, RNG tensor metadata and the eight complete DDP optimizer replicas per arm. It checks AdamW groups, moment shapes, ages and finite values. This CPU audit does not replay CUDA RNGs. It also checks the ledger and duplicated updates, reconstructs training costs and selects the lowest observed H/L CE under the L-only budget. The budget tests include an overrun that would win under nearest-neighbor matching.
+
+The [chart](plot_budget.py) can be regenerated from the repository root with Python and Matplotlib 3.9.2. It uses just the published aggregate comparison.
+
+```bash
+python experiments/hl-nex-pilot/endpoint/resume3750/plot_budget.py results/hl-nex-milestone
+```

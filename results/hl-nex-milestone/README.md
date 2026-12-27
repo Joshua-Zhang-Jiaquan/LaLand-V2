@@ -1,5 +1,7 @@
 # LaLand-V2 H/L pilot review and next milestone
 
+**[Milestone completed December 27, 2026](FINAL.md)** · Both arms reached step 3,815. Keep L-only as the baseline and hold scaling. The review and decision rules below preserve the pre-run assessment.
+
 December 26, 2026 UTC · [Paired endpoint progress](ENDPOINT.md) · [Step 2,000 decision](DECISION.md) · [Follow the milestone execution](RUN.md) · [Feedback diagnostics](FEEDBACK.md) · [Design and evaluation protocol](../../HL.md) · [Pilot implementation](../../experiments/hl-nex-pilot/README.md)
 
 **Original recommendation from the pre-run review**

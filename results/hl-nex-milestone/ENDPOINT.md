@@ -1,5 +1,7 @@
 # Paired pilot to step 3,815
 
+[Final pilot decision and cost comparison](FINAL.md) · [Verified checkpoints](audit3815.json)
+
 2026-12-27 15:56 UTC
 
 [Decision at 2,000](DECISION.md) · [Recovery and FP8](RUN.md) · [Method](../../experiments/hl-nex-pilot/endpoint/README.md)

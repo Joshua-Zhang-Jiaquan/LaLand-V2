@@ -1,5 +1,7 @@
 # How much of H reaches L?
 
+[Final training comparison and decision](FINAL.md) · [Matched endpoint data](paired3815.json)
+
 December 27, 2026 · [Paired endpoint](ENDPOINT.md) · [Evaluation method](../../experiments/hl-nex-pilot/milestone/README.md#how-much-feedback-enters-l)
 
 **Feedback fell from 0.10756% of L's midpoint RMS at step 1,250 to 0.000397% at 3,815, a 99.63% reduction.** The gate crossed zero between the sampled checkpoints. The projection had substantial amplitude before gating. The learned multiplier suppressed nearly all of it. The implementation checked the addition of the projected guide to L on every scored batch.

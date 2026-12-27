@@ -1,5 +1,7 @@
 # Step 2,000 decision · Finish the paired pilot, hold scaling
 
+[Final pilot decision and cost comparison](FINAL.md) · [Verified checkpoints](audit3815.json)
+
 December 26, 2026 · [Matched results](comparison.json) · [Training costs](decision.json) · [Feedback diagnostics](FEEDBACK.md) · [Run log](RUN.md)
 
 The prespecified macro development CE difference was **+0.000689** with a paired 95% interval of **[−0.000874, +0.001584]**. Positive values favor H/L. The interval includes zero. Under the [milestone rule](README.md), this calls for both pilot arms to reach 3,815 if recovery qualifies. Neither scaling nor a claim of superiority is justified.

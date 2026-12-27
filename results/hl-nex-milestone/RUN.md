@@ -1,5 +1,7 @@
 # Step 2,000 experiment log
 
+[Final pilot decision and cost comparison](FINAL.md) · [Verified checkpoints](audit3815.json)
+
 Initial launch on December 26, 2026 at 05:55 UTC · [Design and decision rules](README.md) · [Launch and verification](../../experiments/hl-nex-pilot/milestone/README.md)
 
 The eight-H100 allocation started at priority 4. The L-only import and H/L feedback evaluation finished. The L-only restart probe followed. Both original manifests and all 20 payload hashes passed verification. Qualification updates do not count toward the continuation.

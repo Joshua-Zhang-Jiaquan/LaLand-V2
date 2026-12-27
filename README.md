@@ -1,8 +1,8 @@
 # LaLand-V2
 
-[**Paired pilot to step 3,815**](results/hl-nex-milestone/ENDPOINT.md) · [Matched training costs](results/hl-nex-milestone/DECISION.md) · [Feedback diagnostics](results/hl-nex-milestone/FEEDBACK.md) · [FP8 and recovery](results/hl-nex-milestone/RUN.md)
+[**Final Nex-N3 pilot decision**](results/hl-nex-milestone/FINAL.md) · [Paired training log](results/hl-nex-milestone/ENDPOINT.md) · [Step 2,000 decision](results/hl-nex-milestone/DECISION.md) · [Feedback diagnostics](results/hl-nex-milestone/FEEDBACK.md) · [FP8 and recovery](results/hl-nex-milestone/RUN.md)
 
-The Nex-N3 H/L pilot recovered through step 2,120. At matched step 2,000, H/L scored 3.702543 and L-only 3.703232 macro development CE. The paired interval included zero and H/L used 30.7% more training GPU-hours from the common foundation. Scaling is on hold. [Pilot review](results/hl-nex-milestone/README.md) · [Earlier checkpoint sweep](results/hl-nex-checkpoint-eval/README.md)
+Both BF16 arms finished 3,815 updates and 2.00B input positions. L-only scored 3.224090 macro development CE and iterative H/L scored 3.224376. The paired 95% interval for their difference includes zero. H/L used 42.0% more training H100-hours after step 954. Keep L-only as the baseline and hold scaling. [Pilot review](results/hl-nex-milestone/README.md) · [Earlier checkpoint sweep](results/hl-nex-checkpoint-eval/README.md)
 
 [**Nex-N3 pilot results on 8 H100s**](results/hl-nex-pilot/README.md) include the training curves, per-step metrics, memory benchmarks and checkpoint recovery history. See the [recovery and H-gradient audit](results/hl-nex-pilot/REVIEW.md) and [exact pilot trainer](experiments/hl-nex-pilot/README.md). [Read the response on H collapse and scaling](results/hl-nex-pilot/RESPONSE.md) or [follow the control experiments](results/hl-nex-controls/README.md).
 
