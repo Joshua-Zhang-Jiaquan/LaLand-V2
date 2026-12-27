@@ -1,0 +1,211 @@
+{
+  "source": "477faa9f3af5e1aae411ec361816391988675d10e7b2f305be01946329958a7b",
+  "foundation": 954,
+  "fork": 1250,
+  "end": 1378,
+  "horizon": 3815,
+  "new_4k_positions_per_arm": 155189248,
+  "new_16k_positions_per_arm": 67108864,
+  "linked_positions_per_arm": 16777216,
+  "linked_window_demand": {
+    "span": 410,
+    "related": 256,
+    "math": 205,
+    "update": 153
+  },
+  "total_new_positions": 889192448,
+  "arms": [
+    {
+      "variant": "low",
+      "history": false,
+      "warm": {
+        "options": [
+          "--size",
+          "pilot",
+          "--variant",
+          "low",
+          "--no-history",
+          "--horizon",
+          "3815",
+          "--steps",
+          "1250",
+          "--seed",
+          "42",
+          "--context",
+          "4096",
+          "--micro",
+          "8",
+          "--ce-chunk",
+          "512"
+        ],
+        "accumulation": 2
+      },
+      "extension": {
+        "options": [
+          "--size",
+          "pilot",
+          "--variant",
+          "low",
+          "--no-history",
+          "--horizon",
+          "3815",
+          "--steps",
+          "1378",
+          "--seed",
+          "42",
+          "--context",
+          "16384",
+          "--micro",
+          "1",
+          "--ce-chunk",
+          "512"
+        ],
+        "accumulation": 4
+      }
+    },
+    {
+      "variant": "slow",
+      "history": false,
+      "warm": {
+        "options": [
+          "--size",
+          "pilot",
+          "--variant",
+          "slow",
+          "--no-history",
+          "--horizon",
+          "3815",
+          "--steps",
+          "1250",
+          "--seed",
+          "42",
+          "--context",
+          "4096",
+          "--micro",
+          "8",
+          "--ce-chunk",
+          "512"
+        ],
+        "accumulation": 2
+      },
+      "extension": {
+        "options": [
+          "--size",
+          "pilot",
+          "--variant",
+          "slow",
+          "--no-history",
+          "--horizon",
+          "3815",
+          "--steps",
+          "1378",
+          "--seed",
+          "42",
+          "--context",
+          "16384",
+          "--micro",
+          "1",
+          "--ce-chunk",
+          "512"
+        ],
+        "accumulation": 4
+      }
+    },
+    {
+      "variant": "slow",
+      "history": true,
+      "warm": {
+        "options": [
+          "--size",
+          "pilot",
+          "--variant",
+          "slow",
+          "--history",
+          "--horizon",
+          "3815",
+          "--steps",
+          "1250",
+          "--seed",
+          "42",
+          "--context",
+          "4096",
+          "--micro",
+          "8",
+          "--ce-chunk",
+          "512"
+        ],
+        "accumulation": 2
+      },
+      "extension": {
+        "options": [
+          "--size",
+          "pilot",
+          "--variant",
+          "slow",
+          "--history",
+          "--horizon",
+          "3815",
+          "--steps",
+          "1378",
+          "--seed",
+          "42",
+          "--context",
+          "16384",
+          "--micro",
+          "1",
+          "--ce-chunk",
+          "512"
+        ],
+        "accumulation": 4
+      }
+    },
+    {
+      "variant": "iterative",
+      "history": true,
+      "warm": {
+        "options": [
+          "--size",
+          "pilot",
+          "--variant",
+          "iterative",
+          "--history",
+          "--horizon",
+          "3815",
+          "--steps",
+          "1250",
+          "--seed",
+          "42",
+          "--context",
+          "4096",
+          "--micro",
+          "8",
+          "--ce-chunk",
+          "512"
+        ],
+        "accumulation": 2
+      },
+      "extension": {
+        "options": [
+          "--size",
+          "pilot",
+          "--variant",
+          "iterative",
+          "--history",
+          "--horizon",
+          "3815",
+          "--steps",
+          "1378",
+          "--seed",
+          "42",
+          "--context",
+          "16384",
+          "--micro",
+          "1",
+          "--ce-chunk",
+          "512"
+        ],
+        "accumulation": 4
+      }
+    }
+  ]
+}

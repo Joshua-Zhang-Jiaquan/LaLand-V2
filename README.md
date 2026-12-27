@@ -1,5 +1,7 @@
 # LaLand-V2
 
+[**Language modeling and 16K diagnostics**](results/hl-nex-context/README.md) · [Next experiment plan](results/hl-nex-context/PLAN.md). Both frozen models ran at 16K. One QA document drove most of the observed loss reduction. H/L retrieved none of the requested pages in the small bilingual check.
+
 [**Final Nex-N3 pilot decision**](results/hl-nex-milestone/FINAL.md) · [Paired training log](results/hl-nex-milestone/ENDPOINT.md) · [Step 2,000 decision](results/hl-nex-milestone/DECISION.md) · [Feedback diagnostics](results/hl-nex-milestone/FEEDBACK.md) · [FP8 and recovery](results/hl-nex-milestone/RUN.md)
 
 Both BF16 arms finished 3,815 updates and 2.00B input positions. L-only scored 3.224090 macro development CE and iterative H/L scored 3.224376. The paired 95% interval for their difference includes zero. H/L used 42.0% more training H100-hours after step 954. Keep L-only as the baseline and hold scaling. [Pilot review](results/hl-nex-milestone/README.md) · [Earlier checkpoint sweep](results/hl-nex-checkpoint-eval/README.md)
