@@ -1,6 +1,6 @@
 # Paired pilot to step 3,815
 
-2026-12-27 13:08 UTC
+2026-12-27 13:58 UTC
 
 [Decision at 2,000](DECISION.md) · [Recovery and FP8](RUN.md) · [Method](../../experiments/hl-nex-pilot/endpoint/README.md)
 
@@ -9,7 +9,7 @@ The first endpoint allocation failed at import before training. The retry bundle
 | Arm | Phase | Step | Positions/s | Peak GiB |
 |---|---|---:|---:|---:|
 | iterative | complete | 3,815 | 29,552 | 71.06 |
-| low | low train | 3,512 | 43,613 | 68.83 |
+| low | low train | 3,758 | 43,607 | 68.85 |
 
 [Continuation updates](endpoint-updates.csv)
 
@@ -21,7 +21,7 @@ The first endpoint allocation failed at import before training. The retry bundle
 | 3,000 | 3.4042671 | 3.4027662 | -0.0015009 |
 | 3,250 | 3.3429958 | 3.3430255 | 0.0000297 |
 | 3,500 | 3.3055008 | 3.3050702 | -0.0004306 |
-| 3,750 | 3.2345146 | — | — |
+| 3,750 | 3.2345146 | 3.2343065 | -0.0002081 |
 | 3,815 | 3.2243763 | — | — |
 
 [L-only layout check](low-layout.json) · Relative gradient error 0.369%.
