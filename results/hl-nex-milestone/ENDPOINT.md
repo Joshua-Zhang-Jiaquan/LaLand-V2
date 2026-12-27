@@ -1,6 +1,6 @@
 # Paired pilot to step 3,815
 
-2026-12-27 15:54 UTC
+2026-12-27 15:56 UTC
 
 [Decision at 2,000](DECISION.md) · [Recovery and FP8](RUN.md) · [Method](../../experiments/hl-nex-pilot/endpoint/README.md)
 
@@ -25,3 +25,5 @@ The first endpoint allocation failed at import before training. The retry bundle
 | 3,815 | 3.2243763 | 3.2240901 | -0.0002862 |
 
 [L-only layout check](low-layout.json) · Relative gradient error 0.369%.
+
+**[Final paired comparison](paired3815.json)** · L-only minus H/L CE was -0.0002862 with 95% interval [-0.0007310, +0.0001735]. Across the continuation since step 954, H/L consumed 1.420× L-only GPU-hours. This is a single-seed development result.
