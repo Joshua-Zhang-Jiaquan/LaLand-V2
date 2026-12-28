@@ -1,6 +1,6 @@
 # LaLand-V2
 
-[**Round 2 submitted on eight H100s**](results/hl-nex-context/ROUND2.md) · Expanded development evaluation and matched 4K training.
+[**Round 2 on eight H100s**](results/hl-nex-context/ROUND2.md) · The 256-document evaluation is complete. Both models gained slightly from 16K context. Neither recovered a complete four-token answer. Matched 4K training is underway.
 
 [**Language modeling and 16K diagnostics**](results/hl-nex-context/README.md) · [Next experiment plan](results/hl-nex-context/PLAN.md). Both frozen models ran at 16K. One QA document drove most of the observed loss reduction. H/L retrieved none of the requested pages in the small bilingual check.
 
