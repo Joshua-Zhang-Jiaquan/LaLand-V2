@@ -2,9 +2,9 @@
 
 December 28, 2026 UTC · [Experiment plan](PLAN.md) · [Code and reproducibility](../../experiments/hl-nex-pilot/round2/README.md) · [Earlier 16K results](README.md)
 
-## 15:13 UTC update
+## 15:50 UTC update
 
-**C finished with lower validation CE in every domain, using 24.5% more H100-hours than A.** Both arms completed the same 296 updates from step 954 and passed checkpoint verification. The [step-955 migration check](gradient955.json) measured 1.27% relative gradient error. The eight-H100 job is now profiling B, the direct planner with archive reads disabled. Its last reported profile step was 1,000 (46 of 120 updates). Profiling is excluded from training progress.
+**C finished with lower validation CE in every domain, using 24.5% more H100-hours than A.** Both arms completed the same 296 updates from step 954 and passed checkpoint verification. The [step-955 migration check](gradient955.json) measured 1.27% relative gradient error. The eight-H100 job is now profiling B, the direct planner with archive reads disabled. Its last reported profile step was 1,050 (96 of 120 updates), with 39.21 GiB peak estimated board use. Profiling is excluded from training progress.
 
 | Arm | Counted updates | CE at 1,000 | CE at 1,250 | Training H100-hours | Peak estimated board use |
 |---|---:|---:|---:|---:|---:|
@@ -12,6 +12,8 @@ December 28, 2026 UTC · [Experiment plan](PLAN.md) · [Code and reproducibility
 | [C · Direct with archive](round2-C.json) | 296/296 | 4.314562 | 4.066773 | 25.85 | 39.27 GiB |
 | B · Direct without archive | 0/296 | — | — | — | — |
 | D · Iterative with archive | 0/296 | — | — | — | — |
+
+The [step-1,000 profile validation](profile1000.json) gave 4.314506 CE for A, 4.314640 for B and 4.314562 for C. The 0.000078 difference between B and C is too small to draw a conclusion about the archive. B still needs to complete its separate 296-update training run for the step-1,250 comparison.
 
 ### Matched 4K development loss at step 1,250
 
