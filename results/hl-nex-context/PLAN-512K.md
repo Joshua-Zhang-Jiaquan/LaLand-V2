@@ -39,3 +39,11 @@ These are planning budgets. Only 16K is the next training stage. At 16K use 4,09
 - For every proposed cap above 64K, run the frozen trainer's formal 128K gate against the original 4K reference on the parent. Require at least 14/20 page hits, at least two net exact recoveries and language CE within 2% in **each** language. Preserve the 64K fallback store and its full position budget. Each linked task must reach 90% coverage in every applicable store. Recompute the horizon before each transition.
 - At 524,288 repeat the language thresholds, and require the same rates on independent queries strictly beyond 262,144 tokens with at least 20 such trials per language. Measure throughput, peak memory and serving cost at equal lengths. The repository's separate 512K-to-1M promotion requires a 1M capacity check. A 1M extension is outside this plan.
 - Lock one candidate on development before confirmation across seeds 42, 43 and 44. Require the locked quality and compute criteria before 10B. Any Qwen comparison must follow the separate accuracy, latency and serving-cost protocol.
+
+## Implementation and evidence on December 28
+
+[Evaluation code and reproduction](../../experiments/hl-nex-pilot/long_context/README.md) · [CPU stream checks](stream-smoke.json)
+
+Both cache settings completed 524,288 positions on a tiny untrained CPU model. The native cache retained 0 of 5 far targets. The expanded cache retained 5 of 5. These counts describe eligibility for a read. Trained-model page selection and answer quality are pending.
+
+Seven CPU tests passed. Preflight of the real bilingual development panel verified four paired constructed streams, 40 queries and 20 far queries spanning 288,485 to 498,149 tokens. A duplicate at a splice was caught and the generator now rejects colliding candidates before accepting an insertion. A local submission guard waits for all four matched checkpoints and available quota before requesting one eight-H100 allocation. This is not a scheduler receipt.
