@@ -1,5 +1,7 @@
 # LaLand-V2
 
+[**H/L 200M masked-block training**](experiments/hl-block200/README.md) · [16K attention screen and gated 10B curriculum](results/hl-block200/README.md)
+
 [**Next stage · 524,288-token context**](results/hl-nex-context/PLAN-512K.md) · Development diagnostics, linked training and promotion rules.
 
 [**Round 2 on eight H100s**](results/hl-nex-context/ROUND2.md) · The 256-document evaluation is complete. Both models gained slightly from 16K context. Neither recovered a complete four-token answer. Matched 4K training is underway.

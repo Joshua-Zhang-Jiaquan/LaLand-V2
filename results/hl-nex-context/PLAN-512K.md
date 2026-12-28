@@ -1,5 +1,7 @@
 # LaLand-V2 · Make distant evidence useful at 524,288 tokens
 
+**December 28 update.** The [200M block pilot](../../experiments/hl-block200/README.md) supersedes the proposed next Muir training run. It has a separate two-arm screen and staged 10B position budget. The standalone 524K diagnostic remains held. The previous evidence and formal release criteria below remain on record.
+
 December 28, 2026 · [4K training](ROUND2.md) · [16K design](PLAN.md) · [Evaluation protocol](../../HL.md#evaluation-and-context-promotion)
 
 **Target.** Answer questions using evidence more than 262,144 tokens back in a 524,288-token stream. Report the exact prompt length, evidence distance, uninterrupted state length, page retrieval, answer quality and cost separately. Passing a memory allocation or streaming test alone cannot establish useful context.
