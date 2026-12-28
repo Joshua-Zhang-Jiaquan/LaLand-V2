@@ -1,5 +1,7 @@
 # Gated sparse attention for block diffusion
 
+[**Eight-bit prototype and synthetic error measurements**](PRECISION.md) · [Low-precision code](low_precision.py)
+
 **Research question.** Can a model learn which old information to forget, yet recover precise token values for a few selected pages using one routing decision per denoising block?
 
 [Experiment design and V2 handoff](EXPERIMENTS.md) · [Reference implementation](reference.py) · [Tests](test_reference.py) · [Planned arms](arms.csv)
