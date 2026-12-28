@@ -1,0 +1,11 @@
+arm,objective,prefix_memory,exact_history,router,comparison
+A,block_diffusion,dense,all,none,dense_quality_reference
+B,block_diffusion,additive,none,none,linear_reference
+C,block_diffusion,diagonal_decay,none,none,C_vs_B_forgetting
+D,block_diffusion,muir,none,none,D_vs_C_erase_and_gate_family
+E,block_diffusion,additive,recent1_plus2,reconstruction,E_vs_B_routed_detail
+F,block_diffusion,diagonal_decay,recent3,none,F_vs_C_fixed_detail
+G,block_diffusion,diagonal_decay,recent1_plus2,reconstruction,G_vs_E_gated_correction
+H,block_diffusion,diagonal_decay,recent1_plus2,paired_loss,H_vs_G_supervision_and_H_vs_F_recency
+I,block_diffusion,additive_plus_muir_residual,recent1_plus2,reconstruction,I_vs_E_residual
+J,autoregressive,causal_dense,all,none,common_tasks_reference
