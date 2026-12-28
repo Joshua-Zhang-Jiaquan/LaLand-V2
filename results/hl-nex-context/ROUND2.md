@@ -1,5 +1,7 @@
 # LaLand-V2 round 2 · eight-H100 submission
 
+[**Next stage · 524,288-token context**](PLAN-512K.md) · Development diagnostics, linked training and promotion rules.
+
 December 28, 2026 UTC · [Experiment plan](PLAN.md) · [Code and reproducibility](../../experiments/hl-nex-pilot/round2/README.md) · [Earlier 16K results](README.md)
 
 ## 15:50 UTC update

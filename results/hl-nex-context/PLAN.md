@@ -1,5 +1,7 @@
 # Next round · Can H use distant evidence at a competitive cost?
 
+[**Next stage · 524,288-token context**](PLAN-512K.md) · Development diagnostics, linked training and promotion rules.
+
 [Current evidence](README.md) · [Pilot decision](../hl-nex-milestone/FINAL.md) · [Proposed configuration](round.json) · [Budget check](../../experiments/hl-nex-pilot/context/round.py)
 
 **[First stage submitted on December 28](ROUND2.md).** Keep the existing BF16 L-only model as the reference. The next investment should be a small development experiment that explicitly rewards use of earlier evidence. Hold the production run, model enlargement and the 10B extension. The submitted job covers frozen evaluation and 4K training. The 16K extension is pending.
