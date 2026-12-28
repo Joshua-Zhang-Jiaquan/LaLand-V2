@@ -2,18 +2,30 @@
 
 December 28, 2026 UTC · [Experiment plan](PLAN.md) · [Code and reproducibility](../../experiments/hl-nex-pilot/round2/README.md) · [Earlier 16K results](README.md)
 
-## 14:07 UTC update
+## 15:13 UTC update
 
-The eight-H100 allocation started at 05:32 UTC. The expanded evaluation, [step-955 migration check](gradient955.json) and both A and C restart and 120-update profiles passed. Relative gradient error was 1.27%. The 4K training runs are in progress.
+**C finished with lower validation CE in every domain, using 24.5% more H100-hours than A.** Both arms completed the same 296 updates from step 954 and passed checkpoint verification. The [step-955 migration check](gradient955.json) measured 1.27% relative gradient error. The eight-H100 job is now profiling B, the direct planner with archive reads disabled. Its last reported profile step was 1,000 (46 of 120 updates). Profiling is excluded from training progress.
 
-| Arm | Counted updates since 954 | Latest step | Development CE at 1,000 | Development CE at 1,250 | Peak estimated board use |
+| Arm | Counted updates | CE at 1,000 | CE at 1,250 | Training H100-hours | Peak estimated board use |
 |---|---:|---:|---:|---:|---:|
-| A · L-only | 296/296 | 1,250 | 4.314506 | 4.069244 | 35.18 GiB |
-| C · Direct with archive | 265/296 | 1,219 | 4.314562 | Pending | 39.27 GiB |
-| B · Direct without archive | 0/296 | Pending | — | — | — |
-| D · Iterative with archive | 0/296 | Pending | — | — | — |
+| [A · L-only](round2-A.json) | 296/296 | 4.314506 | 4.069244 | 20.76 | 35.18 GiB |
+| [C · Direct with archive](round2-C.json) | 296/296 | 4.314562 | 4.066773 | 25.85 | 39.27 GiB |
+| B · Direct without archive | 0/296 | — | — | — | — |
+| D · Iterative with archive | 0/296 | — | — | — | — |
 
-[A's checkpoint](round2-A.json) passed training verification. The [training logs](round2-updates.csv) match on source counts, active target totals, positions, padding and L learning rate over all 265 shared updates. C's 30-update training CE fell from 4.42178 to 4.17993. Use matched validation results to judge the arms.
+### Matched 4K development loss at step 1,250
+
+| Domain | A | C | A minus C |
+|---|---:|---:|---:|
+| English | 4.716280 | 4.713746 | +0.002534 |
+| Chinese | 5.459981 | 5.458545 | +0.001436 |
+| Math | 3.515094 | 3.511679 | +0.003415 |
+| QA | 2.585622 | 2.583124 | +0.002498 |
+| **Macro** | **4.069244** | **4.066773** | **+0.002471** |
+
+The [592 training rows](round2-updates.csv) match across arms on source counts, active targets, padding, step, positions and L learning rate. Each arm covered 155,189,248 new input positions and 154,970,536 active targets. The cost sums update wall time on eight GPUs, including saves and validation. It excludes the foundation, startup and qualification.
+
+C's 0.061% relative loss reduction is a single-seed point estimate. The routine 4K validation log has no paired document interval. A comparison with B is needed to isolate archive contributions. Equal-budget quality and long-context recall for these new arms remain open.
 
 ## Frozen pilot on the expanded development panel
 
