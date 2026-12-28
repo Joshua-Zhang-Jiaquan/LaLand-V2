@@ -1,5 +1,7 @@
 # LaLand-V2
 
+[**Round 2 submitted on eight H100s**](results/hl-nex-context/ROUND2.md) · Expanded development evaluation and matched 4K training.
+
 [**Language modeling and 16K diagnostics**](results/hl-nex-context/README.md) · [Next experiment plan](results/hl-nex-context/PLAN.md). Both frozen models ran at 16K. One QA document drove most of the observed loss reduction. H/L retrieved none of the requested pages in the small bilingual check.
 
 [**Final Nex-N3 pilot decision**](results/hl-nex-milestone/FINAL.md) · [Paired training log](results/hl-nex-milestone/ENDPOINT.md) · [Step 2,000 decision](results/hl-nex-milestone/DECISION.md) · [Feedback diagnostics](results/hl-nex-milestone/FEEDBACK.md) · [FP8 and recovery](results/hl-nex-milestone/RUN.md)

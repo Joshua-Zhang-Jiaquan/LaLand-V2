@@ -1,6 +1,6 @@
 # LaLand-V2 · Language modeling and long-context behavior
 
-December 27, 2026 UTC · [Next round](PLAN.md) · [Evaluation code](../../experiments/hl-nex-pilot/context/README.md) · [Step-3,815 pilot](../hl-nex-milestone/FINAL.md)
+December 27, 2026 UTC · [Round 2 submission](ROUND2.md) · [Next round](PLAN.md) · [Evaluation code](../../experiments/hl-nex-pilot/context/README.md) · [Step-3,815 pilot](../hl-nex-milestone/FINAL.md)
 
 **Keep L-only as the baseline.** Both frozen models processed 16K consecutive tokens with finite recurrent state. Average prediction loss improved slightly with longer history, largely on one QA document. The H/L archive retrieved zero of the requested pages in a small bilingual diagnostic. These results give no basis to scale iterative H/L or claim reliable 16K recall.
 
@@ -50,4 +50,4 @@ The one correct first token for L-only at 16K also occurred once after evidence 
 
 ## Decision
 
-[The proposed four-arm round](PLAN.md) starts by expanding independent bilingual development coverage, then tests direct planning with and without the archive against L-only and iterative H/L. It specifies 889,192,448 new training positions across all arms, subject to data, memory, checkpoint and budget checks. No new training was submitted. Confirmation and test remain sealed.
+[The proposed four-arm round](PLAN.md) starts by expanding independent bilingual development coverage, then tests direct planning with and without the archive against L-only and iterative H/L. It specifies 889,192,448 new training positions across all arms, subject to data, memory, checkpoint and budget checks. The [December 28 submission](ROUND2.md) covers the expanded evaluation and 4K phase. Confirmation and test remain sealed.
