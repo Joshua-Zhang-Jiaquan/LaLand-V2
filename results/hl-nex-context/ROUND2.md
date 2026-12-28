@@ -4,32 +4,32 @@
 
 December 28, 2026 UTC · [Experiment plan](PLAN.md) · [Code and reproducibility](../../experiments/hl-nex-pilot/round2/README.md) · [Earlier 16K results](README.md)
 
-## 16:20 UTC update
+## 23:05 UTC update
 
-**C finished with lower validation CE in every domain, using 24.5% more H100-hours than A.** Both arms completed the same 296 updates from step 954 and passed checkpoint verification. The [step-955 migration check](gradient955.json) measured 1.27% relative gradient error. B passed its 120-step profile at 37.63 GiB peak reserved and 39.21 GiB peak estimated board memory. Counted training reached step 972. D follows B. Profiling is excluded from training progress.
+**B and C are effectively tied on 4K development loss.** B, the direct planner without archive reads, has the lowest completed CE by 0.000049 over C. B is slightly better on English, Chinese and QA. C is slightly better on math. Neither model has demonstrated an advantage in distant recall yet.
+
+A, B and C finished 296 matched updates each and passed checkpoint verification. D passed its restore probe and 120-step profile and reached step 1,121. Its last saved training checkpoint is step 1,000. D's partial cost excludes qualification, as do the completed costs. The [step-955 migration check](gradient955.json) measured 1.27% relative gradient error.
 
 | Arm | Counted updates | CE at 1,000 | CE at 1,250 | Training H100-hours | Peak estimated board use |
 |---|---:|---:|---:|---:|---:|
 | [A · L-only](round2-A.json) | 296/296 | 4.314506 | 4.069244 | 20.76 | 35.18 GiB |
+| [B · Direct without archive](round2-B.json) | 296/296 | 4.314640 | 4.066725 | 26.08 | 39.23 GiB |
 | [C · Direct with archive](round2-C.json) | 296/296 | 4.314562 | 4.066773 | 25.85 | 39.27 GiB |
-| B · Direct without archive | 18/296 | — | — | — | — |
-| D · Iterative with archive | 0/296 | — | — | — | — |
-
-The [step-1,000 profile validation](profile1000.json) gave 4.314506 CE for A, 4.314640 for B and 4.314562 for C. The 0.000078 difference between B and C is too small to draw a conclusion about the archive. B still needs to complete its separate 296-update training run for the step-1,250 comparison.
+| D · Iterative with archive | 167/296 | 4.314665 | — | 15.45 | 39.31 GiB |
 
 ### Matched 4K development loss at step 1,250
 
-| Domain | A | C | A minus C |
-|---|---:|---:|---:|
-| English | 4.716280 | 4.713746 | +0.002534 |
-| Chinese | 5.459981 | 5.458545 | +0.001436 |
-| Math | 3.515094 | 3.511679 | +0.003415 |
-| QA | 2.585622 | 2.583124 | +0.002498 |
-| **Macro** | **4.069244** | **4.066773** | **+0.002471** |
+| Domain | A | B | C | B minus C |
+|---|---:|---:|---:|---:|
+| English | 4.716280 | 4.713322 | 4.713746 | -0.000424 |
+| Chinese | 5.459981 | 5.458080 | 5.458545 | -0.000465 |
+| Math | 3.515094 | 3.512619 | 3.511679 | +0.000940 |
+| QA | 2.585622 | 2.582878 | 2.583124 | -0.000246 |
+| Macro | 4.069244 | 4.066725 | 4.066773 | -0.000049 |
 
-The [592 training rows](round2-updates.csv) match across arms on source counts, active targets, padding, step, positions and L learning rate. Each arm covered 155,189,248 new input positions and 154,970,536 active targets. The cost sums update wall time on eight GPUs, including saves and validation. It excludes the foundation, startup and qualification.
+The [1,055 training rows](round2-updates.csv) match A on source counts, active targets, padding, step, positions and L learning rate through each arm's reported step. Each completed arm covered 155,189,248 new input positions and 154,970,536 active targets. Cost includes validation and saves, excluding the foundation, startup, probes and profiles.
 
-C's 0.061% relative loss reduction is a single-seed point estimate. The routine 4K validation log has no paired document interval. A comparison with B is needed to isolate archive contributions. Equal-budget quality and long-context recall for these new arms remain open.
+B improved on A by 0.062% with 25.6% more H100-hours. C improved by 0.061% with 24.5% more H100-hours. These are single-seed point estimates with no paired document intervals. The 4K results alone do not establish an archive benefit. The 524,288-position evaluation is waiting for D and quota checks. It has no scheduler receipt yet.
 
 ## Frozen pilot on the expanded development panel
 
@@ -60,4 +60,4 @@ H/L selected the requested page on 2/40 trials at 4K and 1/40 at 16K. Neither mo
 2. Qualify the common 4K execution path, starting with L-only (A) and the direct planner with archive (C). Failures stop the job for review.
 3. Run A, C, direct planning without archive (B) and iterative H/L (D) in sequence. Each arm trains from step 954 to 1,250 at 524,288 positions per update. The combined 4K training budget is 620,756,992 positions, excluding qualification and evaluation.
 
-**The 16K store passed the [extension audit](audit16-AC.json) for A and C.** B and D, review of the frozen distance diagnostics and GPU qualification are pending. See the [supervision analysis](PLAN-512K.md#16k-training-readiness-and-a-supervision-risk) before interpreting a null result. Confirmation and test remain sealed.
+**The 16K store passed the [extension audit](audit16-AC.json) for A and C and the [same checks for B](audit16-B.json).** D, review of the frozen distance diagnostics and GPU qualification are pending. See the [supervision analysis](PLAN-512K.md#16k-training-readiness-and-a-supervision-risk) before interpreting a null result. Confirmation and test remain sealed.
