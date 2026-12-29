@@ -32,3 +32,7 @@ The [23-screen update](../../../experiments/icml2027/retention_review/README.md#
 ## Streamed vocabulary conversions
 
 The [CPU conversion study](../../../experiments/icml2027/stream_cast/README.md) reduced 614 table conversions to 16 on generated rows while retaining identical optimizer updates. The repeated two-rank Gloo check matched the same four original architectures. Vocabulary reuse retains 121.13 MiB at 200M and 242.26 MiB at 1B under the proposed policy. GPU speed, peak memory and training suitability remain unmeasured.
+
+## Scheduler cost review
+
+The [offline billing check](../../../experiments/icml2027/expense_review/README.md) reconciled 37 cached terminal receipts totaling 49.9089 H100-hours. The 46.1578 hours for the 23 screens are included. Three earlier pilot receipts and the provisional S33 endpoint lack terminal bills here. The subtotal is insufficient for an admission decision.
