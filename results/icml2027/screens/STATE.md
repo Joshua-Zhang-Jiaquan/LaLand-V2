@@ -127,3 +127,18 @@ The second update lowered 16K NLL by 0.55% at the endpoint. The difference favor
 | Training positions/s | 417,800 | 410,460 |
 
 With two passes, complete answer accuracy at the early clock was 5.66 points higher [0.59, 10.74]. At 512 updates it was 0.20 points lower [−0.98, 0.39]. Neither model recovered any related or arithmetic answers. Two passes cost 1.76% of training throughput. The first alarm overshot by more than 2% in both cases. The numerical NLL improvement meets the magnitude criterion at equal positions for this one seed. The registered test also needs net-exact gains, matched costs, independent seeds and long-distance evidence.
+
+## Do latent updates help a persistent state?
+
+[S24](s24-latent-persistent-s42.json) completes the local versus persistent and deterministic versus latent screen. All four models used the same 268,435,456 positions. Short and full losses use the same natural suffixes. Exact answers come from a separate constructed development panel.
+
+| Configuration | 4K NLL | 16K NLL | Linked exact | Single-key net EN / ZH | Positions/s |
+|---|---:|---:|---:|---:|---:|
+| S21 local deterministic | 7.0155 | 7.0249 | 242/512 | 2 / 4 | 410,460 |
+| S22 persistent deterministic | 7.0258 | 7.0363 | 245/512 | 4 / 5 | 411,112 |
+| S23 local latent | 7.0506 | 7.0571 | 238/512 | 1 / 2 | 348,682 |
+| S24 persistent latent | 7.0315 | 7.0380 | 229/512 | 1 / 5 | 348,930 |
+
+Compared with [S22](trajectory-24-22.json), S24 increased 16K NLL by 0.0017 [−0.0054, 0.0086] and reduced exact recovery by 3.13 points [1.76, 4.49]. The short-minus-long contrast improved by 0.0040 [0.0013, 0.0065] nats. Both absolute losses still increased with more context and the shift came largely from a worse 4K score. Compared with [S23](trajectory-24-23.json), S24 reduced 16K NLL by 0.0191 [0.0112, 0.0271] but lost 1.76 points [0.59, 2.73] on exact recovery. S24 retrieved 359 complete sets and generated 121 direct spans, 108 latest values, zero related and zero arithmetic answers. Its English count falls short of the stage threshold.
+
+The [price records](state-clocks.json) distinguish post-update from exit costs. Both latent recipes include the [teacher preparation](teacher-clock.json) of 0.4774 H100-hours. At step 512, S23 and S24 cost 2.6952 and 2.7068 through the final update. Including the final save and trainer exit gives 2.7117 and 2.7227. The [CPU initialization reconstruction](../../../experiments/icml2027/initial_weights/README.md) found differences in 13 shared tensors for S24 relative to each counterfactual. These are exploratory comparisons of the full recipes.

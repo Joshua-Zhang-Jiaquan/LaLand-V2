@@ -1,0 +1,335 @@
+{
+  "cpu_tiny": {
+    "exhaustive_ar_write_none": {
+      "blocks": 2,
+      "global_rng_preserved": true,
+      "identical_output_and_state_bits": true,
+      "layout": {
+        "additional_storage_bytes": 121602,
+        "buffer_objects": 0,
+        "parameter_objects": 50,
+        "prepared_bf16_values": 47233,
+        "retained_fp32_values": 6784,
+        "source_storage_bytes": 216068
+      },
+      "native": {
+        "other_cast_values": 1644800,
+        "table_casts": 66,
+        "weight_cast_values": 1556706
+      },
+      "output_only": {
+        "other_cast_values": 1644800,
+        "table_casts": 1,
+        "weight_cast_values": 1423586
+      },
+      "prompt": 96,
+      "replica_execution": {
+        "other_cast_values": 1574144,
+        "table_casts": 0,
+        "weight_cast_values": 0
+      },
+      "replica_including_preparation": {
+        "other_cast_values": 1574144,
+        "table_casts": 1,
+        "weight_cast_values": 47233
+      },
+      "rows": 2
+    },
+    "indexed_ar_forget_diffusion": {
+      "blocks": 2,
+      "global_rng_preserved": true,
+      "identical_output_and_state_bits": true,
+      "layout": {
+        "additional_storage_bytes": 129058,
+        "buffer_objects": 2,
+        "parameter_objects": 64,
+        "prepared_bf16_values": 48849,
+        "retained_fp32_values": 7840,
+        "source_storage_bytes": 226756
+      },
+      "native": {
+        "other_cast_values": 1691724,
+        "table_casts": 66,
+        "weight_cast_values": 1566786
+      },
+      "output_only": {
+        "other_cast_values": 1691724,
+        "table_casts": 1,
+        "weight_cast_values": 1433666
+      },
+      "prompt": 96,
+      "replica_execution": {
+        "other_cast_values": 1621068,
+        "table_casts": 0,
+        "weight_cast_values": 0
+      },
+      "replica_including_preparation": {
+        "other_cast_values": 1621068,
+        "table_casts": 1,
+        "weight_cast_values": 48849
+      },
+      "rows": 2
+    },
+    "lexical_diffusion_additive_deterministic": {
+      "blocks": 2,
+      "global_rng_preserved": true,
+      "identical_output_and_state_bits": true,
+      "layout": {
+        "additional_storage_bytes": 122850,
+        "buffer_objects": 0,
+        "parameter_objects": 62,
+        "prepared_bf16_values": 47777,
+        "retained_fp32_values": 6824,
+        "source_storage_bytes": 218404
+      },
+      "native": {
+        "other_cast_values": 372480,
+        "table_casts": 10,
+        "weight_cast_values": 268362
+      },
+      "output_only": {
+        "other_cast_values": 372480,
+        "table_casts": 1,
+        "weight_cast_values": 249930
+      },
+      "prompt": 96,
+      "replica_execution": {
+        "other_cast_values": 359168,
+        "table_casts": 0,
+        "weight_cast_values": 0
+      },
+      "replica_including_preparation": {
+        "other_cast_values": 359168,
+        "table_casts": 1,
+        "weight_cast_values": 47777
+      },
+      "rows": 2
+    },
+    "lexical_diffusion_gated_none": {
+      "blocks": 2,
+      "global_rng_preserved": true,
+      "identical_output_and_state_bits": true,
+      "layout": {
+        "additional_storage_bytes": 123714,
+        "buffer_objects": 0,
+        "parameter_objects": 52,
+        "prepared_bf16_values": 48289,
+        "retained_fp32_values": 6784,
+        "source_storage_bytes": 220292
+      },
+      "native": {
+        "other_cast_values": 325760,
+        "table_casts": 10,
+        "weight_cast_values": 265226
+      },
+      "output_only": {
+        "other_cast_values": 325760,
+        "table_casts": 1,
+        "weight_cast_values": 246794
+      },
+      "prompt": 96,
+      "replica_execution": {
+        "other_cast_values": 312448,
+        "table_casts": 0,
+        "weight_cast_values": 0
+      },
+      "replica_including_preparation": {
+        "other_cast_values": 312448,
+        "table_casts": 1,
+        "weight_cast_values": 48289
+      },
+      "rows": 2
+    }
+  },
+  "metadata_only": {
+    "1b_ar": {
+      "layout": {
+        "additional_storage_bytes": 2027269250,
+        "buffer_objects": 0,
+        "parameter_objects": 276,
+        "prepared_bf16_values": 1013172737,
+        "retained_fp32_values": 230944,
+        "source_storage_bytes": 4053614724
+      },
+      "scenarios": {
+        "one_score": {
+          "native_cast_bytes": 1046979586,
+          "output_only_cast_bytes": 1046979586,
+          "output_only_extra_storage_bytes": 255596544,
+          "replica_cast_bytes": 2026345474,
+          "vocabulary_macs": 127798272
+        },
+        "prefill_4096": {
+          "native_cast_bytes": 981469184,
+          "output_only_cast_bytes": 1237065728,
+          "output_only_extra_storage_bytes": 255596544,
+          "replica_cast_bytes": 2026345474,
+          "vocabulary_macs": 0
+        },
+        "request_16k": {
+          "native_cast_bytes": 279502225936,
+          "output_only_cast_bytes": 212280334864,
+          "output_only_extra_storage_bytes": 255596544,
+          "replica_cast_bytes": 2026345474,
+          "vocabulary_macs": 33738743808
+        },
+        "request_524k": {
+          "native_cast_bytes": 401204404752,
+          "output_only_cast_bytes": 333982513680,
+          "output_only_extra_storage_bytes": 255596544,
+          "replica_cast_bytes": 2026345474,
+          "vocabulary_macs": 33738743808
+        },
+        "short_decode": {
+          "native_cast_bytes": 35428512834,
+          "output_only_cast_bytes": 27249423426,
+          "output_only_extra_storage_bytes": 255596544,
+          "replica_cast_bytes": 2026345474,
+          "vocabulary_macs": 4217342976
+        }
+      }
+    },
+    "1b_diffusion": {
+      "layout": {
+        "additional_storage_bytes": 2027269250,
+        "buffer_objects": 0,
+        "parameter_objects": 276,
+        "prepared_bf16_values": 1013172737,
+        "retained_fp32_values": 230944,
+        "source_storage_bytes": 4053614724
+      },
+      "scenarios": {
+        "one_score": {
+          "native_cast_bytes": 1046979586,
+          "output_only_cast_bytes": 1046979586,
+          "output_only_extra_storage_bytes": 255596544,
+          "replica_cast_bytes": 2026345474,
+          "vocabulary_macs": 127798272
+        },
+        "prefill_4096": {
+          "native_cast_bytes": 981469184,
+          "output_only_cast_bytes": 1237065728,
+          "output_only_extra_storage_bytes": 255596544,
+          "replica_cast_bytes": 2026345474,
+          "vocabulary_macs": 0
+        },
+        "request_16k": {
+          "native_cast_bytes": 47100067920,
+          "output_only_cast_bytes": 37131802704,
+          "output_only_extra_storage_bytes": 255596544,
+          "replica_cast_bytes": 2026345474,
+          "vocabulary_macs": 33738743808
+        },
+        "request_524k": {
+          "native_cast_bytes": 168802246736,
+          "output_only_cast_bytes": 158833981520,
+          "output_only_extra_storage_bytes": 255596544,
+          "replica_cast_bytes": 2026345474,
+          "vocabulary_macs": 33738743808
+        },
+        "short_decode": {
+          "native_cast_bytes": 6378243082,
+          "output_only_cast_bytes": 5355856906,
+          "output_only_extra_storage_bytes": 255596544,
+          "replica_cast_bytes": 2026345474,
+          "vocabulary_macs": 4217342976
+        }
+      }
+    },
+    "200m_ar": {
+      "layout": {
+        "additional_storage_bytes": 400205698,
+        "buffer_objects": 0,
+        "parameter_objects": 220,
+        "prepared_bf16_values": 199935105,
+        "retained_fp32_values": 83872,
+        "source_storage_bytes": 800075908
+      },
+      "scenarios": {
+        "one_score": {
+          "native_cast_bytes": 202150146,
+          "output_only_cast_bytes": 202150146,
+          "output_only_extra_storage_bytes": 127339520,
+          "replica_cast_bytes": 399870210,
+          "vocabulary_macs": 63669760
+        },
+        "prefill_4096": {
+          "native_cast_bytes": 197919744,
+          "output_only_cast_bytes": 325259264,
+          "output_only_extra_storage_bytes": 127339520,
+          "replica_cast_bytes": 399870210,
+          "vocabulary_macs": 0
+        },
+        "request_16k": {
+          "native_cast_bytes": 54734469648,
+          "output_only_cast_bytes": 21244175888,
+          "output_only_extra_storage_bytes": 127339520,
+          "replica_cast_bytes": 399870210,
+          "vocabulary_macs": 16808816640
+        },
+        "request_524k": {
+          "native_cast_bytes": 79276517904,
+          "output_only_cast_bytes": 45786224144,
+          "output_only_extra_storage_bytes": 127339520,
+          "replica_cast_bytes": 399870210,
+          "vocabulary_macs": 16808816640
+        },
+        "short_decode": {
+          "native_cast_bytes": 6940768578,
+          "output_only_cast_bytes": 2865903938,
+          "output_only_extra_storage_bytes": 127339520,
+          "replica_cast_bytes": 399870210,
+          "vocabulary_macs": 2101102080
+        }
+      }
+    },
+    "200m_diffusion": {
+      "layout": {
+        "additional_storage_bytes": 400205698,
+        "buffer_objects": 0,
+        "parameter_objects": 220,
+        "prepared_bf16_values": 199935105,
+        "retained_fp32_values": 83872,
+        "source_storage_bytes": 800075908
+      },
+      "scenarios": {
+        "one_score": {
+          "native_cast_bytes": 202150146,
+          "output_only_cast_bytes": 202150146,
+          "output_only_extra_storage_bytes": 127339520,
+          "replica_cast_bytes": 399870210,
+          "vocabulary_macs": 63669760
+        },
+        "prefill_4096": {
+          "native_cast_bytes": 197919744,
+          "output_only_cast_bytes": 325259264,
+          "output_only_extra_storage_bytes": 127339520,
+          "replica_cast_bytes": 399870210,
+          "vocabulary_macs": 0
+        },
+        "request_16k": {
+          "native_cast_bytes": 9823508560,
+          "output_only_cast_bytes": 4857267280,
+          "output_only_extra_storage_bytes": 127339520,
+          "replica_cast_bytes": 399870210,
+          "vocabulary_macs": 16808816640
+        },
+        "request_524k": {
+          "native_cast_bytes": 34365556816,
+          "output_only_cast_bytes": 29399315536,
+          "output_only_extra_storage_bytes": 127339520,
+          "replica_cast_bytes": 399870210,
+          "vocabulary_macs": 16808816640
+        },
+        "short_decode": {
+          "native_cast_bytes": 1326898442,
+          "output_only_cast_bytes": 817540362,
+          "output_only_extra_storage_bytes": 127339520,
+          "replica_cast_bytes": 399870210,
+          "vocabulary_macs": 2101102080
+        }
+      }
+    }
+  },
+  "source_sha256": "da7803fa9fd4885b4364f9bc379a87511582fe64a5857616b0b553aab6cc271b"
+}
