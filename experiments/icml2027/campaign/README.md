@@ -17,7 +17,7 @@ The [plan](../../../PLAN.md) permits 38 paired screens, including the six legacy
 | 31–33 | One or four tied updates and two untied updates | Pair with 21. Eight updates are extrapolation with frozen weights. |
 | 34–38 | Dense, windowed, linear, sparse, hybrid | Standard single-pass causal controls with matched parameter count. |
 
-The [recipe generator](matrix.py) defines every changed field. It cannot submit jobs. An absent implementation fails the materialization check. The lexical slot is reserved for a bounded prefix-only route. The source of annotations, the teacher digest, stored positions, implementation hashes and hardware receipts must be available for review. The learned pointer starts from a 1% probability and reads only selected pages. Giving it a correct page is an intervention.
+The [recipe generator](matrix.py) defines every changed field. It cannot submit jobs. Each implementation must pass the materialization check. The lexical slot uses a bounded prefix-only route. The source of annotations, the teacher digest, stored positions, implementation hashes and hardware receipts must be available for review. The learned pointer starts from a 1% probability and reads only selected pages. Giving it a correct page is an intervention.
 
 ## Decision order
 

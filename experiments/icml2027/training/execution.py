@@ -208,6 +208,7 @@ class Trace:
         self.device = device
         self.ops = defaultdict(dict)
         self.times = defaultdict(list)
+        self.mass_checks = []
 
     @contextmanager
     def section(self, name):
@@ -252,6 +253,10 @@ class Trace:
                 allocated_peak_bytes=torch.cuda.max_memory_allocated(self.device),
                 reserved_peak_bytes=torch.cuda.max_memory_reserved(self.device),
             )
+        if self.mass_checks:
+            from architecture.mass_audit import summary
+
+            peak["mass_audit"] = summary(self.mass_checks)
         return dict(
             ops=dict(self.ops),
             instrumented_phase_seconds=timings,

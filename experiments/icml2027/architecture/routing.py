@@ -48,6 +48,9 @@ def select(c, q, route, pos, indexed, diagnostics):
         if c.retrieval == "indexed":
             candidates = indexed
             ids = archive.shortlist(q, route, indexed)
+        elif c.retrieval == "lexical":
+            candidates = indexed
+            ids = indexed[..., :16]
         elif c.retrieval == "recent":
             candidates = latest(pos, 2, b)
             ids = F.pad(candidates, (0, 14), value=-1)

@@ -7,6 +7,7 @@ from torch import nn
 
 import model as block
 from .archive import Pages
+from .mass_audit import observe
 
 
 class Scan(NamedTuple):
@@ -165,6 +166,7 @@ def partition(scan, pos, chosen, keys, values, mode, disable_sparse=False):
         # Additive control: remove all exact contributions in one contraction,
         # including recency. Gated use is rejected by the model configuration.
         state = scan.full - block.state_of(rk, rv, valid)
+        observe(state, scan.full, bg)
     else:
         coeff = coefficients(scan.history, scan.log_at_read, chosen)
         if coeff is None:
@@ -176,6 +178,7 @@ def partition(scan, pos, chosen, keys, values, mode, disable_sparse=False):
 
             removed = (block.state_of(selected(rk), selected(rv)) * coeff).sum(2)
         state = scan.old - removed
+        observe(state, scan.old, bg)
     # No background means exactly zero contribution and exactly zero gradient.
     state = torch.where((bg > 0)[:, :, None, None, None], state, 0.0)
     return state, rk, rv, valid, bg

@@ -29,7 +29,7 @@ class ModelConfig(BlockConfig):
         super().__post_init__()
         choices = {
             "memory": ("additive", "forget", "write", "gated"),
-            "retrieval": ("exhaustive", "indexed", "recent", "none"),
+            "retrieval": ("exhaustive", "indexed", "lexical", "recent", "none"),
             "correction": ("surviving", "uncorrected", "subtract", "evicted"),
             "supervision": ("gain", "evidence", "both", "none"),
             "refinement": ("none", "deterministic", "diffusion"),
@@ -52,7 +52,14 @@ class ModelConfig(BlockConfig):
             raise ValueError("subtracting an unscaled page would corrupt gated state")
         if self.resident_pages < 3 or self.resident_pages > 64:
             raise ValueError("keep 3 to 64 exact pages in the eviction control")
-        if self.correction == "evicted" and self.retrieval == "indexed":
+        if self.retrieval == "lexical":
+            if self.supervision != "none":
+                raise ValueError("fixed lexical retrieval requires supervision='none'")
+            if self.archive != "device":
+                raise ValueError("lexical reranking requires archive='device'")
+            if self.max_seq > 524288 or self.text_vocab > 1 << 18:
+                raise ValueError("lexical supports up to 524288 positions and 18-bit text IDs")
+        if self.correction == "evicted" and self.retrieval in ("indexed", "lexical"):
             raise ValueError("eviction control ranks the bounded resident pages directly")
         if self.teacher_dim < 0 or self.latent_width < 0:
             raise ValueError("invalid projection dimension")

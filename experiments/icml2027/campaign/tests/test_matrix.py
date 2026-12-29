@@ -21,21 +21,13 @@ def test_fixed_screen_inventory_and_parameter_envelope():
     assert len(cases) + len(DESIGN) == 38
     counts = []
     for label, cfg in cases.items():
-        if cfg.get("retrieval") == "lexical":
-            # A separate kernel implementation is required before this reservation can launch.
-            from architecture import preset
-
-            try:
-                preset(**cfg)
-            except ValueError as error:
-                assert "retrieval" in str(error)
-                continue
         spec = experiment(label, cfg, "a1r1")
         counts.append(qualification(spec)["parameters"])
         upgraded = extend(spec)
         validate_spec(upgraded)
         assert Recipe(**upgraded["config"]).fixed() == Recipe(**spec["config"]).fixed()
         assert spec["config"]["steps"] == 512 and upgraded["config"]["steps"] == 2048
+    assert len(counts) == 32
     assert min(counts) >= 199000000 and max(counts) / min(counts) < 1.02
 
 

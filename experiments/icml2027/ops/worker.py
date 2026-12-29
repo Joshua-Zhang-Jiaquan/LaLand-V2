@@ -42,10 +42,12 @@ def launch_arguments(work, private, pilot, expected):
     elif s["kind"] == "score":
         require(not target.exists() and set(s["checkpoints"]) == set(m["inputs"]), "score inputs")
         module = [
-            "evaluation.score_checkpoint",
+            "evaluation.lexical" if s.get("position") else "evaluation.score_checkpoint",
             "--checkpoint",
             *(str(private / name) for name in s["checkpoints"]),
         ]
+        if s.get("position"):
+            module.append("--position")
         if s["oracle"]:
             module.append("--oracle")
         if s.get("head_off"):

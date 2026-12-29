@@ -1,0 +1,143 @@
+{
+  "batch": 1,
+  "index_only": [
+    {
+      "cpu_ms": 40.461,
+      "index_occupied": 31744,
+      "measurements": {
+        "adjacent_pair_checks": 7142400,
+        "archive_gather_bytes": 2064384,
+        "index_bytes": 6291456,
+        "index_snapshot_bytes": 6291456,
+        "posting_probes": 31744,
+        "posting_write_offers": 95232,
+        "prior_posting_reads": 0,
+        "raw_id_bytes": 65536,
+        "sorted_events": 31744,
+        "token_comparisons": 8126464
+      },
+      "positions": 16384,
+      "segment": 16384,
+      "valid_candidates": 1039
+    },
+    {
+      "cpu_ms": 44.393,
+      "index_occupied": 31744,
+      "measurements": {
+        "adjacent_pair_checks": 7142400,
+        "archive_gather_bytes": 2580480,
+        "index_bytes": 6291456,
+        "index_snapshot_bytes": 25165824,
+        "posting_probes": 31744,
+        "posting_write_offers": 95232,
+        "prior_posting_reads": 47802,
+        "raw_id_bytes": 65536,
+        "sorted_events": 31744,
+        "token_comparisons": 8126464
+      },
+      "positions": 16384,
+      "segment": 4096,
+      "valid_candidates": 1039
+    },
+    {
+      "cpu_ms": 1462.163,
+      "index_occupied": 905044,
+      "measurements": {
+        "adjacent_pair_checks": 228556800,
+        "archive_gather_bytes": 199213056,
+        "index_bytes": 6291456,
+        "index_snapshot_bytes": 402653184,
+        "posting_probes": 1015808,
+        "posting_write_offers": 3047424,
+        "prior_posting_reads": 2003778,
+        "raw_id_bytes": 2097152,
+        "sorted_events": 1015808,
+        "token_comparisons": 260046848
+      },
+      "positions": 524288,
+      "segment": 8192,
+      "valid_candidates": 230384
+    },
+    {
+      "cpu_ms": 1570.818,
+      "index_occupied": 905044,
+      "measurements": {
+        "adjacent_pair_checks": 228556800,
+        "archive_gather_bytes": 231727104,
+        "index_bytes": 6291456,
+        "index_snapshot_bytes": 805306368,
+        "posting_probes": 1015808,
+        "posting_write_offers": 3047424,
+        "prior_posting_reads": 2023618,
+        "raw_id_bytes": 2097152,
+        "sorted_events": 1015808,
+        "token_comparisons": 260046848
+      },
+      "positions": 524288,
+      "segment": 4096,
+      "valid_candidates": 230384
+    }
+  ],
+  "peak_process_rss_kib": 1177652,
+  "platform": "CPU FP32 synthetic",
+  "seed": 192,
+  "threads": 1,
+  "torch": "2.8.0a0+5228986c39.nv25.06",
+  "trainable_gradient_tensors": 64,
+  "training": [
+    {
+      "backward_ms": 649.074,
+      "forward_lookups": 1,
+      "forward_ms": 575.136,
+      "group": 1,
+      "including_replay": {
+        "adjacent_pair_checks": 7142400,
+        "archive_gather_bytes": 2064384,
+        "index_bytes": 6291456,
+        "index_snapshot_bytes": 6291456,
+        "posting_probes": 31744,
+        "posting_write_offers": 95232,
+        "prior_posting_reads": 0,
+        "raw_id_bytes": 65536,
+        "sorted_events": 31744,
+        "token_comparisons": 8126464
+      },
+      "index_snapshots_before_backward": 0,
+      "lexical_cpu_ms": 46.081,
+      "objective": 4.542340278625488,
+      "policy": [
+        2,
+        1536,
+        64
+      ],
+      "positions": 16384,
+      "replay_lookups": 0,
+      "segment": 16384
+    },
+    {
+      "backward_ms": 1470.551,
+      "forward_lookups": 4,
+      "forward_ms": 484.586,
+      "group": 2,
+      "including_replay": {
+        "adjacent_pair_checks": 17856000,
+        "archive_gather_bytes": 6709248,
+        "index_bytes": 6291456,
+        "index_snapshot_bytes": 62914560,
+        "posting_probes": 79360,
+        "posting_write_offers": 238080,
+        "prior_posting_reads": 111538,
+        "raw_id_bytes": 65536,
+        "sorted_events": 79360,
+        "token_comparisons": 20316160
+      },
+      "index_snapshots_before_backward": 1,
+      "lexical_cpu_ms": 123.524,
+      "objective": 4.54233980178833,
+      "policy": null,
+      "positions": 16384,
+      "replay_lookups": 6,
+      "segment": 4096
+    }
+  ]
+}

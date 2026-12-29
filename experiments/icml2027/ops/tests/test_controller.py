@@ -149,3 +149,46 @@ def test_scientific_inventory_includes_prior_attempts(tmp_path, phase, n):
     c.phase_inventory(tmp_path, dict(phase=phase, id="s0", config=cfg))
     with pytest.raises(ValueError, match="limit"):
         c.phase_inventory(tmp_path, dict(phase=phase, id="s100", config=cfg))
+
+
+def test_position_audit_binds_known_inputs_and_explicit_interventions(tmp_path, monkeypatch):
+    spec = c.read(c.REPO / "experiments/icml2027/configs/score-routes.json")
+    identity = c.validate_spec(spec)
+    for change in (
+        dict(oracle=False),
+        dict(language=False),
+        dict(head_off=False),
+        dict(position="1"),
+        dict(checkpoints=["pins/B/step-000128.pt"]),
+    ):
+        with pytest.raises(ValueError):
+            c.validate_spec(dict(spec, **change))
+    work = tmp_path / "ledger" / identity / "001"
+    pilot = tmp_path / "pilot"
+    repo = tmp_path / "release/test"
+    for target in (work, pilot, repo, tmp_path / "hl-next16"):
+        target.mkdir(parents=True)
+    (tmp_path / "hl-next16/hold").touch()
+    (repo / "files.sha256").write_text("source")
+    monkeypatch.setattr(w, "REPO", repo)
+    c.save(work / "spec.json", spec)
+    inputs = {}
+    for name in spec["checkpoints"]:
+        path = tmp_path / name
+        path.parent.mkdir(parents=True)
+        path.write_text(name)
+        inputs[name] = c.digest(path)
+        c.save(path.with_suffix(".json"), dict(sha256=inputs[name]))
+    c.save(
+        work / "manifest.json",
+        dict(
+            spec=c.digest(work / "spec.json"),
+            phase="evaluate",
+            name=f"{identity}/001",
+            release=c.digest(repo / "files.sha256"),
+            inputs=inputs,
+            commit="test",
+        ),
+    )
+    args, _ = w.launch_arguments(work, tmp_path, pilot, c.digest(work / "manifest.json"))
+    assert {"evaluation.lexical", "--position", "--head-off", "--oracle", "--language"} <= set(args)

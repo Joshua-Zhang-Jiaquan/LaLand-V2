@@ -25,7 +25,7 @@ Of 843 first-ranked span errors under uniform overlap, 834 returned a distractor
 
 ## Scope and next comparison
 
-The simulator constructs postings from complete training prefixes by sorting before each query. It enforces the bounded table and lookup limits, while prefill time and CPU throughput are outside this comparison. A production variant would update the same table per completed segment, reuse a token archive for reranking, report per-layer and host traffic and qualify replay on the target hardware. A 524,288-token raw ID archive requires another 2 MiB per stream. Verify collision and recency failure rates as length increases. Treat this option as one existing router comparison, keeping the overall search budget unchanged.
+The simulator constructs postings from complete training prefixes by sorting before each query. It enforces the bounded table and lookup limits, while prefill time and CPU throughput are outside this comparison. The model implementation below updates the table per completed segment and reuses the token archive for reranking. Per-layer traffic and replay still require qualification on the target hardware. A 524,288-token raw ID archive requires another 2 MiB per stream. Verify collision and recency failure rates as length increases. Treat this option as one existing router comparison, keeping the overall search budget unchanged.
 
 The safe results are [uniform](evidence/lexical_uniform.json) and [boundary-weighted](evidence/lexical_boundary.json). Use the [architecture environment](README.md) and the three pinned training bundles. No held-out panel is needed.
 
@@ -33,4 +33,44 @@ The safe results are [uniform](evidence/lexical_uniform.json) and [boundary-weig
 python experiments/icml2027/architecture/tests/lexical_probe.py --training-root "$TRAINING_ROOT"
 python experiments/icml2027/architecture/tests/lexical_probe.py --training-root "$TRAINING_ROOT" --boundary
 python -m pytest -q experiments/icml2027/architecture/tests/test_lexical.py
+```
+
+## Model option
+
+Use the standard [training and inference API](README.md). Both masked and autoregressive decoders support the boundary-weighted variant. The uniform rule remains a simulator comparison.
+
+```python
+cfg = architecture.preset(
+    "200m", retrieval="lexical", supervision="none", archive="device",
+    memory="gated", correction="surviving", copy_dim=64,
+)
+model = architecture.build_model(cfg)
+```
+
+The model freezes and bypasses both learned router projections, while preserving their parameter names for strict weight reuse. Its router auxiliary loss is zero. Training evidence never enters the selector. The scorer can still apply marked forced-page, no-sparse, no-copy and value-shuffle diagnostics. Disable the pointer by setting `copy_dim=0`. Both choices keep one shared int32 raw token archive in `Carry.copy_ids`. The former projected route archive has zero feature width. This option requires complete device-resident archives, at most 262,144 text IDs and a maximum length of 524,288 tokens. The FIFO eviction control is incompatible with access to older pages.
+
+[lexical.py](lexical.py) sorts 31 integer events per new page within a segment. Consecutive occurrences of the same bucket on one page form one run. Two backward jumps past complete runs give the preceding distinct pages for each key. Merge with the latest two IDs of the prior segment. The three ranks in each bucket are nondecreasing, so an integer maximum over all writes commits the new state without mutating its predecessor. A segment's first block reads the prior table, skipping rank zero because the automatically read page owns that rank. Internal block boundaries use the two predecessor lists of the immediately preceding page. Future writes cannot enter either result. Read-only decoding never inserts speculative pages, even with a partial answer prefix.
+
+For every query, exact token comparisons and adjacent matching diagonals remove hash collisions. Repeated visible features use their latest position. Scores are integer multiples of the formula above. Ties prefer the larger absolute page ID. The selector returns 62 ranked candidate slots with padding, followed by the first 16 as shortlist and the first two as actual historical reads. An automatic recent page is accounted separately. The four reported region IDs are induced by the shortlist. They measure no independent coarse search.
+
+## Resource checks
+
+`diagnostics["lexical"]` reports counts for one preparation call. The [profile driver](tests/profile_lexical.py) accumulates those counts across segments and separately times a tiny training step including replay. Counts describe application-level operations, including padded lanes. Each query uses 62 posting probes, 15,872 token equality comparisons and 13,950 neighboring-pair checks across candidates. Each new page contributes 31 sorted events and 93 integer write offers. A new segment with a prior table also reads up to two prior entries per event and 62 entries for its first query. Sorting cost depends on segment length. The 62-slot search is independent of total history.
+
+One current index uses 6 MiB per row. Functional insertion creates a fresh snapshot, including when committing a single generated block. A raw ID archive uses 64 KiB at 16K or 2 MiB at 524K. The existing doubling scheme gathers from every live archive chunk. Its physical reads and merge work vary with history. Replay may retain earlier snapshots at group boundaries. These costs are additional to K/V, the linear memory and the language model.
+
+In a [single-thread CPU measurement](evidence/lexical_profile.json) the two segmentations at each length gave identical ranked pages and identical final posting tables. These rows time only the index and raw ID archive on synthetic tokens from the 248,070-ID vocabulary.
+
+| Positions | Segment | CPU ms | Posting probes | Snapshot writes | Raw ID gather bytes |
+|---:|---:|---:|---:|---:|---:|
+| 16,384 | 16,384 | 40.5 | 31,744 | 6 MiB | 2,064,384 |
+| 16,384 | 4,096 | 44.4 | 31,744 | 24 MiB | 2,580,480 |
+| 524,288 | 8,192 | 1,462.2 | 1,015,808 | 384 MiB | 199,213,056 |
+| 524,288 | 4,096 | 1,570.8 | 1,015,808 | 768 MiB | 231,727,104 |
+
+The full tiny FP32 model used 16,384 positions, gated memory, two persistent deterministic rounds and the copy head. Packed and streamed objectives differed by less than 0.000001 and all 64 trainable gradients matched within absolute 0.00001 and relative 0.001 tolerance. The packed run spent 46 ms in lookup. With four 4,096-token segments in groups of two, the streamed run retained one index snapshot before backward and spent 124 ms in lookup over four forward calls and six replay calls. These are single-run CPU diagnostics. GPU performance, full-model 524K behavior and accuracy with general source offsets remain open. The [shifted-source comparison](RANK.md) shows why page retrieval alone is insufficient.
+
+```bash
+python -m pytest -q experiments/icml2027/architecture/tests/test_lexical_model.py
+python experiments/icml2027/architecture/tests/profile_lexical.py --out lexical-profile.json
 ```

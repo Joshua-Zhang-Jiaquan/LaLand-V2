@@ -28,7 +28,8 @@ def measure(arm, record, reference):
         p["profile"]["measured"] == 100
         and p["profile"]["warmup"] == 20
         and p["profile"]["peak_board_fraction"] < 0.968
-        and len(p["replay"]["checks"]) == 8,
+        and len(p["replay"]["checks"]) == 8
+        and p["cost"]["mass_audit"]["flagged"] == 0,
         "unqualified route",
     )
     doc = record["intervals"][-1]["development"]

@@ -46,3 +46,28 @@ Run the synthetic tests from a checkout containing the source ledger and the fro
     PYTHONPATH=experiments/icml2027:experiments/hl-block200:. OMP_NUM_THREADS=1 python -m pytest -q experiments/icml2027/benchmark_adapters/tests
 
 The examples include a fabricated full-capacity sequence and synthetic labels. No number from these tests is a benchmark score.
+
+## Model and comparison identities
+
+Use the same authorization process for a candidate, the strongest predeclared efficient comparator and an external reference. The candidate and trained internal controls use evaluation.benchmark.predict_export. Available internal comparator roles are dense, window, linear, sparse, hybrid and single_pass. The internal role names are labels for independently verified training receipts. Check the actual family and decoder against those receipts before locking them.
+
+The external reference uses the [text-only reference protocol](../../../HL.md#locked-comparison) with the same prompt bytes as the candidate. Its tokenizer, vocabulary, EOS and capacity must be separately verified. The release protocol additionally supplies references and reference_tokenizer_sha256.
+
+| Track | Approved external model | Internal checkpoint requirement |
+|---|---|---|
+| Base | Qwen/Qwen3.5-35B-A3B-Base | Original training checkpoints |
+| Post | Qwen/Qwen3.5-35B-A3B | Distinct verified base checkpoints with common post-training data, token budget and protocol |
+
+The evaluation host must independently authenticate the immutable snapshot revision, weight and tokenizer hashes using the local reference loader. Load only safetensors from that local snapshot, with remote code disabled. Feed its verified Reference object and matching model, revision and checkpoint receipt to reference.predict_reference. It never receives the grade stream. The adapter verifies the release, pin and execution devices. It accepts a CPU double only with an explicit fixture flag. For live runs, every parameter must reside on the pinned BF16 H100 deployment. A single-label forward pass is shared when possible. Multi-token alternatives replay the full clean prefix and earlier label tokens, charging the additional work. Generation stops at EOS or the declared limit. The existing reference decoder returns the complete answer, so reference time to first token remains unavailable.
+
+### Independent scoring
+
+For each role and batch limit of one or eight, a separate scorer calls compare.grade_cell. Provide fresh read-only handles to the two committed private streams and the verified prediction. For official scoring additionally provide the external scorer receipt and its independently attested digest. Bind the target stream, scorer environment, task config and grading rules in that receipt. Validate any HumanEval+ runner separately. The external normalized credits and official aggregate scores remain separate fields. Never label the internal exact-match check as an official score.
+
+### Paired review
+
+Freeze one paired-export-v1 plan for every suite variant, exposure basis and track. Each plan includes registry and export digests, suite, device, fixture flag, kind, roles, designated efficient role, basis and stage bands. The basis is either positions or gpu_hours. Each internal role binds its checkpoint, tokenizer, training receipt and any post-training receipt. The qwen role binds its verified snapshot record and tokenizer. The tests contain complete fabricated plans.
+
+Pass compare.review the precommitted plan digest and independently verified graded-cell digests, keyed by role and batch. All evidence digests use evaluation.long_context.digest. Keep the input records private. The reviewer requires paired inventory and training identity for each internal baseline. It reports missing runs, changes in generated text between batches and paired differences in normalized score. Positive differences favor the candidate. The 10,000 paired bootstrap draws use seed 2027 and preserve every repeated question from one source. Intervals require at least two independent sampling units. The review does not pool heterogeneous tasks, authorize a comparison from a subset or infer training-budget equivalence for the external model.
+
+The timing summaries weight each real request by its batch's completion time and charge all participating accelerators. Report requested and observed batch sizes together. GPU time per complete success remains unavailable when no item succeeds. CPU fixture summaries carry no accelerator performance. These mixed-length timings cannot replace the [matched full-grid serving check](../evaluation/SERVING.md) for the 1.30 times cost criterion. Apply each predeclared quality, domain, latency and serving rule independently before interpreting a comparison. No external quality or efficiency claim follows from the synthetic checks.

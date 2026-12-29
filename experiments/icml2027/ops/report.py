@@ -418,9 +418,26 @@ def research(private, name):
         require({start, start + 1} <= restored, "restore missing")
         prof = summarize(rows[start - 1 : start + 119], stage)
         require(prof == read(run / f"profile-{n}.json"), "profile changed")
-        cost = rates(read(measured), prof)
+        execution = read(measured)
+        cost = rates(execution, prof)
+        mass = [w.get("mass_audit") for w in execution["workers"]]
+        if cfg.model == "research" and cfg.architecture.get("correction", "surviving") in (
+            "subtract",
+            "surviving",
+        ):
+            require(all(mass), "no subtraction measurement")
+        if any(mass):
+            require(
+                len(mass) == 8
+                and all(x and x["coordinates"] > 0 and x["eps_multiple"] == 16 for x in mass),
+                "incomplete mass sample",
+            )
+            cost["mass_audit"] = {
+                k: sum(x[k] for x in mass)
+                for k in ("coordinates", "nonfinite", "nonpositive", "flagged")
+            }
         require(
-            cost == read(run / f"cost-profile-{n}.json") and cost["world"] == 8,
+            rates(execution, prof) == read(run / f"cost-profile-{n}.json") and cost["world"] == 8,
             "execution changed",
         )
         profiles.append(

@@ -9,7 +9,7 @@ from torch.utils._pytree import tree_flatten, tree_unflatten
 from torch.utils.checkpoint import checkpoint
 
 import model as block
-from . import archive, decoder, memory, routing, vocabulary
+from . import archive, decoder, lexical, memory, routing, vocabulary
 from .config import ModelConfig
 from .copy_read import CopyHead
 from .refinement import Refinement
@@ -115,7 +115,12 @@ class Model(block.LaLaLanD):
         )
         pk, pv = block.pages(block.rope_rms(k, rot)), block.pages(v)
         means = x.unflatten(2, (2, 16)).mean(3).flatten(1, 2)
-        rkeys = F.normalize(self.router.k(means).float(), dim=-1, eps=1e-6)
+        # Fixed lexical routing needs no learned projections or page embeddings.
+        rkeys = (
+            x.new_empty(b, 2 * s, 0)
+            if c.retrieval == "lexical"
+            else F.normalize(self.router.k(means).float(), dim=-1, eps=1e-6)
+        )
         forget, write = self.gates(means)
         width = c.resident_pages if c.correction == "evicted" else None
         # Reuse the exact clean-key feature map for packed gain labels. Never
@@ -213,11 +218,11 @@ class Model(block.LaLaLanD):
             history = scan.history
             kept = keys, values, route
 
-        copy_ids = kept_ids = None
-        if self.copy_head is not None:
+        copy_ids = kept_ids = page_ids = None
+        if self.copy_head is not None or c.retrieval == "lexical":
             copy_ids = None if past is None else past.copy_ids
             if past is not None and copy_ids is None:
-                raise ValueError("copy-enabled scoring requires prefill with the same model")
+                raise ValueError("raw ID archive requires prefill with the same model")
             if not read_only:
                 page_ids = blocks.reshape(b, 2 * s, 16).to(torch.int32)
                 copy_ids = archive.Pages.append(copy_ids, page_ids.cpu() if offload else page_ids)
@@ -254,7 +259,11 @@ class Model(block.LaLaLanD):
                 context = raw[..., :-1] / raw[..., -1:].clamp_min(1e-12)
                 context = context.reshape_as(query).transpose(2, 3).reshape(b, s, t, d)
             plan = seed + self.plan_out(torch.zeros_like(context) if no_linear else context)
-            q = F.normalize(self.router.q(plan.mean(2)).float(), dim=-1, eps=1e-6)
+            q = (
+                plan.new_empty((b, s, 0), dtype=torch.float32)
+                if c.retrieval == "lexical"
+                else F.normalize(self.router.q(plan.mean(2)).float(), dim=-1, eps=1e-6)
+            )
         indexed = None
         if c.retrieval == "indexed":
             codes = None if skip else archive.hashes(q, self.hash_planes)
@@ -263,6 +272,18 @@ class Model(block.LaLaLanD):
             else:
                 new = archive.hashes(rkeys, self.hash_planes)
                 indexed, index = archive.lookup(new, codes, pos, offset, index)
+        elif c.retrieval == "lexical":
+            indexed, index = lexical.lookup(
+                page_ids,
+                pos,
+                offset,
+                index,
+                copy_ids,
+                b,
+                skip=skip,
+                diagnostics=diagnostics,
+                text_vocab=c.text_vocab,
+            )
         if skip:
             if prepared_latent is not None:
                 _, latent = self.refiner.advance(prior_latent, x, prepared_latent)

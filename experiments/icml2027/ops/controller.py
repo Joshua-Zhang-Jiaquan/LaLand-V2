@@ -294,7 +294,17 @@ def validate_spec(s):
             and all(permitted_checkpoint(x) for x in refs)
             and type(s["oracle"]) == bool
             and type(s["language"]) == bool
-            and type(s.get("head_off", False)) == bool,
+            and type(s.get("head_off", False)) == bool
+            and type(s.get("position", False)) == bool
+            and (
+                not s.get("position")
+                or (
+                    s["language"]
+                    and s["oracle"]
+                    and s.get("head_off")
+                    and all(x.startswith("results/") for x in refs)
+                )
+            ),
             "invalid development score",
         )
     else:
@@ -446,6 +456,8 @@ def submit(private, pilot, template, s, commit, restart):
         "train": "training/train.py",
         "score": "evaluation/score_checkpoint.py",
     }[s["kind"]]
+    if s.get("position"):
+        module = "evaluation/lexical.py"
     require((source / "experiments/icml2027" / module).is_file(), "missing module")
     release = digest(source / "files.sha256")
     inputs = check_inputs(private, pilot, s)

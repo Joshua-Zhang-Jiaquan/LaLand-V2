@@ -72,9 +72,15 @@ def backward(
         if extra:
             with execution.section(trace, "targets"):
                 options.update(extra(bundle, [begin + j for j in idx], rows, seeds))
+        audit = nullcontext()
+        if recipe.model == "research" and trace is not None:
+            from architecture.mass_audit import sample as record_mass
+
+            audit = record_mass(trace.mass_checks)
         with net.no_sync() if k + 1 < len(groups) else nullcontext():
             with (
                 execution.section(trace, "forward"),
+                audit,
                 torch.autocast(
                     device.type,
                     dtype=torch.bfloat16,
