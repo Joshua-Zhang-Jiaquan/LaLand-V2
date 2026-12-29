@@ -1,0 +1,95 @@
+{
+  "development_only": true,
+  "includes_teacher_preparation": false,
+  "records": [
+    {
+      "arm": "s17-lexical-s42",
+      "clock_sha256": "88b2dade97518f5dc0a67ffeadfa6b968e7f78386d5b81ffd01c32dec406c882",
+      "cold_replay_seconds": 46.89639972243457,
+      "final_exit_seconds": 0.02984889037908056,
+      "other_update_residual_seconds": 3.3054412277415453,
+      "post_replay_checkpoint_seconds": 34.16138679161666,
+      "report": "47abf0adbe3e8f09c32605c2e57e11a2bc843d2150b3bb2882118d9495a31f85",
+      "scheduler_gpu_hours": 1.9377777777777778,
+      "steady_positions_per_second": 421739.1735628449,
+      "trainer_gpu_hours": 1.8916990429183675,
+      "trainer_positions_per_second": 315337.28252845415,
+      "trainer_seconds": 851.2645693132654,
+      "training_seconds_after_replay": 636.71854703594,
+      "validation_and_sync_seconds": 130.15294564515352,
+      "validation_windows": [
+        {
+          "answers": true,
+          "seconds": 32.11642935313285,
+          "step": 128
+        },
+        {
+          "answers": false,
+          "seconds": 17.490151043981296,
+          "step": 256
+        },
+        {
+          "answers": true,
+          "seconds": 31.659701627679134,
+          "step": 273
+        },
+        {
+          "answers": false,
+          "seconds": 17.41067080106593,
+          "step": 384
+        },
+        {
+          "answers": true,
+          "seconds": 31.475992819294326,
+          "step": 512
+        }
+      ]
+    },
+    {
+      "arm": "s27-flat-s42",
+      "clock_sha256": "65340a37b945874b7ef2668a2c72ee43f582e252670a09a94b5304862cbe0eb1",
+      "cold_replay_seconds": 43.292074432130896,
+      "final_exit_seconds": 0.03399685956531062,
+      "other_update_residual_seconds": 3.261807657312706,
+      "post_replay_checkpoint_seconds": 38.07834653696058,
+      "report": "62ec69484afd8536552e19f95c6f1799f07ce2c029ed26b94160ecbd75995148",
+      "scheduler_gpu_hours": 2.3088888888888888,
+      "steady_positions_per_second": 417886.7701363701,
+      "trainer_gpu_hours": 2.273883197231011,
+      "trainer_positions_per_second": 262336.79737022694,
+      "trainer_seconds": 1023.2474387539551,
+      "training_seconds_after_replay": 640.0755626708269,
+      "validation_and_sync_seconds": 298.50565059715865,
+      "validation_windows": [
+        {
+          "answers": true,
+          "seconds": 69.44562655128536,
+          "step": 128
+        },
+        {
+          "answers": false,
+          "seconds": 44.95661660376931,
+          "step": 256
+        },
+        {
+          "answers": true,
+          "seconds": 70.10230666957797,
+          "step": 257
+        },
+        {
+          "answers": false,
+          "seconds": 44.87485089665276,
+          "step": 384
+        },
+        {
+          "answers": true,
+          "seconds": 69.12624987587323,
+          "step": 512
+        }
+      ]
+    }
+  ],
+  "seed": 42,
+  "version": "development-clock-v1",
+  "world": 8
+}

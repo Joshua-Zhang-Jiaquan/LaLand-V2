@@ -201,3 +201,9 @@ All 1,364 integrated CPU tests at commit `74f5866` passed. The new operator pack
 Eighteen of 38 screens are complete. The [four-way H/L comparison](screens/DECODER.md#does-the-loop-depend-on-how-tokens-are-decoded) found a 0.0380-nat difference between loop effects by decoder. S26 scored 6.9548 causal NLL and 236/512 exact answers. S27 and S28 are training the matched flat alternatives.
 
 The [eight-H100 synthetic restart](qualification/README.md) passed offline replay. The [transfer feasibility review](../../experiments/icml2027/transfer_readiness/README.md) shows all 207 possible pairings meet the size rule but highlights a projected compute shortfall. The [distance audit](../../experiments/icml2027/distance_review/README.md) found no genuinely remote replacement at the current maximum context. These three new CPU suites for architecture contrasts, transfer and distance passed 21, 49 and 33 checks. Sealed panels remain untouched.
+
+## 2026-12-29 11:39 UTC
+
+Nineteen of 38 screens have completed. The [first flat comparison](screens/STACK.md) lowered 16K text loss by 1.39%, recovered seven more net single keys and lost 18 linked answers. Its steady training rate was within 1% of S17. The two logs attribute 168.35 of 171.98 additional elapsed seconds to validation windows. S28 is training with a loop. S29 is the flat AR comparison.
+
+The [timing audit](../../experiments/icml2027/timing_dev/README.md), [batched scorer](../../experiments/icml2027/packed_suffix/README.md), [local numerical repair](../../experiments/icml2027/suffix_replay/README.md) and [short benchmark reviewer](../../experiments/icml2027/short_review/README.md) passed 13, 36, 32 and 35 CPU checks. The suffix repair only corrects errors on covered pages. Its synthetic fallback fraction reached 99.94% for one 524K lexical workload. It remains off. The benchmark checks used generated inputs. No external score or confirmation claim is available.

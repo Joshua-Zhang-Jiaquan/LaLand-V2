@@ -1,0 +1,698 @@
+{
+  "scope": "synthetic FP32 post-gate derivatives after BF16 input quantization. Independent FP64 positive reference.",
+  "seed": 341,
+  "torch_version": "2.8.0a0+5228986c39.nv25.06",
+  "training_authorized": false,
+  "trials": [
+    {
+      "fixture": "initial",
+      "memory": "additive",
+      "native": {
+        "max_mass_relative": 6.363320709694088e-07,
+        "min_mass": 965.8538208007812,
+        "mixed_derivative_relative": 3.4719779794848154e-07,
+        "mixed_read_max_abs": 2.1043601650116983e-07,
+        "state_relative": 6.857366262808756e-08,
+        "worst_state_derivative_relative": 2.154116763656754e-07
+      },
+      "positive_used": false,
+      "reference_min_mass": 965.8538697150999,
+      "suffix": {
+        "max_mass_relative": 6.363320709694088e-07,
+        "min_mass": 965.8538208007812,
+        "mixed_derivative_relative": 3.4719779794848154e-07,
+        "mixed_read_max_abs": 2.1043601650116983e-07,
+        "state_relative": 6.857366262808756e-08,
+        "worst_state_derivative_relative": 2.154116763656754e-07
+      },
+      "width": 3
+    },
+    {
+      "fixture": "initial",
+      "memory": "additive",
+      "native": {
+        "max_mass_relative": 6.363320709694088e-07,
+        "min_mass": 965.8538208007812,
+        "mixed_derivative_relative": 3.4719779794848154e-07,
+        "mixed_read_max_abs": 2.1043601650116983e-07,
+        "state_relative": 6.857366262808756e-08,
+        "worst_state_derivative_relative": 2.154116763656754e-07
+      },
+      "positive_used": false,
+      "reference_min_mass": 965.8538697150999,
+      "suffix": {
+        "max_mass_relative": 6.363320709694088e-07,
+        "min_mass": 965.8538208007812,
+        "mixed_derivative_relative": 3.4719779794848154e-07,
+        "mixed_read_max_abs": 2.1043601650116983e-07,
+        "state_relative": 6.857366262808756e-08,
+        "worst_state_derivative_relative": 2.154116763656754e-07
+      },
+      "width": 4
+    },
+    {
+      "fixture": "initial",
+      "memory": "additive",
+      "native": {
+        "max_mass_relative": 6.363320709694088e-07,
+        "min_mass": 965.8538208007812,
+        "mixed_derivative_relative": 3.4719779794848154e-07,
+        "mixed_read_max_abs": 2.1043601650116983e-07,
+        "state_relative": 6.857366262808756e-08,
+        "worst_state_derivative_relative": 2.154116763656754e-07
+      },
+      "positive_used": false,
+      "reference_min_mass": 965.8538697150999,
+      "suffix": {
+        "max_mass_relative": 6.363320709694088e-07,
+        "min_mass": 965.8538208007812,
+        "mixed_derivative_relative": 3.4719779794848154e-07,
+        "mixed_read_max_abs": 2.1043601650116983e-07,
+        "state_relative": 6.857366262808756e-08,
+        "worst_state_derivative_relative": 2.154116763656754e-07
+      },
+      "width": 8
+    },
+    {
+      "fixture": "contrast",
+      "memory": "additive",
+      "native": {
+        "max_mass_relative": 5.061639445861394e-07,
+        "min_mass": 966.084228515625,
+        "mixed_derivative_relative": 3.4833482631581214e-07,
+        "mixed_read_max_abs": 2.3732044657220897e-07,
+        "state_relative": 7.069501245954469e-08,
+        "worst_state_derivative_relative": 2.151536680242446e-07
+      },
+      "positive_used": true,
+      "reference_min_mass": 966.0845096899913,
+      "suffix": {
+        "max_mass_relative": 5.061639445861394e-07,
+        "min_mass": 966.084228515625,
+        "mixed_derivative_relative": 3.433425605331138e-07,
+        "mixed_read_max_abs": 2.3732044657220897e-07,
+        "state_relative": 6.365540890220732e-08,
+        "worst_state_derivative_relative": 2.151536680242446e-07
+      },
+      "width": 3
+    },
+    {
+      "fixture": "contrast",
+      "memory": "additive",
+      "native": {
+        "max_mass_relative": 5.061639445861394e-07,
+        "min_mass": 966.084228515625,
+        "mixed_derivative_relative": 3.4833482631581214e-07,
+        "mixed_read_max_abs": 2.3732044657220897e-07,
+        "state_relative": 7.069501245954469e-08,
+        "worst_state_derivative_relative": 2.151536680242446e-07
+      },
+      "positive_used": true,
+      "reference_min_mass": 966.0845096899913,
+      "suffix": {
+        "max_mass_relative": 5.061639445861394e-07,
+        "min_mass": 966.084228515625,
+        "mixed_derivative_relative": 3.4914939156259265e-07,
+        "mixed_read_max_abs": 2.3732044657220897e-07,
+        "state_relative": 6.83444662602513e-08,
+        "worst_state_derivative_relative": 2.151536680242446e-07
+      },
+      "width": 4
+    },
+    {
+      "fixture": "contrast",
+      "memory": "additive",
+      "native": {
+        "max_mass_relative": 5.061639445861394e-07,
+        "min_mass": 966.084228515625,
+        "mixed_derivative_relative": 3.4833482631581214e-07,
+        "mixed_read_max_abs": 2.3732044657220897e-07,
+        "state_relative": 7.069501245954469e-08,
+        "worst_state_derivative_relative": 2.151536680242446e-07
+      },
+      "positive_used": true,
+      "reference_min_mass": 966.0845096899913,
+      "suffix": {
+        "max_mass_relative": 5.061639445861394e-07,
+        "min_mass": 966.084228515625,
+        "mixed_derivative_relative": 3.4669090357215396e-07,
+        "mixed_read_max_abs": 2.3732044657220897e-07,
+        "state_relative": 8.511617425547786e-08,
+        "worst_state_derivative_relative": 2.151536680242446e-07
+      },
+      "width": 8
+    },
+    {
+      "fixture": "adversarial",
+      "memory": "additive",
+      "native": {
+        "max_mass_relative": 0.0006274749049531405,
+        "min_mass": 0.3415276110172272,
+        "mixed_derivative_relative": 3.3696748821705354e-07,
+        "mixed_read_max_abs": 1.1948490880042684e-07,
+        "state_relative": 2.638111812864933e-07,
+        "worst_state_derivative_relative": 3.1864278720204737e-07
+      },
+      "positive_used": true,
+      "reference_min_mass": 0.3417420455747927,
+      "suffix": {
+        "max_mass_relative": 3.287898136581406e-07,
+        "min_mass": 0.3417421579360962,
+        "mixed_derivative_relative": 3.231826358756349e-07,
+        "mixed_read_max_abs": 1.1948490880042684e-07,
+        "state_relative": 1.404422011129729e-07,
+        "worst_state_derivative_relative": 3.175995851610501e-07
+      },
+      "width": 3
+    },
+    {
+      "fixture": "adversarial",
+      "memory": "additive",
+      "native": {
+        "max_mass_relative": 0.0006274749049531405,
+        "min_mass": 0.3415276110172272,
+        "mixed_derivative_relative": 3.3696748821705354e-07,
+        "mixed_read_max_abs": 1.1948490880042684e-07,
+        "state_relative": 2.638111812864933e-07,
+        "worst_state_derivative_relative": 3.1864278720204737e-07
+      },
+      "positive_used": true,
+      "reference_min_mass": 0.3417420455747927,
+      "suffix": {
+        "max_mass_relative": 3.287898136581406e-07,
+        "min_mass": 0.3417421579360962,
+        "mixed_derivative_relative": 3.231826358756349e-07,
+        "mixed_read_max_abs": 1.1948490880042684e-07,
+        "state_relative": 1.404422011129729e-07,
+        "worst_state_derivative_relative": 3.175995851610501e-07
+      },
+      "width": 4
+    },
+    {
+      "fixture": "adversarial",
+      "memory": "additive",
+      "native": {
+        "max_mass_relative": 0.0006274749049531405,
+        "min_mass": 0.3415276110172272,
+        "mixed_derivative_relative": 3.3696748821705354e-07,
+        "mixed_read_max_abs": 1.1948490880042684e-07,
+        "state_relative": 2.638111812864933e-07,
+        "worst_state_derivative_relative": 3.1864278720204737e-07
+      },
+      "positive_used": true,
+      "reference_min_mass": 0.3417420455747927,
+      "suffix": {
+        "max_mass_relative": 3.287898136581406e-07,
+        "min_mass": 0.3417421579360962,
+        "mixed_derivative_relative": 3.231826358756349e-07,
+        "mixed_read_max_abs": 1.1948490880042684e-07,
+        "state_relative": 1.404422011129729e-07,
+        "worst_state_derivative_relative": 3.175995851610501e-07
+      },
+      "width": 8
+    },
+    {
+      "fixture": "one-older",
+      "memory": "additive",
+      "native": {
+        "max_mass_relative": 0.00014222570012517,
+        "min_mass": 1.0250803232192993,
+        "mixed_derivative_relative": 4.812130282022276e-07,
+        "mixed_read_max_abs": 1.7847201280729585e-07,
+        "state_relative": 1.8211101202563977e-07,
+        "worst_state_derivative_relative": 6.841312618249433e-07
+      },
+      "positive_used": false,
+      "reference_min_mass": 1.0252261367243816,
+      "suffix": {
+        "max_mass_relative": 0.00014222570012517,
+        "min_mass": 1.0250803232192993,
+        "mixed_derivative_relative": 4.812130282022276e-07,
+        "mixed_read_max_abs": 1.7847201280729585e-07,
+        "state_relative": 1.8211101202563977e-07,
+        "worst_state_derivative_relative": 6.841312618249433e-07
+      },
+      "width": 3
+    },
+    {
+      "fixture": "one-older",
+      "memory": "additive",
+      "native": {
+        "max_mass_relative": 0.00014222570012517,
+        "min_mass": 1.0250803232192993,
+        "mixed_derivative_relative": 4.812130282022276e-07,
+        "mixed_read_max_abs": 1.7847201280729585e-07,
+        "state_relative": 1.8211101202563977e-07,
+        "worst_state_derivative_relative": 6.841312618249433e-07
+      },
+      "positive_used": true,
+      "reference_min_mass": 1.0252261367243816,
+      "suffix": {
+        "max_mass_relative": 1.4153515836891344e-06,
+        "min_mass": 1.0252246856689453,
+        "mixed_derivative_relative": 4.812122590518576e-07,
+        "mixed_read_max_abs": 1.7847201280729585e-07,
+        "state_relative": 1.640974814628391e-07,
+        "worst_state_derivative_relative": 6.83962802351258e-07
+      },
+      "width": 4
+    },
+    {
+      "fixture": "one-older",
+      "memory": "additive",
+      "native": {
+        "max_mass_relative": 0.00014222570012517,
+        "min_mass": 1.0250803232192993,
+        "mixed_derivative_relative": 4.812130282022276e-07,
+        "mixed_read_max_abs": 1.7847201280729585e-07,
+        "state_relative": 1.8211101202563977e-07,
+        "worst_state_derivative_relative": 6.841312618249433e-07
+      },
+      "positive_used": true,
+      "reference_min_mass": 1.0252261367243816,
+      "suffix": {
+        "max_mass_relative": 1.4153515836891344e-06,
+        "min_mass": 1.0252246856689453,
+        "mixed_derivative_relative": 4.812122590518576e-07,
+        "mixed_read_max_abs": 1.7847201280729585e-07,
+        "state_relative": 1.640974814628391e-07,
+        "worst_state_derivative_relative": 6.83962802351258e-07
+      },
+      "width": 8
+    },
+    {
+      "fixture": "both-older",
+      "memory": "additive",
+      "native": {
+        "max_mass_relative": 9.504086161421277e-05,
+        "min_mass": 1.708547830581665,
+        "mixed_derivative_relative": 3.162997436240224e-07,
+        "mixed_read_max_abs": 5.2600638789090937e-08,
+        "state_relative": 2.699758786386601e-07,
+        "worst_state_derivative_relative": 6.743527129506504e-07
+      },
+      "positive_used": false,
+      "reference_min_mass": 1.7087102278739712,
+      "suffix": {
+        "max_mass_relative": 9.504086161421277e-05,
+        "min_mass": 1.708547830581665,
+        "mixed_derivative_relative": 3.162997436240224e-07,
+        "mixed_read_max_abs": 5.2600638789090937e-08,
+        "state_relative": 2.699758786386601e-07,
+        "worst_state_derivative_relative": 6.743527129506504e-07
+      },
+      "width": 3
+    },
+    {
+      "fixture": "both-older",
+      "memory": "additive",
+      "native": {
+        "max_mass_relative": 9.504086161421277e-05,
+        "min_mass": 1.708547830581665,
+        "mixed_derivative_relative": 3.162997436240224e-07,
+        "mixed_read_max_abs": 5.2600638789090937e-08,
+        "state_relative": 2.699758786386601e-07,
+        "worst_state_derivative_relative": 6.743527129506504e-07
+      },
+      "positive_used": false,
+      "reference_min_mass": 1.7087102278739712,
+      "suffix": {
+        "max_mass_relative": 9.504086161421277e-05,
+        "min_mass": 1.708547830581665,
+        "mixed_derivative_relative": 3.162997436240224e-07,
+        "mixed_read_max_abs": 5.2600638789090937e-08,
+        "state_relative": 2.699758786386601e-07,
+        "worst_state_derivative_relative": 6.743527129506504e-07
+      },
+      "width": 4
+    },
+    {
+      "fixture": "both-older",
+      "memory": "additive",
+      "native": {
+        "max_mass_relative": 9.504086161421277e-05,
+        "min_mass": 1.708547830581665,
+        "mixed_derivative_relative": 3.162997436240224e-07,
+        "mixed_read_max_abs": 5.2600638789090937e-08,
+        "state_relative": 2.699758786386601e-07,
+        "worst_state_derivative_relative": 6.743527129506504e-07
+      },
+      "positive_used": true,
+      "reference_min_mass": 1.7087102278739712,
+      "suffix": {
+        "max_mass_relative": 2.293354369019744e-07,
+        "min_mass": 1.7087098360061646,
+        "mixed_derivative_relative": 3.1577928140006756e-07,
+        "mixed_read_max_abs": 5.2600638789090937e-08,
+        "state_relative": 2.1560010083531154e-07,
+        "worst_state_derivative_relative": 6.743527129506504e-07
+      },
+      "width": 8
+    },
+    {
+      "fixture": "initial",
+      "memory": "gated",
+      "native": {
+        "max_mass_relative": 4.110890224789026e-07,
+        "min_mass": 879.96435546875,
+        "mixed_derivative_relative": 3.243878406288206e-07,
+        "mixed_read_max_abs": 1.65267959928439e-07,
+        "state_relative": 1.031556583049421e-07,
+        "worst_state_derivative_relative": 2.288583099519252e-07
+      },
+      "positive_used": false,
+      "reference_min_mass": 879.9646234655926,
+      "suffix": {
+        "max_mass_relative": 4.110890224789026e-07,
+        "min_mass": 879.96435546875,
+        "mixed_derivative_relative": 3.243878406288206e-07,
+        "mixed_read_max_abs": 1.65267959928439e-07,
+        "state_relative": 1.031556583049421e-07,
+        "worst_state_derivative_relative": 2.288583099519252e-07
+      },
+      "width": 3
+    },
+    {
+      "fixture": "initial",
+      "memory": "gated",
+      "native": {
+        "max_mass_relative": 4.110890224789026e-07,
+        "min_mass": 879.96435546875,
+        "mixed_derivative_relative": 3.243878406288206e-07,
+        "mixed_read_max_abs": 1.65267959928439e-07,
+        "state_relative": 1.031556583049421e-07,
+        "worst_state_derivative_relative": 2.288583099519252e-07
+      },
+      "positive_used": false,
+      "reference_min_mass": 879.9646234655926,
+      "suffix": {
+        "max_mass_relative": 4.110890224789026e-07,
+        "min_mass": 879.96435546875,
+        "mixed_derivative_relative": 3.243878406288206e-07,
+        "mixed_read_max_abs": 1.65267959928439e-07,
+        "state_relative": 1.031556583049421e-07,
+        "worst_state_derivative_relative": 2.288583099519252e-07
+      },
+      "width": 4
+    },
+    {
+      "fixture": "initial",
+      "memory": "gated",
+      "native": {
+        "max_mass_relative": 4.110890224789026e-07,
+        "min_mass": 879.96435546875,
+        "mixed_derivative_relative": 3.243878406288206e-07,
+        "mixed_read_max_abs": 1.65267959928439e-07,
+        "state_relative": 1.031556583049421e-07,
+        "worst_state_derivative_relative": 2.288583099519252e-07
+      },
+      "positive_used": false,
+      "reference_min_mass": 879.9646234655926,
+      "suffix": {
+        "max_mass_relative": 4.110890224789026e-07,
+        "min_mass": 879.96435546875,
+        "mixed_derivative_relative": 3.243878406288206e-07,
+        "mixed_read_max_abs": 1.65267959928439e-07,
+        "state_relative": 1.031556583049421e-07,
+        "worst_state_derivative_relative": 2.288583099519252e-07
+      },
+      "width": 8
+    },
+    {
+      "fixture": "contrast",
+      "memory": "gated",
+      "native": {
+        "max_mass_relative": 0.00032283746070127533,
+        "min_mass": 0.004228759091347456,
+        "mixed_derivative_relative": 2.9430758917661985e-07,
+        "mixed_read_max_abs": 3.9986382383006003e-07,
+        "state_relative": 0.0008031427214500901,
+        "worst_state_derivative_relative": 0.0015593853507478012
+      },
+      "positive_used": true,
+      "reference_min_mass": 0.004229823576910252,
+      "suffix": {
+        "max_mass_relative": 5.635536359016317e-07,
+        "min_mass": 0.0042298235930502415,
+        "mixed_derivative_relative": 2.942218768173384e-07,
+        "mixed_read_max_abs": 3.9986382383006003e-07,
+        "state_relative": 9.870713921606325e-08,
+        "worst_state_derivative_relative": 2.2014902730645783e-07
+      },
+      "width": 3
+    },
+    {
+      "fixture": "contrast",
+      "memory": "gated",
+      "native": {
+        "max_mass_relative": 0.00032283746070127533,
+        "min_mass": 0.004228759091347456,
+        "mixed_derivative_relative": 2.9430758917661985e-07,
+        "mixed_read_max_abs": 3.9986382383006003e-07,
+        "state_relative": 0.0008031427214500901,
+        "worst_state_derivative_relative": 0.0015593853507478012
+      },
+      "positive_used": true,
+      "reference_min_mass": 0.004229823576910252,
+      "suffix": {
+        "max_mass_relative": 5.095082274563599e-07,
+        "min_mass": 0.004229824058711529,
+        "mixed_derivative_relative": 2.942217867067473e-07,
+        "mixed_read_max_abs": 3.9986382383006003e-07,
+        "state_relative": 1.0164537090827343e-07,
+        "worst_state_derivative_relative": 2.2061289975409156e-07
+      },
+      "width": 4
+    },
+    {
+      "fixture": "contrast",
+      "memory": "gated",
+      "native": {
+        "max_mass_relative": 0.00032283746070127533,
+        "min_mass": 0.004228759091347456,
+        "mixed_derivative_relative": 2.9430758917661985e-07,
+        "mixed_read_max_abs": 3.9986382383006003e-07,
+        "state_relative": 0.0008031427214500901,
+        "worst_state_derivative_relative": 0.0015593853507478012
+      },
+      "positive_used": true,
+      "reference_min_mass": 0.004229823576910252,
+      "suffix": {
+        "max_mass_relative": 5.095082274563599e-07,
+        "min_mass": 0.0042298235930502415,
+        "mixed_derivative_relative": 2.94222565589991e-07,
+        "mixed_read_max_abs": 3.9986382383006003e-07,
+        "state_relative": 1.0373403421112316e-07,
+        "worst_state_derivative_relative": 2.2072610216994135e-07
+      },
+      "width": 8
+    },
+    {
+      "fixture": "adversarial",
+      "memory": "gated",
+      "native": {
+        "max_mass_relative": 2.339949336587959,
+        "min_mass": -2.4886576284188777e-05,
+        "mixed_derivative_relative": 3.710281905504416e-07,
+        "mixed_read_max_abs": 7.233991738964107e-08,
+        "state_relative": 0.0012545482494033303,
+        "worst_state_derivative_relative": 0.0023012547852963813
+      },
+      "positive_used": true,
+      "reference_min_mass": 1.857277406290587e-05,
+      "suffix": {
+        "max_mass_relative": 6.386677250338458e-07,
+        "min_mass": 1.857276220107451e-05,
+        "mixed_derivative_relative": 2.594820800609295e-07,
+        "mixed_read_max_abs": 7.233991738964107e-08,
+        "state_relative": 1.4375969895895827e-07,
+        "worst_state_derivative_relative": 7.017385735593903e-07
+      },
+      "width": 3
+    },
+    {
+      "fixture": "adversarial",
+      "memory": "gated",
+      "native": {
+        "max_mass_relative": 2.339949336587959,
+        "min_mass": -2.4886576284188777e-05,
+        "mixed_derivative_relative": 3.710281905504416e-07,
+        "mixed_read_max_abs": 7.233991738964107e-08,
+        "state_relative": 0.0012545482494033303,
+        "worst_state_derivative_relative": 0.0023012547852963813
+      },
+      "positive_used": true,
+      "reference_min_mass": 1.857277406290587e-05,
+      "suffix": {
+        "max_mass_relative": 6.386677250338458e-07,
+        "min_mass": 1.857276220107451e-05,
+        "mixed_derivative_relative": 2.5948208006090804e-07,
+        "mixed_read_max_abs": 7.233991738964107e-08,
+        "state_relative": 1.4060613624547266e-07,
+        "worst_state_derivative_relative": 6.270230622923259e-07
+      },
+      "width": 4
+    },
+    {
+      "fixture": "adversarial",
+      "memory": "gated",
+      "native": {
+        "max_mass_relative": 2.339949336587959,
+        "min_mass": -2.4886576284188777e-05,
+        "mixed_derivative_relative": 3.710281905504416e-07,
+        "mixed_read_max_abs": 7.233991738964107e-08,
+        "state_relative": 0.0012545482494033303,
+        "worst_state_derivative_relative": 0.0023012547852963813
+      },
+      "positive_used": true,
+      "reference_min_mass": 1.857277406290587e-05,
+      "suffix": {
+        "max_mass_relative": 6.386677250338458e-07,
+        "min_mass": 1.857276220107451e-05,
+        "mixed_derivative_relative": 2.5948208006090804e-07,
+        "mixed_read_max_abs": 7.233991738964107e-08,
+        "state_relative": 1.4060613624547266e-07,
+        "worst_state_derivative_relative": 6.270230622923259e-07
+      },
+      "width": 8
+    },
+    {
+      "fixture": "one-older",
+      "memory": "gated",
+      "native": {
+        "max_mass_relative": 0.8183800374663214,
+        "min_mass": 9.084797056857497e-05,
+        "mixed_derivative_relative": 3.007749679584351e-07,
+        "mixed_read_max_abs": 9.08366371565883e-08,
+        "state_relative": 0.0006350289124373797,
+        "worst_state_derivative_relative": 0.002412850204466534
+      },
+      "positive_used": false,
+      "reference_min_mass": 4.996093704105987e-05,
+      "suffix": {
+        "max_mass_relative": 0.8183800374663214,
+        "min_mass": 9.084797056857497e-05,
+        "mixed_derivative_relative": 3.007749679584351e-07,
+        "mixed_read_max_abs": 9.08366371565883e-08,
+        "state_relative": 0.0006350289124373797,
+        "worst_state_derivative_relative": 0.002412850204466534
+      },
+      "width": 3
+    },
+    {
+      "fixture": "one-older",
+      "memory": "gated",
+      "native": {
+        "max_mass_relative": 0.8183800374663214,
+        "min_mass": 9.084797056857497e-05,
+        "mixed_derivative_relative": 3.007749679584351e-07,
+        "mixed_read_max_abs": 9.08366371565883e-08,
+        "state_relative": 0.0006350289124373797,
+        "worst_state_derivative_relative": 0.002412850204466534
+      },
+      "positive_used": true,
+      "reference_min_mass": 4.996093704105987e-05,
+      "suffix": {
+        "max_mass_relative": 5.681728564471516e-07,
+        "min_mass": 4.996090865461156e-05,
+        "mixed_derivative_relative": 3.007669172298688e-07,
+        "mixed_read_max_abs": 9.08366371565883e-08,
+        "state_relative": 1.7503760458709138e-07,
+        "worst_state_derivative_relative": 4.5217898528883346e-07
+      },
+      "width": 4
+    },
+    {
+      "fixture": "one-older",
+      "memory": "gated",
+      "native": {
+        "max_mass_relative": 0.8183800374663214,
+        "min_mass": 9.084797056857497e-05,
+        "mixed_derivative_relative": 3.007749679584351e-07,
+        "mixed_read_max_abs": 9.08366371565883e-08,
+        "state_relative": 0.0006350289124373797,
+        "worst_state_derivative_relative": 0.002412850204466534
+      },
+      "positive_used": true,
+      "reference_min_mass": 4.996093704105987e-05,
+      "suffix": {
+        "max_mass_relative": 5.681728564471516e-07,
+        "min_mass": 4.996090865461156e-05,
+        "mixed_derivative_relative": 3.0076691723010825e-07,
+        "mixed_read_max_abs": 9.08366371565883e-08,
+        "state_relative": 1.796785344384228e-07,
+        "worst_state_derivative_relative": 4.5233784115225676e-07
+      },
+      "width": 8
+    },
+    {
+      "fixture": "both-older",
+      "memory": "gated",
+      "native": {
+        "max_mass_relative": 0.0014746399304029004,
+        "min_mass": 8.779545896686614e-05,
+        "mixed_derivative_relative": 2.4953499883701685e-07,
+        "mixed_read_max_abs": 6.492557647064245e-08,
+        "state_relative": 0.00020151352986044546,
+        "worst_state_derivative_relative": 0.0006781282957677047
+      },
+      "positive_used": false,
+      "reference_min_mass": 8.792511685506596e-05,
+      "suffix": {
+        "max_mass_relative": 0.0014746399304029004,
+        "min_mass": 8.779545896686614e-05,
+        "mixed_derivative_relative": 2.4953499883701685e-07,
+        "mixed_read_max_abs": 6.492557647064245e-08,
+        "state_relative": 0.00020151352986044546,
+        "worst_state_derivative_relative": 0.0006781282957677047
+      },
+      "width": 3
+    },
+    {
+      "fixture": "both-older",
+      "memory": "gated",
+      "native": {
+        "max_mass_relative": 0.0014746399304029004,
+        "min_mass": 8.779545896686614e-05,
+        "mixed_derivative_relative": 2.4953499883701685e-07,
+        "mixed_read_max_abs": 6.492557647064245e-08,
+        "state_relative": 0.00020151352986044546,
+        "worst_state_derivative_relative": 0.0006781282957677047
+      },
+      "positive_used": false,
+      "reference_min_mass": 8.792511685506596e-05,
+      "suffix": {
+        "max_mass_relative": 0.0014746399304029004,
+        "min_mass": 8.779545896686614e-05,
+        "mixed_derivative_relative": 2.4953499883701685e-07,
+        "mixed_read_max_abs": 6.492557647064245e-08,
+        "state_relative": 0.00020151352986044546,
+        "worst_state_derivative_relative": 0.0006781282957677047
+      },
+      "width": 4
+    },
+    {
+      "fixture": "both-older",
+      "memory": "gated",
+      "native": {
+        "max_mass_relative": 0.0014746399304029004,
+        "min_mass": 8.779545896686614e-05,
+        "mixed_derivative_relative": 2.4953499883701685e-07,
+        "mixed_read_max_abs": 6.492557647064245e-08,
+        "state_relative": 0.00020151352986044546,
+        "worst_state_derivative_relative": 0.0006781282957677047
+      },
+      "positive_used": true,
+      "reference_min_mass": 8.792511685506596e-05,
+      "suffix": {
+        "max_mass_relative": 5.755828372683327e-07,
+        "min_mass": 8.792516746325418e-05,
+        "mixed_derivative_relative": 2.489401680129895e-07,
+        "mixed_read_max_abs": 6.492557647064245e-08,
+        "state_relative": 1.575468128267178e-07,
+        "worst_state_derivative_relative": 4.336535674437847e-07
+      },
+      "width": 8
+    }
+  ]
+}
