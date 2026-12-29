@@ -1,5 +1,7 @@
 # LaLand-V2
 
+[**ICML 2027 research protocol**](PLAN.md) · [Current experiments and evidence](results/icml2027/STATUS.md) · [Team responsibilities](AGENTS.md)
+
 [**H/L 200M masked-block training**](experiments/hl-block200/README.md) · [16K attention screen and gated 10B curriculum](results/hl-block200/README.md)
 
 [**Next stage · 524,288-token context**](results/hl-nex-context/PLAN-512K.md) · Development diagnostics, linked training and promotion rules.
