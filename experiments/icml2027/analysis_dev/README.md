@@ -93,3 +93,21 @@ python -m analysis_dev.route_audit --name "$ID" --private "$PRIVATE" --pilot "$P
 ```
 
 Retain the [route observer](../evaluation/ROUTE_AUDIT.md) and [frozen reader](../content_reader/DEVELOPMENT.md) at their published source digests. Never publish the private shards.
+
+### Conditional routing and teacher preflight
+
+Use the reviewed screen checkout on the import path and the original development manifests. Keep private output, including case scores and rank commitments, outside the repository. Each scoring command creates a fresh output. The protected pair search checks page coverage without running a language model. The CPU runner is an independent BF16 check of generated answers with the CPU random number generator. Compare its two routes within the run. Keep the H100 comparison separate.
+
+```sh
+python -m campaign.preflight --private "$PRIVATE" --out "$FRESH_PREFLIGHT"
+python -m analysis_dev.protected --private "$PRIVATE" --pilot "$PILOT" \
+    --reports "$REPORTS" --out "$FRESH_COVERAGE"
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+python -m analysis_dev.conditional_cpu \
+    --checkpoint "$PRIVATE/results/s17-lexical-s42/step-000512.pt" \
+    --data "$PILOT" --out "$CPU_DIR"
+python -m analysis_dev.conditional_cpu --verify "$LOGGED_COMPLETE_SHA256" \
+    --data "$PILOT" --out "$CPU_DIR"
+```
+
+Retain the complete digest from the first process for the second check. Only the verified aggregate is eligible for publication. For the eight-rank replay use [the GPU reader](../conditional_reader/README.md). The [context checks](../context_dev/README.md) and the [operator qualification](../long_probe/README.md) have separate commands and input contracts.

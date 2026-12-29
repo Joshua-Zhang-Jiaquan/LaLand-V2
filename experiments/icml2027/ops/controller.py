@@ -322,7 +322,40 @@ def check_inputs(private, pilot, s):
     return checks
 
 
+REVIEW_MODULES = {
+    "score-protected": ("conditional_reader.development", ["17-lexical"]),
+    "score-context": (
+        "context_dev",
+        ["17-lexical", "21-local", "22-persistent", "23-latent", "24-latent-persistent"],
+    ),
+    "score-r8": ("context_dev", ["21-local"]),
+}
+
+
+def review_mode(s):
+    operation = s.get("observer")
+    if operation is None and s["id"] not in REVIEW_MODULES:
+        return None
+    require(s["id"] in REVIEW_MODULES and operation == s["id"], "unknown review")
+    module, labels = REVIEW_MODULES[operation]
+    require(
+        set(s)
+        == {"kind", "phase", "minutes", "id", "checkpoints", "observer", "oracle", "language"}
+        and not (s["oracle"] or s["language"])
+        and s["checkpoints"] == [f"results/s{label}-s42/step-000512.pt" for label in labels],
+        "nonmatching review",
+    )
+    return module
+
+
+def train_module(s):
+    """Validated teacher-bearing jobs need the one-time device adapter."""
+    return "ops.latent_train" if s.get("teacher") else "training.train"
+
+
 def score_module(s):
+    if "observer" in s:
+        return review_mode(s)
     if "finalist_plan" in s:
         return "finalist_worker"
     if s.get("content"):
@@ -339,13 +372,24 @@ def validate_spec(s):
         s["phase"] in PHASE_HOURS and type(s["minutes"]) is int and 15 <= s["minutes"] <= 2880,
         "runtime or phase",
     )
-    if s["kind"] == "diagnose":
+    if s["kind"] == "qualify":
+        require(
+            set(s) == {"kind", "phase", "id", "minutes", "source"}
+            and s["phase"] == "diagnose"
+            and rid == "qualify-memory-v1"
+            and s["minutes"] <= 90
+            and type(s["source"]) is str
+            and re.fullmatch("[0-9a-f]{64}", s["source"]),
+            "invalid synthetic qualification",
+        )
+    elif s["kind"] == "diagnose":
         require(
             s["phase"] == "diagnose" and re.fullmatch("[AB]/step-[0-9]{6}\\.pt", s["checkpoint"]),
             "invalid checkpoint",
         )
     elif s["kind"] == "score":
         refs = s["checkpoints"]
+        review_mode(s)
         if "finalist_plan" in s or rid.startswith("score-finalists"):
             validate_finalist_score(s)
         require(type(s.get("content", False)) == bool, "invalid content flag")
@@ -528,16 +572,25 @@ def submit(private, pilot, template, s, commit, restart):
     source = freeze(private, commit)
     module = {
         "diagnose": "evaluation/diagnose.py",
-        "train": "training/train.py",
+        "train": train_module(s).replace(".", "/") + ".py",
+        "qualify": "long_probe/qualify.py",
         "score": "evaluation/score_checkpoint.py",
     }[s["kind"]]
     if s["kind"] == "score":
-        module = (
-            "finalist_worker/__main__.py"
-            if "finalist_plan" in s
-            else score_module(s).replace(".", "/") + ".py"
-        )
+        module = score_module(s)
+        module = module.replace(".", "/") + ".py" if "." in module else module + "/__main__.py"
     require((source / "experiments/icml2027" / module).is_file(), "missing module")
+    if s["kind"] == "qualify":
+        import sys
+
+        path = source / "experiments/icml2027" / module
+        pin = subprocess.check_output(
+            [sys.executable, "-I", "-B", str(path), "--print-source-sha256"],
+            cwd=source,
+            text=True,
+            timeout=120,
+        ).strip()
+        require(pin == s["source"], "wrong qualification release")
     release = digest(source / "files.sha256")
     inputs = check_inputs(private, pilot, s)
     snapshot = account(private, template, pilot)

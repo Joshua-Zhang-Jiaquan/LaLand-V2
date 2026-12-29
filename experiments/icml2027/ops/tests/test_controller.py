@@ -131,7 +131,9 @@ def test_no_teaching_from_confirmation(tmp_path):
     manifest = tmp_path / "ledger/teacher-42/001/spec.json"
     manifest.parent.mkdir(parents=True)
     c.save(manifest, dict(phase="confirmation"))
+    assert c.train_module(s) == "training.train"
     s = dict(s, teacher=teacher)
+    assert c.train_module(s) == "ops.latent_train"
     assert c.validate_spec(s) == s["id"]
     with pytest.raises(ValueError, match="development only"):
         c.check_inputs(tmp_path, tmp_path / "pilot", s)
@@ -268,3 +270,77 @@ def test_finalist_measurement_protects_plan(tmp_path, monkeypatch):
     lock.write_text("changed")
     with pytest.raises(ValueError, match="changed finalist"):
         c.finalist_plan(tmp_path, request)
+
+
+@pytest.mark.parametrize("name", sorted(c.REVIEW_MODULES))
+def test_preregistered_review_slots(name, tmp_path, monkeypatch):
+    s = c.read(c.REPO / ("experiments/icml2027/configs/" + name + ".json"))
+    assert c.validate_spec(s) == name
+    for fields in (
+        dict(observer=None),
+        dict(observer="other"),
+        dict(id="unknown"),
+        dict(language=True),
+        dict(position=True),
+        dict(oracle=True),
+        dict(content=True),
+        dict(checkpoints=["pins/B/step-008834.pt"]),
+    ):
+        with pytest.raises(ValueError):
+            c.validate_spec(dict(s, **fields))
+    args = _score_args(tmp_path, monkeypatch, s, name)
+    assert args[args.index("--module") + 1] == c.REVIEW_MODULES[name][0]
+    assert ("--extrapolate" in args) == (name == "score-r8")
+    assert not {"--oracle", "--position", "--head-off", "--language"} & set(args)
+    if name == "score-protected":
+        assert "--sha256" not in args
+    else:
+        off = args.index("--sha256") + 1
+        assert args[off : off + len(s["checkpoints"])] == [
+            c.digest(tmp_path / k) for k in s["checkpoints"]
+        ]
+
+
+def test_synthetic_qualification_never_accepts_corpus_or_checkpoint(tmp_path, monkeypatch):
+    req = dict(
+        kind="qualify", id="qualify-memory-v1", phase="diagnose", minutes=60, source="a" * 64
+    )
+    name = c.validate_spec(req)
+    for patch in (
+        dict(id="train"),
+        dict(phase="screen"),
+        dict(source="z" * 64),
+        dict(minutes=180),
+        dict(checkpoints=["pins/B/step-008834.pt"]),
+        dict(data="document"),
+        dict(teacher=None),
+    ):
+        with pytest.raises(ValueError):
+            c.validate_spec(dict(req, **patch))
+    work = tmp_path / "ledger" / name / "001"
+    pilot = tmp_path / "pilot"
+    repo = tmp_path / "release/qtest"
+    cli = repo / "experiments/icml2027/long_probe/qualify.py"
+    for key in (work, pilot, cli.parent, tmp_path / "hl-next16"):
+        key.mkdir(parents=True)
+    cli.touch()
+    (tmp_path / "hl-next16/hold").touch()
+    (repo / "files.sha256").write_text("source")
+    monkeypatch.setattr(w, "REPO", repo)
+    c.save(work / "spec.json", req)
+    c.save(
+        work / "manifest.json",
+        dict(
+            spec=c.digest(work / "spec.json"),
+            name=name + "/001",
+            phase=req["phase"],
+            release=c.digest(repo / "files.sha256"),
+            inputs={},
+            commit="qtest",
+        ),
+    )
+    args, minutes = w.launch_arguments(work, tmp_path, pilot, c.digest(work / "manifest.json"))
+    assert minutes == 60 and args[args.index("--source-sha256") + 1] == req["source"]
+    assert {"--no-python", "-B", "-u", "-I", str(cli), "--nproc-per-node=8"} <= set(args)
+    assert not {"--data", "--module", "--checkpoint", str(pilot)} & set(args)
+    assert c.check_inputs(tmp_path, pilot, req) == {}

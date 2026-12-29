@@ -8,6 +8,7 @@ from pathlib import Path
 from .controller import (
     finalist_plan,
     score_module,
+    train_module,
     REPO,
     TOKENIZERS,
     TOKENIZER_WHEEL,
@@ -42,6 +43,27 @@ def launch_arguments(work, private, pilot, expected):
             f.resolve() == f and f.is_file() and read(f.with_suffix(".json"))["sha256"] == h,
             "input changed",
         )
+    if s["kind"] == "qualify":
+        require(not target.exists() and m.get("inputs") == {}, "synthetic input or output")
+        cli = REPO / "experiments/icml2027/long_probe/qualify.py"
+        require(cli.is_file() and cli.resolve() == cli, "missing qualification CLI")
+        return [
+            "torchrun",
+            "--standalone",
+            "--nnodes=1",
+            "--nproc-per-node=8",
+            "--max-restarts=0",
+            "--no-python",
+            sys.executable,
+            "-I",
+            "-B",
+            "-u",
+            str(cli),
+            "--source-sha256",
+            s["source"],
+            "--out",
+            str(target),
+        ], s["minutes"]
     if s["kind"] == "diagnose":
         ck = private / "pins" / s["checkpoint"]
         require(
@@ -56,6 +78,10 @@ def launch_arguments(work, private, pilot, expected):
             "--checkpoint",
             *(str(private / name) for name in s["checkpoints"]),
         ]
+        if score_module(s) == "context_dev":
+            module.extend(["--sha256", *(m["inputs"][name] for name in s["checkpoints"])])
+            if s["id"] == "score-r8":
+                module.append("--extrapolate")
         if "finalist_plan" in s:
             module.insert(1, "run")
             module.extend(
@@ -71,7 +97,7 @@ def launch_arguments(work, private, pilot, expected):
             module.append("--language")
     else:
         require(read(work / "config.json") == s["config"], "training config changed")
-        module = ["training.train", "--config", str(work / "config.json")]
+        module = [train_module(s), "--config", str(work / "config.json")]
         if s.get("teacher"):
             require(m["inputs"] == {s["teacher"]: s["config"]["teacher_sha256"]}, "unbound teacher")
             module.extend(["--teacher", str(private / s["teacher"])])
