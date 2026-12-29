@@ -46,3 +46,9 @@ The [calendar review](../../../experiments/icml2027/calendar_review/README.md) a
 ## Converting and padding vocabulary gradients
 
 The [direct FP32 gradient probe](../../../experiments/icml2027/projection_grad/README.md) kept the same row cast reuse on both sides. In two independent two-rank CPU runs it reproduced the reference gradients, model and optimizer through two updates per variant. At full vocabulary dimensions, the CPU profiler measured 242.26 MiB and 484.51 MiB less allocated memory inside one vocabulary-view derivative at widths 256 and 512 respectively. The CPU allocation totals cannot establish a peak-memory reduction or higher H100 throughput.
+
+## Does the final K/V size describe the serving peak?
+
+The [native cache lifetime calculation](../../../experiments/icml2027/cache_lifetime/README.md) covers both the full prefill pass and a separate prompt followed by 256 generated tokens. At 200M, batch eight and 524,288 positions, dense, sparse and hybrid controls all end with 56 GiB of BF16 keys and values. The current full prefill needs at least 111.5625 GiB because the old and new states overlap. Dense serving retains still more versions and reaches a lower bound of 223.97 GiB. At 1B the final payload alone is 144 GiB.
+
+These integer bounds apply to the named inference implementations. They exclude workspaces, model parameters and other caches. They reveal a constraint on the compulsory serving comparison, independent of whether a training job fits. A change of cache layout or prefill boundaries needs matched numerical and cost checks before it could supply evidence for that comparison.

@@ -337,3 +337,7 @@ The [generated S17 derivative comparison](../../experiments/icml2027/projection_
 ## 2026-12-29 19:25 UTC
 
 [Selective repair](../../experiments/icml2027/mass_replay/README.md) matched the maximum relative mass error of the direct batched positive reader on 47 CPU fixtures. It also missed a constructed error in a value column. After a synthetic input check stopped the first attempt, two full runs compared 32 matched timing cases each. On 24 ordinary schedules the method saved 40–42% of the always-positive time while retaining the native graph for backward. It lost the time advantage when most requests triggered a repair. All 49 combined CPU tests passed. No training code, hardware gate or screen changed.
+
+## 2026-12-29 19:34 UTC
+
+[Cache lifetimes](../../experiments/icml2027/cache_lifetime/README.md) explain why the final footprint understates the cost of three single-pass controls. At 200M and batch eight the standard 524K full prefill retains at least 111.5625 GiB of BF16 K/V. Seven standard-library checks passed. The regenerated 160 rows have SHA-256 `2f94042bc7203c36251d5786bb79a4c7f963fd7f9269e789a40f903ff3fa1bb2`. This is static accounting. No long-context test ran and no comparison or model is promoted.
