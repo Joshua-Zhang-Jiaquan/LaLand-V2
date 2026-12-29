@@ -27,3 +27,29 @@ python -m pytest -q --import-mode=importlib experiments/icml2027/expense_review/
 ```
 
 The code takes the existing dispatch lock in shared mode, reads operator records and emits a case-free aggregate. It never calls the scheduler, inspects a checkpoint or reads data examples. A changed digest, repeated scheduler identity, malformed number or conflicting closure prevents publication.
+
+## Can the recorded launch code be reconstructed?
+
+**All seven historical release manifests matched.** The [independent reader](sources.py) used the committed Git objects and the public [accounting snapshot](../../../results/icml2027/qualification/billed-37.json) at [311e582](https://github.com/Joshua-Zhang-Jiaquan/LaLand-V2/commit/311e582d3e4cda74b2f7465e547d7b537b7b1825f6564e4bbcfa3a72e413ac13). Two executions produced identical [results](../../../results/icml2027/qualification/source-replay.json). No private ledger, scheduler, live worktree manifest or evaluation cases enter this replay.
+
+| Git revision | Files in launch manifest | Recorded attempts | Reports with direct receipts | Unresolved |
+|---|---:|---:|---:|---:|
+| 2ba9e052 | 142 | 1 | 1 | 0 |
+| 52c103ef | 63 | 3 | 3 | 0 |
+| 74f58660 | 401 | 1 | 0 | 0 |
+| a721636e | 114 | 17 | 16 | 1 |
+| afc30942 | 24 | 4 | 4 | 0 |
+| c0695876 | 35 | 6 | 6 | 0 |
+| ebdcad00 | 206 | 6 | 2 | 0 |
+
+The reader follows the exact Git tree order under both experiment roots. It includes Python, shell and JSON files outside test directories. It reconstructs every blob ID, checks its length and hashes the raw content for the launcher's two-space manifest format. This also checks that the reported commits are ancestors of the frozen snapshot. No historical code is executed.
+
+In 32 public reports the receipt includes an attempt count, configuration hash, release hash, commit, run name and scheduler hours. Every field agreed with the recorded attempt, including all 23 completed training screens. The six other entries are two qualification tasks, the unresolved S33 attempt and the context, protected-route and eight-round scoring jobs. Their launch manifests matched. The synthetic restart report and both latent projection probes also agreed on their respective source identities. The replay cannot establish which modules a remote process actually imported, supply missing terminal receipts or prove a measured result.
+
+Reproduce from the repository root with complete local SHA-256 Git history through the snapshot. The reader disables remote protocols and checks only this dated record even as the branch advances.
+
+```bash
+export PYTHONPATH="$PWD/experiments/icml2027"
+python -S -m expense_review.sources | cmp - results/icml2027/qualification/source-replay.json
+python -S -m unittest expense_review.tests.test_sources
+```
