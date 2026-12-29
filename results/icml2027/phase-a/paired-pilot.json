@@ -1,0 +1,167 @@
+{
+  "bindings": 80,
+  "comparisons": {
+    "diag-b128_minus_diag-a128": {
+      "answer_span_present": {
+        "ci95": [
+          0.0,
+          0.0375
+        ],
+        "estimate": 0.0125
+      },
+      "copy_possible": {
+        "ci95": [
+          0.0,
+          0.0375
+        ],
+        "estimate": 0.0125
+      },
+      "exact": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "estimate": 0.0
+      },
+      "forced_effect": {
+        "ci95": [
+          -0.0001875355839729309,
+          0.0030844089388847346
+        ],
+        "estimate": 0.0012580573558807373
+      },
+      "nll": {
+        "ci95": [
+          -0.023538103401660918,
+          0.2099158549308775
+        ],
+        "estimate": 0.0993118166923523
+      },
+      "oracle_exact": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "estimate": 0.0
+      },
+      "region": {
+        "ci95": [
+          -0.0875,
+          0.1125
+        ],
+        "estimate": 0.0125
+      },
+      "selected": {
+        "ci95": [
+          0.0,
+          0.0375
+        ],
+        "estimate": 0.0125
+      }
+    },
+    "diag-b4736_minus_diag-b128": {
+      "answer_span_present": {
+        "ci95": [
+          -0.0375,
+          0.0375
+        ],
+        "estimate": 0.0
+      },
+      "copy_possible": {
+        "ci95": [
+          -0.0375,
+          0.0375
+        ],
+        "estimate": 0.0
+      },
+      "exact": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "estimate": 0.0
+      },
+      "forced_effect": {
+        "ci95": [
+          0.07221388176083565,
+          0.16391650438308714
+        ],
+        "estimate": 0.1161334216594696
+      },
+      "nll": {
+        "ci95": [
+          -0.3651093360781669,
+          0.07978064864873881
+        ],
+        "estimate": -0.132567834854126
+      },
+      "oracle_exact": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "estimate": 0.0
+      },
+      "region": {
+        "ci95": [
+          -0.1125,
+          0.0625
+        ],
+        "estimate": -0.025
+      },
+      "selected": {
+        "ci95": [
+          -0.0375,
+          0.0375
+        ],
+        "estimate": 0.0
+      }
+    }
+  },
+  "documents": 40,
+  "draws": 10000,
+  "evaluator": "3784ad5118f94e401b43e860ee947cb0729db6e59577d932b67d389736b6596c",
+  "measurements": {
+    "diag-a128": {
+      "checkpoint": "b722556c5653706bf52052dda2b74061f85859c5a40f62a532f85827ddaebb0b",
+      "means": {
+        "answer_span_present": 0.0,
+        "copy_possible": 0.0,
+        "exact": 0.0,
+        "forced_effect": -8.211135864257812e-05,
+        "nll": 10.757408118247985,
+        "oracle_exact": 0.0,
+        "region": 0.05,
+        "selected": 0.0
+      }
+    },
+    "diag-b128": {
+      "checkpoint": "3bff33644229c6bfe404fb3691b9f31a3b01b6dedba60dff0911a2fa31125987",
+      "means": {
+        "answer_span_present": 0.0125,
+        "copy_possible": 0.0125,
+        "exact": 0.0,
+        "forced_effect": 0.001175945997238159,
+        "nll": 10.856719934940338,
+        "oracle_exact": 0.0,
+        "region": 0.0625,
+        "selected": 0.0125
+      }
+    },
+    "diag-b4736": {
+      "checkpoint": "26f6f2d500c08c4f727beb8f5123ea1e315caf5bfe5ef00f29be4764c8e8f643",
+      "means": {
+        "answer_span_present": 0.0125,
+        "copy_possible": 0.0125,
+        "exact": 0.0,
+        "forced_effect": 0.11730936765670777,
+        "nll": 10.724152100086211,
+        "oracle_exact": 0.0,
+        "region": 0.0375,
+        "selected": 0.0125
+      }
+    }
+  },
+  "seed": 42,
+  "split": "development"
+}

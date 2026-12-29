@@ -32,3 +32,43 @@ Each job used eight H100s in BF16 and two fresh bindings per document. The first
 The [B-4,736 diagnostic](diag-b4736.json) found the target region in 3 of 80 intact probes. The target made the shortlist three times and entered the selected pair once. The live model and forced-correct control each produced zero exact four-token answers. Wrong minus correct masked answer NLL averaged **0.1173 nats per token**, with 95% interval **[0.0738, 0.1648]**. The low retrieval rate and failed forced generation both need attention.
 
 The [A-128 replay](diag-a128.json) reproduced all historical region, page, first-token, exact, removal, update and unrelated-answer outcomes over the 40 original bindings. The maximum absolute first-token loss difference was 0.000012 nats. The wrong-minus-correct NLL contrast was −0.00008 with interval [−0.00028, 0.00012]. A matched B-128 run is required to compare weighting choices.
+
+## Matched A/B replay and later B
+
+[B-128](diag-b128.json) also reproduced the original categorical outcomes on all 40 documents. Its largest first-slot NLL deviation was 0.000050 nats. The corresponding CPU interventions are [A at 128](attention-a128.json) and [B at 128](attention-b128.json). CPU and GPU use different numerical kernels. Only the GPU trials enter the matched estimates below.
+
+| Frozen checkpoint | Region hits / 80 | Shortlist hits | Selected hits | Answer NLL | Correct-page advantage | Correct-page exact |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A 128 | 4 | 2 | 0 | 10.7574 | −0.00008 | 0 |
+| B 128 | 5 | 2 | 1 | 10.8567 | +0.00118 | 0 |
+| B 4,736 | 3 | 3 | 1 | 10.7242 | +0.11731 | 0 |
+
+[Paired analysis](paired-pilot.json) verifies the intact, removed, updated and unrelated prompts and targets against their original digests. The corrected-page advantage is the loss for a forced wrong read minus the loss for a forced correct read. Its B-minus-A change at step 128 was +0.00126, 95% interval [−0.00019, 0.00308]. The later B checkpoint gained 0.11613 over B-128 [0.07221, 0.16392]. The change in live answer NLL was −0.13257 [−0.36511, 0.07978]. Increasing sensitivity to forced evidence did not establish better live answers.
+
+A reader limited to copying from the selected distant pair would find all four required token IDs in 0, 1 and 1 cases respectively. Correct answer copying therefore needs a better router as well as a better decoder.
+
+## Causal language prediction and 512 fresh linked answers
+
+[Serial H100 evaluation](score-pilot.json) used identical 256-token suffixes on 64 documents in each of English, Chinese, mathematics and QA. For each prediction the diffusion decoder sees only earlier clean tokens plus masks. Each point covers 65,536 predictions. The 4K and 16K lengths include the scored suffix. Intervals use 10,000 within-domain paired document draws.
+
+| Checkpoint | 4K causal NLL | 16K causal NLL | 4K minus 16K | Linked causal NLL | All pages found | Live / forced exact |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A 128 | 7.7964 | 7.8010 | −0.00458 | 7.6696 | 0/512 | 0 / 0 |
+| B 128 | 7.6490 | 7.6534 | −0.00443 | 7.6444 | 0/512 | 0 / 0 |
+| B 4,736 | 5.1979 | 5.2223 | −0.02442 | 6.9102 | 0/512 | 0 / 0 |
+
+At equal positions, B-128 reduced 16K causal loss by 0.1476 nats versus A-128 [0.1175, 0.1791]. Within B-4,736, increasing available context from 4K to 16K **increased** loss by 0.02442 [0.01829, 0.03050]. The direction was the same in every domain. The observed benefit of length adjustment over A does not imply useful long-range context.
+
+The linked development panel covers 32 different documents, four tasks, 1,999 answer tokens and 768 required pages. B-4,736 retrieved none of those required pages. Its forced-correct advantage over forced-wrong on linked causal NLL was 0.06919 [0.05596, 0.08400]. The model still failed to generate an exact answer. The repair study separates objective normalization, retrieval supervision and learned copying from the already selected pages.
+
+## Synthetic training check
+
+A separate 512-position synthetic task uses 16 possible values represented by four repetitions of one ID. This is deliberately easier than the development tasks. Every training update uses eight fresh synthetic streams. The same 128 additional streams are used for each development check. The tiny decoder trains only on the synthetic answer targets with a router coefficient of 0.25. Each model receives 400 updates, 1,638,400 total positions, on CPU.
+
+| Training signal | Parameters | Selected hits | Exact generation | Exact with forced page |
+| --- | ---: | ---: | ---: | ---: |
+| [Gain labels](tiny-gain.json) | 44,704 | 0/128 | 3/128 | 3/128 |
+| [Evidence labels](tiny-evidence.json) | 44,704 | 128/128 | 6/128 | 6/128 |
+| [Evidence and two tied latent updates](tiny-loop.json) | 46,080 | 128/128 | 6/128 | 6/128 |
+
+The supervised router learned this artificial lookup, while generation remained near the one-in-sixteen guessing rate. This is a diagnostic on a tiny, repetitive task. It does not predict the real model's ability to use natural documents. See the [analysis scripts](../../../experiments/icml2027/analysis_dev/README.md).

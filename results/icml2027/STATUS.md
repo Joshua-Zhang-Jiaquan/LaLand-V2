@@ -27,3 +27,11 @@ The integrated research training and evaluation suite passed 91 CPU tests. The [
 The [B-4,736 H100 replay](phase-a/README.md#first-h100-replay) confirms that a correct page helps loss but fails to recover an exact answer in 80 trials. Only one of the 80 live selections found the target. The current decision is to measure the six objective screens before architecture selection. No long-context promotion is authorized.
 
 The [packed path](../../experiments/icml2027/architecture/PROFILE.md) reuses gain features and BF16 vocabulary casts with FP32 gradient accumulation. [Long-context capacity](../../experiments/icml2027/evaluation/LONG_CONTEXT.md) supports a controlled constructed panel at the metadata level. Natural-document coverage above 262K is insufficient for the intended independent panel. The integrated CPU suite including execution telemetry and [statistical review](../../experiments/icml2027/evaluation/DECISIONS.md) passed 126 tests. No sealed cases were opened.
+
+## 2026-12-29 07:09 UTC
+
+The [paired GPU comparison](phase-a/README.md#matched-ab-replay-and-later-b) and [serial causal evaluation](phase-a/README.md#causal-language-prediction-and-512-fresh-linked-answers) are complete. B at update 128 reduces causal NLL by 0.1476 versus A at the same update, yet neither recovers a fresh answer. B at update 4,736 has 16K causal NLL 5.2223 versus 5.1979 with the shorter 4K prefix. It recovered 0/512 linked answers, including when forced to read the evidence.
+
+The [synthetic check](phase-a/README.md#synthetic-training-check) isolated a second bottleneck. Direct evidence supervision found all 128 pages on an easy artificial task but generated only six exact answers. Two tied state updates yielded the same six-answer count. Test a learned pointer on the same two retrieved pages as a repair within the existing screening cap. No additional retrieval pass or annotation at inference is permitted.
+
+All 32 V2 H100s are occupied by the original pilot and three objective screens. The first fully normalized worker passed two restore checks and sustained 416,770 median positions per second over 100 measured updates. Its memory and activity will be reported separately with the full run. The [benchmark source inventory](../../experiments/icml2027/benchmarks/README.md) pins 20 suites. Zero benchmark cases have been released.
