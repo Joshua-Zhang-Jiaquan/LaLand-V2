@@ -345,3 +345,7 @@ The [generated S17 derivative comparison](../../experiments/icml2027/projection_
 ## 2026-12-29 19:45 UTC
 
 The [revised literature review](../../paper/icml2027/PRIOR_WORK.md) records direct precedents for removing a selected contribution, adjusting the denominator, sharing the cache and reusing the selection. The [anonymous draft](../../paper/icml2027/main.pdf) now cites 16 works. The central evidence is the paired intervention on a fixed reader. Architecture priority, long-distance recall and matched-cost superiority remain unclaimed. All 46 paper checks passed, the 14 tables reconciled and the anonymous PDF rebuilt. The conclusion ends on page seven. The impact statement, disclosure and references follow.
+
+## 2026-12-29 20:02 UTC
+
+The integrated CPU suite on `27968d3` passed in two groups, 2,301 cases and 27 isolated cases, for 2,328 total. The [new append buffers](../../experiments/icml2027/resident_cache/README.md) then matched all 18 synthetic CPU controls twice. A separate ledger reproduced the K/V snapshot totals at all 2,352 points per implementation. The 12 new package checks passed. These are short requests with reduced dimensions. No GPU, longer context, promotion or official serving result is recorded.
