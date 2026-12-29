@@ -1,0 +1,1425 @@
+{
+  "numpy": "1.26.4",
+  "paired": {
+    "conditions": {
+      "absent": {
+        "counts": {
+          "direct30": 128,
+          "direct30_first": 128,
+          "guarded": 128,
+          "guarded_all_nominated": 128,
+          "guarded_changed_set": 0,
+          "guarded_first": 128,
+          "lexical62": 128,
+          "lexical62_first": 128,
+          "protect": 128,
+          "protect_all_nominated": 128,
+          "protect_changed_set": 6,
+          "protect_first": 128,
+          "rows": 128,
+          "score": 128,
+          "score_all_nominated": 128,
+          "score_changed_set": 6,
+          "score_first": 128,
+          "trigram": 128,
+          "trigram_all_nominated": 128,
+          "trigram_changed_set": 0,
+          "trigram_first": 128
+        },
+        "guarded_minus": {
+          "direct30": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "lexical62": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "protect": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "score": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "trigram": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          }
+        }
+      },
+      "changed": {
+        "counts": {
+          "direct30": 0,
+          "direct30_first": 0,
+          "guarded": 128,
+          "guarded_all_nominated": 128,
+          "guarded_changed_set": 128,
+          "guarded_first": 0,
+          "lexical62": 0,
+          "lexical62_first": 0,
+          "protect": 128,
+          "protect_all_nominated": 128,
+          "protect_changed_set": 128,
+          "protect_first": 0,
+          "rows": 128,
+          "score": 128,
+          "score_all_nominated": 128,
+          "score_changed_set": 128,
+          "score_first": 0,
+          "trigram": 128,
+          "trigram_all_nominated": 128,
+          "trigram_changed_set": 128,
+          "trigram_first": 0
+        },
+        "guarded_minus": {
+          "direct30": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "estimate": 1.0,
+            "losses": 0,
+            "wins": 128
+          },
+          "lexical62": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "estimate": 1.0,
+            "losses": 0,
+            "wins": 128
+          },
+          "protect": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "score": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "trigram": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          }
+        }
+      },
+      "joint_chain": {
+        "counts": {
+          "direct30": 0,
+          "direct30_first": 0,
+          "guarded": 66,
+          "guarded_all_nominated": 128,
+          "guarded_changed_set": 128,
+          "guarded_first": 0,
+          "lexical62": 0,
+          "lexical62_first": 0,
+          "protect": 21,
+          "protect_all_nominated": 128,
+          "protect_changed_set": 44,
+          "protect_first": 0,
+          "rows": 128,
+          "score": 21,
+          "score_all_nominated": 128,
+          "score_changed_set": 44,
+          "score_first": 0,
+          "trigram": 66,
+          "trigram_all_nominated": 128,
+          "trigram_changed_set": 128,
+          "trigram_first": 0
+        },
+        "guarded_minus": {
+          "direct30": {
+            "ci95": [
+              0.4296875,
+              0.6015625
+            ],
+            "estimate": 0.515625,
+            "losses": 0,
+            "wins": 66
+          },
+          "lexical62": {
+            "ci95": [
+              0.4296875,
+              0.6015625
+            ],
+            "estimate": 0.515625,
+            "losses": 0,
+            "wins": 66
+          },
+          "protect": {
+            "ci95": [
+              0.2734375,
+              0.4375
+            ],
+            "estimate": 0.3515625,
+            "losses": 0,
+            "wins": 45
+          },
+          "score": {
+            "ci95": [
+              0.2734375,
+              0.4375
+            ],
+            "estimate": 0.3515625,
+            "losses": 0,
+            "wins": 45
+          },
+          "trigram": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          }
+        }
+      },
+      "joint_direct": {
+        "counts": {
+          "direct30": 128,
+          "direct30_first": 62,
+          "guarded": 0,
+          "guarded_all_nominated": 128,
+          "guarded_changed_set": 128,
+          "guarded_first": 62,
+          "lexical62": 128,
+          "lexical62_first": 0,
+          "protect": 84,
+          "protect_all_nominated": 128,
+          "protect_changed_set": 44,
+          "protect_first": 62,
+          "rows": 128,
+          "score": 84,
+          "score_all_nominated": 128,
+          "score_changed_set": 44,
+          "score_first": 62,
+          "trigram": 0,
+          "trigram_all_nominated": 128,
+          "trigram_changed_set": 128,
+          "trigram_first": 62
+        },
+        "guarded_minus": {
+          "direct30": {
+            "ci95": [
+              -1.0,
+              -1.0
+            ],
+            "estimate": -1.0,
+            "losses": 128,
+            "wins": 0
+          },
+          "lexical62": {
+            "ci95": [
+              -1.0,
+              -1.0
+            ],
+            "estimate": -1.0,
+            "losses": 128,
+            "wins": 0
+          },
+          "protect": {
+            "ci95": [
+              -0.734375,
+              -0.5703125
+            ],
+            "estimate": -0.65625,
+            "losses": 84,
+            "wins": 0
+          },
+          "score": {
+            "ci95": [
+              -0.734375,
+              -0.5703125
+            ],
+            "estimate": -0.65625,
+            "losses": 84,
+            "wins": 0
+          },
+          "trigram": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          }
+        }
+      },
+      "moved": {
+        "counts": {
+          "direct30": 0,
+          "direct30_first": 0,
+          "guarded": 128,
+          "guarded_all_nominated": 128,
+          "guarded_changed_set": 128,
+          "guarded_first": 0,
+          "lexical62": 0,
+          "lexical62_first": 0,
+          "protect": 128,
+          "protect_all_nominated": 128,
+          "protect_changed_set": 128,
+          "protect_first": 0,
+          "rows": 128,
+          "score": 128,
+          "score_all_nominated": 128,
+          "score_changed_set": 128,
+          "score_first": 0,
+          "trigram": 128,
+          "trigram_all_nominated": 128,
+          "trigram_changed_set": 128,
+          "trigram_first": 0
+        },
+        "guarded_minus": {
+          "direct30": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "estimate": 1.0,
+            "losses": 0,
+            "wins": 128
+          },
+          "lexical62": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "estimate": 1.0,
+            "losses": 0,
+            "wins": 128
+          },
+          "protect": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "score": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "trigram": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          }
+        }
+      },
+      "near": {
+        "counts": {
+          "direct30": 0,
+          "direct30_first": 0,
+          "guarded": 128,
+          "guarded_all_nominated": 128,
+          "guarded_changed_set": 128,
+          "guarded_first": 0,
+          "lexical62": 0,
+          "lexical62_first": 0,
+          "protect": 100,
+          "protect_all_nominated": 128,
+          "protect_changed_set": 100,
+          "protect_first": 0,
+          "rows": 128,
+          "score": 100,
+          "score_all_nominated": 128,
+          "score_changed_set": 100,
+          "score_first": 0,
+          "trigram": 128,
+          "trigram_all_nominated": 128,
+          "trigram_changed_set": 128,
+          "trigram_first": 0
+        },
+        "guarded_minus": {
+          "direct30": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "estimate": 1.0,
+            "losses": 0,
+            "wins": 128
+          },
+          "lexical62": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "estimate": 1.0,
+            "losses": 0,
+            "wins": 128
+          },
+          "protect": {
+            "ci95": [
+              0.1484375,
+              0.2890625
+            ],
+            "estimate": 0.21875,
+            "losses": 0,
+            "wins": 28
+          },
+          "score": {
+            "ci95": [
+              0.1484375,
+              0.2890625
+            ],
+            "estimate": 0.21875,
+            "losses": 0,
+            "wins": 28
+          },
+          "trigram": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          }
+        }
+      },
+      "near_alias": {
+        "counts": {
+          "direct30": 0,
+          "direct30_first": 0,
+          "guarded": 128,
+          "guarded_all_nominated": 128,
+          "guarded_changed_set": 128,
+          "guarded_first": 0,
+          "lexical62": 0,
+          "lexical62_first": 0,
+          "protect": 128,
+          "protect_all_nominated": 128,
+          "protect_changed_set": 128,
+          "protect_first": 0,
+          "rows": 128,
+          "score": 128,
+          "score_all_nominated": 128,
+          "score_changed_set": 128,
+          "score_first": 0,
+          "trigram": 128,
+          "trigram_all_nominated": 128,
+          "trigram_changed_set": 128,
+          "trigram_first": 0
+        },
+        "guarded_minus": {
+          "direct30": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "estimate": 1.0,
+            "losses": 0,
+            "wins": 128
+          },
+          "lexical62": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "estimate": 1.0,
+            "losses": 0,
+            "wins": 128
+          },
+          "protect": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "score": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "trigram": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          }
+        }
+      },
+      "near_changed": {
+        "counts": {
+          "direct30": 0,
+          "direct30_first": 0,
+          "guarded": 128,
+          "guarded_all_nominated": 128,
+          "guarded_changed_set": 128,
+          "guarded_first": 0,
+          "lexical62": 0,
+          "lexical62_first": 0,
+          "protect": 100,
+          "protect_all_nominated": 128,
+          "protect_changed_set": 100,
+          "protect_first": 0,
+          "rows": 128,
+          "score": 100,
+          "score_all_nominated": 128,
+          "score_changed_set": 100,
+          "score_first": 0,
+          "trigram": 128,
+          "trigram_all_nominated": 128,
+          "trigram_changed_set": 128,
+          "trigram_first": 0
+        },
+        "guarded_minus": {
+          "direct30": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "estimate": 1.0,
+            "losses": 0,
+            "wins": 128
+          },
+          "lexical62": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "estimate": 1.0,
+            "losses": 0,
+            "wins": 128
+          },
+          "protect": {
+            "ci95": [
+              0.1484375,
+              0.2890625
+            ],
+            "estimate": 0.21875,
+            "losses": 0,
+            "wins": 28
+          },
+          "score": {
+            "ci95": [
+              0.1484375,
+              0.2890625
+            ],
+            "estimate": 0.21875,
+            "losses": 0,
+            "wins": 28
+          },
+          "trigram": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          }
+        }
+      },
+      "overwritten_pairs": {
+        "counts": {
+          "direct30": 0,
+          "direct30_first": 0,
+          "guarded": 0,
+          "guarded_all_nominated": 0,
+          "guarded_changed_set": 0,
+          "guarded_first": 0,
+          "lexical62": 0,
+          "lexical62_first": 0,
+          "protect": 0,
+          "protect_all_nominated": 0,
+          "protect_changed_set": 93,
+          "protect_first": 0,
+          "rows": 128,
+          "score": 0,
+          "score_all_nominated": 0,
+          "score_changed_set": 93,
+          "score_first": 0,
+          "trigram": 0,
+          "trigram_all_nominated": 0,
+          "trigram_changed_set": 0,
+          "trigram_first": 0
+        },
+        "guarded_minus": {
+          "direct30": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "lexical62": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "protect": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "score": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "trigram": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          }
+        }
+      },
+      "related": {
+        "counts": {
+          "direct30": 0,
+          "direct30_first": 0,
+          "guarded": 128,
+          "guarded_all_nominated": 128,
+          "guarded_changed_set": 128,
+          "guarded_first": 0,
+          "lexical62": 0,
+          "lexical62_first": 0,
+          "protect": 128,
+          "protect_all_nominated": 128,
+          "protect_changed_set": 128,
+          "protect_first": 0,
+          "rows": 128,
+          "score": 128,
+          "score_all_nominated": 128,
+          "score_changed_set": 128,
+          "score_first": 0,
+          "trigram": 128,
+          "trigram_all_nominated": 128,
+          "trigram_changed_set": 128,
+          "trigram_first": 0
+        },
+        "guarded_minus": {
+          "direct30": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "estimate": 1.0,
+            "losses": 0,
+            "wins": 128
+          },
+          "lexical62": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "estimate": 1.0,
+            "losses": 0,
+            "wins": 128
+          },
+          "protect": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "score": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "trigram": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          }
+        }
+      },
+      "repeated_context": {
+        "counts": {
+          "direct30": 0,
+          "direct30_first": 0,
+          "guarded": 128,
+          "guarded_all_nominated": 128,
+          "guarded_changed_set": 128,
+          "guarded_first": 0,
+          "lexical62": 0,
+          "lexical62_first": 0,
+          "protect": 39,
+          "protect_all_nominated": 128,
+          "protect_changed_set": 39,
+          "protect_first": 0,
+          "rows": 128,
+          "score": 39,
+          "score_all_nominated": 128,
+          "score_changed_set": 39,
+          "score_first": 0,
+          "trigram": 128,
+          "trigram_all_nominated": 128,
+          "trigram_changed_set": 128,
+          "trigram_first": 0
+        },
+        "guarded_minus": {
+          "direct30": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "estimate": 1.0,
+            "losses": 0,
+            "wins": 128
+          },
+          "lexical62": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "estimate": 1.0,
+            "losses": 0,
+            "wins": 128
+          },
+          "protect": {
+            "ci95": [
+              0.609375,
+              0.7734375
+            ],
+            "estimate": 0.6953125,
+            "losses": 0,
+            "wins": 89
+          },
+          "score": {
+            "ci95": [
+              0.609375,
+              0.7734375
+            ],
+            "estimate": 0.6953125,
+            "losses": 0,
+            "wins": 89
+          },
+          "trigram": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          }
+        }
+      },
+      "short_link": {
+        "counts": {
+          "direct30": 0,
+          "direct30_first": 0,
+          "guarded": 0,
+          "guarded_all_nominated": 125,
+          "guarded_changed_set": 0,
+          "guarded_first": 0,
+          "lexical62": 0,
+          "lexical62_first": 0,
+          "protect": 94,
+          "protect_all_nominated": 125,
+          "protect_changed_set": 94,
+          "protect_first": 0,
+          "rows": 128,
+          "score": 94,
+          "score_all_nominated": 125,
+          "score_changed_set": 94,
+          "score_first": 0,
+          "trigram": 0,
+          "trigram_all_nominated": 125,
+          "trigram_changed_set": 0,
+          "trigram_first": 0
+        },
+        "guarded_minus": {
+          "direct30": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "lexical62": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "protect": {
+            "ci95": [
+              -0.8046875,
+              -0.65625
+            ],
+            "estimate": -0.734375,
+            "losses": 94,
+            "wins": 0
+          },
+          "score": {
+            "ci95": [
+              -0.8046875,
+              -0.65625
+            ],
+            "estimate": -0.734375,
+            "losses": 94,
+            "wins": 0
+          },
+          "trigram": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          }
+        }
+      },
+      "small_vocab": {
+        "counts": {
+          "direct30": 0,
+          "direct30_first": 0,
+          "guarded": 126,
+          "guarded_all_nominated": 126,
+          "guarded_changed_set": 126,
+          "guarded_first": 0,
+          "lexical62": 0,
+          "lexical62_first": 0,
+          "protect": 126,
+          "protect_all_nominated": 126,
+          "protect_changed_set": 126,
+          "protect_first": 0,
+          "rows": 128,
+          "score": 126,
+          "score_all_nominated": 126,
+          "score_changed_set": 126,
+          "score_first": 0,
+          "trigram": 126,
+          "trigram_all_nominated": 126,
+          "trigram_changed_set": 126,
+          "trigram_first": 0
+        },
+        "guarded_minus": {
+          "direct30": {
+            "ci95": [
+              0.9609375,
+              1.0
+            ],
+            "estimate": 0.984375,
+            "losses": 0,
+            "wins": 126
+          },
+          "lexical62": {
+            "ci95": [
+              0.9609375,
+              1.0
+            ],
+            "estimate": 0.984375,
+            "losses": 0,
+            "wins": 126
+          },
+          "protect": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "score": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "trigram": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          }
+        }
+      },
+      "span": {
+        "counts": {
+          "direct30": 128,
+          "direct30_first": 128,
+          "guarded": 128,
+          "guarded_all_nominated": 128,
+          "guarded_changed_set": 0,
+          "guarded_first": 128,
+          "lexical62": 128,
+          "lexical62_first": 128,
+          "protect": 128,
+          "protect_all_nominated": 128,
+          "protect_changed_set": 13,
+          "protect_first": 128,
+          "rows": 128,
+          "score": 128,
+          "score_all_nominated": 128,
+          "score_changed_set": 13,
+          "score_first": 128,
+          "trigram": 128,
+          "trigram_all_nominated": 128,
+          "trigram_changed_set": 0,
+          "trigram_first": 128
+        },
+        "guarded_minus": {
+          "direct30": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "lexical62": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "protect": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "score": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "trigram": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          }
+        }
+      },
+      "split_link": {
+        "counts": {
+          "direct30": 0,
+          "direct30_first": 0,
+          "guarded": 0,
+          "guarded_all_nominated": 0,
+          "guarded_changed_set": 0,
+          "guarded_first": 0,
+          "lexical62": 0,
+          "lexical62_first": 0,
+          "protect": 0,
+          "protect_all_nominated": 0,
+          "protect_changed_set": 24,
+          "protect_first": 0,
+          "rows": 128,
+          "score": 0,
+          "score_all_nominated": 0,
+          "score_changed_set": 24,
+          "score_first": 0,
+          "trigram": 0,
+          "trigram_all_nominated": 0,
+          "trigram_changed_set": 0,
+          "trigram_first": 0
+        },
+        "guarded_minus": {
+          "direct30": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "lexical62": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "protect": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "score": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "trigram": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          }
+        }
+      },
+      "two_direct": {
+        "counts": {
+          "direct30": 128,
+          "direct30_first": 61,
+          "guarded": 128,
+          "guarded_all_nominated": 128,
+          "guarded_changed_set": 0,
+          "guarded_first": 61,
+          "lexical62": 128,
+          "lexical62_first": 116,
+          "protect": 128,
+          "protect_all_nominated": 128,
+          "protect_changed_set": 0,
+          "protect_first": 61,
+          "rows": 128,
+          "score": 111,
+          "score_all_nominated": 128,
+          "score_changed_set": 17,
+          "score_first": 62,
+          "trigram": 0,
+          "trigram_all_nominated": 128,
+          "trigram_changed_set": 128,
+          "trigram_first": 73
+        },
+        "guarded_minus": {
+          "direct30": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "lexical62": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "protect": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "score": {
+            "ci95": [
+              0.078125,
+              0.1953125
+            ],
+            "estimate": 0.1328125,
+            "losses": 0,
+            "wins": 17
+          },
+          "trigram": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "estimate": 1.0,
+            "losses": 0,
+            "wins": 128
+          }
+        }
+      },
+      "two_direct_clean": {
+        "counts": {
+          "direct30": 128,
+          "direct30_first": 61,
+          "guarded": 128,
+          "guarded_all_nominated": 128,
+          "guarded_changed_set": 0,
+          "guarded_first": 61,
+          "lexical62": 128,
+          "lexical62_first": 116,
+          "protect": 128,
+          "protect_all_nominated": 128,
+          "protect_changed_set": 0,
+          "protect_first": 61,
+          "rows": 128,
+          "score": 128,
+          "score_all_nominated": 128,
+          "score_changed_set": 0,
+          "score_first": 61,
+          "trigram": 128,
+          "trigram_all_nominated": 128,
+          "trigram_changed_set": 0,
+          "trigram_first": 61
+        },
+        "guarded_minus": {
+          "direct30": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "lexical62": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "protect": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "score": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          },
+          "trigram": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0,
+            "losses": 0,
+            "wins": 0
+          }
+        }
+      }
+    },
+    "paired": {
+      "joint_direct_and_joint_chain": {
+        "direct30": 0,
+        "guarded": 0,
+        "lexical62": 0,
+        "protect": 0,
+        "score": 0,
+        "trigram": 0
+      },
+      "near_and_near_changed": {
+        "direct30": 0,
+        "guarded": 128,
+        "lexical62": 0,
+        "protect": 100,
+        "score": 100,
+        "trigram": 128
+      },
+      "related_and_changed": {
+        "direct30": 0,
+        "guarded": 128,
+        "lexical62": 0,
+        "protect": 128,
+        "score": 128,
+        "trigram": 128
+      },
+      "related_and_moved": {
+        "direct30": 0,
+        "guarded": 128,
+        "lexical62": 0,
+        "protect": 128,
+        "score": 128,
+        "trigram": 128
+      },
+      "two_direct_and_two_direct_clean": {
+        "direct30": 128,
+        "guarded": 128,
+        "lexical62": 128,
+        "protect": 128,
+        "score": 111,
+        "trigram": 0
+      }
+    },
+    "positions": 16384,
+    "seed_start": 51000,
+    "streams": 128
+  },
+  "peak_process_kib": 58856,
+  "platform": "CPU NumPy synthetic",
+  "retrospective": {
+    "competitor_in_miss": 17,
+    "lost_after_removal": 0,
+    "missed": 17,
+    "recovered_after_removal": 17,
+    "rows": 128
+  },
+  "timing": {
+    "profile": [
+      {
+        "per_stream_queries": 8,
+        "positions": 16384,
+        "streams": 32,
+        "timings": {
+          "guarded": {
+            "median_us": 277.094,
+            "p95_us": 420.681
+          },
+          "score": {
+            "median_us": 278.562,
+            "p95_us": 421.302
+          }
+        },
+        "totals": {
+          "guarded_all": 32,
+          "guarded_anchor_nominated": 32,
+          "guarded_nominated": 32,
+          "guarded_posting_ids": 1314,
+          "guarded_staged": 128,
+          "score_all": 32,
+          "score_anchor_nominated": 32,
+          "score_nominated": 32,
+          "score_posting_ids": 1314,
+          "score_staged": 128
+        }
+      },
+      {
+        "per_stream_queries": 8,
+        "positions": 65536,
+        "streams": 32,
+        "timings": {
+          "guarded": {
+            "median_us": 327.857,
+            "p95_us": 515.8
+          },
+          "score": {
+            "median_us": 327.125,
+            "p95_us": 513.009
+          }
+        },
+        "totals": {
+          "guarded_all": 32,
+          "guarded_anchor_nominated": 32,
+          "guarded_nominated": 32,
+          "guarded_posting_ids": 1508,
+          "guarded_staged": 337,
+          "score_all": 32,
+          "score_anchor_nominated": 32,
+          "score_nominated": 32,
+          "score_posting_ids": 1508,
+          "score_staged": 337
+        }
+      },
+      {
+        "per_stream_queries": 8,
+        "positions": 131072,
+        "streams": 32,
+        "timings": {
+          "guarded": {
+            "median_us": 418.578,
+            "p95_us": 545.331
+          },
+          "score": {
+            "median_us": 418.104,
+            "p95_us": 551.985
+          }
+        },
+        "totals": {
+          "guarded_all": 32,
+          "guarded_anchor_nominated": 32,
+          "guarded_nominated": 32,
+          "guarded_posting_ids": 1684,
+          "guarded_staged": 593,
+          "score_all": 32,
+          "score_anchor_nominated": 32,
+          "score_nominated": 32,
+          "score_posting_ids": 1684,
+          "score_staged": 593
+        }
+      },
+      {
+        "per_stream_queries": 8,
+        "positions": 262144,
+        "streams": 32,
+        "timings": {
+          "guarded": {
+            "median_us": 423.273,
+            "p95_us": 562.288
+          },
+          "score": {
+            "median_us": 422.216,
+            "p95_us": 555.111
+          }
+        },
+        "totals": {
+          "guarded_all": 32,
+          "guarded_anchor_nominated": 32,
+          "guarded_nominated": 32,
+          "guarded_posting_ids": 1718,
+          "guarded_staged": 750,
+          "score_all": 32,
+          "score_anchor_nominated": 32,
+          "score_nominated": 32,
+          "score_posting_ids": 1718,
+          "score_staged": 750
+        }
+      },
+      {
+        "per_stream_queries": 8,
+        "positions": 524288,
+        "streams": 32,
+        "timings": {
+          "guarded": {
+            "median_us": 462.939,
+            "p95_us": 606.933
+          },
+          "score": {
+            "median_us": 458.23,
+            "p95_us": 606.115
+          }
+        },
+        "totals": {
+          "guarded_all": 27,
+          "guarded_anchor_nominated": 32,
+          "guarded_nominated": 27,
+          "guarded_posting_ids": 1818,
+          "guarded_staged": 1111,
+          "score_all": 27,
+          "score_anchor_nominated": 32,
+          "score_nominated": 27,
+          "score_posting_ids": 1818,
+          "score_staged": 1111
+        }
+      }
+    ],
+    "seed_start": 81100
+  }
+}

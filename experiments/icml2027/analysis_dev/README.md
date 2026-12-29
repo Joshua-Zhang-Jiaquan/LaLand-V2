@@ -82,3 +82,14 @@ Include `--anchor "$DECISION"` in the second command for slots 21–33. That fil
 | Anchor or 21 versus 34–38 | Compare to five standalone controls at the same number of positions. |
 
 For each completed pair we resample the text suffixes, single-key probes and linked documents separately. Language effects use 64 documents per domain, seed 77. Single-key effects use 20 documents per language, seed 42. Linked effects use four documents per language and task, seed 42. Never pool these panels. Every interval uses 10,000 resamples. Hardware telemetry and actual costs remain separate. No raw documents, individual predictions, private file names or model weights are in the table.
+
+### Replay the registered route interventions
+
+For the original three development checkpoints, keep the selection file fixed before reading the post hoc results. Run once per closed attempt using `score-routes` or `score-content`. The independent readback checks aggregate commitments against the worker output, reconstructs scores from private shards and confirms the endpoint identities against all three verified 512-step reports.
+
+```sh
+python -m analysis_dev.route_audit --name "$ID" --private "$PRIVATE" --pilot "$PILOT" \
+    --reports "$REPORTS" --decision "$DECISION" --out "$FRESH_REPORT"
+```
+
+Retain the [route observer](../evaluation/ROUTE_AUDIT.md) and [frozen reader](../content_reader/DEVELOPMENT.md) at their published source digests. Never publish the private shards.

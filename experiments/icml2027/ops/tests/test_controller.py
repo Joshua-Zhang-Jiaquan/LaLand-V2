@@ -204,7 +204,7 @@ def _score_args(tmp_path, monkeypatch, spec, identity):
     inputs = {}
     for name in spec["checkpoints"]:
         path = tmp_path / name
-        path.parent.mkdir(parents=True)
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(name)
         inputs[name] = c.digest(path)
         c.save(path.with_suffix(".json"), dict(sha256=inputs[name]))
@@ -221,3 +221,50 @@ def _score_args(tmp_path, monkeypatch, spec, identity):
     )
     args, _ = w.launch_arguments(work, tmp_path, pilot, c.digest(work / "manifest.json"))
     return args
+
+
+def test_finalist_measurement_protects_plan(tmp_path, monkeypatch):
+    name = "score-finalists"
+    lock = tmp_path / "locks" / name / "plan.json"
+    lock.parent.mkdir(parents=True)
+    lock.write_text("immutable lock")
+    bound = c.digest(lock)
+    steps = ["results/s21-local-s42/step-001802.pt", "results/s21-local-s42/step-002048.pt"]
+    request = dict(
+        id=name,
+        phase="evaluate",
+        kind="score",
+        minutes=90,
+        checkpoints=steps,
+        language=False,
+        oracle=False,
+        finalist_plan=bound,
+    )
+    assert c.validate_spec(request) == name
+    c.validate_spec(dict(request, checkpoints=steps[1:]))
+    for change in (
+        dict(oracle=True),
+        dict(content=True),
+        dict(language=True),
+        dict(position=True),
+        dict(head_off=True),
+        dict(finalist_plan="bad"),
+        dict(checkpoints=steps[::-1]),
+        dict(checkpoints=steps[:1]),
+        dict(checkpoints=["pins/B/step-008834.pt"]),
+        dict(checkpoints=["results/s21-local-s42/step-000512.pt", steps[1]]),
+        dict(checkpoints=["results/s21-local-s43/step-002048.pt"]),
+    ):
+        with pytest.raises(ValueError):
+            c.validate_spec(dict(request, **change))
+    args = _score_args(tmp_path, monkeypatch, request, name)
+    assert args[args.index("--module") + 1 : args.index("--checkpoint")] == [
+        "finalist_worker",
+        "run",
+    ]
+    assert args[args.index("--expected") + 1] == bound
+    assert args[args.index("--plan") + 1] == str(lock)
+    assert not {"--language", "--oracle", "--head-off", "--position"} & set(args)
+    lock.write_text("changed")
+    with pytest.raises(ValueError, match="changed finalist"):
+        c.finalist_plan(tmp_path, request)

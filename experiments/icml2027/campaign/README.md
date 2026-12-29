@@ -39,3 +39,16 @@ python -m campaign.anchor --reports "$REPORTS/arms" --out "$REPORTS/anchor.json"
 ```
 
 Before a hardware run, verify the release and the full meta-device parameter count. A single worker uses 8 H100s. The admission controller checks the shared limit and the number of distinct arms under one lock. The posterior analyses do not create or restart any jobs. At each new width require restore, replay, a 20-update warmup and 100 synchronized measured updates. Report mean GPU activity and board memory in that window separately from whole-job means. Keep 96.8% peak board use as the maximum for promotion. Packed policy choices are shape estimates until measured. The 1B fallback uses a conservative explicit activation policy, subject to fresh qualification.
+
+### Recreate the dependent experiments
+
+The [development decision](../../../results/icml2027/screens/anchor.json) selected the lexical prefix router. The [frozen manifest](../../../results/icml2027/screens/recurrent.json) binds the 13 dependent recipes to the earlier objective. Rebuild these locally after rechecking the three screen reports.
+
+```sh
+python -m campaign.matrix --objectives "$REPORTS/objective/objectives.json" \
+    --anchor 17-lexical --out "$REPORTS/recurrent" --labels \
+    21-local 22-persistent 23-latent 24-latent-persistent 25-hl-ar 26-hl-ar-loop \
+    27-flat 28-flat-loop 29-flat-ar 30-flat-ar-loop 31-one 32-four 33-untied
+```
+
+All use the same bounded lexical read and the same loss weights where applicable. The latent variants add a teacher, whose inference time is on the worker clock and whose preparation is charged separately. No result from a modified query, reversed page order, supplied evidence or frozen alternative reader enters this decision. See the [cost and exposure protocol](../finalist_dev/README.md) before any extension. Keep the 512-step records separate from continuation outputs.

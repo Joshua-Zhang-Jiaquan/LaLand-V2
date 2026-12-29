@@ -235,12 +235,53 @@ def permitted_checkpoint(name):
     )
 
 
+def finalist_plan(private, s):
+    # Never trust a job-supplied path or let this mode select an uncommitted arc.
+    p = private / "locks" / s["id"] / "plan.json"
+    require(
+        p.resolve() == p and p.is_file() and digest(p) == s["finalist_plan"],
+        "changed finalist plan",
+    )
+    return p
+
+
+def validate_finalist_score(s):
+    require(
+        re.fullmatch("score-finalists(-[a-z0-9-]+)?", s["id"])
+        and not any(s.get(k) for k in ("content", "position", "oracle", "language", "head_off"))
+        and type(s.get("finalist_plan")) is str
+        and re.fullmatch("[a-f0-9]{64}", s["finalist_plan"])
+        and type(s["checkpoints"]) is list
+        and 1 <= len(s["checkpoints"]) <= 8,
+        "invalid finalist measurement",
+    )
+    pairs = {}
+    for name in s["checkpoints"]:
+        require(type(name) is str and permitted_checkpoint(name), "finalist payload")
+        p = Path(name)
+        require(
+            p.parts[0] == "results" and re.fullmatch("s[0-3][0-9]-[a-z0-9-]+-s42", p.parent.name),
+            "not a development finalist",
+        )
+        pairs.setdefault(p.parent.name, []).append(int(p.stem[-6:]))
+    require(
+        1 <= len(pairs) <= 4
+        and all(
+            steps == [2048] or (len(steps) == 2 and 512 < steps[0] < 2048 and steps[1] == 2048)
+            for steps in pairs.values()
+        ),
+        "missing finalist endpoint",
+    )
+
+
 def check_inputs(private, pilot, s):
     names = []
     if s["kind"] == "diagnose":
         names = ["pins/" + s["checkpoint"]]
     elif s["kind"] == "score":
         names = s["checkpoints"]
+        if "finalist_plan" in s:
+            finalist_plan(private, s)
     elif s.get("teacher") is not None:
         names = [s["teacher"]]
     checks = {}
@@ -258,6 +299,15 @@ def check_inputs(private, pilot, s):
                 len(attempts) and read(attempts[-1])["phase"] in ("screen", "finalist"),
                 "development only",
             )
+            if "finalist_plan" in s:
+                require(
+                    read(attempts[-1])["phase"] == "finalist"
+                    and side["seed"] == 42
+                    and read(attempts[-1].parent / "closed.json")["status"] == "job_succeeded"
+                    and read(f.parent / "latest.json")["step"] == 2048
+                    and (f.parent / "status").read_text().strip() == "complete",
+                    "incomplete finalist",
+                )
             if s["kind"] == "train":
                 require(side["sha256"] == s["config"]["teacher_sha256"], "teacher identity")
         else:
@@ -273,6 +323,8 @@ def check_inputs(private, pilot, s):
 
 
 def score_module(s):
+    if "finalist_plan" in s:
+        return "finalist_worker"
     if s.get("content"):
         return "content_reader.development"
     if s.get("position"):
@@ -294,6 +346,8 @@ def validate_spec(s):
         )
     elif s["kind"] == "score":
         refs = s["checkpoints"]
+        if "finalist_plan" in s or rid.startswith("score-finalists"):
+            validate_finalist_score(s)
         require(type(s.get("content", False)) == bool, "invalid content flag")
         if s.get("content") or rid == "score-content":
             require(
@@ -478,7 +532,11 @@ def submit(private, pilot, template, s, commit, restart):
         "score": "evaluation/score_checkpoint.py",
     }[s["kind"]]
     if s["kind"] == "score":
-        module = score_module(s).replace(".", "/") + ".py"
+        module = (
+            "finalist_worker/__main__.py"
+            if "finalist_plan" in s
+            else score_module(s).replace(".", "/") + ".py"
+        )
     require((source / "experiments/icml2027" / module).is_file(), "missing module")
     release = digest(source / "files.sha256")
     inputs = check_inputs(private, pilot, s)

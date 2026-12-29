@@ -6,6 +6,7 @@ import subprocess
 import time
 from pathlib import Path
 from .controller import (
+    finalist_plan,
     score_module,
     REPO,
     TOKENIZERS,
@@ -55,6 +56,11 @@ def launch_arguments(work, private, pilot, expected):
             "--checkpoint",
             *(str(private / name) for name in s["checkpoints"]),
         ]
+        if "finalist_plan" in s:
+            module.insert(1, "run")
+            module.extend(
+                ["--plan", str(finalist_plan(private, s)), "--expected", s["finalist_plan"]]
+            )
         if s.get("position"):
             module.append("--position")
         if s["oracle"]:

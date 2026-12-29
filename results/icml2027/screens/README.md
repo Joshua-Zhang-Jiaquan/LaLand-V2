@@ -1,6 +1,6 @@
 # Matched 16K development screens
 
-3 verified component and control runs after the six [objective runs](../objective/README.md). Each consumed 268,435,456 positions at seed 42. Combined scheduling cost for the rows below was 5.840 H100-hours. These comparisons hold positions fixed. Training time, teacher cost, supervision and decoding can differ. All screens are exploratory. No confirmation or benchmark cases enter this table.
+4 verified component and control runs after the six [objective runs](../objective/README.md). Each consumed 268,435,456 positions at seed 42. Combined scheduling cost for the rows below was 7.787 H100-hours. These comparisons hold positions fixed. Training time, teacher cost, supervision and decoding can differ. All screens are exploratory. No confirmation or benchmark cases enter this table.
 
 ## Language and answers
 
@@ -10,6 +10,7 @@ The text panel scores identical 256-token suffixes in 256 documents across four 
 |---|---:|---:|---:|---:|---:|---:|
 | [07-evidence](s07-evidence-s42.json) | 7.5751 | 7.5768 | -0.0018 | 2.9176 | 7.1712 | 0 |
 | [08-pointer](s08-pointer-s42.json) | 7.3526 | 7.4289 | -0.0763 | 2.8606 | 6.8914 | 0 |
+| [14-index](s14-index-s42.json) | 7.1731 | 7.2916 | -0.1185 | 2.8077 | 6.7480 | 0 |
 | [17-lexical](s17-lexical-s42.json) | 7.0627 | 7.0744 | -0.0117 | 2.7241 | 3.0222 | 235 |
 
 ## Retrieval and generation
@@ -20,6 +21,7 @@ The first column of counts requires all evidence pages for a question. Each of t
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 07 | 2 | 0 | 0 | 0 | 0 | 0 / 1 | 0 / 0 |
 | 08 | 2 | 0 | 0 | 0 | 0 | 0 / 1 | 0 / 0 |
+| 14 | 5 | 0 | 0 | 0 | 0 | 0 / 2 | 0 / 0 |
 | 17 | 359 | 122 | 113 | 0 | 0 | 20 / 20 | 1 / 3 |
 
 ## Paired changes
@@ -29,7 +31,9 @@ The left slot minus the right slot measures each contrast. Lower NLL and higher 
 | Slots | Text NLL at 16K | Linked NLL | Linked exact in percentage points |
 |---|---:|---:|---:|
 | 08-07 | -0.1479 [-0.1960, -0.1063] | -0.2798 [-0.3660, -0.1666] | +0.0000 [+0.0000, +0.0000] |
+| 14-08 | -0.1373 [-0.1653, -0.1094] | -0.1434 [-0.1935, -0.0942] | +0.0000 [+0.0000, +0.0000] |
 | 17-08 | -0.3545 [-0.3986, -0.3116] | -3.8692 [-4.1318, -3.6030] | +45.8984 [+43.7451, +47.8516] |
+| 17-14 | -0.2172 [-0.2624, -0.1761] | -3.7258 [-3.9976, -3.4520] | +45.8984 [+43.7451, +47.8516] |
 
 ## Eight-H100 profiles
 
@@ -39,4 +43,5 @@ Rates cover 100 synchronized updates after 20 warmups. The matrix estimate appli
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 07 | 199.64 | 416,551 | 98.64% | 72.35 | 90.84% | 61.4 | 0 | 1.951 |
 | 08 | 199.69 | 416,769 | 98.30% | 72.35 | 90.84% | 61.4 | 0 | 1.951 |
+| 14 | 199.69 | 418,157 | 99.13% | 72.35 | 90.84% | 61.7 | 0 | 1.947 |
 | 17 | 199.69 | 421,739 | 99.36% | 72.35 | 90.84% | 62.2 | 0 | 1.938 |
