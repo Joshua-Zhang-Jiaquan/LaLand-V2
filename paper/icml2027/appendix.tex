@@ -1,0 +1,168 @@
+\section{Reading the development comparisons}
+\label{app:estimands}
+\paragraph{Training versus evaluation.}
+The historical checkpoints are fixed for all interventions. The only
+comparison of attention weighting at equal positions is the early A/B
+pair. The later measurement follows the same B trajectory. Training
+positions count input slots, including those without a prediction
+target. Position counts alone cannot establish equal training cost.
+
+\paragraph{Scoring units.}
+Let \(d\) denote a document and \(r\) a fresh binding. For a trial-level
+contrast \(\delta_{dr}\), the single-key estimator is
+\begin{equation}
+ \widehat{\Delta}_{\rm key}
+ = \frac{1}{2}\sum_{\ell\in\{\mathrm{EN},\mathrm{ZH}\}}
+ \frac{1}{|S_\ell|}\sum_{d\in S_\ell}
+ \frac{1}{2}\sum_{r=1}^{2}\delta_{dr},
+\end{equation}
+where \(S_\ell\) is the document set for language \(\ell\).
+The two readings of a query share its answer and background. Within each
+draw the same resampled documents enter both conditions. For causal
+language prediction we first average over the fixed suffix of each
+document, then over documents in each domain, then over domains. For
+linked answers we divide the sum of all answer-token losses by the
+number of answer tokens. This accounts for the variable length of
+arithmetic responses. We count a whole-answer exact match once per
+query, regardless of its length.
+
+\paragraph{Interpreting a correct answer.}
+The live route measures whether the evidence reaches the reader
+during inference. A successful forced read demonstrates what can
+happen when the correct page is supplied, even if the learned route
+would miss it. Its loss can exceed that of the live read because the
+page replacement also changes the compressed history. Treating the
+forced read as an upper bound would require an additional monotonicity
+assumption. If every live route misses the complete evidence set, the
+conditional success rate given a live hit has zero denominator.
+
+\paragraph{Reproducibility and scope.}
+The paired analysis checks prompt and target digests for intact,
+removed, revised and unrelated cases. The first binding reuses a
+historical seed for replay. The CPU plan probe and the accelerator
+single-key study therefore overlap. The linked documents differ
+from the single-key documents, but the task panels should not be
+treated as independent experiments on disjoint corpora. Differences
+between masked loss and causal loss combine differences in conditioning
+and target distributions. We never use their ratio as a perplexity
+comparison. The exploratory intervals omit training-seed uncertainty
+and multiplicity adjustment. The same development panels can guide
+repairs, which precludes treating them as a final test.
+
+\section{Prospective controls and decision criteria}
+\label{app:future}
+All quantities in this section specify proposed experiments. They do
+not describe completed measurements.
+
+\subsection{Training objective}
+For paired runs we would hold the global data order fixed and draw 75\%
+ordinary windows and 25\% linked windows from the same training mixture.
+Let \(P\) count all ordinary positions across the global update,
+\(A\) the active answer count, and \(\pi_i\) the mask probability of
+ordinary position \(i\). For the masked decoder, an initial objective is
+\begin{equation}
+ \mathcal L =
+ \frac{0.99}{P}\sum_{i\in\mathrm{ordinary}}
+       \frac{\mathbf{1}\{i\ \mathrm{masked}\}}{\pi_i}\ell_i
+ + \frac{\lambda_a}{A}\sum_{i\in\mathrm{answers}}\ell_i
+ + \lambda_r\mathcal L_{\mathrm{route}}
+ + \lambda_s\mathcal L_{\mathrm{state}}.
+\end{equation}
+The normalizers are global across ranks and accumulation steps.
+Only training objectives may use evidence labels or clean state targets.
+We would start with \(\lambda_a=0.01\), \(\lambda_r=0.05\) and
+\(\lambda_s=0.01\) when the state objective applies. We would also
+screen \(\lambda_a\in\{0.05,0.10\}\), keeping the router manipulation
+separate to distinguish normalization from supervision. A trained
+vocabulary-only decoder and a fixed-read pointer intervention address
+different questions and should be reported separately.
+
+\subsection{Memory accounting and state depth}
+Consider diagonal per-feature forget and write gates \(f_t,w_t\).
+The surviving contribution of position \(i\) to the linear state
+at time \(t\) is
+\begin{equation}
+ U_{i\to t} =
+ \left(\prod_{j=i+1}^{t} f_j\right)\odot w_i\odot\phi(k_i)
+   \begin{bmatrix} v_i^\top & 1 \end{bmatrix},
+\end{equation}
+where gate products act elementwise on the feature column before the
+outer product. The additive case takes both gates equal to one.
+Subtracting the original write when a feature has decayed can remove
+more than its surviving mass. A numerical comparison would use explicit
+FP64 exclusion as a reference for FP32 accumulation, direct subtraction,
+surviving-write correction and a background containing only evicted
+writes. The no-correction condition quantifies double counting. Crossing
+decay with length adjustment avoids confounding their effects.
+
+A proposed index uses four 12-bit random-projection tables, up to 16
+candidates per table, deduplication, a 16-page shortlist and two final
+pages. Recent-only and exhaustive search provide controls. Limiting
+candidate count does not bound the size of a full archive. We would
+measure insertion, search, page staging, transfers, cache misses,
+occupancy and archive bytes on accelerator and host.
+
+Starting from two refinement updates, we would train one, two and four
+rounds and separately extrapolate to eight. The design compares local
+prefix-conditioned states with a persistent carry committed once per
+block. Tied updates, an untied equal-depth control and single-pass
+models should have distinct labels. The complete factorial comparison
+varies hierarchy, token diffusion and state refinement as three binary
+factors. A change in state depth must leave the number of historical
+lookups and commits per block unchanged.
+
+\subsection{Confirmation protocol}
+The proposed progression uses development screens, longer finalist
+runs, then a lock of one iterative model and the strongest single-pass
+alternative before confirmation. A stage is eligible to advance only
+after stable replay, at least 14 correct regions in 20 probes and two
+net exact recoveries per language, and no more than 2\% short-loss
+regression in any domain. These are screening rules. They do not
+provide confirmatory statistics.
+
+The proposed confirmation uses three independent paired seeds
+(42, 43 and 44) at approximately 200 million parameters and, only
+after confirmation, a transfer pair at approximately one billion
+parameters with seed 45. Each run would train on ten billion positions,
+progressing from 16,384 through 65,536, 131,072 and 262,144 to 524,288.
+We would compare at both equal positions and matched accelerator-hours
+with comparable exposure to the context stages. We would match unique
+parameters within 2\% and separately measure executed operations.
+Baselines include dense and windowed grouped-query attention,
+linear, sparse and hybrid single-pass models.
+
+For a controlled single-key prompt, net exact recovery measures the
+difference in exact-match rates between intact and evidence-removed
+conditions. We would require at least 0.5\% relative causal loss
+improvement and five percentage points of net exact improvement,
+positive lower paired 95\% bounds from 10,000 hierarchical seed and
+document draws, and at least two positive seeds. Secondary comparisons
+would use Holm correction. With only three paired seeds, uncertainty
+over training runs remains difficult to estimate. We would publish
+individual paired effects alongside any pooled estimate.
+
+\subsection{Long-context and cost criteria}
+The planned controlled panel uses 200 independent trials per language
+and length across ten depth bins. A distinct subset at total length
+524,288 must require an evidence distance greater than 262,144 tokens.
+We would report English and Chinese separately and distinguish naturally
+long documents from constructed streams. The thresholds for controlled
+single-key tasks are 70\% region recall and 20\% net exact per language,
+with additional evidence required at the longest distances. Revised
+values, unrelated-key preservation and shuffled contexts test failure
+modes that a single intact query cannot expose.
+
+The external panel would cover controlled retrieval, natural long
+tasks, multiple choice, arithmetic, reasoning and isolated code
+evaluation. Dataset versions, templates, scoring rules and data
+overlap checks must be frozen before opening test cases. No external
+benchmark score is reported here.
+
+At batch sizes one and eight, the serving comparison would measure
+time to first token, median and 95th percentile latency, accelerator
+seconds per token and per correct answer, memory, traffic and power.
+Cost per correct answer is undefined at zero successes. The design
+targets serving time at most \(1.30\) times that of the efficient
+control and a prefill time scaling exponent at most \(1.2\) across
+16K--524K. An empirical exponent over this range cannot prove an
+asymptotic complexity bound.

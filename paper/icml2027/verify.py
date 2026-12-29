@@ -1,0 +1,169 @@
+"""Check the anonymous draft against published development aggregates only."""
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parent
+PILOTS = ("A-128", "B-128", "B-4736")
+TINY = {
+    "gain": "Gain labels",
+    "evidence": "Evidence labels",
+    "loop": "Evidence and two tied updates",
+    "copy": "Copy head",
+    "copy-loop": "Copy head and tied updates",
+}
+
+
+def check(ok, label):
+    if not ok:
+        raise ValueError(label)
+
+
+def load_records(source):
+    expected = {"score-pilot", "paired-pilot", "attention-b4736"}
+    expected.update("diag-" + k.lower().replace("-", "") for k in PILOTS)
+    expected.update("tiny-" + k for k in TINY)
+    data = {}
+    for line in (ROOT / "results/sources.sha256").read_text().splitlines():
+        sha, name = line.split()
+        key = Path(name).stem
+        check(key in expected and name == key + ".json" and key not in data, name)
+        blob = (source / name).read_bytes()
+        check(hashlib.sha256(blob).hexdigest() == sha, f"Changed aggregate {name}")
+        data[key] = json.loads(blob)
+    check(set(data) == expected, "Missing aggregate")
+    probe = ROOT.parents[1] / "experiments/icml2027/architecture/evidence/distinct_probe.json"
+    raw = probe.read_bytes()
+    check(hashlib.sha256(raw).hexdigest()
+          == "33719d4f27c8f0bf1ea80e48333657de1c4fb08cb5ab83b5be8c2ffdf77495e0",
+          "Modified distinct-token result")
+    data["distinct"] = json.loads(raw)
+    return data
+
+
+def count(rate, n):
+    raw = rate * n
+    check(0 <= raw <= n and math.isclose(raw, round(raw)), "Fractional count")
+    return str(round(raw))
+
+
+def interval(ci):
+    return "[" + ",".join(f"{n:+.5f}" for n in ci) + "]"
+
+
+def add_row(rows, label, *cells):
+    check(label not in rows, "Duplicate table label")
+    rows[label] = list(cells)
+
+
+def expected_rows(data):
+    rows = {k: {} for k in ("causal", "route", "ablation", "linked", "tiny")}
+    scores = data["score-pilot"]
+    paired = data["paired-pilot"]
+    check(paired["split"] == "development" and paired["documents"] == 40, "Binding split")
+    check(len(scores["measurements"]) == len(scores["context_short_minus_long"]) == 3,
+          "Unexpected pilot count")
+    for i, name in enumerate(PILOTS):
+        row = scores["measurements"][i]
+        ck = row["checkpoint"]
+        key = "diag-" + name.lower().replace("-", "")
+        raw = data[key]
+        diag = raw["measurements"]
+        check(row["split"] == diag["split"] == "development", name)
+        check(f"{ck['arm']}-{ck['step']}" == name and ck["seed"] == 42, name)
+        check(ck["positions"] == (67_108_864 if i < 2 else 2_483_027_968), name)
+        check(ck["sha256"] == raw["receipt"]["checkpoint"] ==
+              paired["measurements"][key]["checkpoint"], "Mismatched checkpoints")
+        lang, linked = row["language"], row["linked"]
+        check(lang["panel"] == linked["panel"] == diag["panel"], "Panel identity")
+        check(lang["tokenizer"] == linked["tokenizer"] == diag["tokenizer"], "Tokenizer")
+        c = scores["context_short_minus_long"][i]
+        loss = [lang["metrics"][side]["nll"] for side in ("short", "long")]
+        check(math.isclose(loss[0] - loss[1], c["estimate"]), "Direction of contrast")
+        add_row(rows["causal"], name, *(f"{x:.4f}" for x in loss), interval(c["ci95"]))
+        r = diag["overall"]["intact"]
+        check(diag["trials"] == 80 and diag["documents"] == 40, "Probe count")
+        diff = diag["paired"]["wrong_minus_oracle_nll"]["estimate"]
+        check(math.isclose(diff, r["wrong"]["nll"] - r["oracle"]["nll"]), "Intervention")
+        add_row(rows["route"], name,
+                *(count(r[k], 80) for k in ("region_hit", "candidate_hit", "hit")),
+                f"{r['learned']['nll']:.4f}", f"{diff:+.5f}")
+        z = linked["overall"]
+        check(z["queries"] == 512 and z["tokens"] == 1999 and z["required_pages"] == 768,
+              "Linked denominator")
+        check(z["complete_hits"] == 0 and z["exact_given_all"] is None, "No complete hit")
+        for arm in ("learned", "oracle"):
+            check(r[arm]["exact"] == z[arm]["exact"] == 0, "Revisit zero-count claims")
+        add_row(rows["linked"], name,
+                *(f"{z[k]['causal_nll']:.4f}" for k in ("learned", "oracle", "wrong")),
+                count(z["page_recall"], 768))
+    late = data["diag-b4736"]["measurements"]
+    check(data["attention-b4736"]["checkpoint"] == data["diag-b4736"]["receipt"]["checkpoint"],
+          "CPU checkpoint")
+    for key, name in (("linear_only", "Linear only"), ("sparse_only", "Sparse only"),
+                      ("recent1", "One recent page"), ("recent3", "Three recent pages"),
+                      ("shuffle", "Shuffled read")):
+        e = late["paired"]["learned_minus_" + key + "_nll"]
+        intact = late["overall"]["intact"]
+        check(math.isclose(e["estimate"], intact["learned"]["nll"] - intact[key]["nll"]), name)
+        add_row(rows["ablation"], name, f"{e['estimate']:+.5f}", interval(e["ci95"]))
+    for key, label in TINY.items():
+        toy = data["tiny-" + key]
+        m = toy["measurements"][-1]
+        check(toy["split"] == "synthetic" and m["step"] == 400 and toy["examples"] == 128,
+              "Synthetic endpoint")
+        add_row(rows["tiny"], label, *(count(m[k], 128) for k in ("hit", "exact", "oracle_exact")))
+    distinct = data["distinct"]
+    probe = distinct["records"][-1]
+    check(probe["step"] == 400 and distinct["rows"] == 128 and distinct["parameters"] == 52961,
+          "Different synthetic budget")
+    rows["order"] = {}
+    for key, name in (
+        ("live", "Live"), ("correct_first", "Forced first"), ("correct_second", "Forced second"),
+        ("head_off", "Live, copy disabled"), ("correct_head_off", "Forced first, copy disabled"),
+        ("wrong", "Wrong pages"), ("correct_shuffled", "Shuffled values"),
+    ):
+        add_row(rows["order"], name, count(probe["reads"][key]["exact"], 128))
+    return rows
+
+
+def verify(source):
+    data = load_records(source)
+    results = (ROOT / "results/phase_a.tex").read_text()
+    tables = re.findall(r"\\begin\{table\}(.*?)\\end\{table\}", results, re.S)
+    expected = expected_rows(data)
+    check(len(tables) == len(expected), "Unexpected number of tables")
+    n = 0
+    for table in tables:
+        key = re.search(r"\\label\{tab:(\w+)\}", table).group(1)
+        rows = {}
+        for line in table.split(r"\midrule", 1)[1].splitlines():
+            if "&" not in line:
+                continue
+            fields = line.split(r"\\")[0].replace(r"\(", "").replace(r"\)", "").split("&")
+            add_row(rows, fields[0].strip(), *("".join(c.split()) for c in fields[1:]))
+        check(rows == expected.pop(key), f"Table {key} disagrees with the source records")
+        n += len(rows)
+    main = (ROOT / "main.tex").read_text()
+    manuscript = main + results + (ROOT / "appendix.tex").read_text()
+    bib = (ROOT / "references.bib").read_text()
+    entries = re.findall(r"@\w+\{([\w-]+),", bib)
+    cites = re.findall(r"\\cite[pt]?\{([^}]+)\}", manuscript)
+    keys = {k.strip() for citation in cites for k in citation.split(",")}
+    check(len(entries) == len(keys) and set(entries) == keys, "Bibliography")
+    labels = re.findall(r"\\label\{([^}]+)\}", manuscript)
+    refs = re.findall(r"\\ref\{([^}]+)\}", manuscript)
+    check(len(labels) == len(set(labels)) and set(refs) <= set(labels), "Cross-references")
+    check(r"\usepackage{icml2027}" in main and r"\icmlauthor{Anonymous Authors}" in main,
+          "Review style")
+    check("github.com/" not in manuscript + bib, "Repository link in paper")
+    print(f"{len(data)} frozen records, {len(tables)} tables, {n} rows, {len(keys)} citations verified")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--phase-a", type=Path, default=ROOT.parents[1] / "results/icml2027/phase-a")
+    verify(parser.parse_args().phase_a)

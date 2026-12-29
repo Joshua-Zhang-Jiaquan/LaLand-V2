@@ -1,0 +1,237 @@
+% Replace this entire input from the reviewed aggregate records.
+\section{Development results}
+\label{sec:phase-a}
+Both early checkpoints use seed 42 and 67,108,864 training positions
+at update 128. The later B checkpoint reaches 2,483,027,968 positions
+at update 4,736. Only the early pair controls for training exposure.
+
+\subsection{An early loss advantage without a context advantage}
+\begin{table}[t]
+\caption{Causal loss in nats per token on identical suffixes.
+The final column gives the paired 95\% interval for short minus long
+loss. A negative value favors the shorter context.}
+\label{tab:causal}
+\centering
+\small
+\begin{tabular}{@{}lrrc@{}}
+\toprule
+Pilot & 4K & 16K & 95\% interval \\
+\midrule
+A-128   & 7.7964 & 7.8010 & \([-0.01706, +0.00199]\) \\
+B-128   & 7.6490 & 7.6534 & \([-0.01038, +0.00044]\) \\
+B-4736  & 5.1979 & 5.2223 & \([-0.03050, -0.01829]\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+At 16K, B-128 reduces causal loss by 0.14759 nats per token relative to
+A-128, with a paired 95\% interval of \([0.11749,0.17908]\).
+The corresponding change in context benefit,
+\((L_{4096}-L_{16384})_B-(L_{4096}-L_{16384})_A\), is only
+\(0.00015\) with interval \([-0.00999,0.01505]\).
+The early advantage appears at both context lengths
+(Table~\ref{tab:causal}).
+
+At B-4736, providing more context \emph{increases} loss by
+0.02442 nats per token \([0.01829,0.03050]\).
+The increases are 0.02245 for English, 0.02952 for Chinese,
+0.03025 for mathematics and 0.01544 for QA. The panel tests the
+incremental value of older context for these suffixes. It does not
+require every suffix to depend on a distant fact.
+
+\subsection{Failure before and after selection}
+\begin{table}[t]
+\caption{Single-key development probes. Counts track the relevant
+page through three selection stages out of 80 trials. Loss is live
+masked answer loss. \(D\) is wrong minus correct forced loss.}
+\label{tab:route}
+\centering
+\small
+\begin{tabular}{@{}lrrrcr@{}}
+\toprule
+Pilot & Region & List & Pair & Loss & \(D\) \\
+\midrule
+A-128   & 4 & 2 & 0 & 10.7574 & \(-0.00008\) \\
+B-128   & 5 & 2 & 1 & 10.8567 & \(+0.00118\) \\
+B-4736  & 3 & 3 & 1 & 10.7242 & \(+0.11731\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+At B-4736 the coarse region search misses 77 of 80 probes. Of the
+three that remain, only one reaches the final pair
+(Table~\ref{tab:route}). The two selected older pages contain
+all four required token IDs in 0, 1 and 1 trials respectively across
+the three checkpoints. A vocabulary head can still generate IDs absent
+from the pages. In practice the live reader and the forced-correct
+reader each recover zero complete answers in 80 trials at every
+checkpoint.
+
+The early B-minus-A change in \(D\) is \(+0.00126\)
+\([-0.00019,0.00308]\). Between B-128 and B-4736, \(D\) grows by
+0.11613 \([0.07221,0.16392]\), while the change in live masked
+loss is \(-0.13257\) \([-0.36511,0.07978]\).
+At B-4736, the wrong and correct reads give losses of 10.7187 and
+10.6014, respectively. The resulting advantage of 0.11731
+\([0.07383,0.16476]\) shows sensitivity to the intervention despite
+failed generation.
+
+\IfFileExists{results/phase_a.pdf}{%
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{results/phase_a.pdf}
+\caption{Wrong minus correct masked answer loss on single-key probes.
+Intervals resample documents within language. Positive values favor
+the correct page. Only the update-128 pair matches training exposure.}
+\label{fig:forced}
+\end{figure}
+}{}
+
+\subsection{Disabling the exact read can lower loss}
+\begin{table}[t]
+\caption{B-4736 frozen reader interventions. Differences subtract the
+listed condition's masked loss from the live loss. A positive value
+favors the intervention.}
+\label{tab:ablation}
+\centering
+\small
+\begin{tabular}{@{}lrc@{}}
+\toprule
+Reader history & Difference & 95\% interval \\
+\midrule
+Linear only  & \(+0.24153\) & \([+0.14735,+0.33415]\) \\
+Sparse only  & \(-0.09160\) & \([-0.15776,-0.02569]\) \\
+One recent page & \(-0.01068\) & \([-0.04783,+0.02528]\) \\
+Three recent pages & \(-0.02679\) & \([-0.07151,+0.01259]\) \\
+Shuffled read & \(+0.00463\) & \([-0.01331,+0.02390]\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+The direction of this effect changes over training. Live minus
+linear-only loss is \(+0.00003\) \([-0.00014,0.00020]\) at A-128 and
+\(-0.03685\) \([-0.06657,-0.01270]\) at B-128. At B-4736,
+with only the linear history available to the reader, masked answer
+loss falls to 10.4826. This intervention changes the treatment of
+recent tokens along with the distant read. This point estimate is lower even than the
+forced-correct loss. Removing the linear path instead raises loss
+(Table~\ref{tab:ablation}). Removing evidence from the prompt changes
+live loss by \(+0.00070\) \([-0.00142,0.00299]\).
+These results motivate testing the calibration of the two paths as
+well as which pages the router selects.
+
+\paragraph{Plan sensitivity.}
+An overlapping CPU BF16 check uses one binding per document.
+Here \(D=0.12576\) \([0.07019,0.18811]\). Disabling the reader's
+history while retaining the plan increases loss relative to live reads
+by 0.23451 \([-0.04391,0.52874]\). With that history disabled and
+the plan reset, the increase relative to live reads is 1.89034
+\([1.50660,2.26969]\). Resetting a trained component can move the
+model outside its training distribution. We keep these observations
+separate from the overlapping accelerator replay.
+
+\subsection{Linked causal prediction}
+\begin{table}[t]
+\caption{Linked questions. Causal answer loss is token-weighted.
+The last column counts individual required pages found by live
+selection out of 768. No query recovered its full evidence set.}
+\label{tab:linked}
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Pilot & Live & Correct & Wrong & Pages \\
+\midrule
+A-128   & 7.6696 & 7.6695 & 7.6695 & 0 \\
+B-128   & 7.6444 & 7.6587 & 7.6587 & 2 \\
+B-4736  & 6.9102 & 6.8333 & 6.9025 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The linked panel yields no exact answer under live or forced-correct
+reads in 512 queries at any checkpoint. At B-4736 the correct
+intervention reduces causal answer loss by 0.06919
+\([0.05596,0.08400]\) relative to the wrong intervention
+(Table~\ref{tab:linked}). The live reader generates the correct
+first token in 14 of 512 queries. The absence of a complete live
+page hit leaves exact generation conditional on such a hit
+undefined.
+
+\subsection{Synthetic supervision check}
+\begin{table}[t]
+\caption{A separate CPU training check on 128 synthetic prompts.
+Hits count selected target pages. Exact and forced count correct
+generated answers under live and forced-correct selection.}
+\label{tab:tiny}
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Supervision & Hits & Exact & Forced \\
+\midrule
+Gain labels & 0 & 3 & 3 \\
+Evidence labels & 128 & 6 & 6 \\
+Evidence and two tied updates & 128 & 6 & 6 \\
+\midrule
+Copy head & 128 & 123 & 128 \\
+Copy head and tied updates & 128 & 128 & 128 \\
+\bottomrule
+\end{tabular}
+\end{table}
+A deliberately simplified check uses 16 possible values, each one
+token repeated four times. The first two models have 44,704 parameters.
+Adding two tied latent updates raises the count to 46,080.
+The copy variants have 52,961 and 54,337 parameters, respectively. Each receives
+400 updates on eight fresh 512-position streams per update, totaling
+1,638,400 positions. Training uses only answer targets for the
+decoder and a router coefficient of 0.25.
+
+Direct evidence labels lead to 128 of 128 page hits in this toy
+problem. Exact generation remains at six of 128 in the models without a copy head, with or without the
+two tied updates (Table~\ref{tab:tiny}). A uniform guess among the
+16 values would have expected count eight. The same 128 prompts
+were reused during development. These counts cannot establish the
+effect of state refinement at pilot scale.
+
+\paragraph{Dependence on layout.}
+A pointer restricted to the two selected older pages mixes copy and
+vocabulary probabilities. Adding this head yields 123 of 128 exact answers without the loop
+and 128 with it. Switching the head off at inference lowers these counts
+to three and ten. Rotating each non-query 16-token page by one to four
+slots moves key and value together while keeping the query fixed.
+The models still select the target in 121 and 126 cases, respectively,
+but recover only 73 and 39 exact answers. The ordering reverses under
+this change in layout. These synthetic results motivate a position
+control for any copying experiment and provide no evidence of a
+general advantage from iteration.
+
+\paragraph{Dependence on retrieval rank.}
+A second 52,961-parameter model trains for the same number of
+updates with distinct tokens within each key and within each
+four-token answer. The key, value and filler alphabets are disjoint.
+On 128 fresh synthetic trials it selects the correct page 115 times,
+84 times first and 31 times second. Every successful live answer
+comes from the first group. Swapping the two forced pages without
+changing their contents reduces exact answers from 128 to one
+(Table~\ref{tab:order}). Each source rank has separate learned
+offsets. We therefore need a control that shares offsets before
+attributing recovery to content matching.
+
+\begin{table}[t]
+\caption{Exact answers out of 128 synthetic queries with four
+different reply tokens. Forced-first and forced-second use the
+same two pages in opposite orders.}
+\label{tab:order}
+\centering
+\small
+\begin{tabular}{lr}
+\toprule
+Condition & Exact \\
+\midrule
+Live & 84 \\
+Forced first & 128 \\
+Forced second & 1 \\
+Live, copy disabled & 0 \\
+Forced first, copy disabled & 0 \\
+Wrong pages & 0 \\
+Shuffled values & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}

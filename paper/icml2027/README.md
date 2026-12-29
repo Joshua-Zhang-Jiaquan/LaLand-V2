@@ -1,0 +1,45 @@
+# Anonymous ICML 2027 working draft
+
+[Compiled working draft](main.pdf) · [Figure generator](figure.py)
+
+The draft has not been submitted. The review footer comes from the official template. The manuscript reports development and synthetic measurements only. The proposed controls are prospective. Human verification and a final anonymity review are pending. No submission or release is authorized by this directory.
+
+## Build and review
+
+Use the [ICML 2027 call](https://icml.cc/Conferences/2027/CallForPapers), [author instructions](https://icml.cc/Conferences/2027/AuthorInstructions), [generative AI policy](https://icml.cc/Conferences/2027/UseOfGenerativeAIByAuthors) and [official style bundle](https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip). The review draft uses the anonymous default mode. The official styles are external dependencies. In a clean build directory copy the TeX files, bibliography and results directory, then extract the official style and bibliography style beside main.tex.
+
+| Artifact | SHA-256 |
+|---|---|
+| icml2027.zip | c0e73471172b87e63511fb402efa7aa705fe485942c206648d670304a63d8f31 |
+| icml2027.sty | ae6767d55ac414ed7dcfa51d6c2cd14e4a29ca19f02e9d300e60549639905844 |
+| icml2027.bst | 0ec3d5eb9b02efb7e0b44a32f3775882f42a743d0bdc618f34e6936309b98764 |
+
+    pdflatex -halt-on-error main.tex
+    bibtex main
+    pdflatex -halt-on-error main.tex
+    pdflatex -halt-on-error main.tex
+
+Confirm eight main pages or fewer, all body floats before the references, a legible bibliography and an appendix in the same PDF. Check embedded metadata, anonymous author block, links, figures and supplementary material. Revisit the impact and AI disclosure statements after any substantive changes. Human authors must verify the full research record and the precise scope of all AI assistance.
+
+## Results interface
+
+The main file loads results/phase_a.tex as a complete section. Replace this input as a unit after review. Run `python paper/icml2027/figure.py` at the repository root to regenerate the single-column figure in results/phase_a.pdf. It plots the wrong-minus-correct masked loss and paired 95% intervals for A-128, B-128 and B-4736 from the three diagnostic aggregates. The horizontal axis includes zero. Increasing positive values favor correct pages. The plot excludes identifying metadata. The section compiles without the figure.
+
+Run this check from this directory after integration with the published aggregate directory.
+
+    python verify.py --phase-a ../../results/icml2027/phase-a
+
+The checker reads only 11 named public aggregates and one synthetic order probe, verifies their hashes, reconstructs every measured table row, and checks pilot identities, counts, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
+
+| Evidence | Aggregate files | Scope |
+|---|---|---|
+| Suffix loss and context benefit | score-pilot.json | A/B step 128 at equal positions, B step 4,736 as later follow-up |
+| Single-key routing and interventions | diag-a128.json, diag-b128.json, diag-b4736.json, paired-pilot.json | Paired development documents, masked answer loss |
+| Plan reset | attention-b4736.json | Overlapping CPU replay, analyzed separately |
+| Linked causal answers | score-pilot.json | Per-token loss, per-query exact, per-page retrieval |
+| Synthetic supervision | tiny-gain.json, tiny-evidence.json, tiny-loop.json | Deliberately simple repeated targets |
+| Synthetic pointer | tiny-copy.json, tiny-copy-loop.json | Fixed-weight head ablation and shifted pages |
+
+The [four-distinct-token probe](../../experiments/icml2027/architecture/BINDING.md) is pinned directly in verify.py.
+
+After replacing results, revisit the abstract, conclusion and limitations. The prospective tests follow the research plan. No result here supports robust long-distance generation, the superiority of any hierarchy, a general gain from iteration, a matched cost advantage, scaling or a comparison against a larger external model. Keep confirmation data sealed until protocol lock and defer submission pending matched confirmation, independent long-range evidence and transfer replication.
