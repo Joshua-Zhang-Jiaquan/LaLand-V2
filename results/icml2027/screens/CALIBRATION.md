@@ -94,3 +94,7 @@ Here every block is scored from its own prefix with the fixed rule. Counts pool 
 | Separate training | 4 | 6 | 4 | 8/24 | 5.5449 | 5.5461 |
 
 The two runs reproduced all counts and numerical summaries. A documentation correction between them clarified the retrospective selection and changed the source digest. The archived second receipt is `2089770bad143ea611afabc3f469d96c0d8f06749aaa5ffe658cbe3b699f54bc`. Twelve generated tests passed. The [next training-only comparison](../../../experiments/icml2027/signature_gate/DESIGN.md) tests a different score on fixed training roles. None of these counts represents model generation or a benchmark result.
+
+## Repeated overlap patterns
+
+The [paired count-table experiment](SIGNATURE.md) on three different training packets has finished. The new affine fit again accepted no linked proposals. A table using the same measurements retained 5,210 correct and five wrong proposals. All acceptances came from only 16 patterns. This exploratory result leaves the original rule, its pending development evaluation and screen ranking unchanged.

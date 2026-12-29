@@ -42,3 +42,13 @@ The private fits contain learned weights, score cutoffs and table keys. Keep bot
 - `accepted_by_support` counts contributing FIT rows per key. An accepted signature with many rows can still describe the same repeated format. Repeated queries contribute to the frequency table. They do not supply independent document replications.
 - `ordinary.activated_union` counts each packed row once across lengths. `by_length` reports blocks, rows, coverage and a worst-case language-loss bound using all 256 positions per suffix. The fixed prefix route itself can change loss. No estimate of that contribution is made here.
 - A compact representation of one lookup entry uses 16 one-byte feature values and two unsigned 16-bit counts for positive and total examples. FIT contains at most 40,960 eligible observations. The code reports that 20-byte payload times the number of keys. Python object overhead, indexing, metadata, row-support diagnostics, feature extraction, GPU access and timing are separate. A lookup adds no further retrieval of historical pages.
+
+## Check the released aggregate
+
+The [training report](../../../results/icml2027/screens/SIGNATURE.md) records both fit and replay digests. From the repository root, the public checks use only the Python standard library. They verify the released code hashes and count identities. Repeating the measurement itself still requires the private training store and selector.
+
+```bash
+export PYTHONPATH="$PWD/experiments/icml2027"
+python -m signature_review.review
+python -m unittest discover -s experiments/icml2027/signature_review/tests
+```
