@@ -403,3 +403,7 @@ The [combined training rehearsal](../../experiments/icml2027/stream_combo/README
 ## 2026-12-29 22:26 UTC
 
 The [working paper](../../paper/icml2027/main.pdf) now includes the paired placement failure, the proof for fixed address weights and the broader limit under ID relabeling. Two clean builds returned identical PDFs. The 19-page draft passed 92 checks, with 18 tables, 81 measured rows and 16 citations reconciled. The placement analysis uses training data only. No new language-model or long-context result follows from the edit.
+
+## 2026-12-29 22:30 UTC
+
+[External token counts](../../experiments/icml2027/prefix_counts/README.md) improved a blocked lexical predictor by 0.001740 nats per suffix token on ordinary training text. The paired interval was [−0.001938, −0.001545]. The fitted shuffle chose zero and coincided with the original reader. The count intervention lost seven related-key answers and raised wrong acceptances from five to ten. It failed the registered linked-answer requirement. The two fits and two scoring passes agreed within each pair. An independent calculation verified the four losses and both intervals. All 27 checks passed. These measurements exclude neural checkpoints.
