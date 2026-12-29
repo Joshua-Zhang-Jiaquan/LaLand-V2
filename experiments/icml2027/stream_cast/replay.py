@@ -105,7 +105,33 @@ def sample(c, seed, sparse):
 
 
 def gradients(model):
-    return {k: v.grad for k, v in model.named_parameters()}
+    values = {}
+    for name, p in model.named_parameters():
+        require((p.grad is not None) == p.requires_grad, name + " missing or unexpected gradient")
+        if p.requires_grad:
+            require(
+                p.grad.shape == p.shape and p.grad.dtype == p.dtype == torch.float32,
+                name + " unexpected gradient layout",
+            )
+        values[name] = p.grad
+    return values
+
+
+def adam(model, opt, step):
+    expected = {p for p in model.parameters() if p.requires_grad}
+    require(set(opt.state) == expected, "wrong AdamW parameter inventory")
+    for p in expected:
+        state = opt.state[p]
+        require(
+            set(state) == {"step", "exp_avg", "exp_avg_sq"}
+            and state["step"].ndim == 0
+            and float(state["step"]) == step,
+            "wrong AdamW cursor",
+        )
+        for name in ("exp_avg", "exp_avg_sq"):
+            value = state[name]
+            require(value.dtype == torch.float32 and value.shape == p.shape, "wrong AdamW moments")
+    return opt.state_dict()
 
 
 def run(model, data, enabled):
@@ -174,7 +200,7 @@ def replay(kind, steps=2):
         for opt in opts:
             opt.step()
         exact(base.state_dict(), trial.state_dict(), "updated parameters")
-        exact(opts[0].state_dict(), opts[1].state_dict(), "optimizer")
+        exact(adam(base, opts[0], s + 1), adam(trial, opts[1], s + 1), "optimizer")
     return dict(
         case=kind,
         gradient_tensors=sum(p.grad is not None for p in base.parameters()),

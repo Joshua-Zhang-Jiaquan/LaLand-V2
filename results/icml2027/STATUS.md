@@ -297,3 +297,7 @@ The [read-only billing check](../../experiments/icml2027/expense_review/README.m
 ## 2026-12-29 17:43 UTC
 
 The [training-only ordering diagnostic](screens/CALIBRATION.md#why-a-different-cutoff-cannot-rescue-this-score) found 56 distinct ordinary calibration documents above the best correct linked proposal on each training packet. Any nondecreasing decision on this score that retains even one correct proposal would violate the two-document budget. No correct proposal shared its exact feature vector with three or more distinct ordinary calibration documents. The failure already occurs on the original fit. The 30 copy-calibration tests passed. The gate and ranking protocol remain frozen.
+
+## 2026-12-29 17:51 UTC
+
+The CPU suite on `9cde17b` passed in two groups, 2,087 checks and 27 isolated checks, for 2,114 total. The subsequent [streamed update study](../../experiments/icml2027/stream_update/README.md) passed 57 focused checks, which overlap the earlier suite. Two fresh two-rank CPU runs matched on losses, gradients, weights and AdamW through two updates on each of five generated variants. A dry release verified 120 input addresses and 1,011,829,793 parameters in both 1B modes. A simulated orchestration test checked save and restore, failure cleanup and external receipt validation. No hardware measurement or admission follows. The live scheduler still requires reauthentication.

@@ -54,6 +54,8 @@ class _Lease:
         self.payload = None
         self.entered = False
         self.forward_done = False
+        self.ce_hook = None
+        self.ce_backward = False
 
     def check(self, owner):
         require(
@@ -90,6 +92,13 @@ class _Lease:
             self.counts.bytes = self.payload.numel() * self.payload.element_size()
         return source, self.payload
 
+    def observe_loss(self, grad):
+        require(
+            self.forward_done and not self.ce_backward and grad.dtype == torch.float32,
+            "expected one loss gradient",
+        )
+        self.ce_backward = True
+
     def accumulated(self, grad):
         require(
             self.forward_done and self.counts.backward == 0 and grad.dtype == torch.float32,
@@ -115,10 +124,16 @@ class _Stream:
             yield lease.counts
             lease.check(self)
             require(
-                lease.forward_done and lease.counts.backward == 1 and lease.counts.casts == 1,
+                lease.forward_done
+                and lease.ce_backward
+                and lease.counts.backward == 1
+                and lease.counts.replay > 0
+                and lease.counts.casts == 1,
                 "missing streamed forward or backward",
             )
         finally:
+            if lease.ce_hook is not None:
+                lease.ce_hook.remove()
             token.remove()
             lease.payload = None
             self._lease = None
@@ -154,6 +169,7 @@ class _Stream:
         )
         if lease is not None:
             lease.forward_done = True
+            lease.ce_hook = z[0].register_hook(lease.observe_loss)
         return z
 
     def _ce(self, h, y, cache=None):

@@ -1,0 +1,108 @@
+{
+  "answer_tokens": 16,
+  "answer_tokens_per_rank": [
+    16,
+    0
+  ],
+  "backend": "gloo",
+  "batch": 8,
+  "checks": [
+    {
+      "bitwise_model_and_optimizer": true,
+      "case": "lexical",
+      "generated_teacher": false,
+      "matched_updates": [
+        {
+          "casts": 8,
+          "forward_entries": 91,
+          "replay_entries": 229
+        },
+        {
+          "casts": 8,
+          "forward_entries": 89,
+          "replay_entries": 215
+        }
+      ],
+      "same_state_on_ranks": true
+    },
+    {
+      "bitwise_model_and_optimizer": true,
+      "case": "loop",
+      "generated_teacher": false,
+      "matched_updates": [
+        {
+          "casts": 8,
+          "forward_entries": 91,
+          "replay_entries": 229
+        },
+        {
+          "casts": 8,
+          "forward_entries": 89,
+          "replay_entries": 215
+        }
+      ],
+      "same_state_on_ranks": true
+    },
+    {
+      "bitwise_model_and_optimizer": true,
+      "case": "ar",
+      "generated_teacher": false,
+      "matched_updates": [
+        {
+          "casts": 8,
+          "forward_entries": 128,
+          "replay_entries": 320
+        },
+        {
+          "casts": 8,
+          "forward_entries": 128,
+          "replay_entries": 320
+        }
+      ],
+      "same_state_on_ranks": true
+    },
+    {
+      "bitwise_model_and_optimizer": true,
+      "case": "control",
+      "generated_teacher": false,
+      "matched_updates": [
+        {
+          "casts": 8,
+          "forward_entries": 128,
+          "replay_entries": 320
+        },
+        {
+          "casts": 8,
+          "forward_entries": 128,
+          "replay_entries": 320
+        }
+      ],
+      "same_state_on_ranks": true
+    },
+    {
+      "bitwise_model_and_optimizer": true,
+      "case": "latent",
+      "generated_teacher": true,
+      "matched_updates": [
+        {
+          "casts": 8,
+          "forward_entries": 91,
+          "replay_entries": 229
+        },
+        {
+          "casts": 8,
+          "forward_entries": 89,
+          "replay_entries": 215
+        }
+      ],
+      "same_state_on_ranks": true
+    }
+  ],
+  "device": "cpu",
+  "hardware_qualified": false,
+  "plain_positions": 1536,
+  "synthetic": true,
+  "torch": "2.8.0a0+5228986c39.nv25.06",
+  "width": 256,
+  "world_size": 2
+}

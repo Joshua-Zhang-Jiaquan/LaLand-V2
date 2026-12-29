@@ -36,3 +36,5 @@ The [CPU conversion study](../../../experiments/icml2027/stream_cast/README.md) 
 ## Scheduler cost review
 
 The [offline billing check](../../../experiments/icml2027/expense_review/README.md) reconciled 37 cached terminal receipts totaling 49.9089 H100-hours. The 46.1578 hours for the 23 screens are included. Three earlier pilot receipts and the provisional S33 endpoint lack terminal bills here. The subtotal is insufficient for an admission decision.
+
+The [native training rehearsal](../../../experiments/icml2027/stream_update/README.md) used two CPU ranks with all 16 answer tokens on one rank. Five variants, including one using a random frozen teacher, matched on loss, gradients, model and optimizer through two global updates. Two fresh runs reproduced the same receipt. The 1B hardware comparison is implemented and remains unrun.

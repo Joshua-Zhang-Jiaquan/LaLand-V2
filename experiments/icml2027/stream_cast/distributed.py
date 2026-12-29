@@ -25,10 +25,12 @@ def agree(tensors):
     """Compare the named bytes across ranks after accumulation and again after update."""
     dig = hashlib.sha256()
     for key, value in sorted(tensors.items()):
+        dig.update(len(key.encode()).to_bytes(8, "little"))
         dig.update(key.encode())
         if value is None:
             dig.update(b"missing")
         else:
+            dig.update(json.dumps([str(value.dtype), list(value.shape)]).encode())
             dig.update(value.detach().flatten().contiguous().view(torch.uint8).numpy().tobytes())
     data = torch.tensor(list(dig.digest()), dtype=torch.uint8)
     out = [torch.empty_like(data) for _ in range(WORLD)]
@@ -87,7 +89,7 @@ def exercise(case, rank):
         for opt in opts:
             opt.step()
         r.exact(base.state_dict(), trial.state_dict(), "DDP parameters")
-        r.exact(opts[0].state_dict(), opts[1].state_dict(), "DDP AdamW")
+        r.exact(r.adam(base, opts[0], step + 1), r.adam(trial, opts[1], step + 1), "DDP AdamW")
         require(agree(trial.state_dict()), "post-update disagreement")
     return dict(
         architecture=case,

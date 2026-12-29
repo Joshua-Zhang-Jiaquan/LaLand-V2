@@ -8,7 +8,7 @@ The long-context trainer disables the automatic cast cache and [passes no packed
 
 The [candidate](candidate.py) inherits the research and conventional models. On the first streamed projection it casts a detached slice of the table under BF16 autocast and retains the result until backward ends. Each subsequent projection takes a **fresh FP32 slice of the master** and uses the [original cast view](../architecture/vocabulary.py). Its backward sends each projection gradient to FP32 before the next accumulation. Sharing a differentiable BF16 tensor across tiles would instead accumulate gradients in BF16.
 
-The opt-in `one_row()` scope covers exactly one checkpointed row and its entire backward pass inside DDP's accumulation policy. It checks the identity, storage, version, shape, stride, dtype and device of the master. It blocks evaluation, a packed policy inside the scope, missing backward, multiple forwards, nested use and an enabled automatic cast cache. A temporary hook checks the FP32 master gradient. On every exit it releases its payload and removes the hook. The scope adds no parameters, buffers or optimizer fields. Use a new scope for every row even when accumulating gradients. Existing packed calls use the inherited packed implementation outside the scope.
+The opt-in `one_row()` scope covers exactly one checkpointed row and its entire backward pass inside DDP's accumulation policy. It checks the identity, storage, version, shape, stride, dtype and device of the master. It blocks evaluation, a packed policy inside the scope, missing backward, multiple forwards, nested use and an enabled automatic cast cache. Temporary hooks check that the streamed CE participated in backward, the checkpoint replay ran and the FP32 master received a gradient. On every exit the scope releases its payload and removes both hooks. The scope adds no parameters, buffers or optimizer fields. Use a new scope for every row even when accumulating gradients. Existing packed calls use the inherited packed implementation outside the scope.
 
 ## What was measured
 
@@ -22,6 +22,8 @@ The [single-process check](evidence/single.json) runs two updates per architectu
 | Single-pass window control | 27 | 48 | 120 | 4 | 0 |
 
 The [two-rank Gloo check](evidence/gloo.json) repeats the four comparisons with independent rows per rank, a 64 MiB DDP bucket limit, gradient views and the trainer's AdamW grouping. In each of two updates, gradients differed across ranks on the first accumulation with `no_sync()` and matched after the second. Both ranks had identical updated parameters. At each stage the reference and candidate matched byte for byte. Separate fresh invocations reproduced both the single-process and distributed reports.
+
+The sparse targets in this isolated check include offsets 135 and 234, and the loss uses two synthetic microbatches per rank. A separate [trainer rehearsal](../stream_update/README.md) uses generated linked spans, four microbatches per rank, the native global objective and an additional latent model. The two measurements answer different questions.
 
 ## What could change at scale
 

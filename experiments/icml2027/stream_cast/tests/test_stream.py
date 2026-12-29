@@ -115,3 +115,32 @@ def test_ordinary_long_projection():
     assert (r["total_rows"], r["positions"], r["plain_rows"]) == (47104, 5368709120, 35328)
     assert r["nominal_ordinary_casts"] == 9830400
     assert r["logical_conversion_bytes_saved"] == (9830400 - 35328) * 248070 * 512 * 6
+
+
+@pytest.mark.parametrize("kind", ["control", "lexical"])
+def test_unrelated_master_gradient_cannot_replace_ce_backward(kind):
+    _, m = pair(kind)
+    data = sample(m.cfg, 225, False)
+    with pytest.raises(ValueError, match="missing streamed"):
+        with m.one_row():
+            with torch.autocast("cpu", dtype=torch.bfloat16, cache_enabled=False):
+                out = m(*data, segment=64, group=2)
+            m.table.weight.sum().backward()
+    assert m._lease is None and not out[0]._backward_hooks and not m.table.weight._backward_hooks
+
+
+def test_missing_gradients_and_empty_optimizer_are_rejected():
+    from stream_cast.replay import adam, gradients
+
+    net = torch.nn.Linear(2, 2)
+    opt = torch.optim.AdamW(net.parameters())
+    with pytest.raises(ValueError, match="gradient"):
+        gradients(net)
+    with pytest.raises(ValueError, match="inventory"):
+        adam(net, opt, 0)
+    net(torch.ones(1, 2)).sum().backward()
+    opt.step()
+    adam(net, opt, 1)
+    opt.state[net.weight]["step"].add_(1)
+    with pytest.raises(ValueError, match="cursor"):
+        adam(net, opt, 1)
