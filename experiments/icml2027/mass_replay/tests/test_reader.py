@@ -86,3 +86,16 @@ def test_catchup_measurement(route, repairs, cuts, maximum):
     assert w["calls"] == 8 and w["summary_input_pages"] == 16 and w["empty"] == 1
     assert all(len(x["ms"]) == 6 for x in row["checks"].values())
     assert row["checks"]["adaptive"]["gradient_max_l2"] < 2e-4
+
+
+def test_positive_synthetic_write_weights_below_the_learned_floor():
+    # Keep the original 256-page distribution exactly. The training head still floors its gates.
+    raw = stream.sample(256, 64, True)
+    low = raw[-1] < 1e-4
+    assert int(low.sum()) == 3 and bool((raw[-1] > 0).all())
+    index = int(low.nonzero()[0, 1]) // 8 * 8
+    k, v, f, w = [x[:, index : index + 8] for x in raw]
+    ids = torch.full((1, 4, 2), -1)
+    state = Adaptive().step(k, v, ids, forget=f, write=w)[0]
+    assert torch.isfinite(state).all()
+    assert all(torch.isfinite(g).all() for g in torch.autograd.grad(state.sum(), (k, v, f, w)))

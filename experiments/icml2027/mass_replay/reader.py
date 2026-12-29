@@ -50,9 +50,9 @@ class Adaptive:
             or chosen.shape != (1, n // 2, 2)
             or (self._spec is not None and self._spec != spec)
             or (forget is not None and (forget < 0.8).any())
-            or (write is not None and (write < 1e-4).any())
+            or (write is not None and (write <= 0).any())
         ):
-            raise ValueError("need one consistent, even stream with native gate floors")
+            raise ValueError("need one consistent even stream, forget >= 0.8 and positive writes")
         start = 2 * self.calls
         pos = torch.arange(start, start + n, 2)
         _, ids = _addresses(1, start + n, pos, chosen, True, False)
