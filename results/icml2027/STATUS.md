@@ -407,3 +407,7 @@ The [working paper](../../paper/icml2027/main.pdf) now includes the paired place
 ## 2026-12-29 22:30 UTC
 
 [External token counts](../../experiments/icml2027/prefix_counts/README.md) improved a blocked lexical predictor by 0.001740 nats per suffix token on ordinary training text. The paired interval was [−0.001938, −0.001545]. The fitted shuffle chose zero and coincided with the original reader. The count intervention lost seven related-key answers and raised wrong acceptances from five to ten. It failed the registered linked-answer requirement. The two fits and two scoring passes agreed within each pair. An independent calculation verified the four losses and both intervals. All 27 checks passed. These measurements exclude neural checkpoints.
+
+## 2026-12-29 22:45 UTC
+
+The [lexical replay profiler](../../experiments/icml2027/route_profile/README.md) now checks the generated 1B training fixture against a scalar reference. All eight SHA-256 digests matched across 3,840 rows and 31,457,280 ordered page entries. Memory pressure interrupted the tensor pass after six complete groups. We ran the other two groups separately and rechecked the combined output. The 52 CPU tests include a case where both arms make the same error. No H100 correctness or timing result is available.
