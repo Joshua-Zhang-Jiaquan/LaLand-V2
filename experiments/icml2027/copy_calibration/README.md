@@ -61,3 +61,15 @@ python -m copy_calibration.recheck --data "$DATA" --selector "$SELECTOR" \
   --training "$OUT/training.json" --training-sha256 "$TRAINING_SHA" \
   --out "$OUT/training-reference.json"
 ```
+
+## Explain the rejection
+
+The [fixed ordering diagnostic](ORDERING.md) uses the same reviewed training and reference commitments. It exports counts of distinct ordinary documents and exact feature collisions. See [the rank comparison](../../../results/icml2027/screens/CALIBRATION.md#why-a-different-cutoff-cannot-rescue-this-score).
+
+```bash
+python -m copy_calibration.ordering --data "$DATA" --selector "$SELECTOR" \
+  --first "$OUT/fit-a.json" --repeat "$OUT/fit-b.json" \
+  --training "$OUT/training.json" --training-sha256 "$TRAINING_SHA" \
+  --reference "$OUT/training-reference.json" --reference-sha256 "$REFERENCE_SHA" \
+  --out "$OUT/training-ordering.json"
+```

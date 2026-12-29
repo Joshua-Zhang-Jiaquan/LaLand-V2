@@ -46,3 +46,25 @@ Across changed slots, the largest deficit from a winning choice or tie was 7.81e
 | Reference calculation | `bfcae25cb8d4e4430ab6e1d571c56d2aaebf766a73b4699dca17d55ead50185e` |
 
 These are exploratory measurements on training packets. They do not change the screening roster and cannot lock a finalist. The separate paired replay measures how much the protected route itself changes ordinary language and generation.
+
+## Why a different cutoff cannot rescue this score
+
+The [post hoc ordering diagnostic](../../../experiments/icml2027/copy_calibration/ORDERING.md) compared every calibration document's maximum eligible score with the highest score of a complete correct proposal. It used the same training packets and fixed model. [Aggregate results](copy-calibration-ordering.json) reproduced the positive third-ranked score. There were 2,428 calibration documents with at least one complete block.
+
+| Correct proposals | Count | Calibration documents strictly above the best | Tied with the best |
+|---|---:|---:|---:|
+| Original fit | 11,993 | 56 | 0 |
+| Separate training packet | 12,518 | 56 | 0 |
+
+A nondecreasing accept/reject decision on this scalar must also accept every higher-scoring input. **Retaining even the best correct proposal requires activating at least 56 calibration documents**, exceeding the budget of two. This already holds on the fit packet. Distribution shift alone cannot explain the rejection. The result applies to this frozen ranking and these observations.
+
+The second check asked whether identical inputs forced the conflict. For each correct eligible proposal, count calibration documents with at least one complete block sharing its exact 16-integer vector. Each document counts once across blocks and lengths.
+
+| Correct proposals | No document | One | Two | At least three |
+|---|---:|---:|---:|---:|
+| Original fit | 11,360 | 625 | 8 | 0 |
+| Separate training packet | 11,769 | 742 | 7 | 0 |
+
+An identical vector appearing in three ordinary documents would rule out that proposal under any deterministic decision based solely on eligibility and those features. The count was zero in both packets. This leaves room to investigate how the score combines its inputs. It does not establish that another decision function can generalize or that many proposals can be accepted jointly within the budget. No alternative gate was fitted or selected.
+
+The ordering aggregate's SHA-256 is `2f6dd6b8087736c851d4647ec3a540a06b181c38c6be58301a55dacabb0b9f92`.

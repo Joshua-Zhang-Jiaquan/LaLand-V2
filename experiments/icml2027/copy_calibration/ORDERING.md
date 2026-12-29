@@ -1,0 +1,10 @@
+# A diagnostic for the failed copy threshold
+
+The [training audit](../../../results/icml2027/screens/CALIBRATION.md) found no activations on linked inputs. The private fitted cutoff is positive, so its zero floor did not determine this finding. The four activated ordinary documents in the separate training packet already outrank every complete linked proposal on that packet. Earlier observations motivate this post hoc diagnostic. It does not fit any model or change a decision.
+
+## Two questions
+
+1. How many distinct ordinary calibration documents contain a complete block scoring at least as high as the best complete correct proposal? Count strict wins and ties separately. Do this for the original training fit and the separate training packet. A document with no eligible block has no score. If at least three documents reach the best score, **any deterministic nondecreasing binary decision on this same scalar** that accepts even one correct proposal would have to activate at least those three documents. That would violate the two-document calibration budget. This implication follows directly from the score order.
+2. How many complete correct proposals share their exact 16-integer input vector with eligible blocks on zero, one, two or at least three calibration documents? Count each ordinary document at most once per vector across its eight blocks and both lengths. A decision using only eligibility and these features must assign identical outputs to identical inputs. A collision on at least three ordinary documents therefore excludes that proposal under the same finite budget, even for a nonmonotone rule. The absence of such a collision gives no guarantee that a learned classifier can generalize.
+
+Use only the three previous training packets and the two existing byte-identical fits. Reproduce the original counts and the same positive third-ranked maximum with independent features and integer arithmetic. Report aggregates only. No sweep, new threshold, per-feature decision table, parameter fitting, model change, ranking change or extra development access is part of this diagnostic.

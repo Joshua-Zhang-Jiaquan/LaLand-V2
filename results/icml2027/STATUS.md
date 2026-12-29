@@ -293,3 +293,7 @@ The [long-row vocabulary prototype](../../experiments/icml2027/stream_cast/READM
 ## 2026-12-29 17:28 UTC
 
 The [read-only billing check](../../experiments/icml2027/expense_review/README.md) reproduced 179,672,000 GPU-milliseconds across 37 closed allocations, or 49.9089 H100-hours. All 23 published training charges matched the private records. The total includes six diagnostic or qualification jobs and eight development evaluations. S33 and the three earlier pilots remain outside that subtotal. Sixteen offline regression tests passed. Live accounting, including shared commitments, still requires scheduler access.
+
+## 2026-12-29 17:43 UTC
+
+The [training-only ordering diagnostic](screens/CALIBRATION.md#why-a-different-cutoff-cannot-rescue-this-score) found 56 distinct ordinary calibration documents above the best correct linked proposal on each training packet. Any nondecreasing decision on this score that retains even one correct proposal would violate the two-document budget. No correct proposal shared its exact feature vector with three or more distinct ordinary calibration documents. The failure already occurs on the original fit. The 30 copy-calibration tests passed. The gate and ranking protocol remain frozen.
