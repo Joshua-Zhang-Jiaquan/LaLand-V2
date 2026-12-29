@@ -439,3 +439,9 @@ The full CPU regression run from the [earlier verified source](https://github.co
 The [four S21 plans](../../experiments/icml2027/loop_effect/README.md) passed 27 synthetic CPU checks. The local weights matched the registered step-512 checkpoint. A CPU generation replay passed its first native comparison. We paused under shared-host memory pressure after three complete linked documents and verified the saved digest. No aggregate estimate is available at this point.
 
 The [base reference audit](../../experiments/icml2027/reference_audit/README.md) verified the public Qwen file inventory and both tokenizer files. Four additional Nex IDs each take one Nex token and between three and four reference tokens. Three offline passes matched. The native comparison now has an explicit entry point for paired tokenization, context checks and local shard verification. All 29 focused tests passed. The weight files were not loaded. No benchmark data were opened.
+
+## 2026-12-29 23:47 UTC
+
+[Day one digest](DAY-2026-12-29.md) · [Long-term goal](../../LONG_GOAL.md)
+
+Rechecked all 14 pending training specifications, the separate seed evaluation release, the local S33 checkpoint and the recorded expenses. The 37 closed receipts reproduced the published 49.9089 H100-hour subtotal. The dashboard still has 23 verified endpoints. Live inventory remains unavailable. Both shared-reader text runs are incomplete. The S21 generation replay is paused with its last completed unit verified.

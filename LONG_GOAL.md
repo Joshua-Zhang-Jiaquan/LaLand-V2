@@ -2,7 +2,7 @@
 
 **Active through the four-week research window.** The target is to improve both language prediction and precise retrieval beyond 262,144 tokens while retaining the cost advantages of sparse and linear attention. Compare a repeated-state reader with the strongest eligible single-pass model. Keep the two-model hierarchy and token diffusion as testable options. A negative result is a valid conclusion. The eventual external target is [Qwen3.5-35B-A3B-Base](HL.md#locked-comparison) under a common, locked evaluation.
 
-[Full protocol](PLAN.md) · [Verified screen results](results/icml2027/LATEST.md) · [Dated evidence](results/icml2027/STATUS.md) · [Working paper](paper/icml2027/main.pdf) · [Team roles](AGENTS.md)
+[Full protocol](PLAN.md) · [December 29 digest](results/icml2027/DAY-2026-12-29.md) · [Verified screen results](results/icml2027/LATEST.md) · [Dated evidence](results/icml2027/STATUS.md) · [Working paper](paper/icml2027/main.pdf) · [Team roles](AGENTS.md)
 
 ## What has to be demonstrated
 
@@ -14,12 +14,12 @@
 | Confirm the 200M comparison | Three fresh pairs at seeds 42, 43 and 44, 10B positions each, with matched-cost and equal-position scores | Pending the reviewed [pair lock and evidence](experiments/icml2027/confirmation/README.md). Six runs require 60B positions. |
 | Prove long-range behavior | Pass training safety and development checks at every length. Measure independent recovery with source distance strictly above 262,144 at 524,288. | No such claim yet. A [65K operator check](results/icml2027/qualification/MEMORY.md) had eight failures out of 33. Synthetic tensor shapes do not establish recall. |
 | Transfer to about 1B parameters | After 200M confirmation, qualify both arms, run one fresh seed-45 pair for 10B positions each and replicate the comparison | [Transfer readiness](results/icml2027/qualification/README.md#can-the-transfer-pair-fit) requires measured rates and storage. The 20B transfer positions bring the full paired program to 80B. |
-| Benchmark and report | Lock exports and scorers, run the multilingual language, reasoning and long-context panels, measure resource costs, replay the evidence and assemble an anonymous paper | [Benchmark registry](experiments/icml2027/benchmarks/README.md) has 20 metadata entries. [The draft](paper/icml2027/README.md) reports development evidence. External superiority and submission remain unapproved. |
+| Benchmark and report | Lock exports and scorers, run the multilingual language, reasoning and long-context panels, measure resource costs, replay the evidence and assemble an anonymous paper | [Benchmark registry](experiments/icml2027/benchmarks/README.md) has 20 metadata entries. The [base reference](experiments/icml2027/reference_audit/README.md) requires separate tokenizer encodings and local weight verification. [The draft](paper/icml2027/README.md) reports development evidence. External superiority and submission remain unapproved. |
 
 ## Next decisions
 
 1. Restore scheduler visibility and reconcile S33 before counting it or charging it twice. Verify queued, running, starting and restarting allocations across the shared group. The [shared guard](experiments/icml2027/dispatch_guard/README.md) requires a fresh snapshot on conflicts.
-2. Finish the paired CPU [shared-reader](experiments/icml2027/shared_dev/README.md) and [copy abstention](experiments/icml2027/copy_calibration/DESIGN.md) studies. Record improvements and failures on the same development cases. These exploratory decisions cannot change the frozen 38-arm comparison.
+2. Finish the paired CPU [shared-reader](experiments/icml2027/shared_dev/README.md) and [copy abstention](experiments/icml2027/copy_calibration/DESIGN.md) studies. Use the [S21 inference interventions](experiments/icml2027/loop_effect/DESIGN.md) to separate the first and second state updates from the projected state. Record improvements and failures on the same development cases. These exploratory decisions cannot change the frozen 38-arm comparison.
 3. Finish S10–13, S15–16, S18–20 and S34–38. Reconcile each attempt and its actual charge. Complete the outstanding seed and context diagnostics and preserve the distinction between teacher-forced scoring and generated answers.
 4. Apply the [registered ranking](experiments/icml2027/nomination/README.md), review [each continuation](experiments/icml2027/phase_c_intake/README.md) and freeze the looped and single-pass pair before opening confirmation. Scheduler downtime cannot be counted as a failed arm.
 
