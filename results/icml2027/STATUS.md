@@ -163,3 +163,9 @@ The [H100 protected-search replay](screens/CONDITIONAL.md#h100-protected-search-
 The [development shortlist rule](../../experiments/icml2027/nomination/README.md) is recorded after 14 of 38 screens and before any continuation. The private preview still requires 24 outcomes. It fixes the future clock threshold using measured training costs and teacher preparation before observing continuation quality. Twenty-six CPU tests covered ranking, incomplete rosters, altered evidence, time alignment and retention.
 
 Both [immutable lexical index variants](../../experiments/icml2027/lexical_cow/README.md) reproduced every ranked candidate on a synthetic trace of 524,288 positions. The striped design lowered cumulative snapshot bytes from 96 to 3.208 GiB. The full-table alternative had worse tail latency in the isolated CPU test. The 20 focused tests passed in integration. This is an index replay. We have no evidence here of trained 524K language or retrieval ability. The original implementation remains in the registered jobs.
+
+## 2026-12-29 10:43 UTC
+
+[Refitting the support selector without relative page order](../../experiments/icml2027/order_ablation/README.md) increased synthetic indirect recovery from 360/720 to 720/720. It lost five updated answers on a separate 16,384-query training packet. Strong rivals without evidence still induced 720/720 unsupported four-ID commitments. Two runs agreed byte for byte. No trained language checkpoint changed.
+
+The [source audit](../../experiments/icml2027/source_audit/README.md) checks ordered document fragments, permitted paired reuse, exclusions and unresolved provenance. Together the audit and selector refit passed 69 integrated CPU checks. The synthetic audit cannot attest disjointness of real benchmark or confirmation sources. No such cases have been inspected.
