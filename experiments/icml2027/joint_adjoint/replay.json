@@ -1,0 +1,430 @@
+{
+  "alternatives": "restore update 1 for native, K/V only, joint, traced native and traced joint",
+  "baseline": "native update 2 after a nonempty optimizer step",
+  "cases": [
+    {
+      "arm": "additive",
+      "blocks": 11,
+      "checked_elements": {
+        "joint": 175184,
+        "kv": 175184,
+        "native": 175184,
+        "traced_joint_against_traced_native": 175184
+      },
+      "clean_restore_exact": true,
+      "coordinates": 576,
+      "decoder": "diffusion",
+      "dtype": "torch.bfloat16",
+      "gaussian_calls": 0,
+      "group": 2,
+      "hierarchy": true,
+      "memory": "additive",
+      "norm": 0.1774873584508896,
+      "raw_parameter_tensors": 32,
+      "refinement": "none",
+      "replay_mode": "nested stream",
+      "retrieval": "lexical",
+      "segment": 64,
+      "selects_including_recompute": 30,
+      "supervision": "none",
+      "trace_vs_clean_exact": true,
+      "trace_vs_clean_nonzero": {
+        "joint": {},
+        "native": {}
+      },
+      "traced_pair_exact": true
+    },
+    {
+      "arm": "lexical",
+      "blocks": 6,
+      "checked_elements": {
+        "joint": 192818,
+        "kv": 192818,
+        "native": 192818,
+        "traced_joint_against_traced_native": 192818
+      },
+      "clean_restore_exact": true,
+      "coordinates": 256,
+      "decoder": "diffusion",
+      "dtype": "torch.float32",
+      "gaussian_calls": 0,
+      "group": 2,
+      "hierarchy": true,
+      "memory": "gated",
+      "norm": 0.19562090933322906,
+      "raw_parameter_tensors": 50,
+      "refinement": "deterministic",
+      "replay_mode": "nested stream",
+      "retrieval": "lexical",
+      "segment": 32,
+      "selects_including_recompute": 30,
+      "supervision": "none",
+      "trace_vs_clean_exact": false,
+      "trace_vs_clean_nonzero": {
+        "joint": {
+          "after": {
+            "bytes_different": 634,
+            "max_abs": 2.9103830456733704e-11,
+            "relative_to_tolerance": 2.6716047349014e-06
+          },
+          "clipped": {
+            "bytes_different": 491,
+            "max_abs": 2.220446049250313e-16,
+            "relative_to_tolerance": 2.2204455357172664e-11
+          },
+          "raw": {
+            "bytes_different": 491,
+            "max_abs": 2.220446049250313e-16,
+            "relative_to_tolerance": 2.2204455357172664e-11
+          }
+        },
+        "native": {
+          "after": {
+            "bytes_different": 634,
+            "max_abs": 2.9103830456733704e-11,
+            "relative_to_tolerance": 2.6716047349014e-06
+          },
+          "clipped": {
+            "bytes_different": 491,
+            "max_abs": 2.220446049250313e-16,
+            "relative_to_tolerance": 2.2204455357172664e-11
+          },
+          "raw": {
+            "bytes_different": 491,
+            "max_abs": 2.220446049250313e-16,
+            "relative_to_tolerance": 2.2204455357172664e-11
+          }
+        }
+      },
+      "traced_pair_exact": true
+    },
+    {
+      "arm": "lexical",
+      "blocks": 6,
+      "checked_elements": {
+        "joint": 192818,
+        "kv": 192818,
+        "native": 192818,
+        "traced_joint_against_traced_native": 192818
+      },
+      "clean_restore_exact": true,
+      "coordinates": 256,
+      "decoder": "diffusion",
+      "dtype": "torch.bfloat16",
+      "gaussian_calls": 0,
+      "group": 2,
+      "hierarchy": true,
+      "memory": "gated",
+      "norm": 0.19553345441818237,
+      "raw_parameter_tensors": 50,
+      "refinement": "deterministic",
+      "replay_mode": "nested stream",
+      "retrieval": "lexical",
+      "segment": 32,
+      "selects_including_recompute": 30,
+      "supervision": "none",
+      "trace_vs_clean_exact": false,
+      "trace_vs_clean_nonzero": {
+        "joint": {
+          "after": {
+            "bytes_different": 5,
+            "max_abs": 1.862645149230957e-09,
+            "relative_to_tolerance": 3.368182670956679e-05
+          },
+          "clipped": {
+            "bytes_different": 1,
+            "max_abs": 1.1368683772161603e-13,
+            "relative_to_tolerance": 1.136868376966552e-08
+          },
+          "raw": {
+            "bytes_different": 1,
+            "max_abs": 1.1368683772161603e-13,
+            "relative_to_tolerance": 1.136868376966552e-08
+          }
+        },
+        "native": {
+          "after": {
+            "bytes_different": 5,
+            "max_abs": 1.862645149230957e-09,
+            "relative_to_tolerance": 3.368182670956679e-05
+          },
+          "clipped": {
+            "bytes_different": 1,
+            "max_abs": 1.1368683772161603e-13,
+            "relative_to_tolerance": 1.136868376966552e-08
+          },
+          "raw": {
+            "bytes_different": 1,
+            "max_abs": 1.1368683772161603e-13,
+            "relative_to_tolerance": 1.136868376966552e-08
+          }
+        }
+      },
+      "traced_pair_exact": true
+    },
+    {
+      "arm": "indexed",
+      "blocks": 6,
+      "checked_elements": {
+        "joint": 204123,
+        "kv": 204123,
+        "native": 204123,
+        "traced_joint_against_traced_native": 204123
+      },
+      "clean_restore_exact": true,
+      "coordinates": 256,
+      "decoder": "ar",
+      "dtype": "torch.float32",
+      "gaussian_calls": 30,
+      "group": 2,
+      "hierarchy": false,
+      "memory": "gated",
+      "norm": 4.950578212738037,
+      "raw_parameter_tensors": 51,
+      "refinement": "diffusion",
+      "replay_mode": "nested stream",
+      "retrieval": "indexed",
+      "segment": 32,
+      "selects_including_recompute": 30,
+      "supervision": "both",
+      "trace_vs_clean_exact": false,
+      "trace_vs_clean_nonzero": {
+        "joint": {
+          "after": {
+            "bytes_different": 679,
+            "max_abs": 1.1641532182693481e-10,
+            "relative_to_tolerance": 9.442028614137209e-06
+          },
+          "clipped": {
+            "bytes_different": 506,
+            "max_abs": 4.440892098500626e-16,
+            "relative_to_tolerance": 4.440888508339962e-11
+          },
+          "raw": {
+            "bytes_different": 544,
+            "max_abs": 1.7763568394002505e-15,
+            "relative_to_tolerance": 1.7763497300728617e-10
+          }
+        },
+        "native": {
+          "after": {
+            "bytes_different": 679,
+            "max_abs": 1.1641532182693481e-10,
+            "relative_to_tolerance": 9.442028614137209e-06
+          },
+          "clipped": {
+            "bytes_different": 506,
+            "max_abs": 4.440892098500626e-16,
+            "relative_to_tolerance": 4.440888508339962e-11
+          },
+          "raw": {
+            "bytes_different": 544,
+            "max_abs": 1.7763568394002505e-15,
+            "relative_to_tolerance": 1.7763497300728617e-10
+          }
+        }
+      },
+      "traced_pair_exact": true
+    },
+    {
+      "arm": "indexed",
+      "blocks": 6,
+      "checked_elements": {
+        "joint": 204123,
+        "kv": 204123,
+        "native": 204123,
+        "traced_joint_against_traced_native": 204123
+      },
+      "clean_restore_exact": true,
+      "coordinates": 256,
+      "decoder": "ar",
+      "dtype": "torch.bfloat16",
+      "gaussian_calls": 30,
+      "group": 2,
+      "hierarchy": false,
+      "memory": "gated",
+      "norm": 4.936054706573486,
+      "raw_parameter_tensors": 51,
+      "refinement": "diffusion",
+      "replay_mode": "nested stream",
+      "retrieval": "indexed",
+      "segment": 32,
+      "selects_including_recompute": 30,
+      "supervision": "both",
+      "trace_vs_clean_exact": false,
+      "trace_vs_clean_nonzero": {
+        "joint": {
+          "after": {
+            "bytes_different": 6,
+            "max_abs": 1.1175870895385742e-08,
+            "relative_to_tolerance": 0.0004245807299965377
+          },
+          "clipped": {
+            "bytes_different": 3,
+            "max_abs": 7.370215548974102e-13,
+            "relative_to_tolerance": 7.370215531077123e-08
+          },
+          "raw": {
+            "bytes_different": 1,
+            "max_abs": 3.637978807091713e-12,
+            "relative_to_tolerance": 3.6379787634863705e-07
+          }
+        },
+        "native": {
+          "after": {
+            "bytes_different": 6,
+            "max_abs": 1.1175870895385742e-08,
+            "relative_to_tolerance": 0.0004245807299965377
+          },
+          "clipped": {
+            "bytes_different": 3,
+            "max_abs": 7.370215548974102e-13,
+            "relative_to_tolerance": 7.370215531077123e-08
+          },
+          "raw": {
+            "bytes_different": 1,
+            "max_abs": 3.637978807091713e-12,
+            "relative_to_tolerance": 3.6379787634863705e-07
+          }
+        }
+      },
+      "traced_pair_exact": true
+    },
+    {
+      "arm": "indexed",
+      "blocks": 17,
+      "checked_elements": {
+        "joint": 224253,
+        "kv": 224253,
+        "native": 224253,
+        "traced_joint_against_traced_native": 224253
+      },
+      "clean_restore_exact": true,
+      "coordinates": 960,
+      "decoder": "ar",
+      "dtype": "torch.bfloat16",
+      "gaussian_calls": 98,
+      "group": 16,
+      "hierarchy": false,
+      "memory": "gated",
+      "norm": 4.998051166534424,
+      "raw_parameter_tensors": 51,
+      "refinement": "diffusion",
+      "replay_mode": "nested stream",
+      "retrieval": "indexed",
+      "segment": 32,
+      "selects_including_recompute": 98,
+      "supervision": "both",
+      "trace_vs_clean_exact": true,
+      "trace_vs_clean_nonzero": {
+        "joint": {},
+        "native": {}
+      },
+      "traced_pair_exact": true
+    },
+    {
+      "arm": "additive",
+      "blocks": 11,
+      "checked_elements": {
+        "joint": 174956,
+        "kv": 174956,
+        "native": 174956,
+        "traced_joint_against_traced_native": 174956
+      },
+      "clean_restore_exact": true,
+      "coordinates": 576,
+      "decoder": "diffusion",
+      "dtype": "torch.bfloat16",
+      "gaussian_calls": 0,
+      "group": null,
+      "hierarchy": true,
+      "memory": "additive",
+      "norm": 0.1774873584508896,
+      "raw_parameter_tensors": 32,
+      "refinement": "none",
+      "replay_mode": "fixed segment",
+      "retrieval": "lexical",
+      "segment": 64,
+      "selects_including_recompute": 24,
+      "supervision": "none",
+      "trace_vs_clean_exact": true,
+      "trace_vs_clean_nonzero": {
+        "joint": {},
+        "native": {}
+      },
+      "traced_pair_exact": true
+    },
+    {
+      "arm": "indexed",
+      "blocks": 11,
+      "checked_elements": {
+        "joint": 208623,
+        "kv": 208623,
+        "native": 208623,
+        "traced_joint_against_traced_native": 208623
+      },
+      "clean_restore_exact": true,
+      "coordinates": 576,
+      "decoder": "ar",
+      "dtype": "torch.bfloat16",
+      "gaussian_calls": 24,
+      "group": null,
+      "hierarchy": false,
+      "memory": "gated",
+      "norm": 5.0753493309021,
+      "raw_parameter_tensors": 51,
+      "refinement": "diffusion",
+      "replay_mode": "fixed segment",
+      "retrieval": "indexed",
+      "segment": 64,
+      "selects_including_recompute": 24,
+      "supervision": "both",
+      "trace_vs_clean_exact": false,
+      "trace_vs_clean_nonzero": {
+        "joint": {
+          "after": {
+            "bytes_different": 3,
+            "max_abs": 1.4551915228366852e-11,
+            "relative_to_tolerance": 1.4409367898397245e-06
+          },
+          "clipped": {
+            "bytes_different": 3,
+            "max_abs": 3.552713678800501e-15,
+            "relative_to_tolerance": 3.5526820853789064e-10
+          },
+          "raw": {
+            "bytes_different": 4,
+            "max_abs": 5.684341886080802e-14,
+            "relative_to_tolerance": 5.6835372792671336e-09
+          }
+        },
+        "native": {
+          "after": {
+            "bytes_different": 3,
+            "max_abs": 1.4551915228366852e-11,
+            "relative_to_tolerance": 1.4409367898397245e-06
+          },
+          "clipped": {
+            "bytes_different": 3,
+            "max_abs": 3.552713678800501e-15,
+            "relative_to_tolerance": 3.5526820853789064e-10
+          },
+          "raw": {
+            "bytes_different": 4,
+            "max_abs": 5.684341886080802e-14,
+            "relative_to_tolerance": 5.6835372792671336e-09
+          }
+        }
+      },
+      "traced_pair_exact": true
+    }
+  ],
+  "checked": "row inputs, routes, mass, noise, loss, raw and clipped gradients, optimizer and model state, RNG",
+  "device": "cpu",
+  "hardware_qualified": false,
+  "mode": "replay",
+  "scope": "CPU synthetic reduced single rank, two sequential streams per update. No all-reduce.",
+  "threads": 1,
+  "torch_version": "2.8.0a0+5228986c39.nv25.06",
+  "training_authorized": false
+}

@@ -187,3 +187,11 @@ Sixteen of 38 screens are complete. [S24](screens/STATE.md#do-latent-updates-hel
 The [autoregressive decoder comparison](screens/DECODER.md) brings the screen count to 17/38. S25 reduced causal NLL by 1.53% at equal positions and trained 13.0% more slowly than S17. The [prefix-order intervention](screens/CONTEXT.md) found no clear advantage from the original order in any of five masked-block models. On the distant constructed queries S22 recovered nine net answers out of 32. The refreshed [anonymous manuscript](../../paper/icml2027/main.pdf) covers the earlier matched-depth and latent results. All nine tables passed the evidence verifier.
 
 The [reviewed operations path](../../experiments/icml2027/confirmation_ops/README.md) and [synthetic NCCL qualification](../../experiments/icml2027/confirmation_qualify/README.md) passed 40 focused CPU checks. Hardware proof remains pending. No confirmation or test panel was opened.
+
+## 2026-12-29 11:18 UTC
+
+The [joint archive-gradient experiment](../../experiments/icml2027/joint_adjoint/README.md) reproduced native forward and backward results in isolation and on eight small CPU model replays. At 128 cuts within 4,096 positions it reduced cumulative CPU-visible backward allocations from 502.31 to 22.36 MiB. The number of retained references rose from 1,344 to 14,208. These are operator measurements. GPU savings and full-length training behavior remain unknown.
+
+An adversarial opposed-key input exposed FP32 mass error of 0.000627 in additive corrected memory despite zero coordinate flags. The mixed read remained within 0.00000012 of the FP64 reference in that case. Both native and grouped paths reproduced this issue. No change to live training was made.
+
+All 1,364 integrated CPU tests at commit `74f5866` passed. The new operator package and the [additional context groups](../../experiments/icml2027/context_ops/README.md) separately passed 27 and 17 checks. The five diagnostic groups cover the 27 remaining architecture endpoints once their original screens complete. The additional groups are outside the nomination rule.

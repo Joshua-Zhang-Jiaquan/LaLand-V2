@@ -1,0 +1,262 @@
+{
+  "anchor": "S17 and S21-S33 use additive surviving memory. No learned gate history exists.",
+  "device": "cpu",
+  "hardware_qualified": false,
+  "independent_reference": "FP64 sequential omission of promoted writes, preserving decay",
+  "known_native_failure": "surviving FP32 gate subtraction can reverse the sign of query mass",
+  "mode": "correction",
+  "observed_screen_effect": "unknown. A stress case gives no observed training incidence.",
+  "probe": "one final read, BF16-quantized inputs, FP32 derivatives, 32 local slots",
+  "probes": [
+    {
+      "archive_exact": true,
+      "case": "initial",
+      "flagged": 0,
+      "gradient_relative": {
+        "k": 1.6767817408903436e-07,
+        "v": 2.154116763656754e-07
+      },
+      "min_mass": 965.8538208007812,
+      "min_reference_mass": 965.8538697150999,
+      "mixed_gradient_max_abs": {
+        "k": 3.0213939000711676e-07,
+        "q": 2.533596477061195e-07,
+        "v": 2.2812968114571675e-07
+      },
+      "mixed_gradient_relative": 3.471216719873151e-07,
+      "mixed_read_max_abs": 2.1043601650116983e-07,
+      "policy": "additive",
+      "query_mass_max_relative": 6.363320709694088e-07,
+      "query_mass_relative": 1.7322664076300388e-07,
+      "state_relative": 6.857366262808756e-08
+    },
+    {
+      "archive_exact": true,
+      "case": "adversarial",
+      "flagged": 0,
+      "gradient_relative": {
+        "k": 3.175995851610501e-07,
+        "v": 2.310715723479002e-07
+      },
+      "min_mass": 0.3415276110172272,
+      "min_reference_mass": 0.3417420455747927,
+      "mixed_gradient_max_abs": {
+        "k": 4.435190966489699e-06,
+        "q": 9.173703340377599e-07,
+        "v": 3.4308982704844837e-07
+      },
+      "mixed_gradient_relative": 3.3696748821705354e-07,
+      "mixed_read_max_abs": 1.1948490880042684e-07,
+      "policy": "additive",
+      "query_mass_max_relative": 0.0006274749049531405,
+      "query_mass_relative": 0.0006274749049531404,
+      "state_relative": 2.638111812864933e-07
+    },
+    {
+      "archive_exact": true,
+      "case": "initial",
+      "flagged": 0,
+      "gradient_relative": {
+        "forget": 1.3541796840254327e-07,
+        "k": 1.8533859161638642e-07,
+        "v": 2.2512346834812326e-07
+      },
+      "min_mass": 924.90576171875,
+      "min_reference_mass": 924.9057604052656,
+      "mixed_gradient_max_abs": {
+        "forget": 7.899105977648979e-08,
+        "k": 3.691354496793142e-07,
+        "q": 2.5339811948743574e-07,
+        "v": 2.421098087013185e-07
+      },
+      "mixed_gradient_relative": 3.3581945543646023e-07,
+      "mixed_read_max_abs": 2.3513165692268245e-07,
+      "policy": "forget",
+      "query_mass_max_relative": 4.6225837992972285e-07,
+      "query_mass_relative": 1.7391156046235764e-07,
+      "state_relative": 9.518227680569018e-08
+    },
+    {
+      "archive_exact": true,
+      "case": "adversarial",
+      "flagged": 0,
+      "gradient_relative": {
+        "forget": 2.507641270972079e-07,
+        "k": 5.448584017148905e-07,
+        "v": 2.4196342684104455e-07
+      },
+      "min_mass": 0.17496243119239807,
+      "min_reference_mass": 0.17497787983320615,
+      "mixed_gradient_max_abs": {
+        "forget": 7.804849732857635e-09,
+        "k": 3.877889451331384e-06,
+        "q": 8.090025254321731e-07,
+        "v": 4.035045332306808e-07
+      },
+      "mixed_gradient_relative": 3.252535250229147e-07,
+      "mixed_read_max_abs": 1.0623726726111116e-07,
+      "policy": "forget",
+      "query_mass_max_relative": 8.828910730202349e-05,
+      "query_mass_relative": 8.828910730202331e-05,
+      "state_relative": 1.6001162665714702e-07
+    },
+    {
+      "archive_exact": true,
+      "case": "initial",
+      "flagged": 0,
+      "gradient_relative": {
+        "k": 1.7305276872192053e-07,
+        "v": 2.1505333675360745e-07,
+        "write": 1.2275571009199627e-07
+      },
+      "min_mass": 918.9287109375,
+      "min_reference_mass": 918.9286044627216,
+      "mixed_gradient_max_abs": {
+        "k": 3.0601189465739864e-07,
+        "q": 2.742074376449466e-07,
+        "v": 2.5420316268620624e-07,
+        "write": 9.657877272657017e-09
+      },
+      "mixed_gradient_relative": 3.536855338280111e-07,
+      "mixed_read_max_abs": 1.9447706028907774e-07,
+      "policy": "write",
+      "query_mass_max_relative": 4.5900398822406937e-07,
+      "query_mass_relative": 1.6451889067317522e-07,
+      "state_relative": 7.061865389331314e-08
+    },
+    {
+      "archive_exact": true,
+      "case": "adversarial",
+      "flagged": 64,
+      "gradient_relative": {
+        "k": 3.5845216140854526e-07,
+        "v": 2.763685904911076e-07,
+        "write": 2.3753464606751094e-08
+      },
+      "min_mass": 3.566981467884034e-05,
+      "min_reference_mass": 3.627371531936581e-05,
+      "mixed_gradient_max_abs": {
+        "k": 2.6797920344989734e-06,
+        "q": 6.882868229012495e-07,
+        "v": 2.948231319077621e-07,
+        "write": 9.839803947567249e-13
+      },
+      "mixed_gradient_relative": 2.5963490479005696e-07,
+      "mixed_read_max_abs": 7.244887745283535e-08,
+      "policy": "write",
+      "query_mass_max_relative": 0.016648436345947173,
+      "query_mass_relative": 0.016648436345947183,
+      "state_relative": 4.189288399863994e-05
+    },
+    {
+      "archive_exact": true,
+      "case": "initial",
+      "flagged": 0,
+      "gradient_relative": {
+        "forget": 1.418385021448136e-07,
+        "k": 1.8629862094774248e-07,
+        "v": 2.288583099519252e-07,
+        "write": 1.467977223356916e-07
+      },
+      "min_mass": 879.96435546875,
+      "min_reference_mass": 879.9646234655926,
+      "mixed_gradient_max_abs": {
+        "forget": 6.592119976278621e-08,
+        "k": 3.605442733256581e-07,
+        "q": 2.124442388118375e-07,
+        "v": 2.0279267470835194e-07,
+        "write": 1.1657331364101076e-08
+      },
+      "mixed_gradient_relative": 3.2425685399358176e-07,
+      "mixed_read_max_abs": 1.65267959928439e-07,
+      "policy": "gated",
+      "query_mass_max_relative": 4.110890224789026e-07,
+      "query_mass_relative": 1.5588483157815877e-07,
+      "state_relative": 1.031556583049421e-07
+    },
+    {
+      "archive_exact": true,
+      "case": "adversarial",
+      "flagged": 64,
+      "gradient_relative": {
+        "forget": 0.0019680968997216946,
+        "k": 0.00228124529434642,
+        "v": 0.0012923158535806812,
+        "write": 2.6171345952735486e-07
+      },
+      "min_mass": -2.4886576284188777e-05,
+      "min_reference_mass": 1.857277406290587e-05,
+      "mixed_gradient_max_abs": {
+        "forget": 2.995538673516467e-08,
+        "k": 2.6777844581715726e-06,
+        "q": 6.902423189627692e-07,
+        "v": 2.9461501316330185e-07,
+        "write": 6.071133110621542e-07
+      },
+      "mixed_gradient_relative": 3.711658736256583e-07,
+      "mixed_read_max_abs": 7.233991738964107e-08,
+      "policy": "gated",
+      "query_mass_max_relative": 2.339949336587959,
+      "query_mass_relative": 2.339949336587961,
+      "state_relative": 0.0012545482494033303
+    },
+    {
+      "archive_exact": true,
+      "case": "decay",
+      "flagged": 0,
+      "gradient_relative": {
+        "forget": 2.42855053844378e-07,
+        "k": 2.389722538889343e-07,
+        "v": 2.6085531364018476e-07,
+        "write": 2.07017242197561e-07
+      },
+      "min_mass": 37.91171646118164,
+      "min_reference_mass": 37.91170917589445,
+      "mixed_gradient_max_abs": {
+        "forget": 2.3529895455676186e-08,
+        "k": 3.6725868340914403e-07,
+        "q": 2.7453317918979536e-07,
+        "v": 5.202358026590304e-07,
+        "write": 1.2108789687950705e-08
+      },
+      "mixed_gradient_relative": 2.850013525894881e-07,
+      "mixed_read_max_abs": 3.717823716109514e-07,
+      "policy": "gated",
+      "query_mass_max_relative": 4.973253096308631e-07,
+      "query_mass_relative": 1.6684271695011602e-07,
+      "state_relative": 1.3039913195191172e-07
+    },
+    {
+      "archive_exact": true,
+      "case": "contrast",
+      "flagged": 0,
+      "gradient_relative": {
+        "forget": 0.0015593853507478012,
+        "k": 0.0015309894709645802,
+        "v": 0.001497752495057728,
+        "write": 2.07017242197561e-07
+      },
+      "min_mass": 0.004228759091347456,
+      "min_reference_mass": 0.004229823576910252,
+      "mixed_gradient_max_abs": {
+        "forget": 7.92706417307793e-09,
+        "k": 4.395980076621342e-07,
+        "q": 3.2755260637173933e-07,
+        "v": 4.871158874042436e-07,
+        "write": 9.248378150979175e-09
+      },
+      "mixed_gradient_relative": 2.9430758917661985e-07,
+      "mixed_read_max_abs": 3.9986382383006003e-07,
+      "policy": "gated",
+      "query_mass_max_relative": 0.00032283746070127533,
+      "query_mass_relative": 0.00021524127927063257,
+      "state_relative": 0.0008031427214500901
+    }
+  ],
+  "qualifier": "extra multi-cut CPU fixtures. These are outside the H100 receipt.",
+  "scope": "native and experimental adjoints compared byte-for-byte before reference errors",
+  "seed": 341,
+  "threads": 1,
+  "torch_version": "2.8.0a0+5228986c39.nv25.06",
+  "training_authorized": false
+}

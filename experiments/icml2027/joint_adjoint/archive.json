@@ -1,0 +1,519 @@
+{
+  "accounting": "operator backward visible fresh tensor storage. No allocator or hardware measurement.",
+  "device": "cpu",
+  "hardware_qualified": false,
+  "mode": "archive",
+  "native_logical_prefix_zeros": [
+    {
+      "cuts": 4,
+      "fp64_prefix_zero": 5242880,
+      "kv_plus_history_leaf_bytes": 10485760,
+      "kv_prefix_zero": 20971520,
+      "positions": 16384
+    },
+    {
+      "cuts": 16,
+      "fp64_prefix_zero": 71303168,
+      "kv_plus_history_leaf_bytes": 41943040,
+      "kv_prefix_zero": 285212672,
+      "positions": 65536
+    },
+    {
+      "cuts": 32,
+      "fp64_prefix_zero": 276824064,
+      "kv_plus_history_leaf_bytes": 83886080,
+      "kv_prefix_zero": 1107296256,
+      "positions": 131072
+    },
+    {
+      "cuts": 64,
+      "fp64_prefix_zero": 1090519040,
+      "kv_plus_history_leaf_bytes": 167772160,
+      "kv_prefix_zero": 4362076160,
+      "positions": 262144
+    },
+    {
+      "cuts": 128,
+      "fp64_prefix_zero": 4328521728,
+      "kv_plus_history_leaf_bytes": 335544320,
+      "kv_prefix_zero": 17314086912,
+      "positions": 524288
+    }
+  ],
+  "pairwise_against_native": [
+    {
+      "batch": 2,
+      "cuts": 9,
+      "dim": 64,
+      "dtype": "torch.float32",
+      "heads": 2,
+      "joint": {
+        "largest_refs": 27,
+        "refs": 123
+      },
+      "kv": {
+        "largest_refs": 19,
+        "refs": 95
+      },
+      "native": {
+        "largest_refs": 9,
+        "refs": 39
+      },
+      "pages": 4,
+      "style": "uniform",
+      "verified_elements": 774144
+    },
+    {
+      "batch": 2,
+      "cuts": 9,
+      "dim": 64,
+      "dtype": "torch.float32",
+      "heads": 2,
+      "joint": {
+        "largest_refs": 27,
+        "refs": 123
+      },
+      "kv": {
+        "largest_refs": 19,
+        "refs": 95
+      },
+      "native": {
+        "largest_refs": 9,
+        "refs": 39
+      },
+      "pages": 4,
+      "style": "ragged",
+      "verified_elements": 731136
+    },
+    {
+      "batch": 2,
+      "cuts": 9,
+      "dim": 64,
+      "dtype": "torch.float32",
+      "heads": 2,
+      "joint": {
+        "largest_refs": 27,
+        "refs": 123
+      },
+      "kv": {
+        "largest_refs": 19,
+        "refs": 95
+      },
+      "native": {
+        "largest_refs": 9,
+        "refs": 39
+      },
+      "pages": 4,
+      "style": "repeated",
+      "verified_elements": 774144
+    },
+    {
+      "batch": 2,
+      "cuts": 9,
+      "dim": 64,
+      "dtype": "torch.float32",
+      "heads": 2,
+      "joint": {
+        "largest_refs": 27,
+        "refs": 123
+      },
+      "kv": {
+        "largest_refs": 19,
+        "refs": 95
+      },
+      "native": {
+        "largest_refs": 9,
+        "refs": 39
+      },
+      "pages": 4,
+      "style": "tied",
+      "verified_elements": 634880
+    },
+    {
+      "batch": 2,
+      "cuts": 9,
+      "dim": 64,
+      "dtype": "torch.float32",
+      "heads": 2,
+      "joint": {
+        "largest_refs": 27,
+        "refs": 123
+      },
+      "kv": {
+        "largest_refs": 19,
+        "refs": 95
+      },
+      "native": {
+        "largest_refs": 9,
+        "refs": 39
+      },
+      "pages": 4,
+      "style": "zero",
+      "verified_elements": 774144
+    },
+    {
+      "batch": 2,
+      "cuts": 9,
+      "dim": 64,
+      "dtype": "torch.float32",
+      "heads": 2,
+      "joint": {
+        "largest_refs": 27,
+        "refs": 123
+      },
+      "kv": {
+        "largest_refs": 19,
+        "refs": 95
+      },
+      "native": {
+        "largest_refs": 9,
+        "refs": 39
+      },
+      "pages": 4,
+      "style": "invalid",
+      "verified_elements": 774144
+    },
+    {
+      "batch": 2,
+      "cuts": 9,
+      "dim": 64,
+      "dtype": "torch.bfloat16",
+      "heads": 2,
+      "joint": {
+        "largest_refs": 27,
+        "refs": 123
+      },
+      "kv": {
+        "largest_refs": 19,
+        "refs": 95
+      },
+      "native": {
+        "largest_refs": 9,
+        "refs": 39
+      },
+      "pages": 4,
+      "style": "uniform",
+      "verified_elements": 774144
+    },
+    {
+      "batch": 2,
+      "cuts": 9,
+      "dim": 64,
+      "dtype": "torch.bfloat16",
+      "heads": 2,
+      "joint": {
+        "largest_refs": 27,
+        "refs": 123
+      },
+      "kv": {
+        "largest_refs": 19,
+        "refs": 95
+      },
+      "native": {
+        "largest_refs": 9,
+        "refs": 39
+      },
+      "pages": 4,
+      "style": "ragged",
+      "verified_elements": 731136
+    },
+    {
+      "batch": 2,
+      "cuts": 9,
+      "dim": 64,
+      "dtype": "torch.bfloat16",
+      "heads": 2,
+      "joint": {
+        "largest_refs": 27,
+        "refs": 123
+      },
+      "kv": {
+        "largest_refs": 19,
+        "refs": 95
+      },
+      "native": {
+        "largest_refs": 9,
+        "refs": 39
+      },
+      "pages": 4,
+      "style": "repeated",
+      "verified_elements": 774144
+    },
+    {
+      "batch": 2,
+      "cuts": 9,
+      "dim": 64,
+      "dtype": "torch.bfloat16",
+      "heads": 2,
+      "joint": {
+        "largest_refs": 27,
+        "refs": 123
+      },
+      "kv": {
+        "largest_refs": 19,
+        "refs": 95
+      },
+      "native": {
+        "largest_refs": 9,
+        "refs": 39
+      },
+      "pages": 4,
+      "style": "tied",
+      "verified_elements": 634880
+    },
+    {
+      "batch": 2,
+      "cuts": 9,
+      "dim": 64,
+      "dtype": "torch.bfloat16",
+      "heads": 2,
+      "joint": {
+        "largest_refs": 27,
+        "refs": 123
+      },
+      "kv": {
+        "largest_refs": 19,
+        "refs": 95
+      },
+      "native": {
+        "largest_refs": 9,
+        "refs": 39
+      },
+      "pages": 4,
+      "style": "zero",
+      "verified_elements": 774144
+    },
+    {
+      "batch": 2,
+      "cuts": 9,
+      "dim": 64,
+      "dtype": "torch.bfloat16",
+      "heads": 2,
+      "joint": {
+        "largest_refs": 27,
+        "refs": 123
+      },
+      "kv": {
+        "largest_refs": 19,
+        "refs": 95
+      },
+      "native": {
+        "largest_refs": 9,
+        "refs": 39
+      },
+      "pages": 4,
+      "style": "invalid",
+      "verified_elements": 774144
+    }
+  ],
+  "profiles": [
+    {
+      "batch": 1,
+      "cuts": 16,
+      "dim": 8,
+      "dtype": "torch.bfloat16",
+      "heads": 2,
+      "joint": {
+        "fp64_bytes": 5519616,
+        "integer_and_bool_bytes": 3278049,
+        "largest_refs": 30,
+        "observed_bytes": 36950497,
+        "refs": 324,
+        "sparse_component_output_bytes": 21859248,
+        "sparse_logical_output_bytes": 76021760,
+        "visible_peak_bytes": 5965160
+      },
+      "kv": {
+        "fp64_bytes": 28967312,
+        "integer_and_bool_bytes": 2395408,
+        "largest_refs": 23,
+        "observed_bytes": 59515552,
+        "refs": 248,
+        "sparse_component_output_bytes": 18222336,
+        "sparse_logical_output_bytes": 60817408,
+        "visible_peak_bytes": 7829224
+      },
+      "native": {
+        "fp64_bytes": 28967312,
+        "integer_and_bool_bytes": 0,
+        "largest_refs": 12,
+        "observed_bytes": 151388760,
+        "refs": 96,
+        "sparse_component_output_bytes": 0,
+        "sparse_logical_output_bytes": 0,
+        "visible_peak_bytes": 16121856
+      },
+      "pages": 256,
+      "positions": 65536,
+      "style": "uniform",
+      "verified_elements": 5505024
+    },
+    {
+      "batch": 1,
+      "cuts": 16,
+      "dim": 64,
+      "dtype": "torch.bfloat16",
+      "heads": 2,
+      "joint": {
+        "fp64_bytes": 2828288,
+        "integer_and_bool_bytes": 208421,
+        "largest_refs": 30,
+        "observed_bytes": 17315365,
+        "refs": 324,
+        "sparse_component_output_bytes": 10893488,
+        "sparse_logical_output_bytes": 38010880,
+        "visible_peak_bytes": 2915840
+      },
+      "kv": {
+        "fp64_bytes": 14483856,
+        "integer_and_bool_bytes": 151806,
+        "largest_refs": 23,
+        "observed_bytes": 28914318,
+        "refs": 248,
+        "sparse_component_output_bytes": 9095744,
+        "sparse_logical_output_bytes": 30408704,
+        "visible_peak_bytes": 3860576
+      },
+      "native": {
+        "fp64_bytes": 14483856,
+        "integer_and_bool_bytes": 0,
+        "largest_refs": 12,
+        "observed_bytes": 75694680,
+        "refs": 96,
+        "sparse_component_output_bytes": 0,
+        "sparse_logical_output_bytes": 0,
+        "visible_peak_bytes": 8060928
+      },
+      "pages": 16,
+      "positions": 4096,
+      "style": "uniform",
+      "verified_elements": 2752512
+    },
+    {
+      "batch": 1,
+      "cuts": 32,
+      "dim": 64,
+      "dtype": "torch.bfloat16",
+      "heads": 2,
+      "joint": {
+        "fp64_bytes": 3213312,
+        "integer_and_bool_bytes": 239156,
+        "largest_refs": 54,
+        "observed_bytes": 19533364,
+        "refs": 1104,
+        "sparse_component_output_bytes": 13090800,
+        "sparse_logical_output_bytes": 62914560,
+        "visible_peak_bytes": 2981848
+      },
+      "kv": {
+        "fp64_bytes": 27558928,
+        "integer_and_bool_bytes": 173584,
+        "largest_refs": 39,
+        "observed_bytes": 43813408,
+        "refs": 816,
+        "sparse_component_output_bytes": 10905024,
+        "sparse_logical_output_bytes": 50331648,
+        "visible_peak_bytes": 4164896
+      },
+      "native": {
+        "fp64_bytes": 27558928,
+        "integer_and_bool_bytes": 0,
+        "largest_refs": 15,
+        "observed_bytes": 142050840,
+        "refs": 240,
+        "sparse_component_output_bytes": 0,
+        "sparse_logical_output_bytes": 0,
+        "visible_peak_bytes": 9273344
+      },
+      "pages": 8,
+      "positions": 4096,
+      "style": "uniform",
+      "verified_elements": 2752512
+    },
+    {
+      "batch": 1,
+      "cuts": 64,
+      "dim": 64,
+      "dtype": "torch.bfloat16",
+      "heads": 2,
+      "joint": {
+        "fp64_bytes": 3686400,
+        "integer_and_bool_bytes": 272097,
+        "largest_refs": 102,
+        "observed_bytes": 21939937,
+        "refs": 3888,
+        "sparse_component_output_bytes": 15475552,
+        "sparse_logical_output_bytes": 108789760,
+        "visible_peak_bytes": 2957128
+      },
+      "kv": {
+        "fp64_bytes": 53234192,
+        "integer_and_bool_bytes": 195894,
+        "largest_refs": 71,
+        "observed_bytes": 71411526,
+        "refs": 2784,
+        "sparse_component_output_bytes": 12812992,
+        "sparse_logical_output_bytes": 87031808,
+        "visible_peak_bytes": 4357144
+      },
+      "native": {
+        "fp64_bytes": 53234192,
+        "integer_and_bool_bytes": 0,
+        "largest_refs": 18,
+        "observed_bytes": 271437592,
+        "refs": 576,
+        "sparse_component_output_bytes": 0,
+        "sparse_logical_output_bytes": 0,
+        "visible_peak_bytes": 10534912
+      },
+      "pages": 4,
+      "positions": 4096,
+      "style": "uniform",
+      "verified_elements": 2752512
+    },
+    {
+      "batch": 1,
+      "cuts": 128,
+      "dim": 64,
+      "dtype": "torch.bfloat16",
+      "heads": 2,
+      "joint": {
+        "fp64_bytes": 3825664,
+        "integer_and_bool_bytes": 292566,
+        "largest_refs": 198,
+        "observed_bytes": 23443158,
+        "refs": 14208,
+        "sparse_component_output_bytes": 16964640,
+        "sparse_logical_output_bytes": 196608000,
+        "visible_peak_bytes": 2924168
+      },
+      "kv": {
+        "fp64_bytes": 104085520,
+        "integer_and_bool_bytes": 212300,
+        "largest_refs": 135,
+        "observed_bytes": 123622748,
+        "refs": 9920,
+        "sparse_component_output_bytes": 14161728,
+        "sparse_logical_output_bytes": 157286400,
+        "visible_peak_bytes": 4560256
+      },
+      "native": {
+        "fp64_bytes": 104085520,
+        "integer_and_bool_bytes": 0,
+        "largest_refs": 21,
+        "observed_bytes": 526713880,
+        "refs": 1344,
+        "sparse_component_output_bytes": 0,
+        "sparse_logical_output_bytes": 0,
+        "visible_peak_bytes": 11821056
+      },
+      "pages": 2,
+      "positions": 4096,
+      "style": "uniform",
+      "verified_elements": 2752512
+    }
+  ],
+  "threads": 1,
+  "torch_version": "2.8.0a0+5228986c39.nv25.06",
+  "training_authorized": false
+}
