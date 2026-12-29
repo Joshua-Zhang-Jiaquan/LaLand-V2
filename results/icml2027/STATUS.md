@@ -333,3 +333,7 @@ Two passes through the [24 synthetic timing cases](../../experiments/icml2027/po
 ## 2026-12-29 19:12 UTC
 
 The [generated S17 derivative comparison](../../experiments/icml2027/projection_profile/README.md) passed 85 CPU tests across three packages. Two 615-file archive rehearsals agreed on the parameter inventory and all 120 input addresses. Each future GPU path requires a fresh baseline, an exact restart and a separate permit. No CUDA result is available. The scheduler still rejects session renewal. S33 remains a local endpoint only. The 14 remaining training specs and the S24 seed evaluation passed local preflight across two earlier releases with 114 and 234 files. No jobs were submitted from this check.
+
+## 2026-12-29 19:25 UTC
+
+[Selective repair](../../experiments/icml2027/mass_replay/README.md) matched the maximum relative mass error of the direct batched positive reader on 47 CPU fixtures. It also missed a constructed error in a value column. After a synthetic input check stopped the first attempt, two full runs compared 32 matched timing cases each. On 24 ordinary schedules the method saved 40–42% of the always-positive time while retaining the native graph for backward. It lost the time advantage when most requests triggered a repair. All 49 combined CPU tests passed. No training code, hardware gate or screen changed.

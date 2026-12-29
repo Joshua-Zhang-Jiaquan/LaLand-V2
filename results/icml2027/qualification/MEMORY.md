@@ -71,3 +71,9 @@ For two 64-wide heads at the projected 524K shape, the summary payload fell from
 The [batched CPU reader](../../../experiments/icml2027/positive_tile/README.md) keeps the same positive background and exact pages. It grouped requests within a row and retained chronological forget factors on omitted writes. Across 24 synthetic cases the median ratio of batched to prior positive time was 0.719 in one run and 0.700 in the other. Both runs improved on the earlier implementation in every case. The new reader still needed 2.035 and 2.110 times the native subtraction time. Factoring the last chunk into reusable page matrices improved on batching in both runs on only 11 of 24 cases.
 
 Both alternatives met the numerical bounds in all 47 synthetic stress cases. The longest measured inputs here were 4,096 positions. The 524K comparison counted only projected operations from page indices. These CPU results leave the eight H100 failures above unresolved. No trained checkpoint or sealed case was opened.
+
+## Selective positive replay
+
+The [mass-based repair](../../../experiments/icml2027/mass_replay/README.md) used native subtraction before deciding whether to rebuild the linear result. It triggered on 23 of the 47 stress cases. The maximum relative mass error was 1.65e−6 with zero nonpositive query masses. With uniform keys and a very large excluded value, the guard still missed a value error of 24. This limits what a mass-only diagnostic can certify.
+
+Across 24 ordinary CPU cases, selective repair took 0.595 / 0.583 times the batched positive time and 1.208 / 1.196 times native subtraction. Frequent alarms made it slower than either alternative. It retained the native backward graph. The largest saved storage in the ordinary panel reached 53.71 MiB versus 0.84 MiB for the always-positive path. No replacement has cleared the hardware and accuracy checks.
