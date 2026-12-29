@@ -433,3 +433,9 @@ The [S21 intervention plan](../../experiments/icml2027/loop_effect/DESIGN.md) fi
 The [frequency worker](../../experiments/icml2027/guarded_neural/README.md) passed 25 focused CPU checks after independent review. It now rejects contradictory decisions even if the two resampled upper bounds agree within numerical tolerance. The complete paired text release is still required before the neural frequency analysis.
 
 The full CPU regression run from the [earlier verified source](https://github.com/Joshua-Zhang-Jiaquan/LaLand-V2/commit/3abc43a5a819226d4c1af1c537a09cb6760837550faea46bda2a6e05026b3bc5) passed 2,727 tests in the main group and 27 in the isolated group. The sum of 2,754 excludes the later review additions and the S21 intervention. Scheduler access remains unavailable. S33 is still pending reconciliation.
+
+## 2026-12-29 23:45 UTC
+
+The [four S21 plans](../../experiments/icml2027/loop_effect/README.md) passed 27 synthetic CPU checks. The local weights matched the registered step-512 checkpoint. A CPU generation replay passed its first native comparison. We paused under shared-host memory pressure after three complete linked documents and verified the saved digest. No aggregate estimate is available at this point.
+
+The [base reference audit](../../experiments/icml2027/reference_audit/README.md) verified the public Qwen file inventory and both tokenizer files. Four additional Nex IDs each take one Nex token and between three and four reference tokens. Three offline passes matched. The native comparison now has an explicit entry point for paired tokenization, context checks and local shard verification. All 29 focused tests passed. The weight files were not loaded. No benchmark data were opened.

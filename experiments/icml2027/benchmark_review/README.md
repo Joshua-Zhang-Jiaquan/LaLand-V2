@@ -53,3 +53,5 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m pytest -q -p no:cacheprovider
 ```
 
 These tests use invented data and CPU fixtures. No model performance follows from them.
+
+For the proposed Qwen base reference, use the [additional native preflight](../reference_audit/README.md). It checks the candidate and reference tokenizer receipts separately and verifies all local weight files before returning a reviewed plan. The maximum native Qwen budget is 262,144 positions including any reserved answer. Treat an extended context configuration as a separate comparison.
