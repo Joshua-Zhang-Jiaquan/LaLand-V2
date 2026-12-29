@@ -1,0 +1,75 @@
+\section{State variants at the same training exposure}
+\label{app:state}
+
+\begin{table}[h]
+\caption{Each row uses 268,435,456 student training positions at seed 42.
+Parameter counts include fixed student weights and exclude the teacher.
+The two loss columns measure causal suffix prediction. Exact counts linked
+answers out of 512, with 128 each for spans and revisions. No model answered
+an arithmetic or indirect query exactly. Net subtracts exact matches after
+evidence removal from intact single-key matches, out of 20 per language.
+Speed is training positions per second on eight H100s. Hours combine the
+trainer's exit clock in H100-hours and, for latent models, preparation of
+the frozen teacher.}
+\label{tab:state}
+\centering
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+State & Parameters & 4K & 16K & Exact & Span & Revision & Net EN/ZH & Speed & Hours \\
+\midrule
+@TABLEROWS@
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Which comparison isolates depth?}
+The top row in Table~\ref{tab:state} uses lexical retrieval and a pointer
+without a refinement cell. Adding the two-update local cell introduces
+@EXTRA@ parameters. Compared with this baseline, 16K loss decreased by
+\(@BASELOSS@\) nats and exact recovery changed by \(@BASEEXACT@\) percentage
+points. At the early alarm the exact difference had the opposite sign,
+\(@BASEALARM@\) points. In a full-size CPU initialization replay,
+@BASECHANGED@ tensors shared by these two recipes differed. The one- and
+two-update local recipes in Section~\ref{sec:reuse} share every named tensor.
+Their comparison separates depth from the parameter increase.
+
+\paragraph{Persistent state.}
+The two persistent variants add a decayed state computed by an affine scan
+over clean commits. Each block receives only the preceding carry. With
+deterministic updates, persistence increased 16K loss by \(@PERSISTLOSS@\)
+nats relative to local state. The linked exact difference was
+\(@PERSISTEXACT@\) percentage points. Every two-update comparison here uses
+the same lexical search and token denoising schedule.
+
+\paragraph{Latent denoising.}
+The latent variants initialize the state with Gaussian noise and apply
+two velocity updates conditioned on the read. A separate training loss
+uses a projected representation from a frozen teacher at step @TEACHERSTEP@.
+We charge @PREP@ H100-hours of preparation to each dependent recipe,
+measured before the teacher checkpoint save. The student times in the table
+include work through trainer exit. The early alarms exclude teacher
+preparation and use a separate clock. We do not use the table's hours to
+choose matched-cost checkpoints.
+
+The local latent variant changed linked recovery by \(@LOCALCHANGE@\)
+percentage points relative to the deterministic local cell. For the
+persistent pair, latent minus deterministic 16K loss was \(@PERSISTDELTA@\)
+nats per token. The difference in short-minus-long benefit was
+\(@CONTEXT@\) nats. Both persistent models still had higher loss at
+16K than at 4K. Linked recovery changed by \(@PERSISTCHANGE@\)
+percentage points. Both latent variants fell below the English single-key
+screening threshold.
+
+\paragraph{Interpretation.}
+Relative to the deterministic local model, either adding persistence or
+switching to latent updates changed @LOCALWEIGHTS@ shared initial tensors
+in the CPU replay. Comparing the persistent latent model to either the
+persistent deterministic or the local latent model changed @BOTHWEIGHTS@
+shared tensors. Latent training also changes the state objective and
+teacher supervision. During retrieval evaluation, the persistent latent
+model used the default noise seed on earlier committed blocks and a
+query-specific seed at the final read. These results describe that
+evaluation policy. The paired intervals do not capture variability across
+initializations or latent noise streams.

@@ -36,6 +36,8 @@ different inputs. The development intervals exclude training-seed
 variance and multiplicity adjustment. Reuse for diagnostics precludes
 treating these panels as a final test.
 
+\input{results/state_detail}
+
 \section{Prospective controls and decision criteria}
 \label{app:future}
 We describe the proposed comparisons and their advancement criteria.
@@ -86,8 +88,8 @@ candidate count does not bound the size of a full archive. We would
 measure insertion, search, page staging, transfers, cache misses,
 occupancy and archive bytes on accelerator and host.
 
-Starting from two refinement updates, we would train one, two and four
-rounds and separately extrapolate to eight. The design compares local
+The planned depth study extends the one- and two-update runs to four
+trained rounds and separately extrapolates to eight. It compares local
 prefix-conditioned states with a persistent carry committed once per
 block. Tied updates, an untied equal-depth control and single-pass
 models should have distinct labels. The complete factorial comparison

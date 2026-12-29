@@ -5,4 +5,5 @@ cd "$(dirname "$0")/.."
 export PYTHONPATH="$PWD/experiments/icml2027:$PWD/experiments/hl-block200:$PWD"
 export PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 bash -n experiments/icml2027/ops/worker.sh
-python -m pytest -q experiments/icml2027
+bash -n experiments/icml2027/confirmation_ops/worker.sh
+python -m pytest --import-mode=importlib -q experiments/icml2027

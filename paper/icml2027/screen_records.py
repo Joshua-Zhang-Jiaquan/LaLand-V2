@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -19,6 +20,7 @@ PINNED = {
     "screens/route-posthoc.json",
     "screens/conditional-coverage.json",
     "screens/conditional-cpu.json",
+    "screens/conditional-h100.json",
     "screens/content-posthoc.json",
     *(f"screens/s{slot}-{label}-s42.json" for slot, label in ARMS.items()),
 }
@@ -197,6 +199,53 @@ def intervention_tokens(runs, base=BASE):
           == update["learned"]["exact"] - update["frozen"]["exact"] > 0
           and q["overall"]["first_query"]["queries"] == 32, "review H100 replacement")
 
+    replay = json.loads((base / "screens/conditional-h100.json").read_bytes())
+    worker = replay["worker"]
+    gpu = replay["results"]["linked"]
+    total = gpu["overall"]["counts"]
+    delta = gpu["overall"]["protected_minus_lexical"]
+    check(
+        replay["exploratory"] and replay["split"] == "development"
+        and replay["protocol"] == "icml2027-s17-protected-pair-v1"
+        and replay["checkpoint"]["sha256"] == native
+        and worker["world"] == 8 and worker["device"] == "H100"
+        and worker["precision"] == "bf16"
+        and cpu["results"]["paired_inputs"] == replay["results"]["paired_inputs"]
+        and total["queries"] == 512 and total["tokens"] == 1999,
+        "unmatched protected search replay",
+    )
+    for task in ("overall", *TASKS):
+        actual = (gpu["overall"] if task == "overall" else gpu["tasks"][task])["counts"]
+        reference = linked["overall"] if task == "overall" else linked["tasks"][task]
+        direct = reference["learned"]
+        check(
+            actual["queries"] == reference["queries"]
+            and actual["lexical"]["complete_hits"] == reference["complete_hits"]
+            and actual["lexical"]["causal_nll"] == direct["causal_nll"]
+            and all(actual["lexical"][k] == direct[k] * actual["queries"]
+                    for k in ("first", "exact")),
+            "protected search changed the original H100 reference",
+        )
+    direct, protected = total["lexical"], total["protected"]
+    related = gpu["tasks"]["related"]["counts"]
+    check(
+        total["changed_pair"] == stats["new_pair"]
+        and total["complete_losses"] == 0
+        and total["complete_gains"] == stats["gains"] == related["complete_gains"]
+        and total["exact_gains"] == 0 and related["protected"]["exact"] == 0
+        and total["exact_losses"] == gpu["tasks"]["span"]["counts"]["exact_losses"]
+        == direct["exact"] - protected["exact"] > 0
+        and protected["complete_hits"] == stats["protected"]
+        and direct["causal_nll"] > protected["causal_nll"],
+        "revisit interpretation of the H100 protected pair",
+    )
+    for name, field, size in (("causal_nll", "causal_nll", 1), ("exact", "exact", 512),
+                               ("complete", "complete_hits", 512)):
+        e = delta[name]
+        check(math.isclose(e["estimate"], (protected[field] - direct[field]) / size)
+              and e["ci95"][0] <= e["estimate"] <= e["ci95"][1],
+              "incorrect direction or denominator on H100s")
+
     def interval(v, factor=1, digits=3):
         def fmt(x):
             return f"{x * factor:.{digits}f}"
@@ -217,6 +266,12 @@ def intervention_tokens(runs, base=BASE):
         "COMPLETENEW": str(stats["protected"]),
         "PAIRSHIFT": interval(coverage["linked"]["change"], 100, 2),
         "PAIRSCHANGED": str(stats["new_pair"]),
+        "GPULIVE": str(direct["exact"]),
+        "GPUPROTECTED": str(protected["exact"]),
+        "GPUINDIRECT": str(related["complete_gains"]),
+        "GPULOST": str(total["exact_losses"]),
+        "GPUNLL": interval(delta["causal_nll"], 1, 4),
+        "GPUEXACT": interval(delta["exact"], 100, 2),
         "CPULIVE": str(before["lexical"]["exact"]),
         "CPUPROTECTED": str(before["protected"]["exact"]),
         "CPULOST": str(before["exact_losses"]),

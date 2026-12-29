@@ -1,6 +1,6 @@
 # Matched 16K development screens
 
-10 verified component and control runs after the six [objective runs](../objective/README.md). Each consumed 268,435,456 positions at seed 42. Combined scheduling cost for the rows below was 20.447 H100-hours. These comparisons hold positions fixed. Training time, teacher cost, supervision and decoding can differ. All screens are exploratory. No confirmation or benchmark cases enter this table.
+11 verified component and control runs after the six [objective runs](../objective/README.md). Each consumed 268,435,456 positions at seed 42. Combined scheduling cost for the rows below was 22.493 H100-hours. These comparisons hold positions fixed. Training time, teacher cost, supervision and decoding can differ. All screens are exploratory. No confirmation or benchmark cases enter this table.
 
 The [first state comparison](STATE.md) tracks equal exposure and the initial clock crossing. The [routing interventions](CONDITIONAL.md) reuse three frozen readers. S23 and S24 alone use the [teacher placement adapter](../../../experiments/icml2027/ops/LATENT.md). Every screen has a fixed source, data and checkpoint identity. The comparisons share the seed and data order. Modules initialized after an architectural change can draw different initial weights.
 
@@ -19,6 +19,7 @@ The text panel scores identical 256-token suffixes in 256 documents across four 
 | [22-persistent](s22-persistent-s42.json) | 7.0258 | 7.0363 | -0.0106 | 2.7094 | 2.9748 | 245 |
 | [23-latent](s23-latent-s42.json) | 7.0506 | 7.0571 | -0.0065 | 2.7174 | 2.9777 | 238 |
 | [24-latent-persistent](s24-latent-persistent-s42.json) | 7.0315 | 7.0380 | -0.0066 | 2.7101 | 2.9969 | 229 |
+| [25-hl-ar](s25-hl-ar-s42.json) | 6.9663 | 6.9662 | +0.0001 | 2.6824 | 3.0373 | 242 |
 | [31-one](s31-one-s42.json) | 7.0509 | 7.0639 | -0.0130 | 2.7200 | 2.9621 | 243 |
 
 ## Retrieval and generation
@@ -36,6 +37,7 @@ The first column of counts requires all evidence pages for a question. Each of t
 | 22 | 359 | 124 | 121 | 0 | 0 | 20 / 20 | 4 / 5 |
 | 23 | 359 | 122 | 116 | 0 | 0 | 20 / 20 | 1 / 2 |
 | 24 | 359 | 121 | 108 | 0 | 0 | 20 / 20 | 1 / 5 |
+| 25 | 359 | 121 | 121 | 0 | 0 | 20 / 20 | 4 / 2 |
 | 31 | 359 | 122 | 121 | 0 | 0 | 20 / 20 | 3 / 4 |
 
 ## Paired changes
@@ -54,6 +56,7 @@ The left slot minus the right slot measures each contrast. Lower NLL and higher 
 | 23-21 | +0.0322 [+0.0230, +0.0409] | +0.0203 [-0.0129, +0.0539] | -0.7812 [-1.7578, +0.1953] |
 | 24-22 | +0.0017 [-0.0054, +0.0086] | +0.0221 [-0.0089, +0.0517] | -3.1250 [-4.4922, -1.7578] |
 | 24-23 | -0.0191 [-0.0271, -0.0112] | +0.0191 [-0.0028, +0.0388] | -1.7578 [-2.7344, -0.5859] |
+| 25-17 | -0.1082 [-0.1251, -0.0905] | +0.0151 [-0.0242, +0.0541] | +1.3672 [+0.3906, +2.3438] |
 | 31-21 | +0.0389 [+0.0293, +0.0481] | +0.0046 [-0.0293, +0.0402] | +0.1953 [-0.3906, +0.9766] |
 
 ## Eight-H100 profiles
@@ -71,4 +74,5 @@ Rates cover 100 synchronized updates after 20 warmups. The matrix estimate appli
 | 22 | 200.30 | 411,112 | 98.27% | 72.11 | 90.53% | 61.1 | 0 | 2.000 |
 | 23 | 200.20 | 348,682 | 99.09% | 72.51 | 91.04% | 61.0 | 0 | 2.289 |
 | 24 | 200.30 | 348,930 | 99.31% | 72.52 | 91.05% | 61.0 | 0 | 2.491 |
+| 25 | 199.69 | 366,933 | 99.34% | 72.66 | 91.23% | 60.6 | 0 | 2.047 |
 | 31 | 200.20 | 417,800 | 99.13% | 72.45 | 90.97% | 61.9 | 0 | 1.944 |

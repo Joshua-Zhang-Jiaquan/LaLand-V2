@@ -30,15 +30,13 @@ the reader the correct pages reduced answer loss relative to wrong
 pages but recovered no complete answers. We then screened objectives,
 a copy mechanism and bounded search on matched training streams.
 A lexical index with a pointer recovered 235 of 512 answers, all on
-span and update tasks. It retrieved both operands for 114 of 128
-arithmetic questions but solved none. On indirect queries it never
-located both pages. Forcing the labeled pages lowered answer loss
-but reduced exact answers to 220. All four routing-screen models had
-higher causal loss on the same suffixes at 16K than at 4K. Two tied
-updates over one lexical read lowered text loss by 0.70\% at the same
-training exposure. The extra context still failed to help. The loop gave fewer
-complete answers at an earlier clock crossing but more at the endpoint. These exploratory
-measurements use one training seed.
+span and update tasks. A second search located complete evidence for
+119 additional indirect queries. In a paired H100 replay the reader
+solved none of them, and exact answers fell to 209. At equal training exposure
+and parameter count, a second application of a state cell
+reduced causal text loss by 0.55\% at 16K. Exact answers changed
+from 243 to 242. Both models had higher loss at 16K than at 4K.
+These development results use one training seed.
 \end{abstract}
 
 \section{Introduction}
@@ -226,22 +224,21 @@ later checkpoint's behavior to the weighting change because the original
 weighting has no matched late checkpoint here.
 
 \label{sec:proposed}
-Continuous latent denoising offers an alternative to deterministic
-updates. We also need to vary hierarchy and token denoising independently.
-Appendix~\ref{app:future} specifies tests for accuracy, exposure,
-cost and distance.
+The comparison of tied updates controls parameter count. The
+latent and persistent variants change several aspects of learning
+together. Neither comparison isolates the contribution of the
+hierarchy or the token decoder. Appendix~\ref{app:future} specifies
+separate controls for these factors.
 
 \section{Conclusion}
-On fixed development streams, lexical retrieval with a pointer
-supported copying and some revisions. A second search recovered most
-missing indirect evidence on this panel. In paired generation it
-also cost exact span answers without a gain on indirect queries.
-Even the labeled pages left
-indirect and arithmetic questions unanswered. The gain on constructed
-tasks did not extend to better text prediction
-when the prefix grew. Two local state updates improved text loss at
-equal exposure. Whether the updates improve distant recall at matched
-cost remains open across seeds, context lengths and model sizes.
+In a frozen lexical reader, changing the companion page improved
+evidence coverage and answer likelihood while reducing exact
+generation. A second application of a shared state cell improved
+causal text prediction on the same training stream. The gain was
+similar at both context lengths, and exact recovery was nearly
+unchanged at equal exposure. Whether the updates improve distant
+recall at matched cost remains open across seeds, context lengths
+and model sizes.
 
 \section*{AI Disclosure Statement}
 Generative AI coding assistants proposed experiments, drafted and tested

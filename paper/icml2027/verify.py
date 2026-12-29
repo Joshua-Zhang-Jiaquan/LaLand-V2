@@ -151,10 +151,13 @@ def verify(source):
     from screen_records import verify as verify_routing, PINNED
     routing = verify_routing(source.parent)
     check(r"\input{results/routing}" in main,"Missing routing insert")
-    from state_records import verify as verify_state, STATE, PERSISTENT
+    from state_records import verify as verify_state, verify_abstract, SOURCES, INITIAL, ARMS
     state = verify_state(source.parent)
     check(r"\input{results/state}" in main, "Missing iterative state comparison")
-    manuscript = main + results + routing + state + (ROOT / "appendix.tex").read_text()
+    appendix = (ROOT / "appendix.tex").read_text()
+    check(r"\input{results/state_detail}" in appendix, "Missing state results appendix")
+    verify_abstract(main, source.parent)
+    manuscript = main + results + routing + state + appendix
     bib = (ROOT / "references.bib").read_text()
     entries = re.findall(r"@\w+\{([\w-]+),", bib)
     cites = re.findall(r"\\cite[pt]?\{([^}]+)\}", manuscript)
@@ -166,11 +169,13 @@ def verify(source):
     check(r"\usepackage{icml2027}" in main and r"\icmlauthor{Anonymous Authors}" in main,
           "Review style")
     check("github.com/" not in manuscript + bib, "Repository link in paper")
-    total_inputs = len(PINNED | {"screens/" + name for name in STATE + PERSISTENT})
+    total_inputs = 1 + len(PINNED | {"screens/" + k for k in SOURCES if k != INITIAL})
     check("initial fully masked slot-zero argmax" in " ".join(results.split())
           and "Initial counts correct" in routing,
           "Incorrect initial top-1 description")
-    print(f"{len(data)} pilot and {total_inputs} additional unique records, {len(tables)+2} tables, {n+8} rows, {len(keys)} citations verified")
+    print(f"{len(data) - 1} pilot aggregates, one synthetic order probe and "
+          f"{total_inputs} additional unique records, {len(tables)+3} tables, "
+          f"{n+8+len(ARMS)} rows, {len(keys)} citations verified")
 
 
 if __name__ == "__main__":

@@ -136,14 +136,22 @@ token. The failure therefore extends beyond finding the correct page.
 A post hoc CPU search retained the first lexical page. It allowed
 a second two-hop search to change the companion when its weaker
 trigram link exceeded direct pair coverage and the proposed pair
-included the first page. It changed @PAIRSCHANGED@ pairs. Complete
+included the first page. In the search-only analysis it changed
+@PAIRSCHANGED@ pairs. Complete
 evidence rose from @COMPLETEOLD@ to @COMPLETENEW@ of 512
 (+@PAIRSHIFT@ percentage points). Every gain was on indirect keys.
 The extra index adds 2\,MiB per stream at capacity. A separate paired
 CPU BF16 replay found @CPULIVE@ exact answers on the original route
-and @CPUPROTECTED@ with the new companion. All @CPULOST@ losses
-were on direct spans. No answer was gained. The original first
-page remained available in every case.
+and @CPUPROTECTED@ after changing the companion. All @CPULOST@ losses
+were on direct spans. No answer was gained.
+
+We repeated the paired comparison on eight H100s with the same
+prefixes, checkpoint and first page. The change in causal answer
+loss was \(@GPUNLL@\) nats per token. Exact answers fell from
+@GPULIVE@ to @GPUPROTECTED@, a change of \(@GPUEXACT@\) percentage
+points. All @GPULOST@ lost answers were spans. None of the @GPUINDIRECT@
+newly complete indirect queries yielded a correct answer. The two
+backends use different kernels. We pair scores within each backend.
 
 \paragraph{Changing the pointer.}
 In a separate H100 comparison on the same checkpoint, we replaced

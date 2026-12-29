@@ -1,57 +1,66 @@
 \section{Reusing a fixed read}
 \label{sec:reuse}
-We selected the lexical read using single-key net recovery among
-bounded routes subject to a short-loss guard. This selection reuses
-development data. We added a local hidden-state loop to the lexical
-model, holding hierarchy and token denoising fixed. For block \(b\), let
-\(R_b\) be the prefix plan and the mean of valid retrieved values,
-projected to 160 dimensions. Initialize \(s_b^0=R_b\) and compute
+We chose the lexical search by net single-key recovery among bounded
+routes subject to a short-loss guard. This choice reuses development
+data. For each block \(b\), we project the prefix plan and the mean of
+valid retrieved values to 160 dimensions and add them to form \(R_b\).
+The local state starts at \(s_b^0=R_b\). With \(J\) updates, we compute
 \begin{equation}
- s_b^{r+1}=F_\theta(s_b^r,R_b),\qquad r\in\{0,1\}.
+ s_b^{r+1}=F_\theta(s_b^r,R_b),\qquad 0\leq r<J.
 \end{equation}
-The tied cell uses normalized positive-feature attention between
-the 32 slots and a gated feed-forward update. The final state adjusts
-the plan before token denoising. The block does one retrieval and one
-clean history commit. The local loop adds @PARAMS@ parameters. Adding
-layers changes subsequent random draws for the pointer even when the
-training seed is fixed. This is a system comparison.
+The shared cell mixes 32 slots with normalized positive-feature
+attention and a gated feed-forward update. Its final state adjusts
+the plan before token denoising. The block performs one lookup and
+one clean history commit.
+
+\paragraph{Changing depth at fixed parameter count.}
+Our main depth comparison trains one or two applications of the same
+cell. Both recipes use @PARAMS@ parameters and the same seed, example
+order, hierarchy and token decoder. All @TENSORS@ named parameter
+tensors matched in a CPU reconstruction of initialization. The
+original accelerator initialization was unavailable for direct
+comparison.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{results/state.pdf}
-\caption{The language advantage narrows during training. The first
-clock marks the first update to cross one trainer GPU-hour.
-The ordering on complete answers differs between this early
-checkpoint and the 512-update endpoint.}
+\caption{One versus two applications of the same cell. Two updates
+lower text loss at every sampled training step. The early lead in
+linked answers disappears by step 512. The alarm occurs at different
+steps in the two runs.}
 \label{fig:reuse}
 \end{figure}
 
-\paragraph{Prediction at equal exposure.}
-At 512 updates the loop reduced causal loss from @OLD@ to @NEW@
-(@GAIN@\%). The reduction was @LOSS@ nats per token across the
-same suffixes, with gains in all four domains. A similar improvement
-appeared with 4K context. The change in the benefit of 16K over 4K
-was @CONTEXT@ nats. The interval includes zero. The experiment gives
-no clear evidence that the loop improved use of additional context.
+\paragraph{Text prediction.}
+At 512 training steps the second update reduced 16K causal loss
+from @ONE@ to @TWO@ (@GAIN@\%). The reduction was \(@LONG@\)
+nats per token, with gains in all four domains. At 4K the reduction
+was \(@SHORT@\). The change in the benefit of 16K over 4K was
+\(@BENEFIT@\) nats. Both models incurred higher loss with the
+longer prefix, and the interval for the difference in context
+benefit includes zero.
 
-\paragraph{Cost and complete answers.}
-The loop reduced measured training throughput by @COST@\% on eight
-H100s over 100 updates after 20 warmups. At the first clock crossing,
-the loop and the baseline reached steps @UPDATES@. Including the
-development evaluation, the recorded costs were @CLOCK@ GPU-hours.
-Both exceeded one hour by over 2\%. This early check cannot
-serve as the registered matched-cost comparison. The loop recovered
-@ANS@ linked answers, a difference of \(@EXACTALARM@\) percentage points. At 512 updates, the ordering reversed to @FINAL@
-(Figure~\ref{fig:reuse}), a difference of @DELTA@ percentage points.
-The loop recovered @NET@ net single-key answers out of 20 in English
-and Chinese respectively. These small counts and the change in
-ranking warrant replication at matched cost.
+\paragraph{Recovery and cost.}
+Both runs retrieved all required evidence on @COVERAGE@ of 512 linked
+questions. One update produced @EXACTONE@ exact answers and two
+produced @EXACTTWO@. The difference for two minus one was
+\(@EXACT@\) percentage points. On the separate single-key probes
+the net difference was \(@NET@\) points.
 
-\paragraph{Carrying state across blocks.}
-A second variant adds @CARRYEXTRA@ parameters to retain a decayed
-state across clean commits. The read for each block uses only the
-preceding carry. At the early clock crossing the persistent variant
-had lower loss than the local one, with a difference of \(@ALARMLOSS@\) nats. At equal exposure its loss reached @CARRYLOSS@ and was higher
-in all four domains, averaging @CARRYCOST@ nats more per token.
-It recovered @CARRYNUM@ linked answers. The paired difference
-was \(@CARRYEXACT@\) percentage points. Its interval includes zero.
+The second update reduced measured training throughput by @SLOW@\%
+on eight H100s over 100 updates after 20 warmups. At the first
+trainer GPU-hour alarm, the two-update model had an advantage of
+\(@ALARM@\) percentage points in linked recovery
+(Figure~\ref{fig:reuse}). The one- and two-update runs reached
+steps @STEPS@, recording @HOURS@ GPU-hours including evaluation.
+Both exceeded the target by over 2\%. This early comparison
+does not satisfy the registered cost tolerance.
+
+\paragraph{Alternative state updates.}
+We also tested a persistent carry and continuous latent denoising
+with a training-only teacher. The local latent model had higher
+16K loss than the local deterministic model by \(@LATENT@\) nats.
+Adding persistence to the latent model reduced loss by
+\(@REDUCTION@\) nats and changed exact recovery by
+\(@CHANGE@\) percentage points. These contrasts include changes in
+initialization. Appendix~\ref{app:state} reports the full comparison.

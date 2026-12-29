@@ -1,57 +1,66 @@
 \section{Reusing a fixed read}
 \label{sec:reuse}
-We selected the lexical read using single-key net recovery among
-bounded routes subject to a short-loss guard. This selection reuses
-development data. We added a local hidden-state loop to the lexical
-model, holding hierarchy and token denoising fixed. For block \(b\), let
-\(R_b\) be the prefix plan and the mean of valid retrieved values,
-projected to 160 dimensions. Initialize \(s_b^0=R_b\) and compute
+We chose the lexical search by net single-key recovery among bounded
+routes subject to a short-loss guard. This choice reuses development
+data. For each block \(b\), we project the prefix plan and the mean of
+valid retrieved values to 160 dimensions and add them to form \(R_b\).
+The local state starts at \(s_b^0=R_b\). With \(J\) updates, we compute
 \begin{equation}
- s_b^{r+1}=F_\theta(s_b^r,R_b),\qquad r\in\{0,1\}.
+ s_b^{r+1}=F_\theta(s_b^r,R_b),\qquad 0\leq r<J.
 \end{equation}
-The tied cell uses normalized positive-feature attention between
-the 32 slots and a gated feed-forward update. The final state adjusts
-the plan before token denoising. The block does one retrieval and one
-clean history commit. The local loop adds 507,520 parameters. Adding
-layers changes subsequent random draws for the pointer even when the
-training seed is fixed. This is a system comparison.
+The shared cell mixes 32 slots with normalized positive-feature
+attention and a gated feed-forward update. Its final state adjusts
+the plan before token denoising. The block performs one lookup and
+one clean history commit.
+
+\paragraph{Changing depth at fixed parameter count.}
+Our main depth comparison trains one or two applications of the same
+cell. Both recipes use 200,198,305 parameters and the same seed, example
+order, hierarchy and token decoder. All 228 named parameter
+tensors matched in a CPU reconstruction of initialization. The
+original accelerator initialization was unavailable for direct
+comparison.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{results/state.pdf}
-\caption{The language advantage narrows during training. The first
-clock marks the first update to cross one trainer GPU-hour.
-The ordering on complete answers differs between this early
-checkpoint and the 512-update endpoint.}
+\caption{One versus two applications of the same cell. Two updates
+lower text loss at every sampled training step. The early lead in
+linked answers disappears by step 512. The alarm occurs at different
+steps in the two runs.}
 \label{fig:reuse}
 \end{figure}
 
-\paragraph{Prediction at equal exposure.}
-At 512 updates the loop reduced causal loss from 7.0744 to 7.0249
-(0.70\%). The reduction was 0.0495 [0.0400, 0.0587] nats per token across the
-same suffixes, with gains in all four domains. A similar improvement
-appeared with 4K context. The change in the benefit of 16K over 4K
-was 0.0023 [-0.0013, 0.0061] nats. The interval includes zero. The experiment gives
-no clear evidence that the loop improved use of additional context.
+\paragraph{Text prediction.}
+At 512 training steps the second update reduced 16K causal loss
+from 7.0639 to 7.0249 (0.55\%). The reduction was \(0.0389 [0.0293, 0.0481]\)
+nats per token, with gains in all four domains. At 4K the reduction
+was \(0.0354 [0.0252, 0.0446]\). The change in the benefit of 16K over 4K was
+\(0.0035 [-0.0005, 0.0078]\) nats. Both models incurred higher loss with the
+longer prefix, and the interval for the difference in context
+benefit includes zero.
 
-\paragraph{Cost and complete answers.}
-The loop reduced measured training throughput by 2.67\% on eight
-H100s over 100 updates after 20 warmups. At the first clock crossing,
-the loop and the baseline reached steps 264 and 273. Including the
-development evaluation, the recorded costs were 1.074 and 1.071 GPU-hours.
-Both exceeded one hour by over 2\%. This early check cannot
-serve as the registered matched-cost comparison. The loop recovered
-139 versus 199 linked answers, a difference of \(-11.72 [-15.43, -7.81]\) percentage points. At 512 updates, the ordering reversed to 242 versus 235
-(Figure~\ref{fig:reuse}), a difference of 1.37 [0.59, 2.15] percentage points.
-The loop recovered 2 and 4 net single-key answers out of 20 in English
-and Chinese respectively. These small counts and the change in
-ranking warrant replication at matched cost.
+\paragraph{Recovery and cost.}
+Both runs retrieved all required evidence on 359 of 512 linked
+questions. One update produced 243 exact answers and two
+produced 242. The difference for two minus one was
+\(-0.20 [-0.98, 0.39]\) percentage points. On the separate single-key probes
+the net difference was \(-2.5 [-10.0, 5.0]\) points.
 
-\paragraph{Carrying state across blocks.}
-A second variant adds 102,560 parameters to retain a decayed
-state across clean commits. The read for each block uses only the
-preceding carry. At the early clock crossing the persistent variant
-had lower loss than the local one, with a difference of \(-0.0168 [-0.0273, -0.0064]\) nats. At equal exposure its loss reached 7.0363 and was higher
-in all four domains, averaging 0.0114 [0.0039, 0.0188] nats more per token.
-It recovered 245 linked answers. The paired difference
-was \(0.59 [0.00, 1.37]\) percentage points. Its interval includes zero.
+The second update reduced measured training throughput by 1.76\%
+on eight H100s over 100 updates after 20 warmups. At the first
+trainer GPU-hour alarm, the two-update model had an advantage of
+\(5.66 [0.59, 10.74]\) percentage points in linked recovery
+(Figure~\ref{fig:reuse}). The one- and two-update runs reached
+steps 271 and 264, recording 1.0724 and 1.0741 GPU-hours including evaluation.
+Both exceeded the target by over 2\%. This early comparison
+does not satisfy the registered cost tolerance.
+
+\paragraph{Alternative state updates.}
+We also tested a persistent carry and continuous latent denoising
+with a training-only teacher. The local latent model had higher
+16K loss than the local deterministic model by \(0.0322 [0.0230, 0.0409]\) nats.
+Adding persistence to the latent model reduced loss by
+\(0.0191 [0.0112, 0.0271]\) nats and changed exact recovery by
+\(-1.76 [-2.73, -0.59]\) percentage points. These contrasts include changes in
+initialization. Appendix~\ref{app:state} reports the full comparison.

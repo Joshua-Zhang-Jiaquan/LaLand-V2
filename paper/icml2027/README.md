@@ -2,7 +2,7 @@
 
 [Compiled working draft](main.pdf) · [Figure generator](figure.py)
 
-The draft has not been submitted. The review footer comes from the official template. The manuscript reports development and synthetic measurements only. The three anchor routes, frozen reader changes and first two state comparisons have paired single-seed results. Confirmation remains outside this draft. Human verification and a final anonymity review are pending. No submission or release is authorized by this directory.
+The draft has not been submitted. The review footer comes from the official template. The manuscript reports development and synthetic measurements only. The paired development results cover routing, the frozen reader, a protected-search H100 replay and six state comparisons at one training seed. Confirmation remains outside this draft. Human verification and a final anonymity review are pending. No submission or release is authorized by this directory.
 
 ## Build and review
 
@@ -23,15 +23,17 @@ Confirm eight main pages or fewer, all body floats before the references, a legi
 
 ## Results interface
 
-Run `python state_records.py --render` to reproduce the first iterative comparison, including its PDF and SVG figure. The source pins identify three frozen endpoint reports and two paired trajectories. The lexical endpoint is shared with the routing insert. The first trainer-clock crossing and the equal-exposure comparison use different checkpoints. They do not replace the prospective finalist comparison.
+Run `python state_records.py --render` to reproduce the state section, its appendix table and Figure 3. The source pins cover six frozen endpoint reports, six paired trajectories, the teacher preparation receipt and the CPU initialization replay. The lexical endpoint is shared with the routing insert. Figure 3 uses one versus two applications of the same cell (S31 and S21). Matplotlib 3.9.2 rendered the archived PDF and SVG. The checker pins their exact bytes. Inspect changed renderings before updating the figure hashes.
 
-The main file loads results/phase_a.tex and the generated results/routing.tex. Regenerate the second insert and Figure 2 with `python screen_records.py --render` from this directory. The template uses the inputs listed in results/routing.sha256. The generated table and figure should be checked against the originals before uploading a PDF. Run `python paper/icml2027/figure.py` at the repository root to regenerate the single-column figure in results/phase_a.pdf. It plots the wrong-minus-correct masked loss and paired 95% intervals for A-128, B-128 and B-4736 from the three diagnostic aggregates. The horizontal axis includes zero. Increasing positive values favor correct pages. The plot excludes identifying metadata. The pilot section compiles without its figure.
+The first trainer-clock crossing and the equal-exposure endpoint use different checkpoints. The table uses each trainer's exit hours, adding the separately measured pre-save teacher charge to both dependent recipes. The finalist clock uses the pre-save student crossing and follows a distinct rule. These comparisons remain exploratory.
+
+The main file loads results/phase_a.tex, results/routing.tex and results/state.tex. The appendix loads results/state_detail.tex. Regenerate the second insert and Figure 2 with `python screen_records.py --render` from this directory. The template uses the inputs listed in results/routing.sha256. The generated table and figure should be checked against the originals before uploading a PDF. Run `python paper/icml2027/figure.py` at the repository root to regenerate the single-column figure in results/phase_a.pdf. It plots the wrong-minus-correct masked loss and paired 95% intervals for A-128, B-128 and B-4736 from the three diagnostic aggregates. The horizontal axis includes zero. Increasing positive values favor correct pages. The plot excludes identifying metadata. The pilot section compiles without its figure.
 
 Run this check from this directory after integration with the published aggregate directory.
 
     python verify.py --phase-a ../../results/icml2027/phase-a
 
-The checker reads 11 pilot aggregates, one synthetic order probe and seventeen additional unique routing, endpoint and state records, verifies their hashes, reconstructs every measured table row, and checks pilot identities, counts, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
+The checker reads 11 pilot aggregates, one synthetic order probe and 27 additional unique records, verifies their hashes, reconstructs every measured table row, and checks pilot identities, counts, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
 
 | Evidence | Aggregate files | Scope |
 |---|---|---|
@@ -44,6 +46,11 @@ The checker reads 11 pilot aggregates, one synthetic order probe and seventeen a
 | Pilot boundary | endpoint-8834.json, score-pilot-16k.json | End of the original 16K curriculum |
 | Objective | objectives.json, score-objectives.json | Selection and later independent serial replay |
 | Route and pointer | anchor.json and four component reports | Complete evidence and generation on the same 512 linked questions |
+| Protected pair | conditional-coverage.json, conditional-cpu.json and conditional-h100.json | Reconcile input and checkpoint digests, then pair losses and generation within each backend |
+| State depth | trajectory-31-21.json and both endpoints | Matched parameter count, training exposure and early alarm with overshoot |
+| Other state recipes | trajectory-21-17.json, trajectory-22-21.json, trajectory-23-21.json, trajectory-24-22.json, trajectory-24-23.json and corresponding endpoints | Local, persistent and latent interventions |
+| Teacher charge | teacher-clock.json | Match both student reports and the frozen step-128 teacher |
+| Initialization | [initial_weights/cpu.json](../../experiments/icml2027/initial_weights/cpu.json) | Reconstructed named tensors and recipe digests on CPU. Original GPU initialization was unavailable for comparison. |
 
 The procedural label Initial counts fully masked top-1 choices at slot zero. The predicted answer is scored after the full reveal. The reported CPU BF16 pointer-route comparison uses CPU baselines throughout. The hardware reader replacement stays paired on H100s. The early one-hour alarms include validation overshoot and do not qualify for finalist selection.
 
