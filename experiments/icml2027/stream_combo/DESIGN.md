@@ -1,0 +1,13 @@
+# Do lexical replay and vocabulary reuse compose?
+
+This is a correctness test on **generated CPU data only**. We have tested [fixed lexical routing](../route_replay/DESIGN.md), [one vocabulary cast per row](../stream_cast/README.md) and a [directly padded FP32 derivative](../projection_grad/README.md) separately. They change the same checkpointed forward and backward path. Combining them can change hook order, repeated calls, gradient reduction and parameter reuse. No training release, hardware permit or development comparison is involved.
+
+## Comparison fixed in advance
+
+Cross recomputing lexical choices versus preparing the 16 ordered page ranks once with three vocabulary modes. Use the unmodified head, one row-scoped BF16 copy, and the same copy with a direct full-table FP32 gradient. Compare all six cells with the recorded native update on each decoder. Use the existing tiny hierarchical masked decoder and non-hierarchical autoregressive decoder separately. No inference about which decoder performs better.
+
+Reproduce the two-rank Gloo fixture in the routing rehearsal (distributed receipt SHA-256 `ca107096a75e766e1d9cd7a386bbf51dbc1b7e6f584d08414adc7243346562b6`). Use the same initializer, data, corruption seeds, segment and group cuts, per-rank order, losses, optimizer settings and two consecutive global updates. Only the last of the four rows per rank synchronizes. One rank has no answer targets. Save the model, optimizer, rank step and random state **in memory** after the first update. At update two also run a newly constructed model and optimizer restored from those bytes. Try switching from the native first update to each configuration without migrating any parameter or optimizer slot.
+
+Require an exact match of fingerprints for inputs including masks, per-row accumulated gradients on each rank, globally reduced statistics, preclip norm, synchronized gradients after clipping, all model parameters, optimizer groups, step counters and AdamW moments. Match the recorded distributed fixture and both ranks. Count casts, backward edges, prepared page plans and replay visits. Verify all scopes are closed before clipping or the next row. Exercise cleanup after interrupted passes. Run twice in fresh processes with one CPU thread per rank. Publish only aggregate receipts and require byte agreement.
+
+This probe addresses first-order numerical compatibility and integration. Time spent checking tensor fingerprints must not be used to estimate speed. CPU autocast, a reduced vocabulary and in-memory continuation do not establish CUDA equivalence, 1B memory usage, sustained stability or recovery after a worker failure. Require separate generated hardware qualification before considering inclusion in a new release.
