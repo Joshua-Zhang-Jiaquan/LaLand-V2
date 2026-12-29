@@ -387,3 +387,7 @@ Two independent [Git manifest replays](qualification/source-replay.json) matched
 ## 2026-12-29 22:04 UTC
 
 The [training-only placement check](screens/POSITION.md) reproduced the original counts for 16,384 questions, then displaced only unmatched page suffixes. On 3,433 eligible questions, exact recovery went from 3,433 to zero after one position. The filter still accepted 2,389, now all wrong. All 25 tests passed and the two runs produced identical aggregates. Keep the rule out of nomination. This controlled edit does not establish language-model accuracy or behavior on natural documents.
+
+## 2026-12-29 22:06 UTC
+
+[Reusing lexical page choices](../../experiments/icml2027/route_replay/README.md) matched 2,916,352 ordered entries per repetition on generated rows from 16,384 to 524,288 positions. All 208 paired CPU measurements favored preparing the choices once. At a 4,096-position cut and two full visits, median ratios of saved to native selector time were 0.413 and 0.407 across ten cells. Two short two-rank CPU rehearsals matched all recorded loss, gradient, model and optimizer fingerprints. The package passed 27 checks. This warrants an integrated correctness test. No H100 training speed or long-context accuracy has been established.

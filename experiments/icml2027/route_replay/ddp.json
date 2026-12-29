@@ -1,0 +1,110 @@
+{
+  "answer_tokens_per_rank": [
+    16,
+    0
+  ],
+  "autocast": "bfloat16",
+  "backend": "gloo",
+  "batch": 8,
+  "checks": [
+    {
+      "decoder": "diffusion",
+      "hierarchy": true,
+      "initial": "057c9de28f96b9f19d68a1024b8692a51b08cb23aa2a18f361f6251165fa1d46",
+      "updates": [
+        {
+          "gradients": "125c7fb48496d9b4455f585ebc2ed3f963909ce2c13df820dc1e58e93f2eca02",
+          "groups": "a391b50669ceb881a176cef3dc31913b553a287718c974ceba7e72f02d481bea",
+          "input_and_accumulation_sha256": "0f25f8d73741b0de11065700ebb29fc7699b3edcc2c20db24ecd81779d639890",
+          "loss": "ecbfbd9c7aac1f945ffeba6df568f83b9c6b2391393d1eb5555566a20916b963",
+          "model": "af5c31f48bcaf5dc276b15ee8710ff3b128105c9dd2d2fef6bde12b7daefb415",
+          "moments": "dd0dd7b38b69da949ca4de553043b4dde9666ca3f22266af327fd6ec75a7f189",
+          "norm": 0.055885907262563705,
+          "objective": 4.388205099105835,
+          "parameter_tensors": 46,
+          "route_totals": {
+            "builds": 8,
+            "bytes": 2048,
+            "forward": 32,
+            "replay": 48
+          },
+          "step": 1
+        },
+        {
+          "gradients": "a2a869a81fd26b421161ea02bd0295eaa4f0a9b04c654536fe45554380e37b37",
+          "groups": "a391b50669ceb881a176cef3dc31913b553a287718c974ceba7e72f02d481bea",
+          "input_and_accumulation_sha256": "a25ed24cb12656707448de2ddcc924ddbf63deb3fe555b1e148e129f8b336016",
+          "loss": "a07b8d90b23da5c046b6a7cf76725c770cf0af223bbe718cccfe697e2c8846fd",
+          "model": "85a14f081656a8472b2d645f718da6a7e8683878da5b4c88be1fb863d62dde3a",
+          "moments": "937031013344da0265b68b8ac74d4e9b8270a16144160544261a605b215dedc0",
+          "norm": 0.058589838445186615,
+          "objective": 4.543133052190145,
+          "parameter_tensors": 46,
+          "route_totals": {
+            "builds": 8,
+            "bytes": 2048,
+            "forward": 32,
+            "replay": 48
+          },
+          "step": 2
+        }
+      ]
+    },
+    {
+      "decoder": "ar",
+      "hierarchy": false,
+      "initial": "7a733bd7032790c6beecc83b369e2d01076ae6435d27481c11e917fb9ef02ee9",
+      "updates": [
+        {
+          "gradients": "a9adf5984bd66aeeab8c891c6e65a0c8a65a20f4001ce641fee2527e3310618b",
+          "groups": "2b2405d8a772e0816c997e637a82d7167e8aca5668a331330dfab4077c80f66e",
+          "input_and_accumulation_sha256": "bc7f0aa9444bbd3dd1913b1dedab837debef3e26b31e7d05f25d33175fd07757",
+          "loss": "fbc0e3f3ea26a41761c70bf5afc76e2fd322f6f15de7543cec28492634e2a4ed",
+          "model": "bd055f33df784ecd11b4c8a5eabe55b578eea54cf6567e9420689e9fe3a3f066",
+          "moments": "3af452b9cdec436e5e6420e4ba9881b774cb8d8067f676bf5451733b0837ebd5",
+          "norm": 0.033265043050050735,
+          "objective": 4.563250231742859,
+          "parameter_tensors": 45,
+          "route_totals": {
+            "builds": 8,
+            "bytes": 2048,
+            "forward": 32,
+            "replay": 48
+          },
+          "step": 1
+        },
+        {
+          "gradients": "294d9a98b587ac53a411f57d6a715cd7b4b606ca0697f31cea8a62cc39d75ce3",
+          "groups": "2b2405d8a772e0816c997e637a82d7167e8aca5668a331330dfab4077c80f66e",
+          "input_and_accumulation_sha256": "580e3e506b63873bfc788eaadca3da81b5408e9162fc2b85ec6984f3569a9793",
+          "loss": "fa614d620128b45e4ba081f0ee3ba9f21723da4aa016aa1e1d48b849b63dee41",
+          "model": "cab70506c0cc591fa7e51d5de00fe432cc3e903c0fb5da985b6955003d3c92bd",
+          "moments": "a71f5c349e574b2f0cd3ecda1fb2e8e6bf4573d06ced9210c377a1aeac691607",
+          "norm": 0.03179895877838135,
+          "objective": 4.563613859812418,
+          "parameter_tensors": 45,
+          "route_totals": {
+            "builds": 8,
+            "bytes": 2048,
+            "forward": 32,
+            "replay": 48
+          },
+          "step": 2
+        }
+      ]
+    }
+  ],
+  "device": "cpu",
+  "group": 2,
+  "hardware_qualified": false,
+  "initial_seed": 25076,
+  "matched_input_loss_gradient_model_adamw": true,
+  "no_sync_rows_per_rank": 3,
+  "plain_positions": 1536,
+  "protocol": "lexical-route-replay-cpu-v1",
+  "segment": 64,
+  "synthetic": true,
+  "torch": "2.8.0a0+5228986c39.nv25.06",
+  "width": 256,
+  "world_size": 2
+}
