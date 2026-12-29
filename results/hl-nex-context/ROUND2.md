@@ -4,32 +4,27 @@
 
 December 28, 2026 UTC · [Experiment plan](PLAN.md) · [Code and reproducibility](../../experiments/hl-nex-pilot/round2/README.md) · [Earlier 16K results](README.md)
 
-## 23:05 UTC update
+## December 29, 2026 UTC · completed 4K comparison
 
-**B and C are effectively tied on 4K development loss.** B, the direct planner without archive reads, has the lowest completed CE by 0.000049 over C. B is slightly better on English, Chinese and QA. C is slightly better on math. Neither model has demonstrated an advantage in distant recall yet.
+All four arms finished 296 matched updates from step 954. Checkpoint validation passed. The [1,184 training rows](round2-updates.csv) match on sources, step, rate for L, padding, active targets and positions. Each arm saw 155,189,248 additional positions and 154,970,536 active targets. Training cost includes validation and saves, excluding the foundation, startup, probes and profiles. The [step-955 migration check](gradient955.json) measured 1.27% relative gradient error.
 
-A, B and C finished 296 matched updates each and passed checkpoint verification. D passed its restore probe and 120-step profile and reached step 1,121. Its last saved training checkpoint is step 1,000. D's partial cost excludes qualification, as do the completed costs. The [step-955 migration check](gradient955.json) measured 1.27% relative gradient error.
-
-| Arm | Counted updates | CE at 1,000 | CE at 1,250 | Training H100-hours | Peak estimated board use |
-|---|---:|---:|---:|---:|---:|
-| [A · L-only](round2-A.json) | 296/296 | 4.314506 | 4.069244 | 20.76 | 35.18 GiB |
-| [B · Direct without archive](round2-B.json) | 296/296 | 4.314640 | 4.066725 | 26.08 | 39.23 GiB |
-| [C · Direct with archive](round2-C.json) | 296/296 | 4.314562 | 4.066773 | 25.85 | 39.27 GiB |
-| D · Iterative with archive | 167/296 | 4.314665 | — | 15.45 | 39.31 GiB |
+| Arm | CE at 1,000 | CE at 1,250 | Training H100-hours | Peak estimated board use |
+|---|---:|---:|---:|---:|
+| [A · L-only](round2-A.json) | 4.314506 | 4.069244 | 20.76 | 35.18 GiB |
+| [B · Direct without archive](round2-B.json) | 4.314640 | 4.066725 | 26.08 | 39.23 GiB |
+| [C · Direct with archive](round2-C.json) | 4.314562 | 4.066773 | 25.85 | 39.27 GiB |
+| [D · Iterative with archive](round2-D.json) | 4.314665 | 4.066843 | 27.47 | 39.31 GiB |
 
 ### Matched 4K development loss at step 1,250
 
-| Domain | A | B | C | B minus C |
+| Domain | A | B | C | D |
 |---|---:|---:|---:|---:|
-| English | 4.716280 | 4.713322 | 4.713746 | -0.000424 |
-| Chinese | 5.459981 | 5.458080 | 5.458545 | -0.000465 |
-| Math | 3.515094 | 3.512619 | 3.511679 | +0.000940 |
-| QA | 2.585622 | 2.582878 | 2.583124 | -0.000246 |
-| Macro | 4.069244 | 4.066725 | 4.066773 | -0.000049 |
+| English | 4.716280 | 4.713322 | 4.713746 | 4.713622 |
+| Chinese | 5.459981 | 5.458080 | 5.458545 | 5.458334 |
+| Math | 3.515094 | 3.512619 | 3.511679 | 3.512236 |
+| QA | 2.585622 | 2.582878 | 2.583124 | 2.583178 |
 
-The [1,055 training rows](round2-updates.csv) match A on source counts, active targets, padding, step, positions and L learning rate through each arm's reported step. Each completed arm covered 155,189,248 new input positions and 154,970,536 active targets. Cost includes validation and saves, excluding the foundation, startup, probes and profiles.
-
-B improved on A by 0.062% with 25.6% more H100-hours. C improved by 0.061% with 24.5% more H100-hours. These are single-seed point estimates with no paired document intervals. The 4K results alone do not establish an archive benefit. The 524,288-position evaluation is waiting for D and quota checks. It has no scheduler receipt yet.
+B has the lowest observed macro CE. B and C differ by only 0.000049. These are single-seed estimates without paired document intervals. The 4K results alone do not establish an archive benefit. The standalone 524K diagnostic is held. The [200M masked-block pilot](../hl-block200/README.md) starts from scratch and uses a different objective.
 
 ## Frozen pilot on the expanded development panel
 

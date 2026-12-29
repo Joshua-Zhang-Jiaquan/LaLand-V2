@@ -4,7 +4,7 @@
 
 [**Next stage · 524,288-token context**](results/hl-nex-context/PLAN-512K.md) · Development diagnostics, linked training and promotion rules.
 
-[**Round 2 on eight H100s**](results/hl-nex-context/ROUND2.md) · The 256-document evaluation is complete. Both models gained slightly from 16K context. Neither recovered a complete four-token answer. Matched 4K training is underway.
+[**Round 2 on eight H100s**](results/hl-nex-context/ROUND2.md) · The 256-document evaluation is complete. Both models gained slightly from 16K context. Neither recovered a complete four-token answer. All four matched 4K runs completed step 1,250.
 
 [**Language modeling and 16K diagnostics**](results/hl-nex-context/README.md) · [Next experiment plan](results/hl-nex-context/PLAN.md). Both frozen models ran at 16K. One QA document drove most of the observed loss reduction. H/L retrieved none of the requested pages in the small bilingual check.
 
