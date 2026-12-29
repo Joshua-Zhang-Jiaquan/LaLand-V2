@@ -1,0 +1,56 @@
+\section{Sharing the selected pages between attention and copying}
+\label{app:shared}
+The preceding reader had its own search. We tested whether one selected pair
+could serve attention, the trained pointer and the extra distribution over
+token IDs. We held the lexical checkpoint fixed and crossed two retrieval
+rules with the probability update in Appendix~\ref{app:address}. Both routes
+select two older pages and keep a recent page. The protected rule keeps the
+first lexical page and changed its companion for 164 of the 512 questions.
+The extra reader gets only the IDs on the selected older pages. All four cells
+use the same CPU BF16 implementation and reveal schedule. We chose this
+exploratory comparison after seeing the separate-search results.
+
+\begin{table}[!ht]
+\centering
+\caption{Shared retrieval on the same 32 development documents. Each task has
+128 questions. Exact counts a complete generated answer. First counts a
+correct initial prediction before any answer IDs are shown. Answer NLL is in
+nats per token with correct earlier tokens supplied.}
+\label{tab:shared}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Route and output & Span & Update & Indirect & Math & Exact & First & Answer NLL\\
+\midrule
+Lexical & 122 & 113 & 0 & 0 & 235 & 325 & 3.0220\\
+Lexical + IDs & 124 & 120 & 0 & 0 & 244 & 264 & 3.2692\\
+Protected & 97 & 113 & 0 & 0 & 210 & 321 & 2.4839\\
+Protected + IDs & 124 & 120 & 119 & 0 & 363 & 380 & 1.2344\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Which answers depend on both changes?}
+With the trained pointer alone the new route lost 25 span answers despite
+the improvement in aggregate answer likelihood. The change in exact accuracy
+from adding the ID reader was larger on the protected route by
++28.125 [26.562, 30.078] percentage points. The interval uses 10,000 paired
+document resamples stratified by language and task at one training seed.
+Of the additional successes in this difference of differences, 119
+were indirect answers recovered only when the two interventions were combined.
+The other 25 restored the span answers lost by changing the route.
+Updates contributed zero to the interaction. Neither intervention solved
+an arithmetic question. On the original single-key cases, copying alone
+changed the score from 4 to 40 of 40 with either route.
+After evidence removal all four scores were zero.
+
+\paragraph{What sharing costs.}
+With ID copying on the protected route, binary correctness matched the earlier
+two-search reader on all 512 questions and 240 presentations of 40 single-key
+cases. The generated strings on incorrect trials need not agree. Sharing
+increased causal answer NLL by +0.04191 [0.03058, 0.05443] nats per token on linked
+questions. The affine gate accepted 0 of 752 blocks.
+Each route prepared one bank per linked question. The protected index
+accessed 21,484 additional postings and read 4,781 frequency entries.
+Peak index payload went from 6 to 8 MiB per row. These counts exclude
+the cost of storing the full history and cannot establish accelerator latency.

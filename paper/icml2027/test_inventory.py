@@ -1,0 +1,36 @@
+"""Check the TeX files actually included by the draft."""
+
+import unittest
+import verify as v
+
+
+class InventoryTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.main = (v.ROOT / "main.tex").read_text()
+        cls.text = v.expand(cls.main)
+
+    def test_rendered_counts(self):
+        self.assertNotIn(r"\input{", self.text)
+        self.assertEqual(v.inventory(self.text), (17, 77))
+
+    def test_recursive_results(self):
+        for label in ("tab:decoder", "tab:trainedvalues", "tab:shared", "app:operators"):
+            self.assertEqual(self.text.count("\\label{" + label + "}"), 1)
+
+    def test_reject_removed_insert(self):
+        with self.assertRaises(ValueError):
+            v.expand(self.main.replace(r"\input{appendix}", ""))
+
+    def test_reject_duplicate_or_unknown_insert(self):
+        for name in ("appendix", "../data"):
+            with self.assertRaises(ValueError):
+                v.expand(self.main + "\\input{" + name + "}")
+
+    def test_reject_duplicate_table_label(self):
+        with self.assertRaises(ValueError):
+            v.inventory(self.text.replace("tab:causal", "tab:shared"))
+
+    def test_reject_missing_rule(self):
+        with self.assertRaises(ValueError):
+            v.inventory(self.text.replace(r"\bottomrule", "", 1))

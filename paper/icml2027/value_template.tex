@@ -1,0 +1,66 @@
+\subsection{Can a check at retrieval detect errors in the stored value?}
+A small residual mass is one warning sign. A second is the magnitude
+of the value being removed. Let \(A\) and \(B\) denote a feature's mass
+before and after subtracting the older pages, \(P\) the corresponding
+numerator vector before subtraction, and \(V\) the largest absolute
+selected value in its head. We also requested replay for a nonempty
+background with any selected older page if
+\[
+  2^{-24}\max\{\|P\|_\infty,\ V\max(A-B,0)\}\ \geq\ 10^{-4} B
+\]
+in any feature. This is a heuristic. It uses the rounded difference of
+the masses and cannot bound earlier accumulation error.
+
+\paragraph{Constructed cases.}
+We extended the known failure over two signs, nine value scales, four
+partitions of the sequence and three placements. All @ARTIFICIAL@ cases
+had the correct mass. With extremes on one or both removed pages, replay
+corrected @REPAIRED@ of @FAULTS@ wrong values and also triggered on
+@ALREADY@ correct ones. With opposite extremes on retained pages, the
+native calculation lost information in @RETAINED@ of @RETAINED_CASES@
+cases. The extra check triggered @CAUGHT@ times. Always replaying from
+positive coefficients produced @POSITIVE@ errors on this last set.
+The values can have either sign even when the coefficients are positive.
+On the 24 ordinary synthetic workloads the extra check increased median
+forward-plus-backward process time relative to the mass check by
+@COST_A@\% and @COST_B@\% in the two repetitions.
+
+\paragraph{Frozen reader on ordinary development text.}
+We used the two documents per domain selected earlier for an independent
+scorer check and the same CPU BF16 lexical checkpoint as in
+Appendix~\ref{app:shared}. For the reference, we recomputed key features
+in FP64 on the same projected activations, summing only the pages that
+should remain. Full preparation used one document per batch. Of @ALL@
+block boundaries, @NONEMPTY@ had nonempty backgrounds. Suffix preparation
+used batches of two and a streamed prefix, followed by eight blocks.
+Lexical selection agreed with full preparation on all @REPEATED@
+repeated queries. The protected route kept every first page and changed
+the companion on @SWITCH@ queries. We report the suffix rows separately
+because they reuse the same documents.
+
+\begin{table}[!ht]
+\centering
+\caption{Largest errors over nonempty block boundaries on eight development
+documents. For numerator \(N\) and mass \(B\), a star denotes direct FP64
+omission. The first three errors take the maximum over heads and coordinates.
+The final column compares the entire background state in relative
+\(\ell_2\) norm.}
+\label{tab:trainedvalues}
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+Preparation & Window & Reads & \(\frac{|B-B^*|}{B^*}\) &
+\(\frac{|N-N^*|}{B^*}\) & \(|N/B-N^*/B^*|\) & State\\
+\midrule
+@VALUE_TABLE@
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across these measurements the largest absolute archived value was @PEAK@.
+All nonempty backgrounds had positive mass. Only the residual mass
+criterion fired, on @ALARMS@ full lexical queries. The normalized value
+error exceeded \(10^{-4}\) on @OVER@ queries, so the sample cannot tell
+us how often the check would catch a large error. We measured additive
+memory before decoder normalization. Optimizer effects, gated memory,
+longer prefixes and accelerator kernels remain open questions.

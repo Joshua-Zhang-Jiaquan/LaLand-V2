@@ -23,7 +23,11 @@ Confirm eight main pages or fewer, all body floats before the references, a legi
 
 ## Results interface
 
+Run `python value_records.py --render` to rebuild the retained-value subsection. Its four sources cover the generated failure cases, two CPU timing repetitions and an eight-document check with trained S17 weights. The 4K and 16K measurements repeat the same documents.
+
 Run `python operator_records.py --render` to rebuild the CPU appendix from seven pinned receipts. It reconstructs stress errors, process-time ratios, snapshot sizes, selected-page reads and prompt writes. The hardware comparison is separate. The [CPU accounting](../../experiments/icml2027/packed_prefill/README.md) includes the negative short-prefix result.
+
+Run `python shared_records.py --render` to rebuild the single-search comparison. It reconstructs the four linked counts, checks the binary transitions against separate retrieval, and verifies the paired interaction, abstention and posting counts.
 
 Run `python copy_records.py --render` to reproduce the additional reader appendix. It verifies the shared checkpoint and CPU conditions, recomputes task totals and the equal-domain NLL decomposition, and checks the training-only gate against its ranking and target-support counts. It uses seven fixed aggregates, including the existing lexical checkpoint and the training-only comparison of overlap counts and affine scores. The extra reader performs another search. These results carry no evidence of a serving speedup or a validated 524K context.
 
@@ -37,8 +41,11 @@ Run the standard-library checks from this directory.
 
     python decoder_records.py --render
     python stack_records.py --render
+    python copy_records.py --render
+    python shared_records.py --render
     python operator_records.py --render
-    python -m unittest -q test_decoder_records test_stack_records test_copy_records test_operator_records
+    python value_records.py --render
+    python -m unittest -q test_decoder_records test_stack_records test_copy_records test_operator_records test_shared_records test_value_records test_inventory
     python verify.py
 
 The independent graph checks require NumPy. The [operator verifier](../../experiments/icml2027/long_probe/README.md) checks the registered source identity, full safety schema, thresholds and timing arithmetic. Run these commands from this directory.
@@ -51,13 +58,13 @@ The independent graph checks require NumPy. The [operator verifier](../../experi
         --verify-summary "$ROOT/results/icml2027/qualification/memory-65k/summary.json" \
         --summary-sha256 288b9ecd0a2ee861eb9df8c7532bc5215e54e5a7314fc7e2ab0a736d533ff1c2
 
-The main file loads results/phase_a.tex, results/routing.tex, results/state.tex and results/decoder.tex, which includes results/stack.tex. The appendix loads results/state_detail.tex, results/decoder_detail.tex with the generated flat rows and stack contrasts, results/copy_detail.tex and results/safety.tex. Regenerate the second insert and Figure 2 with `python screen_records.py --render` from this directory. The template uses the inputs listed in results/routing.sha256. The generated table and figure should be checked against the originals before uploading a PDF. Run `python paper/icml2027/figure.py` at the repository root to regenerate the single-column figure in results/phase_a.pdf. It plots the wrong-minus-correct masked loss and paired 95% intervals for A-128, B-128 and B-4736 from the three diagnostic aggregates. The horizontal axis includes zero. Increasing positive values favor correct pages. The plot excludes identifying metadata. The pilot section compiles without its figure.
+The main file loads results/phase_a.tex, results/routing.tex, results/state.tex and results/decoder.tex, which includes results/stack.tex. The appendix loads results/state_detail.tex, results/decoder_detail.tex with the generated flat rows and stack contrasts, results/copy_detail.tex, results/shared_detail.tex, results/safety.tex, results/operator_detail.tex and results/value_detail.tex. Regenerate the second insert and Figure 2 with `python screen_records.py --render` from this directory. The template uses the inputs listed in results/routing.sha256. The generated table and figure should be checked against the originals before uploading a PDF. Run `python paper/icml2027/figure.py` at the repository root to regenerate the single-column figure in results/phase_a.pdf. It plots the wrong-minus-correct masked loss and paired 95% intervals for A-128, B-128 and B-4736 from the three diagnostic aggregates. The horizontal axis includes zero. Increasing positive values favor correct pages. The plot excludes identifying metadata. The pilot section compiles without its figure.
 
 Run this check from this directory after integration with the published aggregate directory.
 
     python verify.py --phase-a ../../results/icml2027/phase-a
 
-The checker reads 11 pilot aggregates, one synthetic order probe and 57 additional unique records, verifies their hashes, reconstructs every measured table row, and checks pilot identities, counts, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
+The checker reads 11 pilot aggregates, one synthetic order probe and 71 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 17 tables and 77 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
 
 | Evidence | Aggregate files | Scope |
 |---|---|---|
@@ -76,6 +83,8 @@ The checker reads 11 pilot aggregates, one synthetic order probe and 57 addition
 | Decoder and cell | factorial-hl.json, trajectory-25-17.json, trajectory-26-21.json, trajectory-26-25.json, S25 and S26 reports | Shared document draws and exploratory contrasts at fixed positions and first alarms |
 | Stack, decoder and cell | factorial-full.json, S27–S30, eight additional trajectories | Complete 2 × 2 × 2 exploratory screen and the change in 4K versus 16K benefit |
 | Second address reader | selector-generation.json, selector-text.json, copy-calibration-training.json, copy-calibration-ordering.json, copy-support.json and signature-gate.json | Frozen two-reader generation, collateral language loss and training-only copy decisions |
+| Single shared pair | shared-generation.json, shared-transitions.json and copy-calibration-generation.json | Recompute the four-cell interaction from matched outcomes. Compare binary correctness and likelihood with separate search. |
+| Signed values | value_check/evidence and value_sample/evidence.json | Contrast constructed failures with matched FP64 omission at 4K and 16K. Keep repeated reads separate. |
 | Synthetic operator safety | qualification/memory-65k/summary.json | Independent verification of 33 operator checks including eight failures and zero training updates |
 | Clock accounting | timing-full.json, timing-hl.json and state-clocks.json | Steady training, validation plus synchronization, pre-save endpoints, trainer exit and allocation |
 | Prefix intervention | prefix-order.json | Native masked checkpoints only, 256 natural continuations and 32 distant binding trials |

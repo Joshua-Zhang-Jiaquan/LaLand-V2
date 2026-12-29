@@ -22,6 +22,36 @@ def check(ok, label):
         raise ValueError(label)
 
 
+def expand(main, root=ROOT):
+    """Follow the actual draft input chain. Every reviewed insert must appear once."""
+    expected = {"appendix"} | {"results/" + p.stem for p in (root / "results").glob("*.tex")}
+    seen = set()
+
+    def include(m):
+        name = m.group(1)
+        check(name in expected - seen, "Unknown or repeated TeX input " + name)
+        seen.add(name)
+        return re.sub(r"\\input\{([^}]+)\}", include, (root / (name + ".tex")).read_text())
+
+    text = re.sub(r"\\input\{([^}]+)\}", include, main)
+    check(expected == seen, "Missing TeX input")
+    return text
+
+
+def inventory(text):
+    """Count typeset data rows after header rules, including tables with two panels."""
+    bodies = re.findall(r"\\begin\{table\*?\}(.*?)\\end\{table\*?\}", text, re.S)
+    counts = {}
+    for body in bodies:
+        labels = re.findall(r"\\label\{(tab:[^}]+)\}", body)
+        check(len(labels) == 1 and labels[0] not in counts, "Unlabelled or duplicate table")
+        parts = body.split(r"\midrule")
+        check(len(parts) > 1 and body.count(r"\bottomrule") == 1, "Unrecognized data table")
+        counts[labels[0]] = "".join(parts[1:]).split(r"\bottomrule")[0].count("\\\\")
+        check(counts[labels[0]] > 0, "Missing data rows")
+    return len(counts), sum(counts.values())
+
+
 def load_records(source):
     expected = {"score-pilot", "paired-pilot", "attention-b4736"}
     expected.update("diag-" + k.lower().replace("-", "") for k in PILOTS)
@@ -173,10 +203,20 @@ def verify(source):
     from copy_records import verify as verify_copy, SOURCES as COPY_INPUTS
     copy_detail = verify_copy(source.parent)
     check(appendix.count(r"\input{results/copy_detail}") == 1, "Missing address comparison")
+    from shared_records import verify as verify_shared, SOURCES as SHARED_INPUTS
+    shared = verify_shared(source.parent)
+    check(appendix.count(r"\input{results/shared_detail}") == 1, "Missing shared reader evidence")
     from operator_records import verify as verify_cpu, SOURCES as CPU_INPUTS
     cpu = verify_cpu()
     check(appendix.count(r"\input{results/operator_detail}") == 1, "Missing CPU evidence")
-    manuscript = main + results + routing + state + decoder + stack + appendix + copy_detail + cpu
+    from value_records import verify as verify_values, SOURCES as VALUE_INPUTS
+    diagnostic = verify_values()
+    check(appendix.count(r"\input{results/value_detail}") == 1, "Missing signed omission audit")
+    manuscript = expand(main)
+    table_count, data_rows = inventory(manuscript)
+    check(table_count == len(tables)+11 and
+          data_rows == n+28+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES),
+          "Table inventory differs from verified row counts")
     bib = (ROOT / "references.bib").read_text()
     entries = re.findall(r"@\w+\{([\w-]+),", bib)
     cites = re.findall(r"\\cite[pt]?\{([^}]+)\}", manuscript)
@@ -188,13 +228,13 @@ def verify(source):
     check(r"\usepackage{icml2027}" in main and r"\icmlauthor{Anonymous Authors}" in main,
           "Review style")
     check("github.com/" not in manuscript + bib, "Repository link in paper")
-    total_inputs = 1 + len(CPU_INPUTS) + len(PINNED | STACK_INPUTS | set(COPY_INPUTS) | {"screens/" + k for k in SOURCES | EXTRA if k != INITIAL})
+    total_inputs = 1 + len(CPU_INPUTS) + len(VALUE_INPUTS) + len(PINNED | STACK_INPUTS | set(COPY_INPUTS) | set(SHARED_INPUTS) | {"screens/" + k for k in SOURCES | EXTRA if k != INITIAL})
     check("initial fully masked slot-zero argmax" in " ".join(results.split())
           and "Initial counts correct" in routing,
           "Incorrect initial top-1 description")
     print(f"{len(data) - 1} pilot aggregates, one synthetic order probe and "
-          f"{total_inputs} additional unique records, {len(tables)+9} tables, "
-          f"{n+18+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES)} rows, {len(keys)} citations verified")
+          f"{total_inputs} additional unique records, {table_count} tables, "
+          f"{data_rows} rows, {len(keys)} citations verified")
 
 
 if __name__ == "__main__":
