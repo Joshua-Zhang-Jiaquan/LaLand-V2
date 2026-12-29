@@ -18,3 +18,9 @@ One filtered list omitted a peer during an automatic restart. The live service s
 The wrapper adds the restart filter, then records the IDs and card counts of known commitments privately. For a missing previously observed job, it calls the scheduler by ID in the same locked inventory check. A terminal receipt releases the reservation. Read failures, unrecognized states on a tracked job, mismatched IDs and reduced active counts stop admission. The recommendation for other processes is to use the same lease. The controller cannot prevent concurrent submissions from unrelated processes or identify a never-seen job missing from its first result. Double-check known peers independently before scheduling.
 
 The [tests](tests/test_commitments.py) exercise the live filter, a missing peer, all four terminal statuses, exhausted allocations, a timeout, a lower reported count, malformed inventory and process-local restoration after an exception. No GPU or scheduler credentials are needed.
+
+## Conflicting observations
+
+A synthetic regression reproduced an accounting failure with a terminal record for an eight-card job, a listing showing that job restarting and 24 other live cards. The old merge could let the terminal cache overwrite the active entry. The guarded path now queries that job directly and blocks admission even when it has just finished. Refresh the inventory under the same lease and reconcile conflicting receipts before retrying. The controller never replaces a ledger's completion receipt in this check. A fresh observation also cannot lower an active count within the same snapshot. Pagination must return the declared number of unique active jobs and a stable total. A scheduling change after the snapshot still requires coordination between writers.
+
+For all shortlisted continuations and restarts use the [Phase C intake](../phase_c_intake/README.md). Calling `ops --restart --submit` directly skips the finalist approvals.

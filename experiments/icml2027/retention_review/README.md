@@ -32,3 +32,20 @@ export CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_TH
 python -m pytest -q --import-mode=importlib experiments/icml2027/retention_review
 python -m retention_review.forecast | cmp - results/icml2027/qualification/retention-21.json
 ```
+
+## Optimizer rehearsal
+
+[The separate rehearsal](moments.py) checks 17 published development screens at step 512, using the continuation recipe and the [Phase C custody verifier](../phase_c_intake/README.md). All 17 passed. The [aggregate](../../../results/icml2027/qualification/optimizer-17.json) binds the reports, checkpoint bytes, sidecars and implementation. Its SHA-256 is `16e5336c4f9bf7a07f7fa4c6d386ce41ff2eff904cd391907402b99467c77679`. The set is fixed to the published architecture results at `6405d27`. S33 still lacked scheduler reconciliation, so its provisional result is outside this set.
+
+The verifier reads private development checkpoints on CPU using a memory map. It checks embedded metadata, shapes and dtypes of weights and AdamW moments, step counters, parameter groups, rates, the fixed training recipe and published payload hashes. It does not update parameters, evaluate examples, measure GPU throughput or grant permission to launch. It does not scan every moment value for finiteness.
+
+From this release at the repository root, use the original private ledger and results directory and the exact report list recorded in the aggregate.
+
+```bash
+export PYTHONPATH="$PWD/experiments/icml2027:$PWD/experiments/hl-block200:$PWD"
+export CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+mapfile -t arms < <(python -c 'import json
+for k in json.load(open("results/icml2027/qualification/optimizer-17.json"))["checked"]:
+    print("results/icml2027/screens/"+k+".json")')
+python -m retention_review.moments --private "$PRIVATE" "${arms[@]/#/$PWD/}" | sha256sum
+```
