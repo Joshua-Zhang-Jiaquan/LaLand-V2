@@ -14,7 +14,9 @@ import torch
 from data import check, read, save, sha
 from torch.utils._python_dispatch import TorchDispatchMode
 
-VERSION = "icml2027-execution-v1"
+from .attention import fused_work
+
+VERSION = "icml2027-execution-v2"
 MATRIX = {"mm", "bmm", "addmm", "baddbmm", "mv", "addmv", "dot", "_scaled_mm"}
 SPECIAL = {
     "sin",
@@ -54,6 +56,8 @@ FIELDS = (
     "scalar_flops_estimate",
     "nonlinear_calls",
     "unmodeled_float_outputs",
+    "fused_attention_rectangle_flops",
+    "fused_causal_savings_estimate",
 )
 
 
@@ -119,10 +123,12 @@ def count_op(name, args, kw, out):
     return 0, 0, 0, n
 
 
-def log_op(table, key, matrix=0, scalar=0, special=0, unknown=0):
+def log_op(table, key, matrix=0, scalar=0, special=0, unknown=0, rectangle=0, savings=0):
     row = table.setdefault(key, Counter())
     row["calls"] += 1
-    for label, value in zip(FIELDS[1:], (matrix, scalar, special, unknown), strict=True):
+    for label, value in zip(
+        FIELDS[1:], (matrix, scalar, special, unknown, rectangle, savings), strict=True
+    ):
         if value:
             row[label] += value
 
@@ -147,7 +153,11 @@ class Ops(TorchDispatchMode):
             phase = "backward_grad_enabled"
         if name in MATRIX:
             key += "." + str(args[0].dtype).removeprefix("torch.")
-        if name == "_foreach_norm":
+        fused = fused_work(func, name, args, kw) if "attention" in name else None
+        if fused is not None:
+            counts, mask, dtype = fused
+            key += "." + mask + "." + dtype
+        elif name == "_foreach_norm":
             lens = [p.numel() for p in args[0] if p.numel()]
             counts = (0, 2 * sum(lens) - len(lens), len(lens), 0)
         elif name == "_foreach_mul":
@@ -294,7 +304,7 @@ def combine(parts, step, measured, replay):
 
 def rates(execution, profile):
     check(
-        execution["version"] == VERSION
+        execution["version"] in (VERSION, "icml2027-execution-v1")
         and profile["width"] == execution["width"]
         and execution["step"] < profile["first"],
         "execution profile identity",
@@ -302,13 +312,15 @@ def rates(execution, profile):
     n = execution["positions"]
     unit = execution["total"]["matrix_flops"] / n
     tps = profile["training_throughput"]
-    return dict(
-        version=VERSION,
+    result = dict(
+        version=execution["version"],
         sample_step=execution["step"],
         width=profile["width"],
         sampled_positions=n,
         world=execution["world"],
         matrix_flops_per_position=unit,
+        unmasked_matrix_flops_per_position=unit
+        + execution["total"].get("fused_causal_savings_estimate", 0) / n,
         estimated_global_matrix_tflops=unit * tps / 1e12,
         estimated_per_gpu_matrix_tflops=unit * tps / 1e12 / execution["world"],
         measured_positions_per_second=tps,
@@ -316,6 +328,10 @@ def rates(execution, profile):
         mean_board_fraction=profile["mean_board_fraction"],
         mean_gpu_busy=profile["mean_gpu_busy"],
     )
+
+    if execution["version"] == "icml2027-execution-v1":
+        result.pop("unmasked_matrix_flops_per_position")
+    return result
 
 
 def finalize(out, profile, digest):

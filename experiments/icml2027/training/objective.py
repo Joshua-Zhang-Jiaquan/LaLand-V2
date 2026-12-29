@@ -81,5 +81,9 @@ def inputs(bundle, begin, indices, step, device, recipe):
         from architecture import corruption as fn
 
         opts = {"decoder": recipe.architecture.get("decoder", "diffusion")}
+    elif recipe.model == "controls":
+        from controls import corruption as fn
+
+        opts = {"decoder": "ar"}
     chunks = [fn(x[i : i + 1], a[i : i + 1], seed, **opts) for i, seed in enumerate(seeds)]
     return (x, *(torch.cat(z) for z in zip(*chunks, strict=True))), linked, seeds

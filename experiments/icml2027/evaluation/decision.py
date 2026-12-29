@@ -266,7 +266,11 @@ def _arrays(pairs, lock, manifest, stage, basis):
                 "wrong evaluator release",
             )
             lang.append(sorted(arm["language"], key=lambda r: (r["domain"], r["source"])))
-            long_context.aggregate(arm["memory"], manifest)
+            cohort = long_context.aggregate(arm["memory"], manifest)
+            check(
+                name != "candidate" or cohort["region_metric"] != "unavailable",
+                "a routed candidate is required for confirmation",
+            )
             mem.append(
                 sorted(
                     arm["memory"], key=lambda r: (r["domain"], r["span"], r["depth"], r["source"])

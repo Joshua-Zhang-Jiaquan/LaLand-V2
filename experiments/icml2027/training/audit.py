@@ -234,7 +234,14 @@ def match(paths, hours, tolerance):
             "wrong run",
         )
         stage = STEPS[step - 1][0]
-        paired = (stage, run["seed"], run["world"], run["source"], run["screen"])
+        release = run.get("release_sha256")
+        check(
+            release == pointer.get("release_sha256") == meta.get("release_sha256"),
+            "release mismatch",
+        )
+        if release:
+            check(re.fullmatch("[a-f0-9]{64}", release), "archive digest")
+        paired = (stage, run["seed"], run["world"], release or run["source"], run["screen"])
         if reference is None:
             reference = paired
         check(paired == reference, "different stage, seed, release or trainer")

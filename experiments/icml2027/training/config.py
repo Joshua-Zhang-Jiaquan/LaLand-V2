@@ -31,6 +31,12 @@ def releases(root):
     return verified
 
 
+def archive_digest():
+    """The scheduler verifies this whole-release file before starting ranks."""
+    manifest = Path(__file__).resolve().parents[3] / "files.sha256"
+    return sha(manifest) if manifest.is_file() else None
+
+
 def identity(model="legacy_b"):
     """Bind training to its source, not to a moving checkout or test tree."""
     import evaluate
@@ -41,24 +47,28 @@ def identity(model="legacy_b"):
     for mod in (data, LaLaLanD, evaluate):
         p = Path(inspect.getfile(mod))
         files[f"hl-block200/{p.name}"] = p
-    if model == "research":
+    if model in ("research", "controls"):
         import architecture
+        import evaluation
         import evaluation.development
         import evaluation.linked
         import links
 
         files["hl-block200/links.py"] = Path(inspect.getfile(links))
+        groups = [architecture]
+        scorers = [evaluation, evaluation.development, evaluation.linked]
+        if model == "controls":
+            import controls
+            import evaluation.controls
 
-        files["evaluation/linked.py"] = Path(inspect.getfile(evaluation.linked))
-        for group in (architecture, evaluation.development):
+            scorers.append(evaluation.controls)
+            groups.append(controls)
+        for mod in scorers:
+            p = Path(inspect.getfile(mod))
+            files[f"evaluation/{p.name}"] = p
+        for group in groups:
             src = Path(inspect.getfile(group)).parent
             for p in sorted(src.rglob("*.py")):
-                if src.name == "evaluation" and p.name not in {
-                    "__init__.py",
-                    "development.py",
-                    "linked.py",
-                }:
-                    continue
                 if "tests" not in p.relative_to(src).parts:
                     files[f"{src.name}/{p.relative_to(src)}"] = p
     return hashlib.sha256(
@@ -91,10 +101,10 @@ class Recipe:
         )
         check(type(self.seed) is int and 0 <= self.seed < 2**31, "invalid seed")
         check(type(self.steps) is int and 1 <= self.steps <= len(STEPS), "invalid stop step")
-        check(self.model in ("legacy_b", "research"), "unknown model")
+        check(self.model in ("legacy_b", "research", "controls"), "unknown model")
         check(
             isinstance(self.architecture, dict)
-            and (self.model == "research" or not self.architecture),
+            and (self.model != "legacy_b" or not self.architecture),
             "model config",
         )
         check(
@@ -141,6 +151,22 @@ class Recipe:
             "latent_width",
             "adjusted",
         }
+        if self.model == "controls":
+            family = self.architecture.get("family")
+            check(family in ("dense", "window", "linear", "sparse", "hybrid"), "control family")
+            check(
+                self.architecture.get("decoder", "ar") == "ar"
+                and self.architecture.get("supervision", "none") == "none"
+                and self.architecture.get("refinement", "none") == "none",
+                "single pass control",
+            )
+            allowed = {"size", "family", "decoder", "supervision", "refinement"}
+            if family == "window":
+                allowed.update({"window", "tile"})
+            if family in ("sparse", "hybrid"):
+                allowed.add("index_seed")
+            if family == "hybrid":
+                allowed.add("adjusted")
         check(
             self.architecture.keys() <= allowed
             and self.architecture.get("size", "200m") in ("200m", "1b"),
@@ -183,8 +209,9 @@ class Recipe:
     def build(self):
         if self.model == "legacy_b":
             return model.LaLaLanD(model.pilot(True)).float()
-        import architecture
+        if self.model == "controls":
+            import controls as library
+        else:
+            import architecture as library
 
-        return architecture.build_model(
-            architecture.preset(**{"size": "200m", **self.architecture})
-        ).float()
+        return library.build_model(library.preset(**{"size": "200m", **self.architecture})).float()

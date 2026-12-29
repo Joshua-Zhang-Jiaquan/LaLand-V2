@@ -61,3 +61,13 @@ The separate `--language` option evaluates the fixed natural 4K and 16K suffix p
 See the [independent context protocol and metadata-only feasibility audit](LONG_CONTEXT.md).
 
 See the [paired scientific review protocol](DECISIONS.md).
+
+## Single-pass comparator scoring
+
+`evaluation.controls` supplies the development and linked interfaces for independent causal comparators. It uses the same 256-token suffixes and prompt commitments as the experimental arms. The control's shifted hidden state at each position predicts that position's label. CPU tests reconcile the initial token with deployed prediction and compare conditional answer NLL to independent prefix scoring.
+
+Dense GQA, windowed GQA and recurrent linear controls have no page selector. Their routing fields are explicitly null and `region_metric` is `unavailable`. The EN/ZH net recovery and all four short NLL checks still apply. A routed confirmation candidate cannot use this exemption. Sparse and hybrid controls report the route supporting the first predicted token. Their top-four regions are induced by the shortlist and face the same 14/20 development threshold. No oracle answer appears in a deployed control score.
+
+See the [locked export adapter protocol](BENCHMARKS.md).
+
+See the [synchronized serving and memory replay protocol](SERVING.md).

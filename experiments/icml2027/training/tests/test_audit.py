@@ -116,3 +116,24 @@ def test_semantics():
     x[128] = 4
     with pytest.raises(ValueError, match="wrong sum"):
         audit.verify_binding("math", x, 128, 132, [16, 48], [16, 48], decoder, 0)
+
+
+def test_frozen_archive_cross_family_matching(tmp_path):
+    a = write_run(tmp_path / "candidate")
+    b = write_run(tmp_path / "control")
+    for out in (a, b):
+        for filename in ("run.json", "step-000128.json"):
+            p = out / filename
+            record = read(p)
+            record["source"] = out.name
+            record["release_sha256"] = "a" * 64
+            if out == b:
+                record["recipe"].update(model="controls", architecture={"family": "linear"})
+            save(p, record)
+    assert audit.match([a, b], 1.0, 0.02)["within_tolerance"]
+    save(b / "run.json", dict(read(b / "run.json"), release_sha256="b" * 64))
+    with pytest.raises(ValueError, match="release mismatch"):
+        audit.match([a, b], 1.0, 0.02)
+    save(b / "step-000128.json", dict(read(b / "step-000128.json"), release_sha256="b" * 64))
+    with pytest.raises(ValueError, match="different stage"):
+        audit.match([a, b], 1.0, 0.02)

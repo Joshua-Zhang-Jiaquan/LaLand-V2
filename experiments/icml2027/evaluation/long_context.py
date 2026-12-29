@@ -15,6 +15,7 @@ from torch.nn import functional as F
 from data import TOKENIZER, check
 from evaluate import DOMAINS
 from .development import CAPS, SUFFIX, _diag_values, _digest, _region_metric, _tensor, score_suffix
+from . import controls
 from .inference import Context, _commit, read
 
 VERSION = "bilingual-memory-v1"
@@ -38,6 +39,15 @@ FIELDS = (
     "unrelated",
 )
 FAR = 262144
+ROUTING = (
+    "retained",
+    "region_hit",
+    "candidate_hit",
+    "shortlist_hit",
+    "hit",
+    "latest_hit",
+    "stale_hit",
+)
 
 
 def digest(value):
@@ -218,11 +228,15 @@ def evaluate_trial(m, doc, spec):
                 latest_hit=int(later // 16 in selected),
                 stale_hit=int(p // 16 in selected),
             )
+    region = controls._metric(m.cfg.family) if hasattr(m.cfg, "family") else _region_metric(m)
+    if region == "unavailable":
+        for key in ROUTING:
+            (primary if key in primary else update)[key] = None
     return dict(
         **spec,
         **primary,
         **update,
-        region_metric=_region_metric(m),
+        region_metric=region,
         gap=n - 40 - p - 12,
         latest_gap=n - 40 - later - 12,
         prompt=_digest(prompts),
@@ -237,8 +251,11 @@ def evaluate_trial(m, doc, spec):
 def _metrics(rows):
     n = len(rows)
     check(n > 0, "empty memory cohort")
-    values = {k: sum(r[k] for r in rows) / n for k in FIELDS}
-    hits = sum(r["hit"] for r in rows)
+    routed = rows[0]["region_metric"] != "unavailable"
+    values = {
+        k: sum(r[k] for r in rows) / n if routed or k not in ROUTING else None for k in FIELDS
+    }
+    hits = sum(r["hit"] for r in rows) if routed else None
     prior = sum(r["unrelated_before"] for r in rows)
     return dict(
         n=n,
@@ -270,15 +287,19 @@ def aggregate(records, manifest):
     for spec in manifest["rows"]:
         r = lookup.get(spec["source"])
         check(
-            r
-            and all(r[k] == v for k, v in spec.items())
+            r and r["region_metric"] in ("unavailable", "coarse_top4", "shortlist_induced_top4"),
+            "missing or invalid route",
+        )
+        routed = r["region_metric"] != "unavailable"
+        check(
+            all(r[k] == v for k, v in spec.items())
             and is_hash(r["prompt"])
-            and all(r[k] in (0, 1) for k in FIELDS)
+            and all(r[k] in (0, 1) if routed or k not in ROUTING else r[k] is None for k in FIELDS)
             and 0 <= r["first_nll"] < float("inf")
             and 0 < r["latest_gap"] < r["gap"]
             and 10 * r["gap"] // r["span"] == r["depth"]
             and r["latest"] + r["stale"] <= 1
-            and r["hit"] <= r["retained"],
+            and (not routed or r["hit"] <= r["retained"]),
             "bad trial",
         )
         rows.append(r)
@@ -344,7 +365,8 @@ def score_context(m, doc, kind, seed, replacements=()):
     scores = {}
     for key, x in contexts.items():
         check(np.array_equal(x[-SUFFIX:], doc[-SUFFIX:]), "altered target suffix")
-        scores[key] = score_suffix(m, _tensor(m, x[None]))[0]
+        scorer = controls.score_suffix if hasattr(m.cfg, "family") else score_suffix
+        scores[key] = scorer(m, _tensor(m, x[None]))[0]
     return dict(
         kind=kind,
         span=len(doc),

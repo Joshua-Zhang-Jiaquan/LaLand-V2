@@ -125,3 +125,32 @@ The decomposition includes input corruption, teacher targets, forward, backward,
 ### CPU cross-check
 
 The independent C++ profiler and hand calculations agree at 900 matrix FLOPs for the small matrix plus batched-matrix test and 240 FLOPs for the checkpointed linear example. With the full packed tiny pilot, the counter and PyTorch's independent `FlopCounterMode` counted 504,719,616 dispatched matrix FLOPs. The C++ profiler on the original build also logged three attempted 1,152 × 64 by 64 × 32 multiplies that stopped before dispatch during checkpoint reconstruction. Temporarily allowing full checkpoint replay in a CPU test gave 518,875,392 FLOPs in both the counter and profiler. The production worker keeps ordinary early termination. See [test_execution.py](tests/test_execution.py) for reproductions.
+
+## Matched causal controls
+
+The controls release accepts `model` equal to `controls`. Use identical seeds, stop steps, physical rows, answer coefficients and predeclared cost thresholds across a comparison. Choose the `family` from `dense`, `window`, `linear`, `sparse` and `hybrid`. The separate controls and evaluation packages must be included in the frozen worker archive.
+
+```json
+{
+  "id": "control-window-s42",
+  "model": "controls",
+  "architecture": {"size": "200m", "family": "window", "decoder": "ar", "window": 1024, "tile": 128},
+  "seed": 42,
+  "steps": 512,
+  "answer_weight": 0.01,
+  "router_weight": 0,
+  "state_weight": 0,
+  "policy": null,
+  "pin_hours": [1.0]
+}
+```
+
+The control uses the global plain and answer denominators with ordinary causal targets. It takes no teacher or auxiliary labels. Dense, windowed and linear controls expose no region hit metric. Their gate still requires both language-specific net exact recovery and all four domain short-context checks. Sparse and hybrid controls must additionally pass region recall. Unrouted controls cannot establish the routed confirmation gate.
+
+The worker stores the verified scheduler release manifest digest alongside its family-specific source hash. The offline cost audit requires the same archive for cross-family comparisons. In a checkout without that manifest it requires identical source hashes. The measured positions and context exposure still require review.
+
+### Fused attention
+
+Version 2 of the execution record accounts for fused SDPA operations. Let Q and K be query and key lengths. For each visible query–key pair and query head, the forward score and value products cost `2 × (d_q + d_v)` matrix FLOPs. Fused backward reconstructs the score and propagates through both products, yielding `2 × (3 d_q + 2 d_v)`. Grouped-query heads share keys but each still performs those contractions.
+
+For fused causal tiles the primary estimate counts the visible triangle, including lower-right alignment on cached prefixes. The full unmasked rectangle is also recorded. General additive masks and explicit batched matrix multiplies are charged at the actual rectangular tensor dimensions, including the padded portion of a window tile. Kernel padding and hardware skipping can differ from the logical count, so retain measured time and memory alongside the estimate.

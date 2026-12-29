@@ -15,7 +15,18 @@ from data import Bundle, bundle_path, bundles, check, read, save, sha
 from torch.nn.parallel import DistributedDataParallel as DDP
 
 from . import execution
-from .config import ENDS, INVENTORY, LINKS, LONG_DEV, STARTS, STEPS, Recipe, identity, releases
+from .config import (
+    ENDS,
+    INVENTORY,
+    LINKS,
+    LONG_DEV,
+    STARTS,
+    STEPS,
+    Recipe,
+    archive_digest,
+    identity,
+    releases,
+)
 from .objective import Batch, combine, inputs, placements
 from .qualification import memory, profile, replay_check, sample
 from .store import Charge, append, mark, prune, publish, reconcile, restore
@@ -115,21 +126,31 @@ def update(net, opt, data, begin, n, b, step, device, recipe, extra=None, trace=
     )
 
 
-def evaluate_dev(model, root, recipe, n, retrieve):
+def development_api(recipe):
     if recipe.model == "legacy_b":
-        from evaluate import aggregate, evaluate
-    else:
-        from evaluation.development import aggregate, evaluate
-    model.eval()
-    with torch.inference_mode(), torch.autocast("cuda", dtype=torch.bfloat16, cache_enabled=False):
-        part = evaluate(model, root, dist.get_rank(), dist.get_world_size(), n, retrieve)
-        if retrieve and recipe.model == "research":
-            from evaluation.linked import linked_aggregate, linked_evaluate
+        import evaluate
 
-            linked = linked_evaluate(model, root, dist.get_rank(), dist.get_world_size())
-    report = aggregate(gather(part))
-    if retrieve and recipe.model == "research":
-        report["linked"] = linked_aggregate(gather(linked))
+        return evaluate, None
+    if recipe.model == "controls":
+        from evaluation import controls
+
+        return controls, controls
+    from evaluation import development, linked
+
+    return development, linked
+
+
+def evaluate_dev(model, root, recipe, n, retrieve):
+    dev, links = development_api(recipe)
+    model.eval()
+    rank, world = dist.get_rank(), dist.get_world_size()
+    with torch.inference_mode(), torch.autocast("cuda", dtype=torch.bfloat16, cache_enabled=False):
+        part = dev.evaluate(model, root, rank, world, n, retrieve)
+        if retrieve and links:
+            linked = links.linked_evaluate(model, root, rank, world)
+    report = dev.aggregate(gather(part))
+    if retrieve and links:
+        report["linked"] = links.linked_aggregate(gather(linked))
     model.train()
     check(not retrieve or len(report["trials"]) == 40, "retrieval inventory")
     return report
@@ -140,10 +161,7 @@ def score(model, root, out, recipe, step, stage, n, last):
     report = evaluate_dev(model, root, recipe, cap, step == 128 or last or step in ENDS)
     allowed = True
     if step in ENDS:
-        if recipe.model == "legacy_b":
-            from evaluate import gate
-        else:
-            from evaluation.development import gate
+        gate = development_api(recipe)[0].gate
         refs = [read(out / f"dev-{s}.json") for s in sorted({128, *ENDS[:stage]})]
         allowed = all(gate(report, r) for r in refs)
         if allowed and stage in (1, 3):
@@ -164,7 +182,7 @@ def run(recipe, root, out, device, charge, teacher_path=None):
     if recipe.model == "legacy_b":
         check(model.owners() == dict(H=99511040, L=100124800), "parameter count")
     teacher = load_teacher(teacher_path, recipe, model, device)
-    extra = Targets(model.cfg, teacher, root) if recipe.model == "research" else None
+    extra = Targets(model.cfg, teacher, root) if recipe.model != "legacy_b" else None
     opt = optimizer(model, device.type == "cuda")
     net = DDP(
         model,
@@ -180,6 +198,7 @@ def run(recipe, root, out, device, charge, teacher_path=None):
             seed=recipe.seed,
             world=world,
             source=identity(recipe.model),
+            release_sha256=archive_digest(),
             inventory=INVENTORY,
             screen=verified["screen"],
             long_dev=LONG_DEV,
@@ -305,7 +324,7 @@ def run(recipe, root, out, device, charge, teacher_path=None):
                 report, allowed = score(
                     model, root, out, recipe, step, stage, n, last or step in state["pins"]
                 )
-                metrics["dev_metric"] = "causal" if recipe.model == "research" else "denoise"
+                metrics["dev_metric"] = "causal" if recipe.model != "legacy_b" else "denoise"
                 metrics["dev"] = report[metrics["dev_metric"]]
                 if device.type == "cuda":
                     metrics["board_with_dev_gib"] = memory(device)["board_gib"]
