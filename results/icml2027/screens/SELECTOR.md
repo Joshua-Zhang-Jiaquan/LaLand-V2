@@ -46,3 +46,5 @@ The [original run commands](../../../experiments/icml2027/chain_dev/README.md) r
 These measurements establish neither deployment speed nor generalization beyond 16K. The selector is excluded from the screen rankings and from the planned matched comparisons.
 
 A subsequent [training-only abstention study](CALIBRATION.md) tested a conservative switch on a protected shared reader. The switch disabled copying on all 16,384 linked questions in the separate training packet. It does not revise the two-reader scores above.
+
+The [one-pair follow-up](SHARED.md) now reproduces all binary answer outcomes with one shared history selection. Its answer NLL is higher. The additional index work and the pending natural-text contrast remain separate from this earlier result.

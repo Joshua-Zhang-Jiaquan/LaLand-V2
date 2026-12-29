@@ -361,3 +361,7 @@ The [S17 prefill comparison](../../experiments/icml2027/packed_prefill/README.md
 ## 2026-12-29 20:18 UTC
 
 The [paper appendix](../../paper/icml2027/main.pdf) now includes the numerical counterexample, all three correction modes, both CPU timing repetitions, and the measured cache and prompt tradeoffs. The [independent renderer](../../paper/icml2027/operator_records.py) reads seven additional pinned measurements. The manuscript passed 53 tests and reconciled 15 tables, 67 rows and 16 citations. The rebuilt anonymous PDF is 16 pages with the conclusion on page seven. No new hardware or trained-model result is inferred from this appendix.
+
+## 2026-12-29 20:29 UTC
+
+The [one-pair generation result](screens/SHARED.md) matched all 752 native scores. Across 512 linked questions, lexical S17, lexical with ID copying, protected S17 and protected with ID copying recovered 235, 244, 210 and 363. The protected route lost 25 spans without added copying. With copying it restored them and recovered 119 indirect answers. Compared with the earlier separate-search reader, every binary answer outcome matched while linked NLL rose 0.04191 nats. The fixed abstention gate accepted zero of 752. Two replays agreed byte for byte. An independent calculation reproduced 495 intervals, and ten standard-library checks passed. Ordinary-text evaluation is pending. No training, promotion or held-out measurement follows.

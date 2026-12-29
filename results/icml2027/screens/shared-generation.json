@@ -1,0 +1,4437 @@
+{
+  "baseline": {
+    "neural_scores_equal": true,
+    "queries": 752,
+    "receipt": "02fe4077a4035a3cfca3db6495ab4b81b3e7866fc7880cc3b93e3b1696d62911"
+  },
+  "bootstrap_seed": 20261229,
+  "cells": [
+    "lexical_neural",
+    "lexical_copy",
+    "protected_neural",
+    "protected_copy"
+  ],
+  "coefficients": {
+    "copy_lexical": [
+      -1,
+      1,
+      0,
+      0
+    ],
+    "copy_protected": [
+      0,
+      0,
+      -1,
+      1
+    ],
+    "interaction": [
+      1,
+      -1,
+      -1,
+      1
+    ],
+    "protected_copy_minus_lexical_neural": [
+      -1,
+      0,
+      0,
+      1
+    ],
+    "route_copy": [
+      0,
+      -1,
+      0,
+      1
+    ],
+    "route_neural": [
+      -1,
+      0,
+      1,
+      0
+    ]
+  },
+  "device": "cpu",
+  "draws": 10000,
+  "exploratory": true,
+  "family": "generation",
+  "historical": {
+    "identical_pairs": {
+      "linked": 348,
+      "single": 185
+    },
+    "linked": {
+      "domains": {
+        "chinese": {
+          "documents": 16,
+          "metrics": {
+            "causal_nll": {
+              "ci95": [
+                0.016819196915577227,
+                0.046893117410290876
+              ],
+              "estimate": 0.03184976147775043
+            },
+            "exact": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            },
+            "first": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            }
+          },
+          "queries": 256
+        },
+        "english": {
+          "documents": 16,
+          "metrics": {
+            "causal_nll": {
+              "ci95": [
+                0.03685937486383553,
+                0.07260956203272666
+              ],
+              "estimate": 0.052079912005235984
+            },
+            "exact": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            },
+            "first": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            }
+          },
+          "queries": 256
+        }
+      },
+      "first_query": {
+        "documents": 32,
+        "metrics": {
+          "causal_nll": {
+            "ci95": [
+              0.018509423380833584,
+              0.11553451369759699
+            ],
+            "estimate": 0.06403918418942434
+          },
+          "exact": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "first": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          }
+        },
+        "queries": 32
+      },
+      "overall": {
+        "documents": 32,
+        "metrics": {
+          "causal_nll": {
+            "ci95": [
+              0.030583948234348634,
+              0.054428596345791745
+            ],
+            "estimate": 0.04190917599717037
+          },
+          "exact": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "first": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          }
+        },
+        "queries": 512
+      },
+      "tasks": {
+        "math": {
+          "documents": 8,
+          "metrics": {
+            "causal_nll": {
+              "ci95": [
+                -0.004634024768040312,
+                0.0
+              ],
+              "estimate": -0.0015480111536145813
+            },
+            "exact": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            },
+            "first": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            }
+          },
+          "queries": 128
+        },
+        "related": {
+          "documents": 8,
+          "metrics": {
+            "causal_nll": {
+              "ci95": [
+                -0.0084658726118505,
+                -0.0018743295222520828
+              ],
+              "estimate": -0.004278396721929312
+            },
+            "exact": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            },
+            "first": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            }
+          },
+          "queries": 128
+        },
+        "span": {
+          "documents": 8,
+          "metrics": {
+            "causal_nll": {
+              "ci95": [
+                0.11404210526816314,
+                0.17862919431354385
+              ],
+              "estimate": 0.14548775112780277
+            },
+            "exact": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            },
+            "first": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            }
+          },
+          "queries": 128
+        },
+        "update": {
+          "documents": 8,
+          "metrics": {
+            "causal_nll": {
+              "ci95": [
+                0.0,
+                0.0621369338769
+              ],
+              "estimate": 0.023816372122382745
+            },
+            "exact": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            },
+            "first": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            }
+          },
+          "queries": 128
+        }
+      }
+    },
+    "sign": "protected shared minus separate augmented",
+    "single": {
+      "latest": {
+        "documents": 40,
+        "metrics": {
+          "causal_nll": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "exact": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "first": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          }
+        },
+        "queries": 40
+      },
+      "net": {
+        "documents": 40,
+        "metrics": {
+          "net_exact": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          }
+        },
+        "queries": 40
+      },
+      "net_by_language": {
+        "chinese": {
+          "documents": 20,
+          "metrics": {
+            "net_exact": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            }
+          },
+          "queries": 20
+        },
+        "english": {
+          "documents": 20,
+          "metrics": {
+            "net_exact": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            }
+          },
+          "queries": 20
+        }
+      },
+      "original": {
+        "documents": 40,
+        "metrics": {
+          "causal_nll": {
+            "ci95": [
+              -0.014471933646127538,
+              0.00014536511152987008
+            ],
+            "estimate": -0.006031871214509099
+          },
+          "exact": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "first": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          }
+        },
+        "queries": 40
+      },
+      "query_earlier": {
+        "documents": 40,
+        "metrics": {
+          "causal_nll": {
+            "ci95": [
+              -0.012559419116005301,
+              0.0012052497360855092
+            ],
+            "estimate": -0.004500154778361409
+          },
+          "exact": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "first": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          }
+        },
+        "queries": 40
+      },
+      "removed": {
+        "documents": 40,
+        "metrics": {
+          "causal_nll": {
+            "ci95": [
+              -0.016296647787095164,
+              -0.00014126300811767578
+            ],
+            "estimate": -0.006919431686402078
+          },
+          "exact": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "first": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          }
+        },
+        "queries": 40
+      },
+      "source_shift": {
+        "documents": 40,
+        "metrics": {
+          "causal_nll": {
+            "ci95": [
+              -0.00010513663291933373,
+              0.0003232439234852585
+            ],
+            "estimate": 6.511509418483108e-05
+          },
+          "exact": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "first": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          }
+        },
+        "queries": 40
+      },
+      "unrelated": {
+        "documents": 40,
+        "metrics": {
+          "causal_nll": {
+            "ci95": [
+              -0.0005167550966142965,
+              0.00959403611719602
+            ],
+            "estimate": 0.0030096650123595525
+          },
+          "exact": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "first": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          }
+        },
+        "queries": 40
+      }
+    }
+  },
+  "independent_review": "1c97fc8061a335bd722c97b0d10602b951b0f303e30b56c96580a5db87a71b08",
+  "protocol": "s17-single-read-dev-v2",
+  "results": {
+    "diagnostics": {
+      "native": {
+        "changed_companion": 0,
+        "exceeds_initial_guard": 9,
+        "linked": {
+          "addressed": 244,
+          "changed_companion": 0,
+          "losses": 1,
+          "mixed": {
+            "answer_nll": 3.269239338302147,
+            "exact": 244,
+            "first": 264,
+            "stale": 1
+          },
+          "native": {
+            "answer_nll": 3.021955092342989,
+            "exact": 235,
+            "first": 325,
+            "stale": 2
+          },
+          "queries": 512,
+          "use_both": 161,
+          "wins": 10
+        },
+        "maxima": {
+          "answer_mean_bound_residual": 0.0001383239596656205,
+          "first_reconstruction_error": 0.0001825575672125268,
+          "global_excess": 4.053306310158877e-05
+        },
+        "queries": 752,
+        "single": {
+          "latest": {
+            "addressed": 40,
+            "changed_companion": 0,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 0.6421172372996807,
+              "exact": 40,
+              "first": 40,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 4.401174473762512,
+              "exact": 4,
+              "first": 7,
+              "stale": 0
+            },
+            "queries": 40,
+            "use_both": 11,
+            "wins": 36
+          },
+          "original": {
+            "addressed": 40,
+            "changed_companion": 0,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 0.6345859460532666,
+              "exact": 40,
+              "first": 40,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 4.525401214510202,
+              "exact": 4,
+              "first": 9,
+              "stale": 0
+            },
+            "queries": 40,
+            "use_both": 0,
+            "wins": 36
+          },
+          "query_earlier": {
+            "addressed": 40,
+            "changed_companion": 0,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 0.6383569102734328,
+              "exact": 40,
+              "first": 40,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 4.623324068635702,
+              "exact": 4,
+              "first": 9,
+              "stale": 0
+            },
+            "queries": 40,
+            "use_both": 0,
+            "wins": 36
+          },
+          "removed": {
+            "addressed": 0,
+            "changed_companion": 0,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 10.75033621788025,
+              "exact": 0,
+              "first": 0,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 10.606736969947814,
+              "exact": 0,
+              "first": 0,
+              "stale": 0
+            },
+            "queries": 40,
+            "use_both": 40,
+            "wins": 0
+          },
+          "source_shift": {
+            "addressed": 40,
+            "changed_companion": 0,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 0.6883981749415398,
+              "exact": 40,
+              "first": 40,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 5.753756529092788,
+              "exact": 0,
+              "first": 0,
+              "stale": 0
+            },
+            "queries": 40,
+            "use_both": 0,
+            "wins": 40
+          },
+          "unrelated": {
+            "addressed": 40,
+            "changed_companion": 0,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 0.6804362773895264,
+              "exact": 40,
+              "first": 40,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 4.928965851664543,
+              "exact": 2,
+              "first": 3,
+              "stale": 0
+            },
+            "queries": 40,
+            "use_both": 0,
+            "wins": 38
+          }
+        }
+      },
+      "protected": {
+        "changed_companion": 219,
+        "exceeds_initial_guard": 0,
+        "linked": {
+          "addressed": 363,
+          "changed_companion": 164,
+          "losses": 1,
+          "mixed": {
+            "answer_nll": 1.2343835911530443,
+            "exact": 363,
+            "first": 380,
+            "stale": 1
+          },
+          "native": {
+            "answer_nll": 2.4839205124292927,
+            "exact": 210,
+            "first": 321,
+            "stale": 2
+          },
+          "queries": 512,
+          "use_both": 274,
+          "wins": 154
+        },
+        "maxima": {
+          "answer_mean_bound_residual": 5.418436407922389e-05,
+          "first_reconstruction_error": 0.00019242597027557817,
+          "global_excess": 3.816601919948148e-06
+        },
+        "queries": 752,
+        "single": {
+          "latest": {
+            "addressed": 40,
+            "changed_companion": 0,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 0.6421172372996807,
+              "exact": 40,
+              "first": 40,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 4.401174473762512,
+              "exact": 4,
+              "first": 7,
+              "stale": 0
+            },
+            "queries": 40,
+            "use_both": 11,
+            "wins": 36
+          },
+          "original": {
+            "addressed": 40,
+            "changed_companion": 13,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 0.6285540748387575,
+              "exact": 40,
+              "first": 40,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 4.441942282021046,
+              "exact": 4,
+              "first": 11,
+              "stale": 0
+            },
+            "queries": 40,
+            "use_both": 0,
+            "wins": 36
+          },
+          "query_earlier": {
+            "addressed": 40,
+            "changed_companion": 14,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 0.6338567554950714,
+              "exact": 40,
+              "first": 40,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 4.58059004470706,
+              "exact": 4,
+              "first": 9,
+              "stale": 0
+            },
+            "queries": 40,
+            "use_both": 0,
+            "wins": 36
+          },
+          "removed": {
+            "addressed": 0,
+            "changed_companion": 7,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 10.712740063667297,
+              "exact": 0,
+              "first": 0,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 10.599816608428956,
+              "exact": 0,
+              "first": 0,
+              "stale": 0
+            },
+            "queries": 40,
+            "use_both": 40,
+            "wins": 0
+          },
+          "source_shift": {
+            "addressed": 40,
+            "changed_companion": 7,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 0.6884632900357246,
+              "exact": 40,
+              "first": 40,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 5.757916188240051,
+              "exact": 0,
+              "first": 0,
+              "stale": 0
+            },
+            "queries": 40,
+            "use_both": 0,
+            "wins": 40
+          },
+          "unrelated": {
+            "addressed": 40,
+            "changed_companion": 14,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 0.6834459424018859,
+              "exact": 40,
+              "first": 40,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 4.965944540500641,
+              "exact": 1,
+              "first": 2,
+              "stale": 0
+            },
+            "queries": 40,
+            "use_both": 0,
+            "wins": 39
+          }
+        }
+      }
+    },
+    "linked": {
+      "domains": {
+        "chinese": {
+          "documents": 16,
+          "metrics": {
+            "causal_nll": {
+              "cells": {
+                "lexical_copy": {
+                  "ci95": [
+                    3.039466052580559,
+                    3.994501196371179
+                  ],
+                  "estimate": 3.4768363695239546
+                },
+                "lexical_neural": {
+                  "ci95": [
+                    2.7924116077219363,
+                    3.7375012645904153
+                  ],
+                  "estimate": 3.224430977705106
+                },
+                "protected_copy": {
+                  "ci95": [
+                    0.9348035006225319,
+                    1.4138740899506204
+                  ],
+                  "estimate": 1.1463636570012392
+                },
+                "protected_neural": {
+                  "ci95": [
+                    2.2207134129177235,
+                    2.7330244779910546
+                  ],
+                  "estimate": 2.4524733242110828
+                }
+              },
+              "contrasts": {
+                "copy_lexical": {
+                  "ci95": [
+                    0.23440350099378732,
+                    0.2709659635663542
+                  ],
+                  "estimate": 0.25240539181884847
+                },
+                "copy_protected": {
+                  "ci95": [
+                    -1.4484904712056719,
+                    -1.178834660787481
+                  ],
+                  "estimate": -1.3061096672098436
+                },
+                "interaction": {
+                  "ci95": [
+                    -1.7008081126137162,
+                    -1.429276559001401
+                  ],
+                  "estimate": -1.558515059028692
+                },
+                "protected_copy_minus_lexical_neural": {
+                  "ci95": [
+                    -2.6015488017355226,
+                    -1.6944654126023915
+                  ],
+                  "estimate": -2.078067320703867
+                },
+                "route_copy": {
+                  "ci95": [
+                    -2.8533225375001354,
+                    -1.9418020236331122
+                  ],
+                  "estimate": -2.3304727125227154
+                },
+                "route_neural": {
+                  "ci95": [
+                    -1.2042634542315358,
+                    -0.44115072760639185
+                  ],
+                  "estimate": -0.7719576534940233
+                }
+              }
+            },
+            "exact": {
+              "cells": {
+                "lexical_copy": {
+                  "ci95": [
+                    0.453125,
+                    0.5
+                  ],
+                  "estimate": 0.48046875
+                },
+                "lexical_neural": {
+                  "ci95": [
+                    0.4140625,
+                    0.484375
+                  ],
+                  "estimate": 0.453125
+                },
+                "protected_copy": {
+                  "ci95": [
+                    0.69140625,
+                    0.7421875
+                  ],
+                  "estimate": 0.71875
+                },
+                "protected_neural": {
+                  "ci95": [
+                    0.36328125,
+                    0.453125
+                  ],
+                  "estimate": 0.41015625
+                }
+              },
+              "contrasts": {
+                "copy_lexical": {
+                  "ci95": [
+                    0.01171875,
+                    0.046875
+                  ],
+                  "estimate": 0.02734375
+                },
+                "copy_protected": {
+                  "ci95": [
+                    0.27734375,
+                    0.34375
+                  ],
+                  "estimate": 0.30859375
+                },
+                "interaction": {
+                  "ci95": [
+                    0.2578125,
+                    0.31640625
+                  ],
+                  "estimate": 0.28125
+                },
+                "protected_copy_minus_lexical_neural": {
+                  "ci95": [
+                    0.24609375,
+                    0.28515625
+                  ],
+                  "estimate": 0.265625
+                },
+                "route_copy": {
+                  "ci95": [
+                    0.234375,
+                    0.24609375
+                  ],
+                  "estimate": 0.23828125
+                },
+                "route_neural": {
+                  "ci95": [
+                    -0.078125,
+                    -0.01953125
+                  ],
+                  "estimate": -0.04296875
+                }
+              }
+            },
+            "first": {
+              "cells": {
+                "lexical_copy": {
+                  "ci95": [
+                    0.48828125,
+                    0.5390625
+                  ],
+                  "estimate": 0.515625
+                },
+                "lexical_neural": {
+                  "ci95": [
+                    0.6015625,
+                    0.69140625
+                  ],
+                  "estimate": 0.6484375
+                },
+                "protected_copy": {
+                  "ci95": [
+                    0.72265625,
+                    0.7734375
+                  ],
+                  "estimate": 0.75
+                },
+                "protected_neural": {
+                  "ci95": [
+                    0.59375,
+                    0.69140625
+                  ],
+                  "estimate": 0.64453125
+                }
+              },
+              "contrasts": {
+                "copy_lexical": {
+                  "ci95": [
+                    -0.1640625,
+                    -0.1015625
+                  ],
+                  "estimate": -0.1328125
+                },
+                "copy_protected": {
+                  "ci95": [
+                    0.06640625,
+                    0.14453125
+                  ],
+                  "estimate": 0.10546875
+                },
+                "interaction": {
+                  "ci95": [
+                    0.21484375,
+                    0.265625
+                  ],
+                  "estimate": 0.23828125
+                },
+                "protected_copy_minus_lexical_neural": {
+                  "ci95": [
+                    0.06640625,
+                    0.13671875
+                  ],
+                  "estimate": 0.1015625
+                },
+                "route_copy": {
+                  "ci95": [
+                    0.22265625,
+                    0.24609375
+                  ],
+                  "estimate": 0.234375
+                },
+                "route_neural": {
+                  "ci95": [
+                    -0.0234375,
+                    0.015625
+                  ],
+                  "estimate": -0.00390625
+                }
+              }
+            }
+          },
+          "queries": 256
+        },
+        "english": {
+          "documents": 16,
+          "metrics": {
+            "causal_nll": {
+              "cells": {
+                "lexical_copy": {
+                  "ci95": [
+                    2.7966593004005444,
+                    3.372508190278887
+                  ],
+                  "estimate": 3.059344955628187
+                },
+                "lexical_neural": {
+                  "ci95": [
+                    2.5680021519808167,
+                    3.1106848023758773
+                  ],
+                  "estimate": 2.817238528169017
+                },
+                "protected_copy": {
+                  "ci95": [
+                    1.0230641408547232,
+                    1.6742154629590498
+                  ],
+                  "estimate": 1.3233775889624653
+                },
+                "protected_neural": {
+                  "ci95": [
+                    2.251735471527789,
+                    2.8312654362316616
+                  ],
+                  "estimate": 2.5157157077605814
+                }
+              },
+              "contrasts": {
+                "copy_lexical": {
+                  "ci95": [
+                    0.20417147592956855,
+                    0.2779917546310931
+                  ],
+                  "estimate": 0.24210642745917
+                },
+                "copy_protected": {
+                  "ci95": [
+                    -1.2891507129754884,
+                    -1.0872100956339759
+                  ],
+                  "estimate": -1.1923381187981161
+                },
+                "interaction": {
+                  "ci95": [
+                    -1.540659882526224,
+                    -1.3301089052718578
+                  ],
+                  "estimate": -1.4344445462572861
+                },
+                "protected_copy_minus_lexical_neural": {
+                  "ci95": [
+                    -1.6471924501518267,
+                    -1.330449582534315
+                  ],
+                  "estimate": -1.4938609392065518
+                },
+                "route_copy": {
+                  "ci95": [
+                    -1.8870426172102135,
+                    -1.5784622682282339
+                  ],
+                  "estimate": -1.7359673666657218
+                },
+                "route_neural": {
+                  "ci95": [
+                    -0.4033148237328307,
+                    -0.163687002935466
+                  ],
+                  "estimate": -0.3015228204084357
+                }
+              }
+            },
+            "exact": {
+              "cells": {
+                "lexical_copy": {
+                  "ci95": [
+                    0.44140625,
+                    0.49609375
+                  ],
+                  "estimate": 0.47265625
+                },
+                "lexical_neural": {
+                  "ci95": [
+                    0.4453125,
+                    0.484375
+                  ],
+                  "estimate": 0.46484375
+                },
+                "protected_copy": {
+                  "ci95": [
+                    0.6640625,
+                    0.73046875
+                  ],
+                  "estimate": 0.69921875
+                },
+                "protected_neural": {
+                  "ci95": [
+                    0.38671875,
+                    0.43359375
+                  ],
+                  "estimate": 0.41015625
+                }
+              },
+              "contrasts": {
+                "copy_lexical": {
+                  "ci95": [
+                    -0.0078125,
+                    0.01953125
+                  ],
+                  "estimate": 0.0078125
+                },
+                "copy_protected": {
+                  "ci95": [
+                    0.265625,
+                    0.30859375
+                  ],
+                  "estimate": 0.2890625
+                },
+                "interaction": {
+                  "ci95": [
+                    0.26171875,
+                    0.30078125
+                  ],
+                  "estimate": 0.28125
+                },
+                "protected_copy_minus_lexical_neural": {
+                  "ci95": [
+                    0.2109375,
+                    0.25390625
+                  ],
+                  "estimate": 0.234375
+                },
+                "route_copy": {
+                  "ci95": [
+                    0.2109375,
+                    0.2421875
+                  ],
+                  "estimate": 0.2265625
+                },
+                "route_neural": {
+                  "ci95": [
+                    -0.0625,
+                    -0.046875
+                  ],
+                  "estimate": -0.0546875
+                }
+              }
+            },
+            "first": {
+              "cells": {
+                "lexical_copy": {
+                  "ci95": [
+                    0.48046875,
+                    0.55078125
+                  ],
+                  "estimate": 0.515625
+                },
+                "lexical_neural": {
+                  "ci95": [
+                    0.5859375,
+                    0.65625
+                  ],
+                  "estimate": 0.62109375
+                },
+                "protected_copy": {
+                  "ci95": [
+                    0.6953125,
+                    0.7734375
+                  ],
+                  "estimate": 0.734375
+                },
+                "protected_neural": {
+                  "ci95": [
+                    0.5625,
+                    0.65234375
+                  ],
+                  "estimate": 0.609375
+                }
+              },
+              "contrasts": {
+                "copy_lexical": {
+                  "ci95": [
+                    -0.14453125,
+                    -0.07412109375000142
+                  ],
+                  "estimate": -0.10546875
+                },
+                "copy_protected": {
+                  "ci95": [
+                    0.07421875,
+                    0.171875
+                  ],
+                  "estimate": 0.125
+                },
+                "interaction": {
+                  "ci95": [
+                    0.19921875,
+                    0.265625
+                  ],
+                  "estimate": 0.23046875
+                },
+                "protected_copy_minus_lexical_neural": {
+                  "ci95": [
+                    0.0703125,
+                    0.1484375
+                  ],
+                  "estimate": 0.11328125
+                },
+                "route_copy": {
+                  "ci95": [
+                    0.203125,
+                    0.23828125
+                  ],
+                  "estimate": 0.21875
+                },
+                "route_neural": {
+                  "ci95": [
+                    -0.03125,
+                    0.0078125
+                  ],
+                  "estimate": -0.01171875
+                }
+              }
+            }
+          },
+          "queries": 256
+        }
+      },
+      "first_query": {
+        "documents": 32,
+        "metrics": {
+          "causal_nll": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  2.7473625868261062,
+                  3.8638137032427116
+                ],
+                "estimate": 3.2620484105697494
+              },
+              "lexical_neural": {
+                "ci95": [
+                  2.4774289848743587,
+                  3.5638158379321463
+                ],
+                "estimate": 2.9779512259533734
+              },
+              "protected_copy": {
+                "ci95": [
+                  0.8480305200412137,
+                  1.7293743470390637
+                ],
+                "estimate": 1.1667166005789749
+              },
+              "protected_neural": {
+                "ci95": [
+                  2.0884374381162107,
+                  3.147613639698945
+                ],
+                "estimate": 2.5732599063132837
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  0.23640355743798783,
+                  0.3227960442321609
+                ],
+                "estimate": 0.284097184616376
+              },
+              "copy_protected": {
+                "ci95": [
+                  -1.6887988494336008,
+                  -1.134501647942913
+                ],
+                "estimate": -1.4065433057343089
+              },
+              "interaction": {
+                "ci95": [
+                  -1.9698947784219418,
+                  -1.4217828495488054
+                ],
+                "estimate": -1.6906404903506849
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  -2.1534663853435982,
+                  -1.4661400157390243
+                ],
+                "estimate": -1.8112346253743985
+              },
+              "route_copy": {
+                "ci95": [
+                  -2.4364144100667966,
+                  -1.7463871085646412
+                ],
+                "estimate": -2.0953318099907747
+              },
+              "route_neural": {
+                "ci95": [
+                  -0.770992463774106,
+                  -0.029398967956583363
+                ],
+                "estimate": -0.40469131964008964
+              }
+            }
+          },
+          "exact": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  0.40625,
+                  0.5
+                ],
+                "estimate": 0.46875
+              },
+              "lexical_neural": {
+                "ci95": [
+                  0.40625,
+                  0.5
+                ],
+                "estimate": 0.46875
+              },
+              "protected_copy": {
+                "ci95": [
+                  0.65625,
+                  0.75
+                ],
+                "estimate": 0.71875
+              },
+              "protected_neural": {
+                "ci95": [
+                  0.3125,
+                  0.46875
+                ],
+                "estimate": 0.40625
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "copy_protected": {
+                "ci95": [
+                  0.25,
+                  0.375
+                ],
+                "estimate": 0.3125
+              },
+              "interaction": {
+                "ci95": [
+                  0.25,
+                  0.375
+                ],
+                "estimate": 0.3125
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  0.25,
+                  0.25
+                ],
+                "estimate": 0.25
+              },
+              "route_copy": {
+                "ci95": [
+                  0.25,
+                  0.25
+                ],
+                "estimate": 0.25
+              },
+              "route_neural": {
+                "ci95": [
+                  -0.125,
+                  0.0
+                ],
+                "estimate": -0.0625
+              }
+            }
+          },
+          "first": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  0.4375,
+                  0.5625
+                ],
+                "estimate": 0.5
+              },
+              "lexical_neural": {
+                "ci95": [
+                  0.46875,
+                  0.65625
+                ],
+                "estimate": 0.5625
+              },
+              "protected_copy": {
+                "ci95": [
+                  0.6875,
+                  0.8125
+                ],
+                "estimate": 0.75
+              },
+              "protected_neural": {
+                "ci95": [
+                  0.5,
+                  0.71875
+                ],
+                "estimate": 0.59375
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  -0.15625,
+                  0.0
+                ],
+                "estimate": -0.0625
+              },
+              "copy_protected": {
+                "ci95": [
+                  0.0625,
+                  0.25
+                ],
+                "estimate": 0.15625
+              },
+              "interaction": {
+                "ci95": [
+                  0.15625,
+                  0.25
+                ],
+                "estimate": 0.21875
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  0.09375,
+                  0.25
+                ],
+                "estimate": 0.1875
+              },
+              "route_copy": {
+                "ci95": [
+                  0.25,
+                  0.25
+                ],
+                "estimate": 0.25
+              },
+              "route_neural": {
+                "ci95": [
+                  0.0,
+                  0.09375
+                ],
+                "estimate": 0.03125
+              }
+            }
+          }
+        },
+        "queries": 32
+      },
+      "overall": {
+        "documents": 32,
+        "metrics": {
+          "causal_nll": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  3.004673685092826,
+                  3.5678816474195374
+                ],
+                "estimate": 3.269239338302147
+              },
+              "lexical_neural": {
+                "ci95": [
+                  2.762924754402206,
+                  3.3140851037882633
+                ],
+                "estimate": 3.021955092342989
+              },
+              "protected_copy": {
+                "ci95": [
+                  1.0440802633994637,
+                  1.4535233744053564
+                ],
+                "estimate": 1.2343835911530443
+              },
+              "protected_neural": {
+                "ci95": [
+                  2.2996033496506607,
+                  2.6945539826025087
+                ],
+                "estimate": 2.4839205124292927
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  0.22640432587385734,
+                  0.26740735899351786
+                ],
+                "estimate": 0.247284245959158
+              },
+              "copy_protected": {
+                "ci95": [
+                  -1.3394398698444174,
+                  -1.1677145054053586
+                ],
+                "estimate": -1.2495369212762484
+              },
+              "interaction": {
+                "ci95": [
+                  -1.5887685629723989,
+                  -1.4137535800058165
+                ],
+                "estimate": -1.4968211672354064
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  -2.0552176445137524,
+                  -1.5697612291193395
+                ],
+                "estimate": -1.7875715011899447
+              },
+              "route_copy": {
+                "ci95": [
+                  -2.3067018201880005,
+                  -1.816057989951782
+                ],
+                "estimate": -2.034855747149103
+              },
+              "route_neural": {
+                "ci95": [
+                  -0.7581761253816789,
+                  -0.353157833488853
+                ],
+                "estimate": -0.5380345799136963
+              }
+            }
+          },
+          "exact": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  0.45703125,
+                  0.494140625
+                ],
+                "estimate": 0.4765625
+              },
+              "lexical_neural": {
+                "ci95": [
+                  0.435546875,
+                  0.478515625
+                ],
+                "estimate": 0.458984375
+              },
+              "protected_copy": {
+                "ci95": [
+                  0.6875,
+                  0.728515625
+                ],
+                "estimate": 0.708984375
+              },
+              "protected_neural": {
+                "ci95": [
+                  0.384765625,
+                  0.43359375
+                ],
+                "estimate": 0.41015625
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  0.005859375,
+                  0.029296875
+                ],
+                "estimate": 0.017578125
+              },
+              "copy_protected": {
+                "ci95": [
+                  0.279296875,
+                  0.3203125
+                ],
+                "estimate": 0.298828125
+              },
+              "interaction": {
+                "ci95": [
+                  0.265625,
+                  0.30078125
+                ],
+                "estimate": 0.28125
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  0.236328125,
+                  0.265625
+                ],
+                "estimate": 0.25
+              },
+              "route_copy": {
+                "ci95": [
+                  0.22265625,
+                  0.2421875
+                ],
+                "estimate": 0.232421875
+              },
+              "route_neural": {
+                "ci95": [
+                  -0.06640625,
+                  -0.037109375
+                ],
+                "estimate": -0.048828125
+              }
+            }
+          },
+          "first": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  0.4921875,
+                  0.537109375
+                ],
+                "estimate": 0.515625
+              },
+              "lexical_neural": {
+                "ci95": [
+                  0.603515625,
+                  0.662109375
+                ],
+                "estimate": 0.634765625
+              },
+              "protected_copy": {
+                "ci95": [
+                  0.71875,
+                  0.763671875
+                ],
+                "estimate": 0.7421875
+              },
+              "protected_neural": {
+                "ci95": [
+                  0.591796875,
+                  0.658203125
+                ],
+                "estimate": 0.626953125
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  -0.14453125,
+                  -0.095703125
+                ],
+                "estimate": -0.119140625
+              },
+              "copy_protected": {
+                "ci95": [
+                  0.083984375,
+                  0.146484375
+                ],
+                "estimate": 0.115234375
+              },
+              "interaction": {
+                "ci95": [
+                  0.212890625,
+                  0.255859375
+                ],
+                "estimate": 0.234375
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  0.080078125,
+                  0.1328125
+                ],
+                "estimate": 0.107421875
+              },
+              "route_copy": {
+                "ci95": [
+                  0.216796875,
+                  0.23828125
+                ],
+                "estimate": 0.2265625
+              },
+              "route_neural": {
+                "ci95": [
+                  -0.0234375,
+                  0.005859375
+                ],
+                "estimate": -0.0078125
+              }
+            }
+          }
+        },
+        "queries": 512
+      },
+      "tasks": {
+        "math": {
+          "documents": 8,
+          "metrics": {
+            "causal_nll": {
+              "cells": {
+                "lexical_copy": {
+                  "ci95": [
+                    2.566871035053236,
+                    2.680473337006881
+                  ],
+                  "estimate": 2.618883103582823
+                },
+                "lexical_neural": {
+                  "ci95": [
+                    2.0326993712934396,
+                    2.1282596850133206
+                  ],
+                  "estimate": 2.0799148072434295
+                },
+                "protected_copy": {
+                  "ci95": [
+                    2.5649370258181747,
+                    2.678727743651841
+                  ],
+                  "estimate": 2.617336151151884
+                },
+                "protected_neural": {
+                  "ci95": [
+                    2.031705534711797,
+                    2.1266834301418727
+                  ],
+                  "estimate": 2.0783667590139236
+                }
+              },
+              "contrasts": {
+                "copy_lexical": {
+                  "ci95": [
+                    0.5041863944163292,
+                    0.5675007451292557
+                  ],
+                  "estimate": 0.5389682963393936
+                },
+                "copy_protected": {
+                  "ci95": [
+                    0.5041874949689027,
+                    0.5675007451292557
+                  ],
+                  "estimate": 0.5389693921379601
+                },
+                "interaction": {
+                  "ci95": [
+                    0.0,
+                    3.280310795439334e-06
+                  ],
+                  "estimate": 1.0957985665527303e-06
+                },
+                "protected_copy_minus_lexical_neural": {
+                  "ci95": [
+                    0.5010848297127359,
+                    0.5675007259023599
+                  ],
+                  "estimate": 0.5374213439084543
+                },
+                "route_copy": {
+                  "ci95": [
+                    -0.004630855445204141,
+                    0.0
+                  ],
+                  "estimate": -0.0015469524309392746
+                },
+                "route_neural": {
+                  "ci95": [
+                    -0.00463413575599958,
+                    0.0
+                  ],
+                  "estimate": -0.0015480482295058273
+                }
+              }
+            },
+            "exact": {
+              "cells": {
+                "lexical_copy": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lexical_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "protected_copy": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "protected_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                }
+              },
+              "contrasts": {
+                "copy_lexical": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "copy_protected": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "interaction": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "protected_copy_minus_lexical_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "route_copy": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "route_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                }
+              }
+            },
+            "first": {
+              "cells": {
+                "lexical_copy": {
+                  "ci95": [
+                    0.09375,
+                    0.171875
+                  ],
+                  "estimate": 0.1328125
+                },
+                "lexical_neural": {
+                  "ci95": [
+                    0.5390625,
+                    0.703125
+                  ],
+                  "estimate": 0.6171875
+                },
+                "protected_copy": {
+                  "ci95": [
+                    0.09375,
+                    0.171875
+                  ],
+                  "estimate": 0.1328125
+                },
+                "protected_neural": {
+                  "ci95": [
+                    0.5390625,
+                    0.703125
+                  ],
+                  "estimate": 0.6171875
+                }
+              },
+              "contrasts": {
+                "copy_lexical": {
+                  "ci95": [
+                    -0.578125,
+                    -0.3984375
+                  ],
+                  "estimate": -0.484375
+                },
+                "copy_protected": {
+                  "ci95": [
+                    -0.578125,
+                    -0.3984375
+                  ],
+                  "estimate": -0.484375
+                },
+                "interaction": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "protected_copy_minus_lexical_neural": {
+                  "ci95": [
+                    -0.578125,
+                    -0.3984375
+                  ],
+                  "estimate": -0.484375
+                },
+                "route_copy": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "route_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                }
+              }
+            }
+          },
+          "queries": 128
+        },
+        "related": {
+          "documents": 8,
+          "metrics": {
+            "causal_nll": {
+              "cells": {
+                "lexical_copy": {
+                  "ci95": [
+                    8.625955767929554,
+                    10.340021897479891
+                  ],
+                  "estimate": 9.399878930300474
+                },
+                "lexical_neural": {
+                  "ci95": [
+                    8.05817823857069,
+                    9.70760028064251
+                  ],
+                  "estimate": 8.796429969370365
+                },
+                "protected_copy": {
+                  "ci95": [
+                    0.961079933680594,
+                    1.6256038383580744
+                  ],
+                  "estimate": 1.2912666369229555
+                },
+                "protected_neural": {
+                  "ci95": [
+                    5.751944356411696,
+                    6.088947460055351
+                  ],
+                  "estimate": 5.9239733293652534
+                }
+              },
+              "contrasts": {
+                "copy_lexical": {
+                  "ci95": [
+                    0.5627900920808315,
+                    0.6413971222937107
+                  ],
+                  "estimate": 0.603448960930109
+                },
+                "copy_protected": {
+                  "ci95": [
+                    -4.906846769619733,
+                    -4.365407413803041
+                  ],
+                  "estimate": -4.632706692442298
+                },
+                "interaction": {
+                  "ci95": [
+                    -5.529364872723818,
+                    -4.964658888988197
+                  ],
+                  "estimate": -5.236155653372407
+                },
+                "protected_copy_minus_lexical_neural": {
+                  "ci95": [
+                    -8.550622410117649,
+                    -6.671178229094949
+                  ],
+                  "estimate": -7.50516333244741
+                },
+                "route_copy": {
+                  "ci95": [
+                    -9.180218111258,
+                    -7.262801164761186
+                  ],
+                  "estimate": -8.108612293377519
+                },
+                "route_neural": {
+                  "ci95": [
+                    -3.67264093440026,
+                    -2.2137653529644012
+                  ],
+                  "estimate": -2.8724566400051117
+                }
+              }
+            },
+            "exact": {
+              "cells": {
+                "lexical_copy": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lexical_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "protected_copy": {
+                  "ci95": [
+                    0.890625,
+                    0.96875
+                  ],
+                  "estimate": 0.9296875
+                },
+                "protected_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                }
+              },
+              "contrasts": {
+                "copy_lexical": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "copy_protected": {
+                  "ci95": [
+                    0.890625,
+                    0.96875
+                  ],
+                  "estimate": 0.9296875
+                },
+                "interaction": {
+                  "ci95": [
+                    0.890625,
+                    0.96875
+                  ],
+                  "estimate": 0.9296875
+                },
+                "protected_copy_minus_lexical_neural": {
+                  "ci95": [
+                    0.890625,
+                    0.96875
+                  ],
+                  "estimate": 0.9296875
+                },
+                "route_copy": {
+                  "ci95": [
+                    0.890625,
+                    0.96875
+                  ],
+                  "estimate": 0.9296875
+                },
+                "route_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                }
+              }
+            },
+            "first": {
+              "cells": {
+                "lexical_copy": {
+                  "ci95": [
+                    0.0078125,
+                    0.046875
+                  ],
+                  "estimate": 0.0234375
+                },
+                "lexical_neural": {
+                  "ci95": [
+                    0.015625,
+                    0.046875
+                  ],
+                  "estimate": 0.03125
+                },
+                "protected_copy": {
+                  "ci95": [
+                    0.890625,
+                    0.96875
+                  ],
+                  "estimate": 0.9296875
+                },
+                "protected_neural": {
+                  "ci95": [
+                    0.0546875,
+                    0.125
+                  ],
+                  "estimate": 0.0859375
+                }
+              },
+              "contrasts": {
+                "copy_lexical": {
+                  "ci95": [
+                    -0.03125,
+                    0.015625
+                  ],
+                  "estimate": -0.0078125
+                },
+                "copy_protected": {
+                  "ci95": [
+                    0.7734375,
+                    0.90625
+                  ],
+                  "estimate": 0.84375
+                },
+                "interaction": {
+                  "ci95": [
+                    0.78125,
+                    0.921875
+                  ],
+                  "estimate": 0.8515625
+                },
+                "protected_copy_minus_lexical_neural": {
+                  "ci95": [
+                    0.859375,
+                    0.9375
+                  ],
+                  "estimate": 0.8984375
+                },
+                "route_copy": {
+                  "ci95": [
+                    0.8671875,
+                    0.953125
+                  ],
+                  "estimate": 0.90625
+                },
+                "route_neural": {
+                  "ci95": [
+                    0.0234375,
+                    0.0859375
+                  ],
+                  "estimate": 0.0546875
+                }
+              }
+            }
+          },
+          "queries": 128
+        },
+        "span": {
+          "documents": 8,
+          "metrics": {
+            "causal_nll": {
+              "cells": {
+                "lexical_copy": {
+                  "ci95": [
+                    0.05539036825939547,
+                    0.7565999293001369
+                  ],
+                  "estimate": 0.3393884824909037
+                },
+                "lexical_neural": {
+                  "ci95": [
+                    0.13505465956404805,
+                    0.7599981759558432
+                  ],
+                  "estimate": 0.40305048099253327
+                },
+                "protected_copy": {
+                  "ci95": [
+                    0.1843254214618355,
+                    0.8958454126841389
+                  ],
+                  "estimate": 0.4803091245703399
+                },
+                "protected_neural": {
+                  "ci95": [
+                    0.7876508992922027,
+                    1.6069606155506335
+                  ],
+                  "estimate": 1.1517559650237672
+                }
+              },
+              "contrasts": {
+                "copy_lexical": {
+                  "ci95": [
+                    -0.1206081510608783,
+                    -0.014346035197377205
+                  ],
+                  "estimate": -0.06366199850162957
+                },
+                "copy_protected": {
+                  "ci95": [
+                    -0.8952812789502786,
+                    -0.5121983443241334
+                  ],
+                  "estimate": -0.6714468404534273
+                },
+                "interaction": {
+                  "ci95": [
+                    -0.8256616869621212,
+                    -0.44351911591365933
+                  ],
+                  "estimate": -0.6077848419517977
+                },
+                "protected_copy_minus_lexical_neural": {
+                  "ci95": [
+                    0.00442269210179802,
+                    0.14132636110298336
+                  ],
+                  "estimate": 0.07725864357780665
+                },
+                "route_copy": {
+                  "ci95": [
+                    0.11262204608647153,
+                    0.1746783311391482
+                  ],
+                  "estimate": 0.14092064207943622
+                },
+                "route_neural": {
+                  "ci95": [
+                    0.5594682876420848,
+                    0.9984146651695482
+                  ],
+                  "estimate": 0.7487054840312339
+                }
+              }
+            },
+            "exact": {
+              "cells": {
+                "lexical_copy": {
+                  "ci95": [
+                    0.921875,
+                    1.0
+                  ],
+                  "estimate": 0.96875
+                },
+                "lexical_neural": {
+                  "ci95": [
+                    0.9140625,
+                    0.984375
+                  ],
+                  "estimate": 0.953125
+                },
+                "protected_copy": {
+                  "ci95": [
+                    0.921875,
+                    1.0
+                  ],
+                  "estimate": 0.96875
+                },
+                "protected_neural": {
+                  "ci95": [
+                    0.6953125,
+                    0.8203125
+                  ],
+                  "estimate": 0.7578125
+                }
+              },
+              "contrasts": {
+                "copy_lexical": {
+                  "ci95": [
+                    0.0,
+                    0.0390625
+                  ],
+                  "estimate": 0.015625
+                },
+                "copy_protected": {
+                  "ci95": [
+                    0.15625,
+                    0.2734375
+                  ],
+                  "estimate": 0.2109375
+                },
+                "interaction": {
+                  "ci95": [
+                    0.1484375,
+                    0.265625
+                  ],
+                  "estimate": 0.1953125
+                },
+                "protected_copy_minus_lexical_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0390625
+                  ],
+                  "estimate": 0.015625
+                },
+                "route_copy": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "route_neural": {
+                  "ci95": [
+                    -0.265625,
+                    -0.1484375
+                  ],
+                  "estimate": -0.1953125
+                }
+              }
+            },
+            "first": {
+              "cells": {
+                "lexical_copy": {
+                  "ci95": [
+                    0.921875,
+                    1.0
+                  ],
+                  "estimate": 0.96875
+                },
+                "lexical_neural": {
+                  "ci95": [
+                    0.921875,
+                    0.9921875
+                  ],
+                  "estimate": 0.9609375
+                },
+                "protected_copy": {
+                  "ci95": [
+                    0.921875,
+                    1.0
+                  ],
+                  "estimate": 0.96875
+                },
+                "protected_neural": {
+                  "ci95": [
+                    0.8046875,
+                    0.9375
+                  ],
+                  "estimate": 0.875
+                }
+              },
+              "contrasts": {
+                "copy_lexical": {
+                  "ci95": [
+                    0.0,
+                    0.0234375
+                  ],
+                  "estimate": 0.0078125
+                },
+                "copy_protected": {
+                  "ci95": [
+                    0.046875,
+                    0.140625
+                  ],
+                  "estimate": 0.09375
+                },
+                "interaction": {
+                  "ci95": [
+                    0.0390625,
+                    0.1328125
+                  ],
+                  "estimate": 0.0859375
+                },
+                "protected_copy_minus_lexical_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0234375
+                  ],
+                  "estimate": 0.0078125
+                },
+                "route_copy": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "route_neural": {
+                  "ci95": [
+                    -0.1328125,
+                    -0.0390625
+                  ],
+                  "estimate": -0.0859375
+                }
+              }
+            }
+          },
+          "queries": 128
+        },
+        "update": {
+          "documents": 8,
+          "metrics": {
+            "causal_nll": {
+              "cells": {
+                "lexical_copy": {
+                  "ci95": [
+                    0.11924292957701255,
+                    1.3579252015042584
+                  ],
+                  "estimate": 0.656565712808515
+                },
+                "lexical_neural": {
+                  "ci95": [
+                    0.17442894884152338,
+                    1.4229821703629568
+                  ],
+                  "estimate": 0.7182689126057085
+                },
+                "protected_copy": {
+                  "ci95": [
+                    0.1257363824552158,
+                    1.389063392159731
+                  ],
+                  "estimate": 0.6809753336856375
+                },
+                "protected_neural": {
+                  "ci95": [
+                    0.17812482232693583,
+                    1.4586341943177081
+                  ],
+                  "estimate": 0.7427732347568963
+                }
+              },
+              "contrasts": {
+                "copy_lexical": {
+                  "ci95": [
+                    -0.09347804071148857,
+                    -0.028226329188328236
+                  ],
+                  "estimate": -0.06170319979719352
+                },
+                "copy_protected": {
+                  "ci95": [
+                    -0.09311965122469701,
+                    -0.033899215573910624
+                  ],
+                  "estimate": -0.06179790107125882
+                },
+                "interaction": {
+                  "ci95": [
+                    -0.008676842000568286,
+                    0.008392738178372383
+                  ],
+                  "estimate": -9.470127406530082e-05
+                },
+                "protected_copy_minus_lexical_neural": {
+                  "ci95": [
+                    -0.08770916124922223,
+                    0.023159734809450907
+                  ],
+                  "estimate": -0.03729357892007101
+                },
+                "route_copy": {
+                  "ci95": [
+                    0.0,
+                    0.05374850399675779
+                  ],
+                  "estimate": 0.024409620877122506
+                },
+                "route_neural": {
+                  "ci95": [
+                    0.0,
+                    0.062425345997326076
+                  ],
+                  "estimate": 0.024504322151187807
+                }
+              }
+            },
+            "exact": {
+              "cells": {
+                "lexical_copy": {
+                  "ci95": [
+                    0.8671875,
+                    0.9921875
+                  ],
+                  "estimate": 0.9375
+                },
+                "lexical_neural": {
+                  "ci95": [
+                    0.796875,
+                    0.953125
+                  ],
+                  "estimate": 0.8828125
+                },
+                "protected_copy": {
+                  "ci95": [
+                    0.8671875,
+                    0.9921875
+                  ],
+                  "estimate": 0.9375
+                },
+                "protected_neural": {
+                  "ci95": [
+                    0.796875,
+                    0.953125
+                  ],
+                  "estimate": 0.8828125
+                }
+              },
+              "contrasts": {
+                "copy_lexical": {
+                  "ci95": [
+                    0.015625,
+                    0.09375
+                  ],
+                  "estimate": 0.0546875
+                },
+                "copy_protected": {
+                  "ci95": [
+                    0.015625,
+                    0.09375
+                  ],
+                  "estimate": 0.0546875
+                },
+                "interaction": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "protected_copy_minus_lexical_neural": {
+                  "ci95": [
+                    0.015625,
+                    0.09375
+                  ],
+                  "estimate": 0.0546875
+                },
+                "route_copy": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "route_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                }
+              }
+            },
+            "first": {
+              "cells": {
+                "lexical_copy": {
+                  "ci95": [
+                    0.8671875,
+                    0.9921875
+                  ],
+                  "estimate": 0.9375
+                },
+                "lexical_neural": {
+                  "ci95": [
+                    0.84375,
+                    0.9921875
+                  ],
+                  "estimate": 0.9296875
+                },
+                "protected_copy": {
+                  "ci95": [
+                    0.8671875,
+                    0.9921875
+                  ],
+                  "estimate": 0.9375
+                },
+                "protected_neural": {
+                  "ci95": [
+                    0.84375,
+                    0.9921875
+                  ],
+                  "estimate": 0.9296875
+                }
+              },
+              "contrasts": {
+                "copy_lexical": {
+                  "ci95": [
+                    -0.015625,
+                    0.0390625
+                  ],
+                  "estimate": 0.0078125
+                },
+                "copy_protected": {
+                  "ci95": [
+                    -0.015625,
+                    0.0390625
+                  ],
+                  "estimate": 0.0078125
+                },
+                "interaction": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "protected_copy_minus_lexical_neural": {
+                  "ci95": [
+                    -0.015625,
+                    0.0390625
+                  ],
+                  "estimate": 0.0078125
+                },
+                "route_copy": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "route_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                }
+              }
+            }
+          },
+          "queries": 128
+        }
+      }
+    },
+    "single": {
+      "latest": {
+        "documents": 40,
+        "metrics": {
+          "causal_nll": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  0.6019172231666744,
+                  0.6743960230052471
+                ],
+                "estimate": 0.6421172372996807
+              },
+              "lexical_neural": {
+                "ci95": [
+                  3.944279234707355,
+                  4.812157321572304
+                ],
+                "estimate": 4.401174473762512
+              },
+              "protected_copy": {
+                "ci95": [
+                  0.6019172231666744,
+                  0.6743960230052471
+                ],
+                "estimate": 0.6421172372996807
+              },
+              "protected_neural": {
+                "ci95": [
+                  3.944279234707355,
+                  4.812157321572304
+                ],
+                "estimate": 4.401174473762512
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  -4.142546227127314,
+                  -3.336892940346152
+                ],
+                "estimate": -3.7590572364628314
+              },
+              "copy_protected": {
+                "ci95": [
+                  -4.142546227127314,
+                  -3.336892940346152
+                ],
+                "estimate": -3.7590572364628314
+              },
+              "interaction": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 1.1102230246251565e-16
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  -4.142546227127314,
+                  -3.336892940346152
+                ],
+                "estimate": -3.7590572364628314
+              },
+              "route_copy": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "route_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          },
+          "exact": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "lexical_neural": {
+                "ci95": [
+                  0.025,
+                  0.2
+                ],
+                "estimate": 0.1
+              },
+              "protected_copy": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "protected_neural": {
+                "ci95": [
+                  0.025,
+                  0.2
+                ],
+                "estimate": 0.1
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  0.8,
+                  0.975
+                ],
+                "estimate": 0.9
+              },
+              "copy_protected": {
+                "ci95": [
+                  0.8,
+                  0.975
+                ],
+                "estimate": 0.9
+              },
+              "interaction": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  0.8,
+                  0.975
+                ],
+                "estimate": 0.9
+              },
+              "route_copy": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "route_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          },
+          "first": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "lexical_neural": {
+                "ci95": [
+                  0.075,
+                  0.3
+                ],
+                "estimate": 0.175
+              },
+              "protected_copy": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "protected_neural": {
+                "ci95": [
+                  0.075,
+                  0.3
+                ],
+                "estimate": 0.175
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  0.7,
+                  0.925
+                ],
+                "estimate": 0.825
+              },
+              "copy_protected": {
+                "ci95": [
+                  0.7,
+                  0.925
+                ],
+                "estimate": 0.825
+              },
+              "interaction": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  0.7,
+                  0.925
+                ],
+                "estimate": 0.825
+              },
+              "route_copy": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "route_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          }
+        },
+        "queries": 40
+      },
+      "net": {
+        "documents": 40,
+        "metrics": {
+          "net_exact": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "lexical_neural": {
+                "ci95": [
+                  0.025,
+                  0.2
+                ],
+                "estimate": 0.1
+              },
+              "protected_copy": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "protected_neural": {
+                "ci95": [
+                  0.025,
+                  0.2
+                ],
+                "estimate": 0.1
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  0.8,
+                  0.975
+                ],
+                "estimate": 0.9
+              },
+              "copy_protected": {
+                "ci95": [
+                  0.8,
+                  0.975
+                ],
+                "estimate": 0.9
+              },
+              "interaction": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  0.8,
+                  0.975
+                ],
+                "estimate": 0.9
+              },
+              "route_copy": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "route_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          }
+        },
+        "queries": 40
+      },
+      "net_by_language": {
+        "chinese": {
+          "documents": 20,
+          "metrics": {
+            "net_exact": {
+              "cells": {
+                "lexical_copy": {
+                  "ci95": [
+                    1.0,
+                    1.0
+                  ],
+                  "estimate": 1.0
+                },
+                "lexical_neural": {
+                  "ci95": [
+                    0.0,
+                    0.3
+                  ],
+                  "estimate": 0.15
+                },
+                "protected_copy": {
+                  "ci95": [
+                    1.0,
+                    1.0
+                  ],
+                  "estimate": 1.0
+                },
+                "protected_neural": {
+                  "ci95": [
+                    0.0,
+                    0.3
+                  ],
+                  "estimate": 0.15
+                }
+              },
+              "contrasts": {
+                "copy_lexical": {
+                  "ci95": [
+                    0.7,
+                    1.0
+                  ],
+                  "estimate": 0.85
+                },
+                "copy_protected": {
+                  "ci95": [
+                    0.7,
+                    1.0
+                  ],
+                  "estimate": 0.85
+                },
+                "interaction": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "protected_copy_minus_lexical_neural": {
+                  "ci95": [
+                    0.7,
+                    1.0
+                  ],
+                  "estimate": 0.85
+                },
+                "route_copy": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "route_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                }
+              }
+            }
+          },
+          "queries": 20
+        },
+        "english": {
+          "documents": 20,
+          "metrics": {
+            "net_exact": {
+              "cells": {
+                "lexical_copy": {
+                  "ci95": [
+                    1.0,
+                    1.0
+                  ],
+                  "estimate": 1.0
+                },
+                "lexical_neural": {
+                  "ci95": [
+                    0.0,
+                    0.15
+                  ],
+                  "estimate": 0.05
+                },
+                "protected_copy": {
+                  "ci95": [
+                    1.0,
+                    1.0
+                  ],
+                  "estimate": 1.0
+                },
+                "protected_neural": {
+                  "ci95": [
+                    0.0,
+                    0.15
+                  ],
+                  "estimate": 0.05
+                }
+              },
+              "contrasts": {
+                "copy_lexical": {
+                  "ci95": [
+                    0.85,
+                    1.0
+                  ],
+                  "estimate": 0.95
+                },
+                "copy_protected": {
+                  "ci95": [
+                    0.85,
+                    1.0
+                  ],
+                  "estimate": 0.95
+                },
+                "interaction": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "protected_copy_minus_lexical_neural": {
+                  "ci95": [
+                    0.85,
+                    1.0
+                  ],
+                  "estimate": 0.95
+                },
+                "route_copy": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "route_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                }
+              }
+            }
+          },
+          "queries": 20
+        }
+      },
+      "original": {
+        "documents": 40,
+        "metrics": {
+          "causal_nll": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  0.5897018674947322,
+                  0.671070573469624
+                ],
+                "estimate": 0.6345859460532666
+              },
+              "lexical_neural": {
+                "ci95": [
+                  4.016456347573548,
+                  4.986286471486092
+                ],
+                "estimate": 4.525401214510202
+              },
+              "protected_copy": {
+                "ci95": [
+                  0.5824162906873971,
+                  0.6679458723962307
+                ],
+                "estimate": 0.6285540748387575
+              },
+              "protected_neural": {
+                "ci95": [
+                  3.905945098437369,
+                  4.928922074139118
+                ],
+                "estimate": 4.441942282021046
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  -4.320989058343693,
+                  -3.4221955215837805
+                ],
+                "estimate": -3.8908152684569357
+              },
+              "copy_protected": {
+                "ci95": [
+                  -4.2667487555835395,
+                  -3.3200829275883734
+                ],
+                "estimate": -3.813388207182288
+              },
+              "interaction": {
+                "ci95": [
+                  -0.026591802053153937,
+                  0.18764629555866064
+                ],
+                "estimate": 0.07742706127464749
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  -4.323165858099237,
+                  -3.430974463289603
+                ],
+                "estimate": -3.8968471396714444
+              },
+              "route_copy": {
+                "ci95": [
+                  -0.014471933646127538,
+                  0.00014536511152987008
+                ],
+                "estimate": -0.006031871214509099
+              },
+              "route_neural": {
+                "ci95": [
+                  -0.1980588287115104,
+                  0.02456369090825341
+                ],
+                "estimate": -0.08345893248915637
+              }
+            }
+          },
+          "exact": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "lexical_neural": {
+                "ci95": [
+                  0.025,
+                  0.2
+                ],
+                "estimate": 0.1
+              },
+              "protected_copy": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "protected_neural": {
+                "ci95": [
+                  0.025,
+                  0.2
+                ],
+                "estimate": 0.1
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  0.8,
+                  0.975
+                ],
+                "estimate": 0.9
+              },
+              "copy_protected": {
+                "ci95": [
+                  0.8,
+                  0.975
+                ],
+                "estimate": 0.9
+              },
+              "interaction": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  0.8,
+                  0.975
+                ],
+                "estimate": 0.9
+              },
+              "route_copy": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "route_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          },
+          "first": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "lexical_neural": {
+                "ci95": [
+                  0.1,
+                  0.35
+                ],
+                "estimate": 0.225
+              },
+              "protected_copy": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "protected_neural": {
+                "ci95": [
+                  0.15,
+                  0.425
+                ],
+                "estimate": 0.275
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  0.65,
+                  0.9
+                ],
+                "estimate": 0.775
+              },
+              "copy_protected": {
+                "ci95": [
+                  0.575,
+                  0.85
+                ],
+                "estimate": 0.725
+              },
+              "interaction": {
+                "ci95": [
+                  -0.125,
+                  0.0
+                ],
+                "estimate": -0.050000000000000044
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  0.65,
+                  0.9
+                ],
+                "estimate": 0.775
+              },
+              "route_copy": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "route_neural": {
+                "ci95": [
+                  0.0,
+                  0.125
+                ],
+                "estimate": 0.05000000000000002
+              }
+            }
+          }
+        },
+        "queries": 40
+      },
+      "query_earlier": {
+        "documents": 40,
+        "metrics": {
+          "causal_nll": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  0.5946250116452575,
+                  0.6733730063959956
+                ],
+                "estimate": 0.6383569102734328
+              },
+              "lexical_neural": {
+                "ci95": [
+                  4.116615672297775,
+                  5.079278660677373
+                ],
+                "estimate": 4.623324068635702
+              },
+              "protected_copy": {
+                "ci95": [
+                  0.588615250857547,
+                  0.6705305171757937
+                ],
+                "estimate": 0.6338567554950714
+              },
+              "protected_neural": {
+                "ci95": [
+                  4.055806100890041,
+                  5.05138273358345
+                ],
+                "estimate": 4.58059004470706
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  -4.410965754846112,
+                  -3.517187845399603
+                ],
+                "estimate": -3.9849671583622692
+              },
+              "copy_protected": {
+                "ci95": [
+                  -4.391244759261608,
+                  -3.4615642936155204
+                ],
+                "estimate": -3.9467332892119886
+              },
+              "interaction": {
+                "ci95": [
+                  -0.09023890390060837,
+                  0.1556939684413368
+                ],
+                "estimate": 0.038233869150280375
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  -4.412782174125313,
+                  -3.5237539465632297
+                ],
+                "estimate": -3.98946731314063
+              },
+              "route_copy": {
+                "ci95": [
+                  -0.012559419116005301,
+                  0.0012052497360855092
+                ],
+                "estimate": -0.004500154778361409
+              },
+              "route_neural": {
+                "ci95": [
+                  -0.16470659069716895,
+                  0.0889881701767448
+                ],
+                "estimate": -0.04273402392864156
+              }
+            }
+          },
+          "exact": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "lexical_neural": {
+                "ci95": [
+                  0.025,
+                  0.2
+                ],
+                "estimate": 0.1
+              },
+              "protected_copy": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "protected_neural": {
+                "ci95": [
+                  0.025,
+                  0.2
+                ],
+                "estimate": 0.1
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  0.8,
+                  0.975
+                ],
+                "estimate": 0.9
+              },
+              "copy_protected": {
+                "ci95": [
+                  0.8,
+                  0.975
+                ],
+                "estimate": 0.9
+              },
+              "interaction": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  0.8,
+                  0.975
+                ],
+                "estimate": 0.9
+              },
+              "route_copy": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "route_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          },
+          "first": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "lexical_neural": {
+                "ci95": [
+                  0.1,
+                  0.35
+                ],
+                "estimate": 0.225
+              },
+              "protected_copy": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "protected_neural": {
+                "ci95": [
+                  0.1,
+                  0.35
+                ],
+                "estimate": 0.225
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  0.65,
+                  0.9
+                ],
+                "estimate": 0.775
+              },
+              "copy_protected": {
+                "ci95": [
+                  0.65,
+                  0.9
+                ],
+                "estimate": 0.775
+              },
+              "interaction": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  0.65,
+                  0.9
+                ],
+                "estimate": 0.775
+              },
+              "route_copy": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "route_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          }
+        },
+        "queries": 40
+      },
+      "removed": {
+        "documents": 40,
+        "metrics": {
+          "causal_nll": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  10.41810830771923,
+                  11.07375247180462
+                ],
+                "estimate": 10.75033621788025
+              },
+              "lexical_neural": {
+                "ci95": [
+                  10.252003670930863,
+                  10.947185007333754
+                ],
+                "estimate": 10.606736969947814
+              },
+              "protected_copy": {
+                "ci95": [
+                  10.38009292960167,
+                  11.035411669015884
+                ],
+                "estimate": 10.712740063667297
+              },
+              "protected_neural": {
+                "ci95": [
+                  10.245552502274512,
+                  10.939623900651933
+                ],
+                "estimate": 10.599816608428956
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  0.07226557791233064,
+                  0.22172159314155468
+                ],
+                "estimate": 0.1435992479324355
+              },
+              "copy_protected": {
+                "ci95": [
+                  0.04949775636196137,
+                  0.18407893478870319
+                ],
+                "estimate": 0.11292345523834157
+              },
+              "interaction": {
+                "ci95": [
+                  -0.07444698810577499,
+                  -1.2850761414950896e-05
+                ],
+                "estimate": -0.03067579269409393
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  0.04256306886673045,
+                  0.17729359388351434
+                ],
+                "estimate": 0.10600309371948313
+              },
+              "route_copy": {
+                "ci95": [
+                  -0.08377951562404565,
+                  -0.0016174554824832654
+                ],
+                "estimate": -0.03759615421295237
+              },
+              "route_neural": {
+                "ci95": [
+                  -0.016298834681511297,
+                  -0.00014169216155934805
+                ],
+                "estimate": -0.006920361518858442
+              }
+            }
+          },
+          "exact": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lexical_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "protected_copy": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "protected_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "copy_protected": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "interaction": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "route_copy": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "route_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          },
+          "first": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lexical_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "protected_copy": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "protected_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "copy_protected": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "interaction": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "route_copy": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "route_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          }
+        },
+        "queries": 40
+      },
+      "source_shift": {
+        "documents": 40,
+        "metrics": {
+          "causal_nll": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  0.6868989872932434,
+                  0.6896191286295653
+                ],
+                "estimate": 0.6883981749415398
+              },
+              "lexical_neural": {
+                "ci95": [
+                  5.522029947340488,
+                  5.964959368258715
+                ],
+                "estimate": 5.753756529092788
+              },
+              "protected_copy": {
+                "ci95": [
+                  0.687107910849154,
+                  0.6895943372696638
+                ],
+                "estimate": 0.6884632900357246
+              },
+              "protected_neural": {
+                "ci95": [
+                  5.540795510411263,
+                  5.961528260409833
+                ],
+                "estimate": 5.757916188240051
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  -5.275376195013523,
+                  -4.834633968435228
+                ],
+                "estimate": -5.065358354151249
+              },
+              "copy_protected": {
+                "ci95": [
+                  -5.27230475384742,
+                  -4.853470004834235
+                ],
+                "estimate": -5.069452898204326
+              },
+              "interaction": {
+                "ci95": [
+                  -0.0440803110599513,
+                  0.03279009379446481
+                ],
+                "estimate": -0.004094544053077742
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  -5.275447962582112,
+                  -4.834619428664445
+                ],
+                "estimate": -5.0652932390570635
+              },
+              "route_copy": {
+                "ci95": [
+                  -0.00010513663291933373,
+                  0.0003232439234852585
+                ],
+                "estimate": 6.511509418483108e-05
+              },
+              "route_neural": {
+                "ci95": [
+                  -0.03285886049270698,
+                  0.044397023767232376
+                ],
+                "estimate": 0.004159659147262573
+              }
+            }
+          },
+          "exact": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "lexical_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "protected_copy": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "protected_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "copy_protected": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "interaction": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "route_copy": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "route_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          },
+          "first": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "lexical_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "protected_copy": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "protected_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "copy_protected": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "interaction": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "route_copy": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "route_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          }
+        },
+        "queries": 40
+      },
+      "unrelated": {
+        "documents": 40,
+        "metrics": {
+          "causal_nll": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  0.6726266616210341,
+                  0.685834265910089
+                ],
+                "estimate": 0.6804362773895264
+              },
+              "lexical_neural": {
+                "ci95": [
+                  4.661825009286403,
+                  5.150969513058662
+                ],
+                "estimate": 4.928965851664543
+              },
+              "protected_copy": {
+                "ci95": [
+                  0.6798368995636702,
+                  0.6859866856783629
+                ],
+                "estimate": 0.6834459424018859
+              },
+              "protected_neural": {
+                "ci95": [
+                  4.768239832371473,
+                  5.1486780893802635
+                ],
+                "estimate": 4.965944540500641
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  -4.465277925729751,
+                  -3.9881765562668448
+                ],
+                "estimate": -4.248529574275016
+              },
+              "copy_protected": {
+                "ci95": [
+                  -4.463148301579057,
+                  -4.087745734788478
+                ],
+                "estimate": -4.282498598098755
+              },
+              "interaction": {
+                "ci95": [
+                  -0.19855117477476597,
+                  0.07594562113285049
+                ],
+                "estimate": -0.033969023823738675
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  -4.46528095100075,
+                  -3.9810001074522736
+                ],
+                "estimate": -4.245519909262657
+              },
+              "route_copy": {
+                "ci95": [
+                  -0.0005167550966142965,
+                  0.00959403611719602
+                ],
+                "estimate": 0.0030096650123595525
+              },
+              "route_neural": {
+                "ci95": [
+                  -0.07641487628221563,
+                  0.20801708191633222
+                ],
+                "estimate": 0.036978688836097895
+              }
+            }
+          },
+          "exact": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "lexical_neural": {
+                "ci95": [
+                  0.0,
+                  0.125
+                ],
+                "estimate": 0.05
+              },
+              "protected_copy": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "protected_neural": {
+                "ci95": [
+                  0.0,
+                  0.075
+                ],
+                "estimate": 0.025
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  0.875,
+                  1.0
+                ],
+                "estimate": 0.95
+              },
+              "copy_protected": {
+                "ci95": [
+                  0.925,
+                  1.0
+                ],
+                "estimate": 0.975
+              },
+              "interaction": {
+                "ci95": [
+                  0.0,
+                  0.07500000000000001
+                ],
+                "estimate": 0.025000000000000022
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  0.875,
+                  1.0
+                ],
+                "estimate": 0.95
+              },
+              "route_copy": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "route_neural": {
+                "ci95": [
+                  -0.07500000000000001,
+                  0.0
+                ],
+                "estimate": -0.025
+              }
+            }
+          },
+          "first": {
+            "cells": {
+              "lexical_copy": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "lexical_neural": {
+                "ci95": [
+                  0.0,
+                  0.175
+                ],
+                "estimate": 0.075
+              },
+              "protected_copy": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "protected_neural": {
+                "ci95": [
+                  0.0,
+                  0.125
+                ],
+                "estimate": 0.05
+              }
+            },
+            "contrasts": {
+              "copy_lexical": {
+                "ci95": [
+                  0.825,
+                  1.0
+                ],
+                "estimate": 0.925
+              },
+              "copy_protected": {
+                "ci95": [
+                  0.875,
+                  1.0
+                ],
+                "estimate": 0.95
+              },
+              "interaction": {
+                "ci95": [
+                  0.0,
+                  0.07500000000000001
+                ],
+                "estimate": 0.02499999999999991
+              },
+              "protected_copy_minus_lexical_neural": {
+                "ci95": [
+                  0.825,
+                  1.0
+                ],
+                "estimate": 0.925
+              },
+              "route_copy": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "route_neural": {
+                "ci95": [
+                  -0.07500000000000001,
+                  0.0
+                ],
+                "estimate": -0.024999999999999994
+              }
+            }
+          }
+        },
+        "queries": 40
+      }
+    }
+  },
+  "runs": {
+    "native": {
+      "receipt": "d474bdd5edcae54e62074b61b85610c421efa1327eb06fae419929776c74ce02",
+      "source_sha256": "9b3938a8237b28bcbbccfac3447f228f47fde2501233a1af3a8aab753375d4ca",
+      "wall_seconds": 8426.476015409455
+    },
+    "protected": {
+      "receipt": "f87deb54a4398c9ce2a20a96911c90826fa5332bfd8252a33a96150a37f97aa8",
+      "source_sha256": "6e6d25cb936c2759882852a45b999dede8ec0950caae2137428c88d14800a1f1",
+      "wall_seconds": 7172.548581575975
+    }
+  },
+  "scheduled_training": false,
+  "source": "00e92bd8df4e932677db106d90b210cc338824669d0dc580ff8b54e53244e501",
+  "split": "development",
+  "work": {
+    "native": {
+      "linked": {
+        "bridge_postings": 0,
+        "candidate_pages": 31744,
+        "committed_pages": 32704,
+        "copy_id_pages": 1024,
+        "duplicate_ids": 4079,
+        "duplicate_pages": 0,
+        "frequency_reads": 0,
+        "index_queries": 512,
+        "indexed_pages": 32704,
+        "key_pages": 1536,
+        "lexical_postings": 31744,
+        "native_queries": 512,
+        "peak_per_row_index_bytes": 6291456,
+        "peak_per_row_raw_reserved_bytes": 65408,
+        "peak_per_row_raw_used_bytes": 65408,
+        "pointer_extra_lookups": 0,
+        "prepared_blocks": 512,
+        "protected_queries": 0,
+        "value_pages": 1536
+      },
+      "single": {
+        "bridge_postings": 0,
+        "candidate_pages": 14880,
+        "committed_pages": 245280,
+        "copy_id_pages": 480,
+        "duplicate_ids": 1002,
+        "duplicate_pages": 0,
+        "frequency_reads": 0,
+        "index_queries": 240,
+        "indexed_pages": 245280,
+        "key_pages": 720,
+        "lexical_postings": 14880,
+        "native_queries": 240,
+        "peak_per_row_index_bytes": 6291456,
+        "peak_per_row_raw_reserved_bytes": 65408,
+        "peak_per_row_raw_used_bytes": 65408,
+        "pointer_extra_lookups": 0,
+        "prepared_blocks": 240,
+        "protected_queries": 0,
+        "value_pages": 720
+      }
+    },
+    "protected": {
+      "linked": {
+        "bridge_postings": 21484,
+        "candidate_pages": 20771,
+        "committed_pages": 32704,
+        "copy_id_pages": 1024,
+        "duplicate_ids": 4906,
+        "duplicate_pages": 0,
+        "frequency_reads": 4781,
+        "index_queries": 512,
+        "indexed_pages": 32672,
+        "key_pages": 1536,
+        "lexical_postings": 31744,
+        "native_queries": 0,
+        "peak_per_row_index_bytes": 8388608,
+        "peak_per_row_raw_reserved_bytes": 2097152,
+        "peak_per_row_raw_used_bytes": 65408,
+        "pointer_extra_lookups": 0,
+        "prepared_blocks": 512,
+        "protected_queries": 512,
+        "value_pages": 1536
+      },
+      "single": {
+        "bridge_postings": 10372,
+        "candidate_pages": 9399,
+        "committed_pages": 245280,
+        "copy_id_pages": 480,
+        "duplicate_ids": 1150,
+        "duplicate_pages": 0,
+        "frequency_reads": 3535,
+        "index_queries": 240,
+        "indexed_pages": 245040,
+        "key_pages": 720,
+        "lexical_postings": 14880,
+        "native_queries": 0,
+        "peak_per_row_index_bytes": 8388608,
+        "peak_per_row_raw_reserved_bytes": 2097152,
+        "peak_per_row_raw_used_bytes": 65408,
+        "pointer_extra_lookups": 0,
+        "prepared_blocks": 240,
+        "protected_queries": 240,
+        "value_pages": 720
+      }
+    }
+  }
+}

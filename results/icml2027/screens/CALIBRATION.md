@@ -98,3 +98,5 @@ The two runs reproduced all counts and numerical summaries. A documentation corr
 ## Repeated overlap patterns
 
 The [paired count-table experiment](SIGNATURE.md) on three different training packets has finished. The new affine fit again accepted no linked proposals. A table using the same measurements retained 5,210 correct and five wrong proposals. All acceptances came from only 16 patterns. This exploratory result leaves the original rule, its pending development evaluation and screen ranking unchanged.
+
+The [one-pair generation review](SHARED.md) has finished. The frozen gate accepted no copy proposals across 512 linked answers and 240 presentations of 40 single-key cases. The later count table was not used on these development cases.
