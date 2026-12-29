@@ -1,0 +1,34 @@
+# Checkpoint storage across the research plan
+
+This read-only projection fixes the [21-screen milestone](../../../results/icml2027/qualification/retention-21.json). Six objective comparisons and 15 matrix entries had closed. The remaining 17 include any partially completed runs at that time. The projection charges their full future footprint from an empty run directory. Exclude already written bytes for those runs when comparing with a later free-space measurement.
+
+## Accounting
+
+Build all 32 pairs of 200M and 1B recipes on PyTorch's meta device. Count distinct FP32 weights, persistent buffers and both AdamW moments plus a scalar step for each trainable tensor that has received a gradient. The [accounting routine](../transfer_readiness/capacity.py) charges one complete resumable copy per save across eight DDP ranks. A 200M save uses 2.23–2.24 GiB of tensor storage and a 1B save uses 11.30–11.33 GiB. Real files also include serialization overhead.
+
+* The fixed scenario charges steps 128 and 512 for pending screens and 12 additional [continuation grid](../nomination/monitor.py) saves per finalist. It includes no duplicate copy at step 512.
+* Each 10B run has 22 distinct planned pins. They include two early steps and the first, replay, profile and boundary steps at all five lengths. Combined with the regular 128-update cadence, this entails 112 scheduled writes per run. Pruning changes live occupancy after publication. It does not eliminate writes.
+* Each paired comparison uses one repeated-state and one single-pass model. We count all 207 pairings before eligibility checks. For four finalists we additionally require distinct alternatives within both groups. Each paired topology is carried through three 200M seeds and one 1B seed. Minima and maxima are taken over internally consistent combinations. No score enters the calculation.
+* The illustrative scenario keeps two extra files per pending screen, one extra per continuation and four extra per full run to explore clock, best and recovery retention. Real pauses, selection events and overlaps may change these counts. This scenario supplies no upper bound.
+
+## Additional payload from the reference point
+
+| Scenario | Pending screens GiB | Continuations GiB | Three 200M pairs GiB | One 1B pair GiB | Total GiB |
+|---|---:|---:|---:|---:|---:|
+| Two finalists, fixed | 75.92 | 53.59–53.71 | 294.76–295.38 | 497.67–498.44 | 922.06–923.39 |
+| Four finalists, fixed | 75.92 | 107.19–107.38 | 294.76–295.38 | 497.67–498.44 | 975.66–977.07 |
+| Two finalists, illustrative | 151.84 | 58.06–58.18 | 348.35–349.09 | 588.16–589.07 | 1,146.54–1,148.11 |
+| Four finalists, illustrative | 151.84 | 116.12–116.33 | 348.35–349.09 | 588.16–589.07 | 1,204.61–1,206.27 |
+
+The eight full runs alone write 4,034.75–4,041.03 GiB at the fixed cadence. This is cumulative write traffic. With four finalists the illustrative scenario through 200M confirmation occupies 616.32–617.26 GiB. Check the remaining quota, concurrent writers, temporary publications, logs, evaluator outputs, retained pauses and recovery space before committing any subsequent runs. Keep the independent evidence, resume and scientific-comparison pins intact. A storage projection grants no permission to move or remove them.
+
+## Reproduction
+
+Run offline from the repository root. The program does not inspect checkpoints, list storage or submit jobs.
+
+```bash
+export PYTHONPATH="$PWD/experiments/icml2027:$PWD/experiments/hl-block200:$PWD"
+export CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -m pytest -q --import-mode=importlib experiments/icml2027/retention_review
+python -m retention_review.forecast | cmp - results/icml2027/qualification/retention-21.json
+```

@@ -22,3 +22,7 @@ The [independent distance audit](../../../experiments/icml2027/distance_review/R
 ## Memory and archive operators
 
 The [eight-H100 synthetic run](MEMORY.md) passed 25 of 33 checks through 65,536 positions. The original K/V path remains in use. The report includes the numerical failures, wall time and additional allocation for each grouped archive shape.
+
+## Checkpoint retention
+
+The [21-screen scenario](../../../experiments/icml2027/retention_review/README.md) projects 976–977 GiB in additional fixed checkpoint tensors for a full four-finalist plan. Its [reproducible model inventory](retention-21.json) includes all 32 small and large model sizes. Additional protected saves and publication overhead need further space.

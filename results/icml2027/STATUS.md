@@ -229,3 +229,7 @@ The [65K operator report](qualification/MEMORY.md) records all 33 checks and eig
 The [working paper](../../paper/icml2027/main.pdf) now covers the four hierarchical decoder variants and five prefix interventions. The manuscript check reconstructed 49 rows in 11 tables from 48 unique records, and the decoder audit matched 147 point estimates and 84 simple intervals. The anonymous build has seven pages of main text. The full architecture comparison is still pending.
 
 The [synthetic transfer profiler](../../experiments/icml2027/transfer_qualify/README.md) and [independent transfer reviewer](../../experiments/icml2027/transfer_training/README.md) passed 67 CPU tests together. The tests include miniature paired histories with restart and deliberately invalid receipts. No 1B calibration or transfer training has been authorized. Transfer requires the reviewed 200M results and four measured execution paths within the remaining budget.
+
+## 2026-12-29 12:06 UTC
+
+The [checkpoint forecast](../../experiments/icml2027/retention_review/README.md) was reproduced byte for byte and passed 20 tests. The four-finalist scenario through 200M confirmation fits the current planning envelope. Retaining the additional 1B pair requires more space under the present quota. Existing checkpoints remain in place. No training beyond the screen phase has been authorized.
