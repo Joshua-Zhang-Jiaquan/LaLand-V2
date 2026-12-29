@@ -45,3 +45,19 @@ def test_synthetic_bindings():
             assert row[q - 8 : q].equal(row[p : p + 8])
             assert row[q : q + 4].equal(row[p + 8 : p + 12])
             assert labels[q : q + 4].all()
+
+
+def test_rotated_bindings_are_paired_and_stay_in_the_selected_page():
+    from analysis_dev.copy_probe import shifted
+
+    x, _, pages = streams(900000)
+    y, after = shifted(900000)
+    assert after.equal(pages)
+    for row, shifted_row, indices in zip(x, y, pages, strict=True):
+        for q, (first, _) in enumerate(indices.tolist()):
+            if first < 0:
+                continue
+            original = row[16 * first : 16 * first + 16]
+            changed = shifted_row[16 * first : 16 * first + 16]
+            assert any(original.roll(i).equal(changed) for i in range(1, 5))
+            assert row[32 * q - 8 : 32 * q + 4].equal(shifted_row[32 * q - 8 : 32 * q + 4])

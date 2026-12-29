@@ -23,6 +23,7 @@ class ModelConfig(BlockConfig):
     index_seed: int = 729
     resident_pages: int = 16
     latent_width: int = 0
+    copy_dim: int = 0
 
     def __post_init__(self):
         super().__post_init__()
@@ -57,6 +58,10 @@ class ModelConfig(BlockConfig):
             raise ValueError("invalid projection dimension")
         if self.latent_width and self.latent_width % 2:
             raise ValueError("use an even latent dimension")
+        if type(self.copy_dim) is not int or self.copy_dim not in (0, 64):
+            raise ValueError("copy_dim must be integer 0 or 64")
+        if self.copy_dim and self.retrieval == "none":
+            raise ValueError("a copy read requires a historical sparse route")
         if type(self.hierarchy) is not bool or type(self.tied) is not bool:
             raise ValueError("hierarchy and tied are booleans")
 

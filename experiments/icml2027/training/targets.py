@@ -88,7 +88,16 @@ def load_teacher(path, recipe, student, device):
             from architecture import ModelConfig, build_model
 
             teacher = build_model(ModelConfig(**receipt["config"]))
-    check(asdict(teacher.cfg) == receipt["config"], "teacher config")
+    effective = asdict(teacher.cfg)
+    # Prior research teachers predate this optional head. Only the disabled
+    # default can be reconstructed from such a receipt, with strict weight loading.
+    if (
+        kind == "research"
+        and "copy_dim" not in receipt["config"]
+        and effective.get("copy_dim") == 0
+    ):
+        effective.pop("copy_dim")
+    check(effective == receipt["config"], "teacher config")
     check(
         teacher.cfg.d_model == (student.cfg.teacher_dim or student.cfg.d_model)
         and teacher.cfg.text_vocab == student.cfg.text_vocab

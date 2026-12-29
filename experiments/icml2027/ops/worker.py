@@ -48,6 +48,8 @@ def launch_arguments(work, private, pilot, expected):
         ]
         if s["oracle"]:
             module.append("--oracle")
+        if s.get("head_off"):
+            module.append("--head-off")
         if s["language"]:
             module.append("--language")
     else:
@@ -79,7 +81,7 @@ def main():
         int(time.time()) + 60 * minutes - min(1800, max(300, minutes * 6))
     )
     spec = read(work / "spec.json")
-    if spec["kind"] == "score" or spec.get("config", {}).get("model") == "research":
+    if spec["kind"] == "score" or spec.get("config", {}).get("model") in ("research", "controls"):
         wheel = pilot.parent / "runtime/wheels" / TOKENIZERS
         require(digest(wheel) == TOKENIZER_WHEEL, "tokenizer package")
         site = work / "packages"

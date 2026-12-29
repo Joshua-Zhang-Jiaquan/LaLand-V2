@@ -71,3 +71,11 @@ Dense GQA, windowed GQA and recurrent linear controls have no page selector. The
 See the [locked export adapter protocol](BENCHMARKS.md).
 
 See the [synchronized serving and memory replay protocol](SERVING.md).
+
+## Optional copy readout
+
+The copy-aware snapshot routes every score through the deployed vocabulary/pointer mixture when `copy_dim` is enabled. Use the same serial launcher with `--oracle --language --head-off` for the matched offline contrast. This snapshot changes the research evaluator identity. Keep existing workers and historical checkpoint snapshots unchanged. On checkpoints with no copy head the launcher marks the ablation unavailable. Independent controls use deployed routing only and must omit `--oracle`.
+
+For each linked query, the active and vocabulary-only branches share the identical prepared plan, bank, route and reveal seed. The same rule applies within the forced correct and wrong controls. Disabling the readout performs no additional lookup. In free generation, earlier predicted differences can change later hidden states. Conditional NLL instead uses identical gold prefixes, making it the direct readout comparison. The language panel scores both heads on the very same hidden tensors. Disabled-minus-live NLL is positive when copying reduces loss. Disabled-minus-live exact accuracy is negative when copying improves generation. Confidence intervals use 10,000 paired document draws.
+
+The CPU regression tests compare complete slot logits to independent next-token calls that extend the prefix by precisely one token at a time, in both decoder modes, on two rows and across a block boundary. They also verify shared routing under ablation, live greedy prediction parity and the number of historical reads. Their synthetic outcomes are implementation checks only.

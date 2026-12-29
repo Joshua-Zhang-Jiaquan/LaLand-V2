@@ -34,3 +34,11 @@ OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m analysis_dev.synthetic --out "$REP
 ```
 
 This check is separate from the Nex screens. It uses eight streams of 512 positions per update, random nonrepeating keys, 16 equiprobable values and 128 new synthetic examples. Each query block begins with the value repeated four times. Keys are eight repetitions of one ID. Four queries occur per training stream and the last is scored at evaluation. Exposure is deliberately easy and includes no natural-language text. The evidence pages only enter the router loss. Forced reads are diagnostic. The resulting scores do not contribute to model ranking.
+
+For the separate head-on and head-off mechanism check, run the following command.
+
+```sh
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m analysis_dev.copy_probe --out "$REPORTS/copy"
+```
+
+After 400 updates, disable the copy path at the same checkpoint. Also rotate each non-query source page by one to four tokens, using a fixed generator independent of training. This moves the key and value together within the page. The input query and the gold response are unchanged. The test is deliberately out of distribution.

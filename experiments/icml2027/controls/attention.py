@@ -84,17 +84,39 @@ def banded(q, k, v, window, tile):
     return torch.cat(chunks, 2)[:, :, :n]
 
 
+class DenseHistory(NamedTuple):
+    """Immutable training cache. Prefixes share their payload without a persistent cat."""
+
+    chunks: tuple
+
+    @staticmethod
+    def pieces(x):
+        if x is None:
+            return ()
+        return x.chunks if isinstance(x, DenseHistory) else (x,)
+
+
 def exact(q, k, v, past, c):
+    if c.family == "dense":
+        ks = DenseHistory.pieces(None if past is None else past.keys)
+        vs = DenseHistory.pieces(None if past is None else past.values)
+        # Concatenate only for this SDPA call. Checkpoint recomputes both temporaries.
+        keys = torch.cat((*ks, k), 2) if ks else k
+        values = torch.cat((*vs, v), 2) if vs else v
+        if torch.is_grad_enabled():
+            # The rotated keys own their storage. Raw values alias the packed QKV.
+            piece = v.clone(memory_format=torch.contiguous_format)
+            cache = LayerCache(DenseHistory((*ks, k)), DenseHistory((*vs, piece)))
+        else:
+            # Preserve the contiguous inference cache, including the first append.
+            if not vs:
+                values_cache = v.clone(memory_format=torch.contiguous_format)
+            else:
+                values_cache = values
+            cache = LayerCache(keys, values_cache)
+        return sdpa(q, keys, values), cache
     if past is not None:
         k, v = torch.cat((past.keys, k), 2), torch.cat((past.values, v), 2)
-    if c.family == "dense":
-        # A value slice can otherwise pin the whole packed QKV allocation.
-        cached_v = (
-            v.clone(memory_format=torch.contiguous_format)
-            if past is None and not torch.is_grad_enabled()
-            else v
-        )
-        return sdpa(q, k, v), LayerCache(k, cached_v)
     y = banded(q, k, v, c.window, c.tile)
     keep = c.window - 1
     return y, LayerCache(k[:, :, -keep:].clone(), v[:, :, -keep:].clone())

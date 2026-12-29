@@ -34,6 +34,7 @@ def collect(root, dev):
         for k in (
             "nll",
             "forced_effect",
+            "live_minus_linear_only",
             "selected",
             "region",
             "exact",
@@ -91,6 +92,7 @@ def collect(root, dev):
         check((pos // 16 in pages) == bool(clean["hit"]), "hit")
         values = dict(
             nll=result["learned"]["nll"],
+            live_minus_linear_only=result["learned"]["nll"] - result["linear_only"]["nll"],
             forced_effect=result["wrong"]["nll"] - result["oracle"]["nll"],
             selected=clean["hit"],
             region=clean["region_hit"],
@@ -129,7 +131,9 @@ def phase_a(private, pilot, names):
         check(name == f"diag-{identity['arm'].lower()}{identity['step']}", "checkpoint")
         arms[name] = m
         result["measurements"][name] = dict(
-            checkpoint=identity["sha256"], means={k: float(v.mean()) for k, v in m.items()}
+            checkpoint=identity["sha256"],
+            means={k: float(v.mean()) for k, v in m.items()},
+            intervals={k: interval(v, ids) for k, v in m.items()},
         )
     for b, a in zip(names[1:], names):
         result["comparisons"][b + "_minus_" + a] = {

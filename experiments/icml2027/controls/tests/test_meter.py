@@ -94,3 +94,17 @@ def test_legacy_dummy_block_is_not_an_insertion():
 def test_no_instrumented_training():
     with pytest.raises(ValueError, match="eval-mode"):
         instrument(controls.build_model(controls.preset("tiny")))
+
+
+@torch.no_grad()
+def test_pointer_counts_include_completed_ids_and_one_selected_read():
+    m = instrument(architecture.build_model(architecture.preset("tiny", copy_dim=64)).eval())
+    state = m.commit(torch.randint(96, (2, 128)))
+    before = m.meter["archive_host_bytes"]
+    assert m.meter["copy_id_host_bytes"] == 2 * 128 * 4
+    m.predict(state, prefix=torch.zeros(2, 11, dtype=torch.long), return_state=True)
+    assert m.meter["copy_candidates"] == 2 * 32
+    assert m.meter["copy_id_host_bytes"] == 2 * 160 * 4
+    assert m.meter["archive_host_bytes"] > before
+    m.predict(state, generate=False, diagnostics={"no_copy": True})
+    assert m.meter["copy_candidates"] == 2 * 32

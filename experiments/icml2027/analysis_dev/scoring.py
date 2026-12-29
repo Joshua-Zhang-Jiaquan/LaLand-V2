@@ -6,7 +6,7 @@ import numpy as np
 
 from data import read, save, check, sha
 from evaluate import DOMAINS
-from evaluation import development, linked
+from evaluation import controls, development, linked
 from ops.report import attempt
 
 
@@ -22,13 +22,30 @@ def reproduce(folder):
     check(a["world"] == 8 and a["split"] == "development" and a["precision"] == "bf16", "protocol")
     # Re-shard on CPU. The statistic must be invariant to rank assignment.
     parts = [dict(a["linked"], rank=i, records=rows["linked"][i::8]) for i in range(8)]
-    fresh = linked.linked_aggregate(parts)
+    control = a["checkpoint"].get("model") == "controls"
+    fresh = (controls if control else linked).linked_aggregate(parts)
+    if not control and "head_off" not in a["linked"]:
+        check(
+            a["checkpoint"]["evaluator"]
+            == "0ece01521f8de447570ccac49346e1d7511e2b4b24f102b626318583d13fca7f"
+            and not fresh.pop("head_off", False),
+            "unexpected legacy scorer",
+        )
+        # The frozen 52c103e scorer predates the exact and first-token contrasts.
+        fresh["paired"] = {
+            k: v for k, v in fresh["paired"].items()
+            if k.endswith(("_causal_nll", "_masked_nll"))
+        }
     records = fresh.pop("records")
     check(fresh == a["linked"] and records == rows["linked"], "linked score")
     if "language" in a:
         check(not a["language"]["retrieve"] and a["language"]["span"] == 16384, "wrong panel")
         parts = [dict(a["language"], rank=i, rows=rows["language"][i::8]) for i in range(8)]
-        scored = development.aggregate(parts)
+        scored = (controls if control else development).aggregate(parts)
+        if fresh.get("head_off"):
+            from evaluation.score_checkpoint import _head_effect
+
+            scored["head_off_minus_live_nll"] = _head_effect(scored["rows"])
         check(scored.pop("rows") == rows["language"] and scored == a["language"], "language score")
     return a, rows
 
@@ -74,6 +91,7 @@ def collect(private, name):
         idx["split"] == overall["split"] == "development"
         and idx["language"] == spec["language"]
         and idx["oracle"] == spec["oracle"]
+        and idx.get("head_off_requested", False) == spec.get("head_off", False)
         and len(entries) == len(spec["checkpoints"]),
         "index",
     )

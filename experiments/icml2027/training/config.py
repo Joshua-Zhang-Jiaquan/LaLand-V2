@@ -135,6 +135,7 @@ class Recipe:
         allowed = {
             "size",
             "memory",
+            "copy_dim",
             "retrieval",
             "correction",
             "supervision",
@@ -151,6 +152,12 @@ class Recipe:
             "latent_width",
             "adjusted",
         }
+        copy_dim = self.architecture.get("copy_dim", 0)
+        check(type(copy_dim) is int and copy_dim in (0, 64), "copy_dim must be integer 0 or 64")
+        check(
+            not copy_dim or self.architecture.get("retrieval", "exhaustive") != "none",
+            "copy needs retrieved pages",
+        )
         if self.model == "controls":
             family = self.architecture.get("family")
             check(family in ("dense", "window", "linear", "sparse", "hybrid"), "control family")

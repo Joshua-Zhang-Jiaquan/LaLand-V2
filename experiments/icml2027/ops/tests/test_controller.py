@@ -101,6 +101,7 @@ def test_score_registration():
         assert c.validate_spec(spec) == path.stem
         for patch in (
             dict(checkpoints=[]),
+            dict(head_off=1),
             dict(checkpoints=spec["checkpoints"] * 2),
             dict(checkpoints=["results/only/../../bad.pt"]),
             dict(checkpoints=["tests/B/step-000128.pt"]),

@@ -1,0 +1,230 @@
+{
+  "device": "cpu",
+  "old_dense_projection": [
+    {
+      "concatenated_prefix_kv_gib": 6.5625,
+      "final_kv_gib": 0.875,
+      "pieces": 16,
+      "positions": 65536,
+      "size": "200m"
+    },
+    {
+      "concatenated_prefix_kv_gib": 27.125,
+      "final_kv_gib": 1.75,
+      "pieces": 32,
+      "positions": 131072,
+      "size": "200m"
+    },
+    {
+      "concatenated_prefix_kv_gib": 110.25,
+      "final_kv_gib": 3.5,
+      "pieces": 64,
+      "positions": 262144,
+      "size": "200m"
+    },
+    {
+      "concatenated_prefix_kv_gib": 444.5,
+      "final_kv_gib": 7.0,
+      "pieces": 128,
+      "positions": 524288,
+      "size": "200m"
+    },
+    {
+      "concatenated_prefix_kv_gib": 16.875,
+      "final_kv_gib": 2.25,
+      "pieces": 16,
+      "positions": 65536,
+      "size": "1b"
+    },
+    {
+      "concatenated_prefix_kv_gib": 69.75,
+      "final_kv_gib": 4.5,
+      "pieces": 32,
+      "positions": 131072,
+      "size": "1b"
+    },
+    {
+      "concatenated_prefix_kv_gib": 283.5,
+      "final_kv_gib": 9.0,
+      "pieces": 64,
+      "positions": 262144,
+      "size": "1b"
+    },
+    {
+      "concatenated_prefix_kv_gib": 1143.0,
+      "final_kv_gib": 18.0,
+      "pieces": 128,
+      "positions": 524288,
+      "size": "1b"
+    }
+  ],
+  "torch_version": "2.8.0a0+5228986c39.nv25.06",
+  "trace": [
+    {
+      "family": "dense",
+      "group": 1,
+      "live_prefix_endpoints": [
+        64,
+        128,
+        192,
+        256,
+        320,
+        384,
+        448,
+        512,
+        576,
+        640,
+        704,
+        768,
+        832,
+        896,
+        960
+      ],
+      "one_final_cache_bytes": 65536,
+      "segment_length": 64,
+      "segments": 16,
+      "storage_multiple": 7.59375,
+      "unique_storage_bytes": 497664
+    },
+    {
+      "family": "dense",
+      "group": 4,
+      "live_prefix_endpoints": [
+        64,
+        128,
+        192,
+        256,
+        320,
+        384,
+        448,
+        512,
+        576,
+        640,
+        704,
+        768,
+        832,
+        896,
+        960
+      ],
+      "one_final_cache_bytes": 65536,
+      "segment_length": 64,
+      "segments": 16,
+      "storage_multiple": 7.59375,
+      "unique_storage_bytes": 497664
+    },
+    {
+      "family": "dense",
+      "group": 16,
+      "live_prefix_endpoints": [
+        64,
+        128,
+        192,
+        256,
+        320,
+        384,
+        448,
+        512,
+        576,
+        640,
+        704,
+        768,
+        832,
+        896,
+        960
+      ],
+      "one_final_cache_bytes": 65536,
+      "segment_length": 64,
+      "segments": 16,
+      "storage_multiple": 7.59375,
+      "unique_storage_bytes": 497664
+    },
+    {
+      "family": "window",
+      "group": 4,
+      "live_prefix_endpoints": [
+        64,
+        128,
+        192,
+        256,
+        320,
+        384,
+        448,
+        512,
+        576,
+        640,
+        704,
+        768,
+        832,
+        896,
+        960
+      ],
+      "one_final_cache_bytes": 65536,
+      "segment_length": 64,
+      "segments": 16,
+      "storage_multiple": 0.9228515625,
+      "unique_storage_bytes": 60480
+    },
+    {
+      "family": "linear",
+      "group": 4,
+      "live_prefix_endpoints": [],
+      "one_final_cache_bytes": 65536,
+      "segment_length": 64,
+      "segments": 16,
+      "storage_multiple": 0.0,
+      "unique_storage_bytes": 0
+    },
+    {
+      "family": "sparse",
+      "group": 4,
+      "live_prefix_endpoints": [
+        64,
+        128,
+        192,
+        256,
+        320,
+        384,
+        448,
+        512,
+        576,
+        640,
+        704,
+        768,
+        832,
+        896,
+        960
+      ],
+      "one_final_cache_bytes": 65536,
+      "segment_length": 64,
+      "segments": 16,
+      "storage_multiple": 2.0,
+      "unique_storage_bytes": 131072
+    },
+    {
+      "family": "hybrid",
+      "group": 4,
+      "live_prefix_endpoints": [
+        64,
+        128,
+        192,
+        256,
+        320,
+        384,
+        448,
+        512,
+        576,
+        640,
+        704,
+        768,
+        832,
+        896,
+        960
+      ],
+      "one_final_cache_bytes": 65536,
+      "segment_length": 64,
+      "segments": 16,
+      "storage_multiple": 2.0,
+      "unique_storage_bytes": 131072
+    }
+  ]
+}

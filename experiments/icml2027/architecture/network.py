@@ -1,14 +1,17 @@
 """ICML pilot implementing one prefix-only retrieval for every 32-token block."""
 
+from dataclasses import replace
 from typing import NamedTuple
 
 import torch
 from torch.nn import functional as F
+from torch.utils._pytree import tree_flatten, tree_unflatten
 from torch.utils.checkpoint import checkpoint
 
 import model as block
 from . import archive, decoder, memory, routing, vocabulary
 from .config import ModelConfig
+from .copy_read import CopyHead
 from .refinement import Refinement
 
 
@@ -25,18 +28,34 @@ class Carry(NamedTuple):
     delay: object
     latent: object
     proposals: object = None
+    copy_ids: object = None
 
 
-def _encode(net, blocks, rot, past, offset, ck, keep):
+def stream_checkpoint(fn, *args):
+    """Expose nested carry tensors to the outer checkpoint's saved-tensor hooks.
+
+    Capturing a Python Carry or Pages tuple in the argument closure would keep
+    every merged archive reachable. Only the shape specification is captured.
+    """
+    leaves, spec = tree_flatten(args)
+
+    def restore(*items):
+        return fn(*tree_unflatten(items, spec))
+
+    return checkpoint(restore, *leaves, use_reentrant=False, preserve_rng_state=False)
+
+
+def _encode(net, blocks, rot, past, offset, ck, keep, streamed=False):
     x = net.embed(blocks)
     enc = []
     for layer, cache in zip(net.encoder, past, strict=True):
         args = (x, rot, None, cache, offset)
-        x, carry = (
-            checkpoint(layer, *args, use_reentrant=False, preserve_rng_state=False)
-            if ck and len(enc) >= keep
-            else layer(*args)
-        )
+        if not ck or len(enc) < keep:
+            x, carry = layer(*args)
+        elif streamed:
+            x, carry = stream_checkpoint(layer, *args)
+        else:
+            x, carry = checkpoint(layer, *args, use_reentrant=False, preserve_rng_state=False)
         enc.append(carry)
     return net.enc_norm(x), tuple(enc)
 
@@ -75,18 +94,19 @@ class Model(block.LaLaLanD):
         self.refiner = None if c.refinement == "none" else Refinement(c)
         if self.refiner is not None:
             self.refiner.apply(self._init)
+        self.copy_head = CopyHead(c) if c.copy_dim else None
 
     def owners(self):
         if not self.cfg.hierarchy:
             return {"H": 0, "L": sum(p.numel() for p in self.parameters())}
         return super().owners()
 
-    def _pages(self, blocks, rot, past, ck, keep, offload):
+    def _pages(self, blocks, rot, past, ck, keep, offload, streamed):
         c = self.cfg
         b, s, t = blocks.shape
         offset = past.keys.size(1) if past is not None else 0
         prev = past.encoder if past is not None else [None] * len(self.encoder)
-        x, enc = _encode(self, blocks, rot, prev, offset * 16, ck, keep)
+        x, enc = _encode(self, blocks, rot, prev, offset * 16, ck, keep, streamed)
         k, v = (
             self.write_kv(x)
             .reshape(b, s, t, 2, c.kv_heads, c.dh)
@@ -161,6 +181,7 @@ class Model(block.LaLaLanD):
         teacher=None,
         prepared_latent=None,
         read_only=False,
+        streamed=False,
     ):
         c = self.cfg
         b, s, t = blocks.shape
@@ -176,7 +197,7 @@ class Model(block.LaLaLanD):
         x, enc, scan, keys, values, route, rkeys, for_labels = (
             self._read_only(blocks, past)
             if read_only
-            else self._pages(blocks, rot, past, ck, keep_encoder, offload)
+            else self._pages(blocks, rot, past, ck, keep_encoder, offload, streamed)
         )
         index = None if past is None else past.index
         prior_latent = None if past is None else past.latent
@@ -192,6 +213,20 @@ class Model(block.LaLaLanD):
             history = scan.history
             kept = keys, values, route
 
+        copy_ids = kept_ids = None
+        if self.copy_head is not None:
+            copy_ids = None if past is None else past.copy_ids
+            if past is not None and copy_ids is None:
+                raise ValueError("copy-enabled scoring requires prefill with the same model")
+            if not read_only:
+                page_ids = blocks.reshape(b, 2 * s, 16).to(torch.int32)
+                copy_ids = archive.Pages.append(copy_ids, page_ids.cpu() if offload else page_ids)
+            kept_ids = (
+                copy_ids.tail(c.resident_pages)
+                if c.correction == "evicted" and copy_ids is not None
+                else copy_ids
+            )
+
         def carry():
             return Carry(
                 enc,
@@ -204,6 +239,7 @@ class Model(block.LaLaLanD):
                 scan.delay,
                 latent,
                 proposals if read_only else None,
+                kept_ids,
             )
 
         skip = commit_only and (c.location == "local" or prepared_latent is not None)
@@ -240,7 +276,9 @@ class Model(block.LaLaLanD):
         )
         if no_linear:
             state, bg = torch.zeros_like(state), torch.zeros_like(bg)
-        if diagnostics is not None and diagnostics.get("shuffle", False):
+        shuffle = diagnostics is not None and diagnostics.get("shuffle", False)
+        address_values = rv
+        if shuffle:
             # Perturb values only after excluding the actual selected writes.
             rv = rv.unflatten(3, (3, 16)).roll(7, 4).flatten(3, 4)
         bank = (state, rk, rv, valid, bg)
@@ -252,6 +290,9 @@ class Model(block.LaLaLanD):
             )
         if commit_only:
             return carry()
+        if self.copy_head is not None and not (diagnostics and diagnostics.get("no_copy")):
+            read = self.copy_head.prepare(copy_ids, chosen, address_values, valid, shuffle)
+            bank = (*bank, read)
         aux = None
         if training_labels:
             aux = routing.RouteLabels(
@@ -272,10 +313,23 @@ class Model(block.LaLaLanD):
             )
         return plan, bank, chosen, aux, carry()
 
-    def denoise(self, noisy, t, rot, plan, bank, ck=False, keep_body=0):
+    def score_slots(self, h, bank, selection, *, copy=True):
+        """Select by boolean [B,S,32] mask, integer slot or (row, block, slot)."""
+        if type(selection) is int:
+            selection = (slice(None), slice(None), selection)
+        logits = self.logits(h[selection])
+        if not copy or self.copy_head is None or len(bank) == 5:
+            return logits
+        return self.copy_head.combine(logits, h, bank[5], selection)
+
+    def denoise(self, noisy, t, rot, plan, bank, ck=False, keep_body=0, streamed=False):
+        if self.copy_head is not None:
+            bank = bank[:5]
         if self.cfg.decoder == "ar":
-            return decoder.ar_denoise(self, noisy, rot, plan, bank, ck, keep_body)
-        if not ck or not keep_body:
+            return decoder.ar_denoise(
+                self, noisy, rot, plan, bank, ck, keep_body, stream_checkpoint if streamed else None
+            )
+        if not ck or (not keep_body and not streamed):
             return super().denoise(noisy, t, rot, plan, bank, ck)
         # Without a separate H stack, the former encoder layers are at the
         # front of the decoder. Apply the retention policy there instead.
@@ -283,6 +337,8 @@ class Model(block.LaLaLanD):
         for i, layer in enumerate(self.body):
             if i < keep_body:
                 x, anchor, mass = layer(x, rot, bank)
+            elif streamed:
+                x, anchor, mass = stream_checkpoint(layer, x, rot, bank)
             else:
                 x, anchor, mass = checkpoint(
                     layer, x, rot, bank, use_reentrant=False, preserve_rng_state=False
@@ -321,12 +377,21 @@ class Model(block.LaLaLanD):
         keep, chunk, limit = policy if policy is not None else (0, self.cfg.ce_chunk, 0)
         blocks = ids.reshape(b, -1, 32)
         rot = self.rotation(blocks, offset)
+        streamed = ck and policy is None
         plan, bank, _, aux, carry = self.prepare(
-            blocks, rot, ck, True, past, keep_encoder=keep, seeds=seeds, teacher=teacher
+            blocks,
+            rot,
+            ck,
+            True,
+            past,
+            keep_encoder=keep,
+            seeds=seeds,
+            teacher=teacher,
+            streamed=streamed,
         )
         noisy = blocks if self.cfg.decoder == "ar" else blocks.masked_fill(mask, self.cfg.mask_id)
         keep_body = 0 if self.cfg.hierarchy else min(keep, self.cfg.encoder_layers)
-        h, anchor, mass = self.denoise(noisy, t, rot, plan, bank, ck, keep_body)
+        h, anchor, mass = self.denoise(noisy, t, rot, plan, bank, ck, keep_body, streamed)
         losses = routing.losses(self.cfg, anchor, aux, evidence)
         idx = weight.flatten().nonzero().flatten()
         features = h.flatten(0, 2).index_select(0, idx)
@@ -351,6 +416,8 @@ class Model(block.LaLaLanD):
             .scatter(0, idx, torch.cat(costs))
             .view_as(weight)
         )
+        if self.copy_head is not None:
+            cost = self.copy_head.loss(h, bank[5], blocks, cost)
         cost = (cost * weight).sum((1, 2))
         z = torch.stack((cost, *losses, mass.expand(b) * n, aux.state_cost * n))
         return z, carry
@@ -411,7 +478,7 @@ class Model(block.LaLaLanD):
                     policy,
                 )
                 z, past = (
-                    checkpoint(self._segment, *args, use_reentrant=False, preserve_rng_state=False)
+                    stream_checkpoint(self._segment, *args)
                     if ck and policy is None
                     else self._segment(*args)
                 )
@@ -423,9 +490,7 @@ class Model(block.LaLaLanD):
         for i in range(0, n, segment * group):
             args = (i, min(n, i + segment * group), state)
             z, state = (
-                checkpoint(replay, *args, use_reentrant=False, preserve_rng_state=False)
-                if ck and n > segment * group
-                else replay(*args)
+                stream_checkpoint(replay, *args) if ck and n > segment * group else replay(*args)
             )
             total = total + z
         loss, gain, usable, target, positive, mass, state_loss = total.unbind()
@@ -439,3 +504,15 @@ def build_model(cfg):
     if not isinstance(cfg, ModelConfig):
         raise TypeError("build_model expects a ModelConfig or its dictionary representation")
     return Model(cfg)
+
+
+def load_without_copy(cfg, weights):
+    """Strictly load the underlying language model for paired copy-off rescoring."""
+    if isinstance(cfg, dict):
+        cfg = ModelConfig(**cfg)
+    with torch.random.fork_rng(devices=[]):
+        model = build_model(replace(cfg, copy_dim=0))
+    model.load_state_dict(
+        {k: v for k, v in weights.items() if not k.startswith("copy_head.")}, strict=True
+    )
+    return model.eval()

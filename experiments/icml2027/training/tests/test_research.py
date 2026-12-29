@@ -159,6 +159,23 @@ def integration(rank, store_url, root, research):
                         decoder="ar",
                         hierarchy=False,
                     ),
+                    dict(
+                        memory="gated",
+                        retrieval="indexed",
+                        supervision="both",
+                        copy_dim=64,
+                        decoder="diffusion",
+                        refinement="deterministic",
+                        rounds=2,
+                    ),
+                    dict(
+                        memory="additive",
+                        retrieval="exhaustive",
+                        supervision="evidence",
+                        copy_dim=64,
+                        decoder="ar",
+                        refinement="none",
+                    ),
                 ]:
                     t = frozen if opts["refinement"] == "diffusion" else None
                     recipe = Recipe(
@@ -179,6 +196,9 @@ def integration(rank, store_url, root, research):
                             metrics = train.update(
                                 net, opt, bundle, 8 * i, 288, 8, i + 1, cpu, recipe, extra, trace
                             )
+                        if opts.get("copy_dim"):
+                            assert student.copy_head.gate.bias.grad is not None
+                            assert student.copy_head.gate.bias.grad.abs().sum().item() > 0
                         costs = trace.finish(net, opt, t)
                         counts = execution.reduce_ops([costs])
                         assert counts["total"]["matrix_flops"] > 0
@@ -264,3 +284,33 @@ def test_recovery_and_research_ddp(tmp_path, research):
         nprocs=2,
         start_method="spawn",
     )
+
+
+def test_copy_recipe_and_old_teacher(tmp_path):
+    arch = pytest.importorskip("architecture")
+    recipe = Recipe(id="copy", steps=128, model="research", architecture={"copy_dim": 64})
+    for width in (0, 64):
+        assert replace(recipe, architecture={"copy_dim": width}).architecture["copy_dim"] == width
+    for width in (True, False, 64.0, "64", -1, 1, 32, 128):
+        with pytest.raises(ValueError, match="copy_dim"):
+            replace(recipe, architecture={"copy_dim": width})
+    with pytest.raises(ValueError, match="retrieved"):
+        replace(recipe, architecture={"copy_dim": 64, "retrieval": "none"})
+    with pytest.raises(ValueError, match="outside protocol"):
+        replace(recipe, model="controls", architecture={"family": "sparse", "copy_dim": 64})
+    disabled = arch.build_model(arch.preset("tiny"))
+    assert disabled.cfg.copy_dim == 0 and disabled.copy_head is None
+    path = tmp_path / "old-teacher.pt"
+    cfg = asdict(disabled.cfg)
+    cfg.pop("copy_dim")
+    meta = dict(
+        config=cfg, inventory=INVENTORY, long_dev=LONG_DEV, recipe={"model": "research"}, step=128
+    )
+    store.publish(path, disabled, train.optimizer(disabled, False), meta)
+    latent = replace(
+        recipe, architecture=dict(refinement="diffusion", copy_dim=64), teacher_sha256=sha(path)
+    )
+    student = arch.build_model(arch.preset("tiny", **latent.architecture))
+    teacher = load_teacher(path, latent, student, torch.device("cpu"))
+    assert teacher.copy_head is None
+    torch.testing.assert_close(disabled.state_dict(), teacher.state_dict())

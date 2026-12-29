@@ -154,3 +154,9 @@ The worker stores the verified scheduler release manifest digest alongside its f
 Version 2 of the execution record accounts for fused SDPA operations. Let Q and K be query and key lengths. For each visible query–key pair and query head, the forward score and value products cost `2 × (d_q + d_v)` matrix FLOPs. Fused backward reconstructs the score and propagates through both products, yielding `2 × (3 d_q + 2 d_v)`. Grouped-query heads share keys but each still performs those contractions.
 
 For fused causal tiles the primary estimate counts the visible triangle, including lower-right alignment on cached prefixes. The full unmasked rectangle is also recorded. General additive masks and explicit batched matrix multiplies are charged at the actual rectangular tensor dimensions, including the padded portion of a window tile. Kernel padding and hardware skipping can differ from the logical count, so retain measured time and memory alongside the estimate.
+
+## Optional copy head
+
+On the copy-aware research release, set `architecture.copy_dim` to the integer 64 to train the copy head. The default is 0 and adds no copy parameters. Both decoders are supported with active retrieval. The controls, legacy model and retrieval-disabled variants reject an enabled head. The worker never supplies oracle evidence to the prediction path.
+
+A matched pair should fix its seed, exposure, data, objective and execution policy, varying only `copy_dim` and the run ID. Use the matched copy-aware development scorer for checkpoints from that release. Older, pre-copy teacher receipts can omit only the disabled copy setting and still require strict parameter and digest verification. Keep prior source archives for all older worker resumes and score reproductions.

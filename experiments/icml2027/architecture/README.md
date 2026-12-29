@@ -71,3 +71,17 @@ Pass a mutable `diagnostics` dictionary to `prepare` or `predict`. It returns ab
 The tests cover explicit FP64 exclusion, collision-heavy index replay, strict legacy packed gradients, stream checkpoint recomputation, the eight hierarchy/decoder/state combinations, training-only labels, seeded diffusion, and one selection plus one clean write on generation. They establish implementation behavior on synthetic CPU cases. H100 throughput, long-context recall and learning quality require independent measured runs.
 
 See [packed path measurements](PROFILE.md) for CPU reproduction, archive scaling and the proposed H100 qualification policies. With a single stack, the retained layer count applies to former encoder layers now at the front of the decoder.
+
+## Optional selected-page copy read
+
+The repair is one extra switch on a research arm. `copy_dim=0` is the default and creates no new trainable tensors, token archive, vocabulary projection or sampling work. `copy_dim=64` requires a sparse route. It adds 54,945 parameters at 200M. Store the complete config with the new release. Old weight dictionaries remain strictly compatible when the head is disabled.
+
+The activated head reads only the two selected older pages. The latest automatic page stays in the normal exact partition. Each selected address uses the existing value projection plus a learned source embedding. A projected final hidden and learned destination slot score the 32 source positions with an additional learned slot-pair bias. A learned scalar gate mixes the ordinary vocabulary distribution and the sum of pointer probabilities for each token ID. Its initial value is 1%. All positions start with the same prior gate. No answer offset or evidence label is available to this selector. If no valid source exists, all probability comes from the vocabulary head.
+
+Training computes the mixture likelihood for the target only. Source keys are prepared once, after routing and background exclusion. They are reused across every decoder reveal. The copy read never changes the recurrent state, latent carry, retrieved pages or correction formula. Each committed token adds one int32 ID to the archive, totaling 2 MiB per stream at 524,288 positions with full retention. Host and FIFO settings follow the exact archive. The shuffle intervention keeps keys fixed and rotates the copied token IDs with their corresponding values.
+
+- Use `model.score_slots(h, bank, selection)` for evaluation. With the head active and a prepared pointer bank it returns normalized log probabilities. Selection accepts an integer slot, a Boolean mask or a tuple such as `(slice(None), 0, k)`. Use the full block hidden tensor as input.
+- `predict` applies the mixture to first-slot scoring, greedy generation and sampling. `diagnostics={"no_copy": True}` disables the projection and mixture for that read.
+- `model.logits(h)` and `score_slots(..., copy=False)` return vocabulary-only logits. Compare distributions after applying log-softmax where required. `architecture.load_without_copy(config, weights)` builds a strict evaluation model with the copy weights removed for paired rescoring.
+
+Tests include independent duplicate-token probability sums, masked padding that shares a valid token ID, empty history, causal perturbations, partial prompts, checkpointed replay and a small artificial position-learning check. That last check only establishes that token CE can train the pointer. It does not establish useful retrieval or language gains.

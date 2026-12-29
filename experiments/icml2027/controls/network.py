@@ -6,6 +6,7 @@ from typing import NamedTuple
 import torch
 from torch import nn
 from torch.nn import functional as F
+from torch.utils._pytree import tree_flatten, tree_unflatten
 from torch.utils.checkpoint import checkpoint
 
 import model as block
@@ -13,6 +14,21 @@ from architecture import archive, vocabulary
 from architecture.refinement import row_seeds
 from . import attention, sparse
 from .config import ModelConfig
+
+
+def _checkpoint(function, *args):
+    """Expose every tensor to outer replay, even inside nested cache records.
+
+    Non-reentrant checkpoint saves only top-level tensor arguments through
+    saved_tensors_hooks. Passing a tuple intact pins its tensor payload in a
+    Python closure, beyond the reach of the enclosing checkpoint.
+    """
+    leaves, spec = tree_flatten(args)
+
+    def invoke(*entries):
+        return function(*tree_unflatten(entries, spec))
+
+    return checkpoint(invoke, *leaves, use_reentrant=False, preserve_rng_state=False)
 
 
 class State(NamedTuple):
@@ -126,11 +142,7 @@ class Control(nn.Module):
         cache = []
         for i, layer in enumerate(self.layers):
             args = (x, rotation, None if state is None else state.layers[i], read)
-            x, layer_cache, mass = (
-                checkpoint(layer, *args, use_reentrant=False, preserve_rng_state=False)
-                if ck and i >= keep
-                else layer(*args)
-            )
+            x, layer_cache, mass = _checkpoint(layer, *args) if ck and i >= keep else layer(*args)
             cache.append(layer_cache)
         full = self.final(x)
         next_state = State(offset + n, tuple(cache), full[:, -1:].clone(), index, mass)
@@ -250,9 +262,7 @@ class Control(nn.Module):
             ):
                 costs.append(self._ce(f, y, table))
             else:
-                costs.append(
-                    checkpoint(self._ce, f, y, table, use_reentrant=False, preserve_rng_state=False)
-                )
+                costs.append(_checkpoint(self._ce, f, y, table))
         per = hidden.new_zeros(ids.numel(), dtype=torch.float32).scatter(0, idx, torch.cat(costs))
         row = (per.view_as(ids) * weights).sum(-1)
         return torch.stack((row, state.mass.expand_as(row) * ids.size(1))), state
@@ -289,7 +299,7 @@ class Control(nn.Module):
                 j = min(i + segment, end)
                 args = (ids[:, i:j], weight[:, i // 32 : j // 32].reshape(b, -1), state, ck, policy)
                 z, state = (
-                    checkpoint(self._segment, *args, use_reentrant=False, preserve_rng_state=False)
+                    _checkpoint(self._segment, *args)
                     if ck and policy is None
                     else self._segment(*args)
                 )
@@ -300,11 +310,7 @@ class Control(nn.Module):
         state = None
         for i in range(0, n, group * segment):
             args = (i, min(n, i + group * segment), state)
-            z, state = (
-                checkpoint(replay, *args, use_reentrant=False, preserve_rng_state=False)
-                if ck and n > group * segment
-                else replay(*args)
-            )
+            z, state = _checkpoint(replay, *args) if ck and n > group * segment else replay(*args)
             total = total + z
         row, mass = total.unbind()
         zeros = torch.zeros_like(row)

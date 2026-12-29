@@ -67,3 +67,28 @@ The 1B template doubles the K/V and gate-log terms. At 524,288 positions this yi
 - For a single stack the first policy element retains former encoder layers at the start of the decoder. Their larger exact attention maps warrant an initial `[8, 1024, 60]` check. AR scores every plain position. Its vocabulary work rises relative to the expected 62.5% of plain positions masked by four diffusion levels.
 - BF16 packed CE reuses a 121 MiB vocabulary cast across chunks, with independent gradient casts for FP32 accumulation. CPU tests compare every gradient with independent casts for retained and checkpointed logits. Gain supervision tiles across independent blocks to cap each expanded feature tensor around 128 MiB. The cap applies to a single tensor.
 - The execution risks include the active-target index synchronization, high vocabulary bandwidth, duplicate computation under activation checkpointing, pinned teacher residency, FP32 state contractions and FP64 log prefixes. Before sustained work, check allocation peaks including non-PyTorch use, replay, finite gradients and synchronized timing including collectives. The highest-throughput safe policy still needs hardware evidence.
+
+## Streaming carry lifetime
+
+The unmodified research path passed nested archive tuples to each checkpoint. The checkpoint input wrapper retained those Python containers directly. Consequently an outer recomputation group could not release intermediate archive tensors. The streaming fix flattens tensor leaves before entering the checkpoint and reconstructs the same tuple structure inside it. The packed policy never enters this wrapper.
+
+The synthetic replay counts live weak references immediately before backward, deduplicating tensor storage. Each segment contains 64 random tokens. The model has one tiny encoder and one tiny decoder layer, gated memory, indexed retrieval, a persistent two-round loop and the optional copy head. No data release is read. These are observed carry bytes, excluding optimizer state, gradients, other activations, allocator overhead and transient backward workspaces.
+
+| Segments and group | Logical K/V multipliers | Physical K/V multipliers | Total carry bytes before and after | Matching trainable gradients |
+|---|---:|---:|---:|---:|
+| 16, group 4 | 2.00 → 1.00 | 2.25 → 1.00 | 16,965,408 → 3,443,872 | 52/52 |
+| 128, group 16 | 3.50 → 1.50 | 3.75 → 1.50 | 144,630,048 → 8,906,784 | 52/52 |
+
+Both CPU BF16 checks had identical scalar objectives. The fixed-size hash tables dominate the tiny example. The 128-segment measurement is an 8,192-token lifetime check. Its segment count matches 524,288 positions at 4,096 tokens per segment, but neither wall time nor absolute allocated bytes transfer to the full model.
+
+With equally sized segments, the merged chunk after step i has size equal to the largest power of two dividing i, in segments. For S segments with S a power of two, the sum over live prefixes 1 through S−1 is S log₂(S)/2 segments of logical payload. Retaining only group boundaries replaces S by the number of groups inside the logarithm when group sizes and counts are also powers of two. A single outer group has no outer replay and still retains its individual segment boundaries. Partial final groups and shared Q/K/V allocations change the physical byte ratios. During backward, recomputing a group temporarily activates its inner checkpoints. Peak accelerator memory and replay latency still need measurement.
+
+```bash
+python experiments/icml2027/architecture/tests/profile_retention.py --segments 16 --group 4
+python experiments/icml2027/architecture/tests/profile_retention.py --segments 128 --group 16
+python experiments/icml2027/architecture/tests/profile_retention.py --segments 8 --group 4 --latent
+```
+
+A separate check exposed retained rotary tensors and decoder banks inside layer checkpoints even after outer carry flattening. The streaming path therefore also flattens these layer inputs. With eight 64-token segments, group four and persistent latent diffusion, the live rotary tuples went from 16,384 to zero observed bytes before backward. The live decoder banks went from 68,480 to zero. The scalar objective and all 52 gradients matched exactly. A second AR fixture checks every stored prefix tensor including index buckets, latent carry, selected-page archives and FP64 gate logs. Replacing the last 32 tokens leaves every preceding segment unchanged.
+
+The pre-backward lifetime check does not measure peak memory. At 524,288 positions one ungrouped 200M row could hold approximately 128 MiB in FP32 rotary tuples and 1,425 MiB in per-block banks using BF16 exact K/V and FP32 background states. The fixed-memory index, group-boundary archives, teacher targets and transient backward allocations remain material. Always validate the chosen group size under the actual precision and parallelism.

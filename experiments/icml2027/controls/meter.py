@@ -180,6 +180,10 @@ class _Block(_Metered):
             _sum(m, "committed_tokens", added * 16)
             history = getattr(carry, "history", None)
             factors = None if history is None else history[1]
+            copy_ids = getattr(carry, "copy_ids", None)
+            copy_read = not commit_only and not legacy and len(result[1]) == 6
+            if copy_read:
+                _sum(m, "copy_candidates", result[1][5].valid.sum().item())
             remote = (
                 not legacy
                 and blocks.device.type != "cpu"
@@ -191,6 +195,7 @@ class _Block(_Metered):
                     _item_bytes(carry.keys)
                     + _item_bytes(carry.values)
                     + (0 if factors is None else _item_bytes(factors))
+                    + (0 if copy_ids is None else _item_bytes(copy_ids))
                 )
             selected = info.get("selected")
             if not commit_only:
@@ -213,6 +218,9 @@ class _Block(_Metered):
                     slots = b * s * 3
                     d2h += slots * 8 * 2
                     h2d += slots * (_item_bytes(carry.keys) + _item_bytes(carry.values))
+                    if copy_read and copy_ids is not None:
+                        d2h += b * s * 2 * 8
+                        h2d += b * s * 2 * _item_bytes(copy_ids)
                     if factors is not None and not disabled and self.cfg.correction == "surviving":
                         d2h += b * s * 2 * 8
                         h2d += b * s * 2 * _item_bytes(factors)
@@ -222,7 +230,11 @@ class _Block(_Metered):
             if resident is not None:
                 saved = getattr(resident, "history", None)
                 kv = resident[4:6]
-                archive = (kv, resident[6], None if saved is None else saved[1])
+                stored_ids = getattr(resident, "copy_ids", None)
+                if stored_ids is not None:
+                    for place, amount in _bytes(stored_ids).items():
+                        _peak(m, f"copy_id_{place}_bytes", amount)
+                archive = (kv, resident[6], None if saved is None else saved[1], stored_ids)
                 _record(m, resident, kv, archive, None if legacy else resident.index)
             return result
 

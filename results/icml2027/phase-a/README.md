@@ -72,3 +72,16 @@ A separate 512-position synthetic task uses 16 possible values represented by fo
 | [Evidence and two tied latent updates](tiny-loop.json) | 46,080 | 128/128 | 6/128 | 6/128 |
 
 The supervised router learned this artificial lookup, while generation remained near the one-in-sixteen guessing rate. This is a diagnostic on a tiny, repetitive task. It does not predict the real model's ability to use natural documents. See the [analysis scripts](../../../experiments/icml2027/analysis_dev/README.md).
+
+## Sensitivity to page choice and token position
+
+In the [same recorded H100 interventions](paired-linear.json), mean live minus linear-only four-position masked NLL was +0.00003 at A-128, −0.03685 at B-128 and **+0.24153** at B-4,736. The last paired 95% document interval is [+0.14735, +0.33415] over 10,000 draws. The linear-only intervention changes recent and distant reads together. These observations motivate separating page selection from decoding. They cannot identify which read accounts for the effect or establish a next-token advantage.
+
+The new [copy path](../../../experiments/icml2027/architecture/copy_read.py) mixes vocabulary probability with a learned pointer restricted to two selected historical pages. It starts with 1% copy probability when pages are available. We trained for 400 updates on the same synthetic streams as above and evaluated with the head enabled and disabled at the same weights. The shifted test rotates each non-query 16-token page by one to four slots. Key and value move together, while the query and correct output stay unchanged.
+
+| CPU synthetic run | Parameters | Correct page | Exact | Head disabled | Shifted page hit | Shifted exact | Shifted, disabled |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [Pointer only](tiny-copy.json) | 52,961 | 128 | 123 | 3 | 121 | 73 | 3 |
+| [Pointer and two tied state updates](tiny-copy-loop.json) | 54,337 | 128 | 128 | 10 | 126 | 39 | 10 |
+
+All counts are out of 128. Both models achieve high accuracy on the familiar layout. The shifted drop persists even when retrieval remains accurate. The task repeats a single symbol four times, and the models differ in parameter count. We have no evidence here of robust copying on four distinct tokens, a causal advantage for iteration, or an improvement on Nex.

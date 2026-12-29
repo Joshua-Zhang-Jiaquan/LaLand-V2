@@ -10,7 +10,7 @@ from torch.nn import functional as F
 import links
 from data import PANEL, TOKENIZER, check, sha
 from evaluate import DOMAINS, panel
-from .development import _diag_values, _region_metric, _tensor
+from .development import _diag_values, _region_metric, _tensor, slot_logits
 
 VERSION = "icml2027-development-linked-v1"
 TASKS = ("span", "related", "math", "update")
@@ -125,7 +125,7 @@ def _read(m, state, seed, mode, forced=None):
     return (rot, plan, bank), info
 
 
-def _predict(m, prepared, seed):
+def _predict(m, prepared, seed, *, copy=True):
     """Same greedy reveal order as predict, ending AR after four emitted slots."""
     y = torch.full((1, 1, 32), m.cfg.mask_id, dtype=torch.long, device=m.bos.device)
     rng = torch.Generator(device=y.device).manual_seed(seed)
@@ -136,16 +136,16 @@ def _predict(m, prepared, seed):
         h, _, mass = m.denoise(y, y.new_full((1, 1), t), *prepared)
         ok.logical_and_(torch.isfinite(mass).all())
         if k == 0:
-            first = m.logits(h[:, 0, 0])
-            masked = None if ar else m.logits(h[0, 0, :4])
+            first = slot_logits(m, h, prepared[2], (slice(None), 0, 0), copy=copy)
+            masked = None if ar else slot_logits(m, h, prepared[2], (0, 0, slice(0, 4)), copy=copy)
         if ar:
-            logits = m.logits(h[:, 0, k])
+            logits = slot_logits(m, h, prepared[2], (slice(None), 0, k), copy=copy)
             y[:, 0, k] = logits.argmax(-1)
         else:
             mask = (y == m.cfg.mask_id) & (
                 torch.rand(y.shape, device=y.device, generator=rng) < 1 / t
             )
-            logits = m.logits(h[mask])
+            logits = slot_logits(m, h, prepared[2], mask, copy=copy)
             if len(logits):
                 y[mask] = logits.argmax(-1)
         ok.logical_and_(torch.isfinite(logits).all())
@@ -153,9 +153,9 @@ def _predict(m, prepared, seed):
     return y[0, 0, :4], first, masked
 
 
-def _score(m, prepared, seed, target, stale):
+def _score(m, prepared, seed, target, stale, *, copy=True):
     # Finish the entire deployed prediction before exposing any true answer token.
-    predicted, first, masked = _predict(m, prepared, seed)
+    predicted, first, masked = _predict(m, prepared, seed, copy=copy)
     n = len(target)
     y = torch.full((1, 1, 32), m.cfg.mask_id, dtype=torch.long, device=m.bos.device)
     preds = [first]
@@ -163,7 +163,7 @@ def _score(m, prepared, seed, target, stale):
         y[0, 0, k - 1] = target[k - 1]
         t = 1 if masked is None else 4
         h, _, _ = m.denoise(y, y.new_full((1, 1), t), *prepared)
-        preds.append(m.logits(h[:, 0, k]))
+        preds.append(slot_logits(m, h, prepared[2], (slice(None), 0, k), copy=copy))
     causal = F.cross_entropy(torch.cat(preds), target, reduction="none")
     check(bool(torch.isfinite(causal).all()), "nonfinite linked causal NLL")
     result = dict(
@@ -182,8 +182,9 @@ def _score(m, prepared, seed, target, stale):
 
 
 @torch.no_grad()
-def score_document(m, tokens, annotations, task, seed, oracle=False):
+def score_document(m, tokens, annotations, task, seed, oracle=False, *, head_off=False):
     check(not m.training, "switch to eval mode")
+    check(not head_off or getattr(m.cfg, "copy_dim", 0), "head-off requires a copy model")
     if oracle:
         check(
             getattr(m.cfg, "correction", None) != "evicted"
@@ -206,14 +207,22 @@ def score_document(m, tokens, annotations, task, seed, oracle=False):
         target = _tensor(m, tokens[a:b])
         evidence = ann["evidence"]
         stale = _tensor(m, tokens[evidence[0] + 8 : evidence[0] + 12]) if task == "update" else None
-        learned = _score(m, prepared, seed + q, target, stale)
         required = required_pages(task, evidence)
-        results = {"learned": learned}
+        results = {}
+
+        def measurements(mode, read):
+            results[mode] = _score(m, read, seed + q, target, stale)
+            if head_off:
+                # Change the readout only. Both branches share the actual bank
+                # object, prefix plan, route and reveal RNG. No second lookup.
+                results[mode + "_head_off"] = _score(m, read, seed + q, target, stale, copy=False)
+
+        measurements("learned", prepared)
         if oracle:
             pairs = forced_pairs(task, evidence, route["pages"], a // 16, seed + q + 100000)
             for mode, pair in pairs.items():
                 bank, _ = _read(m, state, seed + q, mode, pair)
-                results[mode] = _score(m, bank, seed + q, target, stale)
+                measurements(mode, bank)
         rows.append(
             dict(
                 query=q,
@@ -229,11 +238,13 @@ def score_document(m, tokens, annotations, task, seed, oracle=False):
     return rows
 
 
-def linked_evaluate(m, root, rank, world, oracle=False):
+def linked_evaluate(m, root, rank, world, oracle=False, *, head_off=False):
     records = []
     for identity, tokens, annotations in documents(root, rank, world):
         seed = 210000 + LANGUAGES.index(identity["domain"]) * 10000 + identity["id"] * 100
-        rows = score_document(m, tokens, annotations, identity["task"], seed, oracle)
+        rows = score_document(
+            m, tokens, annotations, identity["task"], seed, oracle, head_off=head_off
+        )
         records.append(dict(**identity, answers=rows))
     return dict(
         protocol=VERSION,
@@ -245,6 +256,7 @@ def linked_evaluate(m, root, rank, world, oracle=False):
         decoder=getattr(m.cfg, "decoder", "diffusion"),
         region_metric=_region_metric(m),
         oracle=oracle,
+        head_off=head_off,
         records=records,
     )
 
@@ -284,38 +296,48 @@ def _summary(records, modes, decoder):
     return scores
 
 
-def _paired(records, decoder):
-    # 4 documents per language/task. A draw resamples all 16 linked queries together.
+def _paired(records, decoder, oracle, head_off):
+    # A draw resamples all 16 queries from a document together, within task and language.
     groups = [
         [r for r in records if r["domain"] == d and r["task"] == k]
         for d in LANGUAGES
         for k in TASKS
     ]
-    rng = np.random.default_rng(42)
-    ids = rng.integers(0, 4, size=(8, 10000, 4))
+    ids = np.random.default_rng(42).integers(0, 4, size=(8, 10000, 4))
     pairs = {}
-    for metric in ("causal_nll", "masked_nll") if decoder == "diffusion" else ("causal_nll",):
-        for left, right in (("learned", "oracle"), ("wrong", "oracle")):
+    routes = ("learned", "oracle", "wrong") if oracle else ("learned",)
+    contrasts = [("learned", "oracle"), ("wrong", "oracle")] if oracle else []
+    if head_off:
+        contrasts.extend((mode + "_head_off", mode) for mode in routes)
+    metrics = ["causal_nll", "first_nll", "exact"]
+    if decoder == "diffusion":
+        metrics.append("masked_nll")
+
+    def sample(x):
+        return x[np.arange(8)[:, None, None], ids].sum((0, 2))
+
+    for metric in metrics:
+
+        def weight(row):
+            return row["tokens"] if metric in ("causal_nll", "masked_nll") else 1
+
+        counts = np.array(
+            [[sum(weight(r) for r in doc["answers"]) for doc in docs] for docs in groups]
+        )
+        denominator = sample(counts)
+        for left, right in contrasts:
             diffs = np.array(
                 [
                     [
                         sum(
-                            (r[left][metric] - r[right][metric]) * r["tokens"]
-                            for r in doc["answers"]
+                            (r[left][metric] - r[right][metric]) * weight(r) for r in doc["answers"]
                         )
                         for doc in docs
                     ]
                     for docs in groups
                 ]
             )
-            counts = np.array(
-                [[sum(r["tokens"] for r in doc["answers"]) for doc in docs] for docs in groups]
-            )
-
-            def sample(x):
-                return x[np.arange(8)[:, None, None], ids].sum((0, 2))
-
-            ci = np.quantile(sample(diffs) / sample(counts), [0.025, 0.975])
+            ci = np.quantile(sample(diffs) / denominator, [0.025, 0.975])
             pairs[f"{left}_minus_{right}_{metric}"] = dict(
                 estimate=float(diffs.sum() / counts.sum()), ci95=ci.tolist()
             )
@@ -326,6 +348,7 @@ def linked_aggregate(parts):
     first = parts[0]
     decoder = first["decoder"]
     oracle = first["oracle"]
+    head_off = first.get("head_off", False)
     identity = dict(
         protocol=VERSION,
         split="development",
@@ -338,6 +361,8 @@ def linked_aggregate(parts):
     )
     check(
         type(oracle) is bool
+        and type(head_off) is bool
+        and all(p.get("head_off", False) == head_off for p in parts)
         and decoder in ("diffusion", "ar")
         and sorted(p["rank"] for p in parts) == list(range(len(parts)))
         and all(all(p[k] == v for k, v in identity.items()) for p in parts),
@@ -353,6 +378,8 @@ def linked_aggregate(parts):
         "changed development bindings",
     )
     modes = ("learned", "oracle", "wrong") if oracle else ("learned",)
+    if head_off:
+        modes += tuple(mode + "_head_off" for mode in modes)
     for doc in records:
         check([r["query"] for r in doc["answers"]] == list(range(16)), "missing linked answer")
         for r in doc["answers"]:
@@ -382,6 +409,7 @@ def linked_aggregate(parts):
         languages={
             d: _summary([r for r in records if r["domain"] == d], modes, decoder) for d in LANGUAGES
         },
-        paired=_paired(records, decoder) if oracle else {},
+        head_off=head_off,
+        paired=_paired(records, decoder, oracle, head_off) if oracle or head_off else {},
         records=records,
     )

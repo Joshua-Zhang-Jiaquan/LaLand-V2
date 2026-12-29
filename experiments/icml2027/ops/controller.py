@@ -264,7 +264,7 @@ def check_inputs(private, pilot, s):
             require(side["arm"] == f.parent.name, "wrong pilot")
         require(digest(f) == side["sha256"], "payload mismatch")
         checks[name] = side["sha256"]
-    if s["kind"] == "score" or s.get("config", {}).get("model") == "research":
+    if s["kind"] == "score" or s.get("config", {}).get("model") in ("research", "controls"):
         require(
             digest(pilot.parent / "runtime/wheels" / TOKENIZERS) == TOKENIZER_WHEEL,
             "tokenizer package",
@@ -293,7 +293,8 @@ def validate_spec(s):
             and len(set(refs)) == len(refs)
             and all(permitted_checkpoint(x) for x in refs)
             and type(s["oracle"]) == bool
-            and type(s["language"]) == bool,
+            and type(s["language"]) == bool
+            and type(s.get("head_off", False)) == bool,
             "invalid development score",
         )
     else:

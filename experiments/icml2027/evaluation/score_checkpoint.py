@@ -9,12 +9,13 @@ from dataclasses import asdict
 from datetime import timedelta
 from pathlib import Path
 
+import numpy as np
 import torch
 import torch.distributed as dist
 
 import model
 from data import bundle_path, bundles, check, read, save, schedule, sha
-from . import development, diagnose, linked
+from . import controls, development, diagnose, linked
 
 # Legacy normalization screen release. Its frozen architecture remains byte-identical
 # to the pilot even after the training package acquires research variants.
@@ -23,7 +24,7 @@ INVENTORY = "bf70033b4fef221b14537149dc092c686fe650ccf1ccb6ab592c8001d003486e"
 
 
 def source_id():
-    files = ("__init__.py", "development.py", "linked.py", "score_checkpoint.py")
+    files = ("__init__.py", "development.py", "linked.py", "controls.py", "score_checkpoint.py")
     source = (
         diagnose.evaluator_identity()
         + linked.LINKS
@@ -52,7 +53,10 @@ def _validate_research(meta, root):
     if recipe.model == "legacy_b":
         cfg = model.pilot(True)
     else:
-        from architecture import preset
+        if recipe.model == "controls":
+            from controls import preset
+        else:
+            from architecture import preset
 
         cfg = preset(**{"size": "200m", **recipe.architecture})
     check(meta["config"] == asdict(cfg), "inconsistent architecture")
@@ -131,6 +135,7 @@ def load(path, root, device, rank):
         step=meta["step"],
         seed=meta["seed"],
         parameters=sum(p.numel() for p in m.parameters()),
+        copy_dim=getattr(m.cfg, "copy_dim", 0),
         source=meta["source"],
         sha256=h,
         evaluator=code,
@@ -153,13 +158,34 @@ def _complete(directory, files):
     check(read(directory / "complete.json")["files"] == files, "failed completion receipt")
 
 
+def _head_effect(rows):
+    """Fixed-route language contrast, stratified by all four natural domains."""
+    rng = np.random.default_rng(42)
+    indices = rng.integers(0, 64, size=(4, 10000, 64))
+    result = {}
+    for key in ("short", "long"):
+        delta = np.array([row[key]["head_off_nll"] - row[key]["nll"] for row in rows]).reshape(
+            4, 64
+        )
+        samples = delta[np.arange(4)[:, None, None], indices].mean((0, 2))
+        result[key] = dict(
+            estimate=float(delta.mean()), ci95=np.quantile(samples, [0.025, 0.975]).tolist()
+        )
+    return result
+
+
 def _publish(out, identity, parts, workers):
-    report = linked.linked_aggregate([p["linked"] for p in parts])
+    is_control = identity.get("model") == "controls"
+    report = (controls if is_control else linked).linked_aggregate([p["linked"] for p in parts])
     rows = dict(linked=report.pop("records"))
     payload = dict(checkpoint=identity, split="development", linked=report, **workers)
     if parts[0]["language"] is not None:
-        language = development.aggregate([p["language"] for p in parts])
+        language = (controls if is_control else development).aggregate(
+            [p["language"] for p in parts]
+        )
         rows["language"] = language.pop("rows")
+        if report.get("head_off"):
+            language["head_off_minus_live_nll"] = _head_effect(rows["language"])
         payload["language"] = language
     out.mkdir()
     files = _write(out, {"aggregate.json": payload, "rows.json": rows})
@@ -195,9 +221,16 @@ def execute(args, rank, world):
             torch.inference_mode(),
             torch.autocast("cuda", dtype=torch.bfloat16, cache_enabled=False),
         ):
-            panel = linked.linked_evaluate(m, args.data, rank, world, args.oracle)
+            head_off = bool(args.head_off and getattr(m.cfg, "copy_dim", 0))
+            if rank == 0 and args.head_off and not head_off:
+                print("head-off unavailable on a model without the optional copy head", flush=True)
+            is_control = identity["model"] == "controls"
+            link_api = controls if is_control else linked
+            language_api = controls if is_control else development
+            extra = {} if is_control else {"head_off": head_off}
+            panel = link_api.linked_evaluate(m, args.data, rank, world, args.oracle, **extra)
             language = (
-                development.evaluate(m, args.data, rank, world, 16384, False)
+                language_api.evaluate(m, args.data, rank, world, 16384, False, **extra)
                 if args.language
                 else None
             )
@@ -233,6 +266,7 @@ def execute(args, rank, world):
                 "index.json": dict(
                     split="development",
                     oracle=args.oracle,
+                    head_off_requested=args.head_off,
                     language=args.language,
                     entries=entries,
                     seconds=time.perf_counter() - start,
@@ -258,6 +292,9 @@ def main():
     )
     parser.add_argument(
         "--language", action="store_true", help="also score 256 matched 4K/16K suffixes"
+    )
+    parser.add_argument(
+        "--head-off", action="store_true", help="also disable the copy head on the same read"
     )
     args = parser.parse_args()
     os.umask(0o077)

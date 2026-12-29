@@ -63,12 +63,14 @@ def causal_layer(layer, x, rot, bank):
     return x, (q.detach(), k.detach(), v.detach(), log_c.detach()), frac.detach().mean()
 
 
-def ar_denoise(model, noisy, rot, plan, bank, ck, keep_body=0):
+def ar_denoise(model, noisy, rot, plan, bank, ck, keep_body=0, stream_checkpoint=None):
     # A learned boundary symbol is followed by exactly slots 0..30. Current
     # clean tokens cannot enter their own logits through either residual path.
     x = model.embed(F.pad(noisy[..., :-1], (1, 0), value=model.cfg.mask_id)) + plan
     for i, layer in enumerate(model.body):
-        if ck and i >= keep_body:
+        if ck and i >= keep_body and stream_checkpoint is not None:
+            x, anchor, mass = stream_checkpoint(causal_layer, layer, x, rot, bank)
+        elif ck and i >= keep_body:
             x, anchor, mass = checkpoint(
                 causal_layer, layer, x, rot, bank, use_reentrant=False, preserve_rng_state=False
             )
@@ -116,11 +118,16 @@ def predict(
     first = None
     rng = None
     ar = c.decoder == "ar"
+    copying = bool(c.copy_dim and len(bank) > 5)
     for step in range(start, 32) if ar else range((32 - start + 7) // 8, 0, -1):
         t = y.new_full((batch, 1), 1 if ar else step)
         h, _, mass = model.denoise(y, t, rot, plan, bank)
         if first is None:
-            first = model.logits(h[:, 0, start])
+            first = (
+                model.score_slots(h, bank, (slice(None), 0, start))
+                if copying
+                else model.logits(h[:, 0, start])
+            )
             if not generate:
                 return first, None, pages[:, 0], mass
             if not ar or not greedy:
@@ -134,7 +141,18 @@ def predict(
         else:
             u = torch.stack([torch.rand((1, 32), device=dev, generator=g) for g in rng])
             reveal = (y == c.mask_id) & (u < 1 / step)
-        if greedy:
+        if copying:
+            selected = model.score_slots(h, bank, reveal)
+            if greedy:
+                y[reveal] = selected.argmax(-1)
+            else:
+                lengths = reveal.sum((1, 2)).cpu().tolist()
+                for i, (g, logits) in enumerate(zip(rng, selected.split(lengths), strict=True)):
+                    if logits.size(0):
+                        y[i][reveal[i]] = torch.multinomial(
+                            logits.softmax(-1), 1, generator=g
+                        ).flatten()
+        elif greedy:
             y[reveal] = model.logits(h[reveal]).argmax(-1)
         else:
             for i, g in enumerate(rng):
