@@ -13,3 +13,15 @@ python -m pytest -q experiments/icml2027/ops/tests
 ```
 
 The synthetic checks do not measure CUDA memory or throughput. Check finite updates, the real profile and checkpoint replay before extending either arm. Equal seeds and training positions do not imply equal initialization of every common tensor. In particular, modules initialized before the pointer can change its random draw. Interpret the single-seed comparison at the level of the complete systems.
+
+## Full-width CPU check
+
+Using the original screen recipes and the step-128 frozen teacher, [S23](../../../results/icml2027/screens/s23-projection.json) and [S24](../../../results/icml2027/screens/s24-projection.json) each completed a forward and backward pass with a BF16-autocast student and FP32 teacher. The probe fixes one artificial linked example and three random plain rows at width 96. It checks every trainable tensor and the detached teacher. Local and persistent refiner gradient norms were 0.3472 and 0.3460, respectively. Both pointer norms exceeded 0.08. This is a connectivity check at initialization, with zero optimizer updates. It gives no estimate of task accuracy or H100 performance.
+
+Run each probe in a clean one-thread CPU process with the research import path. Outputs must be fresh. The release manifest, entry point, model source, recipe, teacher and probe are identified in each result.
+
+```sh
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=
+python -m campaign.latent_preflight --private "$PRIVATE" --label 23-latent --out "$OUT/s23-projection.json"
+python -m campaign.latent_preflight --private "$PRIVATE" --label 24-latent-persistent --out "$OUT/s24-projection.json"
+```

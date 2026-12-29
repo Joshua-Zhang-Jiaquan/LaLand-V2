@@ -20,3 +20,5 @@ PYTHONPATH=experiments/icml2027 python -m benchmarks.verify
 ```
 
 With pre-staged scorer source, add `--scorers DIR` to verify `DIR/<revision>/<entrypoint>` without importing the files. The checks make no network requests and cannot authorize an evaluation.
+
+The [paired review](../benchmark_review/README.md) preflights nominated models and the complete long-benchmark panel before access. It reports prompt-budget curves separately from evidence distance. It requires independently approved inputs and authorizes no data release.

@@ -95,3 +95,48 @@ panel yielded @QHIST@ exact answers, respectively, while net single-key
 recovery was @PHIST@. Thus two plausible measures of retrieval quality
 moved in different directions late in the run. None of the four models
 achieved a lower text loss with 16K than with 4K context.
+
+\begin{table}[t]
+\caption{Interventions on the frozen lexical reader. Loss is the
+conditional NLL on linked answer tokens. First and Exact count free
+generations with a correct first token or complete answer out of 512.
+The same prefix is used for all four interventions.}
+\label{tab:frozenreader}
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Read & Loss & First & Exact \\
+\midrule
+@INTERVENTIONS@
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What changes when the reader gets the right pages?}
+We froze the lexical model at step 512 and changed the final read,
+recomputing exclusion for each pair (Table~\ref{tab:frozenreader}).
+Forcing the labeled pages reduced loss by @LOSSDROP@ nats, yet
+reduced complete answers by @EXACTDROP@ percentage points.
+Correct updates fell from @DIRECTUPDATES@ to @FORCEDUPDATES@ out of
+128. Neither arithmetic nor indirect lookup yielded a complete answer
+even after this intervention. Disabling copying removed every complete
+answer. The forced pair changes the order or companion of some live
+pages, so its exact score is not an upper bound.
+
+\paragraph{Position within a page.}
+On the 40 single-key trials we moved each 12-token record one to
+four slots within its original page, balancing offsets within language.
+All 40 pages retained first rank. Exact answers fell from @STARTEXACT@
+to @SHIFTEXACT@, and loss increased by @SHIFTCOST@ nats per answer
+token. The failure therefore extends beyond finding the correct page.
+
+\paragraph{Protecting the first page.}
+A post hoc CPU search retained the first lexical page. It allowed
+a second two-hop search to change the companion when its weaker
+trigram link exceeded direct pair coverage and the proposed pair
+included the first page. It changed @PAIRSCHANGED@ pairs. Complete
+evidence rose from @COMPLETEOLD@ to @COMPLETENEW@ of 512
+(+@PAIRSHIFT@ percentage points). Every gain was on indirect keys.
+The extra index adds 2\,MiB per stream at capacity. These counts
+measure access to evidence before generation.

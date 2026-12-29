@@ -111,3 +111,13 @@ python -m analysis_dev.conditional_cpu --verify "$LOGGED_COMPLETE_SHA256" \
 ```
 
 Retain the complete digest from the first process for the second check. Only the verified aggregate is eligible for publication. For the eight-rank replay use [the GPU reader](../conditional_reader/README.md). The [context checks](../context_dev/README.md) and the [operator qualification](../long_probe/README.md) have separate commands and input contracts.
+
+### Interim comparison at 67,108,864 positions
+
+The interim checker reads step 128 only, even when a worker has progressed further. It hashes each model payload, replays the registered screen identity, reconstructs the development aggregates, checks the initial checkpoint replay and takes the timing window from updates 21–120 on eight cards. Only ordered comparisons in the screen schedule are accepted. The original development path is preserved, including its initialization and RNG conventions. These exploratory results have no role in selecting the winner.
+
+```sh
+python -m analysis_dev.interim --private "$PRIVATE" --out "$FRESH_INTERIM" 21 17
+```
+
+The [first comparison](../../../results/icml2027/screens/early-21-17.json) fixes the lexical route. Positive change in context benefit means a larger short-minus-long difference relative to the other system. Both systems can still incur a penalty from the longer input. The interval resamples development documents and conditions on the observed weights.

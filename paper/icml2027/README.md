@@ -29,7 +29,7 @@ Run this check from this directory after integration with the published aggregat
 
     python verify.py --phase-a ../../results/icml2027/phase-a
 
-The checker reads 11 pilot aggregates, one synthetic order probe and nine additional routing and endpoint records, verifies their hashes, reconstructs every measured table row, and checks pilot identities, counts, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
+The checker reads 11 pilot aggregates, one synthetic order probe and eleven additional routing and endpoint records, verifies their hashes, reconstructs every measured table row, and checks pilot identities, counts, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
 
 | Evidence | Aggregate files | Scope |
 |---|---|---|

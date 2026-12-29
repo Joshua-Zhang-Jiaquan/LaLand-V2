@@ -21,6 +21,24 @@ RELEASE = "06ca946929110acb26b94843ac9e5b1354330afc3a11aab657c4ac9ad7559256"
 ORIGIN = "a721636ed5018f4b4cc0f0948eca92cb01b973627ea12e20de39f6c81243f802"
 
 
+LATENT_RELEASE = "03e632bba99bb0ea70c31db5d57fa6c1a504a58e439230359cb0aace443c3990"
+LATENT_ORIGIN = "ebdcad00e9cfa5adfda921433c6fbeea4f4de9b0331c2f70b8ae236fec4689d0"
+TRAINERS = {
+    "research": "cab00d6abf8a36d68f363c7fb88fcfd3af318cee89cc9075df4c6f1df498d284",
+    "controls": "1c52153591857888b0c87a7e86747c52c2a87a501678bf6bb96c92affdbec0f9",
+}
+
+
+def screen_origin(label, architecture):
+    """Only S23 and S24 require the preannounced teacher-placement adapter."""
+    latent = label in ("23-latent", "24-latent-persistent")
+    require(
+        latent == (architecture.get("refinement") == "diffusion"),
+        "unexpected target placement",
+    )
+    return (LATENT_ORIGIN, LATENT_RELEASE) if latent else (ORIGIN, RELEASE)
+
+
 def schedules(anchor=None):
     require(anchor is None or anchor in ANCHORS, "unknown route")
     pairs = [
@@ -85,6 +103,7 @@ def verify_screen(root, reports, label, architecture):
     run = root / "results" / name
     side = read(run / "step-000512.json")
     packet = r["receipt"]
+    commit, release = screen_origin(label, architecture)
     require(
         r["split"] == "development"
         and r["status"] == "complete"
@@ -93,12 +112,12 @@ def verify_screen(root, reports, label, architecture):
         and r["seed"] == side["seed"] == 42
         and r["world"] == side["world"] == 8
         and abs(r["params"] / 199635840 - 1) <= 0.02
-        and packet["commit"] == ORIGIN
-        and packet["release"] == side["release_sha256"] == RELEASE
+        and packet["commit"] == commit
+        and packet["release"] == side["release_sha256"] == release
         and packet["id"] == name
         and r["recipe"] == side["recipe"]
         and r["checkpoint"] == side["sha256"]
-        and r["source"] == side["source"]
+        and r["source"] == side["source"] == TRAINERS[spec["config"]["model"]]
         and (side["inventory"], side["long_dev"], side["annotations"])
         == (INVENTORY, LONG_DEV, expected_annotation(architecture)),
         "unverified development source",

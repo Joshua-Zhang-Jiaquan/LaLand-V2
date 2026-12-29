@@ -163,7 +163,7 @@ def verify(source):
     check(r"\usepackage{icml2027}" in main and r"\icmlauthor{Anonymous Authors}" in main,
           "Review style")
     check("github.com/" not in manuscript + bib, "Repository link in paper")
-    print(f"{len(data)} pilot and {len(PINNED)} additional records, {len(tables)+1} tables, {n+4} rows, {len(keys)} citations verified")
+    print(f"{len(data)} pilot and {len(PINNED)} additional records, {len(tables)+2} tables, {n+8} rows, {len(keys)} citations verified")
 
 
 if __name__ == "__main__":

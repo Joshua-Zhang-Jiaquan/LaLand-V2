@@ -105,6 +105,11 @@ def render(root):
         "These comparisons hold positions fixed. Training time, teacher cost, supervision and decoding can differ. "
         "All screens are exploratory. No confirmation or benchmark cases enter this table.",
         "",
+        "The [routing interventions](CONDITIONAL.md) reuse three frozen readers. "
+        "S23 and S24 alone use the [teacher placement adapter](../../../experiments/icml2027/ops/LATENT.md). "
+        "Every screen has a fixed source, data and checkpoint identity. The comparisons share the seed "
+        "and data order. Modules initialized after an architectural change can draw different initial weights.",
+        "",
         "## Language and answers",
         "",
         "The text panel scores identical 256-token suffixes in 256 documents across four domains. NLL is in natural units per token. "

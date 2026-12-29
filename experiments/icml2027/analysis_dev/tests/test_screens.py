@@ -68,3 +68,19 @@ def test_annotation_hash_depends_on_router_supervision():
     assert expected_annotation(models["14-index"]) == LINKS
     for label in ("15-recent", "17-lexical", "21-local", "36-linear"):
         assert expected_annotation(models[label]) is None
+
+
+def test_release_separation():
+    from analysis_dev.screens import (
+        screen_origin, LATENT_RELEASE, LATENT_ORIGIN, RELEASE, ORIGIN, TRAINERS,
+    )
+
+    assert ORIGIN != LATENT_ORIGIN and RELEASE != LATENT_RELEASE
+    assert TRAINERS["research"] != TRAINERS["controls"]
+    for anchor in ANCHORS:
+        for label, spec in catalog(anchor).items():
+            latent = spec.get("refinement") == "diffusion"
+            expected = (LATENT_ORIGIN, LATENT_RELEASE) if latent else (ORIGIN, RELEASE)
+            assert screen_origin(label, spec) == expected
+            with pytest.raises(ValueError, match="target placement"):
+                screen_origin(label, dict(spec, refinement="none" if latent else "diffusion"))

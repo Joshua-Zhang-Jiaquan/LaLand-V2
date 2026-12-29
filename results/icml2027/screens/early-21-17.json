@@ -1,0 +1,222 @@
+{
+  "draws": 10000,
+  "exploratory": true,
+  "first": {
+    "checkpoint": "8be842059591fcc110e03191675867b84b3788c94bdbc281be71768c76ccc9c7",
+    "development": "fef81290ff11d6b745eaeb8d39497486b0881c13e4c68ed586323ed966e37528",
+    "domains": {
+      "chinese": 8.192233823239803,
+      "english": 7.368436336517334,
+      "math": 6.784669004380703,
+      "qa": 6.414494447410107
+    },
+    "hours": 0.5320106316192282,
+    "id": "s21-local-s42",
+    "linked_correct": 0,
+    "long_nll": 7.189958402886987,
+    "max_abs": 0.0,
+    "net": {
+      "chinese": 1,
+      "english": 0
+    },
+    "release": "06ca946929110acb26b94843ac9e5b1354330afc3a11aab657c4ac9ad7559256",
+    "short_nll": 7.18541562743485,
+    "telemetry": {
+      "first": 21,
+      "last": 120,
+      "mean_board_gib": 72.13782501220703,
+      "mean_memory_fraction": 0.9057140574614696,
+      "mean_power_w": 549.29990234375,
+      "mean_util_pct": 98.369140625,
+      "min_gpu_mean_memory_fraction": 0.9057124290391005,
+      "min_gpu_mean_util_pct": 96.9375,
+      "samples_per_gpu": 64,
+      "seconds": 128.09207725524902
+    },
+    "training_rate": 410459.56753966905
+  },
+  "first_minus_second": {
+    "language": {
+      "change_in_context_benefit": {
+        "ci95": [
+          0.005109647172503173,
+          0.019000519742257888
+        ],
+        "domains": {
+          "chinese": -0.00532347708940506,
+          "english": 0.024175122380256653,
+          "math": 0.012934885919094086,
+          "qa": 0.018173281103372574
+        },
+        "estimate": 0.012489953078329563
+      },
+      "long_nll": {
+        "ci95": [
+          -0.32678153591696174,
+          -0.27079801869113
+        ],
+        "domains": {
+          "chinese": -0.6444130912423134,
+          "english": -0.2197975218296051,
+          "math": -0.13949846476316452,
+          "qa": -0.1970924660563469
+        },
+        "estimate": -0.3002003859728575
+      },
+      "short_nll": {
+        "ci95": [
+          -0.3117194525897503,
+          -0.2620524973375723
+        ],
+        "domains": {
+          "chinese": -0.6497365683317184,
+          "english": -0.19562239944934845,
+          "math": -0.12656357884407043,
+          "qa": -0.17891918495297432
+        },
+        "estimate": -0.2877104328945279
+      }
+    },
+    "linked": {
+      "learned_causal_nll": {
+        "ci95": [
+          0.28243834995643347,
+          0.5364150508952089
+        ],
+        "estimate": 0.3978738817588993,
+        "unit": "tokens"
+      },
+      "learned_exact": {
+        "ci95": [
+          -0.005859375,
+          0.0
+        ],
+        "estimate": -0.001953125,
+        "unit": "answers"
+      },
+      "learned_first_nll": {
+        "ci95": [
+          0.2932481068797642,
+          0.5722886159841436
+        ],
+        "estimate": 0.4213274329667911,
+        "unit": "answers"
+      },
+      "page_recall": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "estimate": 0.0,
+        "unit": "pages"
+      }
+    },
+    "single_key": {
+      "exact": {
+        "ci95": [
+          -0.125,
+          0.05
+        ],
+        "domains": {
+          "chinese": 0.0,
+          "english": -0.05
+        },
+        "estimate": -0.025
+      },
+      "hit": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "domains": {
+          "chinese": 0.0,
+          "english": 0.0
+        },
+        "estimate": 0.0
+      },
+      "latest": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "domains": {
+          "chinese": 0.0,
+          "english": 0.0
+        },
+        "estimate": 0.0
+      },
+      "net": {
+        "ci95": [
+          -0.125,
+          0.05
+        ],
+        "domains": {
+          "chinese": 0.0,
+          "english": -0.05
+        },
+        "estimate": -0.025
+      },
+      "region_hit": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "domains": {
+          "chinese": 0.0,
+          "english": 0.0
+        },
+        "estimate": 0.0
+      },
+      "unrelated": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "domains": {
+          "chinese": 0.0,
+          "english": 0.0
+        },
+        "estimate": 0.0
+      }
+    }
+  },
+  "positions": 67108864,
+  "second": {
+    "checkpoint": "738845e2a73f2628ce863ae0e64f5feacfdcfa8e3fa71c6aff20cdfc321c6275",
+    "development": "71042defe90d86dc4cd3b402a5e10e2d54a55771e170c72832840141ed18331d",
+    "domains": {
+      "chinese": 8.836646914482117,
+      "english": 7.588233858346939,
+      "math": 6.9241674691438675,
+      "qa": 6.6115869134664536
+    },
+    "hours": 0.5245970946819418,
+    "id": "s17-lexical-s42",
+    "linked_correct": 1,
+    "long_nll": 7.490158788859844,
+    "max_abs": 0.0,
+    "net": {
+      "chinese": 1,
+      "english": 1
+    },
+    "release": "06ca946929110acb26b94843ac9e5b1354330afc3a11aab657c4ac9ad7559256",
+    "short_nll": 7.473126060329378,
+    "telemetry": {
+      "first": 21,
+      "last": 120,
+      "mean_board_gib": 72.3486328125,
+      "mean_memory_fraction": 0.9083608185485355,
+      "mean_power_w": 566.5665476190476,
+      "mean_util_pct": 99.35912698412699,
+      "min_gpu_mean_memory_fraction": 0.9083608185485355,
+      "min_gpu_mean_util_pct": 99.17460317460318,
+      "samples_per_gpu": 63,
+      "seconds": 124.52451467514038
+    },
+    "training_rate": 421739.1735628449
+  },
+  "seed": 42,
+  "split": "development",
+  "step": 128,
+  "unit": "paired documents"
+}

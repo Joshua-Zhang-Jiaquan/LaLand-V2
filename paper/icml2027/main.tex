@@ -32,8 +32,9 @@ a copy mechanism and bounded search on matched training streams.
 A lexical index with a pointer recovered 235 of 512 answers, all on
 span and update tasks. It retrieved both operands for 114 of 128
 arithmetic questions but solved none. On indirect queries it never
-located both pages. All four routing-screen models predicted identical
-text suffixes less accurately at 16K than at 4K. These single-seed
+located both pages. Forcing the labeled pages lowered answer loss
+but reduced exact answers to 220. All four routing-screen models had
+higher causal loss on the same suffixes at 16K than at 4K. These single-seed
 development results distinguish success at copying from improved
 language modeling with additional context.
 \end{abstract}
@@ -233,9 +234,10 @@ specifies tests for accuracy, exposure, cost and distance.
 
 \section{Conclusion}
 On fixed development streams, lexical retrieval with a pointer
-supported copying and some revisions. Indirect questions still failed
-at selection, and arithmetic failed even with both operands available.
-The gain on constructed tasks did not extend to better text prediction
+supported copying and some revisions. A second search recovered most
+missing indirect evidence on this panel. Even the labeled pages left
+indirect and arithmetic questions unanswered. The gain on constructed
+tasks did not extend to better text prediction
 when the prefix grew. The next test is whether repeated state updates
 improve use of a fixed read at matched cost. Evidence across training
 seeds, longer distances and model sizes remains open.

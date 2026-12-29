@@ -16,6 +16,8 @@ PINNED = {
     "objective/objectives.json",
     "objective/score-objectives.json",
     "screens/anchor.json",
+    "screens/route-posthoc.json",
+    "screens/conditional-coverage.json",
     *(f"screens/s{slot}-{label}-s42.json" for slot, label in ARMS.items()),
 }
 
@@ -108,6 +110,84 @@ def load(base=BASE):
     return serial, causal, runs
 
 
+def intervention_tokens(runs, base=BASE):
+    """Reconcile the post hoc prefix intervention with the fixed 512-step selection."""
+    post = json.loads((base / "screens/route-posthoc.json").read_text())
+    coverage = json.loads((base / "screens/conditional-coverage.json").read_text())
+    check(post["exploratory"] and post["draws"] == 10000, "wrong route protocol")
+    check(post["split"] == coverage["split"] == "development", "wrong split")
+    for slot, label in (("08", "exhaustive"), ("14", "indexed"), ("17", "lexical")):
+        run = runs[slot]
+        rec = post["records"][label]
+        dev = run["intervals"][-1]["development"]["linked"]
+        linked = rec["linked"]
+        check(
+            rec["checkpoint"]["sha256"] == run["checkpoint"]
+            and rec["world"] == 8
+            and linked["bindings"] == dev["bindings"]
+            and linked["overall"]["queries"] == 512
+            and linked["overall"]["complete_hits"] == dev["overall"]["complete_hits"]
+            and linked["overall"]["learned"]["exact"] == dev["overall"]["learned"]["exact"]
+            and linked["oracle"] and linked["head_off"],
+            "unmatched route intervention",
+        )
+    check(
+        coverage["checkpoint"] == runs["17"]["checkpoint"]
+        and coverage["exploratory"]
+        and not coverage["generation"]
+        and coverage["bindings"] == linked["bindings"],
+        "unmatched prefix intervention",
+    )
+    rows = []
+    for key, name in (
+        ("learned", "Live"),
+        ("oracle", "Forced evidence"),
+        ("wrong", "Wrong pages"),
+        ("learned_head_off", "Live, copy disabled"),
+    ):
+        part = linked["overall"][key]
+        rows.append(
+            f"{name} & {part['causal_nll']:.3f} & {512*part['first']:.0f} & {512*part['exact']:.0f} "
+            + r"\\"
+        )
+    pos = rec["posthoc"]["overall"]
+    pre, shifted = pos["original"], pos["shifted"]
+    stats = coverage["linked"]["overall"]
+    effects = linked["paired"]
+    check(
+        pre["reply_first"] == shifted["reply_first"] == pos["documents"] == 40
+        and stats["lexical"] == linked["overall"]["complete_hits"]
+        and stats["gains"] == stats["protected"] - stats["lexical"]
+        and stats["losses"] == 0
+        and coverage["linked"]["tasks"]["related"]["gains"] == stats["gains"]
+        and linked["tasks"]["math"]["oracle"]["exact"] == 0
+        and linked["tasks"]["related"]["oracle"]["exact"] == 0,
+        "interpretation requires revision",
+    )
+
+    def interval(v, factor=1, digits=3):
+        def fmt(x):
+            return f"{x * factor:.{digits}f}"
+
+        lo, hi = v["ci95"]
+        return f"{fmt(v['estimate'])} [{fmt(lo)}, {fmt(hi)}]"
+
+    return {
+        "INTERVENTIONS": "\n".join(rows),
+        "LOSSDROP": interval(effects["learned_minus_oracle_causal_nll"]),
+        "EXACTDROP": interval(effects["learned_minus_oracle_exact"], 100, 2),
+        "DIRECTUPDATES": str(round(128 * linked["tasks"]["update"]["learned"]["exact"])),
+        "FORCEDUPDATES": str(round(128 * linked["tasks"]["update"]["oracle"]["exact"])),
+        "STARTEXACT": str(pre["live"]["exact"]),
+        "SHIFTEXACT": str(shifted["live"]["exact"]),
+        "SHIFTCOST": interval(rec["posthoc"]["paired"]["shifted_minus_original_live"]["causal_nll"]),
+        "COMPLETEOLD": str(stats["lexical"]),
+        "COMPLETENEW": str(stats["protected"]),
+        "PAIRSHIFT": interval(coverage["linked"]["change"], 100, 2),
+        "PAIRSCHANGED": str(stats["new_pair"]),
+    }
+
+
 def build(base=BASE):
     end, weights, runs = load(base)
     last = end["measurements"][0]["language"]["metrics"]
@@ -145,6 +225,7 @@ def build(base=BASE):
             str(sum(x["domains"][d]["net"] for d in ("english", "chinese"))) for x in history
         ),
     }
+    tokens.update(intervention_tokens(runs, base))
     for k, v in tokens.items():
         check("@" + k + "@" in template, "missing placeholder " + k)
         template = template.replace("@" + k + "@", v)
