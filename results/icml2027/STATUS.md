@@ -311,3 +311,9 @@ The [training support replay](screens/CALIBRATION.md#what-the-56-high-scores-mea
 ## 2026-12-29 18:23 UTC
 
 Two independent fit files and two replays separately agreed byte for byte in the [training-only comparison](screens/SIGNATURE.md). A table of repeated prefix measurements accepted 5,210 correct and five wrong proposals over 16,384 linked questions. The paired affine rule accepted none. The table activated on one of 3,072 ordinary rows and the affine rule on three. All accepted proposals used only 16 patterns. No arithmetic proposal was fully correct. The [public verifier](../../experiments/icml2027/signature_review/review.py) checks the aggregate without raw rows. These are address counts only. No screen, nomination, training allocation or sealed evaluation changed.
+
+## 2026-12-29 18:30 UTC
+
+The [calendar review](../../experiments/icml2027/calendar_review/README.md) reproduces the earlier production forecast and adds the four serial calibration paths. At two free nodes the 200M six-arm projection takes 83 hours at flat rates or 112 with a 10% throughput loss per doubling. The 1B projection misses both limits even at flat historical proxy rates. The optimistic streamed floor is 24,565 positions/s per node. Sixteen arithmetic checks passed. This is a planning gate only.
+
+A third CPU replay of the [ordinary-text support diagnostic](screens/CALIBRATION.md) reproduced the second aggregate byte for byte after the documentation correction. The CPU development replays can resume from their last verified progress files after memory pauses. The scheduler still requires a fresh login.

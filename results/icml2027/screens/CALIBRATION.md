@@ -93,7 +93,7 @@ Here every block is scored from its own prefix with the fixed rule. Counts pool 
 | Calibration | 2 | 4 | 2 | 2/16 | 1.3862 | 1.3872 |
 | Separate training | 4 | 6 | 4 | 8/24 | 5.5449 | 5.5461 |
 
-The two runs reproduced all counts and numerical summaries. A documentation correction between them clarified the retrospective selection and changed the source digest. The archived second receipt is `2089770bad143ea611afabc3f469d96c0d8f06749aaa5ffe658cbe3b699f54bc`. Twelve generated tests passed. The [next training-only comparison](../../../experiments/icml2027/signature_gate/DESIGN.md) tests a different score on fixed training roles. None of these counts represents model generation or a benchmark result.
+The two runs reproduced all counts and numerical summaries. A documentation correction between them clarified the retrospective selection and changed the source digest. A third run with the corrected documentation matched the second file byte for byte. The shared digest is `2089770bad143ea611afabc3f469d96c0d8f06749aaa5ffe658cbe3b699f54bc`. Twelve generated tests passed. The [next training-only comparison](../../../experiments/icml2027/signature_gate/DESIGN.md) tests a different score on fixed training roles. None of these counts represents model generation or a benchmark result.
 
 ## Repeated overlap patterns
 

@@ -1,0 +1,360 @@
+{
+  "assumption": "Identical arms. Historical rate proxy. No queues. Synthetic calibration at the same rates.",
+  "by_tier": {
+    "1b": {
+      "flat": {
+        "assumptions": {
+          "blocked_cards": 0,
+          "packed": 69496.870354011,
+          "reserve": 0.2,
+          "retention": 1.0,
+          "stream": 13027.854387968,
+          "tier": "1b"
+        },
+        "fluid_wall_with_calibration": 169.445322008,
+        "forecast_limits": {
+          "calendar_fluid": 19713.18868147,
+          "calendar_whole_waves": 19713.18868147,
+          "free_nodes": 4,
+          "minimum_with_fluid_schedule": 24564.376613642,
+          "minimum_with_whole_waves": 24564.376613642,
+          "phase_limit": 24564.376613642
+        },
+        "fresh_positions": 20000000000,
+        "jobs_without_pauses": 26,
+        "long_only_hours": 1831.531786559,
+        "minimum_calibration_hours_at_rates": 25.69914714,
+        "physical_update_positions": 20286261248,
+        "planned_hours": 2685.426004994,
+        "production_update_hours_per_arm": 1063.890743142,
+        "projected_concurrent_production_wall": 166.232928616,
+        "remaining_after_replay": 526.54602667,
+        "replay_hours_per_arm": 2.69967245,
+        "segments": [
+          {
+            "kind": "profile",
+            "min_minutes": 21,
+            "min_minutes_reserve_stress": 24,
+            "physical_update_wall": 0.253563968,
+            "steps": 120,
+            "width": 16384
+          },
+          {
+            "kind": "continuation",
+            "min_minutes": 1126,
+            "min_minutes_reserve_stress": 1400,
+            "physical_update_wall": 18.264137835,
+            "steps": 8714,
+            "width": 16384
+          },
+          {
+            "kind": "profile",
+            "min_minutes": 181,
+            "min_minutes_reserve_stress": 224,
+            "physical_update_wall": 2.705265456,
+            "steps": 120,
+            "width": 65536
+          },
+          {
+            "kind": "continuation",
+            "min_minutes": 2617,
+            "min_minutes_reserve_stress": null,
+            "physical_update_wall": 43.105386774,
+            "steps": 1928,
+            "width": 65536
+          },
+          {
+            "kind": "profile",
+            "min_minutes": 355,
+            "min_minutes_reserve_stress": 433,
+            "physical_update_wall": 5.410530912,
+            "steps": 120,
+            "width": 131072
+          },
+          {
+            "kind": "continuation",
+            "min_minutes": 1082,
+            "min_minutes_reserve_stress": 1345,
+            "physical_update_wall": 17.528331551,
+            "steps": 392,
+            "width": 131072
+          },
+          {
+            "kind": "profile",
+            "min_minutes": 680,
+            "min_minutes_reserve_stress": 835,
+            "physical_update_wall": 10.821061825,
+            "steps": 120,
+            "width": 262144
+          },
+          {
+            "kind": "continuation",
+            "min_minutes": 760,
+            "min_minutes_reserve_stress": 943,
+            "physical_update_wall": 12.16251577,
+            "steps": 136,
+            "width": 262144
+          },
+          {
+            "kind": "profile",
+            "min_minutes": 1329,
+            "min_minutes_reserve_stress": 1640,
+            "physical_update_wall": 21.64212365,
+            "steps": 120,
+            "width": 524288
+          },
+          {
+            "kind": "continuation",
+            "min_minutes": 96,
+            "min_minutes_reserve_stress": 120,
+            "physical_update_wall": 1.430884208,
+            "steps": 8,
+            "width": 524288
+          }
+        ],
+        "synthetic_common_min_minutes": 85,
+        "transfer_clock": {
+          "after_exclusive": 880.737564486,
+          "maximum_fractional_delay_exclusive": -0.10625996,
+          "possible_before_band_checks": false,
+          "through_inclusive": 787.15042643
+        },
+        "update_and_replay_hours": 2158.879978324,
+        "wave_wall_with_calibration": 169.445322008,
+        "within_hours_at_assumed_rates": false
+      },
+      "sensitivity": [
+        {
+          "calendar_hours_four_free_nodes": 169.445322008,
+          "necessary_stream_by_free_nodes": [
+            51404.292319254,
+            24564.376613642,
+            24564.376613642,
+            24564.376613642
+          ],
+          "phase_h100_hours": 2685.426004994,
+          "retention_per_doubling": 1.0,
+          "wave_stream_by_free_nodes": [
+            51404.292319254,
+            24564.376613642,
+            24564.376613642,
+            24564.376613642
+          ]
+        },
+        {
+          "calendar_hours_four_free_nodes": 228.356101169,
+          "necessary_stream_by_free_nodes": [
+            72368.722932069,
+            34582.570539266,
+            34582.570539266,
+            34582.570539266
+          ],
+          "phase_h100_hours": 3627.998471569,
+          "retention_per_doubling": 0.9,
+          "wave_stream_by_free_nodes": [
+            72368.722932069,
+            34582.570539266,
+            34582.570539266,
+            34582.570539266
+          ]
+        },
+        {
+          "calendar_hours_four_free_nodes": 406.983877403,
+          "necessary_stream_by_free_nodes": [
+            135936.539784924,
+            64959.485058049,
+            64959.485058049,
+            64959.485058049
+          ],
+          "phase_h100_hours": 6486.0428913,
+          "retention_per_doubling": 0.75,
+          "wave_stream_by_free_nodes": [
+            135936.539784924,
+            64959.485058049,
+            64959.485058049,
+            64959.485058049
+          ]
+        }
+      ]
+    },
+    "200m": {
+      "flat": {
+        "assumptions": {
+          "blocked_cards": 0,
+          "packed": 417530.0,
+          "reserve": 0.2,
+          "retention": 1.0,
+          "stream": 78270.0,
+          "tier": "200m"
+        },
+        "fluid_wall_with_calibration": 41.503610358,
+        "forecast_limits": {
+          "calendar_fluid": 20230.583422028,
+          "calendar_whole_waves": 27355.200763604,
+          "free_nodes": 4,
+          "minimum_with_fluid_schedule": 40395.943680768,
+          "minimum_with_whole_waves": 40395.943680768,
+          "phase_limit": 40395.943680768
+        },
+        "fresh_positions": 60000000000,
+        "jobs_without_pauses": 66,
+        "long_only_hours": 914.562262255,
+        "minimum_calibration_hours_at_rates": 0.0,
+        "physical_update_positions": 60097517568,
+        "planned_hours": 1328.115531464,
+        "production_update_hours_per_arm": 177.082070862,
+        "projected_concurrent_production_wall": 27.669073572,
+        "remaining_after_replay": 262.92698214,
+        "replay_hours_per_arm": 0.449354026,
+        "segments": [
+          {
+            "kind": "profile",
+            "min_minutes": 20,
+            "min_minutes_reserve_stress": 20,
+            "physical_update_wall": 0.042205116,
+            "steps": 120,
+            "width": 16384
+          },
+          {
+            "kind": "continuation",
+            "min_minutes": 203,
+            "min_minutes_reserve_stress": 254,
+            "physical_update_wall": 3.04002208,
+            "steps": 8714,
+            "width": 16384
+          },
+          {
+            "kind": "profile",
+            "min_minutes": 33,
+            "min_minutes_reserve_stress": 39,
+            "physical_update_wall": 0.450284968,
+            "steps": 120,
+            "width": 65536
+          },
+          {
+            "kind": "continuation",
+            "min_minutes": 461,
+            "min_minutes_reserve_stress": 569,
+            "physical_update_wall": 7.174788581,
+            "steps": 1928,
+            "width": 65536
+          },
+          {
+            "kind": "profile",
+            "min_minutes": 61,
+            "min_minutes_reserve_stress": 75,
+            "physical_update_wall": 0.900569936,
+            "steps": 120,
+            "width": 131072
+          },
+          {
+            "kind": "continuation",
+            "min_minutes": 195,
+            "min_minutes_reserve_stress": 244,
+            "physical_update_wall": 2.917548883,
+            "steps": 392,
+            "width": 131072
+          },
+          {
+            "kind": "profile",
+            "min_minutes": 121,
+            "min_minutes_reserve_stress": 149,
+            "physical_update_wall": 1.801139872,
+            "steps": 120,
+            "width": 262144
+          },
+          {
+            "kind": "continuation",
+            "min_minutes": 135,
+            "min_minutes_reserve_stress": 169,
+            "physical_update_wall": 2.024421674,
+            "steps": 136,
+            "width": 262144
+          },
+          {
+            "kind": "profile",
+            "min_minutes": 241,
+            "min_minutes_reserve_stress": 298,
+            "physical_update_wall": 3.602279744,
+            "steps": 120,
+            "width": 524288
+          },
+          {
+            "kind": "continuation",
+            "min_minutes": 20,
+            "min_minutes_reserve_stress": 23,
+            "physical_update_wall": 0.238167256,
+            "steps": 8,
+            "width": 524288
+          }
+        ],
+        "synthetic_common_min_minutes": null,
+        "transfer_clock": null,
+        "update_and_replay_hours": 1065.188549324,
+        "wave_wall_with_calibration": 55.338147144,
+        "within_hours_at_assumed_rates": true
+      },
+      "sensitivity": [
+        {
+          "calendar_hours_four_free_nodes": 55.338147144,
+          "necessary_stream_by_free_nodes": [
+            92522.889942466,
+            42225.934942703,
+            40395.943680768,
+            40395.943680768
+          ],
+          "phase_h100_hours": 1328.115531464,
+          "retention_per_doubling": 1.0,
+          "wave_stream_by_free_nodes": [
+            92522.889942466,
+            42225.934942703,
+            40395.943680768,
+            40395.943680768
+          ]
+        },
+        {
+          "calendar_hours_four_free_nodes": 74.949263863,
+          "necessary_stream_by_free_nodes": [
+            130613.579968778,
+            59609.903385258,
+            57026.52417843,
+            57026.52417843
+          ],
+          "phase_h100_hours": 1798.782332715,
+          "retention_per_doubling": 0.9,
+          "wave_stream_by_free_nodes": [
+            130613.579968778,
+            59609.903385258,
+            57026.52417843,
+            57026.52417843
+          ]
+        },
+        {
+          "calendar_hours_four_free_nodes": 134.413596517,
+          "necessary_stream_by_free_nodes": [
+            246111.207932567,
+            112321.133303262,
+            107453.350203739,
+            107453.350203739
+          ],
+          "phase_h100_hours": 3225.92631641,
+          "retention_per_doubling": 0.75,
+          "wave_stream_by_free_nodes": [
+            246111.207932567,
+            112321.133303262,
+            107453.350203739,
+            107453.350203739
+          ]
+        }
+      ]
+    }
+  },
+  "eligible_for_launch": false,
+  "measured": false,
+  "transfer_clock_example": {
+    "after_exclusive": 529.878892699,
+    "maximum_fractional_delay_exclusive": 0.180123645,
+    "possible_before_band_checks": true,
+    "through_inclusive": 625.322610388
+  }
+}

@@ -38,3 +38,7 @@ The [CPU conversion study](../../../experiments/icml2027/stream_cast/README.md) 
 The [offline billing check](../../../experiments/icml2027/expense_review/README.md) reconciled 37 cached terminal receipts totaling 49.9089 H100-hours. The 46.1578 hours for the 23 screens are included. Three earlier pilot receipts and the provisional S33 endpoint lack terminal bills here. The subtotal is insufficient for an admission decision.
 
 The [native training rehearsal](../../../experiments/icml2027/stream_update/README.md) used two CPU ranks with all 16 answer tokens on one rank. Five variants, including one using a random frozen teacher, matched on loss, gradients, model and optimizer through two global updates. Two fresh runs reproduced the same receipt. The 1B hardware comparison is implemented and remains unrun.
+
+## How much speed is needed before the larger pair?
+
+The [calendar review](../../../experiments/icml2027/calendar_review/README.md) adds serial calibration, checks physical replay cost and separates one-node from multi-node schedules. At the historical matrix estimate the 1B pair projects to 2,685 H100-hours and 169 hours with two free nodes. Long rows alone exceed the allocation. Under flat throughput and a 20% production reserve, both identical arms would need at least 24,565 streamed positions/s per eight-card node at the assumed packed rate. A 10% decline per doubling raises that floor to 34,583. Actual measurements, charges, stage checks and a robust matched exposure remain necessary. The [scenarios](calendar.json) are estimates only.
