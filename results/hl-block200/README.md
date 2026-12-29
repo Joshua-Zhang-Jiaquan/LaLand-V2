@@ -1,16 +1,22 @@
-# H/L 200M pilot preparation
+# H/L 200M training and performance
 
-**2026-12-29 00:37 UTC** · [Model, schedule and decisions](../../experiments/hl-block200/README.md) · [Release inventory](inventory.json) · [Audit](audit.py)
+[Trainer](../../experiments/hl-block200/README.md) · [Training updates](updates.csv) · [Development metrics](development.json) · [Resume receipt](handoff.json) · [Inventory](inventory.json)
 
-The data builder and local submission controller are active. The [4K control comparison](../hl-nex-context/ROUND2.md) completed successfully. All ten D endpoint payloads passed a second hash check. The controller is waiting locally for quota. Two other queued jobs account for all 16 shared H100 slots. There is no new scheduler receipt, trained checkpoint, GPU memory reading or model-quality result yet. No confirmation or test scoring took place.
+## Screen and continuation
 
-## Verified evidence
+Each variant saw 67,108,864 positions in the same 128 updates. B had lower fully masked 16K development CE by 0.147612. The paired 95% interval was [0.118006, 0.179287] over 256 documents. The interval measures document variation at one seed. B continued from its own optimizer state.
 
-- The frozen source passed 13 CPU tests, including future-token isolation, segmented gradient equivalence, checkpoint recovery, rejection of corrupted checkpoints, quota logic and selection rules. A separate two-rank Gloo check matched serial gradients with uneven target counts.
-- On the reduced model with synthetic tokens, both 16,384-position CPU BF16 training steps completed with finite gradients. The final denoiser layer assigned 97.14% of attention weight to summarized history under A and 51.90% under B before the update. This shows a difference in weighting. There is no evidence yet of better answers or lower language loss.
-- 36 releases passed byte verification, ID checks, batch composition and label accounting for **2,415,919,104 input positions** including the shared screen. The 67,108,864-position screen has 64,240 supervised answer tokens. Preparation continues toward the 10B ceiling. The ledger counts each release once.
-- Development preparation verified four matched conditions per query at all five widths. The evaluator groups shuffled streams by recorded English or Chinese label. The 40 constructed 524K queries have evidence gaps of 275,660 to 511,180 positions. This verifies placement only. The earlier standalone 524K diagnostic remains held.
+| Variant | 16K masked CE | First-slot CE | English coarse hits | Chinese coarse hits | Net exact recovery |
+|---|---:|---:|---:|---:|---:|
+| A · original calibration | 7.801036 | 7.728682 | 1/20 | 1/20 | 0/40 |
+| B · length-adjusted | 7.653423 | 7.540948 | 0/20 | 3/20 | 0/40 |
 
-## Next observed outputs
+The screen provides no evidence of useful distant recall yet. At step 815, B reached 427,294,720 positions and development CE 7.337917. Both screens and the continuation used the same plain row-sum objective. See the [normalization caveat](../../experiments/hl-block200/README.md#position-ledger) before interpreting the linked task weight.
 
-The controller requests one node with eight H100s at priority 4 when eligible. Each arm must save and restore at update 2. Development language scores begin at update 32. Update 128 adds retrieval and generation controls, after which the paired selection rule chooses a continuation. If either language fails a stage gate, record the failure and hold the next stage. Keep the losing checkpoint and the winning optimizer state for review.
+## December 29, 2026 · 16K worker replacement
+
+The first eight-H100 worker averaged 50.2% GPU utilization and 10.5% device memory usage in a 20-minute scheduler sample ending around 04:20 UTC. Median throughput over its final 100 training updates was 78,270 positions/s. Step 815 closed cleanly. CPU readback verified the checkpoint digest, model, 208 optimizer state entries, token cursor and release hashes.
+
+The replacement passed 16 CPU tests, serial versus two-rank DDP gradient checks and reduced-width 4 × 16K BF16 backward checks for both variants. The replacement was submitted at 04:24 UTC to calibrate throughput and memory on the same eight-H100 configuration. Neither target is established until measured on actual training updates.
+
+Confirmation and test remain sealed. The independent 524K diagnostic remains held.

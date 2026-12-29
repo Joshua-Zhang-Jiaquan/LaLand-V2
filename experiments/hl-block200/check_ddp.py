@@ -35,6 +35,29 @@ def run(rank, store):
         else:
             for p, g in zip(model.parameters(), grads, strict=True):
                 torch.testing.assert_close(p.grad, g, atol=1e-6, rtol=1e-4)
+    import pack
+
+    x = torch.randint(0, 96, (8, 288))
+    a = torch.zeros_like(x, dtype=torch.bool)
+    a[2, 128:132] = True
+    a[5, 96:99] = True
+
+    class Rows:
+        def get(self, j):
+            return x[j].numpy(), a[j].numpy()
+
+    portion = [dict(answers=bool(y.any())) for y in a]
+    model.zero_grad(set_to_none=True)
+    rows = pack.inputs(Rows(), 0, portion, rank, 2, 77, "cpu")
+    pack.backward(net, rows, 7, 0.05, (1, 128, 32))
+    grads = [p.grad.clone() for p in model.parameters()]
+    model.zero_grad(set_to_none=True)
+    for j in range(8):
+        row = x[j : j + 1]
+        output = model(row, *corruption(row, a[j : j + 1], 42 + 77 * 64 + j), segment=96)
+        split_loss(output, 8, portion[j]["answers"], 7).backward()
+    for p, g in zip(model.parameters(), grads, strict=True):
+        torch.testing.assert_close(p.grad, g, atol=2e-5, rtol=1e-4)
     dist.destroy_process_group()
 
 

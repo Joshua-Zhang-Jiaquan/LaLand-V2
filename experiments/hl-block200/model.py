@@ -433,6 +433,7 @@ class LaLaLanD(nn.Module):
         past=None,
         commit_only=False,
         diagnostics=None,
+        keep_encoder=0,
     ):
         """All live inputs for block b are exclusive of its clean content."""
         b, s, t = blocks.shape
@@ -448,7 +449,11 @@ class LaLaLanD(nn.Module):
             last = self.bos.view(1, 1, d).expand(b, 1, d)
         for layer, cache in zip(self.encoder, prev, strict=True):
             args = (x, rot, None, cache, offset * 16)
-            x, next_state = checkpoint(layer, *args, use_reentrant=False) if ck else layer(*args)
+            x, next_state = (
+                checkpoint(layer, *args, use_reentrant=False, preserve_rng_state=False)
+                if ck and len(enc) >= keep_encoder
+                else layer(*args)
+            )
             enc.append(next_state)
         x = self.enc_norm(x)
         k, v = (
@@ -561,7 +566,44 @@ class LaLaLanD(nn.Module):
             cost = cost + (ce * weights[sl]).sum()
         return torch.stack((cost, route, usable.sum().float(), mass * t.numel())), carry
 
-    def forward(self, ids, mask, t, weight, segment=4096, group=16, ck=True):
+    def packed_loss(self, ids, mask, t, weight, policy):
+        """A single 16K graph per device. Preserve each row's original denominator."""
+        keep, chunk, limit = policy
+        b, n = ids.shape
+        if n > 16384 or n > self.cfg.max_seq or n % 32:
+            raise ValueError("use streamed path above 16K")
+        blocks = ids.view(b, -1, 32)
+        rot = self.rotation(blocks)
+        plan, bank, _, aux, _ = self.prepare(blocks, rot, True, True, keep_encoder=keep)
+        h, anchor, mass = self.denoise(
+            blocks.masked_fill(mask, self.cfg.mask_id), t, rot, plan, bank, True
+        )
+        scores, cands, *args = aux
+        labels = gain_labels(anchor, *args, cands)
+        valid = (cands >= 0).sum(-1) >= 3
+        nll = -F.log_softmax(scores, -1).gather(-1, labels).mean(-1)
+        route = (nll * valid).sum(-1) / valid.sum(-1).clamp_min(1)
+        idx = weight.flatten().nonzero().flatten()
+        features = h.flatten(0, 2).index_select(0, idx)
+        targets = blocks.flatten().index_select(0, idx)
+        loss = []
+        for f, y in zip(features.split(chunk), targets.split(chunk), strict=True):
+            # Retain log probabilities only while there is room for the backward workspaces.
+            if limit and (
+                not ids.is_cuda or torch.cuda.memory_allocated(ids.device) < limit * 2**30
+            ):
+                loss.append(self._ce(f, y))
+            else:
+                loss.append(
+                    checkpoint(self._ce, f, y, use_reentrant=False, preserve_rng_state=False)
+                )
+        values = torch.cat(loss)
+        cost = values.new_zeros(b * n).scatter(0, idx, values).view_as(weight)
+        return (cost * weight).sum((1, 2)), route, mass
+
+    def forward(self, ids, mask, t, weight, segment=4096, group=16, ck=True, policy=None):
+        if policy is not None:
+            return self.packed_loss(ids, mask, t, weight, policy)
         # One loss denominator per logical row. Carry every differentiable tensor.
         n = ids.size(1)
         if n % 32 or not 0 < n <= self.cfg.max_seq or segment % 32 or segment <= 0 or group < 1:

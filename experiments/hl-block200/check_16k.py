@@ -22,6 +22,18 @@ def check():
             measure = language(m, x)
             first, y, ids, _ = m.predict(m.commit(x[:, :-32]))
             assert torch.isfinite(first).all() and y.size(1) == 32 and (ids >= 0).all()
+        opt.zero_grad(set_to_none=True)
+        batch = x.expand(4, -1).contiguous()
+        linked = torch.zeros_like(batch, dtype=torch.bool)
+        linked[3, 128:132] = True
+        with torch.autocast("cpu", dtype=torch.bfloat16, cache_enabled=False):
+            terms = m(batch, *corruption(batch, linked, 290), policy=(1, 1024, 56))
+            combined = terms[0][:3].mean() * 0.99 + terms[0][-1] * 0.01 / 4 + terms[1].mean() * 0.05
+        combined.backward()
+        assert torch.isfinite(combined) and all(
+            torch.isfinite(p.grad).all() for p in m.parameters()
+        )
+        print("packed 4 x 16K BF16 backward passed")
         print(
             "16K preflight",
             adj,

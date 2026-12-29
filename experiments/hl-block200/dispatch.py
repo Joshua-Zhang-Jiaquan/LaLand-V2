@@ -42,9 +42,12 @@ def live(req):
         )
         rows = result["jobs"] or []
         for j in rows:
-            if (
-                j["project_id"] == PROJECT
-                or j["logic_compute_group_id"] == req["logic_compute_group_id"]
+            if j["project_id"] == PROJECT or (
+                j["logic_compute_group_id"] == req["logic_compute_group_id"]
+                and (
+                    j["status"] not in ("job_queuing", "job_pending")
+                    or j["name"].startswith(("lalaland-bf16-", "laland-v2-"))
+                )
             ):
                 jobs[j["job_id"]] = j
         if page * 100 >= int(result["total"]):

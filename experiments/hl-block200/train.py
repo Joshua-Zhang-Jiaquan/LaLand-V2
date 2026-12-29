@@ -8,6 +8,7 @@ from dataclasses import asdict
 import torch
 import torch.distributed as dist
 from torch.nn.parallel import DistributedDataParallel as DDP
+import pack
 from model import LaLaLanD, pilot, corruption
 from data import read, save, check, sha, schedule, bundles, bundle_path, Bundle, TOTAL, SCREEN
 from evaluate import evaluate, aggregate, select, gate
@@ -82,7 +83,7 @@ def memory(device):
     x = torch.tensor([peak, board], device=device, dtype=torch.float64)
     dist.all_reduce(x, op=dist.ReduceOp.MAX)
     reserved, estimate = (x / 2**30).tolist()
-    check(reserved <= 70 and estimate <= 73, "memory limit exceeded")
+    check(estimate <= 0.99 * total / 2**30, "device headroom exhausted")
     return [reserved, estimate]
 
 
@@ -132,7 +133,17 @@ def run(root, out, arm, stop):
     latest = path / "latest.json"
     state = dict(**base, step=0, tokens=0, hours=0.0, best={}, data={})
     if latest.exists():
-        state = restore(path / read(latest)["file"], m, opt, base)
+        checkpoint_path = path / read(latest)["file"]
+        parent = read(checkpoint_path.with_suffix(".json"))
+        # Allow only the published screen trainer or the exact current source.
+        if parent["source"] == "daea3bf9bc5703a97716407e2894b66d19e588557b274b7124631b0080f1e50c":
+            state = restore(checkpoint_path, m, opt, dict(base, source=parent["source"]))
+            state["pre_pack"] = dict(
+                source=parent["source"], step=state["step"], sha256=parent["sha256"]
+            )
+            state["source"] = base["source"]
+        else:
+            state = restore(checkpoint_path, m, opt, base)
         check(state["tokens"] == sum(n * b for _, n, b in STEPS[: state["step"]]), "cursor")
         for name, h in state["data"].items():
             check(sha(root / name / "release.json") == h, "replaced data")
@@ -143,6 +154,8 @@ def run(root, out, arm, stop):
     if state.get("pending_gate"):
         raise ValueError("previous gate incomplete")
     active = None
+    profiled = False
+    policy = None
     for start, n, batch, count in bundles():
         if state["step"] >= start + count - 1:
             continue
@@ -175,21 +188,40 @@ def run(root, out, arm, stop):
                 g["lr"] = rate
             opt.zero_grad(set_to_none=True)
             stat = torch.zeros(4, device=device)
-            for j in range(rank, batch, 8):
-                row, ann = data.get(begin + j)
-                x = torch.from_numpy(row).unsqueeze(0).to(device)
-                a = torch.from_numpy(ann).unsqueeze(0).to(device)
-                args = corruption(x, a, 42 + step * 64 + j)
-                linked = bool(ann.any())
-                with net.no_sync() if j + 8 < batch else nullcontext():
-                    with torch.autocast("cuda", dtype=torch.bfloat16, cache_enabled=False):
-                        result = net(x, *args)
-                        loss = 8 * split_loss(result, batch, linked, labels, cfg.router_weight)
-                    loss.backward()
-                stat[int(linked)] += result[0].detach()
-                stat[2] += result[1].detach()
-                stat[3] += result[2].detach()
-                del result, loss
+            packed = batch == 32 and n == 16384
+            if packed:
+                rows = pack.inputs(data, begin, portion, rank, 8, step, device)
+                if not profiled:
+                    selection, trials = pack.calibrate(net, rows, labels, cfg.router_weight, gather)
+                    profiled = True
+                    if selection:
+                        policy = selection["policy"]
+                    if not rank:
+                        save(path / f"profile-{step}.json", dict(selected=selection, trials=trials))
+                    mark(out, f"{arm} step {step} packed {policy}")
+                    state["hours"] += max(gather(time.monotonic() - t0)) * 8 / 3600
+                    torch.cuda.reset_peak_memory_stats(device)
+                    t0 = time.monotonic()
+            if packed and policy:
+                with torch.autocast("cuda", dtype=torch.bfloat16, cache_enabled=False):
+                    stat = pack.backward(net, rows, labels, cfg.router_weight, policy)
+                del rows
+            else:
+                for j in range(rank, batch, 8):
+                    row, ann = data.get(begin + j)
+                    x = torch.from_numpy(row).unsqueeze(0).to(device)
+                    a = torch.from_numpy(ann).unsqueeze(0).to(device)
+                    args = corruption(x, a, 42 + step * 64 + j)
+                    linked = bool(ann.any())
+                    with net.no_sync() if j + 8 < batch else nullcontext():
+                        with torch.autocast("cuda", dtype=torch.bfloat16, cache_enabled=False):
+                            result = net(x, *args)
+                            loss = 8 * split_loss(result, batch, linked, labels, cfg.router_weight)
+                        loss.backward()
+                    stat[int(linked)] += result[0].detach()
+                    stat[2] += result[1].detach()
+                    stat[3] += result[2].detach()
+                    del result, loss
             dist.all_reduce(stat)
             check(torch.isfinite(stat).all().item(), "nonfinite objective")
             grad = torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0, error_if_nonfinite=True)
@@ -212,6 +244,8 @@ def run(root, out, arm, stop):
                 seconds=dt,
                 throughput=n * batch / dt,
             )
+            if packed and policy:
+                log["packed"] = policy
             boundary = step in ENDS
             last = step == stop
             launch_stop = max(
@@ -223,12 +257,15 @@ def run(root, out, arm, stop):
                 )
             )
             due = (
-                step in (1, 2, SCREEN)
+                (packed and policy is not None and "packed_at" not in state)
+                or step in (1, 2, SCREEN)
                 or (step % (32 if step <= SCREEN else 128) == 0)
                 or boundary
                 or last
                 or launch_stop
             )
+            if packed and policy:
+                state.setdefault("packed_at", step)
             report = None
             if due and step > 2:
                 cap = STEPS[step - 1][1] if n != 15936 else 16384
@@ -303,9 +340,7 @@ def main(root, out):
         "H100" in torch.cuda.get_device_name(rank) and torch.cuda.is_bf16_supported(),
         "H100 required",
     )
-    torch.cuda.set_per_process_memory_fraction(
-        70 * 2**30 / torch.cuda.get_device_properties(rank).total_memory, rank
-    )
+    torch.cuda.set_per_process_memory_fraction(0.947, rank)
     dist.init_process_group("nccl", timeout=timedelta(minutes=40))
     try:
         for arm in "AB":

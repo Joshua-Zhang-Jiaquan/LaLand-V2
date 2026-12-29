@@ -179,3 +179,40 @@ def test_shuffled_development():
     assert en == list(range(1, 40, 2)) and zh == list(range(0, 40, 2))
     with pytest.raises(ValueError):
         language_indices(rows[:-1])
+
+
+@pytest.mark.parametrize("policy", [(0, 31, 0), (1, 128, 50)])
+def test_packed_gradients(policy):
+    from pack import assign
+
+    links = [False, True, True, False, False, False, False, False]
+    assert sorted(sum([assign(links, j, 2) for j in range(2)], [])) == list(range(8))
+    torch.manual_seed(79)
+    m = LaLaLanD(tiny(True))
+    ids = torch.randint(0, 96, (4, 352))
+    answers = torch.zeros_like(ids, dtype=torch.bool)
+    answers[-1, 128:132] = True
+    noise = [corruption(ids[i : i + 1], answers[i : i + 1], 42 + i) for i in range(4)]
+    ref = [m(ids[i : i + 1], *noise[i], segment=96) for i in range(4)]
+    cost = sum(split_loss(out, 4, i == 3, 4) for i, out in enumerate(ref))
+    cost.backward()
+    grads = {n: p.grad.clone() for n, p in m.named_parameters()}
+    m.zero_grad(set_to_none=True)
+    v, r, mass = m(ids, *(torch.cat(x) for x in zip(*noise)), policy=policy)
+    for i, out in enumerate(ref):
+        torch.testing.assert_close(v[i], out[0], rtol=1e-5, atol=1e-5)
+        torch.testing.assert_close(r[i], out[1], rtol=1e-5, atol=1e-5)
+    (0.99 * v[:3].mean() + 0.01 * v[3] / 4 + 0.05 * r.mean()).backward()
+    for n, p in m.named_parameters():
+        torch.testing.assert_close(p.grad, grads[n], rtol=1e-4, atol=2e-5)
+
+
+def test_calibration():
+    from pack import choose
+
+    slow = dict(rate=10, min_board=0.94, max_board=0.96)
+    fast = dict(rate=100, min_board=0.8, max_board=0.83)
+    safe = dict(rate=98, min_board=0.92, max_board=0.95)
+    assert choose([dict(oom=True)]) is None
+    assert choose([fast, slow]) == fast
+    assert choose([fast, safe, dict(rate=103, min_board=0.95, max_board=0.99)]) == safe
