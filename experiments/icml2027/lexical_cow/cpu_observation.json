@@ -1,0 +1,51 @@
+{
+  "batch": 1,
+  "blocks": 256,
+  "logical": {
+    "buffered": {
+      "last_step_observed_bytes": 6528642,
+      "one_cycle_observed_bytes": 7660924
+    },
+    "native": {
+      "last_step_observed_bytes": 6311543,
+      "one_cycle_observed_bytes": 201969376
+    }
+  },
+  "measurements": {
+    "buffered": {
+      "compact_aligned_p50_ns": 1717186.5,
+      "count": 1536,
+      "mean_ns": 257226,
+      "p50_ns": 164619.0,
+      "p99_ns": 1954734,
+      "repetition_means_ns": [
+        282152,
+        247154,
+        254035,
+        239624,
+        238556,
+        281836
+      ]
+    },
+    "native": {
+      "compact_aligned_p50_ns": 619855.0,
+      "count": 1536,
+      "mean_ns": 709546,
+      "p50_ns": 618962.5,
+      "p99_ns": 1162161,
+      "repetition_means_ns": [
+        688232,
+        651190,
+        790195,
+        650921,
+        674522,
+        802216
+      ]
+    }
+  },
+  "period": 32,
+  "repetitions": 6,
+  "threads": 1,
+  "torch_version": "2.8.0a0+5228986c39.nv25.06",
+  "warmups": 1
+}
