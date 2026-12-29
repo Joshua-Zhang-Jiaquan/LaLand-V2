@@ -269,3 +269,11 @@ The [single-pair development comparison](../../experiments/icml2027/shared_dev/R
 ## 2026-12-29 13:08 UTC
 
 The [positive memory reference](qualification/MEMORY.md#excluding-selected-writes-without-subtraction) passed 12 synthetic tests in integration. The numerical, narrow-depth and storage files reproduced byte for byte, including the improved high-contrast results and the large storage cost. The [copy calibration design](../../experiments/icml2027/copy_calibration/DESIGN.md) fixes a training-only fit and abstention rule for the protected reader. Both studies are outside the registered training comparisons.
+
+## 2026-12-29 17:09 UTC
+
+The [long-term tracker](../../LONG_GOAL.md) now connects screening, confirmation, the distance test, transfer and the paper. The scheduler still requires sign-in. S33 remains provisional. There have been no further dispatches from this review.
+
+The [finalist scoring handoff](../../experiments/icml2027/phase_c_handoff/README.md) links the exact retained cost crossings and endpoints to a reviewed score operation, scheduler bill, completion and independent rescore. Its synthetic scheduler tests include restarted peers, active exceptions and mismatched receipts. The [vocabulary qualification protocol](../../experiments/icml2027/vocab_qualify/README.md) also checks allocator limits, timing consistency and the ranks with peak-memory regressions. Neither a real finalist score nor an H100 vocabulary speed measurement is available.
+
+Two fresh CPU fits of the [copy abstention rule](../../experiments/icml2027/copy_calibration/README.md) produced identical bytes with SHA-256 `f8763e0024d5485bcdf0057443bcc4ff008b1b1138b4a3b3e826e9354f6e1a6d`. Each fit used 22,875 complete proposals. The separate calibration packet activated copying on 2 of 3,072 ordinary documents across the two context lengths. The subsequent training audit and paired development replay are separate measurements. The paired analysis now reuses the same document draws within each stratum for every subgroup. A combined synthetic test run passed 200 checks across the copy calibration, shared reader, paired replay, scheduling, finalist intake and handoff, and vocabulary qualification packages.

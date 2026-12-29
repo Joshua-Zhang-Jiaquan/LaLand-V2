@@ -66,10 +66,18 @@ def estimate(values, denominators, w):
     )
 
 
-def answer_group(strata, *, net=False):
+def answer_group(strata, *, net=False, draws=None):
     check(len({len(items) for items in strata}) == 1 and all(strata), "unequal strata")
     docs = [doc for items in strata for doc in items]
-    w = weights(len(strata), len(strata[0]))
+    w = weights(len(strata), len(strata[0])) if draws is None else draws
+    check(
+        w.shape == (language.DRAWS, len(docs))
+        and np.isfinite(w).all()
+        and (w >= 0).all()
+        and (w == np.floor(w)).all()
+        and (w.reshape(language.DRAWS, len(strata), -1).sum(-1) == len(strata[0])).all(),
+        "invalid document resampling",
+    )
     out = {}
     for field in ("net_exact",) if net else ("exact", "first", "causal_nll"):
         token = field == "causal_nll"
@@ -114,11 +122,19 @@ def panels(native, protected):
         "linked counts",
     )
     both = [*groups.values()]
+    full_weights = weights(len(both), 4)
+    blocks = full_weights.reshape(language.DRAWS, len(both), 4)
+
+    def subset(keys):
+        indices = [j for j, key in enumerate(groups) if key in keys]
+        part = blocks[:, indices, :].reshape(language.DRAWS, -1)
+        return answer_group([both[j] for j in indices], draws=part)
+
     link = dict(
-        overall=answer_group(both),
-        first_query=answer_group([[[d[0]] for d in g] for g in both]),
-        tasks={t: answer_group([groups[(l, t)] for l in linked.LANGUAGES]) for t in linked.TASKS},
-        domains={l: answer_group([groups[(l, t)] for t in linked.TASKS]) for l in linked.LANGUAGES},
+        overall=answer_group(both, draws=full_weights),
+        first_query=answer_group([[[d[0]] for d in g] for g in both], draws=full_weights),
+        tasks={t: subset({(l, t) for l in linked.LANGUAGES}) for t in linked.TASKS},
+        domains={l: subset({(l, t) for t in linked.TASKS}) for l in linked.LANGUAGES},
     )
     trials = {lang: [] for lang in linked.LANGUAGES}
     for a, b in zip(native["single"], protected["single"], strict=True):
@@ -129,11 +145,13 @@ def panels(native, protected):
     def strata(names):
         return [[[tuple(q[k] for k in names for q in pair)] for pair in g] for g in trials.values()]
 
-    single = {name: answer_group(strata([name])) for name in panel.CONDITIONS}
+    single_weights = weights(len(trials), 20)
+    single = {name: answer_group(strata([name]), draws=single_weights) for name in panel.CONDITIONS}
     net = strata(["original", "removed"])
-    single["net"] = answer_group(net, net=True)
+    single["net"] = answer_group(net, net=True, draws=single_weights)
     single["net_by_language"] = {
-        name: answer_group([g], net=True) for name, g in zip(trials, net, strict=True)
+        name: answer_group([g], net=True, draws=single_weights[:, 20 * i : 20 * (i + 1)])
+        for i, (name, g) in enumerate(zip(trials, net, strict=True))
     }
     return link, single
 

@@ -15,11 +15,12 @@ Use Python 3.12 with PyTorch 2.8, NumPy 1.26 and pytest. Run the CPU suite with 
 | Do token, router and teacher losses have the intended scale? | [Objective screens](../../results/icml2027/objective/README.md), [target preflight](ops/LATENT.md) |
 | Does the fixed read contain the evidence and can the decoder use it? | [H100 intervention results](../../results/icml2027/screens/CONDITIONAL.md), [second-page search](bridge_probe/CONDITIONAL.md), [reader replacement](../../results/icml2027/screens/CONTENT.md) |
 | When does an extra page harm copying? | [Synthetic alignment](chain_pointer/README.md), [companion ablations](pair_pointer/README.md), [training packets](chain_transfer/README.md), [development addresses](chain_dev/README.md) |
-| How much projection work could logit retention avoid? | [CPU parity and projected cost](vocab_probe/README.md) |
+| Can one retrieved pair support both the neural model and copying? | [Paired replay](shared_dev/README.md), [training-only abstention rule](copy_calibration/README.md) |
+| How much projection work could logit retention avoid? | [CPU parity and projected cost](vocab_probe/README.md), [synthetic GPU qualification protocol](vocab_qualify/README.md) |
 | Do exclusion, state updates and chunking agree with an independent reference? | [Numerical review](mechanism_audit/README.md), [65,536-position operator qualification](long_probe/README.md) |
 | How do tied updates, hierarchy, and the token decoder affect prediction? | [Matched runs](../../results/icml2027/screens/README.md), [trajectory checks](analysis_dev/README.md) |
 | Could prefill randomness change a persistent latent carry? | [S24 paired sensitivity protocol](seed_dev/README.md) |
-| How are costs and checkpoint identities matched? | [Finalist rules](finalist_dev/README.md), [separate serving measurements](finalist_worker/README.md) |
+| How are costs and checkpoint identities matched? | [Finalist rules](finalist_dev/README.md), [separate serving measurements](finalist_worker/README.md), [audited finalist handoff](phase_c_handoff/README.md) |
 | How are the six fresh confirmation runs admitted? | [Three paired seeds and parent admission](phase_d_parent/README.md) |
 | Can a passing 16K parent start longer training? | [Gated continuation and 120-update review](long_training/README.md), [131K preflight](long_dev131/README.md), [later stages](staged_training/README.md) |
 | Which panels remain sealed? | [Confirmation](confirmation/README.md), [cost and distant-answer audit](claim_audit/README.md), [benchmarks](benchmark_review/README.md) |

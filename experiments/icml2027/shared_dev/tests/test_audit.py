@@ -266,3 +266,35 @@ def test_identical_domain_draws():
         out = s.estimate(z, [1] * 64, w[:, 64 * j : 64 * (j + 1)])
         interval = s.language.interval(d[j : j + 1], ids[j : j + 1])
         assert out["contrasts"]["copy_lexical"]["ci95"] == pytest.approx(interval["interval95"])
+
+
+def test_linked_and_single_subgroups_use_columns_from_the_same_draws(monkeypatch):
+    real = s.answer_group
+    seen = []
+
+    def capture(groups, **kw):
+        seen.append(kw["draws"].copy())
+        return real(groups, **kw)
+
+    monkeypatch.setattr(s, "answer_group", capture)
+    cases = mock_generation()
+    s.panels(cases, cases)
+    linked_draws = s.weights(8, 4)
+    singles = s.weights(2, 20)
+    assert np.array_equal(seen[0], seen[1]) and np.array_equal(seen[0], linked_draws)
+    for i in range(4):
+        assert np.array_equal(
+            seen[2 + i],
+            np.concatenate(
+                [linked_draws[:, i * 4 : i * 4 + 4], linked_draws[:, 16 + i * 4 : 20 + i * 4]],
+                axis=1,
+            ),
+        )
+    assert np.array_equal(seen[6], linked_draws[:, :16])
+    assert np.array_equal(seen[7], linked_draws[:, 16:])
+    for w in seen[8:-2]:
+        assert np.array_equal(w, singles)
+    assert np.array_equal(seen[-2], singles[:, :20])
+    assert np.array_equal(seen[-1], singles[:, 20:])
+    with pytest.raises(ValueError, match="resampling"):
+        real([[[(result(), result())]]], draws=np.zeros((10000, 1)))
