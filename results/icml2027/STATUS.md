@@ -7,3 +7,11 @@
 The existing B pilot is training at 16K on eight H100s. The research branch starts at a verified snapshot of the pilot code. The original dataset audit used the first packed worker. All 111 release manifests match the recorded inventory. The retuned worker has a different source digest, as recorded in the step-1,024 receipt.
 
 Pinned matched A and B step 128 plus B step 4,736 before normal checkpoint pruning. The three payload digests matched their receipts. No new architecture, retrieval, validation or scaling claims are implied. The development objective and routing interventions come first. Confirmation and test remain sealed.
+
+## 2026-12-29 06:42 UTC
+
+The latest verified pilot export covers [A through update 128](pilot/A.json) and [B through update 5,504](pilot/B.json). B processed 2,885,681,152 positions. Its four-domain masked development CE was 6.6308 and block-start NLL was 4.9521. The latter samples one token per block. Full suffix evaluation is separate. The original worker continues under its existing stage gate.
+
+The [first frozen development intervention](phase-a/README.md) found a 0.1258-nat advantage for forced correct over forced wrong evidence on CPU. Exact generation and learned retrieval still require measurement. The matched GPU diagnostics are queued. The six [objective comparisons](../../experiments/icml2027/README.md) are specified before observing their results.
+
+The [architecture](../../experiments/icml2027/architecture/README.md) includes diagonal gates, sparse corrections, indexed routing, local and persistent state refinements, and independent hierarchy and token-decoder controls. The integrated CPU suite passed 71 checks. New hardware profiles and long-range evidence remain pending.

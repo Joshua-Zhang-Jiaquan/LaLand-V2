@@ -1,0 +1,409 @@
+"""ICML pilot implementing one prefix-only retrieval for every 32-token block."""
+
+from typing import NamedTuple
+
+import torch
+from torch.nn import functional as F
+from torch.utils.checkpoint import checkpoint
+
+import model as block
+from . import archive, decoder, memory, routing
+from .config import ModelConfig
+from .refinement import Refinement
+
+
+class Carry(NamedTuple):
+    encoder: tuple
+    last: torch.Tensor
+    prior: torch.Tensor
+    full: torch.Tensor
+    keys: archive.Pages
+    values: archive.Pages
+    route: archive.Pages
+    history: object
+    index: object
+    delay: object
+    latent: object
+    proposals: object = None
+
+
+def _encode(net, blocks, rot, past, offset, ck, keep):
+    x = net.embed(blocks)
+    enc = []
+    for layer, cache in zip(net.encoder, past, strict=True):
+        args = (x, rot, None, cache, offset)
+        x, carry = (
+            checkpoint(layer, *args, use_reentrant=False, preserve_rng_state=False)
+            if ck and len(enc) >= keep
+            else layer(*args)
+        )
+        enc.append(carry)
+    return net.enc_norm(x), tuple(enc)
+
+
+@torch.no_grad()
+def extract_teacher(teacher, ids):
+    """Detached frozen H targets, never made available to the live decoder."""
+    if teacher.training:
+        raise ValueError("use an eval-mode teacher")
+    if ids.size(1) % 32 or not 0 < ids.size(1) <= teacher.cfg.max_seq:
+        raise ValueError("teacher needs clean aligned rows")
+    past = [None] * len(teacher.encoder)
+    targets = []
+    for offset in range(0, ids.size(1), 4096):
+        blocks = ids[:, offset : offset + 4096].reshape(len(ids), -1, 32)
+        x, past = _encode(teacher, blocks, teacher.rotation(blocks, offset), past, offset, False, 0)
+        targets.append(x.flatten(1, 2).detach())
+    return torch.cat(targets, 1)
+
+
+class Model(block.LaLaLanD):
+    def __init__(self, c):
+        super().__init__(c)
+        if not c.hierarchy:
+            # Preserve the layer multiset and parameter count, collapse the H stack.
+            self.body = torch.nn.ModuleList([*self.encoder, *self.body])
+            self.encoder = torch.nn.ModuleList()
+        if c.decoder == "ar":
+            self.time.requires_grad_(False)
+        if c.retrieval in ("recent", "none") or c.supervision == "none":
+            self.router.requires_grad_(False)
+        self.gates = memory.PageGates(c)
+        if c.retrieval == "indexed":
+            planes = archive.projections(c.router_dim, c.index_seed, self.bos.device)
+            self.register_buffer("hash_planes", planes, persistent=False)
+        self.refiner = None if c.refinement == "none" else Refinement(c)
+        if self.refiner is not None:
+            self.refiner.apply(self._init)
+
+    def owners(self):
+        if not self.cfg.hierarchy:
+            return {"H": 0, "L": sum(p.numel() for p in self.parameters())}
+        return super().owners()
+
+    def _pages(self, blocks, rot, past, ck, keep, offload):
+        c = self.cfg
+        b, s, t = blocks.shape
+        offset = past.keys.size(1) if past is not None else 0
+        prev = past.encoder if past is not None else [None] * len(self.encoder)
+        x, enc = _encode(self, blocks, rot, prev, offset * 16, ck, keep)
+        k, v = (
+            self.write_kv(x)
+            .reshape(b, s, t, 2, c.kv_heads, c.dh)
+            .permute(3, 0, 1, 4, 2, 5)
+            .unbind(0)
+        )
+        pk, pv = block.pages(block.rope_rms(k, rot)), block.pages(v)
+        means = x.unflatten(2, (2, 16)).mean(3).flatten(1, 2)
+        rkeys = F.normalize(self.router.k(means).float(), dim=-1, eps=1e-6)
+        forget, write = self.gates(means)
+        width = c.resident_pages if c.correction == "evicted" else None
+        scan = memory.scan(block.state_of(pk, pv), forget, write, past, width, offload)
+
+        def append(existing, value):
+            return archive.Pages.append(existing, value.cpu() if offload else value)
+
+        keys = append(None if past is None else past.keys, pk)
+        values = append(None if past is None else past.values, pv)
+        route = archive.Pages.append(None if past is None else past.route, rkeys)
+        return x, enc, scan, keys, values, route, rkeys
+
+    def _read_only(self, blocks, past):
+        """Single-block query without speculative memory or index writes."""
+        c = self.cfg
+        b, s, t = blocks.shape
+        if s != 1:
+            raise ValueError("read_only accepts one block")
+        x = self.bos.new_zeros(b, s, t, c.d_model)
+        evicted = None
+        if past is None:
+            enc = ()
+            pk = x.new_zeros(b, 1, c.kv_heads, 16, c.dh)
+            keys = values = archive.Pages((pk,))
+            route = archive.Pages((x.new_zeros(b, 1, c.router_dim),))
+            prior = full = x.new_zeros(b, 1, c.kv_heads, 2 * c.dh, c.dh + 1, dtype=torch.float32)
+            history = delay = None
+            if c.correction == "evicted":
+                w = c.resident_pages
+                queue = full.expand(-1, w, -1, -1, -1)
+                suffix = full[..., :1].unsqueeze(-1).expand(-1, -1, -1, -1, -1, w)
+                evicted = (full, queue, suffix)
+        else:
+            enc = past.encoder
+            keys, values, route = past.keys, past.values, past.route
+            prior, full = past.prior, past.full
+            history, delay = past.history, past.delay
+            if delay is not None:
+                start, queue, decay = delay
+                suffix = decay.movedim(1, -1).unsqueeze(1).flip(-1).cumprod(-1).flip(-1)
+                evicted = (start * suffix[..., 0], queue, suffix)
+        at_read = None if history is None else history[0]
+        scan = memory.Scan(full, prior, prior, full, history, at_read, delay, evicted)
+        return x, enc, scan, keys, values, route, None
+
+    def prepare(
+        self,
+        blocks,
+        rot,
+        ck=False,
+        training_labels=True,
+        past=None,
+        commit_only=False,
+        diagnostics=None,
+        keep_encoder=0,
+        seeds=None,
+        teacher=None,
+        prepared_latent=None,
+        read_only=False,
+    ):
+        c = self.cfg
+        b, s, t = blocks.shape
+        d = c.d_model
+        offload = c.archive == "host"
+        if offload and torch.is_grad_enabled():
+            raise ValueError("host staging is an inference-only option")
+        if read_only and (training_labels or commit_only):
+            raise ValueError("read_only is for prediction only")
+        offset = 0 if past is None else past.keys.size(1)
+        last = self.bos.view(1, 1, d).expand(b, 1, d) if past is None else past.last
+        pos = offset + torch.arange(0, 2 * s, 2, device=blocks.device)
+        x, enc, scan, keys, values, route, rkeys = (
+            self._read_only(blocks, past)
+            if read_only
+            else self._pages(blocks, rot, past, ck, keep_encoder, offload)
+        )
+        index = None if past is None else past.index
+        prior_latent = None if past is None else past.latent
+        latent = proposals = None
+        if c.correction == "evicted":
+
+            def trim(pages):
+                return pages.tail(c.resident_pages)
+
+            history = None if scan.history is None else (scan.history[0], trim(scan.history[1]))
+            kept = trim(keys), trim(values), trim(route)
+        else:
+            history = scan.history
+            kept = keys, values, route
+
+        def carry():
+            return Carry(
+                enc,
+                x[:, -1:, -1].clone(),
+                scan.prior,
+                scan.final,
+                *kept,
+                history,
+                index,
+                scan.delay,
+                latent,
+                proposals if read_only else None,
+            )
+
+        skip = commit_only and (c.location == "local" or prepared_latent is not None)
+        if not skip:
+            end = torch.cat((last, x[:, :-1, -1]), 1)
+            seed = end.unsqueeze(2) + self.slot
+            query = self.query(F.rms_norm(seed.float(), (d,), eps=1e-6))
+            query = block.rope_rms(query.view(b, s, t, c.n_heads, c.dh).transpose(2, 3), rot)
+            no_linear = diagnostics is not None and diagnostics.get("no_linear", False)
+            with block.fp32(query):
+                raw = block.phi(block.gq(query, c.kv_heads)) @ scan.full
+                context = raw[..., :-1] / raw[..., -1:].clamp_min(1e-12)
+                context = context.reshape_as(query).transpose(2, 3).reshape(b, s, t, d)
+            plan = seed + self.plan_out(torch.zeros_like(context) if no_linear else context)
+            q = F.normalize(self.router.q(plan.mean(2)).float(), dim=-1, eps=1e-6)
+        indexed = None
+        if c.retrieval == "indexed":
+            codes = None if skip else archive.hashes(q, self.hash_planes)
+            if read_only:
+                indexed = archive.query_index(codes, pos, index)
+            else:
+                new = archive.hashes(rkeys, self.hash_planes)
+                indexed, index = archive.lookup(new, codes, pos, offset, index)
+        if skip:
+            if prepared_latent is not None:
+                _, latent = self.refiner.advance(prior_latent, x, prepared_latent)
+            return carry()
+        chosen, ids = routing.select(c, q, route, pos, indexed, diagnostics)
+        no_sparse = c.retrieval == "none" or (
+            diagnostics is not None and diagnostics.get("no_sparse", False)
+        )
+        state, rk, rv, valid, bg = memory.partition(
+            scan, pos, chosen, keys, values, c.correction, no_sparse
+        )
+        if no_linear:
+            state, bg = torch.zeros_like(state), torch.zeros_like(bg)
+        if diagnostics is not None and diagnostics.get("shuffle", False):
+            # Perturb values only after excluding the actual selected writes.
+            rv = rv.unflatten(3, (3, 16)).roll(7, 4).flatten(3, 4)
+        bank = (state, rk, rv, valid, bg)
+        state_cost = x.new_zeros(b, dtype=torch.float32)
+        if self.refiner is not None:
+            rounds = None if diagnostics is None else diagnostics.get("rounds")
+            plan, latent, proposals, state_cost = self.refiner(
+                plan, bank, x, prior_latent, seeds, offset // 2, teacher, rounds
+            )
+        if commit_only:
+            return carry()
+        aux = None
+        if training_labels:
+            aux = routing.RouteLabels(
+                q,
+                route,
+                ids,
+                pos,
+                scan.old.detach(),
+                rk[:, :, :, :16].detach(),
+                rv[:, :, :, :16].detach(),
+                valid[:, :, :16],
+                keys,
+                values,
+                scan.history,
+                scan.log_at_read,
+                state_cost,
+            )
+        return plan, bank, chosen, aux, carry()
+
+    def denoise(self, noisy, t, rot, plan, bank, ck=False):
+        if self.cfg.decoder == "ar":
+            return decoder.ar_denoise(self, noisy, rot, plan, bank, ck)
+        return super().denoise(noisy, t, rot, plan, bank, ck)
+
+    @torch.no_grad()
+    def commit(self, ids, state=None, seeds=None, diagnostics=None):
+        offset = state.keys.size(1) * 16 if state is not None else 0
+        if (
+            ids.size(1) % 32
+            or ids.size(1) < 32
+            or offset + ids.size(1) > self.cfg.max_seq
+            or (ids < 0).any()
+            or (ids >= self.cfg.text_vocab).any()
+        ):
+            raise ValueError("commit clean aligned text only")
+        for piece in ids.split(4096, 1):
+            blocks = piece.reshape(len(ids), -1, 32)
+            rot = self.rotation(blocks, offset)
+            state = self.prepare(blocks, rot, False, False, state, True, diagnostics, seeds=seeds)
+            offset += piece.size(1)
+        return state
+
+    predict = decoder.predict
+
+    def _segment(self, ids, mask, t, weight, past, offset, ck, evidence, teacher, seeds, policy):
+        b, n = ids.shape
+        keep, chunk, limit = policy if policy is not None else (0, self.cfg.ce_chunk, 0)
+        blocks = ids.reshape(b, -1, 32)
+        rot = self.rotation(blocks, offset)
+        plan, bank, _, aux, carry = self.prepare(
+            blocks, rot, ck, True, past, keep_encoder=keep, seeds=seeds, teacher=teacher
+        )
+        noisy = blocks if self.cfg.decoder == "ar" else blocks.masked_fill(mask, self.cfg.mask_id)
+        h, anchor, mass = self.denoise(noisy, t, rot, plan, bank, ck)
+        losses = routing.losses(self.cfg, anchor, aux, evidence)
+        idx = weight.flatten().nonzero().flatten()
+        features = h.flatten(0, 2).index_select(0, idx)
+        targets = blocks.flatten().index_select(0, idx)
+        costs = []
+        for f, y in zip(features.split(chunk), targets.split(chunk), strict=True):
+            if not ck or (
+                limit
+                and (not ids.is_cuda or torch.cuda.memory_allocated(ids.device) < limit * 2**30)
+            ):
+                ce = self._ce(f, y)
+            else:
+                ce = checkpoint(self._ce, f, y, use_reentrant=False, preserve_rng_state=False)
+            costs.append(ce)
+        cost = (
+            h.new_zeros(b * n, dtype=torch.float32)
+            .scatter(0, idx, torch.cat(costs))
+            .view_as(weight)
+        )
+        cost = (cost * weight).sum((1, 2))
+        z = torch.stack((cost, *losses, mass.expand(b) * n, aux.state_cost * n))
+        return z, carry
+
+    def forward(
+        self,
+        ids,
+        mask,
+        t,
+        weight,
+        segment=4096,
+        group=16,
+        ck=True,
+        policy=None,
+        evidence=None,
+        teacher=None,
+        seeds=None,
+    ):
+        """Per-stream sufficient statistics. Objective normalization belongs to the trainer."""
+        b, n = ids.shape
+        c = self.cfg
+        shape = (b, n // 32, 32)
+        if n % 32 or not 0 < n <= c.max_seq or segment % 32 or segment <= 0 or group < 1:
+            raise ValueError("invalid stream length")
+        if mask.shape != shape or weight.shape != shape or t.shape != shape[:2]:
+            raise ValueError("expected block-aligned mask, t, and weight")
+        if evidence is not None and (
+            evidence.shape != (b, n // 32, 2) or evidence.dtype != torch.long
+        ):
+            raise ValueError("evidence must be absolute long page IDs [batch,blocks,2]")
+        if teacher is not None:
+            if c.refinement != "diffusion" or teacher.shape != (b, n, c.teacher_dim or c.d_model):
+                raise ValueError("invalid teacher for latent denoising")
+            teacher = teacher.detach().reshape(b, n // 32, 32, -1)
+        elif self.training and c.refinement == "diffusion":
+            raise ValueError("latent diffusion training requires a frozen teacher")
+        if policy is not None:
+            if n > 16384 or len(policy) != 3 or policy[1] <= 0:
+                raise ValueError("packed policy requires <=16K and positive CE chunk")
+            segment = n
+
+        def replay(start, end, past):
+            part = 0
+            for i in range(start, end, segment):
+                j = min(i + segment, end)
+                sl = slice(i // 32, j // 32)
+                args = (
+                    ids[:, i:j],
+                    mask[:, sl],
+                    t[:, sl],
+                    weight[:, sl],
+                    past,
+                    i,
+                    ck,
+                    None if evidence is None else evidence[:, sl],
+                    None if teacher is None else teacher[:, sl],
+                    seeds,
+                    policy,
+                )
+                z, past = (
+                    checkpoint(self._segment, *args, use_reentrant=False, preserve_rng_state=False)
+                    if ck and policy is None
+                    else self._segment(*args)
+                )
+                part = part + z
+            return part, past
+
+        total = 0
+        state = None
+        for i in range(0, n, segment * group):
+            args = (i, min(n, i + segment * group), state)
+            z, state = (
+                checkpoint(replay, *args, use_reentrant=False, preserve_rng_state=False)
+                if ck and n > segment * group
+                else replay(*args)
+            )
+            total = total + z
+        loss, gain, usable, target, positive, mass, state_loss = total.unbind()
+        route = gain / usable.clamp_min(1) + target / positive.clamp_min(1)
+        return loss, route, mass.mean() / n, state_loss / n
+
+
+def build_model(cfg):
+    if isinstance(cfg, dict):
+        cfg = ModelConfig(**cfg)
+    if not isinstance(cfg, ModelConfig):
+        raise TypeError("build_model expects a ModelConfig or its dictionary representation")
+    return Model(cfg)
