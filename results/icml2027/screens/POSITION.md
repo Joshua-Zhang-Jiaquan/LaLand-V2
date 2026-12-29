@@ -42,3 +42,7 @@ For all 16,384 cases a one-position displacement changed the supplied pages for 
 Keep this lookup rule out of the nomination decision. A confidence threshold on the unchanged features cannot tell whether an accepted answer has moved. [The next check](../../../experiments/icml2027/placement_bound/DESIGN.md) measures how many placements can be distinguished even with all within-page equality information. Do this before fitting another rule.
 
 The local intervention can change the meaning of a record. Its score measures recovery of the original ID sequence after a constructed edit. It does not estimate the language model's answer quality, the frequency of these changes in natural documents, long-context performance, or the benefit of a state loop. This reused a training packet. Two independent full runs returned the same SHA-256 `8bf7bc1f57c2862c09eb8f7116482448aa9bbdec65cca4a1dccb8406f7a9c973` and all 25 checks passed.
+
+## Additional information needed
+
+The [follow-up on distinguishability](../../../experiments/icml2027/placement_bound/README.md) found that 3,060 of the 3,433 four-view questions had just one equality pattern on retained support. Even all within-page equality relations give an upper limit of 33.10% over those 13,732 eligible views for readers equivariant to ID renaming at fixed auxiliary input. A token-aware prefix statistic or learned representation falls outside that restriction.

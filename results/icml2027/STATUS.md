@@ -391,3 +391,7 @@ The [training-only placement check](screens/POSITION.md) reproduced the original
 ## 2026-12-29 22:06 UTC
 
 [Reusing lexical page choices](../../experiments/icml2027/route_replay/README.md) matched 2,916,352 ordered entries per repetition on generated rows from 16,384 to 524,288 positions. All 208 paired CPU measurements favored preparing the choices once. At a 4,096-position cut and two full visits, median ratios of saved to native selector time were 0.413 and 0.407 across ten cells. Two short two-rank CPU rehearsals matched all recorded loss, gradient, model and optimizer fingerprints. The package passed 27 checks. This warrants an integrated correctness test. No H100 training speed or long-context accuracy has been established.
+
+## 2026-12-29 22:09 UTC
+
+The [equality-pattern analysis](../../experiments/icml2027/placement_bound/README.md) found only one distinguishable placement class on the selected pages and query for 3,060 of 3,433 eligible training questions. A deterministic reader equivariant to vocabulary renaming at fixed auxiliary input has a 33.10% ceiling over the four equally weighted views. Even both raw pages limit this class to 37.42%. These ceilings apply to the controlled edit. We measured no new predictions. Both full passes agreed and 15 tests passed.
