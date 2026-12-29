@@ -135,10 +135,16 @@ def run(root, out, arm, stop):
     if latest.exists():
         checkpoint_path = path / read(latest)["file"]
         parent = read(checkpoint_path.with_suffix(".json"))
-        # Allow only the published screen trainer or the exact current source.
+        # Accept only known initialization, first packing revision, or this source.
         if parent["source"] == "daea3bf9bc5703a97716407e2894b66d19e588557b274b7124631b0080f1e50c":
             state = restore(checkpoint_path, m, opt, dict(base, source=parent["source"]))
             state["pre_pack"] = dict(
+                source=parent["source"], step=state["step"], sha256=parent["sha256"]
+            )
+            state["source"] = base["source"]
+        elif parent["source"] == "5098bf7d68cd21c2c1f8129402e82d4e3b984518ed605be03a93d9902606d0b7":
+            state = restore(checkpoint_path, m, opt, dict(base, source=parent["source"]))
+            state["pre_retune"] = dict(
                 source=parent["source"], step=state["step"], sha256=parent["sha256"]
             )
             state["source"] = base["source"]
@@ -257,7 +263,7 @@ def run(root, out, arm, stop):
                 )
             )
             due = (
-                (packed and policy is not None and "packed_at" not in state)
+                (packed and policy is not None and "retuned_at" not in state)
                 or step in (1, 2, SCREEN)
                 or (step % (32 if step <= SCREEN else 128) == 0)
                 or boundary
@@ -265,7 +271,7 @@ def run(root, out, arm, stop):
                 or launch_stop
             )
             if packed and policy:
-                state.setdefault("packed_at", step)
+                state.setdefault("retuned_at", step)
             report = None
             if due and step > 2:
                 cap = STEPS[step - 1][1] if n != 15936 else 16384

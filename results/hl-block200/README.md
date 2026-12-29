@@ -17,6 +17,14 @@ The screen provides no evidence of useful distant recall yet. At step 815, B rea
 
 The first eight-H100 worker averaged 50.2% GPU utilization and 10.5% device memory usage in a 20-minute scheduler sample ending around 04:20 UTC. Median throughput over its final 100 training updates was 78,270 positions/s. Step 815 closed cleanly. CPU readback verified the checkpoint digest, model, 208 optimizer state entries, token cursor and release hashes.
 
-The replacement passed 16 CPU tests, serial versus two-rank DDP gradient checks and reduced-width 4 × 16K BF16 backward checks for both variants. The replacement was submitted at 04:24 UTC to calibrate throughput and memory on the same eight-H100 configuration. Neither target is established until measured on actual training updates.
+The replacement passed 16 CPU tests, serial versus two-rank DDP gradient checks and reduced-width 4 × 16K BF16 backward checks for both variants. The replacement was submitted at 04:24 UTC to calibrate throughput and memory on the same eight-H100 configuration. It resumed successfully at step 816.
+
+### First measured performance
+
+The [first calibration](calibration-816.json) chose to retain 12 encoder layers, chunk CE by 1,024 rows and keep CE activations up to 60 GiB allocated. On [60 samples per GPU](packed-816.json) at two-second intervals, mean GPU busy time reached 96.19% and device memory averaged 83.96%. Median update throughput was 408,159 positions/s over steps 831–913, 5.21× the median over 716–815. This compares consecutive runs on separate allocations. Hardware placement may also affect speed. The old utilization baseline uses the scheduler's coarser samples. GPU busy time measures kernel activity, not peak FLOP utilization.
+
+The worker saved [step 922](handoff-922.json) and exited successfully. CPU readback verified 483,393,536 positions, model, optimizer and data lineage. To reach the memory target, the next worker tests higher activation retention budgets with a warmup before each timed sample. Reproduce the measurement on a live worker with `python measure.py "$W/run" sample.json FIRST_PACKED_STEP` after setting W to the private run root and replacing FIRST_PACKED_STEP with the first update on that worker. It takes the next 60 samples per GPU once ten warmup steps have passed. Require both averages above 90% on each GPU.
+
+The inventory audit verified payload hashes, IDs, label alignment, global composition and position counts for 111 releases covering the full 10B schedule. Data readiness does not establish long-context quality.
 
 Confirmation and test remain sealed. The independent 524K diagnostic remains held.

@@ -42,13 +42,14 @@ def backward(net, rows, labels, router_weight, policy):
 
 
 def choose(records):
-    valid = [r for r in records if r.get("rate", 0) > 0 and r["max_board"] < 0.977]
+    valid = [r for r in records if r.get("rate", 0) > 0 and r["max_board"] < 0.968]
     if not valid:
         return None
     fastest = max(r["rate"] for r in valid)
     close = [r for r in valid if r["rate"] >= 0.94 * fastest]
+    preferred = [r for r in close if r["min_board"] >= 0.918 and r["max_board"] <= 0.955]
     return max(
-        close,
+        preferred or close,
         key=lambda r: (
             r["min_board"] > 0.90,
             r["rate"] if r["min_board"] > 0.90 else r["min_board"],
@@ -63,13 +64,17 @@ def calibrate(net, rows, labels, router_weight, gather):
     rank = torch.distributed.get_rank()
     device = rows[0].device
     records = []
+    # First worker reached 84% with 12 layers, 1024 CE rows and 60 GiB.
+    # Raise the retention budget and warm each candidate before timing.
     trials = [
-        (2, 1024, 48),
-        (5, 1024, 56),
-        (8, 1024, 59),
-        (6, 2048, 53),
-        (10, 1024, 60),
         (12, 1024, 60),
+        (12, 1024, 66),
+        (13, 1024, 67),
+        (12, 1536, 64),
+        (12, 2048, 61),
+        (13, 2048, 62),
+        (14, 1024, 67),
+        (14, 1536, 65),
     ]
     for policy in trials:
         net.zero_grad(set_to_none=True)
@@ -78,8 +83,14 @@ def calibrate(net, rows, labels, router_weight, gather):
         torch.cuda.synchronize()
         torch.cuda.reset_peak_memory_stats()
         failed = False
-        start = time.monotonic()
         try:
+            with net.no_sync(), torch.autocast("cuda", dtype=torch.bfloat16, cache_enabled=False):
+                warm = backward(net.module, rows, labels, router_weight, policy)
+            check(torch.isfinite(warm).all().item(), "nonfinite warmup")
+            del warm
+            net.zero_grad(set_to_none=True)
+            torch.cuda.synchronize()
+            start = time.monotonic()
             with net.no_sync(), torch.autocast("cuda", dtype=torch.bfloat16, cache_enabled=False):
                 vals = backward(net.module, rows, labels, router_weight, policy)
             torch.cuda.synchronize()

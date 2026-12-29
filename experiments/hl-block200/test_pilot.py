@@ -216,3 +216,11 @@ def test_calibration():
     assert choose([dict(oom=True)]) is None
     assert choose([fast, slow]) == fast
     assert choose([fast, safe, dict(rate=103, min_board=0.95, max_board=0.99)]) == safe
+
+
+def test_retune():
+    from pack import choose
+
+    near = dict(rate=409000, min_board=0.901, max_board=0.92)
+    safer = dict(rate=407000, min_board=0.927, max_board=0.94)
+    assert choose([near, safer, dict(rate=420000, min_board=0.94, max_board=0.976)]) == safer
