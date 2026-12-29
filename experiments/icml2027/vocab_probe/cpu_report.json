@@ -1,0 +1,200 @@
+{
+  "candidate_h100_measured": false,
+  "public_profiles": {
+    "additional_replay_chunks_per_gpu_equivalent": 2,
+    "chunk_rows": 1024,
+    "projected_matrix_per_target": 127339520,
+    "refinement_matrix_delta_per_position": 5226240,
+    "residual_projection_delta_per_position": 3979360,
+    "score_columns": 248070,
+    "screen_sample_positions": 524288,
+    "screens": [
+      {
+        "ce_matrix_share": 0.18658594759645963,
+        "ce_weighted_targets": 906068,
+        "conditional_on_matched_masks": {
+          "active_targets": 246997,
+          "average_full_chunk_equivalents_per_gpu": 10,
+          "average_retained_score_bytes_per_gpu": 10160947200,
+          "candidate_replayed_targets": 91349,
+          "candidate_retained_chunks_per_gpu": 19,
+          "candidate_score_and_summary_bytes_per_gpu": 9653055488,
+          "displaced_dense_zero_bytes_per_gpu": 16892574720,
+          "displaced_matrix_fraction": 0.01518275531681041,
+          "displaced_matrix_per_position": 17907120,
+          "replayed_targets": 165077,
+          "retained_targets": 81920
+        },
+        "id": "s17-lexical-s42",
+        "local_refinement_per_position": 0,
+        "matrix_per_position": 1179438094.4921875,
+        "matrix_tflops_per_gpu": 62.17690590495897,
+        "measured_positions_per_second": 421739.1735628449,
+        "sampled_board_fraction": 0.9083608185485355,
+        "sampled_utilization_pct": 99.35912698412699
+      },
+      {
+        "ce_matrix_share": 0.18848872503202435,
+        "ce_weighted_targets": 922452,
+        "conditional_on_matched_masks": {
+          "active_targets": 246997,
+          "average_full_chunk_equivalents_per_gpu": 8,
+          "average_retained_score_bytes_per_gpu": 8128757760,
+          "candidate_replayed_targets": 124117,
+          "candidate_retained_chunks_per_gpu": 15,
+          "candidate_score_and_summary_bytes_per_gpu": 7620833280,
+          "displaced_dense_zero_bytes_per_gpu": 13336243200,
+          "displaced_matrix_fraction": 0.01171735488484648,
+          "displaced_matrix_per_position": 13927760,
+          "replayed_targets": 181461,
+          "retained_targets": 65536
+        },
+        "id": "s21-local-s42",
+        "local_refinement_per_position": 5226240,
+        "matrix_per_position": 1188643694.4921875,
+        "matrix_tflops_per_gpu": 60.98627210000222,
+        "measured_positions_per_second": 410459.56753966905,
+        "sampled_board_fraction": 0.9057140574614696,
+        "sampled_utilization_pct": 98.369140625
+      }
+    ],
+    "source_sha256": {
+      "matrix-audit.json": "df2d65bdd529e0c1146e945a90de412890f8f5560483f94383cb249d39ab4646",
+      "s08-pointer-s42.json": "f036ddf7fa162c9a57b253e18b5cdce2ba04c0dff00e1b12d5806d10d9c6f08a",
+      "s17-lexical-s42.json": "47abf0adbe3e8f09c32605c2e57e11a2bc843d2150b3bb2882118d9495a31f85",
+      "s21-local-s42.json": "fd66bcdabe340f12996b75b377bc8a81b109dd2b0b663c077e64c69a8fd1a31a"
+    },
+    "tile_rows": 128
+  },
+  "schema": "vocab-probe-v1",
+  "selected_for_training": false,
+  "synthetic": {
+    "device": "cpu",
+    "discarded_shortcut": {
+      "cells": 1984560,
+      "max_absolute": 1.862645149230957e-09,
+      "numerical_disagreements": 377
+    },
+    "local_state_trace": {
+      "matrix_per_position": 5226240,
+      "mm_and_bmm_flops": {
+        "backward": 111493120,
+        "forward": 55746560
+      },
+      "positions": 32
+    },
+    "projection_trace": {
+      "anchor": {
+        "bit_differences": {
+          "hidden": 0,
+          "loss": 0,
+          "projection": 0,
+          "table": 0
+        },
+        "chunk": 32,
+        "mm_flops": {
+          "backward": 11361344,
+          "forward": 5680672,
+          "replay": 1326624
+        },
+        "replayed_rows": 39,
+        "retained_chunks": 4,
+        "rows": 167,
+        "tile": 8,
+        "vocab": 1031
+      },
+      "native": {
+        "bit_differences": {
+          "hidden": 0,
+          "loss": 0,
+          "projection": 0,
+          "table": 0
+        },
+        "chunk": 32,
+        "mm_flops": {
+          "backward": 11361344,
+          "forward": 5680672,
+          "replay": 1326624
+        },
+        "replayed_rows": 39,
+        "retained_chunks": 4,
+        "rows": 167,
+        "tile": 8,
+        "vocab": 1031
+      },
+      "original": {
+        "chunk": 32,
+        "mm_flops": {
+          "backward": 11361344,
+          "forward": 5680672,
+          "replay": 3503648
+        },
+        "replayed_rows": 103,
+        "retained_chunks": 2,
+        "rows": 167,
+        "tile": 8,
+        "vocab": 1031
+      }
+    },
+    "score_trace": {
+      "methods": {
+        "anchor": {
+          "gradient_bit_differences": 0,
+          "loss_bit_differences": 0,
+          "mm_flops": {},
+          "observed_calls": {
+            "_log_softmax": 1,
+            "_log_softmax_backward_data": 8,
+            "zeros": 1
+          },
+          "observed_output_bytes": {
+            "_log_softmax": 4195328,
+            "_log_softmax_backward_data": 4195328,
+            "zeros": 524416
+          },
+          "peak_live_score_bytes": 10488320,
+          "saved_score_bytes": 2097664
+        },
+        "native": {
+          "gradient_bit_differences": 0,
+          "loss_bit_differences": 0,
+          "mm_flops": {},
+          "observed_calls": {
+            "_log_softmax": 9,
+            "_log_softmax_backward_data": 8,
+            "zeros": 1
+          },
+          "observed_output_bytes": {
+            "_log_softmax": 8390656,
+            "_log_softmax_backward_data": 4195328,
+            "zeros": 524416
+          },
+          "peak_live_score_bytes": 10488320,
+          "saved_score_bytes": 2097664
+        },
+        "original": {
+          "gradient_bit_differences": 0,
+          "loss_bit_differences": 0,
+          "mm_flops": {},
+          "observed_calls": {
+            "_log_softmax": 1,
+            "_log_softmax_backward_data": 1,
+            "nll_loss_backward": 1
+          },
+          "observed_output_bytes": {
+            "_log_softmax": 4195328,
+            "_log_softmax_backward_data": 4195328,
+            "nll_loss_backward": 4195328
+          },
+          "peak_live_score_bytes": 12585984,
+          "saved_score_bytes": 4195328
+        }
+      },
+      "rows": 256,
+      "tile": 32,
+      "vocab": 4097
+    },
+    "threads": 1,
+    "torch": "2.8.0a0+5228986c39.nv25.06"
+  }
+}
