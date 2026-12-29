@@ -1,0 +1,43 @@
+{
+  "backend": "gloo",
+  "checks": [
+    {
+      "architecture": "lexical",
+      "bitwise_match": true,
+      "distinct_before_sync": true,
+      "equal_after_sync": true,
+      "per_rank_rows": 4,
+      "updates": 2
+    },
+    {
+      "architecture": "loop",
+      "bitwise_match": true,
+      "distinct_before_sync": true,
+      "equal_after_sync": true,
+      "per_rank_rows": 4,
+      "updates": 2
+    },
+    {
+      "architecture": "ar",
+      "bitwise_match": true,
+      "distinct_before_sync": true,
+      "equal_after_sync": true,
+      "per_rank_rows": 4,
+      "updates": 2
+    },
+    {
+      "architecture": "control",
+      "bitwise_match": true,
+      "distinct_before_sync": true,
+      "equal_after_sync": true,
+      "per_rank_rows": 4,
+      "updates": 2
+    }
+  ],
+  "device": "cpu",
+  "hardware_qualified": false,
+  "local_only": true,
+  "synthetic": true,
+  "torch": "2.8.0a0+5228986c39.nv25.06",
+  "world_size": 2
+}

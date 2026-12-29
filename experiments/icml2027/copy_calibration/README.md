@@ -50,3 +50,14 @@ The reviewer checks both fit files against the training commitment, replays the 
 Read each effect as the calibrated outcome minus the named control. `protected` uses the same protected neural route with the extra ID distribution disabled. `always` enables the mixture throughout. `lexical` uses the original lexical neural route. The lexical contrast can include a change in both the route and the probability model. Positive accuracy and negative loss differences favor the calibrated model.
 
 The aggregate text receipts cannot recover individual token losses. All-on and all-off documents have a known effect against the protected neural reader. On partially selected documents, [support bounds](../selector_stability/bounds.py) limit how much of the observed change could come from accepted blocks. Short-minus-full subtracts opposite endpoints inside each paired document. Report the mean lower and upper endpoints separately from their paired 95% bootstrap intervals. All intervals use 10,000 draws and preserve the original document strata. No generated-history rollout is implied.
+
+## Independent check of the frozen threshold
+
+[Training results and limitations](../../../results/icml2027/screens/CALIBRATION.md) include a sensitivity check for the final address reduction. The independent implementation counts n-gram starts, folds integer scores with Python sums and sorts the 3,072 document maxima. It reproduces the stored FP32 ID choices by retaining only the first lane per token. It also checks differences under FP64 accumulation. The same three committed packets are used throughout. No new decision threshold is fitted.
+
+```bash
+python -m copy_calibration.recheck --data "$DATA" --selector "$SELECTOR" \
+  --first "$OUT/fit-a.json" --repeat "$OUT/fit-b.json" \
+  --training "$OUT/training.json" --training-sha256 "$TRAINING_SHA" \
+  --out "$OUT/training-reference.json"
+```

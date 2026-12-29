@@ -44,3 +44,5 @@ The [original run commands](../../../experiments/icml2027/chain_dev/README.md) r
 | Abstention audit | `ec97c5df22a7bb6ab649f13914e433341d06c0078a600614b5e6cdaf42326bbc` |
 
 These measurements establish neither deployment speed nor generalization beyond 16K. The selector is excluded from the screen rankings and from the planned matched comparisons.
+
+A subsequent [training-only abstention study](CALIBRATION.md) tested a conservative switch on a protected shared reader. The switch disabled copying on all 16,384 linked questions in the separate training packet. It does not revise the two-reader scores above.

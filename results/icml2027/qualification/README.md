@@ -28,3 +28,7 @@ The [eight-H100 synthetic run](MEMORY.md) passed 25 of 33 checks through 65,536 
 The [21-screen scenario](../../../experiments/icml2027/retention_review/README.md) projects 976–977 GiB in additional fixed checkpoint tensors for a full four-finalist plan. Its [reproducible model inventory](retention-21.json) includes all 32 small and large model sizes. Additional protected saves and publication overhead need further space.
 
 The [23-screen update](../../../experiments/icml2027/retention_review/README.md#space-remaining-after-23-verified-screens) projects enough tensor space through 200M confirmation at the December 29 measurement. For four finalists, completing the transfer pair would require about 155–380 GiB beyond that free space under the four modeled cases. The forecast excludes serialization and incidental writes.
+
+## Streamed vocabulary conversions
+
+The [CPU conversion study](../../../experiments/icml2027/stream_cast/README.md) reduced 614 table conversions to 16 on generated rows while retaining identical optimizer updates. The repeated two-rank Gloo check matched the same four original architectures. Vocabulary reuse retains 121.13 MiB at 200M and 242.26 MiB at 1B under the proposed policy. GPU speed, peak memory and training suitability remain unmeasured.
