@@ -14,14 +14,21 @@ from confirmation_ops.mission import confined
 from confirmation_ops.worker import tokenizer
 from data import check
 from ops import controller as ops
-from .registry import GROUPS, bind, specification
+from .registry import OBSERVERS, bind, specification
 
 PACKAGE = "experiments/icml2027/context_ops"
 
 
-def code(private, commit, *, worker):
+def code(private, commit, *, worker, group):
     src, sha = ledger.release(private, commit, prepare=not worker)
-    for name in ("context_ops", "context_dev"):
+    groups = ["context_ops", "context_dev"]
+    if group == "suffix":
+        groups.extend(["packed_suffix", "suffix_profile"])
+        check(
+            (src / Path(PACKAGE).parent / "suffix_profile/__main__.py").is_file(),
+            "missing suffix observer",
+        )
+    for name in groups:
         rel = Path(PACKAGE).parent / name
 
         def hashes(root):
@@ -43,7 +50,7 @@ def admit(private, pilot, args):
     spec = specification(args.group)
     base = confined(private, "ledger", spec["id"])
     check(not base.exists(), "review already attempted")
-    src, sha = code(private, args.commit, worker=False)
+    src, sha = code(private, args.commit, worker=False, group=spec["group"])
     snap = ops.account(private, template, pilot)
     ops.eligible(snap, spec)
     pins, _ = bind(private, pilot, spec)
@@ -108,7 +115,7 @@ def verify(work, private, pilot, expected):
         and not (work / "exit").exists(),
         "wrong attempt",
     )
-    src, sha = code(private, m["commit"], worker=True)
+    src, sha = code(private, m["commit"], worker=True, group=s["group"])
     check(sha == m["release"] and src == ops.REPO, "wrong frozen runtime")
     pins, cmd = bind(private, pilot, s, on_worker=True)
     check(pins == m["inputs"], "different inputs")
@@ -120,16 +127,21 @@ def main():
     if sys.argv[1:2] == ["worker"]:
         check(len(sys.argv) == 6, "worker arguments")
         work, private, pilot = [Path(s).resolve(strict=True) for s in sys.argv[2:5]]
+        started = int(time.time())
         cmd = verify(work, private, pilot, sys.argv[5])
         tokenizer(work, pilot)
         ledger.safe(private, pilot)
+        minutes = ops.read(work / "spec.json")["minutes"]
+        stop = started + 60 * minutes - max(300, 6 * minutes)
+        check(stop > time.time(), "insufficient time for observer")
+        os.environ["STOP_EPOCH"] = str(stop)
         os.execvp(cmd[0], cmd)
         return
     p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     p.add_argument("--private", required=True, type=Path)
     p.add_argument("--pilot", required=True, type=Path)
     p.add_argument("--commit", required=True)
-    p.add_argument("--group", required=True, choices=GROUPS)
+    p.add_argument("--group", required=True, choices=OBSERVERS)
     p.add_argument("--submit", action="store_true")
     a = p.parse_args()
     private, pilot = a.private.resolve(strict=True), a.pilot.resolve(strict=True)

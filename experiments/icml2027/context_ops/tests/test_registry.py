@@ -141,3 +141,29 @@ def test_payload_modified(packet):
     with pytest.raises(ValueError, match="payload changed"):
         cli.admit(d, w, args)
     assert not sent
+
+
+def test_cost_observer_is_not_a_second_prefix_panel():
+    assert "suffix" not in r.GROUPS
+    spec = r.specification("suffix")
+    assert spec["phase"] == "evaluate" and spec["minutes"] == 90
+    assert spec["checkpoints"] == [
+        "results/s17-lexical-s42/step-000512.pt",
+        "results/s21-local-s42/step-000512.pt",
+        "results/s27-flat-s42/step-000512.pt",
+        "results/s28-flat-loop-s42/step-000512.pt",
+    ]
+
+
+def test_incomplete_observer_code(tmp_path, monkeypatch):
+    monkeypatch.setattr(cli.ledger, "release", lambda *args, **kw: (tmp_path, "e" * 64))
+    with pytest.raises(ValueError, match="missing suffix observer"):
+        cli.code(tmp_path, "b" * 64, worker=False, group="suffix")
+
+
+def test_suffix_external_commitments():
+    r.check_suffix(r.SUFFIX_PINS)
+    with pytest.raises(ValueError):
+        r.check_suffix(reversed(r.SUFFIX_PINS))
+    with pytest.raises(ValueError):
+        r.check_suffix(["f" * 64] * 4)

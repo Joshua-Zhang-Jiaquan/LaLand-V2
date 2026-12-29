@@ -211,3 +211,7 @@ The [timing audit](../../experiments/icml2027/timing_dev/README.md), [batched sc
 ## 2026-12-29 11:44 UTC
 
 [Twenty of 38 screens](LATEST.md) have verified endpoints. S26 leads on text loss, S22 on linked answers and S27/S28 on net single-key recovery at equal positions. The [flat loop](screens/STACK.md#does-the-flat-stack-benefit-from-a-loop) improved text loss by 0.12% over the flat single-pass model. Their net single-key counts were equal. Across the six objective and 14 architecture screens, the scheduler charged 39.57 H100-hours. The current and queued jobs, earlier pilot and extra diagnostics are accounted for separately. No finalist decision has been made.
+
+## 2026-12-29 11:48 UTC
+
+The [suffix timing protocol](../../experiments/icml2027/suffix_profile/README.md) is ready for a development-only hardware comparison of S17, S21, S27 and S28. It uses 256 natural documents at 4K and 16K. All four checkpoint identities and the observer implementation matched independent commitments. The packed scorer, observer and admission suites passed 36, 37 and 20 CPU checks. All reported model results still use serial evaluation. The separate synthetic memory qualification is queued.

@@ -17,18 +17,41 @@ GROUPS = {
 }
 
 
+# Separate performance study. It never contributes a second measurement to the five panels.
+OBSERVERS = {**GROUPS, "suffix": (17, 21, 27, 28)}
+
+
+# Independently verified GitHub endpoints from the screen receipts at 77a69f8.
+SUFFIX_SOURCE = "a12f66bf1802b0ae21c3918fea3cf050995bf80c065aa5c65e3a0a533af40e8a"
+SUFFIX_PINS = (
+    "769601fffb49208a3fa4a42daceaa5499c9aa0ab5702a7f804d745e5827f8572",
+    "41b6c70afca09808fa41629e0757094414f9860b2ddaff057bb9dc9f690cc486",
+    "4385e6389f7fc91deadfddcc674c177554914865acc650c31e6fd16db95b3cf3",
+    "b91c8f3fdad18925212ee24ce8df239d843d3aafbfa494d99c847ca78274b581",
+)
+
+
+def check_suffix(pins):
+    from suffix_profile import protocol
+
+    check(
+        tuple(pins) == SUFFIX_PINS and protocol.source_id() == SUFFIX_SOURCE,
+        "unregistered suffix weights or observer",
+    )
+
+
 def screens(group):
-    check(group in GROUPS, "unregistered development group")
+    check(group in OBSERVERS, "unregistered development group")
     models = catalog("17-lexical")
     models = {int(k[:2]): experiment(k, v, "a1r1-w5") for k, v in models.items()}
-    return [models[k] for k in GROUPS[group]]
+    return [models[k] for k in OBSERVERS[group]]
 
 
 def specification(group):
     return dict(
         kind="score",
         phase="evaluate",
-        minutes=45,
+        minutes=90 if group == "suffix" else 45,
         id="context-" + group,
         checkpoints=[f"results/{s['id']}/step-000512.pt" for s in screens(group)],
         group=group,
@@ -73,6 +96,8 @@ def bind(private, pilot, spec, *, on_worker=False):
         pins[rel] = dict(
             checkpoint=side["sha256"], report=ops.digest(report), sidecar=ops.digest(sidecar)
         )
+    if spec["group"] == "suffix":
+        check_suffix(pins[name]["checkpoint"] for name in spec["checkpoints"])
     if not on_worker:
         check(
             ops.check_inputs(private, pilot, spec) == {k: v["checkpoint"] for k, v in pins.items()},
@@ -82,7 +107,7 @@ def bind(private, pilot, spec, *, on_worker=False):
     names = spec["checkpoints"]
     return pins, command(
         [
-            "context_dev",
+            "suffix_profile" if spec["group"] == "suffix" else "context_dev",
             "--checkpoint",
             *(private / name for name in names),
             "--sha256",

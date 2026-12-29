@@ -24,3 +24,9 @@ python -m context_ops --private "$PRIVATE" --pilot "$PILOT" \
 ```
 
 An existing job directory blocks resubmission. Reconcile a failed attempt separately and retain its cost. The result directory is `$PRIVATE/results/context-decoder` for the example. Preserve the completion SHA-256 independently. Use [private replay](../context_dev/README.md#private-replay) to verify all scores and publish only the reviewed aggregate. The protocol does not accept checkpoint overrides, confirmation or test panels, internal oracle reads or extrapolated depths.
+
+## Separate scorer qualification
+
+Use `--group suffix` for the [batched suffix profiler](../suffix_profile/README.md) only. The four step-512 payloads come from S17, S21, S27 and S28, in that order. Their independently verified digests and the scorer implementation digest are frozen in [registry.py](registry.py). This is a different measurement from the five prefix intervention groups. It compares scoring implementations on the same frozen weights. The result cannot substitute for any reported score.
+
+The suffix profile reserves 90 minutes, at most 12 evaluation H100-hours. The worker installs the pinned wheel, checks its independent time margin, repeats source and artifact verification and launches the fixed NCCL command. All four payloads are hashed before admission and again by the loader. An out-of-memory condition or missing observation is a recorded failure. Keep the per-position records private. Verify the completion pin from the worker log and supply all four independent payload pins to the [replay command](../suffix_profile/README.md).
