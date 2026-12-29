@@ -1,0 +1,20 @@
+# Hardware and scale evidence
+
+## Eight-H100 synthetic restart
+
+[The first distributed qualification](synthetic-restart.json) passed on eight NVIDIA H100 80GB HBM3 devices using the [one-shot launch path](../../../experiments/icml2027/confirmation_ops/README.md) and the [synthetic workload](../../../experiments/icml2027/confirmation_qualify/README.md) at commit `74f5866`. The private review matched the scheduler exit, log pin, evidence inventory, source manifest, command identity and independently reconstructed aggregate. The scheduler charged 32 seconds, 0.0711 H100-hours. Inside the worker, 13.85 seconds accounted for 0.0308 H100-hours.
+
+* Eight distinct local gradient inputs led to synchronized gradients and optimizer states. Restoring the first snapshot and replaying the second update passed the loss, gradient and moment checks.
+* All 144 rank, seed and shape combinations passed the placement and mask checks. The comparison covered 18,432 counter-generator words. The maximum absolute normal conversion error was 6.61 × 10⁻⁷.
+* The model had 57,665 parameters and the teacher was synthetic. Four timing updates peaked at 1.59 GiB reserved. A nonfatal PyTorch kernel-cache warning occurred. Timing does not predict a 200M or 1B training job.
+* Only the 16,384-position model forward ran. Longer shapes tested indexing, masks and noise. There was no long-context generation test, production qualification, approval of a training arm, or access to any sealed panel.
+
+## Can the transfer pair fit?
+
+The [case-free transfer projection](transfer-projection.json) enumerated 32 model variants using metadata only. Each of 207 cross-class pairs meets the size rule, with a maximum gap of 0.309%. Historical matrix throughput projects 1,063.9 H100-hours per arm before the reserve, or 2,659.7 for the pair including the reserve. The transfer allocation is 1,600. Under that estimate the first 524K exposure would come after 880.7 H100-hours per arm, beyond an 800-hour allocation even before other costs. Holding the packed rate fixed requires about 24,255 long-stage positions per second per eight-card node.
+
+The projection is sensitive to actual streamed throughput. It does not establish a measured 1B limit. It also identifies native batch-eight serving cache limits for three conventional controls. The next decision requires measurements of the chosen execution paths, actual phase balances and the preceding confirmation evidence. The [dry reviewer](../../../experiments/icml2027/transfer_readiness/README.md) cannot authorize a transfer.
+
+## Distance and claims
+
+The [independent distance audit](../../../experiments/icml2027/distance_review/README.md) separates five depth bins beyond 262,144 positions. The replacement records in the current generator are 131,084 to 262,108 positions from their query. A positive remote original-key result would establish nothing about remote replacements. The audit used synthetic cases only.

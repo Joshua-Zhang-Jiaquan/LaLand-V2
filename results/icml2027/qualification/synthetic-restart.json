@@ -1,0 +1,59 @@
+{
+    "complete_sha256": "2f40700fb4bea0936a4cb47140d4659ddac741f90bf3324d05cb67fc591c9419",
+    "coordinates": {
+        "distinct_masks": 144,
+        "max_abs_normal_error": 6.605366640322075e-07,
+        "philox_words": 18432,
+        "placements": 144
+    },
+    "device": "NVIDIA H100 80GB HBM3",
+    "failures": [],
+    "grants_training": false,
+    "passed": true,
+    "profile": {
+        "mean_gpu_busy": 0.3834375,
+        "measured_steps": [
+            3,
+            4,
+            5,
+            6
+        ],
+        "median_max_cuda_ms": 82.99830627441406,
+        "median_max_rank_wall_seconds": 0.08304195338860154,
+        "median_update_seconds": 0.08192659495398402,
+        "peak_allocated_gib": 1.5083770751953125,
+        "peak_board_fraction": 0.03992226908893576,
+        "peak_reserved_gib": 1.58984375,
+        "smoke_gpu_hours": 0.030770555024759637,
+        "synthetic_positions_per_second": 6348326.387388175,
+        "wall_seconds": 13.846749761141837
+    },
+    "protocol": "confirmation-h100-smoke-v1",
+    "release_sha256": "8e7e9874e649dc472da7ae81404e34c89a6d74cbcea7cf278ab958050e3f7420",
+    "requires_review": true,
+    "runtime_sha256": "e8eecec02fe951e0bd278d72d2b1f88bd12eb9580e2dd58b051e0d07287a622d",
+    "source_sha256": "5a96b4638e6f16e8e930618fafdf22d70f2c6e7b2b542049c67d785b44f821e8",
+    "synchronization": {
+        "distinct_local_gradients": 8,
+        "reduction_tolerance_used": 4.810303821451962e-06,
+        "restart_tolerance_used": 2.54782066778184e-05,
+        "sampled_forward_backward_matrix_flops": 304507097088
+    },
+    "topology": {
+        "config_sha256": "d280508a67b6312d373192e25c2a792ec0b6020de4d3b415724897d3143f3646",
+        "microbatch": 4,
+        "parameters": 57665,
+        "precision": "bf16",
+        "production_qualification": false,
+        "sequence": 16384,
+        "student": "tiny-lexical-persistent",
+        "synthetic": true,
+        "teacher": "generated",
+        "teacher_parameters": 44704,
+        "trainable": 56641,
+        "vocabulary": 96,
+        "width": 32
+    },
+    "verified": true,
+    "world": 8
+}

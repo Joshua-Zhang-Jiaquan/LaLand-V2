@@ -1,0 +1,1 @@
+"""Synthetic calculation checks."""

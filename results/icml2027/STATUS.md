@@ -195,3 +195,9 @@ The [joint archive-gradient experiment](../../experiments/icml2027/joint_adjoint
 An adversarial opposed-key input exposed FP32 mass error of 0.000627 in additive corrected memory despite zero coordinate flags. The mixed read remained within 0.00000012 of the FP64 reference in that case. Both native and grouped paths reproduced this issue. No change to live training was made.
 
 All 1,364 integrated CPU tests at commit `74f5866` passed. The new operator package and the [additional context groups](../../experiments/icml2027/context_ops/README.md) separately passed 27 and 17 checks. The five diagnostic groups cover the 27 remaining architecture endpoints once their original screens complete. The additional groups are outside the nomination rule.
+
+## 2026-12-29 11:28 UTC
+
+Eighteen of 38 screens are complete. The [four-way H/L comparison](screens/DECODER.md#does-the-loop-depend-on-how-tokens-are-decoded) found a 0.0380-nat difference between loop effects by decoder. S26 scored 6.9548 causal NLL and 236/512 exact answers. S27 and S28 are training the matched flat alternatives.
+
+The [eight-H100 synthetic restart](qualification/README.md) passed offline replay. The [transfer feasibility review](../../experiments/icml2027/transfer_readiness/README.md) shows all 207 possible pairings meet the size rule but highlights a projected compute shortfall. The [distance audit](../../experiments/icml2027/distance_review/README.md) found no genuinely remote replacement at the current maximum context. These three new CPU suites for architecture contrasts, transfer and distance passed 21, 49 and 33 checks. Sealed panels remain untouched.
