@@ -349,3 +349,7 @@ The [revised literature review](../../paper/icml2027/PRIOR_WORK.md) records dire
 ## 2026-12-29 20:02 UTC
 
 The integrated CPU suite on `27968d3` passed in two groups, 2,301 cases and 27 isolated cases, for 2,328 total. The [new append buffers](../../experiments/icml2027/resident_cache/README.md) then matched all 18 synthetic CPU controls twice. A separate ledger reproduced the K/V snapshot totals at all 2,352 points per implementation. The 12 new package checks passed. These are short requests with reduced dimensions. No GPU, longer context, promotion or official serving result is recorded.
+
+## 2026-12-29 20:12 UTC
+
+The [selected-page reuse study](../../experiments/icml2027/page_staging/README.md) reproduced all 24 short generated trajectories twice. With reuse disabled the staged control reissued the same historical reads on all 32 decoding steps of a block. Reusing the selection removed 31 of those requests with identical outputs and no saving on prompt reads. All 79 combined CPU checks passed. Every calculation above 16,384 positions was integer accounting. No hardware placement, screen, checkpoint or deployment changed.

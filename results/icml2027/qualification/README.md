@@ -56,3 +56,7 @@ These integer bounds apply to the named inference implementations. They exclude 
 ## Can a reader avoid overlapping histories?
 
 The [append-buffer comparison](../../../experiments/icml2027/resident_cache/README.md) reproduced all 18 native trajectories on short, generated CPU requests twice. With two tiny layers at 16,384 positions and batch one, the peak retained K/V at full prefill fell from 3.5 MiB to 2 MiB for all three controls. During generation the dense reader fell from 7.965 MiB to 2 MiB. Sparse and hybrid readers saved only 24,832 bytes each. The observation excludes temporary attention workspace and unrelated model state. A fixed-capacity request that ends early can waste space, and a fork can allocate another history. Hardware feasibility is open.
+
+## How much of the archive must return to the reader?
+
+The [selected-page experiment](../../../experiments/icml2027/page_staging/README.md) used generated CPU inputs. With the same 16K input, batch one and two tiny sparse or hybrid layers, the historical K/V read payload for 256 generated positions fell from 1,572,864 to 49,152 bytes. The prompt still required 1,089,536 bytes, reducing the saving over the whole request to 57.23%. Each unfinished block kept an additional 6,240 bytes, including IDs. This is a candidate for a later offload study. Actual host transfers, throughput and H100 capacity remain open.
