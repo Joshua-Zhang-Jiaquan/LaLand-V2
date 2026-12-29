@@ -30,11 +30,14 @@ def captures(records):
             names = ("hits", "wins", "losses", "changed")
             for doc in docs:
                 x = doc["top"][arm]
+                before = doc["top"]["original"]["hits"]
                 need(
                     set(x) == set(names)
                     and all(type(v) is int and 0 <= v <= 32 for v in x.values())
-                    and x["hits"] - doc["top"]["original"]["hits"] == x["wins"] - x["losses"]
-                    and x["wins"] + x["losses"] <= x["changed"]
+                    and x["hits"] - before == x["wins"] - x["losses"]
+                    and x["wins"] <= 32 - before
+                    and x["losses"] <= before
+                    and x["wins"] + x["losses"] <= x["changed"] <= 32 - (before - x["losses"])
                     and (arm != "original" or not x["changed"]),
                     "invalid top counters",
                 )

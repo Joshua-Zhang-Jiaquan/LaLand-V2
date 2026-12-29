@@ -9,7 +9,7 @@ import time
 import torch
 
 from analysis_dev.conditional_cpu import load_cpu
-from chain_dev import mix
+from chain_dev import language, mix
 from copy_calibration import fit
 from data import check, read, sha
 from guarded_counts import review as earlier
@@ -118,7 +118,9 @@ def cohort(model, reader, docs, cap, index, records):
     ready = stream.prepare_suffix(seq[:, -256:])
     for i, ref in enumerate(records):
         check(
-            ready.pair[i].tolist() == ref["pairs"]
+            p.dev._digest(docs[i, -cap:]) == ref["fingerprint"]
+            and p.dev._digest(docs[i, -256:]) == ref["suffix"]
+            and ready.pair[i].tolist() == ref["pairs"]
             and int(ready.use[i].sum()) == ref["use_both"]
             and int(ready.changed[i].sum()) == ref["changed_companion"]
             and p.digest(ready.work[i]) == p.digest(ref["work"]),
@@ -126,6 +128,30 @@ def cohort(model, reader, docs, cap, index, records):
         )
     arms, counts = mass.adjusted(seq, index, ready, reader)
     gold = seq[:, -256:].reshape(2, 8, 32)
+    # The original sealed reference retained document totals, not each slot's weights.
+    # Compare all available support summaries with it before neural scoring.
+    targets = gold[:, :, :4].flatten(0, 1)
+    with torch.autocast("cpu", enabled=False):
+        measures = language.contributions(
+            ready.mass,
+            targets,
+            torch.zeros_like(targets, dtype=torch.double),
+            ready.top.flatten(0, 1),
+        )
+        for i, ref in enumerate(records):
+            for name in (
+                "mass",
+                "gold_mass",
+                "touched",
+                "address_supported",
+                "wrong_top",
+                "correct_top",
+                "miss_penalty",
+            ):
+                check(
+                    measures[name].reshape(2, -1)[i].sum().item() == ref[name],
+                    "protected support drift",
+                )
     values, winners, error = scoring.score(ready, arms, gold)
     results = [
         scoring.summarize(values[i], winners[i], gold[i, :, :4], records[i], error[i])

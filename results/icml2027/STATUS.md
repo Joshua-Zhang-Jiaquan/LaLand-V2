@@ -425,3 +425,11 @@ The [signature lookup](../../experiments/icml2027/signature_dev/README.md) added
 ## 2026-12-29 23:08 UTC
 
 The [20-page draft](../../paper/icml2027/main.pdf) now includes generated outcomes under the lookup rule and the lexical frequency studies. The inserts separate gains in generated answers from preserved standalone copy choices. Two clean builds produced byte-identical PDFs. The paper suite passed 108 tests. The checker reconciled 19 tables, 84 measured rows and 16 citations. Neural transfer of the frequency change remains unmeasured.
+
+## 2026-12-29 23:33 UTC
+
+The [S21 intervention plan](../../experiments/icml2027/loop_effect/DESIGN.md) fixes the checkpoint and page choices across four decoder plans. The primary diagnostic measures the second update's effect on 16K causal NLL. Keep the separate comparisons across independently trained models and at the first time crossing in the [state report](screens/STATE.md).
+
+The [frequency worker](../../experiments/icml2027/guarded_neural/README.md) passed 25 focused CPU checks after independent review. It now rejects contradictory decisions even if the two resampled upper bounds agree within numerical tolerance. The complete paired text release is still required before the neural frequency analysis.
+
+The full CPU regression run from the [earlier verified source](https://github.com/Joshua-Zhang-Jiaquan/LaLand-V2/commit/3abc43a5a819226d4c1af1c537a09cb6760837550faea46bda2a6e05026b3bc5) passed 2,727 tests in the main group and 27 in the isolated group. The sum of 2,754 excludes the later review additions and the S21 intervention. Scheduler access remains unavailable. S33 is still pending reconciliation.

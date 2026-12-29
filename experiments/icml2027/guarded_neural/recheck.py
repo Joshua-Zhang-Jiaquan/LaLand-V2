@@ -16,6 +16,8 @@ def audit(rows, result):
     names = ("neural", "original", "guarded", "shuffle")
     shifts = []
     checked = 0
+    bounds = {}
+    hit_diff = {}
 
     def confirm(record, x, groups):
         direct = []
@@ -32,7 +34,9 @@ def audit(rows, result):
         for p, reported in zip((0.025, 0.975), record["interval95"], strict=True):
             rank = 9999 * p
             i = int(rank)
-            compare(reported, merge[i] + (rank - i) * (merge[i + 1] - merge[i]))
+            direct_endpoint = float(merge[i] + (rank - i) * (merge[i + 1] - merge[i]))
+            compare(reported, direct_endpoint)
+        return direct_endpoint
 
     for cap in ("4096", "16384"):
         docs = [entry for r in rows for entry in r[cap]["results"]]
@@ -40,6 +44,14 @@ def audit(rows, result):
         full = np.array([[v + d["inactive"] for v in d["active"]] for d in docs])
         shifts.append(full / 256)
         rec = result["lengths"][cap]
+        for name in names:
+            for key in ("hits", "wins", "losses", "changed"):
+                count = sum(d["top"][name][key] for d in docs)
+                if rec["top"][name][key] != count:
+                    raise ValueError("top counter drift")
+        hit_diff[cap] = sum(
+            d["top"]["guarded"]["hits"] - d["top"]["original"]["hits"] for d in docs
+        )
         groups = [(tuple(range(4)), rec["overall"])]
         groups.extend(
             ((k,), rec["domains"][name])
@@ -54,15 +66,31 @@ def audit(rows, result):
                         / (n * 64 * len(chosen)),
                     )
                     if i != 2:
-                        confirm(
-                            cell[item]["guarded_minus"][arm], (data[:, 2] - data[:, i]) / n, chosen
-                        )
+                        point = cell[item]["guarded_minus"][arm]
+                        end = confirm(point, (data[:, 2] - data[:, i]) / n, chosen)
+                        if item == "all" and len(chosen) == 4:
+                            bounds[cap, arm] = end
+                            # A tolerance on numeric summaries cannot excuse a flipped decision.
+                            if arm == "neural":
+                                consistent = (end <= 0.001) == (point["interval95"][1] <= 0.001)
+                            else:
+                                consistent = cap != "16384" or (end < 0) == (
+                                    point["interval95"][1] < 0
+                                )
+                            if not consistent:
+                                raise ValueError("disputed threshold")
                         checked += 1
     for i, name in enumerate(names):
         confirm(
             result["short_minus_full"][name], shifts[0][:, i] - shifts[1][:, i], tuple(range(4))
         )
         checked += 1
+    passed = all(bounds["16384", k] < 0 for k in ("original", "shuffle"))
+    eligible = passed and all(
+        bounds[n, "neural"] <= 0.001 and hit_diff[n] >= 0 for n in ("4096", "16384")
+    )
+    if passed is not result["primary_passed"] or eligible is not result["consider_generation"]:
+        raise ValueError("decision drift")
     if checked != 64:
         raise ValueError("incomplete paired interval inventory")
     return checked

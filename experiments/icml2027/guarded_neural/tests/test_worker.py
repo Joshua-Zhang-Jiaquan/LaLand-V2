@@ -30,6 +30,14 @@ def test_recreates_full_records():
         corrupt[1]["pairs"][0][0] = -1
         with pytest.raises(ValueError, match="bank"):
             worker.cohort(model, reader, docs, 4096, 0, corrupt)
+        corrupt = deepcopy(ref)
+        corrupt[0]["gold_mass"] += 1e-9
+        with pytest.raises(ValueError, match="protected support"):
+            worker.cohort(model, reader, docs, 4096, 0, corrupt)
+        corrupt = deepcopy(ref)
+        corrupt[0]["fingerprint"] = "0" * 64
+        with pytest.raises(ValueError, match="bank"):
+            worker.cohort(model, reader, docs, 4096, 0, corrupt)
 
 
 def test_reject_reordered_or_changed():
