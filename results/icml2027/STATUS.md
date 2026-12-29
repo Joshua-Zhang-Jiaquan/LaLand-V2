@@ -245,3 +245,7 @@ The [restart audit and fix](../../experiments/icml2027/dispatch_guard/README.md)
 The [extra ID reader on S17](screens/SELECTOR.md) improved linked exact answers from 235 to 363 out of 512, with 119 gains in eight related-record documents. The natural-text penalty was +0.00784 at 4K and +0.00620 at 16K. Strict abstention kept the indirect gains but refused all single-key proposals. The separate reader does not qualify for the single-lookup ranking.
 
 The [archive follow-up](qualification/MEMORY.md#cpu-follow-up) and [selector audit](../../experiments/icml2027/selector_stability/README.md) passed 72 CPU checks together. The native archive path stays in use.
+
+## 2026-12-29 12:22 UTC
+
+The [transfer operations adapter](../../experiments/icml2027/transfer_ops/README.md) passed 38 synthetic CPU checks in integration, including four calibration receipts, live and queued peer commitments, missing restart states, permission and spend checks, and a miniature pause and resume. Dry admission is the default. No actual calibration or transfer request was sent. The evidence, capacity and storage constraints remain in force.

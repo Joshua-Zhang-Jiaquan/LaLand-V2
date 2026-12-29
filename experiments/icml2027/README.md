@@ -4,7 +4,7 @@
 
 [Layout stress test](layout_transfer/README.md) · [Context cost audit](resource_audit/README.md) · [Fresh pair schedules](confirmation_schedule/README.md) · [Shortlist and clocks](nomination/README.md) · [Lexical snapshots](lexical_cow/README.md)
 
-[Transfer budget](transfer_readiness/README.md) · [Calibration](transfer_qualify/README.md) · [Transfer review](transfer_training/README.md)
+[Transfer budget](transfer_readiness/README.md) · [Calibration](transfer_qualify/README.md) · [Transfer review](transfer_training/README.md) · [Transfer operations](transfer_ops/README.md)
 
 Use Python 3.12 with PyTorch 2.8, NumPy 1.26 and pytest. Run the CPU suite with `bash scripts/icml2027-check.sh` from the repository root. Neither an accelerator nor the training store is required for the suite.
 
