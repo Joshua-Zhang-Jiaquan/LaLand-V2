@@ -395,3 +395,7 @@ The [training-only placement check](screens/POSITION.md) reproduced the original
 ## 2026-12-29 22:09 UTC
 
 The [equality-pattern analysis](../../experiments/icml2027/placement_bound/README.md) found only one distinguishable placement class on the selected pages and query for 3,060 of 3,433 eligible training questions. A deterministic reader equivariant to vocabulary renaming at fixed auxiliary input has a 33.10% ceiling over the four equally weighted views. Even both raw pages limit this class to 37.42%. These ceilings apply to the controlled edit. We measured no new predictions. Both full passes agreed and 15 tests passed.
+
+## 2026-12-29 22:13 UTC
+
+The [combined training rehearsal](../../experiments/icml2027/stream_combo/README.md) matched both original distributed CPU trajectories across six configurations. Each complete run covered 24 uninterrupted updates, 12 reloads and ten switches from native state. The per-row gradients, model and optimizer fingerprints agreed in both complete invocations. An intervening partial repeat stopped during host memory pressure and produced no result. Eleven tests passed. The next question concerns end-to-end GPU cost and equivalence on the actual shapes.

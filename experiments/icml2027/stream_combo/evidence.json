@@ -1,0 +1,607 @@
+{
+  "cases": [
+    {
+      "arms": [
+        {
+          "cell": "native",
+          "restored": [
+            "self"
+          ],
+          "updates": [
+            {
+              "counts": "d080c2cc850fd33232bd0d6d851040e850546830cc58f9fe7e0e27b0e00abccd",
+              "padded_derivatives": 0,
+              "reference": "092284228f1596020484dd1ff1b5789b82c50c6cf8e5a65f4d44e21974eddf45",
+              "routes": {},
+              "vocabulary": {}
+            },
+            {
+              "counts": "d080c2cc850fd33232bd0d6d851040e850546830cc58f9fe7e0e27b0e00abccd",
+              "padded_derivatives": 0,
+              "reference": "1c7083b1ea8174e262ec3ac4a0baaaa53ae8c2f20ec872f1c1299a904782cf22",
+              "routes": {},
+              "vocabulary": {}
+            }
+          ]
+        },
+        {
+          "cell": "plan",
+          "restored": [
+            "self",
+            "native"
+          ],
+          "updates": [
+            {
+              "counts": "fb8f06be4bc0e082a343ac5d1ddc53d47c6f0e2fc7ef1fb30d0a2700bd0aead5",
+              "padded_derivatives": 0,
+              "reference": "092284228f1596020484dd1ff1b5789b82c50c6cf8e5a65f4d44e21974eddf45",
+              "routes": {
+                "backward": 8,
+                "builds": 8,
+                "bytes": 2048,
+                "forward": 32,
+                "replay": 48
+              },
+              "vocabulary": {}
+            },
+            {
+              "counts": "fb8f06be4bc0e082a343ac5d1ddc53d47c6f0e2fc7ef1fb30d0a2700bd0aead5",
+              "padded_derivatives": 0,
+              "reference": "1c7083b1ea8174e262ec3ac4a0baaaa53ae8c2f20ec872f1c1299a904782cf22",
+              "routes": {
+                "backward": 8,
+                "builds": 8,
+                "bytes": 2048,
+                "forward": 32,
+                "replay": 48
+              },
+              "vocabulary": {}
+            }
+          ]
+        },
+        {
+          "cell": "cast",
+          "restored": [
+            "self",
+            "native"
+          ],
+          "updates": [
+            {
+              "counts": "65f0178a159f672ddb60f6a752d0b40109c287759e1ba905ae288ee597563314",
+              "padded_derivatives": 0,
+              "reference": "092284228f1596020484dd1ff1b5789b82c50c6cf8e5a65f4d44e21974eddf45",
+              "routes": {},
+              "vocabulary": {
+                "backward": 8,
+                "bytes": 24576,
+                "casts": 8,
+                "forward": 91,
+                "projections": 3313,
+                "replay": 229
+              }
+            },
+            {
+              "counts": "482a06184044e6a784e50f808131fc031d87f9f9dd1832cd261257f49fea75e6",
+              "padded_derivatives": 0,
+              "reference": "1c7083b1ea8174e262ec3ac4a0baaaa53ae8c2f20ec872f1c1299a904782cf22",
+              "routes": {},
+              "vocabulary": {
+                "backward": 8,
+                "bytes": 24576,
+                "casts": 8,
+                "forward": 89,
+                "projections": 3052,
+                "replay": 215
+              }
+            }
+          ]
+        },
+        {
+          "cell": "plan_cast",
+          "restored": [
+            "self",
+            "native"
+          ],
+          "updates": [
+            {
+              "counts": "95433f667694e665082e108e9a9f98629efbdf326001a1b3fa40af23523caa55",
+              "padded_derivatives": 0,
+              "reference": "092284228f1596020484dd1ff1b5789b82c50c6cf8e5a65f4d44e21974eddf45",
+              "routes": {
+                "backward": 8,
+                "builds": 8,
+                "bytes": 2048,
+                "forward": 32,
+                "replay": 48
+              },
+              "vocabulary": {
+                "backward": 8,
+                "bytes": 24576,
+                "casts": 8,
+                "forward": 91,
+                "projections": 3313,
+                "replay": 229
+              }
+            },
+            {
+              "counts": "42407cc8fb357702dcf01392c736ec76f789e760ad91a57fbe36117b9fb46a73",
+              "padded_derivatives": 0,
+              "reference": "1c7083b1ea8174e262ec3ac4a0baaaa53ae8c2f20ec872f1c1299a904782cf22",
+              "routes": {
+                "backward": 8,
+                "builds": 8,
+                "bytes": 2048,
+                "forward": 32,
+                "replay": 48
+              },
+              "vocabulary": {
+                "backward": 8,
+                "bytes": 24576,
+                "casts": 8,
+                "forward": 89,
+                "projections": 3052,
+                "replay": 215
+              }
+            }
+          ]
+        },
+        {
+          "cell": "pad",
+          "restored": [
+            "self",
+            "native"
+          ],
+          "updates": [
+            {
+              "counts": "65f0178a159f672ddb60f6a752d0b40109c287759e1ba905ae288ee597563314",
+              "padded_derivatives": 91,
+              "reference": "092284228f1596020484dd1ff1b5789b82c50c6cf8e5a65f4d44e21974eddf45",
+              "routes": {},
+              "vocabulary": {
+                "backward": 8,
+                "bytes": 24576,
+                "casts": 8,
+                "forward": 91,
+                "projections": 3313,
+                "replay": 229
+              }
+            },
+            {
+              "counts": "482a06184044e6a784e50f808131fc031d87f9f9dd1832cd261257f49fea75e6",
+              "padded_derivatives": 89,
+              "reference": "1c7083b1ea8174e262ec3ac4a0baaaa53ae8c2f20ec872f1c1299a904782cf22",
+              "routes": {},
+              "vocabulary": {
+                "backward": 8,
+                "bytes": 24576,
+                "casts": 8,
+                "forward": 89,
+                "projections": 3052,
+                "replay": 215
+              }
+            }
+          ]
+        },
+        {
+          "cell": "plan_pad",
+          "restored": [
+            "self",
+            "native"
+          ],
+          "updates": [
+            {
+              "counts": "95433f667694e665082e108e9a9f98629efbdf326001a1b3fa40af23523caa55",
+              "padded_derivatives": 91,
+              "reference": "092284228f1596020484dd1ff1b5789b82c50c6cf8e5a65f4d44e21974eddf45",
+              "routes": {
+                "backward": 8,
+                "builds": 8,
+                "bytes": 2048,
+                "forward": 32,
+                "replay": 48
+              },
+              "vocabulary": {
+                "backward": 8,
+                "bytes": 24576,
+                "casts": 8,
+                "forward": 91,
+                "projections": 3313,
+                "replay": 229
+              }
+            },
+            {
+              "counts": "42407cc8fb357702dcf01392c736ec76f789e760ad91a57fbe36117b9fb46a73",
+              "padded_derivatives": 89,
+              "reference": "1c7083b1ea8174e262ec3ac4a0baaaa53ae8c2f20ec872f1c1299a904782cf22",
+              "routes": {
+                "backward": 8,
+                "builds": 8,
+                "bytes": 2048,
+                "forward": 32,
+                "replay": 48
+              },
+              "vocabulary": {
+                "backward": 8,
+                "bytes": 24576,
+                "casts": 8,
+                "forward": 89,
+                "projections": 3052,
+                "replay": 215
+              }
+            }
+          ]
+        }
+      ],
+      "decoder": "diffusion",
+      "hierarchy": true
+    },
+    {
+      "arms": [
+        {
+          "cell": "native",
+          "restored": [
+            "self"
+          ],
+          "updates": [
+            {
+              "counts": "d080c2cc850fd33232bd0d6d851040e850546830cc58f9fe7e0e27b0e00abccd",
+              "padded_derivatives": 0,
+              "reference": "be1b75dd97f590b86bc0769eb6eccde7058e6d5b836aafac321a42fb2b0357b1",
+              "routes": {},
+              "vocabulary": {}
+            },
+            {
+              "counts": "d080c2cc850fd33232bd0d6d851040e850546830cc58f9fe7e0e27b0e00abccd",
+              "padded_derivatives": 0,
+              "reference": "74984a3da62387b076000c7be676fdebd7295299b65d978a36cb0e41cfd71e46",
+              "routes": {},
+              "vocabulary": {}
+            }
+          ]
+        },
+        {
+          "cell": "plan",
+          "restored": [
+            "self",
+            "native"
+          ],
+          "updates": [
+            {
+              "counts": "fb8f06be4bc0e082a343ac5d1ddc53d47c6f0e2fc7ef1fb30d0a2700bd0aead5",
+              "padded_derivatives": 0,
+              "reference": "be1b75dd97f590b86bc0769eb6eccde7058e6d5b836aafac321a42fb2b0357b1",
+              "routes": {
+                "backward": 8,
+                "builds": 8,
+                "bytes": 2048,
+                "forward": 32,
+                "replay": 48
+              },
+              "vocabulary": {}
+            },
+            {
+              "counts": "fb8f06be4bc0e082a343ac5d1ddc53d47c6f0e2fc7ef1fb30d0a2700bd0aead5",
+              "padded_derivatives": 0,
+              "reference": "74984a3da62387b076000c7be676fdebd7295299b65d978a36cb0e41cfd71e46",
+              "routes": {
+                "backward": 8,
+                "builds": 8,
+                "bytes": 2048,
+                "forward": 32,
+                "replay": 48
+              },
+              "vocabulary": {}
+            }
+          ]
+        },
+        {
+          "cell": "cast",
+          "restored": [
+            "self",
+            "native"
+          ],
+          "updates": [
+            {
+              "counts": "a00f1f1c8f8e45c69dfeb6fe621e3a444986d2e16ec580bc8454961568c723c2",
+              "padded_derivatives": 0,
+              "reference": "be1b75dd97f590b86bc0769eb6eccde7058e6d5b836aafac321a42fb2b0357b1",
+              "routes": {},
+              "vocabulary": {
+                "backward": 8,
+                "bytes": 24576,
+                "casts": 8,
+                "forward": 128,
+                "projections": 5424,
+                "replay": 320
+              }
+            },
+            {
+              "counts": "a00f1f1c8f8e45c69dfeb6fe621e3a444986d2e16ec580bc8454961568c723c2",
+              "padded_derivatives": 0,
+              "reference": "74984a3da62387b076000c7be676fdebd7295299b65d978a36cb0e41cfd71e46",
+              "routes": {},
+              "vocabulary": {
+                "backward": 8,
+                "bytes": 24576,
+                "casts": 8,
+                "forward": 128,
+                "projections": 5424,
+                "replay": 320
+              }
+            }
+          ]
+        },
+        {
+          "cell": "plan_cast",
+          "restored": [
+            "self",
+            "native"
+          ],
+          "updates": [
+            {
+              "counts": "fdacdffa83e357db9bd026dfb941ee7eea4b3fcb4995e8e28e9f3e1bed1d9042",
+              "padded_derivatives": 0,
+              "reference": "be1b75dd97f590b86bc0769eb6eccde7058e6d5b836aafac321a42fb2b0357b1",
+              "routes": {
+                "backward": 8,
+                "builds": 8,
+                "bytes": 2048,
+                "forward": 32,
+                "replay": 48
+              },
+              "vocabulary": {
+                "backward": 8,
+                "bytes": 24576,
+                "casts": 8,
+                "forward": 128,
+                "projections": 5424,
+                "replay": 320
+              }
+            },
+            {
+              "counts": "fdacdffa83e357db9bd026dfb941ee7eea4b3fcb4995e8e28e9f3e1bed1d9042",
+              "padded_derivatives": 0,
+              "reference": "74984a3da62387b076000c7be676fdebd7295299b65d978a36cb0e41cfd71e46",
+              "routes": {
+                "backward": 8,
+                "builds": 8,
+                "bytes": 2048,
+                "forward": 32,
+                "replay": 48
+              },
+              "vocabulary": {
+                "backward": 8,
+                "bytes": 24576,
+                "casts": 8,
+                "forward": 128,
+                "projections": 5424,
+                "replay": 320
+              }
+            }
+          ]
+        },
+        {
+          "cell": "pad",
+          "restored": [
+            "self",
+            "native"
+          ],
+          "updates": [
+            {
+              "counts": "a00f1f1c8f8e45c69dfeb6fe621e3a444986d2e16ec580bc8454961568c723c2",
+              "padded_derivatives": 128,
+              "reference": "be1b75dd97f590b86bc0769eb6eccde7058e6d5b836aafac321a42fb2b0357b1",
+              "routes": {},
+              "vocabulary": {
+                "backward": 8,
+                "bytes": 24576,
+                "casts": 8,
+                "forward": 128,
+                "projections": 5424,
+                "replay": 320
+              }
+            },
+            {
+              "counts": "a00f1f1c8f8e45c69dfeb6fe621e3a444986d2e16ec580bc8454961568c723c2",
+              "padded_derivatives": 128,
+              "reference": "74984a3da62387b076000c7be676fdebd7295299b65d978a36cb0e41cfd71e46",
+              "routes": {},
+              "vocabulary": {
+                "backward": 8,
+                "bytes": 24576,
+                "casts": 8,
+                "forward": 128,
+                "projections": 5424,
+                "replay": 320
+              }
+            }
+          ]
+        },
+        {
+          "cell": "plan_pad",
+          "restored": [
+            "self",
+            "native"
+          ],
+          "updates": [
+            {
+              "counts": "fdacdffa83e357db9bd026dfb941ee7eea4b3fcb4995e8e28e9f3e1bed1d9042",
+              "padded_derivatives": 128,
+              "reference": "be1b75dd97f590b86bc0769eb6eccde7058e6d5b836aafac321a42fb2b0357b1",
+              "routes": {
+                "backward": 8,
+                "builds": 8,
+                "bytes": 2048,
+                "forward": 32,
+                "replay": 48
+              },
+              "vocabulary": {
+                "backward": 8,
+                "bytes": 24576,
+                "casts": 8,
+                "forward": 128,
+                "projections": 5424,
+                "replay": 320
+              }
+            },
+            {
+              "counts": "fdacdffa83e357db9bd026dfb941ee7eea4b3fcb4995e8e28e9f3e1bed1d9042",
+              "padded_derivatives": 128,
+              "reference": "74984a3da62387b076000c7be676fdebd7295299b65d978a36cb0e41cfd71e46",
+              "routes": {
+                "backward": 8,
+                "builds": 8,
+                "bytes": 2048,
+                "forward": 32,
+                "replay": 48
+              },
+              "vocabulary": {
+                "backward": 8,
+                "bytes": 24576,
+                "casts": 8,
+                "forward": 128,
+                "projections": 5424,
+                "replay": 320
+              }
+            }
+          ]
+        }
+      ],
+      "decoder": "ar",
+      "hierarchy": false
+    }
+  ],
+  "source": {
+    "autocast": "bfloat16",
+    "backend": "gloo",
+    "design": "c8b30202da6910abc4c811e654ac172251c617ca29504aa36ae81af7f4e344dd",
+    "device": "cpu",
+    "hardware_qualified": false,
+    "previous": "ca107096a75e766e1d9cd7a386bbf51dbc1b7e6f584d08414adc7243346562b6",
+    "protocol": "stream-composition-v1",
+    "sources": {
+      "hl-block200/data.py": "68eac728b24f73641332e256225ff05a3b925503181a243f316dae2d432f3962",
+      "hl-block200/evaluate.py": "99705f62ba099ae76f1b6d44e5f318c528c2f3ae0fa7ada03dd1cf9be0ae5c38",
+      "hl-block200/links.py": "f2378d134fd035b50c819b619f83b26f0585831a4f0ab4a6ae20aacc7f8ea131",
+      "hl-block200/model.py": "914b4c2b16cc1208eb3264ab0405aabee3f604266d98a32faddfc25e244bbb9f",
+      "icml2027/analysis_dev/__init__.py": "e7089a4bb472b875900ff85aa676fa41e54a910fc0a351080bd88fd76d51128a",
+      "icml2027/analysis_dev/linked_delta.py": "cf39424fb573c968f562e000115be13165530709485634c2017e072cf43896e2",
+      "icml2027/analysis_dev/objectives.py": "da270139e16e57d6839242966ca8a90d5120cf6d9fbbba327c504e8afc37dd65",
+      "icml2027/analysis_dev/scoring.py": "509c0002ac05fd60a50e23b2a8d38526887ac7f928fd065780381f2872e8a622",
+      "icml2027/analysis_dev/screens.py": "266a04498b9f7395cc130e5be24b4dcc09aba997a820d82a7df781b2e8885915",
+      "icml2027/architecture/__init__.py": "084e6b48bd29c34537967fb1f20ffd1f6eb014b877429110965173f9b6efebd9",
+      "icml2027/architecture/archive.py": "31709fbf1002604cc35416c2f3668414a727a48faa81d215f09e1f6c455b97e6",
+      "icml2027/architecture/config.py": "b7a590c8ac9a6d419fa6d299c69dbb8d29721935a6c5dceb693e7a13b85c9db1",
+      "icml2027/architecture/copy_read.py": "c28ba87e678bc44444185eb2599c1b221477f6994021f70a8450e2b86e8da44c",
+      "icml2027/architecture/decoder.py": "be86f20ad513726e20094953feec5a6499a01996c2dbec5a79f6aab44b64761f",
+      "icml2027/architecture/lexical.py": "3f0e8ee6d1316786eca0efc3c7446ce913ec826c0e349b2bc02306567d9542dd",
+      "icml2027/architecture/mass_audit.py": "3072bbb6ee655d3299942d6a93e7c2f078d2755108f29055a9b12f2973076b5a",
+      "icml2027/architecture/memory.py": "48a9cbc8f21fc6b57e50bef140a4bb4cf28f6bcab80b686d9f2395595258b65b",
+      "icml2027/architecture/network.py": "9db2d550459450e652f4a175b39c4a89be7e90dfc83cc87f68a1f31979c94f7b",
+      "icml2027/architecture/refinement.py": "887981e320b4662b2e66462f69f26bc8cde2a5ff411d5531c32c69c02c58211f",
+      "icml2027/architecture/routing.py": "71040e415184b46e010924246ce14e91d6d984b31a1f30cdc870288d121dbc65",
+      "icml2027/architecture/vocabulary.py": "6922c3d4967397f8b80ab75140857ad93f5df1d1794ac2524f3b95fd74f4b9d4",
+      "icml2027/campaign/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "icml2027/campaign/anchor.py": "92270900baa5db953626a2f066ddd0bc2a28567113f01d1c3c1053147d094549",
+      "icml2027/campaign/matrix.py": "c7250cc4b1ae8b7dd4fbd68ccb2d024dab4aaa67bda477f53cc7e47ec7261a63",
+      "icml2027/confirmation/__init__.py": "d116d6c08453b7201618ce96fb88db4a0e2accf27e3b99a1c7ba1466934a2460",
+      "icml2027/confirmation/contract.py": "160b29da63cd17225d1af8ac2721177763a125ce9eb11a071c32eb5e27ed0a58",
+      "icml2027/confirmation/secondary.py": "a988eafb5a80eaef7bdd2367947e5821c2cec355f6a139c20e2300a3302ec016",
+      "icml2027/confirmation/selection.py": "6548dff27b0ef6c3ad60a68a0141e4c70659acd87772717993533034271766ea",
+      "icml2027/confirmation/stages.py": "1f52f363458522aff39ca3c8a3251ed617ac23843a1c73aa6834951dfda61315",
+      "icml2027/confirmation_schedule/__init__.py": "5618c1fd6c439db8e677338494a15c26db076f74f95fe0191e4c3d31b387f0ea",
+      "icml2027/confirmation_schedule/latent.py": "b9cb27485555ac82a2fa4a6680b58b36b6db28566703ce53c1fa9bd3690125a6",
+      "icml2027/confirmation_schedule/plan.py": "354f52f976f32ba078370a6beb7a0b503067734c51f2d2cd688c6f436a2e4288",
+      "icml2027/confirmation_schedule/runtime.py": "f7a983bea4dd0a3a11f2a248ff5eb7c43945a6ac46c13b5146e394fa4dc5175b",
+      "icml2027/confirmation_training/__init__.py": "7a22671a61cc1fcf9a51ec1d226668d4afce26d9158e4e55df8021f39bafe563",
+      "icml2027/confirmation_training/binding.py": "059252014fc81967e9419d16dac4d5e3a86c30950ccdd6c6bc49101072677b5e",
+      "icml2027/confirmation_training/gates.py": "761056c2d15e09fa888447f95bebb9c2f4e0bfbed645d9bace0eb8fcf7add955",
+      "icml2027/confirmation_training/registration.py": "e4cc765a889d28465800419817f7a4343c2bd57508b520733f18e1464640a40c",
+      "icml2027/confirmation_training/runtime.py": "8ab62b1d86d1527f95dddfcb258664f9d23d6ab707f256b03c3fb9e121558ab6",
+      "icml2027/controls/__init__.py": "6b008b0e0461255417fd03081f338dfa481c9b519a58ac7b8b6214fbd4aae5e5",
+      "icml2027/controls/attention.py": "6ca42fbad1470474f719fff9a244383539b50b47fe24c9927d471ba4428c9a0c",
+      "icml2027/controls/config.py": "4370844f9a5d8d03cae2d544579d0cac5a209014e363bdbb447d94526590fe6f",
+      "icml2027/controls/network.py": "5200a07883ecfca223a4756773407be1cadff8518499688c0d0eb662b4e42f1e",
+      "icml2027/controls/sparse.py": "0309aaf53c04ed4e12d2533133611609b549722ceec4d0200ccfc8191856d080",
+      "icml2027/costing/__init__.py": "db7c53604467f9a21206a2a3be19e4f345f8ee7fd503b44bea903591d6fb4e3d",
+      "icml2027/costing/budget.py": "97f435eb19e2cc5b1bd03bcda4e4fd1ff0947a6416643513f86dfea5b464ea22",
+      "icml2027/evaluation/__init__.py": "8c59dda9a974daac54a6c580fa26c993a847ea807acbb8ee3c26e99e9eed71f3",
+      "icml2027/evaluation/controls.py": "55107f0de812f517279f0d02e28121442d22126276f29e06899686343cd01146",
+      "icml2027/evaluation/decision.py": "e23a7e3269184967e758530bdb2b34f2d3387009a13442b22a20425abe61dbca",
+      "icml2027/evaluation/development.py": "75329c2ecbbb9f46e889e628ebd5e279ff7d73fec1600b713b86d0b5e3d1f955",
+      "icml2027/evaluation/diagnose.py": "37e2f4053e35176ff58664677827ce277815bc030595df3790ec02cc5fafbfa6",
+      "icml2027/evaluation/inference.py": "7838f3a51ea0bb68becd47494f58a33eb3612c0fa0ea152518f6af3bdbf6fc03",
+      "icml2027/evaluation/interventions.py": "3f7744192b43436fd0bd7fffbac2612ad6b1df26737f524fe1407251cc4c18ad",
+      "icml2027/evaluation/linked.py": "c038353656ec668fa5caa88a368c85fdc2842d4283fbb18ec5864891f8eddf8f",
+      "icml2027/evaluation/long_context.py": "d324eb5f1dc4d35b21b27537769723473cb2c30498a5aa1d72522a352e6b69bb",
+      "icml2027/evaluation/serving.py": "2ec16a7f4c1b2e7538dd043c0467fa30169a5c7d06e935b9bedc09570c43f61a",
+      "icml2027/evaluation/statistics_dev.py": "8e9ec9b211777a4357fbca9044f370f803ca75d4de7caef7548db807be6d9418",
+      "icml2027/finalist_dev/__init__.py": "dd5a51a7d352d3d21c6d200b2f4ede0e2bad19d7d73a05edec5420ad4b351740",
+      "icml2027/finalist_dev/bridge.py": "71301d1cea7d1127cb78d3d9b5adab7ed27d7cd9580d34da3c1c1772d30bf899",
+      "icml2027/finalist_dev/clocks.py": "63285fde9b9419e4c941638301168009b7b8f8c82eb7d2e5bda612530d27a93b",
+      "icml2027/finalist_dev/development.py": "f22ec86d16033a0f64e82628eac36624af44fadfd14ae78d94c933be22c0a008",
+      "icml2027/finalist_dev/profiler.py": "541b6a3c6d0265aafe5590289f516b2a2e7e1f56159328029780b942734c3417",
+      "icml2027/finalist_dev/reports.py": "9cf66cb35420ea88785abf56d1fe7d30bfc7e9a0cb7bb179239d22cb53c6184e",
+      "icml2027/long_dev131/__init__.py": "b71a931e4a1452d98b010ad3c24406f1783fd378f481eba7425c724db93e6feb",
+      "icml2027/long_dev131/contract.py": "d6c53e462526032a8dde0147338ca61b8ea06f99bf9dbbce3516e5c761655703",
+      "icml2027/long_training/__init__.py": "1ee6b5d9c85fff396383d4c393b636a55c55efd3d2046608230e9574ef9ef526",
+      "icml2027/long_training/__main__.py": "b7e8169987b28ccf9b07e34e9fb6fe5f2be5ea92c16336a19e4a76f99de0f010",
+      "icml2027/long_training/contract.py": "787fbb321e40e0f793ab9b4d5e6a40e4541cdadf6f740c9242c0b8a229482d91",
+      "icml2027/long_training/evidence.py": "e6dc41206664adbaad0c660b1e50d618f1d4ccddfadede76a7c9bf78fedaa170",
+      "icml2027/long_training/policy.py": "9d69f77e456e26530abf9d2cd954c85960e9e078b226e14548055e9f01134b5a",
+      "icml2027/long_training/worker.py": "bfcace8299d8915156787c4bde7e6ceac1a6c2df49b85093bb0a5da8d8eb34c0",
+      "icml2027/ops/__init__.py": "80bce95f16cef6f89f0285e08bd22ffe8fc8cf499d3622b8563e4288e1396ecf",
+      "icml2027/ops/controller.py": "722d0ede0dbcbf64cd577152e31af7297e58d38e3690f50e8054fae6d7aa9c11",
+      "icml2027/ops/report.py": "c4c8004d1aa51f23d23a659298adc0582d5f6f9d07e81350738ca8d301ffb234",
+      "icml2027/phase_d_parent/__init__.py": "002115cbfe2c4984b7239edbad28b22d6e1315f2ac81941a0aa0e976d60a0bad",
+      "icml2027/phase_d_parent/roster.py": "54a10155ec13c1698f9eb04fedccc5b4ac1c6ab9b300ae98f952cf2ff67b15d6",
+      "icml2027/projection_grad/__init__.py": "2c518e353f95eaaccda556d8f3c4e0bd4693de232ea5b451e244fa81fa3f2d6d",
+      "icml2027/projection_grad/candidate.py": "9621a9736d8b40d209feb868f46db461193d8138c21b1843cac4a3476a51c77e",
+      "icml2027/route_replay/__init__.py": "fa76445cea9fb010a41e46129f8b4e9533f398260afe14d78561b7143c3d5fc8",
+      "icml2027/route_replay/ddp.py": "8f37eff2abec0a2754057b60ef430712bd6898cb8636dd4519bfa082a68ed59e",
+      "icml2027/route_replay/plan.py": "c36f6d868f603aea54a5317e04fa2bf366b06a2ef259595714a4b86c7662e99f",
+      "icml2027/route_replay/runtime.py": "40d8f20c05c385653b6974036774c5c12896e3f44c1518b6a5c96396f58e72db",
+      "icml2027/staged_training/__init__.py": "0f83b7ffe33c0488a22c62e5314dadcf71163e305813c344ac17ea0e787456e7",
+      "icml2027/staged_training/contract.py": "220027d7cea569ba348e29743b3cb62ddb8858b20027bd29a65803cbb7807274",
+      "icml2027/staged_training/evidence.py": "67ca7ec72f65ef15917db0e385b9ec0d220cd36719d98e81f1b40ddf3dfb0a7c",
+      "icml2027/stream_cast/__init__.py": "fe341773558fafea4e7b09d31b938a556858ff6f5d30b3675aa12f68061115e6",
+      "icml2027/stream_cast/candidate.py": "4d318926363eeec1e3959d7d5b126bfb857eabf281b2539a5ac6b62ac6ab8974",
+      "icml2027/stream_cast/distributed.py": "e1ab41101a4d07a78c15097a5fa4c01c8a0abf4fe8b4152d9a98ab1dd19fe926",
+      "icml2027/stream_cast/replay.py": "6d1b1d54768274b09430462432dcf0ac9324b43c88be0c9e2f3b27abb23b02d8",
+      "icml2027/stream_cast/traffic.py": "e66b954273346f00427816822052f9264e88655c241405aceccaba6d6e417add",
+      "icml2027/stream_combo/__init__.py": "1f9fb28ce13cbdd4713d5f701823bbe3ed6dc7514a6dd66fec77173dfa661096",
+      "icml2027/stream_combo/guard.py": "8eacee07a567e92ebf064c53f55c95d2f358fc930babdb0138554fda4c94c372",
+      "icml2027/stream_combo/runtime.py": "57d3f5676bfe7a4180d353fee0521d26addba75872dec7918f002cae61284893",
+      "icml2027/stream_combo/study.py": "397ee7b8a571a90f6f5bba46ec031cf54e286f6add14b36d4fbf3bbf7afc1bb9",
+      "icml2027/stream_combo/worker.py": "75f9798bbcf7aa101f19316b8bee0000748d3b85836698a05ad02e9425b1996f",
+      "icml2027/stream_update/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "icml2027/stream_update/adapter.py": "a09892e8e126f5d3c6a5d1e36c58308f2ac21c0e5b0aaea3eb4d7d2a565aeb83",
+      "icml2027/stream_update/cpu.py": "4d06f7c70b6a4d46f82a82086ad68e925dcb52297e29b22b8598e5233bddc879",
+      "icml2027/stream_update/evidence.py": "88e26ce0c619ec727c4538c725555a978820d39c7f1cf263fc8b27e6be6fea52",
+      "icml2027/stream_update/state.py": "86a2ffbb7032cb5d3304f3da1d0731083c87182721a0ca280663d6a642ef0f87",
+      "icml2027/training/__init__.py": "5cfe25aa8b9449acc00b7e56b84141ad0cb2a69a6ccd064e155efd55101cd401",
+      "icml2027/training/attention.py": "a02b474bd1c53b25744bce709b786ee24b0e1f49e903528949445a3a5df5bec4",
+      "icml2027/training/config.py": "f2df0fb9edaa3f0567fc65c67e12faa1fc4e44973db8e5ec902774eb31249b03",
+      "icml2027/training/execution.py": "4be128327f141303cc2407492c4cfb56c79d5b721c2c84674e7458661bcd9c23",
+      "icml2027/training/objective.py": "1dabe120d78349ccc8cb7e985a8bab68eab22d692698a4e8671a519b3ce78131",
+      "icml2027/training/qualification.py": "201ec51b96e0b010e84f1362f24466b5d9b42237b23929e7d2d824a6ee9cb997",
+      "icml2027/training/store.py": "3cfa19e00efa6d74bd4e3c6342362c0462d39c60f3464e865e2b55162e96262b",
+      "icml2027/training/targets.py": "b7de7afaccb552bbc701b10ddb2fe5a6137e1fd050d2d035f07106aa9a4af039",
+      "icml2027/training/train.py": "9c568f795e61acd2e64d0346ca10441d099233603892d9b1c380ee1210f32e4e",
+      "icml2027/transfer_qualify/__init__.py": "6d8ccc619d8cbcc4bcb92c415ad66f7ca0c58408e65a4bba753c0c7c6f267b84",
+      "icml2027/transfer_qualify/fixture.py": "dea496f81022289a5eddbe464fe97e78cd576eb76ab2d3ce64e6a67adb342e68",
+      "icml2027/transfer_qualify/protocol.py": "657fbd699e4d3ff1d8b9f70c89c3eda6a4635a6ead95a62cfdc1e6feab131624",
+      "icml2027/transfer_readiness/__init__.py": "5cbcacc7264c7300284e4fc6fa96c848e17efc840bd879a2e0ac688e46fe8c07",
+      "icml2027/transfer_readiness/capacity.py": "95c33a226cd92590349adc6ed526a7d8d7e91302a6aeb696f50c6b7d21fb3dca",
+      "icml2027/transfer_readiness/cost.py": "1801dbc5eecdf81b4695224b9344bd5bbcb60b2101a3bf277e0f5a5213898909",
+      "icml2027/transfer_readiness/evidence.py": "bbefe84d0664904a181ca31e49dcf76c6ee1c1276d0b9ef3962cef3e2297a5d8",
+      "icml2027/transfer_readiness/protocol.py": "22e24e168d0a1db047020ae1b02c8ff434bc4d54a752d666d7453493b88ecc30",
+      "icml2027/vocab_qualify/__init__.py": "8452cf327df871e5bd2bc8632dd7aa772f46a8b97cf61af694a44c7ee423a992",
+      "icml2027/vocab_qualify/protocol.py": "67314e0039871886587834126dab0a91e4355250857d09a7c6e5ba8c6cd669f9",
+      "icml2027/vocab_qualify/verify.py": "359189bf89b93cb77d886edc249a991be04d896538d11bf1ad1d0cabf56631ab"
+    },
+    "synthetic": true,
+    "torch": "2.8.0a0+5228986c39.nv25.06",
+    "world_size": 2
+  }
+}
