@@ -1,0 +1,76 @@
+from pathlib import Path
+import pytest
+from ops import controller as c, worker as w
+
+
+def spec():
+    return dict(
+        id="diag-a128", kind="diagnose", phase="diagnose", minutes=45, checkpoint="A/step-000128.pt"
+    )
+
+
+def test_limits():
+    s = spec()
+    a = dict(committed=24, charged_and_reserved={"diagnose": 494}, states={})
+    c.eligible(a, s)
+    for patch in (
+        dict(committed=25),
+        dict(states={"diag-a128/001": {"status": "job_pending"}}),
+        dict(charged_and_reserved={"diagnose": 495}),
+    ):
+        with pytest.raises(ValueError):
+            c.eligible(dict(a, **patch), s)
+    for patch in (
+        dict(minutes=-1),
+        dict(phase="evaluate"),
+        dict(id="../../out"),
+        dict(checkpoint="../step-000128.pt"),
+    ):
+        with pytest.raises(ValueError):
+            c.validate_spec(dict(s, **patch))
+
+
+def test_counting():
+    j = dict(project_id=c.PROJECT, status="job_queuing", name="any", logic_compute_group_id=c.GROUP)
+    assert c.committed(j)
+    assert c.committed(dict(j, project_id="other", name="laland-v2-existing"))
+    assert c.committed(dict(j, project_id="other", status="job_running"))
+    assert not c.committed(dict(j, status="job_succeeded"))
+
+
+def test_identity(tmp_path, monkeypatch):
+    work = tmp_path / "ledger/diag-a128/001"
+    repo = tmp_path / "release/abc"
+    monkeypatch.setattr(w, "REPO", repo)
+    pilot = tmp_path / "pilot"
+    ck = tmp_path / "pins/A/step-000128.pt"
+    for d in (work, repo, pilot, tmp_path / "hl-next16", ck.parent):
+        d.mkdir(parents=True)
+    ck.touch()
+    (tmp_path / "hl-next16/hold").touch()
+    files = repo / "files.sha256"
+    files.write_text("digest")
+    s = spec()
+    c.save(work / "spec.json", s)
+    m = dict(
+        name="diag-a128/001",
+        phase="diagnose",
+        commit="abc",
+        release=c.digest(files),
+        spec=c.digest(work / "spec.json"),
+    )
+    c.save(work / "manifest.json", m)
+    args = (work, tmp_path, pilot, c.digest(work / "manifest.json"))
+    cmd, minutes = w.launch_arguments(*args)
+    assert minutes == 45 and "--nproc-per-node=8" in cmd and str(ck) in cmd
+    with pytest.raises(FileExistsError):
+        c.save(work / "manifest.json", m, True)
+    c.save(work / "spec.json", dict(s, minutes=2880))
+    with pytest.raises(ValueError):
+        w.launch_arguments(*args)
+
+
+def test_ambiguous(tmp_path, monkeypatch):
+    monkeypatch.setattr(c, "list_mine", lambda *_: {})
+    with pytest.raises(ValueError, match="ambiguous"):
+        c.recover_receipt(tmp_path, {"name": "queued"})
