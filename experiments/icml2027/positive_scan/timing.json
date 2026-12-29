@@ -1,0 +1,128 @@
+{
+  "device": "cpu",
+  "repetitions": 5,
+  "rows": [
+    {
+      "dim": 8,
+      "max_grad_relative_l2": 1.1525010989998918e-07,
+      "median_process_ms": {
+        "native": {
+          "backward": 0.705548,
+          "forward": 0.942231,
+          "total": 1.639708
+        },
+        "tree": {
+          "backward": 0.736583,
+          "forward": 1.172036,
+          "total": 1.872431
+        }
+      },
+      "pages": 32,
+      "policy": "additive",
+      "tile": 8,
+      "total_ratio": 1.141929538673959
+    },
+    {
+      "dim": 8,
+      "max_grad_relative_l2": 2.466610737883457e-07,
+      "median_process_ms": {
+        "native": {
+          "backward": 1.006671,
+          "forward": 1.210484,
+          "total": 2.209009
+        },
+        "tree": {
+          "backward": 1.714931,
+          "forward": 1.476239,
+          "total": 3.217508
+        }
+      },
+      "pages": 32,
+      "policy": "gated",
+      "tile": 8,
+      "total_ratio": 1.4565391087134547
+    },
+    {
+      "dim": 8,
+      "max_grad_relative_l2": 1.3560084255459515e-07,
+      "median_process_ms": {
+        "native": {
+          "backward": 1.516426,
+          "forward": 2.247311,
+          "total": 3.775938
+        },
+        "tree": {
+          "backward": 2.064663,
+          "forward": 3.232992,
+          "total": 5.28598
+        }
+      },
+      "pages": 128,
+      "policy": "additive",
+      "tile": 8,
+      "total_ratio": 1.3999117570256716
+    },
+    {
+      "dim": 8,
+      "max_grad_relative_l2": 3.0146296126076777e-07,
+      "median_process_ms": {
+        "native": {
+          "backward": 2.263891,
+          "forward": 2.736698,
+          "total": 5.000589
+        },
+        "tree": {
+          "backward": 6.613811,
+          "forward": 4.463231,
+          "total": 11.077042
+        }
+      },
+      "pages": 128,
+      "policy": "gated",
+      "tile": 8,
+      "total_ratio": 2.2151474556297273
+    },
+    {
+      "dim": 64,
+      "max_grad_relative_l2": 1.361320443038494e-07,
+      "median_process_ms": {
+        "native": {
+          "backward": 6.129833,
+          "forward": 3.747031,
+          "total": 10.116107
+        },
+        "tree": {
+          "backward": 4.314486,
+          "forward": 5.575492,
+          "total": 9.960435
+        }
+      },
+      "pages": 64,
+      "policy": "additive",
+      "tile": 8,
+      "total_ratio": 0.9846114715868467
+    },
+    {
+      "dim": 64,
+      "max_grad_relative_l2": 3.1166180747277394e-07,
+      "median_process_ms": {
+        "native": {
+          "backward": 9.631192,
+          "forward": 5.815688,
+          "total": 16.33955
+        },
+        "tree": {
+          "backward": 11.165394,
+          "forward": 6.924522,
+          "total": 18.054235
+        }
+      },
+      "pages": 64,
+      "policy": "gated",
+      "tile": 8,
+      "total_ratio": 1.1049407725426954
+    }
+  ],
+  "torch": "2.8.0a0+5228986c39.nv25.06",
+  "warmup": 1
+}

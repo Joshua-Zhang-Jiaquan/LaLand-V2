@@ -1,0 +1,827 @@
+{
+  "dim": 64,
+  "page_tokens": 16,
+  "rows": [
+    {
+      "layout": "nearest",
+      "policy": "additive",
+      "positions": 16384,
+      "profiles": {
+        "2": {
+          "backward_flops": 92751360,
+          "forward_flops": 75728640,
+          "incremental_saved_bytes": 56448,
+          "input_bytes": 68157440,
+          "node_adjoint_bytes": 136314880,
+          "nodes_bytes": 136314880,
+          "numerical_ids_and_counts_bytes": 16384,
+          "output_bytes": 34078720,
+          "prefix_replay_bytes_bound": 0,
+          "saved_input_alias_bytes": 0,
+          "tiled_ids_bytes": 56448
+        },
+        "4": {
+          "backward_flops": 185502720,
+          "forward_flops": 151457280,
+          "incremental_saved_bytes": 56448,
+          "input_bytes": 136314880,
+          "node_adjoint_bytes": 272629760,
+          "nodes_bytes": 272629760,
+          "numerical_ids_and_counts_bytes": 16384,
+          "output_bytes": 68157440,
+          "prefix_replay_bytes_bound": 0,
+          "saved_input_alias_bytes": 0,
+          "tiled_ids_bytes": 56448
+        }
+      },
+      "trace": {
+        "longest": 9,
+        "nodes": 2048,
+        "padded": 3528,
+        "queries": 512,
+        "tile": 8,
+        "valid": 2797
+      }
+    },
+    {
+      "layout": "uniform",
+      "policy": "additive",
+      "positions": 16384,
+      "profiles": {
+        "2": {
+          "backward_flops": 198581760,
+          "forward_flops": 181559040,
+          "incremental_saved_bytes": 158208,
+          "input_bytes": 68157440,
+          "node_adjoint_bytes": 136314880,
+          "nodes_bytes": 136314880,
+          "numerical_ids_and_counts_bytes": 16384,
+          "output_bytes": 34078720,
+          "prefix_replay_bytes_bound": 0,
+          "saved_input_alias_bytes": 0,
+          "tiled_ids_bytes": 158208
+        },
+        "4": {
+          "backward_flops": 397163520,
+          "forward_flops": 363118080,
+          "incremental_saved_bytes": 158208,
+          "input_bytes": 136314880,
+          "node_adjoint_bytes": 272629760,
+          "nodes_bytes": 272629760,
+          "numerical_ids_and_counts_bytes": 16384,
+          "output_bytes": 68157440,
+          "prefix_replay_bytes_bound": 0,
+          "saved_input_alias_bytes": 0,
+          "tiled_ids_bytes": 158208
+        }
+      },
+      "trace": {
+        "longest": 24,
+        "nodes": 2048,
+        "padded": 9888,
+        "queries": 512,
+        "tile": 8,
+        "valid": 8750
+      }
+    },
+    {
+      "layout": "nearest",
+      "policy": "gated",
+      "positions": 16384,
+      "profiles": {
+        "2": {
+          "backward_flops": 642606848,
+          "forward_flops": 219876608,
+          "incremental_saved_bytes": 138493056,
+          "input_bytes": 70254592,
+          "node_adjoint_bytes": 138412032,
+          "nodes_bytes": 138412032,
+          "numerical_ids_and_counts_bytes": 16384,
+          "output_bytes": 34078720,
+          "prefix_replay_bytes_bound": 6389760,
+          "saved_input_alias_bytes": 69206016,
+          "tiled_ids_bytes": 81024
+        },
+        "4": {
+          "backward_flops": 1285213696,
+          "forward_flops": 439753216,
+          "incremental_saved_bytes": 276905088,
+          "input_bytes": 140509184,
+          "node_adjoint_bytes": 276824064,
+          "nodes_bytes": 276824064,
+          "numerical_ids_and_counts_bytes": 16384,
+          "output_bytes": 68157440,
+          "prefix_replay_bytes_bound": 12779520,
+          "saved_input_alias_bytes": 138412032,
+          "tiled_ids_bytes": 81024
+        }
+      },
+      "trace": {
+        "longest": 12,
+        "nodes": 2048,
+        "padded": 5064,
+        "queries": 512,
+        "tile": 8,
+        "valid": 4329
+      }
+    },
+    {
+      "layout": "uniform",
+      "policy": "gated",
+      "positions": 16384,
+      "profiles": {
+        "2": {
+          "backward_flops": 1277589248,
+          "forward_flops": 431537408,
+          "incremental_saved_bytes": 138594816,
+          "input_bytes": 70254592,
+          "node_adjoint_bytes": 138412032,
+          "nodes_bytes": 138412032,
+          "numerical_ids_and_counts_bytes": 16384,
+          "output_bytes": 34078720,
+          "prefix_replay_bytes_bound": 14376960,
+          "saved_input_alias_bytes": 69206016,
+          "tiled_ids_bytes": 182784
+        },
+        "4": {
+          "backward_flops": 2555178496,
+          "forward_flops": 863074816,
+          "incremental_saved_bytes": 277006848,
+          "input_bytes": 140509184,
+          "node_adjoint_bytes": 276824064,
+          "nodes_bytes": 276824064,
+          "numerical_ids_and_counts_bytes": 16384,
+          "output_bytes": 68157440,
+          "prefix_replay_bytes_bound": 28753920,
+          "saved_input_alias_bytes": 138412032,
+          "tiled_ids_bytes": 182784
+        }
+      },
+      "trace": {
+        "longest": 27,
+        "nodes": 2048,
+        "padded": 11424,
+        "queries": 512,
+        "tile": 8,
+        "valid": 10282
+      }
+    },
+    {
+      "layout": "nearest",
+      "policy": "additive",
+      "positions": 65536,
+      "profiles": {
+        "2": {
+          "backward_flops": 407713280,
+          "forward_flops": 339572480,
+          "incremental_saved_bytes": 260992,
+          "input_bytes": 272629760,
+          "node_adjoint_bytes": 545259520,
+          "nodes_bytes": 545259520,
+          "numerical_ids_and_counts_bytes": 65536,
+          "output_bytes": 136314880,
+          "prefix_replay_bytes_bound": 0,
+          "saved_input_alias_bytes": 0,
+          "tiled_ids_bytes": 260992
+        },
+        "4": {
+          "backward_flops": 815426560,
+          "forward_flops": 679144960,
+          "incremental_saved_bytes": 260992,
+          "input_bytes": 545259520,
+          "node_adjoint_bytes": 1090519040,
+          "nodes_bytes": 1090519040,
+          "numerical_ids_and_counts_bytes": 65536,
+          "output_bytes": 272629760,
+          "prefix_replay_bytes_bound": 0,
+          "saved_input_alias_bytes": 0,
+          "tiled_ids_bytes": 260992
+        }
+      },
+      "trace": {
+        "longest": 11,
+        "nodes": 8192,
+        "padded": 16312,
+        "queries": 2048,
+        "tile": 8,
+        "valid": 13289
+      }
+    },
+    {
+      "layout": "uniform",
+      "policy": "additive",
+      "positions": 65536,
+      "profiles": {
+        "2": {
+          "backward_flops": 967349760,
+          "forward_flops": 899208960,
+          "incremental_saved_bytes": 799104,
+          "input_bytes": 272629760,
+          "node_adjoint_bytes": 545259520,
+          "nodes_bytes": 545259520,
+          "numerical_ids_and_counts_bytes": 65536,
+          "output_bytes": 136314880,
+          "prefix_replay_bytes_bound": 0,
+          "saved_input_alias_bytes": 0,
+          "tiled_ids_bytes": 799104
+        },
+        "4": {
+          "backward_flops": 1934699520,
+          "forward_flops": 1798417920,
+          "incremental_saved_bytes": 799104,
+          "input_bytes": 545259520,
+          "node_adjoint_bytes": 1090519040,
+          "nodes_bytes": 1090519040,
+          "numerical_ids_and_counts_bytes": 65536,
+          "output_bytes": 272629760,
+          "prefix_replay_bytes_bound": 0,
+          "saved_input_alias_bytes": 0,
+          "tiled_ids_bytes": 799104
+        }
+      },
+      "trace": {
+        "longest": 30,
+        "nodes": 8192,
+        "padded": 49944,
+        "queries": 2048,
+        "tile": 8,
+        "valid": 45182
+      }
+    },
+    {
+      "layout": "nearest",
+      "policy": "gated",
+      "positions": 65536,
+      "profiles": {
+        "2": {
+          "backward_flops": 2790328064,
+          "forward_flops": 952823040,
+          "incremental_saved_bytes": 554007424,
+          "input_bytes": 281018368,
+          "node_adjoint_bytes": 553648128,
+          "nodes_bytes": 553648128,
+          "numerical_ids_and_counts_bytes": 65536,
+          "output_bytes": 136314880,
+          "prefix_replay_bytes_bound": 7454720,
+          "saved_input_alias_bytes": 276824064,
+          "tiled_ids_bytes": 359296
+        },
+        "4": {
+          "backward_flops": 5580656128,
+          "forward_flops": 1905646080,
+          "incremental_saved_bytes": 1107655552,
+          "input_bytes": 562036736,
+          "node_adjoint_bytes": 1107296256,
+          "nodes_bytes": 1107296256,
+          "numerical_ids_and_counts_bytes": 65536,
+          "output_bytes": 272629760,
+          "prefix_replay_bytes_bound": 14909440,
+          "saved_input_alias_bytes": 553648128,
+          "tiled_ids_bytes": 359296
+        }
+      },
+      "trace": {
+        "longest": 14,
+        "nodes": 8192,
+        "padded": 22456,
+        "queries": 2048,
+        "tile": 8,
+        "valid": 19429
+      }
+    },
+    {
+      "layout": "uniform",
+      "policy": "gated",
+      "positions": 65536,
+      "profiles": {
+        "2": {
+          "backward_flops": 6148146944,
+          "forward_flops": 2072096000,
+          "incremental_saved_bytes": 554545536,
+          "input_bytes": 281018368,
+          "node_adjoint_bytes": 553648128,
+          "nodes_bytes": 553648128,
+          "numerical_ids_and_counts_bytes": 65536,
+          "output_bytes": 136314880,
+          "prefix_replay_bytes_bound": 17571840,
+          "saved_input_alias_bytes": 276824064,
+          "tiled_ids_bytes": 897408
+        },
+        "4": {
+          "backward_flops": 12296293888,
+          "forward_flops": 4144192000,
+          "incremental_saved_bytes": 1108193664,
+          "input_bytes": 562036736,
+          "node_adjoint_bytes": 1107296256,
+          "nodes_bytes": 1107296256,
+          "numerical_ids_and_counts_bytes": 65536,
+          "output_bytes": 272629760,
+          "prefix_replay_bytes_bound": 35143680,
+          "saved_input_alias_bytes": 553648128,
+          "tiled_ids_bytes": 897408
+        }
+      },
+      "trace": {
+        "longest": 33,
+        "nodes": 8192,
+        "padded": 56088,
+        "queries": 2048,
+        "tile": 8,
+        "valid": 51322
+      }
+    },
+    {
+      "layout": "nearest",
+      "policy": "additive",
+      "positions": 131072,
+      "profiles": {
+        "2": {
+          "backward_flops": 850603520,
+          "forward_flops": 714305280,
+          "incremental_saved_bytes": 555776,
+          "input_bytes": 545259520,
+          "node_adjoint_bytes": 1090519040,
+          "nodes_bytes": 1090519040,
+          "numerical_ids_and_counts_bytes": 131072,
+          "output_bytes": 272629760,
+          "prefix_replay_bytes_bound": 0,
+          "saved_input_alias_bytes": 0,
+          "tiled_ids_bytes": 555776
+        },
+        "4": {
+          "backward_flops": 1701207040,
+          "forward_flops": 1428610560,
+          "incremental_saved_bytes": 555776,
+          "input_bytes": 1090519040,
+          "node_adjoint_bytes": 2181038080,
+          "nodes_bytes": 2181038080,
+          "numerical_ids_and_counts_bytes": 131072,
+          "output_bytes": 545259520,
+          "prefix_replay_bytes_bound": 0,
+          "saved_input_alias_bytes": 0,
+          "tiled_ids_bytes": 555776
+        }
+      },
+      "trace": {
+        "longest": 12,
+        "nodes": 16384,
+        "padded": 34736,
+        "queries": 4096,
+        "tile": 8,
+        "valid": 28647
+      }
+    },
+    {
+      "layout": "uniform",
+      "policy": "additive",
+      "positions": 131072,
+      "profiles": {
+        "2": {
+          "backward_flops": 2106058240,
+          "forward_flops": 1969760000,
+          "incremental_saved_bytes": 1762944,
+          "input_bytes": 545259520,
+          "node_adjoint_bytes": 1090519040,
+          "nodes_bytes": 1090519040,
+          "numerical_ids_and_counts_bytes": 131072,
+          "output_bytes": 272629760,
+          "prefix_replay_bytes_bound": 0,
+          "saved_input_alias_bytes": 0,
+          "tiled_ids_bytes": 1762944
+        },
+        "4": {
+          "backward_flops": 4212116480,
+          "forward_flops": 3939520000,
+          "incremental_saved_bytes": 1762944,
+          "input_bytes": 1090519040,
+          "node_adjoint_bytes": 2181038080,
+          "nodes_bytes": 2181038080,
+          "numerical_ids_and_counts_bytes": 131072,
+          "output_bytes": 545259520,
+          "prefix_replay_bytes_bound": 0,
+          "saved_input_alias_bytes": 0,
+          "tiled_ids_bytes": 1762944
+        }
+      },
+      "trace": {
+        "longest": 33,
+        "nodes": 16384,
+        "padded": 110184,
+        "queries": 4096,
+        "tile": 8,
+        "valid": 100713
+      }
+    },
+    {
+      "layout": "nearest",
+      "policy": "gated",
+      "positions": 131072,
+      "profiles": {
+        "2": {
+          "backward_flops": 5791602432,
+          "forward_flops": 1975966976,
+          "incremental_saved_bytes": 1108048640,
+          "input_bytes": 562036736,
+          "node_adjoint_bytes": 1107296256,
+          "nodes_bytes": 1107296256,
+          "numerical_ids_and_counts_bytes": 131072,
+          "output_bytes": 272629760,
+          "prefix_replay_bytes_bound": 7987200,
+          "saved_input_alias_bytes": 553648128,
+          "tiled_ids_bytes": 752384
+        },
+        "4": {
+          "backward_flops": 11583204864,
+          "forward_flops": 3951933952,
+          "incremental_saved_bytes": 2215344896,
+          "input_bytes": 1124073472,
+          "node_adjoint_bytes": 2214592512,
+          "nodes_bytes": 2214592512,
+          "numerical_ids_and_counts_bytes": 131072,
+          "output_bytes": 545259520,
+          "prefix_replay_bytes_bound": 15974400,
+          "saved_input_alias_bytes": 1107296256,
+          "tiled_ids_bytes": 752384
+        }
+      },
+      "trace": {
+        "longest": 15,
+        "nodes": 16384,
+        "padded": 47024,
+        "queries": 4096,
+        "tile": 8,
+        "valid": 40931
+      }
+    },
+    {
+      "layout": "uniform",
+      "policy": "gated",
+      "positions": 131072,
+      "profiles": {
+        "2": {
+          "backward_flops": 13324330752,
+          "forward_flops": 4486876416,
+          "incremental_saved_bytes": 1109255808,
+          "input_bytes": 562036736,
+          "node_adjoint_bytes": 1107296256,
+          "nodes_bytes": 1107296256,
+          "numerical_ids_and_counts_bytes": 131072,
+          "output_bytes": 272629760,
+          "prefix_replay_bytes_bound": 19169280,
+          "saved_input_alias_bytes": 553648128,
+          "tiled_ids_bytes": 1959552
+        },
+        "4": {
+          "backward_flops": 26648661504,
+          "forward_flops": 8973752832,
+          "incremental_saved_bytes": 2216552064,
+          "input_bytes": 1124073472,
+          "node_adjoint_bytes": 2214592512,
+          "nodes_bytes": 2214592512,
+          "numerical_ids_and_counts_bytes": 131072,
+          "output_bytes": 545259520,
+          "prefix_replay_bytes_bound": 38338560,
+          "saved_input_alias_bytes": 1107296256,
+          "tiled_ids_bytes": 1959552
+        }
+      },
+      "trace": {
+        "longest": 36,
+        "nodes": 16384,
+        "padded": 122472,
+        "queries": 4096,
+        "tile": 8,
+        "valid": 112997
+      }
+    },
+    {
+      "layout": "nearest",
+      "policy": "additive",
+      "positions": 262144,
+      "profiles": {
+        "2": {
+          "backward_flops": 1770595840,
+          "forward_flops": 1497982720,
+          "incremental_saved_bytes": 1178240,
+          "input_bytes": 1090519040,
+          "node_adjoint_bytes": 2181038080,
+          "nodes_bytes": 2181038080,
+          "numerical_ids_and_counts_bytes": 262144,
+          "output_bytes": 545259520,
+          "prefix_replay_bytes_bound": 0,
+          "saved_input_alias_bytes": 0,
+          "tiled_ids_bytes": 1178240
+        },
+        "4": {
+          "backward_flops": 3541191680,
+          "forward_flops": 2995965440,
+          "incremental_saved_bytes": 1178240,
+          "input_bytes": 2181038080,
+          "node_adjoint_bytes": 4362076160,
+          "nodes_bytes": 4362076160,
+          "numerical_ids_and_counts_bytes": 262144,
+          "output_bytes": 1090519040,
+          "prefix_replay_bytes_bound": 0,
+          "saved_input_alias_bytes": 0,
+          "tiled_ids_bytes": 1178240
+        }
+      },
+      "trace": {
+        "longest": 13,
+        "nodes": 32768,
+        "padded": 73640,
+        "queries": 8192,
+        "tile": 8,
+        "valid": 61413
+      }
+    },
+    {
+      "layout": "uniform",
+      "policy": "additive",
+      "positions": 262144,
+      "profiles": {
+        "2": {
+          "backward_flops": 4557862400,
+          "forward_flops": 4285249280,
+          "incremental_saved_bytes": 3858304,
+          "input_bytes": 1090519040,
+          "node_adjoint_bytes": 2181038080,
+          "nodes_bytes": 2181038080,
+          "numerical_ids_and_counts_bytes": 262144,
+          "output_bytes": 545259520,
+          "prefix_replay_bytes_bound": 0,
+          "saved_input_alias_bytes": 0,
+          "tiled_ids_bytes": 3858304
+        },
+        "4": {
+          "backward_flops": 9115724800,
+          "forward_flops": 8570498560,
+          "incremental_saved_bytes": 3858304,
+          "input_bytes": 2181038080,
+          "node_adjoint_bytes": 4362076160,
+          "nodes_bytes": 4362076160,
+          "numerical_ids_and_counts_bytes": 262144,
+          "output_bytes": 1090519040,
+          "prefix_replay_bytes_bound": 0,
+          "saved_input_alias_bytes": 0,
+          "tiled_ids_bytes": 3858304
+        }
+      },
+      "trace": {
+        "longest": 36,
+        "nodes": 32768,
+        "padded": 241144,
+        "queries": 8192,
+        "tile": 8,
+        "valid": 222014
+      }
+    },
+    {
+      "layout": "nearest",
+      "policy": "gated",
+      "positions": 262144,
+      "profiles": {
+        "2": {
+          "backward_flops": 11999422208,
+          "forward_flops": 4090678528,
+          "incremental_saved_bytes": 2216163968,
+          "input_bytes": 1124073472,
+          "node_adjoint_bytes": 2214592512,
+          "nodes_bytes": 2214592512,
+          "numerical_ids_and_counts_bytes": 262144,
+          "output_bytes": 545259520,
+          "prefix_replay_bytes_bound": 8519680,
+          "saved_input_alias_bytes": 1107296256,
+          "tiled_ids_bytes": 1571456
+        },
+        "4": {
+          "backward_flops": 23998844416,
+          "forward_flops": 8181357056,
+          "incremental_saved_bytes": 4430756480,
+          "input_bytes": 2248146944,
+          "node_adjoint_bytes": 4429185024,
+          "nodes_bytes": 4429185024,
+          "numerical_ids_and_counts_bytes": 262144,
+          "output_bytes": 1090519040,
+          "prefix_replay_bytes_bound": 17039360,
+          "saved_input_alias_bytes": 2214592512,
+          "tiled_ids_bytes": 1571456
+        }
+      },
+      "trace": {
+        "longest": 16,
+        "nodes": 32768,
+        "padded": 98216,
+        "queries": 8192,
+        "tile": 8,
+        "valid": 85985
+      }
+    },
+    {
+      "layout": "uniform",
+      "policy": "gated",
+      "positions": 262144,
+      "profiles": {
+        "2": {
+          "backward_flops": 28723021568,
+          "forward_flops": 9665211648,
+          "incremental_saved_bytes": 2218844032,
+          "input_bytes": 1124073472,
+          "node_adjoint_bytes": 2214592512,
+          "nodes_bytes": 2214592512,
+          "numerical_ids_and_counts_bytes": 262144,
+          "output_bytes": 545259520,
+          "prefix_replay_bytes_bound": 20766720,
+          "saved_input_alias_bytes": 1107296256,
+          "tiled_ids_bytes": 4251520
+        },
+        "4": {
+          "backward_flops": 57446043136,
+          "forward_flops": 19330423296,
+          "incremental_saved_bytes": 4433436544,
+          "input_bytes": 2248146944,
+          "node_adjoint_bytes": 4429185024,
+          "nodes_bytes": 4429185024,
+          "numerical_ids_and_counts_bytes": 262144,
+          "output_bytes": 1090519040,
+          "prefix_replay_bytes_bound": 41533440,
+          "saved_input_alias_bytes": 2214592512,
+          "tiled_ids_bytes": 4251520
+        }
+      },
+      "trace": {
+        "longest": 39,
+        "nodes": 32768,
+        "padded": 265720,
+        "queries": 8192,
+        "tile": 8,
+        "valid": 246586
+      }
+    },
+    {
+      "layout": "nearest",
+      "policy": "additive",
+      "positions": 524288,
+      "profiles": {
+        "2": {
+          "backward_flops": 3678871040,
+          "forward_flops": 3133628160,
+          "incremental_saved_bytes": 2488832,
+          "input_bytes": 2181038080,
+          "node_adjoint_bytes": 4362076160,
+          "nodes_bytes": 4362076160,
+          "numerical_ids_and_counts_bytes": 524288,
+          "output_bytes": 1090519040,
+          "prefix_replay_bytes_bound": 0,
+          "saved_input_alias_bytes": 0,
+          "tiled_ids_bytes": 2488832
+        },
+        "4": {
+          "backward_flops": 7357742080,
+          "forward_flops": 6267256320,
+          "incremental_saved_bytes": 2488832,
+          "input_bytes": 4362076160,
+          "node_adjoint_bytes": 8724152320,
+          "nodes_bytes": 8724152320,
+          "numerical_ids_and_counts_bytes": 524288,
+          "output_bytes": 2181038080,
+          "prefix_replay_bytes_bound": 0,
+          "saved_input_alias_bytes": 0,
+          "tiled_ids_bytes": 2488832
+        }
+      },
+      "trace": {
+        "longest": 14,
+        "nodes": 65536,
+        "padded": 155552,
+        "queries": 16384,
+        "tile": 8,
+        "valid": 131043
+      }
+    },
+    {
+      "layout": "uniform",
+      "policy": "additive",
+      "positions": 524288,
+      "profiles": {
+        "2": {
+          "backward_flops": 9798663680,
+          "forward_flops": 9253420800,
+          "incremental_saved_bytes": 8373248,
+          "input_bytes": 2181038080,
+          "node_adjoint_bytes": 4362076160,
+          "nodes_bytes": 4362076160,
+          "numerical_ids_and_counts_bytes": 524288,
+          "output_bytes": 1090519040,
+          "prefix_replay_bytes_bound": 0,
+          "saved_input_alias_bytes": 0,
+          "tiled_ids_bytes": 8373248
+        },
+        "4": {
+          "backward_flops": 19597327360,
+          "forward_flops": 18506841600,
+          "incremental_saved_bytes": 8373248,
+          "input_bytes": 4362076160,
+          "node_adjoint_bytes": 8724152320,
+          "nodes_bytes": 8724152320,
+          "numerical_ids_and_counts_bytes": 524288,
+          "output_bytes": 2181038080,
+          "prefix_replay_bytes_bound": 0,
+          "saved_input_alias_bytes": 0,
+          "tiled_ids_bytes": 8373248
+        }
+      },
+      "trace": {
+        "longest": 39,
+        "nodes": 65536,
+        "padded": 523328,
+        "queries": 16384,
+        "tile": 8,
+        "valid": 484863
+      }
+    },
+    {
+      "layout": "nearest",
+      "policy": "gated",
+      "positions": 524288,
+      "profiles": {
+        "2": {
+          "backward_flops": 24824805120,
+          "forward_flops": 8456682752,
+          "incremental_saved_bytes": 4432460288,
+          "input_bytes": 2248146944,
+          "node_adjoint_bytes": 4429185024,
+          "nodes_bytes": 4429185024,
+          "numerical_ids_and_counts_bytes": 524288,
+          "output_bytes": 1090519040,
+          "prefix_replay_bytes_bound": 9052160,
+          "saved_input_alias_bytes": 2214592512,
+          "tiled_ids_bytes": 3275264
+        },
+        "4": {
+          "backward_flops": 49649610240,
+          "forward_flops": 16913365504,
+          "incremental_saved_bytes": 8861645312,
+          "input_bytes": 4496293888,
+          "node_adjoint_bytes": 8858370048,
+          "nodes_bytes": 8858370048,
+          "numerical_ids_and_counts_bytes": 524288,
+          "output_bytes": 2181038080,
+          "prefix_replay_bytes_bound": 18104320,
+          "saved_input_alias_bytes": 4429185024,
+          "tiled_ids_bytes": 3275264
+        }
+      },
+      "trace": {
+        "longest": 17,
+        "nodes": 65536,
+        "padded": 204704,
+        "queries": 16384,
+        "tile": 8,
+        "valid": 180191
+      }
+    },
+    {
+      "layout": "uniform",
+      "policy": "gated",
+      "positions": 524288,
+      "profiles": {
+        "2": {
+          "backward_flops": 61543560960,
+          "forward_flops": 20696268032,
+          "incremental_saved_bytes": 4438344704,
+          "input_bytes": 2248146944,
+          "node_adjoint_bytes": 4429185024,
+          "nodes_bytes": 4429185024,
+          "numerical_ids_and_counts_bytes": 524288,
+          "output_bytes": 1090519040,
+          "prefix_replay_bytes_bound": 22364160,
+          "saved_input_alias_bytes": 2214592512,
+          "tiled_ids_bytes": 9159680
+        },
+        "4": {
+          "backward_flops": 123087121920,
+          "forward_flops": 41392536064,
+          "incremental_saved_bytes": 8867529728,
+          "input_bytes": 4496293888,
+          "node_adjoint_bytes": 8858370048,
+          "nodes_bytes": 8858370048,
+          "numerical_ids_and_counts_bytes": 524288,
+          "output_bytes": 2181038080,
+          "prefix_replay_bytes_bound": 44728320,
+          "saved_input_alias_bytes": 4429185024,
+          "tiled_ids_bytes": 9159680
+        }
+      },
+      "trace": {
+        "longest": 42,
+        "nodes": 65536,
+        "padded": 572480,
+        "queries": 16384,
+        "tile": 8,
+        "valid": 534011
+      }
+    }
+  ],
+  "seed": 44117
+}

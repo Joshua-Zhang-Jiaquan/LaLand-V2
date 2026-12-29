@@ -265,3 +265,7 @@ A [synthetic restart conflict](../../experiments/icml2027/dispatch_guard/README.
 ## 2026-12-29 13:03 UTC
 
 The [single-pair development comparison](../../experiments/icml2027/shared_dev/README.md) is running on CPU. It uses the same S17 weights, training-only selector and development cases as the earlier separate lookup study. Four new packets replace the interrupted pilots and add finite-logit checks on all four reveals plus a second check of 224 inactive suffix positions on eight documents per length. All 77 local synthetic checks passed. The independent reader reconstructed the initial four units of each packet. The run is incomplete. No result from this diagnostic enters the screen ranking.
+
+## 2026-12-29 13:08 UTC
+
+The [positive memory reference](qualification/MEMORY.md#excluding-selected-writes-without-subtraction) passed 12 synthetic tests in integration. The numerical, narrow-depth and storage files reproduced byte for byte, including the improved high-contrast results and the large storage cost. The [copy calibration design](../../experiments/icml2027/copy_calibration/DESIGN.md) fixes a training-only fit and abstention rule for the protected reader. Both studies are outside the registered training comparisons.

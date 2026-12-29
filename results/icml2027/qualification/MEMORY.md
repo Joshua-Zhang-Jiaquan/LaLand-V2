@@ -53,3 +53,9 @@ python -I -B "$PWD/experiments/icml2027/long_probe/qualify.py" \
 ## CPU follow-up
 
 The [selective grouping study](../../../experiments/icml2027/fixed_adjoint/README.md) found that compacting isolated leaf gradients understated the peak with actual nonleaf projections. Selectively grouping archive chunks spanning at least eight cuts gave 5.209 MiB compared with 7.039 MiB in a 128-cut CPU projection fixture. It was still 6–12% slower than native on three 16-cut fixtures. A direct index substitution changed 86,323 derivatives and is excluded. None of these CPU alternatives has passed a corresponding H100 deployment check.
+
+## Excluding selected writes without subtraction
+
+A [CPU range-scan prototype](../../../experiments/icml2027/positive_scan/README.md) partitions the committed prefix at each exact page, applies its forget factor and omits its write. In the 47 synthetic comparisons this removed 1,280 nonpositive query masses in the gated opposed-key fixtures. Under high write contrast the maximum relative query mass error fell from 4.69e−4 to 6.33e−7. Relative K/V gradient error for a mean-state probe fell from 1.46e−3 to 1.96e−7. The largest mixed-read absolute error across cases remained about 5.03e−7 on both paths. The additive control's mass error increased slightly.
+
+The numerical comparisons use short artificial page histories and separate CPU reduction orders. A [narrow depth fixture](../../../experiments/icml2027/positive_scan/depth.json) spans 4,096 pages using matrices of shape 2 × 3. At full width with two K/V heads, storing all gated nodes would cost 4,224 MiB per 524K row before their adjoints or model activations. These results support the method as a numerical reference. Neither long-context accuracy nor hardware suitability follows. The registered implementation stays fixed.
