@@ -383,3 +383,7 @@ The [anonymous draft](../../paper/icml2027/main.pdf) now includes the four-cell 
 ## 2026-12-29 21:39 UTC
 
 Two independent [Git manifest replays](qualification/source-replay.json) matched the seven recorded launch releases covering 38 attempts. All 32 available direct report receipts, including the 23 verified training endpoints, matched their source, configuration and scheduler charge in the dated ledger. The [separate transfer rehearsal](qualification/README.md#deployment-source-rehearsal) matched 668 files across controller, worker and independent Git reconstruction. The 24 accounting tests passed. The rehearsal used CPU metadata only. It provides no new scheduler visibility, hardware approval or S33 closure.
+
+## 2026-12-29 22:04 UTC
+
+The [training-only placement check](screens/POSITION.md) reproduced the original counts for 16,384 questions, then displaced only unmatched page suffixes. On 3,433 eligible questions, exact recovery went from 3,433 to zero after one position. The filter still accepted 2,389, now all wrong. All 25 tests passed and the two runs produced identical aggregates. Keep the rule out of nomination. This controlled edit does not establish language-model accuracy or behavior on natural documents.

@@ -61,3 +61,7 @@ The implementation at `a1dc899` was frozen before fitting. One initial fitting a
 | Both replay aggregates | `2edc5a4d59dcfa3e79c4f9da8cf9c77dd6d7db6235d56f22238ca1baf2aad47e` |
 
 This result supports investigating whether the repeated patterns help a neural reader. The same comparison cannot establish generalization to unseen task structures, the value of H/L or state loops, or recovery beyond 262K. No development, confirmation or test data entered these fits or replays.
+
+## Follow-up on placement
+
+A [paired training intervention](POSITION.md) kept the 16 features and original retrieval fixed. On 3,433 eligible questions the lookup gate accepted the same 2,389 before and after a one-token displacement. All were correct in the original position and all were wrong after displacement. This limits what the high precision on the original packet establishes.
