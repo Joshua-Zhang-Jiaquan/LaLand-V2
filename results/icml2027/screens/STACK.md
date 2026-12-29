@@ -31,3 +31,11 @@ The [paired trajectory](trajectory-27-17.json) includes 10,000 stratified paired
 [Timing receipts](timing-stack.json) show that 168.35 of the additional 171.98 seconds accrued in validation windows. Each residual includes the time between trainer events after subtracting recorded update durations. The [timing audit](../../../experiments/icml2027/timing_dev/README.md) also covers the [H/L decoders](timing-hl.json). The flat model ran at 417,887 positions/s during qualification and 262,337 over the entire training job. S17 reached 421,739 and 315,337 respectively.
 
 The [batched mask scorer](../../../experiments/icml2027/packed_suffix/README.md) independently groups clamped prefix positions for development scoring. It remains a CPU-tested prototype. All reported training, cost and validation numbers above use the original serial path.
+
+## Does the flat stack benefit from a loop?
+
+Adding the two local updates to the flat model reduced 16K causal NLL from 6.9757 to 6.9672. The [S28 minus S27](trajectory-28-27.json) difference was −0.0085 [−0.0119, −0.0050], a 0.12% gain. S28 lowered NLL in all four domains. It gained four linked answers on updates and kept all 123 recovered spans. The total rose to 221/512, a change of 0.78 percentage points [0.00, 1.56]. Net single-key answers stayed at 11/40, now four in English and seven in Chinese.
+
+[S28 versus S21](trajectory-28-21.json) compares both stacks with the same number of state updates. Removing the hierarchy lowered NLL by 0.0577 [0.0400, 0.0771] and lost 21 linked answers [14, 29]. The net single-key difference was +12.5 points [−2.5, 27.5]. The 4K NLL advantage over 16K was 0.0211 nats for S28, so the loop has not resolved the natural-context penalty.
+
+[All four masked timers](timing-masked.json) retain the original scoring costs. S28 reached 409,380 positions/s in qualification and 257,414 including startup, validation and saves. Its full trainer charge exceeded S21's. The separate common-cost gate remains necessary.

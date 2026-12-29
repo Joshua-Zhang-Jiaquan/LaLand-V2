@@ -1,6 +1,6 @@
 # LaLand-V2 · ICML 2027 evidence log
 
-[Protocol](../../PLAN.md) · [Legacy training results](../hl-block200/README.md)
+[Latest verified screens](LATEST.md) · [Protocol](../../PLAN.md) · [Legacy training results](../hl-block200/README.md)
 
 ## 2026-12-29 06:21 UTC
 
@@ -207,3 +207,7 @@ The [eight-H100 synthetic restart](qualification/README.md) passed offline repla
 Nineteen of 38 screens have completed. The [first flat comparison](screens/STACK.md) lowered 16K text loss by 1.39%, recovered seven more net single keys and lost 18 linked answers. Its steady training rate was within 1% of S17. The two logs attribute 168.35 of 171.98 additional elapsed seconds to validation windows. S28 is training with a loop. S29 is the flat AR comparison.
 
 The [timing audit](../../experiments/icml2027/timing_dev/README.md), [batched scorer](../../experiments/icml2027/packed_suffix/README.md), [local numerical repair](../../experiments/icml2027/suffix_replay/README.md) and [short benchmark reviewer](../../experiments/icml2027/short_review/README.md) passed 13, 36, 32 and 35 CPU checks. The suffix repair only corrects errors on covered pages. Its synthetic fallback fraction reached 99.94% for one 524K lexical workload. It remains off. The benchmark checks used generated inputs. No external score or confirmation claim is available.
+
+## 2026-12-29 11:44 UTC
+
+[Twenty of 38 screens](LATEST.md) have verified endpoints. S26 leads on text loss, S22 on linked answers and S27/S28 on net single-key recovery at equal positions. The [flat loop](screens/STACK.md#does-the-flat-stack-benefit-from-a-loop) improved text loss by 0.12% over the flat single-pass model. Their net single-key counts were equal. Across the six objective and 14 architecture screens, the scheduler charged 39.57 H100-hours. The current and queued jobs, earlier pilot and extra diagnostics are accounted for separately. No finalist decision has been made.

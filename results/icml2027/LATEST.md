@@ -1,0 +1,44 @@
+# LaLand-V2 development results
+
+[Experiment protocol](../../PLAN.md) · [Dated updates](STATUS.md) · [Paper draft](../../paper/icml2027/main.pdf)
+
+**20 of 38 screens have verified endpoints.** The [six objective runs](objective/README.md) chose the training loss. The table includes the other 14 completed variants. Each used eight H100s, seed 42, 512 updates and 268,435,456 positions. Their combined scheduler bill including the six objective runs was 39.57 H100-hours. Pilot, additional evaluation, active and queued jobs are excluded.
+
+## Which results lead at equal positions?
+
+| Measurement | Best observed development value |
+|---|---|
+| Lowest causal 16K NLL | [S26](screens/s26-hl-ar-loop-s42.json) (6.9548) |
+| Most exact linked answers | [S22](screens/s22-persistent-s42.json) (245/512) |
+| Highest net single-key recovery | [S27](screens/s27-flat-s42.json), [S28](screens/s28-flat-loop-s42.json) (11/40) |
+
+These leaders use one training seed. The [nomination rule](../../experiments/icml2027/nomination/README.md) uses a complete roster, qualified profiles and separate classes for single-pass and repeated state updates. A positive 4K minus 16K NLL means the longer prefix helped on the same suffix. Single-key net subtracts exact recoveries after removing evidence. The two languages each have 20 trials.
+
+## Published 16K screens
+
+| Screen | 16K NLL ↓ | 4K − 16K ↑ | Linked exact / 512 | Net EN / ZH | Profile positions/s | H100-hours |
+|---|---:|---:|---:|---:|---:|---:|
+| [s07 evidence](screens/s07-evidence-s42.json) | 7.5768 | -0.0018 | 0 | 0 / 0 | 416,551 | 1.951 |
+| [s08 pointer](screens/s08-pointer-s42.json) | 7.4289 | -0.0763 | 0 | 0 / 0 | 416,769 | 1.951 |
+| [s09 forget](screens/s09-forget-s42.json) | 7.6144 | -0.1296 | 0 | 0 / 0 | 412,664 | 1.944 |
+| [s14 index](screens/s14-index-s42.json) | 7.2916 | -0.1185 | 0 | 0 / 0 | 418,157 | 1.947 |
+| [s17 lexical](screens/s17-lexical-s42.json) | 7.0744 | -0.0117 | 235 | 1 / 3 | 421,739 | 1.938 |
+| [s21 local](screens/s21-local-s42.json) | 7.0249 | -0.0095 | 242 | 2 / 4 | 410,460 | 1.991 |
+| [s22 persistent](screens/s22-persistent-s42.json) | 7.0363 | -0.0106 | 245 | 4 / 5 | 411,112 | 2.000 |
+| [s23 latent](screens/s23-latent-s42.json) | 7.0571 | -0.0065 | 238 | 1 / 2 | 348,682 | 2.289 |
+| [s24 latent-persistent](screens/s24-latent-persistent-s42.json) | 7.0380 | -0.0066 | 229 | 1 / 5 | 348,930 | 2.491 |
+| [s25 hl-ar](screens/s25-hl-ar-s42.json) | 6.9662 | +0.0001 | 242 | 4 / 2 | 366,933 | 2.047 |
+| [s26 hl-ar-loop](screens/s26-hl-ar-loop-s42.json) | 6.9548 | -0.0131 | 236 | 1 / 5 | 360,934 | 2.118 |
+| [s27 flat](screens/s27-flat-s42.json) | 6.9757 | -0.0241 | 217 | 3 / 8 | 417,887 | 2.309 |
+| [s28 flat-loop](screens/s28-flat-loop-s42.json) | 6.9672 | -0.0211 | 221 | 4 / 7 | 409,380 | 2.362 |
+| [s31 one](screens/s31-one-s42.json) | 7.0639 | -0.0130 | 243 | 3 / 4 | 417,800 | 1.944 |
+
+No completed endpoint is listed yet for screens 10, 11, 12, 13, 15, 16, 18, 19, 20, 29, 30, 32, 33, 34, 35, 36, 37, 38.
+
+## Interpreting the evidence
+
+The [original pilot](phase-a/README.md#end-of-the-original-16k-curriculum) stopped at its 16K gate. The new comparisons separate [page lookup](screens/CONDITIONAL.md), [prefix order](screens/CONTEXT.md), [state updates](screens/STATE.md), [token decoding](screens/DECODER.md) and [the H/L stack](screens/STACK.md). See the [full screen table](screens/README.md) for the linked task breakdown, activity and memory.
+
+The [hardware and budget report](qualification/README.md) distinguishes synthetic checks from model evidence. None of these 16K screens establishes 524K performance or superiority over an external model.
+
+Regenerate from the repository root with `python scripts/icml2027-progress.py`. Add `--check` for a read-only consistency check.
