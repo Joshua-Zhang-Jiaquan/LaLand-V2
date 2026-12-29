@@ -1,0 +1,3552 @@
+{
+  "results": {
+    "conditions": {
+      "latest": {
+        "affine": 0,
+        "affine_correct_address": 0,
+        "affine_exact": 4,
+        "affine_minus_always_losses": 36,
+        "affine_minus_always_wins": 0,
+        "affine_minus_neural_losses": 0,
+        "affine_minus_neural_wins": 0,
+        "affine_wrong_address": 0,
+        "always_exact": 40,
+        "lookup": 30,
+        "lookup_correct_address": 30,
+        "lookup_exact": 31,
+        "lookup_minus_affine_losses": 0,
+        "lookup_minus_affine_wins": 27,
+        "lookup_minus_always_losses": 9,
+        "lookup_minus_always_wins": 0,
+        "lookup_minus_neural_losses": 0,
+        "lookup_minus_neural_wins": 27,
+        "lookup_wrong_address": 0,
+        "neural_exact": 4,
+        "queries": 40
+      },
+      "original": {
+        "affine": 0,
+        "affine_correct_address": 0,
+        "affine_exact": 4,
+        "affine_minus_always_losses": 36,
+        "affine_minus_always_wins": 0,
+        "affine_minus_neural_losses": 0,
+        "affine_minus_neural_wins": 0,
+        "affine_wrong_address": 0,
+        "always_exact": 40,
+        "lookup": 0,
+        "lookup_correct_address": 0,
+        "lookup_exact": 4,
+        "lookup_minus_affine_losses": 0,
+        "lookup_minus_affine_wins": 0,
+        "lookup_minus_always_losses": 36,
+        "lookup_minus_always_wins": 0,
+        "lookup_minus_neural_losses": 0,
+        "lookup_minus_neural_wins": 0,
+        "lookup_wrong_address": 0,
+        "neural_exact": 4,
+        "queries": 40
+      },
+      "query_earlier": {
+        "affine": 0,
+        "affine_correct_address": 0,
+        "affine_exact": 4,
+        "affine_minus_always_losses": 36,
+        "affine_minus_always_wins": 0,
+        "affine_minus_neural_losses": 0,
+        "affine_minus_neural_wins": 0,
+        "affine_wrong_address": 0,
+        "always_exact": 40,
+        "lookup": 0,
+        "lookup_correct_address": 0,
+        "lookup_exact": 4,
+        "lookup_minus_affine_losses": 0,
+        "lookup_minus_affine_wins": 0,
+        "lookup_minus_always_losses": 36,
+        "lookup_minus_always_wins": 0,
+        "lookup_minus_neural_losses": 0,
+        "lookup_minus_neural_wins": 0,
+        "lookup_wrong_address": 0,
+        "neural_exact": 4,
+        "queries": 40
+      },
+      "removed": {
+        "affine": 0,
+        "affine_correct_address": 0,
+        "affine_exact": 0,
+        "affine_minus_always_losses": 0,
+        "affine_minus_always_wins": 0,
+        "affine_minus_neural_losses": 0,
+        "affine_minus_neural_wins": 0,
+        "affine_wrong_address": 0,
+        "always_exact": 0,
+        "lookup": 0,
+        "lookup_correct_address": 0,
+        "lookup_exact": 0,
+        "lookup_minus_affine_losses": 0,
+        "lookup_minus_affine_wins": 0,
+        "lookup_minus_always_losses": 0,
+        "lookup_minus_always_wins": 0,
+        "lookup_minus_neural_losses": 0,
+        "lookup_minus_neural_wins": 0,
+        "lookup_wrong_address": 0,
+        "neural_exact": 0,
+        "queries": 40
+      },
+      "source_shift": {
+        "affine": 0,
+        "affine_correct_address": 0,
+        "affine_exact": 0,
+        "affine_minus_always_losses": 40,
+        "affine_minus_always_wins": 0,
+        "affine_minus_neural_losses": 0,
+        "affine_minus_neural_wins": 0,
+        "affine_wrong_address": 0,
+        "always_exact": 40,
+        "lookup": 0,
+        "lookup_correct_address": 0,
+        "lookup_exact": 0,
+        "lookup_minus_affine_losses": 0,
+        "lookup_minus_affine_wins": 0,
+        "lookup_minus_always_losses": 40,
+        "lookup_minus_always_wins": 0,
+        "lookup_minus_neural_losses": 0,
+        "lookup_minus_neural_wins": 0,
+        "lookup_wrong_address": 0,
+        "neural_exact": 0,
+        "queries": 40
+      },
+      "unrelated": {
+        "affine": 0,
+        "affine_correct_address": 0,
+        "affine_exact": 1,
+        "affine_minus_always_losses": 39,
+        "affine_minus_always_wins": 0,
+        "affine_minus_neural_losses": 0,
+        "affine_minus_neural_wins": 0,
+        "affine_wrong_address": 0,
+        "always_exact": 40,
+        "lookup": 0,
+        "lookup_correct_address": 0,
+        "lookup_exact": 1,
+        "lookup_minus_affine_losses": 0,
+        "lookup_minus_affine_wins": 0,
+        "lookup_minus_always_losses": 39,
+        "lookup_minus_always_wins": 0,
+        "lookup_minus_neural_losses": 0,
+        "lookup_minus_neural_wins": 0,
+        "lookup_wrong_address": 0,
+        "neural_exact": 1,
+        "queries": 40
+      }
+    },
+    "coverage": {
+      "linked": {
+        "affine": {
+          "accepted": 0,
+          "distinct": 0,
+          "seen": 0
+        },
+        "eligible": 507,
+        "lookup": {
+          "accepted": 144,
+          "distinct": 16,
+          "seen": 144
+        },
+        "queries": 512,
+        "seen_eligible": 444
+      },
+      "single": {
+        "affine": {
+          "accepted": 0,
+          "distinct": 0,
+          "seen": 0
+        },
+        "eligible": 205,
+        "lookup": {
+          "accepted": 30,
+          "distinct": 4,
+          "seen": 30
+        },
+        "queries": 240,
+        "seen_eligible": 82
+      }
+    },
+    "linked": {
+      "domains": {
+        "chinese": {
+          "documents": 16,
+          "metrics": {
+            "causal_nll": {
+              "cells": {
+                "affine": {
+                  "ci95": [
+                    2.2207134129177235,
+                    2.7330244779910546
+                  ],
+                  "estimate": 2.4524733242110828
+                },
+                "always": {
+                  "ci95": [
+                    0.9348035006225319,
+                    1.4138740899506204
+                  ],
+                  "estimate": 1.1463636570012392
+                },
+                "lookup": {
+                  "ci95": [
+                    1.3857419661935135,
+                    2.0375572143344045
+                  ],
+                  "estimate": 1.704622411564808
+                },
+                "neural": {
+                  "ci95": [
+                    2.2207134129177235,
+                    2.7330244779910546
+                  ],
+                  "estimate": 2.4524733242110828
+                }
+              },
+              "contrasts": {
+                "affine_minus_always": {
+                  "ci95": [
+                    1.178834660787481,
+                    1.4484904712056719
+                  ],
+                  "estimate": 1.3061096672098436
+                },
+                "affine_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_affine": {
+                  "ci95": [
+                    -0.9931485286929695,
+                    -0.5084747957655815
+                  ],
+                  "estimate": -0.7478509126462747
+                },
+                "lookup_minus_always": {
+                  "ci95": [
+                    0.36904627406766555,
+                    0.7561099345485013
+                  ],
+                  "estimate": 0.5582587545635689
+                },
+                "lookup_minus_neural": {
+                  "ci95": [
+                    -0.9931485286929695,
+                    -0.5084747957655815
+                  ],
+                  "estimate": -0.7478509126462747
+                }
+              }
+            },
+            "exact": {
+              "cells": {
+                "affine": {
+                  "ci95": [
+                    0.36328125,
+                    0.453125
+                  ],
+                  "estimate": 0.41015625
+                },
+                "always": {
+                  "ci95": [
+                    0.69140625,
+                    0.7421875
+                  ],
+                  "estimate": 0.71875
+                },
+                "lookup": {
+                  "ci95": [
+                    0.49609375,
+                    0.60546875
+                  ],
+                  "estimate": 0.55078125
+                },
+                "neural": {
+                  "ci95": [
+                    0.36328125,
+                    0.453125
+                  ],
+                  "estimate": 0.41015625
+                }
+              },
+              "contrasts": {
+                "affine_minus_always": {
+                  "ci95": [
+                    -0.34375,
+                    -0.27734375
+                  ],
+                  "estimate": -0.30859375
+                },
+                "affine_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_affine": {
+                  "ci95": [
+                    0.09765625,
+                    0.1875
+                  ],
+                  "estimate": 0.140625
+                },
+                "lookup_minus_always": {
+                  "ci95": [
+                    -0.21875,
+                    -0.12109375
+                  ],
+                  "estimate": -0.16796875
+                },
+                "lookup_minus_neural": {
+                  "ci95": [
+                    0.09765625,
+                    0.1875
+                  ],
+                  "estimate": 0.140625
+                }
+              }
+            },
+            "first": {
+              "cells": {
+                "affine": {
+                  "ci95": [
+                    0.59375,
+                    0.69140625
+                  ],
+                  "estimate": 0.64453125
+                },
+                "always": {
+                  "ci95": [
+                    0.72265625,
+                    0.7734375
+                  ],
+                  "estimate": 0.75
+                },
+                "lookup": {
+                  "ci95": [
+                    0.70703125,
+                    0.82421875
+                  ],
+                  "estimate": 0.765625
+                },
+                "neural": {
+                  "ci95": [
+                    0.59375,
+                    0.69140625
+                  ],
+                  "estimate": 0.64453125
+                }
+              },
+              "contrasts": {
+                "affine_minus_always": {
+                  "ci95": [
+                    -0.14453125,
+                    -0.06640625
+                  ],
+                  "estimate": -0.10546875
+                },
+                "affine_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_affine": {
+                  "ci95": [
+                    0.078125,
+                    0.16796875
+                  ],
+                  "estimate": 0.12109375
+                },
+                "lookup_minus_always": {
+                  "ci95": [
+                    -0.03515625,
+                    0.0625
+                  ],
+                  "estimate": 0.015625
+                },
+                "lookup_minus_neural": {
+                  "ci95": [
+                    0.078125,
+                    0.16796875
+                  ],
+                  "estimate": 0.12109375
+                }
+              }
+            }
+          },
+          "queries": 256
+        },
+        "english": {
+          "documents": 16,
+          "metrics": {
+            "causal_nll": {
+              "cells": {
+                "affine": {
+                  "ci95": [
+                    2.251735471527789,
+                    2.8312654362316616
+                  ],
+                  "estimate": 2.5157157077605814
+                },
+                "always": {
+                  "ci95": [
+                    1.0230641408547232,
+                    1.6742154629590498
+                  ],
+                  "estimate": 1.3233775889624653
+                },
+                "lookup": {
+                  "ci95": [
+                    1.6575388505905513,
+                    2.252201490467578
+                  ],
+                  "estimate": 1.9313036541883615
+                },
+                "neural": {
+                  "ci95": [
+                    2.251735471527789,
+                    2.8312654362316616
+                  ],
+                  "estimate": 2.5157157077605814
+                }
+              },
+              "contrasts": {
+                "affine_minus_always": {
+                  "ci95": [
+                    1.0872100956339756,
+                    1.2891507129754884
+                  ],
+                  "estimate": 1.1923381187981161
+                },
+                "affine_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_affine": {
+                  "ci95": [
+                    -0.7101028224458217,
+                    -0.5121894045732949
+                  ],
+                  "estimate": -0.5844120535722199
+                },
+                "lookup_minus_always": {
+                  "ci95": [
+                    0.3851184171995511,
+                    0.7643881754761374
+                  ],
+                  "estimate": 0.6079260652258962
+                },
+                "lookup_minus_neural": {
+                  "ci95": [
+                    -0.7101028224458217,
+                    -0.5121894045732949
+                  ],
+                  "estimate": -0.5844120535722199
+                }
+              }
+            },
+            "exact": {
+              "cells": {
+                "affine": {
+                  "ci95": [
+                    0.38671875,
+                    0.43359375
+                  ],
+                  "estimate": 0.41015625
+                },
+                "always": {
+                  "ci95": [
+                    0.6640625,
+                    0.73046875
+                  ],
+                  "estimate": 0.69921875
+                },
+                "lookup": {
+                  "ci95": [
+                    0.49609375,
+                    0.5625
+                  ],
+                  "estimate": 0.52734375
+                },
+                "neural": {
+                  "ci95": [
+                    0.38671875,
+                    0.43359375
+                  ],
+                  "estimate": 0.41015625
+                }
+              },
+              "contrasts": {
+                "affine_minus_always": {
+                  "ci95": [
+                    -0.30859375,
+                    -0.265625
+                  ],
+                  "estimate": -0.2890625
+                },
+                "affine_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_affine": {
+                  "ci95": [
+                    0.09765625,
+                    0.14453125
+                  ],
+                  "estimate": 0.1171875
+                },
+                "lookup_minus_always": {
+                  "ci95": [
+                    -0.203125,
+                    -0.12890625
+                  ],
+                  "estimate": -0.171875
+                },
+                "lookup_minus_neural": {
+                  "ci95": [
+                    0.09765625,
+                    0.14453125
+                  ],
+                  "estimate": 0.1171875
+                }
+              }
+            },
+            "first": {
+              "cells": {
+                "affine": {
+                  "ci95": [
+                    0.5625,
+                    0.65234375
+                  ],
+                  "estimate": 0.609375
+                },
+                "always": {
+                  "ci95": [
+                    0.6953125,
+                    0.7734375
+                  ],
+                  "estimate": 0.734375
+                },
+                "lookup": {
+                  "ci95": [
+                    0.671875,
+                    0.765625
+                  ],
+                  "estimate": 0.71875
+                },
+                "neural": {
+                  "ci95": [
+                    0.5625,
+                    0.65234375
+                  ],
+                  "estimate": 0.609375
+                }
+              },
+              "contrasts": {
+                "affine_minus_always": {
+                  "ci95": [
+                    -0.171875,
+                    -0.07421875
+                  ],
+                  "estimate": -0.125
+                },
+                "affine_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_affine": {
+                  "ci95": [
+                    0.09765625,
+                    0.12109375
+                  ],
+                  "estimate": 0.109375
+                },
+                "lookup_minus_always": {
+                  "ci95": [
+                    -0.0625,
+                    0.0390625
+                  ],
+                  "estimate": -0.015625
+                },
+                "lookup_minus_neural": {
+                  "ci95": [
+                    0.09765625,
+                    0.12109375
+                  ],
+                  "estimate": 0.109375
+                }
+              }
+            }
+          },
+          "queries": 256
+        }
+      },
+      "first_query": {
+        "documents": 32,
+        "metrics": {
+          "causal_nll": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  2.0884374381162107,
+                  3.147613639698945
+                ],
+                "estimate": 2.5732599063132837
+              },
+              "always": {
+                "ci95": [
+                  0.8480305200412137,
+                  1.7293743470390637
+                ],
+                "estimate": 1.1667166005789749
+              },
+              "lookup": {
+                "ci95": [
+                  1.1393114547722223,
+                  2.4500629374331178
+                ],
+                "estimate": 1.7624077763014692
+              },
+              "neural": {
+                "ci95": [
+                  2.0884374381162107,
+                  3.147613639698945
+                ],
+                "estimate": 2.5732599063132837
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  1.1345016479429129,
+                  1.6887988494336008
+                ],
+                "estimate": 1.4065433057343089
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  -1.2063664674611032,
+                  -0.37059932348283947
+                ],
+                "estimate": -0.8108521300118146
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  0.13517016046167377,
+                  1.0804460513975325
+                ],
+                "estimate": 0.5956911757224943
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  -1.2063664674611032,
+                  -0.37059932348283947
+                ],
+                "estimate": -0.8108521300118146
+              }
+            }
+          },
+          "exact": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  0.3125,
+                  0.46875
+                ],
+                "estimate": 0.40625
+              },
+              "always": {
+                "ci95": [
+                  0.65625,
+                  0.75
+                ],
+                "estimate": 0.71875
+              },
+              "lookup": {
+                "ci95": [
+                  0.4375,
+                  0.6875
+                ],
+                "estimate": 0.5625
+              },
+              "neural": {
+                "ci95": [
+                  0.3125,
+                  0.46875
+                ],
+                "estimate": 0.40625
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  -0.375,
+                  -0.25
+                ],
+                "estimate": -0.3125
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  0.0625,
+                  0.21875
+                ],
+                "estimate": 0.15625
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  -0.25,
+                  -0.0625
+                ],
+                "estimate": -0.15625
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  0.0625,
+                  0.21875
+                ],
+                "estimate": 0.15625
+              }
+            }
+          },
+          "first": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  0.5,
+                  0.71875
+                ],
+                "estimate": 0.59375
+              },
+              "always": {
+                "ci95": [
+                  0.6875,
+                  0.8125
+                ],
+                "estimate": 0.75
+              },
+              "lookup": {
+                "ci95": [
+                  0.59375,
+                  0.84375
+                ],
+                "estimate": 0.71875
+              },
+              "neural": {
+                "ci95": [
+                  0.5,
+                  0.71875
+                ],
+                "estimate": 0.59375
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  -0.25,
+                  -0.0625
+                ],
+                "estimate": -0.15625
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  0.03125,
+                  0.21875
+                ],
+                "estimate": 0.125
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  -0.125,
+                  0.09375
+                ],
+                "estimate": -0.03125
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  0.03125,
+                  0.21875
+                ],
+                "estimate": 0.125
+              }
+            }
+          }
+        },
+        "queries": 32
+      },
+      "overall": {
+        "documents": 32,
+        "metrics": {
+          "causal_nll": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  2.2996033496506607,
+                  2.6945539826025087
+                ],
+                "estimate": 2.4839205124292927
+              },
+              "always": {
+                "ci95": [
+                  1.0440802633994637,
+                  1.4535233744053564
+                ],
+                "estimate": 1.2343835911530443
+              },
+              "lookup": {
+                "ci95": [
+                  1.5990023665912922,
+                  2.049926918733437
+                ],
+                "estimate": 1.81733934761674
+              },
+              "neural": {
+                "ci95": [
+                  2.2996033496506607,
+                  2.6945539826025087
+                ],
+                "estimate": 2.4839205124292927
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  1.1677145054053584,
+                  1.3394398698444174
+                ],
+                "estimate": 1.2495369212762484
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  -0.8123694566443542,
+                  -0.537475278553027
+                ],
+                "estimate": -0.6665811648125526
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  0.4412295329558971,
+                  0.7158319865884932
+                ],
+                "estimate": 0.5829557564636958
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  -0.8123694566443542,
+                  -0.537475278553027
+                ],
+                "estimate": -0.6665811648125526
+              }
+            }
+          },
+          "exact": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  0.384765625,
+                  0.43359375
+                ],
+                "estimate": 0.41015625
+              },
+              "always": {
+                "ci95": [
+                  0.6875,
+                  0.728515625
+                ],
+                "estimate": 0.708984375
+              },
+              "lookup": {
+                "ci95": [
+                  0.5078125,
+                  0.5703125
+                ],
+                "estimate": 0.5390625
+              },
+              "neural": {
+                "ci95": [
+                  0.384765625,
+                  0.43359375
+                ],
+                "estimate": 0.41015625
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  -0.3203125,
+                  -0.279296875
+                ],
+                "estimate": -0.298828125
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  0.10546875,
+                  0.154296875
+                ],
+                "estimate": 0.12890625
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  -0.201171875,
+                  -0.138671875
+                ],
+                "estimate": -0.169921875
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  0.10546875,
+                  0.154296875
+                ],
+                "estimate": 0.12890625
+              }
+            }
+          },
+          "first": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  0.591796875,
+                  0.658203125
+                ],
+                "estimate": 0.626953125
+              },
+              "always": {
+                "ci95": [
+                  0.71875,
+                  0.763671875
+                ],
+                "estimate": 0.7421875
+              },
+              "lookup": {
+                "ci95": [
+                  0.703125,
+                  0.779296875
+                ],
+                "estimate": 0.7421875
+              },
+              "neural": {
+                "ci95": [
+                  0.591796875,
+                  0.658203125
+                ],
+                "estimate": 0.626953125
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  -0.146484375,
+                  -0.083984375
+                ],
+                "estimate": -0.115234375
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  0.09375,
+                  0.1387207031249993
+                ],
+                "estimate": 0.115234375
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  -0.03515625,
+                  0.03515625
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  0.09375,
+                  0.1387207031249993
+                ],
+                "estimate": 0.115234375
+              }
+            }
+          }
+        },
+        "queries": 512
+      },
+      "tasks": {
+        "math": {
+          "documents": 8,
+          "metrics": {
+            "causal_nll": {
+              "cells": {
+                "affine": {
+                  "ci95": [
+                    2.031705534711797,
+                    2.1266834301418727
+                  ],
+                  "estimate": 2.0783667590139236
+                },
+                "always": {
+                  "ci95": [
+                    2.5649370258181747,
+                    2.678727743651841
+                  ],
+                  "estimate": 2.617336151151884
+                },
+                "lookup": {
+                  "ci95": [
+                    2.031705534711797,
+                    2.1266834301418727
+                  ],
+                  "estimate": 2.0783667590139236
+                },
+                "neural": {
+                  "ci95": [
+                    2.031705534711797,
+                    2.1266834301418727
+                  ],
+                  "estimate": 2.0783667590139236
+                }
+              },
+              "contrasts": {
+                "affine_minus_always": {
+                  "ci95": [
+                    -0.5675007451292557,
+                    -0.5041874949689027
+                  ],
+                  "estimate": -0.5389693921379601
+                },
+                "affine_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_affine": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_always": {
+                  "ci95": [
+                    -0.5675007451292557,
+                    -0.5041874949689027
+                  ],
+                  "estimate": -0.5389693921379601
+                },
+                "lookup_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                }
+              }
+            },
+            "exact": {
+              "cells": {
+                "affine": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "always": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                }
+              },
+              "contrasts": {
+                "affine_minus_always": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "affine_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_affine": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_always": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                }
+              }
+            },
+            "first": {
+              "cells": {
+                "affine": {
+                  "ci95": [
+                    0.5390625,
+                    0.703125
+                  ],
+                  "estimate": 0.6171875
+                },
+                "always": {
+                  "ci95": [
+                    0.09375,
+                    0.171875
+                  ],
+                  "estimate": 0.1328125
+                },
+                "lookup": {
+                  "ci95": [
+                    0.5390625,
+                    0.703125
+                  ],
+                  "estimate": 0.6171875
+                },
+                "neural": {
+                  "ci95": [
+                    0.5390625,
+                    0.703125
+                  ],
+                  "estimate": 0.6171875
+                }
+              },
+              "contrasts": {
+                "affine_minus_always": {
+                  "ci95": [
+                    0.3984375,
+                    0.578125
+                  ],
+                  "estimate": 0.484375
+                },
+                "affine_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_affine": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_always": {
+                  "ci95": [
+                    0.3984375,
+                    0.578125
+                  ],
+                  "estimate": 0.484375
+                },
+                "lookup_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                }
+              }
+            }
+          },
+          "queries": 128
+        },
+        "related": {
+          "documents": 8,
+          "metrics": {
+            "causal_nll": {
+              "cells": {
+                "affine": {
+                  "ci95": [
+                    5.751944356411696,
+                    6.088947460055351
+                  ],
+                  "estimate": 5.9239733293652534
+                },
+                "always": {
+                  "ci95": [
+                    0.961079933680594,
+                    1.6256038383580744
+                  ],
+                  "estimate": 1.2912666369229555
+                },
+                "lookup": {
+                  "ci95": [
+                    2.9060857789590955,
+                    3.816315019503236
+                  ],
+                  "estimate": 3.3682095515541732
+                },
+                "neural": {
+                  "ci95": [
+                    5.751944356411696,
+                    6.088947460055351
+                  ],
+                  "estimate": 5.9239733293652534
+                }
+              },
+              "contrasts": {
+                "affine_minus_always": {
+                  "ci95": [
+                    4.365407413803041,
+                    4.906846769619732
+                  ],
+                  "estimate": 4.632706692442298
+                },
+                "affine_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_affine": {
+                  "ci95": [
+                    -3.133594780229032,
+                    -2.054388497490436
+                  ],
+                  "estimate": -2.55576377781108
+                },
+                "lookup_minus_always": {
+                  "ci95": [
+                    1.5446619288995862,
+                    2.543382258154452
+                  ],
+                  "estimate": 2.0769429146312177
+                },
+                "lookup_minus_neural": {
+                  "ci95": [
+                    -3.133594780229032,
+                    -2.054388497490436
+                  ],
+                  "estimate": -2.55576377781108
+                }
+              }
+            },
+            "exact": {
+              "cells": {
+                "affine": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "always": {
+                  "ci95": [
+                    0.890625,
+                    0.96875
+                  ],
+                  "estimate": 0.9296875
+                },
+                "lookup": {
+                  "ci95": [
+                    0.4140625,
+                    0.59375
+                  ],
+                  "estimate": 0.5
+                },
+                "neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                }
+              },
+              "contrasts": {
+                "affine_minus_always": {
+                  "ci95": [
+                    -0.96875,
+                    -0.890625
+                  ],
+                  "estimate": -0.9296875
+                },
+                "affine_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_affine": {
+                  "ci95": [
+                    0.4140625,
+                    0.59375
+                  ],
+                  "estimate": 0.5
+                },
+                "lookup_minus_always": {
+                  "ci95": [
+                    -0.5234375,
+                    -0.32792968750000284
+                  ],
+                  "estimate": -0.4296875
+                },
+                "lookup_minus_neural": {
+                  "ci95": [
+                    0.4140625,
+                    0.59375
+                  ],
+                  "estimate": 0.5
+                }
+              }
+            },
+            "first": {
+              "cells": {
+                "affine": {
+                  "ci95": [
+                    0.0546875,
+                    0.125
+                  ],
+                  "estimate": 0.0859375
+                },
+                "always": {
+                  "ci95": [
+                    0.890625,
+                    0.96875
+                  ],
+                  "estimate": 0.9296875
+                },
+                "lookup": {
+                  "ci95": [
+                    0.4453125,
+                    0.625
+                  ],
+                  "estimate": 0.5390625
+                },
+                "neural": {
+                  "ci95": [
+                    0.0546875,
+                    0.125
+                  ],
+                  "estimate": 0.0859375
+                }
+              },
+              "contrasts": {
+                "affine_minus_always": {
+                  "ci95": [
+                    -0.90625,
+                    -0.7734375
+                  ],
+                  "estimate": -0.84375
+                },
+                "affine_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_affine": {
+                  "ci95": [
+                    0.3671875,
+                    0.546875
+                  ],
+                  "estimate": 0.453125
+                },
+                "lookup_minus_always": {
+                  "ci95": [
+                    -0.484375,
+                    -0.2890625
+                  ],
+                  "estimate": -0.390625
+                },
+                "lookup_minus_neural": {
+                  "ci95": [
+                    0.3671875,
+                    0.546875
+                  ],
+                  "estimate": 0.453125
+                }
+              }
+            }
+          },
+          "queries": 128
+        },
+        "span": {
+          "documents": 8,
+          "metrics": {
+            "causal_nll": {
+              "cells": {
+                "affine": {
+                  "ci95": [
+                    0.7876508992922027,
+                    1.6069606155506335
+                  ],
+                  "estimate": 1.1517559650237672
+                },
+                "always": {
+                  "ci95": [
+                    0.1843254214618355,
+                    0.8958454126841389
+                  ],
+                  "estimate": 0.4803091245703399
+                },
+                "lookup": {
+                  "ci95": [
+                    0.7702858985063358,
+                    1.5844595828017187
+                  ],
+                  "estimate": 1.1326700331701431
+                },
+                "neural": {
+                  "ci95": [
+                    0.7876508992922027,
+                    1.6069606155506335
+                  ],
+                  "estimate": 1.1517559650237672
+                }
+              },
+              "contrasts": {
+                "affine_minus_always": {
+                  "ci95": [
+                    0.5121983443241334,
+                    0.8952812789502786
+                  ],
+                  "estimate": 0.6714468404534273
+                },
+                "affine_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_affine": {
+                  "ci95": [
+                    -0.03193175011256244,
+                    -0.009813123004278168
+                  ],
+                  "estimate": -0.01908593185362406
+                },
+                "lookup_minus_always": {
+                  "ci95": [
+                    0.497073724414804,
+                    0.8642838817031588
+                  ],
+                  "estimate": 0.6523609085998032
+                },
+                "lookup_minus_neural": {
+                  "ci95": [
+                    -0.03193175011256244,
+                    -0.009813123004278168
+                  ],
+                  "estimate": -0.01908593185362406
+                }
+              }
+            },
+            "exact": {
+              "cells": {
+                "affine": {
+                  "ci95": [
+                    0.6953125,
+                    0.8203125
+                  ],
+                  "estimate": 0.7578125
+                },
+                "always": {
+                  "ci95": [
+                    0.921875,
+                    1.0
+                  ],
+                  "estimate": 0.96875
+                },
+                "lookup": {
+                  "ci95": [
+                    0.6953125,
+                    0.8203125
+                  ],
+                  "estimate": 0.7578125
+                },
+                "neural": {
+                  "ci95": [
+                    0.6953125,
+                    0.8203125
+                  ],
+                  "estimate": 0.7578125
+                }
+              },
+              "contrasts": {
+                "affine_minus_always": {
+                  "ci95": [
+                    -0.2734375,
+                    -0.15625
+                  ],
+                  "estimate": -0.2109375
+                },
+                "affine_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_affine": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_always": {
+                  "ci95": [
+                    -0.2734375,
+                    -0.15625
+                  ],
+                  "estimate": -0.2109375
+                },
+                "lookup_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                }
+              }
+            },
+            "first": {
+              "cells": {
+                "affine": {
+                  "ci95": [
+                    0.8046875,
+                    0.9375
+                  ],
+                  "estimate": 0.875
+                },
+                "always": {
+                  "ci95": [
+                    0.921875,
+                    1.0
+                  ],
+                  "estimate": 0.96875
+                },
+                "lookup": {
+                  "ci95": [
+                    0.8046875,
+                    0.9375
+                  ],
+                  "estimate": 0.875
+                },
+                "neural": {
+                  "ci95": [
+                    0.8046875,
+                    0.9375
+                  ],
+                  "estimate": 0.875
+                }
+              },
+              "contrasts": {
+                "affine_minus_always": {
+                  "ci95": [
+                    -0.140625,
+                    -0.046875
+                  ],
+                  "estimate": -0.09375
+                },
+                "affine_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_affine": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_always": {
+                  "ci95": [
+                    -0.140625,
+                    -0.046875
+                  ],
+                  "estimate": -0.09375
+                },
+                "lookup_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                }
+              }
+            }
+          },
+          "queries": 128
+        },
+        "update": {
+          "documents": 8,
+          "metrics": {
+            "causal_nll": {
+              "cells": {
+                "affine": {
+                  "ci95": [
+                    0.17812482232693583,
+                    1.4586341943177081
+                  ],
+                  "estimate": 0.7427732347568963
+                },
+                "always": {
+                  "ci95": [
+                    0.1257363824552158,
+                    1.389063392159731
+                  ],
+                  "estimate": 0.6809753336856375
+                },
+                "lookup": {
+                  "ci95": [
+                    0.1555454372719396,
+                    1.4042133500723089
+                  ],
+                  "estimate": 0.7150921857100911
+                },
+                "neural": {
+                  "ci95": [
+                    0.17812482232693583,
+                    1.4586341943177081
+                  ],
+                  "estimate": 0.7427732347568963
+                }
+              },
+              "contrasts": {
+                "affine_minus_always": {
+                  "ci95": [
+                    0.033899215573910624,
+                    0.09311965122469701
+                  ],
+                  "estimate": 0.06179790107125882
+                },
+                "affine_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_affine": {
+                  "ci95": [
+                    -0.04701430822024122,
+                    -0.01413365828921087
+                  ],
+                  "estimate": -0.02768104904680513
+                },
+                "lookup_minus_always": {
+                  "ci95": [
+                    0.004655918513890356,
+                    0.06878244935069233
+                  ],
+                  "estimate": 0.03411685202445369
+                },
+                "lookup_minus_neural": {
+                  "ci95": [
+                    -0.04701430822024122,
+                    -0.01413365828921087
+                  ],
+                  "estimate": -0.02768104904680513
+                }
+              }
+            },
+            "exact": {
+              "cells": {
+                "affine": {
+                  "ci95": [
+                    0.796875,
+                    0.953125
+                  ],
+                  "estimate": 0.8828125
+                },
+                "always": {
+                  "ci95": [
+                    0.8671875,
+                    0.9921875
+                  ],
+                  "estimate": 0.9375
+                },
+                "lookup": {
+                  "ci95": [
+                    0.84375,
+                    0.953125
+                  ],
+                  "estimate": 0.8984375
+                },
+                "neural": {
+                  "ci95": [
+                    0.796875,
+                    0.953125
+                  ],
+                  "estimate": 0.8828125
+                }
+              },
+              "contrasts": {
+                "affine_minus_always": {
+                  "ci95": [
+                    -0.09375,
+                    -0.015625
+                  ],
+                  "estimate": -0.0546875
+                },
+                "affine_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_affine": {
+                  "ci95": [
+                    0.0,
+                    0.046875
+                  ],
+                  "estimate": 0.015625
+                },
+                "lookup_minus_always": {
+                  "ci95": [
+                    -0.0703125,
+                    -0.0078125
+                  ],
+                  "estimate": -0.0390625
+                },
+                "lookup_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.046875
+                  ],
+                  "estimate": 0.015625
+                }
+              }
+            },
+            "first": {
+              "cells": {
+                "affine": {
+                  "ci95": [
+                    0.84375,
+                    0.9921875
+                  ],
+                  "estimate": 0.9296875
+                },
+                "always": {
+                  "ci95": [
+                    0.8671875,
+                    0.9921875
+                  ],
+                  "estimate": 0.9375
+                },
+                "lookup": {
+                  "ci95": [
+                    0.8671875,
+                    0.9921875
+                  ],
+                  "estimate": 0.9375
+                },
+                "neural": {
+                  "ci95": [
+                    0.84375,
+                    0.9921875
+                  ],
+                  "estimate": 0.9296875
+                }
+              },
+              "contrasts": {
+                "affine_minus_always": {
+                  "ci95": [
+                    -0.0390625,
+                    0.015625
+                  ],
+                  "estimate": -0.0078125
+                },
+                "affine_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_affine": {
+                  "ci95": [
+                    0.0,
+                    0.0234375
+                  ],
+                  "estimate": 0.0078125
+                },
+                "lookup_minus_always": {
+                  "ci95": [
+                    -0.015625,
+                    0.015625
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0234375
+                  ],
+                  "estimate": 0.0078125
+                }
+              }
+            }
+          },
+          "queries": 128
+        }
+      }
+    },
+    "single": {
+      "latest": {
+        "documents": 40,
+        "metrics": {
+          "causal_nll": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  3.944279234707355,
+                  4.812157321572304
+                ],
+                "estimate": 4.401174473762512
+              },
+              "always": {
+                "ci95": [
+                  0.6019172231666744,
+                  0.6743960230052471
+                ],
+                "estimate": 0.6421172372996807
+              },
+              "lookup": {
+                "ci95": [
+                  1.0904169111326336,
+                  2.264372586905956
+                ],
+                "estimate": 1.6546817764639854
+              },
+              "neural": {
+                "ci95": [
+                  3.944279234707355,
+                  4.812157321572304
+                ],
+                "estimate": 4.401174473762512
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  3.3368929403461514,
+                  4.142546227127313
+                ],
+                "estimate": 3.7590572364628314
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  -3.3465100060403348,
+                  -2.1401249409839513
+                ],
+                "estimate": -2.7464926972985264
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  0.4564572542719543,
+                  1.6192785315401854
+                ],
+                "estimate": 1.0125645391643046
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  -3.3465100060403348,
+                  -2.1401249409839513
+                ],
+                "estimate": -2.7464926972985264
+              }
+            }
+          },
+          "exact": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  0.025,
+                  0.2
+                ],
+                "estimate": 0.1
+              },
+              "always": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "lookup": {
+                "ci95": [
+                  0.65,
+                  0.9
+                ],
+                "estimate": 0.775
+              },
+              "neural": {
+                "ci95": [
+                  0.025,
+                  0.2
+                ],
+                "estimate": 0.1
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  -0.975,
+                  -0.8
+                ],
+                "estimate": -0.9
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  0.525,
+                  0.825
+                ],
+                "estimate": 0.675
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  -0.35,
+                  -0.09999999999999998
+                ],
+                "estimate": -0.22499999999999998
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  0.525,
+                  0.825
+                ],
+                "estimate": 0.675
+              }
+            }
+          },
+          "first": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  0.075,
+                  0.3
+                ],
+                "estimate": 0.175
+              },
+              "always": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "lookup": {
+                "ci95": [
+                  0.65,
+                  0.9
+                ],
+                "estimate": 0.775
+              },
+              "neural": {
+                "ci95": [
+                  0.075,
+                  0.3
+                ],
+                "estimate": 0.175
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  -0.925,
+                  -0.7
+                ],
+                "estimate": -0.825
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  0.44999999999999996,
+                  0.75
+                ],
+                "estimate": 0.6000000000000001
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  -0.35,
+                  -0.09999999999999998
+                ],
+                "estimate": -0.22499999999999998
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  0.44999999999999996,
+                  0.75
+                ],
+                "estimate": 0.6000000000000001
+              }
+            }
+          }
+        },
+        "queries": 40
+      },
+      "net": {
+        "documents": 40,
+        "metrics": {
+          "net_exact": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  0.025,
+                  0.2
+                ],
+                "estimate": 0.1
+              },
+              "always": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "lookup": {
+                "ci95": [
+                  0.025,
+                  0.2
+                ],
+                "estimate": 0.1
+              },
+              "neural": {
+                "ci95": [
+                  0.025,
+                  0.2
+                ],
+                "estimate": 0.1
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  -0.975,
+                  -0.8
+                ],
+                "estimate": -0.9
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  -0.975,
+                  -0.8
+                ],
+                "estimate": -0.9
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          }
+        },
+        "queries": 40
+      },
+      "net_by_language": {
+        "chinese": {
+          "documents": 20,
+          "metrics": {
+            "net_exact": {
+              "cells": {
+                "affine": {
+                  "ci95": [
+                    0.0,
+                    0.3
+                  ],
+                  "estimate": 0.15
+                },
+                "always": {
+                  "ci95": [
+                    1.0,
+                    1.0
+                  ],
+                  "estimate": 1.0
+                },
+                "lookup": {
+                  "ci95": [
+                    0.0,
+                    0.3
+                  ],
+                  "estimate": 0.15
+                },
+                "neural": {
+                  "ci95": [
+                    0.0,
+                    0.3
+                  ],
+                  "estimate": 0.15
+                }
+              },
+              "contrasts": {
+                "affine_minus_always": {
+                  "ci95": [
+                    -1.0,
+                    -0.7
+                  ],
+                  "estimate": -0.85
+                },
+                "affine_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_affine": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_always": {
+                  "ci95": [
+                    -1.0,
+                    -0.7
+                  ],
+                  "estimate": -0.85
+                },
+                "lookup_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                }
+              }
+            }
+          },
+          "queries": 20
+        },
+        "english": {
+          "documents": 20,
+          "metrics": {
+            "net_exact": {
+              "cells": {
+                "affine": {
+                  "ci95": [
+                    0.0,
+                    0.15
+                  ],
+                  "estimate": 0.05
+                },
+                "always": {
+                  "ci95": [
+                    1.0,
+                    1.0
+                  ],
+                  "estimate": 1.0
+                },
+                "lookup": {
+                  "ci95": [
+                    0.0,
+                    0.15
+                  ],
+                  "estimate": 0.05
+                },
+                "neural": {
+                  "ci95": [
+                    0.0,
+                    0.15
+                  ],
+                  "estimate": 0.05
+                }
+              },
+              "contrasts": {
+                "affine_minus_always": {
+                  "ci95": [
+                    -1.0,
+                    -0.85
+                  ],
+                  "estimate": -0.95
+                },
+                "affine_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_affine": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                },
+                "lookup_minus_always": {
+                  "ci95": [
+                    -1.0,
+                    -0.85
+                  ],
+                  "estimate": -0.95
+                },
+                "lookup_minus_neural": {
+                  "ci95": [
+                    0.0,
+                    0.0
+                  ],
+                  "estimate": 0.0
+                }
+              }
+            }
+          },
+          "queries": 20
+        }
+      },
+      "original": {
+        "documents": 40,
+        "metrics": {
+          "causal_nll": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  3.905945098437369,
+                  4.928922074139118
+                ],
+                "estimate": 4.441942282021046
+              },
+              "always": {
+                "ci95": [
+                  0.5824162906873971,
+                  0.6679458723962307
+                ],
+                "estimate": 0.6285540748387575
+              },
+              "lookup": {
+                "ci95": [
+                  3.905945098437369,
+                  4.928922074139118
+                ],
+                "estimate": 4.441942282021046
+              },
+              "neural": {
+                "ci95": [
+                  3.905945098437369,
+                  4.928922074139118
+                ],
+                "estimate": 4.441942282021046
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  3.3200829275883734,
+                  4.2667487555835395
+                ],
+                "estimate": 3.813388207182288
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  3.3200829275883734,
+                  4.2667487555835395
+                ],
+                "estimate": 3.813388207182288
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          },
+          "exact": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  0.025,
+                  0.2
+                ],
+                "estimate": 0.1
+              },
+              "always": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "lookup": {
+                "ci95": [
+                  0.025,
+                  0.2
+                ],
+                "estimate": 0.1
+              },
+              "neural": {
+                "ci95": [
+                  0.025,
+                  0.2
+                ],
+                "estimate": 0.1
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  -0.975,
+                  -0.8
+                ],
+                "estimate": -0.9
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  -0.975,
+                  -0.8
+                ],
+                "estimate": -0.9
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          },
+          "first": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  0.15,
+                  0.425
+                ],
+                "estimate": 0.275
+              },
+              "always": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "lookup": {
+                "ci95": [
+                  0.15,
+                  0.425
+                ],
+                "estimate": 0.275
+              },
+              "neural": {
+                "ci95": [
+                  0.15,
+                  0.425
+                ],
+                "estimate": 0.275
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  -0.85,
+                  -0.575
+                ],
+                "estimate": -0.725
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  -0.85,
+                  -0.575
+                ],
+                "estimate": -0.725
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          }
+        },
+        "queries": 40
+      },
+      "query_earlier": {
+        "documents": 40,
+        "metrics": {
+          "causal_nll": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  4.055806100890041,
+                  5.05138273358345
+                ],
+                "estimate": 4.58059004470706
+              },
+              "always": {
+                "ci95": [
+                  0.588615250857547,
+                  0.6705305171757937
+                ],
+                "estimate": 0.6338567554950714
+              },
+              "lookup": {
+                "ci95": [
+                  4.055806100890041,
+                  5.05138273358345
+                ],
+                "estimate": 4.58059004470706
+              },
+              "neural": {
+                "ci95": [
+                  4.055806100890041,
+                  5.05138273358345
+                ],
+                "estimate": 4.58059004470706
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  3.46156429361552,
+                  4.391244759261608
+                ],
+                "estimate": 3.9467332892119886
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  3.46156429361552,
+                  4.391244759261608
+                ],
+                "estimate": 3.9467332892119886
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          },
+          "exact": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  0.025,
+                  0.2
+                ],
+                "estimate": 0.1
+              },
+              "always": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "lookup": {
+                "ci95": [
+                  0.025,
+                  0.2
+                ],
+                "estimate": 0.1
+              },
+              "neural": {
+                "ci95": [
+                  0.025,
+                  0.2
+                ],
+                "estimate": 0.1
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  -0.975,
+                  -0.8
+                ],
+                "estimate": -0.9
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  -0.975,
+                  -0.8
+                ],
+                "estimate": -0.9
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          },
+          "first": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  0.1,
+                  0.35
+                ],
+                "estimate": 0.225
+              },
+              "always": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "lookup": {
+                "ci95": [
+                  0.1,
+                  0.35
+                ],
+                "estimate": 0.225
+              },
+              "neural": {
+                "ci95": [
+                  0.1,
+                  0.35
+                ],
+                "estimate": 0.225
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  -0.9,
+                  -0.65
+                ],
+                "estimate": -0.775
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  -0.9,
+                  -0.65
+                ],
+                "estimate": -0.775
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          }
+        },
+        "queries": 40
+      },
+      "removed": {
+        "documents": 40,
+        "metrics": {
+          "causal_nll": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  10.245552502274512,
+                  10.939623900651933
+                ],
+                "estimate": 10.599816608428956
+              },
+              "always": {
+                "ci95": [
+                  10.38009292960167,
+                  11.035411669015884
+                ],
+                "estimate": 10.712740063667297
+              },
+              "lookup": {
+                "ci95": [
+                  10.245552502274512,
+                  10.939623900651933
+                ],
+                "estimate": 10.599816608428956
+              },
+              "neural": {
+                "ci95": [
+                  10.245552502274512,
+                  10.939623900651933
+                ],
+                "estimate": 10.599816608428956
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  -0.1840789347887032,
+                  -0.049497756361961374
+                ],
+                "estimate": -0.11292345523834157
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  -0.1840789347887032,
+                  -0.049497756361961374
+                ],
+                "estimate": -0.11292345523834157
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          },
+          "exact": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "always": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          },
+          "first": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "always": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          }
+        },
+        "queries": 40
+      },
+      "source_shift": {
+        "documents": 40,
+        "metrics": {
+          "causal_nll": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  5.540795510411263,
+                  5.961528260409833
+                ],
+                "estimate": 5.757916188240051
+              },
+              "always": {
+                "ci95": [
+                  0.687107910849154,
+                  0.6895943372696638
+                ],
+                "estimate": 0.6884632900357246
+              },
+              "lookup": {
+                "ci95": [
+                  5.540795510411263,
+                  5.961528260409833
+                ],
+                "estimate": 5.757916188240051
+              },
+              "neural": {
+                "ci95": [
+                  5.540795510411263,
+                  5.961528260409833
+                ],
+                "estimate": 5.757916188240051
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  4.853470004834235,
+                  5.27230475384742
+                ],
+                "estimate": 5.069452898204326
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  4.853470004834235,
+                  5.27230475384742
+                ],
+                "estimate": 5.069452898204326
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          },
+          "exact": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "always": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "lookup": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  -1.0,
+                  -1.0
+                ],
+                "estimate": -1.0
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  -1.0,
+                  -1.0
+                ],
+                "estimate": -1.0
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          },
+          "first": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "always": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "lookup": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  -1.0,
+                  -1.0
+                ],
+                "estimate": -1.0
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  -1.0,
+                  -1.0
+                ],
+                "estimate": -1.0
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          }
+        },
+        "queries": 40
+      },
+      "unrelated": {
+        "documents": 40,
+        "metrics": {
+          "causal_nll": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  4.768239832371473,
+                  5.1486780893802635
+                ],
+                "estimate": 4.965944540500641
+              },
+              "always": {
+                "ci95": [
+                  0.6798368995636702,
+                  0.6859866856783629
+                ],
+                "estimate": 0.6834459424018859
+              },
+              "lookup": {
+                "ci95": [
+                  4.768239832371473,
+                  5.1486780893802635
+                ],
+                "estimate": 4.965944540500641
+              },
+              "neural": {
+                "ci95": [
+                  4.768239832371473,
+                  5.1486780893802635
+                ],
+                "estimate": 4.965944540500641
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  4.087745734788478,
+                  4.463148301579057
+                ],
+                "estimate": 4.282498598098755
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  4.087745734788478,
+                  4.463148301579057
+                ],
+                "estimate": 4.282498598098755
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          },
+          "exact": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  0.0,
+                  0.075
+                ],
+                "estimate": 0.025
+              },
+              "always": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "lookup": {
+                "ci95": [
+                  0.0,
+                  0.075
+                ],
+                "estimate": 0.025
+              },
+              "neural": {
+                "ci95": [
+                  0.0,
+                  0.075
+                ],
+                "estimate": 0.025
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  -1.0,
+                  -0.925
+                ],
+                "estimate": -0.975
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  -1.0,
+                  -0.925
+                ],
+                "estimate": -0.975
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          },
+          "first": {
+            "cells": {
+              "affine": {
+                "ci95": [
+                  0.0,
+                  0.125
+                ],
+                "estimate": 0.05
+              },
+              "always": {
+                "ci95": [
+                  1.0,
+                  1.0
+                ],
+                "estimate": 1.0
+              },
+              "lookup": {
+                "ci95": [
+                  0.0,
+                  0.125
+                ],
+                "estimate": 0.05
+              },
+              "neural": {
+                "ci95": [
+                  0.0,
+                  0.125
+                ],
+                "estimate": 0.05
+              }
+            },
+            "contrasts": {
+              "affine_minus_always": {
+                "ci95": [
+                  -1.0,
+                  -0.875
+                ],
+                "estimate": -0.95
+              },
+              "affine_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_affine": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              },
+              "lookup_minus_always": {
+                "ci95": [
+                  -1.0,
+                  -0.875
+                ],
+                "estimate": -0.95
+              },
+              "lookup_minus_neural": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0
+              }
+            }
+          }
+        },
+        "queries": 40
+      }
+    },
+    "tasks": {
+      "math": {
+        "affine": 0,
+        "affine_correct_address": 0,
+        "affine_exact": 0,
+        "affine_minus_always_losses": 0,
+        "affine_minus_always_wins": 0,
+        "affine_minus_neural_losses": 0,
+        "affine_minus_neural_wins": 0,
+        "affine_wrong_address": 0,
+        "always_exact": 0,
+        "lookup": 0,
+        "lookup_correct_address": 0,
+        "lookup_exact": 0,
+        "lookup_minus_affine_losses": 0,
+        "lookup_minus_affine_wins": 0,
+        "lookup_minus_always_losses": 0,
+        "lookup_minus_always_wins": 0,
+        "lookup_minus_neural_losses": 0,
+        "lookup_minus_neural_wins": 0,
+        "lookup_wrong_address": 0,
+        "neural_exact": 0,
+        "queries": 128
+      },
+      "related": {
+        "affine": 0,
+        "affine_correct_address": 0,
+        "affine_exact": 0,
+        "affine_minus_always_losses": 119,
+        "affine_minus_always_wins": 0,
+        "affine_minus_neural_losses": 0,
+        "affine_minus_neural_wins": 0,
+        "affine_wrong_address": 0,
+        "always_exact": 119,
+        "lookup": 64,
+        "lookup_correct_address": 64,
+        "lookup_exact": 64,
+        "lookup_minus_affine_losses": 0,
+        "lookup_minus_affine_wins": 64,
+        "lookup_minus_always_losses": 55,
+        "lookup_minus_always_wins": 0,
+        "lookup_minus_neural_losses": 0,
+        "lookup_minus_neural_wins": 64,
+        "lookup_wrong_address": 0,
+        "neural_exact": 0,
+        "queries": 128
+      },
+      "span": {
+        "affine": 0,
+        "affine_correct_address": 0,
+        "affine_exact": 97,
+        "affine_minus_always_losses": 27,
+        "affine_minus_always_wins": 0,
+        "affine_minus_neural_losses": 0,
+        "affine_minus_neural_wins": 0,
+        "affine_wrong_address": 0,
+        "always_exact": 124,
+        "lookup": 40,
+        "lookup_correct_address": 40,
+        "lookup_exact": 97,
+        "lookup_minus_affine_losses": 0,
+        "lookup_minus_affine_wins": 0,
+        "lookup_minus_always_losses": 27,
+        "lookup_minus_always_wins": 0,
+        "lookup_minus_neural_losses": 0,
+        "lookup_minus_neural_wins": 0,
+        "lookup_wrong_address": 0,
+        "neural_exact": 97,
+        "queries": 128
+      },
+      "update": {
+        "affine": 0,
+        "affine_correct_address": 0,
+        "affine_exact": 113,
+        "affine_minus_always_losses": 8,
+        "affine_minus_always_wins": 1,
+        "affine_minus_neural_losses": 0,
+        "affine_minus_neural_wins": 0,
+        "affine_wrong_address": 0,
+        "always_exact": 120,
+        "lookup": 40,
+        "lookup_correct_address": 40,
+        "lookup_exact": 115,
+        "lookup_minus_affine_losses": 0,
+        "lookup_minus_affine_wins": 2,
+        "lookup_minus_always_losses": 6,
+        "lookup_minus_always_wins": 1,
+        "lookup_minus_neural_losses": 0,
+        "lookup_minus_neural_wins": 2,
+        "lookup_wrong_address": 0,
+        "neural_exact": 113,
+        "queries": 128
+      }
+    },
+    "totals": {
+      "linked": {
+        "affine": 0,
+        "affine_correct_address": 0,
+        "affine_exact": 210,
+        "affine_minus_always_losses": 154,
+        "affine_minus_always_wins": 1,
+        "affine_minus_neural_losses": 0,
+        "affine_minus_neural_wins": 0,
+        "affine_wrong_address": 0,
+        "always_exact": 363,
+        "lookup": 144,
+        "lookup_correct_address": 144,
+        "lookup_exact": 276,
+        "lookup_minus_affine_losses": 0,
+        "lookup_minus_affine_wins": 66,
+        "lookup_minus_always_losses": 88,
+        "lookup_minus_always_wins": 1,
+        "lookup_minus_neural_losses": 0,
+        "lookup_minus_neural_wins": 66,
+        "lookup_wrong_address": 0,
+        "neural_exact": 210,
+        "queries": 512
+      },
+      "single": {
+        "affine": 0,
+        "affine_correct_address": 0,
+        "affine_exact": 13,
+        "affine_minus_always_losses": 187,
+        "affine_minus_always_wins": 0,
+        "affine_minus_neural_losses": 0,
+        "affine_minus_neural_wins": 0,
+        "affine_wrong_address": 0,
+        "always_exact": 200,
+        "lookup": 30,
+        "lookup_correct_address": 30,
+        "lookup_exact": 40,
+        "lookup_minus_affine_losses": 0,
+        "lookup_minus_affine_wins": 27,
+        "lookup_minus_always_losses": 160,
+        "lookup_minus_always_wins": 0,
+        "lookup_minus_neural_losses": 0,
+        "lookup_minus_neural_wins": 27,
+        "lookup_wrong_address": 0,
+        "neural_exact": 13,
+        "queries": 240
+      }
+    }
+  },
+  "source": {
+    "design": "dd805aef34dd728f09a724d4e8ffd36e4117abd54e99624bc63755a871d11d44",
+    "draws": 10000,
+    "eligible_for_nomination": false,
+    "exploratory": true,
+    "family": "generation",
+    "gate": "ce5626712e5b95b8c7bb80e7477670773b291acf5100cfd63727fb6272ef32bf",
+    "implementation": "644074cf58f5842d062f33a93a1f0350ee3049bfead3bec0d96e509370a5c3de",
+    "paired_sha256": "c0b200d264ef302eb4fe0ecbd498e6c467655c418eb33d6d13123449dfc1d30c",
+    "protocol": "lookup-offline-paired-v1",
+    "scheduled_training": false,
+    "seed": 20261229,
+    "selector": "be74079759d4e17ccda08e6b5d0e5a400008e422d5b2e5af77db06faf1120a70",
+    "shared_review": "a2595101d7a739d4dce9e8b1ee1af642236219323629287a27b8687bae1fe29a",
+    "split": "development",
+    "training_sha256": "2edc5a4d59dcfa3e79c4f9da8cf9c77dd6d7db6235d56f22238ca1baf2aad47e"
+  }
+}

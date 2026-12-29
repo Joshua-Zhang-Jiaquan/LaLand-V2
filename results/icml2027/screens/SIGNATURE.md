@@ -65,3 +65,7 @@ This result supports investigating whether the repeated patterns help a neural r
 ## Follow-up on placement
 
 A [paired training intervention](POSITION.md) kept the 16 features and original retrieval fixed. On 3,433 eligible questions the lookup gate accepted the same 2,389 before and after a one-token displacement. All were correct in the original position and all were wrong after displacement. This limits what the high precision on the original packet establishes.
+
+## Generation on a separately registered panel replay
+
+On the same protected S17 reader, the [frozen lookup](../../../experiments/icml2027/signature_dev/README.md#generated-answers) improved exact answers from 210 to 276 out of 512. The paired affine comparator never activated. The lookup enabled 144 copies, all with correct address proposals. It retained 64 of the 119 related-key answers possible with always mixing. The original single-key net stayed at 4/40. This separate post hoc development analysis does not modify the training study.

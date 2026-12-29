@@ -40,3 +40,7 @@ The [training-fitted gate](CALIBRATION.md) accepted **zero of 752 blocks**. Its 
 Nine of 752 native observations exceeded the original 0.00001-nat guard. The largest native mass-bound excess was 0.00004054 nats. All reconstruction and bound checks passed the [documented 0.001-nat tolerance](../../../experiments/icml2027/shared_dev/README.md#numerical-audit). The native neural scores reproduced all 752 original scores. The paired aggregate and gate review each matched byte for byte across two independent replays. An independent direct-index calculation reconstructed all 495 published paired intervals in the generation comparison twice.
 
 **Decision.** Retain the experiment as a diagnostic. The ordinary-text cost of the shared reader is pending. The earlier two-search reader raised natural text loss. Neither the additional reader nor its gate changes screen eligibility, the 38-arm roster or the training plan. Confirmation and test remain sealed.
+
+## Selective copying
+
+The [paired signature comparison](../../../experiments/icml2027/signature_dev/README.md#generated-answers) used both rules calibrated after the earlier affine experiment. The frozen lookup reached 276/512 linked answers on the protected pair, between neural alone at 210 and always mixing at 363. Affine activation remained zero. The largest gain over the neural arm came on related-key questions.
