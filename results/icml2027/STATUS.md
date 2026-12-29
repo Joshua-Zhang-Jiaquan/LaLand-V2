@@ -365,3 +365,7 @@ The [paper appendix](../../paper/icml2027/main.pdf) now includes the numerical c
 ## 2026-12-29 20:29 UTC
 
 The [one-pair generation result](screens/SHARED.md) matched all 752 native scores. Across 512 linked questions, lexical S17, lexical with ID copying, protected S17 and protected with ID copying recovered 235, 244, 210 and 363. The protected route lost 25 spans without added copying. With copying it restored them and recovered 119 indirect answers. Compared with the earlier separate-search reader, every binary answer outcome matched while linked NLL rose 0.04191 nats. The fixed abstention gate accepted zero of 752. Two replays agreed byte for byte. An independent calculation reproduced 495 intervals, and ten standard-library checks passed. Ordinary-text evaluation is pending. No training, promotion or held-out measurement follows.
+
+## 2026-12-29 20:42 UTC
+
+The [signed-value diagnostic](../../experiments/icml2027/value_check/README.md) caught all 51 errors induced by large removed values in the fixed panel. It missed ten additional errors caused by retained values with opposite signs. Positive replay alone made 36 errors on those 72 retained-value cases. All 216 masses were exact. The two stress runs agreed byte for byte. The two timing repetitions found 4.5% and 5.0% median total CPU overhead over mass-only repair on ordinary inputs. All 38 checks passed, including independent FP64 forward and gradient comparisons. Keep this diagnostic separate from the training campaign.
