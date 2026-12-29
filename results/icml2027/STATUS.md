@@ -249,3 +249,9 @@ The [archive follow-up](qualification/MEMORY.md#cpu-follow-up) and [selector aud
 ## 2026-12-29 12:22 UTC
 
 The [transfer operations adapter](../../experiments/icml2027/transfer_ops/README.md) passed 38 synthetic CPU checks in integration, including four calibration receipts, live and queued peer commitments, missing restart states, permission and spend checks, and a miniature pause and resume. Dry admission is the default. No actual calibration or transfer request was sent. The evidence, capacity and storage constraints remain in force.
+
+## 2026-12-29 12:27 UTC
+
+S33 reached 512 updates, 268,435,456 positions and a successful local worker exit. The checkpoint matched the sidecar and the latest pointer at `613ee5623767c97e069cf82c50e4b2263f80dca1e1d60b13a12f32c6cfe91c75`. The provisional 16K NLL was 7.06706, with 232/512 linked answers and 1/20 English and 4/20 Chinese net keys. S21 had 7.02494 and 242/512. The untied model reached 411,347 positions/s in qualification. Across updates 21–120 the sampler measured 98.50% GPU activity and 72.14 GiB per card (90.58%). The trainer recorded 1.9256 H100-hours. Scheduler reconciliation remains pending. This provisional result is excluded from the dashboard, nomination and billed totals.
+
+The [anonymous working draft](../../paper/icml2027/main.pdf) now reports all eight architecture outcomes and the 65K operator failures. The source checks recovered 57 rows in 12 tables from 63 distinct aggregate records. All 37 decoder and stack manuscript tests passed. The PDF has eight pages through the impact statement and 13 pages including the appendix. The integrated CPU suite passed 1,843 checks. A further 38 transfer operations tests passed separately. No confirmation, transfer or external benchmark scores are claimed.

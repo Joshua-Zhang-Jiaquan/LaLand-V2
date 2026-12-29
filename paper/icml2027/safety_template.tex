@@ -1,0 +1,32 @@
+\section{Synthetic operator checks through 65,536 positions}
+\label{app:operators}
+We ran @CHECKS@ checks on eight H100s with synthetic inputs,
+zero optimizer updates and no trained checkpoint. @PASSED@ passed.
+These checks address numerical accuracy and operator cost.
+They supply no trained-model accuracy or throughput at this length.
+
+\paragraph{Surviving contributions.}
+We compared FP32 subtraction of the surviving selected writes
+against FP64 replay that omits those writes and retains every forget
+factor. The inputs were quantized to BF16. Additive memory, initial
+gates and sustained decay passed. Under high write contrast the worst
+relative state and gradient errors in \(\ell_2\) were
+\(@STATE@\) and \(@GRAD@\), above the \(10^{-4}\) tolerance.
+The mass warning flagged zero of @COORDS@ coordinates. With adversarial
+cancellation, @QUERIES@ query masses were nonpositive even though
+the maximum absolute read error was only \(@READ@\).
+A positive FP32 replay passed the forward tolerances on all five cases.
+Its gradient accuracy remains open.
+
+\paragraph{Archive operations.}
+A grouped key/value read matched the original forward and backward
+results bitwise on all @SHAPES@ shapes. It reduced peak additional
+allocation by @MINSAVE@\% to @MAXSAVE@\% and took
+\(@MINTIME@\) to \(@MAXTIME@\) times the original wall time.
+Each time is the median of five slowest-rank measurements after
+two warmups, covering the operator alone. The sparse variant preserved
+forward values but failed the gradient comparison on @SPARSE@ shapes.
+The two tiny prefix checks passed. The native dense mask constructor
+conflicted with the arithmetic observer on both shapes. Restricting
+the workaround to mask construction allowed both shapes to pass
+the numerical checks. Some gradient entries differed at the bit level.

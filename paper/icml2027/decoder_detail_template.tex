@@ -2,7 +2,7 @@
 \label{app:decoder}
 
 \begin{table}[ht]
-\caption{Hierarchical models after 512 updates at seed 42. \(J=0\) omits
+\caption{Eight models after 512 updates at seed 42. \(J=0\) omits
 the cell. The first two rows recur in Table~\ref{tab:state}. Losses are
 in nats per token. Exact counts linked answers out of 512. Net counts
 single-key answers out of 20 per language. Speed measures training
@@ -14,21 +14,25 @@ in H100-hours.}
 \centering
 \small
 \setlength{\tabcolsep}{3.2pt}
+% Keep the table input expandable so booktabs sees the last row break.
+\makeatletter\let\input\@@input\makeatother
 \begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
-Decoder & \(J\) & 4K & 16K & Exact & Net EN/ZH & Speed & Eval & Trainer & Allocated \\
+Stack and decoder & \(J\) & 4K & 16K & Exact & Net EN/ZH & Speed & Eval & Trainer & Allocated \\
 \midrule
 @ROWS@
+\midrule
+\input{results/flat_rows}
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{Design and attribution.}
-We specified the interaction after observing all four outcomes.
-The training order, hierarchy, lexical search and pointer are common
-to all four recipes. Each recovered every required page on @COMPLETE@
+We specified the H/L interaction after observing the first four
+outcomes. The training order, lexical search and pointer design
+are common to all eight recipes. Each recovered every required page on @COMPLETE@
 of 512 linked questions. Exact answers came entirely from spans and
-revisions. Switching decoders matched all @WITHOUT@ named initial
+revisions. In the hierarchy, switching decoders matched all @WITHOUT@ named initial
 tensors without the cell and all @WITH@ with it in the CPU reconstruction.
 AR freezes the time embedding and trains @FROZEN@ fewer
 parameters. Ordinary AR training scores every token, while the masked
@@ -37,27 +41,29 @@ shared tensors. The masked comparison of one and two applications
 holds both fixed while changing depth.
 
 \paragraph{Paired comparisons.}
-AR minus masked 16K loss was \(@ARBASE@\) nats without the cell and
+Within H/L, AR minus masked 16K loss was \(@ARBASE@\) nats without the cell and
 \(@ARLOOP@\) with it. For each metric, we subtract the masked change
 on adding the cell from the AR change. This interaction was
 \(@CONTEXT@\) nats for \(L_{4096}-L_{16384}\) and
 \(@PROBE@\) percentage points for net single-key recovery.
 Averaging the effect of adding the cell across decoders gives
 \(@AVERAGE@\) points on linked exact recovery.
-All four conditions share document draws within strata, retaining
+The four H/L conditions share document draws within strata, retaining
 the 16 linked queries from each document together. These marginal
 intervals quantify document sampling at one training seed.
 
 \paragraph{Exposure and time.}
-At the first trainer H100-hour alarms the linked interaction was
+At the first trainer H100-hour alarms the H/L linked interaction was
 \(@ALARM@\) percentage points, reversing sign by equal final exposure.
-The alarms occurred at steps @STEPS@ in table order, all outside the
+The H/L alarms occurred at steps @STEPS@ in table order, all outside the
 2\% tolerance. AR spent less time on validation and synchronization
 and processed fewer training positions per second.
 With parameter count fixed, the one- and two-update runs used
 @ONEPRICE@ and @TWOPRICE@ H100-hours through the last update
 before saving. The scheduler recorded @ONEBILL@ and @TWOBILL@
 H100-hours respectively. Neither reading establishes an equal-cost gain.
+
+\input{results/stack_detail}
 
 \begin{table}[ht]
 \caption{Frozen masked models at their trained depth. On 256 natural

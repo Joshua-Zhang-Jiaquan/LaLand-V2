@@ -35,8 +35,8 @@ solved none of them, and exact answers fell to 209. At equal training exposure
 and parameter count, a second application of a state cell
 reduced causal text loss by 0.55\% at 16K. Exact answers changed
 from 243 to 242. Both models had higher loss at 16K than at 4K.
-Adding a cell changed exact recovery in opposite directions across
-two token decoders. These development results use one training seed.
+Moving the planning layers into the decoder lowered text loss and
+reduced linked recovery across four development comparisons at one training seed.
 \end{abstract}
 
 \section{Introduction}
@@ -229,8 +229,9 @@ weighting has no matched late checkpoint here.
 The one- and two-update comparison controls parameter count.
 Changing decoders also changes the training objective, density of
 supervised targets and cost. The measured interaction describes
-these recipes within a fixed hierarchy. Appendix~\ref{app:future}
-specifies further controls.
+the eight training recipes. Appendix~\ref{app:operators} reports
+separate numerical checks and Appendix~\ref{app:future} specifies
+further controls.
 
 \section{Conclusion}
 In a frozen lexical reader, changing the companion page improved

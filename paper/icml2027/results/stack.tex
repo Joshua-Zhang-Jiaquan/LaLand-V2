@@ -1,0 +1,15 @@
+\paragraph{Moving the planning layers into the decoder.}
+In four additional runs we moved the \(H\) layers to the front
+of \(L\). The flat model stores projections of normalized token
+embeddings and runs the moved layers at every reveal.
+Averaged over decoder and cell settings, this reduced 16K loss by
+\(0.1920 [0.1752, 0.2096]\) nats but lowered linked exact recovery by
+\(3.76 [2.64, 5.03]\) percentage points.
+
+The cell reduced 16K loss by 0.0085 nats with flat masked decoding
+and 0.0553 with flat AR. This reverses the ordering within \(H/L\).
+For each stack we subtract the masked loss change from the AR
+loss change. The flat minus hierarchical difference in these
+contrasts was \(-0.0848 [-0.1071, -0.0620]\) nats.
+In both stacks the estimated loss reduction was larger at 16K
+for masked decoding and at 4K for AR (Table~\ref{tab:slopes}).

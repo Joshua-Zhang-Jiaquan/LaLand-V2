@@ -1,0 +1,68 @@
+\paragraph{Extending the comparison to the flat stack.}
+We specified the eight-cell analysis while the two flat masked
+runs were training. It reuses the four hierarchical outcomes.
+The initialization reconstruction matches all named tensors
+between stacks after mapping the moved layers back to their
+original indices. This remapping preserves parameter counts
+within each stack comparison. The change also affects what enters
+memory and how often each layer runs.
+
+\begin{table}[ht]
+\caption{Adding a two-update cell at fixed input exposure.
+Each change subtracts loss without the cell from loss with the cell.
+The last column subtracts the change at 16K from the change at 4K.
+Positive values indicate a larger loss reduction at 16K. Units
+are nats per token. Brackets give marginal 95\% intervals.}
+\label{tab:slopes}
+\centering
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Stack and decoder & \(\Delta L_{4096}\) & \(\Delta L_{16384}\)
+ & \(\Delta(L_{4096}-L_{16384})\) \\
+\midrule
+@SLOPES@
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Interactions.}
+Write \(\Delta_{s,d}\) for the change in 16K loss when adding the cell
+for stack \(s\) and decoder \(d\). The three-way effect is
+\begin{equation}
+ (\Delta_{\rm flat,AR}-\Delta_{\rm flat,masked})
+ -(\Delta_{\rm H/L,AR}-\Delta_{\rm H/L,masked}).
+\end{equation}
+The two terms are \(@FLATPAIR@\) and \(@HLPAIR@\) nats.
+At 4K the three-way effect is \(@SHORT@\) nats.
+For the context benefit itself it is \(@BENEFIT@\).
+Averaging over stacks, the AR minus masked difference in how the cell
+changes context benefit is \(@SLOPE@\) nats.
+The change for hierarchical masked decoding alone has an interval
+that includes zero. The two lengths and all eight recipes use
+common resampled documents.
+These intervals exclude variation across training seeds and carry no
+multiplicity correction.
+
+\paragraph{Language and answer recovery.}
+The flat AR model with the cell had the lowest 16K text loss
+in this set. Its own 16K loss exceeded 4K loss by @PENALTY@ nats.
+It recovered @REVFLAT@ revisions out of 128 versus @REVHL@ for
+the corresponding hierarchical model. Across the four matched
+comparisons, moving the planning layers reduced correct revisions
+by @MINREV@ to @MAXREV@. Each run located all required pages on
+@HITS@ of 512 questions. Averaged over the four stack comparisons,
+linked answer loss rose by
+\(@LINKED@\) nats per token. The separate single-key net contrast
+was \(@NET@\) percentage points. Its interval includes zero.
+Both flat AR models had zero net recoveries in English.
+
+\paragraph{Timing.}
+The first trainer H100-hour alarms for the flat runs occurred at
+steps @FLATSTEPS@ in table order. All exceeded the time target by
+more than 2\%. For masked decoding without the cell, validation
+and synchronization account for @WAIT@ of the @EXTRA@ additional
+wall seconds in the flat trainer. These times are residuals between
+recorded events and include waiting. The training speed column
+in Table~\ref{tab:decoder} excludes those intervals.

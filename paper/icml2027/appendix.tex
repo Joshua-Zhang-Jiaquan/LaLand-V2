@@ -38,6 +38,7 @@ treating these panels as a final test.
 
 \input{results/state_detail}
 \input{results/decoder_detail}
+\input{results/safety}
 
 \section{Prospective controls and decision criteria}
 \label{app:future}
@@ -76,10 +77,10 @@ at time \(t\) is
 where gate products act elementwise on the feature column before the
 outer product. The additive case takes both gates equal to one.
 Subtracting the original write when a feature has decayed can remove
-more than its surviving mass. A numerical comparison would use explicit
-FP64 exclusion as a reference for FP32 accumulation, direct subtraction,
-surviving-write correction and a background containing only evicted
-writes. The no-correction condition quantifies double counting. Crossing
+more than its surviving mass. The proposed comparison extends
+Appendix~\ref{app:operators} to direct subtraction, surviving-write
+correction and a background containing only evicted writes, using
+explicit FP64 exclusion as the reference. The no-correction condition quantifies double counting. Crossing
 decay with length adjustment avoids confounding their effects.
 
 A proposed index uses four 12-bit random-projection tables, up to 16
@@ -93,9 +94,9 @@ The planned depth study extends the one- and two-update runs to four
 trained rounds and separately extrapolates to eight. It compares local
 prefix-conditioned states with a persistent carry committed once per
 block. Tied updates, an untied equal-depth control and single-pass
-models should have distinct labels. Extending the decoder and state
-comparisons to a model without the hierarchy would give a three-factor
-design. A change in state depth must leave the number of historical
+models should have distinct labels. These tests would extend the
+eight-cell screen in Appendix~\ref{app:decoder} to additional depths
+and seeds. A change in state depth must leave the number of historical
 lookups and commits per block unchanged.
 
 \subsection{Confirmation protocol}

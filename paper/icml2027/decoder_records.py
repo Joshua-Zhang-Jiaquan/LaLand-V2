@@ -138,19 +138,25 @@ def answers(dev, ref):
     )
 
 
-def check_factorial(data, pins, arms):
+def check_factorial(data, pins, arms, *, full=None):
     """Recompute all point estimates directly from arm means and compare simple CIs."""
-    f = data["factorial-hl.json"]
+    if full is None:
+        cells = {i: [int(d == "AR"), int(j == 2)] for i, (d, j) in CELLS.items()}
+        axes, terms, pairs, names = ["ar", "loop"], TERMS, EDGES, ARMS
+        f = data["factorial-hl.json"]
+    else:
+        axes, cells, terms, pairs, names = full
+        f = data["factorial-full.json"]
     check(
         f["version"] == "screen-factorial-v1"
-        and f["axes"] == ["ar", "loop"]
+        and f["axes"] == axes
         and f["split"] == "development"
         and f["seed"] == 42
         and f["exploratory"] is True
         and f["resamples"] == 10000
-        and f["coefficients"] == TERMS
+        and f["coefficients"] == terms
         and set(f["steps"]) == {*state.STEPS, "alarm"}
-        and [m["slot"] for m in f["members"]] == list(CELLS),
+        and [m["slot"] for m in f["members"]] == list(cells),
         "unexpected factorial design",
     )
     members = {m["slot"]: m for m in f["members"]}
@@ -158,8 +164,8 @@ def check_factorial(data, pins, arms):
     for i, m in members.items():
         check(
             m["checkpoint"] == arms[i]["checkpoint"]
-            and m["report"] == pins[ARMS[i]]
-            and m["bits"] == [int(CELLS[i][0] == "AR"), int(CELLS[i][1] == 2)]
+            and m["report"] == pins[names[i]]
+            and m["bits"] == cells[i]
             and 1.02
             < m["first_clock"]["hours"]
             < m["endpoint_hours"]
@@ -187,11 +193,11 @@ def check_factorial(data, pins, arms):
                 )
         check(set(stats) == set(values[17]), "missing factorial metric")
         for metric, points in stats.items():
-            check(set(points) == set(TERMS), "missing factorial contrast")
-            for label, weights in TERMS.items():
-                value = sum(w * values[i][metric] for i, w in zip(CELLS, weights, strict=True))
+            check(set(points) == set(terms), "missing factorial contrast")
+            for label, weights in terms.items():
+                value = sum(w * values[i][metric] for i, w in zip(cells, weights, strict=True))
                 state.check_estimate(points[label], value)
-        for (i, j), name in EDGES.items():
+        for (i, j), name in pairs.items():
             curve = data[f"trajectory-{i}-{j}.json"]
             alarm = curve["first_clock"]
             check(
@@ -203,7 +209,7 @@ def check_factorial(data, pins, arms):
             )
             for side, k in (("first", i), ("second", j)):
                 check(
-                    curve[side + "_report"] == pins[ARMS[k]]
+                    curve[side + "_report"] == pins[names[k]]
                     and all(
                         alarm[side][v] == members[k]["first_clock"][v] for v in ("step", "hours")
                     ),
@@ -236,8 +242,9 @@ def check_factorial(data, pins, arms):
     return members
 
 
-def check_costs(data, pins, arms, members):
-    logs = data["timing-hl.json"]
+def check_costs(data, pins, arms, members, *, full=None):
+    names = ARMS if full is None else full
+    logs = data["timing-hl.json" if full is None else "timing-full.json"]
     prices = data["state-clocks.json"]
     check(
         logs["version"] == "development-clock-v1"
@@ -254,7 +261,7 @@ def check_costs(data, pins, arms, members):
         "wrong clock convention",
     )
     costs = {}
-    for i, x in zip(CELLS, logs["records"], strict=True):
+    for i, x in zip(members, logs["records"], strict=True):
         r = arms[i]
         profile = r["profiles"][0]["profile"]
         eval_s = sum(w["seconds"] for w in x["validation_windows"])
@@ -271,7 +278,7 @@ def check_costs(data, pins, arms, members):
         )
         check(
             x["arm"] == r["recipe"]["id"]
-            and x["report"] == pins[ARMS[i]]
+            and x["report"] == pins[names[i]]
             and profile["width"] == 16384
             and profile["measured"] == 100
             and profile["warmup"] == 20
@@ -291,7 +298,7 @@ def check_costs(data, pins, arms, members):
         r = arms[i]
         x = prices["arms"][r["recipe"]["id"]]
         check(
-            x["report_sha256"] == pins[ARMS[i]]
+            x["report_sha256"] == pins[names[i]]
             and x["checkpoint"] == r["checkpoint"]
             and x["through_exit"] == x["trainer_exit"] == r["trainer_gpu_hours"]
             and x["scheduler"] == r["receipt"]["scheduler_gpu_hours"]
@@ -406,6 +413,20 @@ def check_prefix(packet, arms):
     return results
 
 
+def render_rows(arms, costs, cells):
+    table = []
+    for i, (decoder, updates) in cells.items():
+        d, cost = state.endpoint(arms[i]), costs[i]
+        net = "/".join(str(d["domains"][lang]["net"]) for lang in state.LANG)
+        table.append(
+            f"{decoder} & {updates} & {d['metrics']['short']['nll']:.4f} & {d['causal']:.4f} & "
+            f"{state.exact(d)} & {net} & {state.speed(arms[i]):,.0f} & "
+            f"{cost['validation_and_sync_seconds']:.2f} & {cost['trainer_gpu_hours']:.4f} & "
+            f"{cost['scheduler_gpu_hours']:.4f} " + r"\\"
+        )
+    return table
+
+
 def render(data, pins):
     arms = {k: data[name] for k, name in ARMS.items()}
     initial = data[state.INITIAL]
@@ -440,16 +461,11 @@ def render(data, pins):
             EXACTINT=state.interval(exact["ar:loop"], 512, 0),
         ),
     )
-    table = []
-    for i, (decoder, updates) in CELLS.items():
-        d, cost = dev[i], costs[i]
-        net = "/".join(str(d["domains"][lang]["net"]) for lang in state.LANG)
-        table.append(
-            f"{decoder} & {updates} & {d['metrics']['short']['nll']:.4f} & {d['causal']:.4f} & "
-            f"{state.exact(d)} & {net} & {state.speed(arms[i]):,.0f} & "
-            f"{cost['validation_and_sync_seconds']:.2f} & {cost['trainer_gpu_hours']:.4f} & "
-            f"{cost['scheduler_gpu_hours']:.4f} " + r"\\"
-        )
+    table = render_rows(
+        arms,
+        costs,
+        {i: ("H/L " + ("masked" if d == "Masked" else d), j) for i, (d, j) in CELLS.items()},
+    )
     order_rows = []
     for i, (short, shuffle, net, loss) in order.items():
         cells = [

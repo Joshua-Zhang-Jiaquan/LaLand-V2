@@ -2,7 +2,7 @@
 
 [Compiled working draft](main.pdf) · [Figure generator](figure.py)
 
-The draft has not been submitted. The review footer comes from the official template. The manuscript reports development and synthetic measurements only. The paired development results cover routing, the frozen reader, a protected-search H100 replay, six state comparisons, a four-cell H/L decoder comparison and five frozen prefix interventions at one training seed. Confirmation remains outside this draft. Human verification and a final anonymity review are pending. No submission or release is authorized by this directory.
+The draft has not been submitted. The review footer comes from the official template. The manuscript reports development and synthetic measurements only. The paired development results cover routing, the frozen reader, a protected-search H100 replay, six state comparisons, an eight-cell stack, decoder and state comparison and five frozen prefix interventions at one training seed. Synthetic H100 operator checks cover lengths up to 65,536 positions, without training a long-context model. Confirmation remains outside this draft. Human verification and a final anonymity review are pending. No submission or release is authorized by this directory.
 
 ## Build and review
 
@@ -27,21 +27,32 @@ Run `python state_records.py --render` to reproduce the state section, its appen
 
 The first trainer-clock crossing and the equal-exposure endpoint use different checkpoints. The table uses each trainer's exit hours, adding the separately measured pre-save teacher charge to both dependent recipes. The finalist clock uses the pre-save student crossing and follows a distinct rule. These comparisons remain exploratory.
 
-Run `python decoder_records.py --render` for the decoder and prefix inserts. This step needs Python 3.10+ and the standard library. It reads the nine additional public inputs in results/decoder.sha256 and shares six reports, the S21 versus S17 trajectory and the initialization audit with the state renderer. It recomputes all 147 H/L factorial point estimates from aggregate cell means, checks the 84 simple contrasts and intervals against the paired trajectories, and verifies the native prefix replay against the original aggregate outcomes in each domain. Joint bootstrap limits come from the pinned factorial and prefix records. Marginal intervals alone cannot reproduce them. To repeat the public checks from this directory, run
+Run `python decoder_records.py --render` for the decoder and prefix inserts. This step needs Python 3.10+ and the standard library. It reads the nine additional public inputs in results/decoder.sha256 and shares six reports, the S21 versus S17 trajectory and the initialization audit with the state renderer. It recomputes all 147 H/L factorial point estimates from aggregate cell means, checks the 84 simple contrasts and intervals against the paired trajectories, and verifies the native prefix replay against the original aggregate outcomes in each domain. Joint bootstrap limits come from the pinned factorial and prefix records. Marginal intervals alone cannot reproduce them. The full analysis adds 15 pins in results/stack.sha256. It reconstructs 399 estimates from the eight reports, checks 252 simple contrasts and intervals against 12 trajectories and verifies that the four original H/L cells are identical across designs. These counts include repeated time points and contrasts on the same samples. The checks also reconcile the training clocks, CPU initialization, trainable parameter counts and the synthetic operator results. The full design was specified during the first two flat runs, after observing all four hierarchical outcomes. All inferences remain exploratory.
+
+Run the standard-library checks from this directory.
 
     python decoder_records.py --render
-    python -m unittest -q test_decoder_records
+    python stack_records.py --render
+    python -m unittest -q test_decoder_records test_stack_records
     python verify.py
 
-The independent graph check uses NumPy and runs with `PYTHONPATH=../../experiments/icml2027 python -m factorial_dev.verify ../../results/icml2027/screens/factorial-hl.json`. Changes to the H/L subset, decoder order, checkpoint clock, trained depth or document inventory require a separate review. A completed three-factor design would need its own pinned full aggregate and a new generated appendix insert. Keep the four-cell exploratory analysis, caption and contrasts intact when adding that comparison.
+The independent graph checks require NumPy. The [operator verifier](../../experiments/icml2027/long_probe/README.md) checks the registered source identity, full safety schema, thresholds and timing arithmetic. Run these commands from this directory.
 
-The main file loads results/phase_a.tex, results/routing.tex, results/state.tex and results/decoder.tex. The appendix loads results/state_detail.tex and results/decoder_detail.tex. Regenerate the second insert and Figure 2 with `python screen_records.py --render` from this directory. The template uses the inputs listed in results/routing.sha256. The generated table and figure should be checked against the originals before uploading a PDF. Run `python paper/icml2027/figure.py` at the repository root to regenerate the single-column figure in results/phase_a.pdf. It plots the wrong-minus-correct masked loss and paired 95% intervals for A-128, B-128 and B-4736 from the three diagnostic aggregates. The horizontal axis includes zero. Increasing positive values favor correct pages. The plot excludes identifying metadata. The pilot section compiles without its figure.
+    PYTHONPATH=../../experiments/icml2027 python -m factorial_dev.verify ../../results/icml2027/screens/factorial-hl.json
+    PYTHONPATH=../../experiments/icml2027 python -m factorial_dev.verify ../../results/icml2027/screens/factorial-full.json --full
+    ROOT=$(cd ../.. && pwd -P)
+    python -I -B "$ROOT/experiments/icml2027/long_probe/qualify.py" \
+        --source-sha256 3fecb7321017d9a82e108bb7b927a98400675326d02623a5ed27b258f136078a \
+        --verify-summary "$ROOT/results/icml2027/qualification/memory-65k/summary.json" \
+        --summary-sha256 288b9ecd0a2ee861eb9df8c7532bc5215e54e5a7314fc7e2ab0a736d533ff1c2
+
+The main file loads results/phase_a.tex, results/routing.tex, results/state.tex and results/decoder.tex, which includes results/stack.tex. The appendix loads results/state_detail.tex, results/decoder_detail.tex with the generated flat rows and stack contrasts, and results/safety.tex. Regenerate the second insert and Figure 2 with `python screen_records.py --render` from this directory. The template uses the inputs listed in results/routing.sha256. The generated table and figure should be checked against the originals before uploading a PDF. Run `python paper/icml2027/figure.py` at the repository root to regenerate the single-column figure in results/phase_a.pdf. It plots the wrong-minus-correct masked loss and paired 95% intervals for A-128, B-128 and B-4736 from the three diagnostic aggregates. The horizontal axis includes zero. Increasing positive values favor correct pages. The plot excludes identifying metadata. The pilot section compiles without its figure.
 
 Run this check from this directory after integration with the published aggregate directory.
 
     python verify.py --phase-a ../../results/icml2027/phase-a
 
-The checker reads 11 pilot aggregates, one synthetic order probe and 36 additional unique records, verifies their hashes, reconstructs every measured table row, and checks pilot identities, counts, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
+The checker reads 11 pilot aggregates, one synthetic order probe and 51 additional unique records, verifies their hashes, reconstructs every measured table row, and checks pilot identities, counts, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
 
 | Evidence | Aggregate files | Scope |
 |---|---|---|
@@ -58,7 +69,9 @@ The checker reads 11 pilot aggregates, one synthetic order probe and 36 addition
 | State depth | trajectory-31-21.json and both endpoints | Matched parameter count, training exposure and early alarm with overshoot |
 | Other state recipes | trajectory-21-17.json, trajectory-22-21.json, trajectory-23-21.json, trajectory-24-22.json, trajectory-24-23.json and corresponding endpoints | Local, persistent and latent interventions |
 | Decoder and cell | factorial-hl.json, trajectory-25-17.json, trajectory-26-21.json, trajectory-26-25.json, S25 and S26 reports | Shared document draws and exploratory contrasts at fixed positions and first alarms |
-| Clock accounting | timing-hl.json and state-clocks.json | Steady training, validation plus synchronization, pre-save endpoints, trainer exit and allocation |
+| Stack, decoder and cell | factorial-full.json, S27–S30, eight additional trajectories | Complete 2 × 2 × 2 exploratory screen and the change in 4K versus 16K benefit |
+| Synthetic operator safety | qualification/memory-65k/summary.json | Independent verification of 33 operator checks including eight failures and zero training updates |
+| Clock accounting | timing-full.json, timing-hl.json and state-clocks.json | Steady training, validation plus synchronization, pre-save endpoints, trainer exit and allocation |
 | Prefix intervention | prefix-order.json | Native masked checkpoints only, 256 natural continuations and 32 distant binding trials |
 | Teacher charge | teacher-clock.json | Match both student reports and the frozen step-128 teacher |
 | Initialization | [initial_weights/cpu.json](../../experiments/icml2027/initial_weights/cpu.json) | Reconstructed named tensors and recipe digests on CPU. Original GPU initialization was unavailable for comparison. |

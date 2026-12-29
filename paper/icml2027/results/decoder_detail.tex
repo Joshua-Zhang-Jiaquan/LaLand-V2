@@ -2,7 +2,7 @@
 \label{app:decoder}
 
 \begin{table}[ht]
-\caption{Hierarchical models after 512 updates at seed 42. \(J=0\) omits
+\caption{Eight models after 512 updates at seed 42. \(J=0\) omits
 the cell. The first two rows recur in Table~\ref{tab:state}. Losses are
 in nats per token. Exact counts linked answers out of 512. Net counts
 single-key answers out of 20 per language. Speed measures training
@@ -14,24 +14,28 @@ in H100-hours.}
 \centering
 \small
 \setlength{\tabcolsep}{3.2pt}
+% Keep the table input expandable so booktabs sees the last row break.
+\makeatletter\let\input\@@input\makeatother
 \begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
-Decoder & \(J\) & 4K & 16K & Exact & Net EN/ZH & Speed & Eval & Trainer & Allocated \\
+Stack and decoder & \(J\) & 4K & 16K & Exact & Net EN/ZH & Speed & Eval & Trainer & Allocated \\
 \midrule
-Masked & 0 & 7.0627 & 7.0744 & 235 & 1/3 & 421,739 & 130.15 & 1.8917 & 1.9378 \\
-Masked & 2 & 7.0155 & 7.0249 & 242 & 2/4 & 410,460 & 134.13 & 1.9429 & 1.9911 \\
-AR & 0 & 6.9663 & 6.9662 & 242 & 4/2 & 366,933 & 96.02 & 2.0142 & 2.0467 \\
-AR & 2 & 6.9417 & 6.9548 & 236 & 1/5 & 360,934 & 99.42 & 2.0733 & 2.1178 \\
+H/L masked & 0 & 7.0627 & 7.0744 & 235 & 1/3 & 421,739 & 130.15 & 1.8917 & 1.9378 \\
+H/L masked & 2 & 7.0155 & 7.0249 & 242 & 2/4 & 410,460 & 134.13 & 1.9429 & 1.9911 \\
+H/L AR & 0 & 6.9663 & 6.9662 & 242 & 4/2 & 366,933 & 96.02 & 2.0142 & 2.0467 \\
+H/L AR & 2 & 6.9417 & 6.9548 & 236 & 1/5 & 360,934 & 99.42 & 2.0733 & 2.1178 \\
+\midrule
+\input{results/flat_rows}
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{Design and attribution.}
-We specified the interaction after observing all four outcomes.
-The training order, hierarchy, lexical search and pointer are common
-to all four recipes. Each recovered every required page on 359
+We specified the H/L interaction after observing the first four
+outcomes. The training order, lexical search and pointer design
+are common to all eight recipes. Each recovered every required page on 359
 of 512 linked questions. Exact answers came entirely from spans and
-revisions. Switching decoders matched all 216 named initial
+revisions. In the hierarchy, switching decoders matched all 216 named initial
 tensors without the cell and all 228 with it in the CPU reconstruction.
 AR freezes the time embedding and trains 2,560 fewer
 parameters. Ordinary AR training scores every token, while the masked
@@ -40,27 +44,29 @@ shared tensors. The masked comparison of one and two applications
 holds both fixed while changing depth.
 
 \paragraph{Paired comparisons.}
-AR minus masked 16K loss was \(-0.1082 [-0.1251, -0.0905]\) nats without the cell and
+Within H/L, AR minus masked 16K loss was \(-0.1082 [-0.1251, -0.0905]\) nats without the cell and
 \(-0.0702 [-0.0841, -0.0558]\) with it. For each metric, we subtract the masked change
 on adding the cell from the AR change. This interaction was
 \(-0.0155 [-0.0213, -0.0100]\) nats for \(L_{4096}-L_{16384}\) and
 \(-5.0 [-17.5, 7.5]\) percentage points for net single-key recovery.
 Averaging the effect of adding the cell across decoders gives
 \(0.10 [-0.49, 0.68]\) points on linked exact recovery.
-All four conditions share document draws within strata, retaining
+The four H/L conditions share document draws within strata, retaining
 the 16 linked queries from each document together. These marginal
 intervals quantify document sampling at one training seed.
 
 \paragraph{Exposure and time.}
-At the first trainer H100-hour alarms the linked interaction was
+At the first trainer H100-hour alarms the H/L linked interaction was
 \(10.16 [1.95, 17.77]\) percentage points, reversing sign by equal final exposure.
-The alarms occurred at steps 273, 264, 257 and 249 in table order, all outside the
+The H/L alarms occurred at steps 273, 264, 257 and 249 in table order, all outside the
 2\% tolerance. AR spent less time on validation and synchronization
 and processed fewer training positions per second.
 With parameter count fixed, the one- and two-update runs used
 1.8917 and 1.9271 H100-hours through the last update
 before saving. The scheduler recorded 1.9444 and 1.9911
 H100-hours respectively. Neither reading establishes an equal-cost gain.
+
+\input{results/stack_detail}
 
 \begin{table}[ht]
 \caption{Frozen masked models at their trained depth. On 256 natural
