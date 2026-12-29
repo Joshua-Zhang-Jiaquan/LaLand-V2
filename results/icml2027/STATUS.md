@@ -329,3 +329,7 @@ Eleven focused CPU tests and two independent distributed runs passed for [direct
 ## 2026-12-29 18:57 UTC
 
 Two passes through the [24 synthetic timing cases](../../experiments/icml2027/positive_tile/README.md) agree that batching lowered the cost of the positive memory reader. Median CPU time fell 28–30% relative to the preceding positive implementation, with no reduction in retained tensor storage. Native subtraction remained faster in every timed comparison. Reusing page products had no consistent incremental speed benefit. Both independent runs reproduced the same 47-case numerical results. Seventeen implementation tests and seven separate public report checks passed. No training, hardware or promotion decision changed.
+
+## 2026-12-29 19:12 UTC
+
+The [generated S17 derivative comparison](../../experiments/icml2027/projection_profile/README.md) passed 85 CPU tests across three packages. Two 615-file archive rehearsals agreed on the parameter inventory and all 120 input addresses. Each future GPU path requires a fresh baseline, an exact restart and a separate permit. No CUDA result is available. The scheduler still rejects session renewal. S33 remains a local endpoint only. The 14 remaining training specs and the S24 seed evaluation passed local preflight across two earlier releases with 114 and 234 files. No jobs were submitted from this check.

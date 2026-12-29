@@ -56,3 +56,5 @@ python -m projection_grad.review
 ```
 
 A separately reviewed hardware experiment must repeat the operation, numerical comparison and baseline replay before measuring synchronized full-update throughput and memory against row cast reuse. No worker release or training configuration changed.
+
+The [generated S17 comparison](../projection_profile/README.md) implements that isolated test. CPU checks and the source rehearsal passed. Hardware measurement remains pending.
