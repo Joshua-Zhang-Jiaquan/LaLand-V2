@@ -93,3 +93,44 @@ def test_published_objective_design():
         (True, True, 0.05),
         (True, True, 0.10),
     }
+
+
+def test_score_registration():
+    for path in (c.REPO / "experiments/icml2027/configs").glob("score-*.json"):
+        spec = c.read(path)
+        assert c.validate_spec(spec) == path.stem
+        for patch in (
+            dict(checkpoints=[]),
+            dict(checkpoints=spec["checkpoints"] * 2),
+            dict(checkpoints=["results/only/../../bad.pt"]),
+            dict(checkpoints=["tests/B/step-000128.pt"]),
+            dict(oracle="0"),
+            dict(language=1),
+        ):
+            with pytest.raises(ValueError):
+                c.validate_spec(dict(spec, **patch))
+
+
+def test_no_teaching_from_confirmation(tmp_path):
+    recipe = dict(
+        id="test-latent",
+        steps=512,
+        model="research",
+        architecture=dict(refinement="diffusion"),
+        teacher_sha256="a" * 64,
+    )
+    s = dict(kind="train", id=recipe["id"], config=recipe, phase="screen", minutes=120)
+    with pytest.raises(ValueError, match="teacher"):
+        c.validate_spec(s)
+    teacher = "results/teacher-42/step-000128.pt"
+    data = tmp_path / teacher
+    data.parent.mkdir(parents=True)
+    data.touch()
+    c.save(data.with_suffix(".json"), dict(step=128, recipe={"id": "teacher-42"}))
+    manifest = tmp_path / "ledger/teacher-42/001/spec.json"
+    manifest.parent.mkdir(parents=True)
+    c.save(manifest, dict(phase="confirmation"))
+    s = dict(s, teacher=teacher)
+    assert c.validate_spec(s) == s["id"]
+    with pytest.raises(ValueError, match="development only"):
+        c.check_inputs(tmp_path, tmp_path / "pilot", s)

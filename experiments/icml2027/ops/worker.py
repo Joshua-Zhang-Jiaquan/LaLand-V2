@@ -2,9 +2,10 @@
 
 import os
 import sys
+import subprocess
 import time
 from pathlib import Path
-from .controller import REPO, digest, read, require, validate_spec
+from .controller import REPO, TOKENIZERS, TOKENIZER_WHEEL, digest, read, require, validate_spec
 
 
 def launch_arguments(work, private, pilot, expected):
@@ -25,6 +26,12 @@ def launch_arguments(work, private, pilot, expected):
     )
     target = private / "results" / rid
     require(target.resolve() == target, "invalid output")
+    for name, h in m.get("inputs", {}).items():
+        f = private / name
+        require(
+            f.resolve() == f and f.is_file() and read(f.with_suffix(".json"))["sha256"] == h,
+            "input changed",
+        )
     if s["kind"] == "diagnose":
         ck = private / "pins" / s["checkpoint"]
         require(
@@ -32,9 +39,23 @@ def launch_arguments(work, private, pilot, expected):
             "diagnostic input or output",
         )
         module = ["evaluation.diagnose", "--checkpoint", str(ck), "--repeats", "2"]
+    elif s["kind"] == "score":
+        require(not target.exists() and set(s["checkpoints"]) == set(m["inputs"]), "score inputs")
+        module = [
+            "evaluation.score_checkpoint",
+            "--checkpoint",
+            *(str(private / name) for name in s["checkpoints"]),
+        ]
+        if s["oracle"]:
+            module.append("--oracle")
+        if s["language"]:
+            module.append("--language")
     else:
         require(read(work / "config.json") == s["config"], "training config changed")
         module = ["training.train", "--config", str(work / "config.json")]
+        if s.get("teacher"):
+            require(m["inputs"] == {s["teacher"]: s["config"]["teacher_sha256"]}, "unbound teacher")
+            module.extend(["--teacher", str(private / s["teacher"])])
     args = [
         "torchrun",
         "--standalone",
@@ -57,6 +78,33 @@ def main():
     os.environ["STOP_EPOCH"] = str(
         int(time.time()) + 60 * minutes - min(1800, max(300, minutes * 6))
     )
+    spec = read(work / "spec.json")
+    if spec["kind"] == "score" or spec.get("config", {}).get("model") == "research":
+        wheel = pilot.parent / "runtime/wheels" / TOKENIZERS
+        require(digest(wheel) == TOKENIZER_WHEEL, "tokenizer package")
+        site = work / "packages"
+        subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "pip",
+                "install",
+                "--disable-pip-version-check",
+                "--no-index",
+                "--no-deps",
+                "--no-compile",
+                "--target",
+                str(site),
+                str(wheel),
+            ],
+            check=True,
+        )
+        os.environ["PYTHONPATH"] = str(site) + os.pathsep + os.environ["PYTHONPATH"]
+        os.environ["TOKENIZERS_PARALLELISM"] = "false"
+        subprocess.run(
+            [sys.executable, "-c", "import tokenizers; assert tokenizers.__version__=='0.22.2'"],
+            check=True,
+        )
     os.execvp(command[0], command)
 
 

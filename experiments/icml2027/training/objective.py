@@ -1,8 +1,8 @@
 """One global denominator per loss, independent of rank imbalance or row packing."""
 
 from dataclasses import dataclass
-import torch
 
+import torch
 from data import check
 from model import corruption
 

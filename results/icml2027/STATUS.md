@@ -15,3 +15,9 @@ The latest verified pilot export covers [A through update 128](pilot/A.json) and
 The [first frozen development intervention](phase-a/README.md) found a 0.1258-nat advantage for forced correct over forced wrong evidence on CPU. Exact generation and learned retrieval still require measurement. The matched GPU diagnostics are queued. The six [objective comparisons](../../experiments/icml2027/README.md) are specified before observing their results.
 
 The [architecture](../../experiments/icml2027/architecture/README.md) includes diagonal gates, sparse corrections, indexed routing, local and persistent state refinements, and independent hierarchy and token-decoder controls. The integrated CPU suite passed 71 checks. New hardware profiles and long-range evidence remain pending.
+
+## 2026-12-29 06:47 UTC
+
+The [training-only semantic audit](../../experiments/icml2027/training/audits/nex-10b-bindings.json) verified 111 payload digests and 1,319,104 annotated answers across the ten-billion-position curriculum. These include 527,648 span, 329,776 two-hop, 197,856 update and 263,824 arithmetic cases. This establishes data alignment. It says nothing about model accuracy.
+
+The integrated research training and evaluation suite passed 91 CPU tests. The [linked development panel](../../experiments/icml2027/evaluation/README.md) contains 512 fresh answer instances. Training uses evidence IDs only in auxiliary losses. A pinned, detached teacher is required for latent denoising. GPU qualification remains pending on these new paths. The original pilot passed step 6,000 in its first stage.

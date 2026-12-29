@@ -7,10 +7,10 @@ import pytest
 import torch
 import torch.distributed as dist
 import torch.multiprocessing as mp
-from torch.nn.parallel import DistributedDataParallel as DDP
-
 from data import read
 from model import LaLaLanD, corruption, tiny
+from torch.nn.parallel import DistributedDataParallel as DDP
+
 from training.config import ENDS, STEPS, Recipe
 from training.objective import Batch, combine
 from training.store import Charge, append, prune, publish, reconcile, restore

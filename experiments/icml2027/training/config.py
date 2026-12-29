@@ -13,6 +13,7 @@ from data import TOTAL, bundle_path, bundles, check, schedule, sha
 
 STEPS = tuple(schedule())
 ENDS = tuple(i for i, x in enumerate(STEPS, 1) if i == len(STEPS) or x[0] != STEPS[i][0])
+STARTS = (1, *(s + 1 for s in ENDS[:-1]))
 INVENTORY = "bf70033b4fef221b14537149dc092c686fe650ccf1ccb6ab592c8001d003486e"
 LONG_DEV = "48e2eef6d7a2ee5e257f5d14064535de99a4c039ae50f07c92a72bc409c75fbb"
 LINKS = "ce5f40bada0c30243343b51031c2bed2377f432defb86e87526a76c39f6fb75d"
@@ -36,17 +37,28 @@ def identity(model="legacy_b"):
     from model import LaLaLanD
 
     here = Path(__file__).parent
-    files = {f"training/{p.name}": p for p in here.glob("*.py")}
+    files = {f"training/{p.name}": p for p in here.glob("*.py") if p.name != "audit.py"}
     for mod in (data, LaLaLanD, evaluate):
         p = Path(inspect.getfile(mod))
         files[f"hl-block200/{p.name}"] = p
     if model == "research":
         import architecture
         import evaluation.development
+        import evaluation.linked
+        import links
 
+        files["hl-block200/links.py"] = Path(inspect.getfile(links))
+
+        files["evaluation/linked.py"] = Path(inspect.getfile(evaluation.linked))
         for group in (architecture, evaluation.development):
             src = Path(inspect.getfile(group)).parent
             for p in sorted(src.rglob("*.py")):
+                if src.name == "evaluation" and p.name not in {
+                    "__init__.py",
+                    "development.py",
+                    "linked.py",
+                }:
+                    continue
                 if "tests" not in p.relative_to(src).parts:
                     files[f"{src.name}/{p.relative_to(src)}"] = p
     return hashlib.sha256(
@@ -67,6 +79,7 @@ class Recipe:
     router_weight: float = 0.05
     state_weight: float = 0.01
     policy: list | None = field(default_factory=lambda: [12, 1536, 64])
+    stream: dict = field(default_factory=dict)
     pin_steps: list = field(default_factory=list)
     pin_hours: list = field(default_factory=list)
     teacher_sha256: str | None = None
@@ -96,6 +109,47 @@ class Recipe:
                 and self.policy[1] > 0,
                 "invalid packed policy",
             )
+        widths = {str(n) for _, n, _ in STEPS}
+        check(
+            isinstance(self.stream, dict) and self.stream.keys() <= widths,
+            "invalid streamed length",
+        )
+        for stage in self.stream.values():
+            check(
+                isinstance(stage, list)
+                and len(stage) == 2
+                and all(type(v) is int and v > 0 for v in stage)
+                and stage[0] % 32 == 0,
+                "invalid stream policy",
+            )
+        allowed = {
+            "size",
+            "memory",
+            "retrieval",
+            "correction",
+            "supervision",
+            "refinement",
+            "location",
+            "rounds",
+            "tied",
+            "hierarchy",
+            "decoder",
+            "teacher_dim",
+            "archive",
+            "index_seed",
+            "resident_pages",
+            "latent_width",
+            "adjusted",
+        }
+        check(
+            self.architecture.keys() <= allowed
+            and self.architecture.get("size", "200m") in ("200m", "1b"),
+            "architecture outside protocol",
+        )
+        check(
+            self.architecture.get("archive", "device") == "device", "host archive is inference only"
+        )
+        check(type(self.architecture.get("adjusted", True)) is bool, "adjusted must be boolean")
         check(
             all(type(i) is int and 1 <= i <= len(STEPS) for i in self.pin_steps), "invalid pin step"
         )
@@ -105,7 +159,9 @@ class Recipe:
         )
         if self.architecture.get("refinement") == "diffusion":
             check(
-                self.teacher_sha256 and re.fullmatch("[0-9a-f]{64}", self.teacher_sha256),
+                self.state_weight > 0
+                and self.teacher_sha256
+                and re.fullmatch("[0-9a-f]{64}", self.teacher_sha256),
                 "missing pinned teacher",
             )
         else:

@@ -204,10 +204,72 @@ def account(private, template, pilot):
             charges[manifest["phase"]] += max(
                 0, 8 * int(req["max_running_time_ms"]) / 3600000 - hours(j)
             )
-    cards = sum(int(j["gpu_count"]) for j in jobs.values() if committed(j))
+    visible = [j for j in jobs.values() if committed(j)]
+    cards = sum(int(j["gpu_count"]) for j in visible)
+    research = [
+        j
+        for j in visible
+        if j["project_id"] == PROJECT or j["name"].startswith(("laland-v2-", "lalaland-bf16-"))
+    ]
+    project_cards = sum(int(j["gpu_count"]) for j in research)
+    used = sum(int(j["gpu_count"]) for j in research if j["status"] == "job_running")
     return dict(
-        states=states, committed=cards, available=max(0, CAP - cards), charged_and_reserved=charges
+        states=states,
+        committed=cards,
+        available=max(0, CAP - cards),
+        charged_and_reserved=charges,
+        research_committed=project_cards,
+        research_running=used,
+        other_group_commitments=cards - project_cards,
     )
+
+
+TOKENIZERS = "tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+TOKENIZER_WHEEL = "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67"
+
+
+def permitted_checkpoint(name):
+    return (
+        re.fullmatch(r"(?:pins/[AB]|results/[a-z0-9][a-z0-9-]{1,36})/step-[0-9]{6}\.pt", name)
+        is not None
+    )
+
+
+def check_inputs(private, pilot, s):
+    names = []
+    if s["kind"] == "diagnose":
+        names = ["pins/" + s["checkpoint"]]
+    elif s["kind"] == "score":
+        names = s["checkpoints"]
+    elif s.get("teacher") is not None:
+        names = [s["teacher"]]
+    checks = {}
+    for name in names:
+        require(permitted_checkpoint(name), "not an eligible checkpoint")
+        f = private / name
+        require(f.resolve() == f and f.is_file(), "untracked or missing checkpoint")
+        side = read(f.with_suffix(".json"))
+        require(side["step"] == int(f.stem[-6:]) and side["step"] >= 128, "checkpoint identity")
+        if name.startswith("results/"):
+            run = f.parent.name
+            require(side["recipe"]["id"] == run, "wrong run")
+            attempts = sorted((private / "ledger" / run).glob("*/spec.json"))
+            require(
+                len(attempts) and read(attempts[-1])["phase"] in ("screen", "finalist"),
+                "development only",
+            )
+            if s["kind"] == "train":
+                require(side["sha256"] == s["config"]["teacher_sha256"], "teacher identity")
+        else:
+            require(side["arm"] == f.parent.name, "wrong pilot")
+        require(digest(f) == side["sha256"], "payload mismatch")
+        checks[name] = side["sha256"]
+    if s["kind"] == "score" or s.get("config", {}).get("model") == "research":
+        require(
+            digest(pilot.parent / "runtime/wheels" / TOKENIZERS) == TOKENIZER_WHEEL,
+            "tokenizer package",
+        )
+    return checks
 
 
 def validate_spec(s):
@@ -222,12 +284,38 @@ def validate_spec(s):
             s["phase"] == "diagnose" and re.fullmatch("[AB]/step-[0-9]{6}\\.pt", s["checkpoint"]),
             "invalid checkpoint",
         )
+    elif s["kind"] == "score":
+        refs = s["checkpoints"]
+        require(
+            s["phase"] == "evaluate"
+            and type(refs) == list
+            and 1 <= len(refs) <= 16
+            and len(set(refs)) == len(refs)
+            and all(permitted_checkpoint(x) for x in refs)
+            and type(s["oracle"]) == bool
+            and type(s["language"]) == bool,
+            "invalid development score",
+        )
     else:
         require(
             s["kind"] == "train"
             and s["config"]["id"] == rid
             and s["phase"] in ("screen", "finalist", "confirmation", "transfer"),
             "training spec",
+        )
+        teacher = s.get("teacher")
+        latent = s["config"].get("architecture", {}).get("refinement") == "diffusion"
+        pin = s["config"].get("teacher_sha256")
+        require(
+            (
+                latent
+                and teacher
+                and teacher.startswith("results/")
+                and permitted_checkpoint(teacher)
+                and re.fullmatch("[a-f0-9]{64}", pin or "")
+            )
+            or (not latent and teacher is None and pin is None),
+            "invalid teacher reference",
         )
         max_steps = {"screen": 512, "finalist": 2048, "confirmation": 11778, "transfer": 11778}
         require(1 <= s["config"]["steps"] <= max_steps[s["phase"]], "phase exceeds budget")
@@ -324,12 +412,14 @@ def submit(private, pilot, template, s, commit, restart):
         lock = read(private / "locks" / (s["phase"] + ".json"))
         require(commit == lock["commit"] and s in lock["approved"], "candidate not locked")
     source = freeze(private, commit)
-    module = {"diagnose": "evaluation/diagnose.py", "train": "training/train.py"}[s["kind"]]
+    module = {
+        "diagnose": "evaluation/diagnose.py",
+        "train": "training/train.py",
+        "score": "evaluation/score_checkpoint.py",
+    }[s["kind"]]
     require((source / "experiments/icml2027" / module).is_file(), "missing module")
     release = digest(source / "files.sha256")
-    if s["kind"] == "diagnose":
-        ck = private / "pins" / s["checkpoint"]
-        require(digest(ck) == read(ck.with_suffix(".json"))["sha256"], "checkpoint checksum")
+    inputs = check_inputs(private, pilot, s)
     snapshot = account(private, template, pilot)
     eligible(snapshot, s)
     attempt = f"{len(prior)+1:03d}"
@@ -343,6 +433,7 @@ def submit(private, pilot, template, s, commit, restart):
         commit=commit,
         release=release,
         spec=digest(work / "spec.json"),
+        inputs=inputs,
         phase=s["phase"],
         created=int(time.time()),
         before=snapshot["committed"],

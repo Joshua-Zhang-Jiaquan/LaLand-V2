@@ -40,3 +40,20 @@ OMP_NUM_THREADS=1 python -m pytest -q experiments/icml2027/evaluation/tests
 The 256-document development panel uses 64 equal-length suffixes each for English, Chinese, math and QA. Every score uses the same last 256 tokens of the first 16,384 positions, once with 4,096 positions and once with all 16,384. The model sees the clean earlier blocks via exclusive prefix preparation. Diffusion predicts slot k with only its preceding slots visible at level ceil((32−k)/8). The causal decoder shifts clean labels internally and masks future attention. Perplexity and bits per byte derive from causal NLL only. Byte counts use the pinned ByteLevel tokenizer at `hl-next16/raw/tokenizer.json` beside the pilot data root, counting split UTF-8 bytes exactly and rejecting special tokens. The `denoise` field is null on causal decoders.
 
 At retrieval checkpoints above 16K the same code scores the last 256 positions of 40 constructed streams with a short prefix and the requested context. It reports these separately. The 40 development binding probes retain the historical varying insertion positions. At 524K all of their gaps exceed 262,144. These probes use constructed data and remain distinct from independent locked trials.
+
+## Matched linked-answer diagnostics
+
+```bash
+export PYTHONPATH="$PWD/experiments/icml2027:$PWD/experiments/hl-block200:$PWD"
+torchrun --standalone --nnodes=1 --nproc-per-node=8 --max-restarts=0 \
+    --module evaluation.score_checkpoint --data "$DATA" --out "$OUT" \
+    --checkpoint "$CKPT1" "$CKPT2" --oracle --language
+```
+
+The command takes one or more stable checkpoints, processed serially in a single allocation. The frozen pilot receipts, released normalization screen and matching research snapshot are supported from step 128. Use a new private directory. `--oracle` and `--language` are optional. Exclude forced controls for architectures with a disabled sparse path or a bounded eviction control. Each ordinal directory contains `aggregate.json`, private `rows.json` and `complete.json`. Require valid nested completion digests before using the root `index.json`. Keep all case-level data private.
+
+The fixed development slice uses English and Chinese documents 20–35 from the pinned panel. These documents were excluded from the original training inventory and do not overlap the historical binding probe documents 0–19. They are also used by the general language panel. The original linked generator with a new deterministic development seed produces four documents per language and task, 16 queries per document, 512 answers and 1,999 answer tokens. The task types are span lookup, related two-hop lookup, arithmetic and overwritten records. The generator, tokenizer, panel and generated bindings are digest-pinned.
+
+Every query commits only its preceding clean text, including earlier gold answers in that document. A dummy all-mask next block drives the live router. Greedy prediction finishes before teacher forcing reveals any answer tokens. `causal_nll` scores each answer token with only preceding slots visible. `first_nll` scores the first token. `masked_nll` is the internal first-pass masked-block loss for diffusion. Answer NLLs are token weighted. Exact accuracy and first-token scores are query weighted. All measures under `learned` use the live selected pages. Retrieval recall credits the later page for an update, both pages for two-hop and arithmetic, and one page for a span. The optional correct and incorrect forced pairs are secondary controls with recomputed background. They retain a common companion on one-page tasks. Confidence intervals resample whole documents within each language and task for 10,000 paired draws.
+
+The separate `--language` option evaluates the fixed natural 4K and 16K suffix panel. No external suite, independent confirmation set or sealed test data is read by this program.

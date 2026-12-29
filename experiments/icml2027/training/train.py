@@ -2,9 +2,7 @@
 
 import argparse
 import fcntl
-import json
 import os
-import statistics
 import time
 from contextlib import nullcontext
 from dataclasses import asdict
@@ -13,12 +11,14 @@ from pathlib import Path
 
 import torch
 import torch.distributed as dist
+from data import Bundle, bundle_path, bundles, check, read, save, sha
 from torch.nn.parallel import DistributedDataParallel as DDP
 
-from data import Bundle, bundles, bundle_path, check, read, save, sha
-from .config import Recipe, STEPS, ENDS, INVENTORY, LONG_DEV, releases, identity
+from .config import ENDS, INVENTORY, LINKS, LONG_DEV, STARTS, STEPS, Recipe, identity, releases
 from .objective import Batch, combine, inputs, placements
+from .qualification import memory, profile, replay_check, sample
 from .store import Charge, append, mark, prune, publish, reconcile, restore
+from .targets import Targets, load_teacher
 
 
 def gather(item):
@@ -51,8 +51,11 @@ def backward(net, bundle, begin, portion, step, batch, device, recipe, packed, e
     for k, idx in enumerate(groups):
         rows, linked, seeds = inputs(bundle, begin, idx, step, device, recipe)
         options = {"policy": tuple(recipe.policy) if packed else None}
+        if not packed:
+            segment, group = recipe.stream.get(str(batch.width), [4096, 16])
+            options.update(segment=segment, group=group)
         if extra:
-            options.update(extra(rows, idx, seeds))
+            options.update(extra(bundle, [begin + j for j in idx], rows, seeds))
         with net.no_sync() if k + 1 < len(groups) else nullcontext():
             with torch.autocast(
                 device.type,
@@ -64,7 +67,7 @@ def backward(net, bundle, begin, portion, step, batch, device, recipe, packed, e
                 loss, chunk = combine(out, linked, batch, recipe, world)
             loss.backward()
         stat += chunk
-        del out, loss, rows, chunk
+        del out, loss, rows, chunk, options
     dist.all_reduce(stat)
     check(torch.isfinite(stat).all().item(), "nonfinite losses")
     return stat
@@ -85,9 +88,12 @@ def update(net, opt, data, begin, n, b, step, device, recipe, extra=None):
     opt.step()
     if device.type == "cuda":
         torch.cuda.synchronize(device)
-    elapsed = max(gather(time.monotonic() - start))
+    elapsed_t = torch.tensor(time.monotonic() - start, device=device, dtype=torch.float64)
+    dist.all_reduce(elapsed_t, op=dist.ReduceOp.MAX)
+    elapsed = elapsed_t.item()
     return dict(
         **batch.report(stat.tolist(), recipe),
+        **memory(device),
         throughput=n * b / elapsed,
         seconds=elapsed,
         grad=float(norm),
@@ -95,25 +101,6 @@ def update(net, opt, data, begin, n, b, step, device, recipe, extra=None):
         batch=b,
         packed=recipe.policy if packed else None,
         lr=opt.param_groups[0]["lr"],
-    )
-
-
-def memory(device):
-    free, total = torch.cuda.mem_get_info(device)
-    reserved = torch.cuda.max_memory_reserved(device)
-    external = max(0, total - free - torch.cuda.memory_reserved(device))
-    board = reserved + external
-    vals = torch.tensor(
-        [reserved, board, torch.cuda.max_memory_allocated(device), board / total],
-        device=device,
-        dtype=torch.float64,
-    )
-    dist.all_reduce(vals, op=dist.ReduceOp.MAX)
-    check(vals[3].item() < 0.99, "memory headroom exhausted")
-    return dict(
-        zip(
-            ("reserved_gib", "board_gib", "allocated_gib"), (vals[:3] / 2**30).tolist(), strict=True
-        )
     )
 
 
@@ -125,7 +112,13 @@ def evaluate_dev(model, root, recipe, n, retrieve):
     model.eval()
     with torch.inference_mode(), torch.autocast("cuda", dtype=torch.bfloat16, cache_enabled=False):
         part = evaluate(model, root, dist.get_rank(), dist.get_world_size(), n, retrieve)
+        if retrieve and recipe.model == "research":
+            from evaluation.linked import linked_aggregate, linked_evaluate
+
+            linked = linked_evaluate(model, root, dist.get_rank(), dist.get_world_size())
     report = aggregate(gather(part))
+    if retrieve and recipe.model == "research":
+        report["linked"] = linked_aggregate(gather(linked))
     model.train()
     check(not retrieve or len(report["trials"]) == 40, "retrieval inventory")
     return report
@@ -151,35 +144,20 @@ def score(model, root, out, recipe, step, stage, n, last):
     return report, consensus(bool(allowed))
 
 
-def profile(out):
-    rows = [json.loads(l) for l in (out / "training.jsonl").read_text().splitlines()][20:120]
-    check(len(rows) == 100, "missing timed updates")
-    result = dict(
-        warmup=20,
-        measured=100,
-        first=21,
-        last=120,
-        median_throughput=statistics.median(r["throughput"] for r in rows),
-        median_seconds=statistics.median(r["seconds"] for r in rows),
-        peak_board_gib=max(r["board_gib"] for r in rows),
-        peak_reserved_gib=max(r["reserved_gib"] for r in rows),
-    )
-    save(out / "profile.json", result)
-
-
-def run(recipe, root, out, device, charge):
+def run(recipe, root, out, device, charge, teacher_path=None):
     rank, world = dist.get_rank(), dist.get_world_size()
-    check(recipe.model == "legacy_b", "research integration requires its own release")
     verified = releases(root)
     torch.manual_seed(recipe.seed)
     with torch.device(device):
         model = recipe.build()
     if recipe.model == "legacy_b":
         check(model.owners() == dict(H=99511040, L=100124800), "parameter count")
-    opt = optimizer(model, True)
+    teacher = load_teacher(teacher_path, recipe, model, device)
+    extra = Targets(model.cfg, teacher, root) if recipe.model == "research" else None
+    opt = optimizer(model, device.type == "cuda")
     net = DDP(
         model,
-        device_ids=[rank],
+        device_ids=[rank] if device.type == "cuda" else None,
         bucket_cap_mb=64,
         gradient_as_bucket_view=True,
         broadcast_buffers=False,
@@ -194,6 +172,7 @@ def run(recipe, root, out, device, charge):
             inventory=INVENTORY,
             screen=verified["screen"],
             long_dev=LONG_DEV,
+            annotations=LINKS if extra and extra.labels else None,
         )
     )
     latest = out / "latest.json"
@@ -206,6 +185,7 @@ def run(recipe, root, out, device, charge):
         cost_steps={},
         best={},
         data={},
+        replays={},
     )
     cursor = consensus(read(latest) if latest.exists() else None)
     if cursor:
@@ -217,12 +197,19 @@ def run(recipe, root, out, device, charge):
         check(recipe.steps >= step, "cannot rewind")
     if not rank:
         reconcile(out, state["step"])
-        if state["step"] >= 120 and not (out / "profile.json").exists():
-            profile(out)
+        for i, first in enumerate(STARTS):
+            if state["step"] >= first + 119:
+                profile(out, i)
         check(charge.previous + 1e-6 >= state["hours"], "missing wall accounting")
         save(
             out / "run.json",
-            dict(**base, requested=recipe.steps, params=sum(p.numel() for p in model.parameters())),
+            dict(
+                **base,
+                requested=recipe.steps,
+                params=sum(p.numel() for p in model.parameters()),
+                trainable=sum(p.numel() for p in model.parameters() if p.requires_grad),
+                teacher_params=sum(p.numel() for p in teacher.parameters()) if teacher else 0,
+            ),
         )
         mark(out, "running")
     dist.barrier()
@@ -247,13 +234,36 @@ def run(recipe, root, out, device, charge):
         for step in range(max(start, state["step"] + 1), min(start + count, recipe.steps + 1)):
             stage = STEPS[step - 1][0]
             tokens = state["tokens"] + n * b
-            for group in opt.param_groups:
-                group["lr"] = recipe.lr(step, tokens)
-            metrics = update(net, opt, data, (step - start) * b, n, b, step, device, recipe)
+
+            def advance():
+                for group in opt.param_groups:
+                    group["lr"] = recipe.lr(step, tokens)
+                return update(net, opt, data, (step - start) * b, n, b, step, device, recipe, extra)
+
+            metrics = advance()
+            first = STARTS[stage]
+            if step == first + 1:
+                # Restore the previous committed state, then execute this exact update again.
+                before = sample(net, opt)
+                cursor = consensus(read(latest))
+                check(cursor["step"] == first, "missing replay reference")
+                restore(out / cursor["file"], model, opt, {**base, "step": first}, cursor["sha256"])
+                replay = advance()
+                stats = replay_check(metrics, replay, before, sample(net, opt))
+                state["replays"][str(stage)] = dict(step=step, checks=gather(stats))
+                metrics = replay
+                if not rank:
+                    save(out / f"replay-{n}.json", state["replays"][str(stage)])
+                    charge.record(step, "replayed")
             state.update(step=step, tokens=tokens)
             last = step == recipe.steps
-            pause = any(gather(stopping()))
-            hours = gather(charge.hours() if not rank else None)[0]
+            control = torch.tensor(
+                [float(stopping()), charge.hours() if not rank else 0.0],
+                dtype=torch.float64,
+                device=device,
+            )
+            dist.all_reduce(control, op=dist.ReduceOp.MAX)
+            pause, hours = control.tolist()
             cost_crossings = [
                 h for h in recipe.pin_hours if hours >= h and str(h) not in state["cost_steps"]
             ]
@@ -261,7 +271,7 @@ def run(recipe, root, out, device, charge):
                 state["cost_steps"].update({str(h): step for h in cost_crossings})
                 state["pins"].append(step)
             due = (
-                step in (1, 2)
+                step in (first, first + 1)
                 or step % 128 == 0
                 or step in ENDS
                 or step in state["pins"]
@@ -269,21 +279,31 @@ def run(recipe, root, out, device, charge):
                 or last
             )
             report = None
-            if step > 2 and (step % 128 == 0 or step in ENDS or last):
-                report, allowed = score(model, root, out, recipe, step, stage, n, last)
-                metrics["dev"] = report["denoise"]
+            if step > 2 and (step % 128 == 0 or step in ENDS or step in state["pins"] or last):
+                report, allowed = score(
+                    model, root, out, recipe, step, stage, n, last or step in state["pins"]
+                )
+                metrics["dev_metric"] = "causal" if recipe.model == "research" else "denoise"
+                metrics["dev"] = report[metrics["dev_metric"]]
+                if device.type == "cuda":
+                    metrics["board_with_dev_gib"] = memory(device)["board_gib"]
                 if not allowed:
                     state["blocked"] = step
                 if metrics["dev"] < state["best"].get(str(stage), [float("inf")])[0]:
                     state["best"][str(stage)] = [metrics["dev"], step]
-            metrics.update(memory(device))
             if not rank:
                 state["hours"] = charge.hours()
                 charge.record(step, "update")
                 row = dict(step=step, tokens=tokens, stage=stage, hours=state["hours"], **metrics)
                 append(out / "training.jsonl", row)
-                if step == 120:
-                    profile(out)
+                if step == first + 119:
+                    profile(out, stage)
+                if step in ENDS:
+                    check(
+                        str(stage) in state["replays"]
+                        and (out / f"profile-{STEPS[first-1][1]}.json").is_file(),
+                        "stage not qualified",
+                    )
                 if due:
                     if report:
                         report["hours"] = state["hours"]
@@ -295,7 +315,7 @@ def run(recipe, root, out, device, charge):
                     print(row, flush=True)
             if due:
                 dist.barrier()
-                if step in (1, 2):
+                if step in (first, first + 1):
                     cursor = read(latest)
                     state = restore(
                         out / cursor["file"], model, opt, {**base, "step": step}, cursor["sha256"]
@@ -319,6 +339,7 @@ def main():
     args.add_argument("--config", type=Path, required=True)
     args.add_argument("--data", type=Path, required=True)
     args.add_argument("--out", type=Path, required=True)
+    args.add_argument("--teacher", type=Path)
     a = args.parse_args()
     os.umask(0o077)
     recipe = Recipe(**read(a.config))
@@ -342,7 +363,9 @@ def main():
         mark(a.out, "starting")
     dist.init_process_group("nccl", timeout=timedelta(minutes=60))
     try:
-        status = run(recipe, a.data.resolve(), a.out.resolve(), torch.device("cuda", rank), charge)
+        status = run(
+            recipe, a.data.resolve(), a.out.resolve(), torch.device("cuda", rank), charge, a.teacher
+        )
         dist.barrier()
         if rank == 0:
             charge.record(read(a.out / "latest.json")["step"], "exit")
