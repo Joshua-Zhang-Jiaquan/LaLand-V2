@@ -399,3 +399,7 @@ The [equality-pattern analysis](../../experiments/icml2027/placement_bound/READM
 ## 2026-12-29 22:13 UTC
 
 The [combined training rehearsal](../../experiments/icml2027/stream_combo/README.md) matched both original distributed CPU trajectories across six configurations. Each complete run covered 24 uninterrupted updates, 12 reloads and ten switches from native state. The per-row gradients, model and optimizer fingerprints agreed in both complete invocations. An intervening partial repeat stopped during host memory pressure and produced no result. Eleven tests passed. The next question concerns end-to-end GPU cost and equivalence on the actual shapes.
+
+## 2026-12-29 22:26 UTC
+
+The [working paper](../../paper/icml2027/main.pdf) now includes the paired placement failure, the proof for fixed address weights and the broader limit under ID relabeling. Two clean builds returned identical PDFs. The 19-page draft passed 92 checks, with 18 tables, 81 measured rows and 16 citations reconciled. The placement analysis uses training data only. No new language-model or long-context result follows from the edit.

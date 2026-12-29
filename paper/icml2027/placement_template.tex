@@ -1,0 +1,66 @@
+\section{Does the copy reader follow a displaced answer?}
+\label{app:placement}
+On @QUESTIONS@ training questions the lookup rule in
+Appendix~\ref{app:address} accepted @ORIGINAL@ correct and @ERRORS@ incorrect
+proposals. All came from just @KEYS@ feature patterns. This exploratory
+replay used the same training questions and the frozen copy reader
+alone, without the language model.
+
+\paragraph{Intervention after retrieval.}
+On each retrieved page we took the longest suffix containing no ID from
+the query or the other page. We rotated both suffixes right by zero, one,
+two or three positions, preserving all cross-page ID matches, the choice
+of one or two retained pages and the FP32 address weights before pooling.
+After prediction we required the first answer ID to occur exactly once
+across the retrieved pages and the full answer to move one place within
+a retained suffix without wrapping. All @ELIGIBLE@ eligible questions from
+@ROWS@ packed rows also allowed a shift of three. None involved arithmetic.
+
+\paragraph{Paired results.}
+Before filtering, the reader recovered every eligible answer at its original
+location and none after any shift. The rule accepted @ACCEPTED@ proposals
+per view. Moving one position kept the accepted set unchanged but turned
+every acceptance into an error. Across all eligible questions, @LOSSES@
+losses and @WINS@ gains reduced the share with a correct accepted answer
+by @DROP@ percentage points. The rule abstained on the other @NEITHER@
+questions in both views. These counts are descriptive because questions
+share rows and each question contributes multiple views.
+
+\paragraph{Why placement matters.}
+The unique first answer ID can win only if its address weight strictly
+exceeds every other individual weight. Pooling nonnegative weights for
+repeated IDs can only increase competing masses, and the reader abstains
+on ties. Only one location can meet this condition with fixed weights.
+The unfiltered reader attained its limit of one correct view per question.
+
+More generally, let \(x\) contain the query and available page IDs. Suppose
+a deterministic reader obeys \(R(\pi x,a)=\pi R(x,a)\) for every vocabulary
+permutation \(\pi\), with auxiliary information \(a\) fixed and abstentions
+preserved. Two views with the same pattern of equal IDs are related by
+such a permutation. Match the IDs position by position and extend the
+bijection to unused IDs. Because the unique first answer ID moved, the
+permutation must change it. The reader can therefore be correct at most
+once per pattern (Table~\ref{tab:placement}).
+
+\begin{table}[!ht]
+\centering
+\caption{Upper bounds on recovery of the original answer, including
+abstentions in the denominator. For \(k\) views, \(n_d\) counts questions
+with \(d\) distinct equality patterns. At most \(\sum_d d\,n_d\) views
+can succeed across all questions. Two views cover shifts zero and one.
+Four also include shifts two and three.}
+\label{tab:placement}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Pages available & \(k\) & \(n_1\) & \(n_2\) & \(n_3\) & \(n_4\) & At most & Rate\\
+\midrule
+@BOUNDS@
+\bottomrule
+\end{tabular}
+\end{table}
+
+Token embeddings or prefix statistics indexed by ID may break this
+symmetry. Rotations can change a record's meaning. The counts measure
+recovery of the original token sequence under these edits and cannot
+establish language model accuracy on unedited records.
