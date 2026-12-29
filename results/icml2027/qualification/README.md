@@ -26,3 +26,5 @@ The [eight-H100 synthetic run](MEMORY.md) passed 25 of 33 checks through 65,536 
 ## Checkpoint retention
 
 The [21-screen scenario](../../../experiments/icml2027/retention_review/README.md) projects 976–977 GiB in additional fixed checkpoint tensors for a full four-finalist plan. Its [reproducible model inventory](retention-21.json) includes all 32 small and large model sizes. Additional protected saves and publication overhead need further space.
+
+The [23-screen update](../../../experiments/icml2027/retention_review/README.md#space-remaining-after-23-verified-screens) projects enough tensor space through 200M confirmation at the December 29 measurement. For four finalists, completing the transfer pair would require about 155–380 GiB beyond that free space under the four modeled cases. The forecast excludes serialization and incidental writes.

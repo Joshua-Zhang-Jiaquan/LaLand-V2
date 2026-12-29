@@ -49,3 +49,20 @@ for k in json.load(open("results/icml2027/qualification/optimizer-17.json"))["ch
     print("results/icml2027/screens/"+k+".json")')
 python -m retention_review.moments --private "$PRIVATE" "${arms[@]/#/$PWD/}" | sha256sum
 ```
+
+## Space remaining after 23 verified screens
+
+The research volume had **808.75 GiB free** on December 29 at 17:05 UTC. The [balance](../../../results/icml2027/qualification/balance-23.json) reconciles the earlier model inventory with the 17 architecture checkpoints in the rehearsal and six objective runs. It does not need model weights. Because the on-disk S33 endpoint was awaiting scheduler reconciliation, the first view reserves enough space for a repeat. The second view credits the four local snapshots already on disk for storage planning only. The verified count stays at 23 in both views.
+
+| Four finalists | Pending screen tensors | Maximum through 200M confirmation | Space left at that point | Maximum with transfer | Shortfall |
+|---|---:|---:|---:|---:|---:|
+| Fixed, reserve S33 | 66.98 GiB | 469.74 GiB | 339.01 GiB | 968.13 GiB | 159.38 GiB |
+| Fixed, credit S33 | 62.50 GiB | 465.26 GiB | 343.49 GiB | 963.65 GiB | 154.90 GiB |
+| Illustrative, reserve S33 | 133.96 GiB | 599.37 GiB | 209.38 GiB | 1,188.38 GiB | 379.63 GiB |
+| Illustrative, credit S33 | 125.00 GiB | 590.41 GiB | 218.34 GiB | 1,179.42 GiB | 370.67 GiB |
+
+Each maximum ranges over the original eligible topology classes under the stated count of saves. Real usage may be higher. Even a two-finalist fixed scenario with credit for S33 needs an additional 101.22 GiB for the largest paired payload. Before transfer, remeasure the volume and secure space for both trajectories, simultaneous publications and recovery. The calculation neither authorizes a repeat nor removes any pins.
+
+```bash
+python -m retention_review.balance | cmp - results/icml2027/qualification/balance-23.json
+```
