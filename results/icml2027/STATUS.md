@@ -125,3 +125,9 @@ The [65K continuation worker](../../experiments/icml2027/long_training/README.md
 An [independent address audit](../../experiments/icml2027/chain_transfer/README.md) reproduced 12,505/16,384 whole answers on an additional training packet, compared with 8,293 from the first page and 6,484 from the pair. The fitted selector helped resolve distracting companions. Arithmetic stayed at zero. This measures ID addressing on constructed streams. Effects on language loss and generated answers require separate paired development evaluation.
 
 The [vocabulary projection prototype](../../experiments/icml2027/vocab_probe/README.md) retained nearly twice as many score chunks on CPU within the modeled payload. The projected displacement of sampled matrix work is only 1.52% for S17 and 1.17% for S21. End-to-end speed and peak H100 memory remain unmeasured for this change. Existing trainer releases are unchanged.
+
+## 2026-12-29 10:02 UTC
+
+The [frozen content intervention](screens/CONTENT.md) completed on eight H100s across S08, S14 and S17. S17 recovered 36/40 original single-key answers versus 4/40, then 0/40 after moving the query one token earlier. Linked updates dropped from 113 to 29 of 128. Its learned copy reader remains the control. The independent CPU [companion ablations](../../experiments/icml2027/pair_pointer/README.md) expose a separate tradeoff between shared text and near-duplicate keys.
+
+S22 finished its 100 measured updates at 411,112 positions/s with 98.27% sampled activity and 90.53% board memory use. S23 was submitted when the intervention released eight cards. The [131K development review](../../experiments/icml2027/long_dev131/README.md) and [ordered training continuation](../../experiments/icml2027/staged_training/README.md) passed an integrated suite of 65 synthetic CPU checks with the 65K worker. No model qualified for longer training through these code tests.

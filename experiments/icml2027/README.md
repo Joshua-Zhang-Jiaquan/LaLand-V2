@@ -9,14 +9,14 @@ Use Python 3.12 with PyTorch 2.8, NumPy 1.26 and pytest. Run the CPU suite with 
 | Question | Reproduction entry point |
 |---|---|
 | Do token, router and teacher losses have the intended scale? | [Objective screens](../../results/icml2027/objective/README.md), [target preflight](ops/LATENT.md) |
-| Does the fixed read contain the evidence and can the decoder use it? | [H100 intervention results](../../results/icml2027/screens/CONDITIONAL.md), [second-page search](bridge_probe/CONDITIONAL.md) |
-| When does an extra page harm copying? | [Synthetic alignment](chain_pointer/README.md), [frozen training-packet evaluation](chain_transfer/README.md) |
+| Does the fixed read contain the evidence and can the decoder use it? | [H100 intervention results](../../results/icml2027/screens/CONDITIONAL.md), [second-page search](bridge_probe/CONDITIONAL.md), [reader replacement](../../results/icml2027/screens/CONTENT.md) |
+| When does an extra page harm copying? | [Synthetic alignment](chain_pointer/README.md), [companion ablations](pair_pointer/README.md), [frozen training-packet evaluation](chain_transfer/README.md) |
 | How much projection work could logit retention avoid? | [CPU parity and projected cost](vocab_probe/README.md) |
 | Do exclusion, state updates and chunking agree with an independent reference? | [Numerical review](mechanism_audit/README.md), [65,536-position operator qualification](long_probe/README.md) |
 | How do tied updates, hierarchy, and the token decoder affect prediction? | [Matched runs](../../results/icml2027/screens/README.md), [trajectory checks](analysis_dev/README.md) |
 | Could prefill randomness change a persistent latent carry? | [S24 paired sensitivity protocol](seed_dev/README.md) |
 | How are costs and checkpoint identities matched? | [Finalist rules](finalist_dev/README.md), [separate serving measurements](finalist_worker/README.md) |
-| Can a passing 16K parent start longer training? | [Gated continuation and 120-update review](long_training/README.md) |
+| Can a passing 16K parent start longer training? | [Gated continuation and 120-update review](long_training/README.md), [131K preflight](long_dev131/README.md), [later stages](staged_training/README.md) |
 | Which panels remain sealed? | [Confirmation](confirmation/README.md), [benchmarks](benchmark_review/README.md) |
 
 The original screen code runs from release `a721636`. Only S23 and S24 use the separately verified placement release `ebdcad0`. Preserve those exact releases for continuation. The screen measurements do not establish a benefit beyond 16K. A controlled longer-distance claim requires the separate gates in the research plan.
