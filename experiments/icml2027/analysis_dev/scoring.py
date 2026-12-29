@@ -33,8 +33,7 @@ def reproduce(folder):
         )
         # The frozen 52c103e scorer predates the exact and first-token contrasts.
         fresh["paired"] = {
-            k: v for k, v in fresh["paired"].items()
-            if k.endswith(("_causal_nll", "_masked_nll"))
+            k: v for k, v in fresh["paired"].items() if k.endswith(("_causal_nll", "_masked_nll"))
         }
     records = fresh.pop("records")
     check(fresh == a["linked"] and records == rows["linked"], "linked score")
@@ -81,7 +80,7 @@ def effects(a, b):
     )
 
 
-def collect(private, name):
+def collect(private, name, *, linked_baseline=False):
     p, spec, receipt = attempt(private, name)
     check(spec["kind"] == "score", "job type")
     overall = read(p / "complete.json")
@@ -135,7 +134,20 @@ def collect(private, name):
                 comparisons.append(
                     dict(x=i, y=j, x_minus_y=effects(a["language"], rows[j]["language"]))
                 )
+    adjunct = {}
+    if linked_baseline:
+        from .linked_delta import linked_effects
+
+        check(results[0]["checkpoint"]["arm"] == "obj-a0r0-s42", "wrong linked reference")
+        adjunct["linked_vs_reference"] = {
+            results[i]["checkpoint"]["arm"]: linked_effects(rows[i]["linked"], rows[0]["linked"])
+            for i in range(1, len(results))
+        }
+        adjunct["linked_bootstrap"] = dict(
+            draws=10000, seed=42, unit="document", strata=["domain", "task"]
+        )
     return dict(
+        **adjunct,
         receipt=receipt,
         measurements=results,
         context_short_minus_long=context,
@@ -149,5 +161,6 @@ if __name__ == "__main__":
     cli.add_argument("--private", type=Path, required=True)
     cli.add_argument("--name", required=True)
     cli.add_argument("--out", type=Path, required=True)
+    cli.add_argument("--linked-baseline", action="store_true")
     args = cli.parse_args()
-    save(args.out, collect(args.private, args.name))
+    save(args.out, collect(args.private, args.name, linked_baseline=args.linked_baseline))

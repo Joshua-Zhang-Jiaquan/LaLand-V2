@@ -85,3 +85,36 @@ The new [copy path](../../../experiments/icml2027/architecture/copy_read.py) mix
 | [Pointer and two tied state updates](tiny-copy-loop.json) | 54,337 | 128 | 128 | 10 | 126 | 39 | 10 |
 
 All counts are out of 128. Both models achieve high accuracy on the familiar layout. The shifted drop persists even when retrieval remains accurate. The task repeats a single symbol four times, and the models differ in parameter count. We have no evidence here of robust copying on four distinct tokens, a causal advantage for iteration, or an improvement on Nex.
+
+## End of the original 16K curriculum
+
+B finished step 8,834 after 4,631,290,880 positions. The [training history and gate](endpoint-8834.json) reproduce the stored hold. The last 100 regular updates ran at a median 417,666 positions/s on eight H100s. A single shorter adjustment used 15,936 positions per row. Mean GPU activity and board use over the final 30 minutes were 96.75% and 92.63% (73.78 GiB per card). These are device samples. They cannot establish arithmetic utilization.
+
+| Language | Region hits out of 20 | Required page | Exact | Exact after evidence removal | Short masked CE change since step 128 |
+|---|---:|---:|---:|---:|---:|
+| English | 0 | 0 | 0 | 0 | −12.59% |
+| Chinese | 1 | 0 | 0 | 0 | −13.76% |
+
+The gate requires 14 region hits and two net exact answers in each language. Both failed. Short CE improved in the other two domains too (math −15.68%, QA −20.83%). The original pilot remains held at 16K.
+
+### Causal scoring
+
+The [paired endpoint replay](score-pilot-16k.json) uses the same 256 suffixes as [earlier B](score-pilot.json). Lower NLL is better. A positive short minus long difference favors more context. Intervals use 10,000 draws of documents within domains, at one training seed.
+
+| Metric in nats | B at 4,736 | B at 8,834 | Change [95% interval] |
+|---|---:|---:|---:|
+| Text at 4K | 5.1979 | 4.5221 | −0.6758 [−0.7076, −0.6452] |
+| Text at 16K | 5.2223 | 4.5562 | −0.6662 [−0.6970, −0.6364] |
+| Short minus long | −0.0244 | −0.0340 | −0.0096 [−0.0188, −0.0002] |
+| Linked answer tokens | 6.9102 | 6.8262 | −0.0839 [−0.1609, −0.0082] |
+| Linked first tokens | 8.3111 | 8.5879 | +0.2768 [+0.1433, +0.4152] |
+
+Text prediction improved at both lengths. At the final checkpoint the 16K prefix made prediction worse in every domain. Full-context perplexity was 95.22 versus 92.03 at 4K. These scores are causal. The 6.4689 masked CE measures a different task.
+
+The linked panel has 32 documents across two languages and four tasks. Resampling keeps each document's 16 questions together. No required pages were found out of 768, and neither live nor forced evidence yielded a complete answer in 512 questions. Answer NLL averages the 1,999 answer tokens with preceding gold tokens exposed. First-token NLL scores the start of each answer. Later answer tokens accounted for the improvement.
+
+### Causal and masked interventions answer different questions
+
+The [masked H100 replay](diag-b8834.json) uses two bindings of each of 40 single-key documents. It selected one correct page in 80 trials. The correct page reduced four-position masked NLL by 0.2603 relative to a wrong page [0.1531, 0.3870]. The [paired increase since update 4,736](paired-endpoint.json) was 0.1430 [0.0470, 0.2519]. No complete answer was recovered. A separate [CPU BF16 check](attention-b8834.json) on the first binding only found a reduction of 0.3104 [0.1714, 0.4720]. These results show sensitivity to the supplied page. They do not establish accurate copying or a long-context advantage.
+
+The [synthetic comparison](../../../experiments/icml2027/architecture/tests/CONTENT.md) changes the page order and location of the value. A reader trained to match content solved both alterations on toy inputs. Moving the query itself earlier erased the gain. Keep the frozen-reader counterfactual separate from selection and from the primary learned pointer.

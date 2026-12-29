@@ -117,6 +117,18 @@ def render(root, serial=None):
                 f"| {live['causal_nll']:.4f} | {forced['causal_nll']:.4f} "
                 f"| {linked['complete_hits']} | {live['exact']*512:.0f} | {forced['exact']*512:.0f} |"
             )
+        if "linked_vs_reference" in scores:
+            delta = scores["linked_vs_reference"]["obj-a1r1-w5-s42"]["learned_causal_nll"]
+            low, high = delta["ci95"]
+            lines += [
+                "",
+                f"The selected 5% recipe changes live answer NLL by {delta['estimate']:+.4f} nats per token "
+                f"relative to a0r0 (paired 95% interval [{low:+.4f}, {high:+.4f}]). "
+                "For these intervals we resample four documents within each language and task, "
+                "keeping the 16 questions per document together. The 40 single-key probes in the first table "
+                "use different prompts and score just the first token for this contrast. "
+                "The lower loss on the larger panel did not produce a single exact answer, even with forced evidence.",
+            ]
         lines += ["", "See the [serial replay and all paired contrasts](score-objectives.json)."]
     lines += [
         "",

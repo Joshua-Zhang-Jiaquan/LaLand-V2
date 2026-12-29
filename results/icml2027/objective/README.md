@@ -33,6 +33,23 @@ Region, page and net counts use 40 cases. Net exact subtracts exact recovery wit
 
 Main effects average over the other toggle. Interaction equals a1r1 − a1r0 − a0r1 + a0r0. A negative change favors treatment. The [paired intervals](objectives.json) use 10,000 document draws stratified by domain. They describe variation within this development panel at a single training seed.
 
+## Independent causal scores
+
+The same 256-token suffix is scored one token at a time after each prefix. The separate linked panel contains 512 questions across 32 other documents. Its 1,999 answer tokens are weighted by token count. The forced run gives the reader the required pages.
+
+| Recipe | 4K text | 16K text | Linked live | Linked forced | Complete page hits | Live exact | Forced exact |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| a0r0 | 7.4680 | 7.4653 | 7.2803 | 7.2936 | 1 | 0 | 0 |
+| a0r1 | 7.4661 | 7.4665 | 7.2892 | 7.2746 | 0 | 0 | 0 |
+| a1r0 | 7.6099 | 7.6126 | 7.2369 | 7.2167 | 0 | 0 | 0 |
+| a1r1 | 7.4718 | 7.4823 | 6.9382 | 6.9440 | 0 | 0 | 0 |
+| a1r1-w5 | 7.4521 | 7.4595 | 6.8762 | 6.8785 | 0 | 0 | 0 |
+| a1r1-w10 | 7.5734 | 7.5820 | 6.9176 | 6.9263 | 0 | 0 | 0 |
+
+The selected 5% recipe changes live answer NLL by -0.4040 nats per token relative to a0r0 (paired 95% interval [-0.4735, -0.3242]). For these intervals we resample four documents within each language and task, keeping the 16 questions per document together. The 40 single-key probes in the first table use different prompts and score just the first token for this contrast. The lower loss on the larger panel did not produce a single exact answer, even with forced evidence.
+
+See the [serial replay and all paired contrasts](score-objectives.json).
+
 ## H100 measurements
 
 | Recipe | Positions/s | GPU busy | GiB/card | Board use | Whole-job busy | H100-hours |

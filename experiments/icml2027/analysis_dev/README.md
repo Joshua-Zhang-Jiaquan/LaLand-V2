@@ -42,3 +42,16 @@ OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m analysis_dev.copy_probe --out "$RE
 ```
 
 After 400 updates, disable the copy path at the same checkpoint. Also rotate each non-query source page by one to four tokens, using a fixed generator independent of training. This moves the key and value together within the page. The input query and the gold response are unchanged. The test is deliberately out of distribution.
+
+## Pilot boundary and linked-answer contrasts
+
+Run on verified closed development attempts with the original pilot tree mounted read-only. The boundary script checks the hold marker, reference checkpoint, document pairing, exact position count and final telemetry coverage. Use a new report path on each replay. The other prerequisite for the causal command is the earlier score-pilot attempt.
+
+```bash
+python -m analysis_dev.endpoint --private "$PRIVATE" --pilot "$PILOT" --out "$REPORTS/endpoint-8834.json"
+python -m analysis_dev.endpoint --private "$PRIVATE" --pilot "$PILOT" --out "$REPORTS/score-pilot-16k.json" --causal
+python -m analysis_dev.paired --private "$PRIVATE" --pilot "$PILOT" --out "$REPORTS/paired-endpoint.json" --endpoint
+python -m analysis_dev.scoring --private "$PRIVATE" --name score-objectives --linked-baseline --out "$REPORTS/score-objectives.json"
+```
+
+Use the attention command above on the pinned B step 8,834 checkpoint. Only publish aggregate outputs. The linked bootstrap draws documents within language and task and recomputes the token, page and query denominators for each draw. A degenerate interval when all answers failed says only that the observed sample had no between-condition differences.
