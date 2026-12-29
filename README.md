@@ -1,6 +1,6 @@
 # LaLand-V2
 
-[**Latest verified screens**](results/icml2027/LATEST.md) · [ICML 2027 protocol](PLAN.md) · [Research log](results/icml2027/STATUS.md) · [Team responsibilities](AGENTS.md)
+[Long-term goal and evidence gates](LONG_GOAL.md) · [**Latest verified screens**](results/icml2027/LATEST.md) · [ICML 2027 protocol](PLAN.md) · [Research log](results/icml2027/STATUS.md) · [Team responsibilities](AGENTS.md)
 
 [**H/L 200M masked-block training**](experiments/hl-block200/README.md) · [16K attention screen and gated 10B curriculum](results/hl-block200/README.md)
 

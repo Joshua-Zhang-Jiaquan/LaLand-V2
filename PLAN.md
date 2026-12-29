@@ -1,6 +1,6 @@
 # Read once, refine repeatedly
 
-**ICML 2027 research protocol** · [Progress](results/icml2027/STATUS.md) · [Prior pilot](results/hl-block200/README.md) · [Team](AGENTS.md)
+**ICML 2027 research protocol** · [Long-term goal and evidence gates](LONG_GOAL.md) · [Progress](results/icml2027/STATUS.md) · [Prior pilot](results/hl-block200/README.md) · [Team](AGENTS.md)
 
 Can repeated hidden-state computation over one reusable exact retrieval improve language prediction and distant recall at a matched cost? The proposed model must keep an iterative state mechanism. H/L separation and token diffusion are independent hypotheses. A single-pass result can falsify the paper claim.
 
