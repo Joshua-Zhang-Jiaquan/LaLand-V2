@@ -321,3 +321,7 @@ A third CPU replay of the [ordinary-text support diagnostic](screens/CALIBRATION
 ## 2026-12-29 18:36 UTC
 
 The [draft appendix](../../paper/icml2027/main.pdf#page=13) now reports how strongly the training-only result depends on recurring feature patterns. The paired study supplied no correct arithmetic proposals. Nine copy checks and 37 other manuscript checks passed. The renderer now includes seven source records for this section and verifies 57 additional unique records across the paper, alongside 11 pilot aggregates and a synthetic order check. The PDF still has eight pages through the references and six appendix pages. It remains an anonymous working draft. No submission was made.
+
+## 2026-12-29 18:54 UTC
+
+Eleven focused CPU tests and two independent distributed runs passed for [direct vocabulary gradients](../../experiments/icml2027/projection_grad/README.md). The 1,052 candidate gradients in each run covered five architectures under accumulation, rematerialization and two-rank synchronization. The full-width CPU allocation probes reproduced the exact 248,070-row temporary savings in both execution orders. No H100 qualification or training change follows from these numbers.

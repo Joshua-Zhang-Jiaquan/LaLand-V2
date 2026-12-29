@@ -1,0 +1,31 @@
+{
+  "active": 248070,
+  "agrees_with_prefix_hypothesis": true,
+  "candidate": {
+    "gradient_sha256": "064ae56b22106d02089c5a799ad6e04ae8d904ca2aa871bf204fe16255b51f94",
+    "positive_self_cpu_bytes": {
+      "aten::empty": 254279680
+    },
+    "positive_total_bytes": 254279680,
+    "returned_bytes": 254279680
+  },
+  "device": "cpu",
+  "difference_bytes": 254023680,
+  "expected_prefix_bytes": 254023680,
+  "hardware_qualified": false,
+  "metric": "sum of positive profiler self CPU allocation events during one backward",
+  "reference": {
+    "gradient_sha256": "064ae56b22106d02089c5a799ad6e04ae8d904ca2aa871bf204fe16255b51f94",
+    "positive_self_cpu_bytes": {
+      "aten::empty": 254279680,
+      "aten::empty_strided": 254023680
+    },
+    "positive_total_bytes": 508303360,
+    "returned_bytes": 254279680
+  },
+  "shape": [
+    248320,
+    256
+  ],
+  "torch": "2.8.0a0+5228986c39.nv25.06"
+}

@@ -42,3 +42,7 @@ The [native training rehearsal](../../../experiments/icml2027/stream_update/READ
 ## How much speed is needed before the larger pair?
 
 The [calendar review](../../../experiments/icml2027/calendar_review/README.md) adds serial calibration, checks physical replay cost and separates one-node from multi-node schedules. At the historical matrix estimate the 1B pair projects to 2,685 H100-hours and 169 hours with two free nodes. Long rows alone exceed the allocation. Under flat throughput and a 20% production reserve, both identical arms would need at least 24,565 streamed positions/s per eight-card node at the assumed packed rate. A 10% decline per doubling raises that floor to 34,583. Actual measurements, charges, stage checks and a robust matched exposure remain necessary. The [scenarios](calendar.json) are estimates only.
+
+## Converting and padding vocabulary gradients
+
+The [direct FP32 gradient probe](../../../experiments/icml2027/projection_grad/README.md) kept the same row cast reuse on both sides. In two independent two-rank CPU runs it reproduced the reference gradients, model and optimizer through two updates per variant. At full vocabulary dimensions, the CPU profiler measured 242.26 MiB and 484.51 MiB less allocated memory inside one vocabulary-view derivative at widths 256 and 512 respectively. The CPU allocation totals cannot establish a peak-memory reduction or higher H100 throughput.
