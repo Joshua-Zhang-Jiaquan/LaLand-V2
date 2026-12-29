@@ -1,0 +1,1160 @@
+{
+  "device": "cpu",
+  "experiment": "check",
+  "rows": [
+    {
+      "case": {
+        "batch": 2,
+        "checkpoint": false,
+        "dim": 32,
+        "heads": 2,
+        "name": "batched",
+        "pattern": "random",
+        "prior": 0,
+        "segment": 4096,
+        "width": 4096
+      },
+      "results": {
+        "compact": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.033203125,
+          "max_reference_grad_rel_l2": 0.00221854373324985,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "grouped": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.033203125,
+          "max_reference_grad_rel_l2": 0.00221854373324985,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "original": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.033203125,
+          "max_reference_grad_rel_l2": 0.00221854373324985,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "padded": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.033203125,
+          "max_reference_grad_rel_l2": 0.00221854373324985,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "select": {
+          "max_gradient_abs": 0.0625,
+          "max_gradient_rel_l2": 0.0021304755937308073,
+          "max_reference_grad_abs": 0.015625,
+          "max_reference_grad_rel_l2": 0.0014598750766988563,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 57944,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "selective": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.033203125,
+          "max_reference_grad_rel_l2": 0.00221854373324985,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "static": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.033203125,
+          "max_reference_grad_rel_l2": 0.00221854373324985,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        }
+      },
+      "seed": 130127
+    },
+    {
+      "case": {
+        "batch": 2,
+        "checkpoint": false,
+        "dim": 8,
+        "heads": 2,
+        "name": "no-pages",
+        "pattern": "empty",
+        "prior": 0,
+        "segment": 4096,
+        "width": 16384
+      },
+      "results": {
+        "compact": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.0,
+          "max_reference_grad_rel_l2": 0.0,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "grouped": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.0,
+          "max_reference_grad_rel_l2": 0.0,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "original": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.0,
+          "max_reference_grad_rel_l2": 0.0,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 4194304
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "padded": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.0,
+          "max_reference_grad_rel_l2": 0.0,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "select": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.0,
+          "max_reference_grad_rel_l2": 0.0,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "selective": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.0,
+          "max_reference_grad_rel_l2": 0.0,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 4194304
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "static": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.0,
+          "max_reference_grad_rel_l2": 0.0,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        }
+      },
+      "seed": 130384
+    },
+    {
+      "case": {
+        "batch": 2,
+        "checkpoint": false,
+        "dim": 8,
+        "heads": 2,
+        "name": "repeated",
+        "pattern": "repeat",
+        "prior": 0,
+        "segment": 4096,
+        "width": 16384
+      },
+      "results": {
+        "compact": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 2.314790725708008,
+          "max_reference_grad_rel_l2": 0.03466059872530385,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "grouped": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 2.314790725708008,
+          "max_reference_grad_rel_l2": 0.03466059872530385,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "original": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 2.314790725708008,
+          "max_reference_grad_rel_l2": 0.03466059872530385,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 4194304
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "padded": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 2.314790725708008,
+          "max_reference_grad_rel_l2": 0.03466059872530385,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "select": {
+          "max_gradient_abs": 3.0,
+          "max_gradient_rel_l2": 0.01565229892730713,
+          "max_reference_grad_abs": 0.25334739685058594,
+          "max_reference_grad_rel_l2": 0.0038578644045822357,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 916,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "selective": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 2.314790725708008,
+          "max_reference_grad_rel_l2": 0.03466059872530385,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 4194304
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "static": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 2.314790725708008,
+          "max_reference_grad_rel_l2": 0.03466059872530385,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        }
+      },
+      "seed": 130641
+    },
+    {
+      "case": {
+        "batch": 2,
+        "checkpoint": false,
+        "dim": 4,
+        "heads": 2,
+        "name": "prior",
+        "pattern": "random",
+        "prior": 4096,
+        "segment": 4096,
+        "width": 32768
+      },
+      "results": {
+        "compact": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.041015625,
+          "max_reference_grad_rel_l2": 0.0018494553693853236,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1376256,
+          "sum_reference_forward_diff": 0
+        },
+        "grouped": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.041015625,
+          "max_reference_grad_rel_l2": 0.0018494553693853236,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1376256,
+          "sum_reference_forward_diff": 0
+        },
+        "original": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.041015625,
+          "max_reference_grad_rel_l2": 0.0018494553693853236,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 4980736
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1376256,
+          "sum_reference_forward_diff": 0
+        },
+        "padded": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.041015625,
+          "max_reference_grad_rel_l2": 0.0018494553693853236,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1376256,
+          "sum_reference_forward_diff": 0
+        },
+        "select": {
+          "max_gradient_abs": 0.0625,
+          "max_gradient_rel_l2": 0.0005514728836715221,
+          "max_reference_grad_abs": 0.041015625,
+          "max_reference_grad_rel_l2": 0.0018356531859510484,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 2946,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1376256,
+          "sum_reference_forward_diff": 0
+        },
+        "selective": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.041015625,
+          "max_reference_grad_rel_l2": 0.0018494553693853236,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 4980736
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1376256,
+          "sum_reference_forward_diff": 0
+        },
+        "static": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.041015625,
+          "max_reference_grad_rel_l2": 0.0018494553693853236,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1376256,
+          "sum_reference_forward_diff": 0
+        }
+      },
+      "seed": 130898
+    },
+    {
+      "case": {
+        "batch": 1,
+        "checkpoint": false,
+        "dim": 4,
+        "heads": 2,
+        "name": "shared",
+        "pattern": "random",
+        "prior": 0,
+        "segment": 4096,
+        "width": 65536
+      },
+      "results": {
+        "compact": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.041015625,
+          "max_reference_grad_rel_l2": 0.002071974144897138,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "grouped": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.041015625,
+          "max_reference_grad_rel_l2": 0.002071974144897138,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "original": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.041015625,
+          "max_reference_grad_rel_l2": 0.002071974144897138,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 6291456
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "padded": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.041015625,
+          "max_reference_grad_rel_l2": 0.002071974144897138,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "select": {
+          "max_gradient_abs": 0.125,
+          "max_gradient_rel_l2": 0.000760862254537642,
+          "max_reference_grad_abs": 0.033935546875,
+          "max_reference_grad_rel_l2": 0.001985788020280646,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 3810,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "selective": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.041015625,
+          "max_reference_grad_rel_l2": 0.002071974144897138,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 5242880
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "static": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.041015625,
+          "max_reference_grad_rel_l2": 0.002071974144897138,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        }
+      },
+      "seed": 131155
+    },
+    {
+      "case": {
+        "batch": 1,
+        "checkpoint": false,
+        "dim": 4,
+        "heads": 2,
+        "name": "hot-page",
+        "pattern": "repeat",
+        "prior": 0,
+        "segment": 4096,
+        "width": 65536
+      },
+      "results": {
+        "compact": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 1.18115234375,
+          "max_reference_grad_rel_l2": 0.011673948389484686,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "grouped": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 1.18115234375,
+          "max_reference_grad_rel_l2": 0.011673948389484686,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "original": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 1.18115234375,
+          "max_reference_grad_rel_l2": 0.011673948389484686,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 6291456
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "padded": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 1.18115234375,
+          "max_reference_grad_rel_l2": 0.011673948389484686,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "select": {
+          "max_gradient_abs": 4.0,
+          "max_gradient_rel_l2": 0.015290585346519947,
+          "max_reference_grad_abs": 0.39537525177001953,
+          "max_reference_grad_rel_l2": 0.003768998793343389,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 229,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "selective": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 1.18115234375,
+          "max_reference_grad_rel_l2": 0.011673948389484686,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 5242880
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "static": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 1.18115234375,
+          "max_reference_grad_rel_l2": 0.011673948389484686,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        }
+      },
+      "seed": 131412
+    },
+    {
+      "case": {
+        "batch": 1,
+        "checkpoint": false,
+        "dim": 2,
+        "heads": 4,
+        "name": "wide",
+        "pattern": "random",
+        "prior": 0,
+        "segment": 4096,
+        "width": 65536
+      },
+      "results": {
+        "compact": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.03515625,
+          "max_reference_grad_rel_l2": 0.002038160333527252,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "grouped": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.03515625,
+          "max_reference_grad_rel_l2": 0.002038160333527252,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "original": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.03515625,
+          "max_reference_grad_rel_l2": 0.002038160333527252,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 6291456
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "padded": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.03515625,
+          "max_reference_grad_rel_l2": 0.002038160333527252,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "select": {
+          "max_gradient_abs": 0.0625,
+          "max_gradient_rel_l2": 0.0007120856316760182,
+          "max_reference_grad_abs": 0.03515625,
+          "max_reference_grad_rel_l2": 0.001987502756623715,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 3727,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "selective": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.03515625,
+          "max_reference_grad_rel_l2": 0.002038160333527252,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 5242880
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "static": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.03515625,
+          "max_reference_grad_rel_l2": 0.002038160333527252,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        }
+      },
+      "seed": 131669
+    },
+    {
+      "case": {
+        "batch": 1,
+        "checkpoint": true,
+        "dim": 4,
+        "heads": 2,
+        "name": "replay",
+        "pattern": "random",
+        "prior": 0,
+        "segment": 1024,
+        "width": 65536
+      },
+      "results": {
+        "compact": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.064453125,
+          "max_reference_grad_rel_l2": 0.0021788554804288095,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "grouped": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.064453125,
+          "max_reference_grad_rel_l2": 0.0021788554804288095,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "original": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.064453125,
+          "max_reference_grad_rel_l2": 0.0021788554804288095,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 8388608
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "padded": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.064453125,
+          "max_reference_grad_rel_l2": 0.0021788554804288095,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "select": {
+          "max_gradient_abs": 0.0625,
+          "max_gradient_rel_l2": 0.00034976049209944904,
+          "max_reference_grad_abs": 0.064453125,
+          "max_reference_grad_rel_l2": 0.0021700110861284268,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 756,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "selective": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.064453125,
+          "max_reference_grad_rel_l2": 0.0021788554804288095,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 5242880
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        },
+        "static": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.064453125,
+          "max_reference_grad_rel_l2": 0.0021788554804288095,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 1048576,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 1572864,
+          "sum_reference_forward_diff": 0
+        }
+      },
+      "seed": 131926
+    },
+    {
+      "case": {
+        "batch": 1,
+        "checkpoint": false,
+        "dim": 64,
+        "heads": 2,
+        "name": "head64",
+        "pattern": "random",
+        "prior": 0,
+        "segment": 1024,
+        "width": 8192
+      },
+      "results": {
+        "compact": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.0244140625,
+          "max_reference_grad_rel_l2": 0.0019737533912922607,
+          "retained_gradient_bytes": {
+            "logical": 4194304,
+            "physical": 4194304
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 2097152,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 3145728,
+          "sum_reference_forward_diff": 0
+        },
+        "grouped": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.0244140625,
+          "max_reference_grad_rel_l2": 0.0019737533912922607,
+          "retained_gradient_bytes": {
+            "logical": 4194304,
+            "physical": 4194304
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 2097152,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 3145728,
+          "sum_reference_forward_diff": 0
+        },
+        "original": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.0244140625,
+          "max_reference_grad_rel_l2": 0.0019737533912922607,
+          "retained_gradient_bytes": {
+            "logical": 4194304,
+            "physical": 10485760
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 2097152,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 3145728,
+          "sum_reference_forward_diff": 0
+        },
+        "padded": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.0244140625,
+          "max_reference_grad_rel_l2": 0.0019737533912922607,
+          "retained_gradient_bytes": {
+            "logical": 4194304,
+            "physical": 4194304
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 2097152,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 3145728,
+          "sum_reference_forward_diff": 0
+        },
+        "select": {
+          "max_gradient_abs": 0.0625,
+          "max_gradient_rel_l2": 0.0010754448594525456,
+          "max_reference_grad_abs": 0.0234375,
+          "max_reference_grad_rel_l2": 0.0018982440969285508,
+          "retained_gradient_bytes": {
+            "logical": 4194304,
+            "physical": 4194304
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 15995,
+          "sum_gradient_values": 2097152,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 3145728,
+          "sum_reference_forward_diff": 0
+        },
+        "selective": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.0244140625,
+          "max_reference_grad_rel_l2": 0.0019737533912922607,
+          "retained_gradient_bytes": {
+            "logical": 4194304,
+            "physical": 10485760
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 2097152,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 3145728,
+          "sum_reference_forward_diff": 0
+        },
+        "static": {
+          "max_gradient_abs": 0.0,
+          "max_gradient_rel_l2": 0.0,
+          "max_reference_grad_abs": 0.0244140625,
+          "max_reference_grad_rel_l2": 0.0019737533912922607,
+          "retained_gradient_bytes": {
+            "logical": 4194304,
+            "physical": 4194304
+          },
+          "sum_forward_diff": 0,
+          "sum_gradient_diff": 0,
+          "sum_gradient_values": 2097152,
+          "sum_invalid_reads": 0,
+          "sum_output_values": 3145728,
+          "sum_reference_forward_diff": 0
+        }
+      },
+      "seed": 132183
+    }
+  ],
+  "threads": 1,
+  "torch": "2.8.0a0+5228986c39.nv25.06"
+}

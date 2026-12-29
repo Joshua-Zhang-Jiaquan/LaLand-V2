@@ -1,0 +1,560 @@
+{
+  "device": "cpu",
+  "experiment": "storage",
+  "rows": [
+    {
+      "channels": 1,
+      "cuts": 16,
+      "one_head": true,
+      "pattern": "random",
+      "results": {
+        "compact": {
+          "cumulative_add_bf16_bytes": 1966080,
+          "cumulative_bf16_bytes": 7782600,
+          "cumulative_dense_conversion_bytes": 0,
+          "cumulative_tensor_bytes": 7782600,
+          "max_input_tensor_references": 8,
+          "peak_bf16_bytes": 479232,
+          "peak_tensor_bytes": 479232,
+          "retained_gradient_bytes": {
+            "logical": 262144,
+            "physical": 262144
+          },
+          "sum_input_tensor_references": 64
+        },
+        "grouped": {
+          "cumulative_add_bf16_bytes": 0,
+          "cumulative_bf16_bytes": 1756736,
+          "cumulative_dense_conversion_bytes": 262144,
+          "cumulative_tensor_bytes": 4147820,
+          "max_input_tensor_references": 20,
+          "peak_bf16_bytes": 318112,
+          "peak_tensor_bytes": 409240,
+          "retained_gradient_bytes": {
+            "logical": 262144,
+            "physical": 262144
+          },
+          "sum_input_tensor_references": 216
+        },
+        "original": {
+          "cumulative_add_bf16_bytes": 1966080,
+          "cumulative_bf16_bytes": 7651528,
+          "cumulative_dense_conversion_bytes": 0,
+          "cumulative_tensor_bytes": 7651528,
+          "max_input_tensor_references": 8,
+          "peak_bf16_bytes": 815104,
+          "peak_tensor_bytes": 815104,
+          "retained_gradient_bytes": {
+            "logical": 262144,
+            "physical": 786432
+          },
+          "sum_input_tensor_references": 64
+        },
+        "padded": {
+          "cumulative_add_bf16_bytes": 0,
+          "cumulative_bf16_bytes": 1836032,
+          "cumulative_dense_conversion_bytes": 0,
+          "cumulative_tensor_bytes": 4002032,
+          "max_input_tensor_references": 20,
+          "peak_bf16_bytes": 663648,
+          "peak_tensor_bytes": 761952,
+          "retained_gradient_bytes": {
+            "logical": 262144,
+            "physical": 262144
+          },
+          "sum_input_tensor_references": 216
+        },
+        "selective": {
+          "cumulative_add_bf16_bytes": 917504,
+          "cumulative_bf16_bytes": 4379556,
+          "cumulative_dense_conversion_bytes": 262144,
+          "cumulative_tensor_bytes": 4981004,
+          "max_input_tensor_references": 18,
+          "peak_bf16_bytes": 684032,
+          "peak_tensor_bytes": 684032,
+          "retained_gradient_bytes": {
+            "logical": 262144,
+            "physical": 655360
+          },
+          "sum_input_tensor_references": 136
+        },
+        "static": {
+          "cumulative_add_bf16_bytes": 0,
+          "cumulative_bf16_bytes": 2121728,
+          "cumulative_dense_conversion_bytes": 0,
+          "cumulative_tensor_bytes": 4276208,
+          "max_input_tensor_references": 20,
+          "peak_bf16_bytes": 663552,
+          "peak_tensor_bytes": 761856,
+          "retained_gradient_bytes": {
+            "logical": 262144,
+            "physical": 262144
+          },
+          "sum_input_tensor_references": 216
+        }
+      }
+    },
+    {
+      "channels": 1,
+      "cuts": 128,
+      "one_head": true,
+      "pattern": "random",
+      "results": {
+        "compact": {
+          "cumulative_add_bf16_bytes": 133169152,
+          "cumulative_bf16_bytes": 423676936,
+          "cumulative_dense_conversion_bytes": 0,
+          "cumulative_tensor_bytes": 423676936,
+          "max_input_tensor_references": 14,
+          "peak_bf16_bytes": 3690496,
+          "peak_tensor_bytes": 3690496,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_input_tensor_references": 896
+        },
+        "grouped": {
+          "cumulative_add_bf16_bytes": 0,
+          "cumulative_bf16_bytes": 18481664,
+          "cumulative_dense_conversion_bytes": 2097152,
+          "cumulative_tensor_bytes": 44256138,
+          "max_input_tensor_references": 132,
+          "peak_bf16_bytes": 2413600,
+          "peak_tensor_bytes": 3044152,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_input_tensor_references": 9472
+        },
+        "original": {
+          "cumulative_add_bf16_bytes": 133169152,
+          "cumulative_bf16_bytes": 422628360,
+          "cumulative_dense_conversion_bytes": 0,
+          "cumulative_tensor_bytes": 422628360,
+          "max_input_tensor_references": 14,
+          "peak_bf16_bytes": 9465856,
+          "peak_tensor_bytes": 9465856,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 9437184
+          },
+          "sum_input_tensor_references": 896
+        },
+        "padded": {
+          "cumulative_add_bf16_bytes": 0,
+          "cumulative_bf16_bytes": 17833984,
+          "cumulative_dense_conversion_bytes": 0,
+          "cumulative_tensor_bytes": 42411024,
+          "max_input_tensor_references": 132,
+          "peak_bf16_bytes": 5251168,
+          "peak_tensor_bytes": 6037600,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_input_tensor_references": 9472
+        },
+        "selective": {
+          "cumulative_add_bf16_bytes": 7340032,
+          "cumulative_bf16_bytes": 41895204,
+          "cumulative_dense_conversion_bytes": 2097152,
+          "cumulative_tensor_bytes": 55756820,
+          "max_input_tensor_references": 132,
+          "peak_bf16_bytes": 5271552,
+          "peak_tensor_bytes": 5475512,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 5242880
+          },
+          "sum_input_tensor_references": 8832
+        },
+        "static": {
+          "cumulative_add_bf16_bytes": 0,
+          "cumulative_bf16_bytes": 24666112,
+          "cumulative_dense_conversion_bytes": 0,
+          "cumulative_tensor_bytes": 49293072,
+          "max_input_tensor_references": 132,
+          "peak_bf16_bytes": 5251072,
+          "peak_tensor_bytes": 6037504,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_input_tensor_references": 9472
+        }
+      }
+    },
+    {
+      "channels": 1,
+      "cuts": 128,
+      "one_head": true,
+      "pattern": "repeat",
+      "results": {
+        "compact": {
+          "cumulative_add_bf16_bytes": 133169152,
+          "cumulative_bf16_bytes": 423676936,
+          "cumulative_dense_conversion_bytes": 0,
+          "cumulative_tensor_bytes": 423676936,
+          "max_input_tensor_references": 14,
+          "peak_bf16_bytes": 3690496,
+          "peak_tensor_bytes": 3690496,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_input_tensor_references": 896
+        },
+        "grouped": {
+          "cumulative_add_bf16_bytes": 0,
+          "cumulative_bf16_bytes": 8392768,
+          "cumulative_dense_conversion_bytes": 2097152,
+          "cumulative_tensor_bytes": 18972106,
+          "max_input_tensor_references": 132,
+          "peak_bf16_bytes": 2101280,
+          "peak_tensor_bytes": 2112952,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_input_tensor_references": 9472
+        },
+        "original": {
+          "cumulative_add_bf16_bytes": 133169152,
+          "cumulative_bf16_bytes": 422628360,
+          "cumulative_dense_conversion_bytes": 0,
+          "cumulative_tensor_bytes": 422628360,
+          "max_input_tensor_references": 14,
+          "peak_bf16_bytes": 9465856,
+          "peak_tensor_bytes": 9465856,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 9437184
+          },
+          "sum_input_tensor_references": 896
+        },
+        "padded": {
+          "cumulative_add_bf16_bytes": 0,
+          "cumulative_bf16_bytes": 17833984,
+          "cumulative_dense_conversion_bytes": 0,
+          "cumulative_tensor_bytes": 42411024,
+          "max_input_tensor_references": 132,
+          "peak_bf16_bytes": 5251168,
+          "peak_tensor_bytes": 6037600,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_input_tensor_references": 9472
+        },
+        "selective": {
+          "cumulative_add_bf16_bytes": 7340032,
+          "cumulative_bf16_bytes": 35886116,
+          "cumulative_dense_conversion_bytes": 2097152,
+          "cumulative_tensor_bytes": 40248862,
+          "max_input_tensor_references": 132,
+          "peak_bf16_bytes": 5271552,
+          "peak_tensor_bytes": 5271552,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 5242880
+          },
+          "sum_input_tensor_references": 8832
+        },
+        "static": {
+          "cumulative_add_bf16_bytes": 0,
+          "cumulative_bf16_bytes": 24666112,
+          "cumulative_dense_conversion_bytes": 0,
+          "cumulative_tensor_bytes": 49293072,
+          "max_input_tensor_references": 132,
+          "peak_bf16_bytes": 5251072,
+          "peak_tensor_bytes": 6037504,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_input_tensor_references": 9472
+        }
+      }
+    },
+    {
+      "channels": 1,
+      "cuts": 128,
+      "one_head": true,
+      "pattern": "empty",
+      "results": {
+        "compact": {
+          "cumulative_add_bf16_bytes": 133169152,
+          "cumulative_bf16_bytes": 423676936,
+          "cumulative_dense_conversion_bytes": 0,
+          "cumulative_tensor_bytes": 423676936,
+          "max_input_tensor_references": 14,
+          "peak_bf16_bytes": 3690496,
+          "peak_tensor_bytes": 3690496,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_input_tensor_references": 896
+        },
+        "grouped": {
+          "cumulative_add_bf16_bytes": 0,
+          "cumulative_bf16_bytes": 2097152,
+          "cumulative_dense_conversion_bytes": 2097152,
+          "cumulative_tensor_bytes": 3133696,
+          "max_input_tensor_references": 132,
+          "peak_bf16_bytes": 2097152,
+          "peak_tensor_bytes": 2097152,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_input_tensor_references": 9472
+        },
+        "original": {
+          "cumulative_add_bf16_bytes": 133169152,
+          "cumulative_bf16_bytes": 422628360,
+          "cumulative_dense_conversion_bytes": 0,
+          "cumulative_tensor_bytes": 422628360,
+          "max_input_tensor_references": 14,
+          "peak_bf16_bytes": 9465856,
+          "peak_tensor_bytes": 9465856,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 9437184
+          },
+          "sum_input_tensor_references": 896
+        },
+        "padded": {
+          "cumulative_add_bf16_bytes": 0,
+          "cumulative_bf16_bytes": 17833984,
+          "cumulative_dense_conversion_bytes": 0,
+          "cumulative_tensor_bytes": 42411024,
+          "max_input_tensor_references": 132,
+          "peak_bf16_bytes": 5251168,
+          "peak_tensor_bytes": 6037600,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_input_tensor_references": 9472
+        },
+        "selective": {
+          "cumulative_add_bf16_bytes": 7340032,
+          "cumulative_bf16_bytes": 33383908,
+          "cumulative_dense_conversion_bytes": 2097152,
+          "cumulative_tensor_bytes": 33977972,
+          "max_input_tensor_references": 132,
+          "peak_bf16_bytes": 5271552,
+          "peak_tensor_bytes": 5271552,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 5242880
+          },
+          "sum_input_tensor_references": 8832
+        },
+        "static": {
+          "cumulative_add_bf16_bytes": 0,
+          "cumulative_bf16_bytes": 24666112,
+          "cumulative_dense_conversion_bytes": 0,
+          "cumulative_tensor_bytes": 49293072,
+          "max_input_tensor_references": 132,
+          "peak_bf16_bytes": 5251072,
+          "peak_tensor_bytes": 6037504,
+          "retained_gradient_bytes": {
+            "logical": 2097152,
+            "physical": 2097152
+          },
+          "sum_input_tensor_references": 9472
+        }
+      }
+    },
+    {
+      "channels": 2,
+      "cuts": 16,
+      "one_head": true,
+      "pattern": "projection",
+      "results": {
+        "compact": {
+          "cumulative_add_bf16_bytes": 3932160,
+          "cumulative_bf16_bytes": 16875720,
+          "cumulative_dense_conversion_bytes": 0,
+          "cumulative_tensor_bytes": 24477896,
+          "max_input_tensor_references": 8,
+          "peak_bf16_bytes": 958464,
+          "peak_tensor_bytes": 958464,
+          "retained_gradient_bytes": {
+            "logical": 524288,
+            "physical": 524288
+          },
+          "sum_input_tensor_references": 64
+        },
+        "grouped": {
+          "cumulative_add_bf16_bytes": 0,
+          "cumulative_bf16_bytes": 4824832,
+          "cumulative_dense_conversion_bytes": 524288,
+          "cumulative_tensor_bytes": 14818814,
+          "max_input_tensor_references": 20,
+          "peak_bf16_bytes": 629696,
+          "peak_tensor_bytes": 718376,
+          "retained_gradient_bytes": {
+            "logical": 524288,
+            "physical": 524288
+          },
+          "sum_input_tensor_references": 216
+        },
+        "original": {
+          "cumulative_add_bf16_bytes": 3932160,
+          "cumulative_bf16_bytes": 16613576,
+          "cumulative_dense_conversion_bytes": 0,
+          "cumulative_tensor_bytes": 24215752,
+          "max_input_tensor_references": 8,
+          "peak_bf16_bytes": 958464,
+          "peak_tensor_bytes": 958464,
+          "retained_gradient_bytes": {
+            "logical": 524288,
+            "physical": 524288
+          },
+          "sum_input_tensor_references": 64
+        },
+        "padded": {
+          "cumulative_add_bf16_bytes": 0,
+          "cumulative_bf16_bytes": 4982784,
+          "cumulative_dense_conversion_bytes": 0,
+          "cumulative_tensor_bytes": 14750960,
+          "max_input_tensor_references": 20,
+          "peak_bf16_bytes": 1327296,
+          "peak_tensor_bytes": 1425600,
+          "retained_gradient_bytes": {
+            "logical": 524288,
+            "physical": 524288
+          },
+          "sum_input_tensor_references": 216
+        },
+        "selective": {
+          "cumulative_add_bf16_bytes": 1835008,
+          "cumulative_bf16_bytes": 10062500,
+          "cumulative_dense_conversion_bytes": 524288,
+          "cumulative_tensor_bytes": 18260326,
+          "max_input_tensor_references": 18,
+          "peak_bf16_bytes": 761856,
+          "peak_tensor_bytes": 761856,
+          "retained_gradient_bytes": {
+            "logical": 524288,
+            "physical": 524288
+          },
+          "sum_input_tensor_references": 136
+        },
+        "static": {
+          "cumulative_add_bf16_bytes": 0,
+          "cumulative_bf16_bytes": 5554176,
+          "cumulative_dense_conversion_bytes": 0,
+          "cumulative_tensor_bytes": 15310832,
+          "max_input_tensor_references": 20,
+          "peak_bf16_bytes": 1327104,
+          "peak_tensor_bytes": 1425408,
+          "retained_gradient_bytes": {
+            "logical": 524288,
+            "physical": 524288
+          },
+          "sum_input_tensor_references": 216
+        }
+      }
+    },
+    {
+      "channels": 2,
+      "cuts": 128,
+      "one_head": true,
+      "pattern": "projection",
+      "results": {
+        "compact": {
+          "cumulative_add_bf16_bytes": 266338304,
+          "cumulative_bf16_bytes": 857836552,
+          "cumulative_dense_conversion_bytes": 0,
+          "cumulative_tensor_bytes": 918653960,
+          "max_input_tensor_references": 14,
+          "peak_bf16_bytes": 7380992,
+          "peak_tensor_bytes": 7380992,
+          "retained_gradient_bytes": {
+            "logical": 4194304,
+            "physical": 4194304
+          },
+          "sum_input_tensor_references": 896
+        },
+        "grouped": {
+          "cumulative_add_bf16_bytes": 0,
+          "cumulative_bf16_bytes": 47428864,
+          "cumulative_dense_conversion_bytes": 4194304,
+          "cumulative_tensor_bytes": 134011756,
+          "max_input_tensor_references": 132,
+          "peak_bf16_bytes": 4830208,
+          "peak_tensor_bytes": 5461888,
+          "retained_gradient_bytes": {
+            "logical": 4194304,
+            "physical": 4194304
+          },
+          "sum_input_tensor_references": 9472
+        },
+        "original": {
+          "cumulative_add_bf16_bytes": 266338304,
+          "cumulative_bf16_bytes": 855739400,
+          "cumulative_dense_conversion_bytes": 0,
+          "cumulative_tensor_bytes": 916556808,
+          "max_input_tensor_references": 14,
+          "peak_bf16_bytes": 7380992,
+          "peak_tensor_bytes": 7380992,
+          "retained_gradient_bytes": {
+            "logical": 4194304,
+            "physical": 4194304
+          },
+          "sum_input_tensor_references": 896
+        },
+        "padded": {
+          "cumulative_add_bf16_bytes": 0,
+          "cumulative_bf16_bytes": 46153728,
+          "cumulative_dense_conversion_bytes": 0,
+          "cumulative_tensor_bytes": 131548176,
+          "max_input_tensor_references": 132,
+          "peak_bf16_bytes": 10502336,
+          "peak_tensor_bytes": 11288768,
+          "retained_gradient_bytes": {
+            "logical": 4194304,
+            "physical": 4194304
+          },
+          "sum_input_tensor_references": 9472
+        },
+        "selective": {
+          "cumulative_add_bf16_bytes": 14680064,
+          "cumulative_bf16_bytes": 94238564,
+          "cumulative_dense_conversion_bytes": 4194304,
+          "cumulative_tensor_bytes": 168897442,
+          "max_input_tensor_references": 132,
+          "peak_bf16_bytes": 4830208,
+          "peak_tensor_bytes": 5461888,
+          "retained_gradient_bytes": {
+            "logical": 4194304,
+            "physical": 4194304
+          },
+          "sum_input_tensor_references": 8832
+        },
+        "static": {
+          "cumulative_add_bf16_bytes": 0,
+          "cumulative_bf16_bytes": 59817984,
+          "cumulative_dense_conversion_bytes": 0,
+          "cumulative_tensor_bytes": 145262352,
+          "max_input_tensor_references": 132,
+          "peak_bf16_bytes": 10502144,
+          "peak_tensor_bytes": 11288576,
+          "retained_gradient_bytes": {
+            "logical": 4194304,
+            "physical": 4194304
+          },
+          "sum_input_tensor_references": 9472
+        }
+      }
+    }
+  ],
+  "threads": 1,
+  "torch": "2.8.0a0+5228986c39.nv25.06"
+}

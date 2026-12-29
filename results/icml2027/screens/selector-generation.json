@@ -1,0 +1,834 @@
+{
+  "address_commitment": "88aafbeea92c3fd478fd54b1f8107c1cf2eb808059af9bee3eb675d6a1a9e1b6",
+  "commitment": "02fe4077a4035a3cfca3db6495ab4b81b3e7866fc7880cc3b93e3b1696d62911",
+  "results": {
+    "draws": 10000,
+    "linked": {
+      "domains": {
+        "chinese": {
+          "paired": {
+            "answer_nll": {
+              "ci95": [
+                -2.6350960997324373,
+                -1.7192888923953222
+              ],
+              "estimate": -2.1099170821816173
+            },
+            "exact": {
+              "ci95": [
+                0.24609375,
+                0.28515625
+              ],
+              "estimate": 0.265625
+            }
+          },
+          "totals": {
+            "addressed": 184,
+            "changed_companion": 81,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 1.1145138955234888,
+              "exact": 184,
+              "first": 192,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 3.224430977705106,
+              "exact": 116,
+              "first": 166,
+              "stale": 1
+            },
+            "queries": 256,
+            "use_both": 140,
+            "wins": 68
+          }
+        },
+        "english": {
+          "paired": {
+            "answer_nll": {
+              "ci95": [
+                -1.6984399574627287,
+                -1.3859591079741562
+              ],
+              "estimate": -1.5459408512117878
+            },
+            "exact": {
+              "ci95": [
+                0.2109375,
+                0.25390625
+              ],
+              "estimate": 0.234375
+            }
+          },
+          "totals": {
+            "addressed": 179,
+            "changed_companion": 83,
+            "losses": 1,
+            "mixed": {
+              "answer_nll": 1.2712976769572293,
+              "exact": 179,
+              "first": 188,
+              "stale": 1
+            },
+            "native": {
+              "answer_nll": 2.817238528169017,
+              "exact": 119,
+              "first": 159,
+              "stale": 1
+            },
+            "queries": 256,
+            "use_both": 134,
+            "wins": 61
+          }
+        }
+      },
+      "first": {
+        "paired": {
+          "answer_nll": {
+            "ci95": [
+              -2.208995448560953,
+              -1.526898312694502
+            ],
+            "estimate": -1.8752738095638228
+          },
+          "exact": {
+            "ci95": [
+              0.25,
+              0.25
+            ],
+            "estimate": 0.25
+          }
+        },
+        "totals": {
+          "addressed": 23,
+          "changed_companion": 12,
+          "losses": 0,
+          "mixed": {
+            "answer_nll": 1.1026774163895505,
+            "exact": 23,
+            "first": 24,
+            "stale": 0
+          },
+          "native": {
+            "answer_nll": 2.9779512259533734,
+            "exact": 15,
+            "first": 18,
+            "stale": 0
+          },
+          "queries": 32,
+          "use_both": 15,
+          "wins": 8
+        }
+      },
+      "overall": {
+        "paired": {
+          "answer_nll": {
+            "ci95": [
+              -2.1058680031991717,
+              -1.6110810425171491
+            ],
+            "estimate": -1.8294806771871148
+          },
+          "exact": {
+            "ci95": [
+              0.236328125,
+              0.265625
+            ],
+            "estimate": 0.25
+          }
+        },
+        "totals": {
+          "addressed": 363,
+          "changed_companion": 164,
+          "losses": 1,
+          "mixed": {
+            "answer_nll": 1.192474415155874,
+            "exact": 363,
+            "first": 380,
+            "stale": 1
+          },
+          "native": {
+            "answer_nll": 3.021955092342989,
+            "exact": 235,
+            "first": 325,
+            "stale": 2
+          },
+          "queries": 512,
+          "use_both": 274,
+          "wins": 129
+        }
+      },
+      "tasks": {
+        "math": {
+          "paired": {
+            "answer_nll": {
+              "ci95": [
+                0.5041874577321613,
+                0.5675014949781926
+              ],
+              "estimate": 0.5389693550620687
+            },
+            "exact": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            }
+          },
+          "totals": {
+            "addressed": 0,
+            "changed_companion": 1,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 2.6188841623054984,
+              "exact": 0,
+              "first": 17,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 2.0799148072434295,
+              "exact": 0,
+              "first": 79,
+              "stale": 0
+            },
+            "queries": 128,
+            "use_both": 116,
+            "wins": 0
+          }
+        },
+        "related": {
+          "paired": {
+            "answer_nll": {
+              "ci95": [
+                -8.555527723859996,
+                -6.66476064885501
+              ],
+              "estimate": -7.50088493572548
+            },
+            "exact": {
+              "ci95": [
+                0.890625,
+                0.96875
+              ],
+              "estimate": 0.9296875
+            }
+          },
+          "totals": {
+            "addressed": 119,
+            "changed_companion": 120,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 1.2955450336448848,
+              "exact": 119,
+              "first": 119,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 8.796429969370365,
+              "exact": 0,
+              "first": 4,
+              "stale": 0
+            },
+            "queries": 128,
+            "use_both": 125,
+            "wins": 119
+          }
+        },
+        "span": {
+          "paired": {
+            "answer_nll": {
+              "ci95": [
+                -0.12517526010924485,
+                -0.02166267976281233
+              ],
+              "estimate": -0.06822910754999612
+            },
+            "exact": {
+              "ci95": [
+                0.0,
+                0.0390625
+              ],
+              "estimate": 0.015625
+            }
+          },
+          "totals": {
+            "addressed": 124,
+            "changed_companion": 38,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 0.33482137344253715,
+              "exact": 124,
+              "first": 124,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 0.40305048099253327,
+              "exact": 122,
+              "first": 123,
+              "stale": 0
+            },
+            "queries": 128,
+            "use_both": 2,
+            "wins": 2
+          }
+        },
+        "update": {
+          "paired": {
+            "answer_nll": {
+              "ci95": [
+                -0.09241813256812748,
+                -0.030552460710168816
+              ],
+              "estimate": -0.06110995104245376
+            },
+            "exact": {
+              "ci95": [
+                0.015625,
+                0.09375
+              ],
+              "estimate": 0.0546875
+            }
+          },
+          "totals": {
+            "addressed": 120,
+            "changed_companion": 5,
+            "losses": 1,
+            "mixed": {
+              "answer_nll": 0.6571589615632547,
+              "exact": 120,
+              "first": 120,
+              "stale": 1
+            },
+            "native": {
+              "answer_nll": 0.7182689126057085,
+              "exact": 113,
+              "first": 119,
+              "stale": 2
+            },
+            "queries": 128,
+            "use_both": 31,
+            "wins": 8
+          }
+        }
+      }
+    },
+    "sign": "mixed minus native",
+    "single": {
+      "latest": {
+        "domains": {
+          "chinese": {
+            "addressed": 20,
+            "changed_companion": 0,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 0.6230026841163635,
+              "exact": 20,
+              "first": 20,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 4.040942132472992,
+              "exact": 3,
+              "first": 3,
+              "stale": 0
+            },
+            "queries": 20,
+            "use_both": 8,
+            "wins": 17
+          },
+          "english": {
+            "addressed": 20,
+            "changed_companion": 0,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 0.6612317904829978,
+              "exact": 20,
+              "first": 20,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 4.761406815052032,
+              "exact": 1,
+              "first": 4,
+              "stale": 0
+            },
+            "queries": 20,
+            "use_both": 3,
+            "wins": 19
+          }
+        },
+        "paired": {
+          "answer_nll": {
+            "ci95": [
+              -4.141728836931288,
+              -3.3313402060978112
+            ],
+            "estimate": -3.7590572364628314
+          },
+          "exact": {
+            "ci95": [
+              0.8,
+              0.975
+            ],
+            "estimate": 0.9
+          }
+        },
+        "totals": {
+          "addressed": 40,
+          "changed_companion": 0,
+          "losses": 0,
+          "mixed": {
+            "answer_nll": 0.6421172372996807,
+            "exact": 40,
+            "first": 40,
+            "stale": 0
+          },
+          "native": {
+            "answer_nll": 4.401174473762512,
+            "exact": 4,
+            "first": 7,
+            "stale": 0
+          },
+          "queries": 40,
+          "use_both": 11,
+          "wins": 36
+        }
+      },
+      "original": {
+        "domains": {
+          "chinese": {
+            "addressed": 20,
+            "changed_companion": 6,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 0.6118064358830452,
+              "exact": 20,
+              "first": 20,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 4.244699175655842,
+              "exact": 3,
+              "first": 5,
+              "stale": 0
+            },
+            "queries": 20,
+            "use_both": 0,
+            "wins": 17
+          },
+          "english": {
+            "addressed": 20,
+            "changed_companion": 7,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 0.6573654562234879,
+              "exact": 20,
+              "first": 20,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 4.806103253364563,
+              "exact": 1,
+              "first": 4,
+              "stale": 0
+            },
+            "queries": 20,
+            "use_both": 0,
+            "wins": 19
+          }
+        },
+        "paired": {
+          "answer_nll": {
+            "ci95": [
+              -4.321241912413389,
+              -3.417109910352156
+            ],
+            "estimate": -3.8908152684569357
+          },
+          "exact": {
+            "ci95": [
+              0.8,
+              0.975
+            ],
+            "estimate": 0.9
+          }
+        },
+        "totals": {
+          "addressed": 40,
+          "changed_companion": 13,
+          "losses": 0,
+          "mixed": {
+            "answer_nll": 0.6345859460532666,
+            "exact": 40,
+            "first": 40,
+            "stale": 0
+          },
+          "native": {
+            "answer_nll": 4.525401214510202,
+            "exact": 4,
+            "first": 9,
+            "stale": 0
+          },
+          "queries": 40,
+          "use_both": 0,
+          "wins": 36
+        }
+      },
+      "query_earlier": {
+        "domains": {
+          "chinese": {
+            "addressed": 20,
+            "changed_companion": 6,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 0.6108976356685162,
+              "exact": 20,
+              "first": 20,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 4.150967140495777,
+              "exact": 3,
+              "first": 5,
+              "stale": 0
+            },
+            "queries": 20,
+            "use_both": 0,
+            "wins": 17
+          },
+          "english": {
+            "addressed": 20,
+            "changed_companion": 8,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 0.6658161848783493,
+              "exact": 20,
+              "first": 20,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 5.095680996775627,
+              "exact": 1,
+              "first": 4,
+              "stale": 0
+            },
+            "queries": 20,
+            "use_both": 0,
+            "wins": 19
+          }
+        },
+        "paired": {
+          "answer_nll": {
+            "ci95": [
+              -4.40930031131953,
+              -3.510811088923365
+            ],
+            "estimate": -3.9849671583622692
+          },
+          "exact": {
+            "ci95": [
+              0.8,
+              0.975
+            ],
+            "estimate": 0.9
+          }
+        },
+        "totals": {
+          "addressed": 40,
+          "changed_companion": 14,
+          "losses": 0,
+          "mixed": {
+            "answer_nll": 0.6383569102734328,
+            "exact": 40,
+            "first": 40,
+            "stale": 0
+          },
+          "native": {
+            "answer_nll": 4.623324068635702,
+            "exact": 4,
+            "first": 9,
+            "stale": 0
+          },
+          "queries": 40,
+          "use_both": 0,
+          "wins": 36
+        }
+      },
+      "removed": {
+        "domains": {
+          "chinese": {
+            "addressed": 0,
+            "changed_companion": 3,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 10.590400695800781,
+              "exact": 0,
+              "first": 0,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 10.420973682403565,
+              "exact": 0,
+              "first": 0,
+              "stale": 0
+            },
+            "queries": 20,
+            "use_both": 20,
+            "wins": 0
+          },
+          "english": {
+            "addressed": 0,
+            "changed_companion": 4,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 10.848918294906616,
+              "exact": 0,
+              "first": 0,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 10.792500257492065,
+              "exact": 0,
+              "first": 0,
+              "stale": 0
+            },
+            "queries": 20,
+            "use_both": 20,
+            "wins": 0
+          }
+        },
+        "paired": {
+          "answer_nll": {
+            "ci95": [
+              0.050631132125854496,
+              0.18382341921329495
+            ],
+            "estimate": 0.1129225254058838
+          },
+          "exact": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          }
+        },
+        "totals": {
+          "addressed": 0,
+          "changed_companion": 7,
+          "losses": 0,
+          "mixed": {
+            "answer_nll": 10.7196594953537,
+            "exact": 0,
+            "first": 0,
+            "stale": 0
+          },
+          "native": {
+            "answer_nll": 10.606736969947814,
+            "exact": 0,
+            "first": 0,
+            "stale": 0
+          },
+          "queries": 40,
+          "use_both": 40,
+          "wins": 0
+        }
+      },
+      "source_shift": {
+        "domains": {
+          "chinese": {
+            "addressed": 20,
+            "changed_companion": 4,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 0.6872748702764511,
+              "exact": 20,
+              "first": 20,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 5.5309897541999815,
+              "exact": 0,
+              "first": 0,
+              "stale": 0
+            },
+            "queries": 20,
+            "use_both": 0,
+            "wins": 20
+          },
+          "english": {
+            "addressed": 20,
+            "changed_companion": 3,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 0.6895214796066285,
+              "exact": 20,
+              "first": 20,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 5.976523303985596,
+              "exact": 0,
+              "first": 0,
+              "stale": 0
+            },
+            "queries": 20,
+            "use_both": 0,
+            "wins": 20
+          }
+        },
+        "paired": {
+          "answer_nll": {
+            "ci95": [
+              -5.284550409540534,
+              -4.838959849067033
+            ],
+            "estimate": -5.065358354151249
+          },
+          "exact": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "estimate": 1.0
+          }
+        },
+        "totals": {
+          "addressed": 40,
+          "changed_companion": 7,
+          "losses": 0,
+          "mixed": {
+            "answer_nll": 0.6883981749415398,
+            "exact": 40,
+            "first": 40,
+            "stale": 0
+          },
+          "native": {
+            "answer_nll": 5.753756529092788,
+            "exact": 0,
+            "first": 0,
+            "stale": 0
+          },
+          "queries": 40,
+          "use_both": 0,
+          "wins": 40
+        }
+      },
+      "unrelated": {
+        "domains": {
+          "chinese": {
+            "addressed": 20,
+            "changed_companion": 3,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 0.6803636640310288,
+              "exact": 20,
+              "first": 20,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 4.692440176010132,
+              "exact": 1,
+              "first": 2,
+              "stale": 0
+            },
+            "queries": 20,
+            "use_both": 0,
+            "wins": 19
+          },
+          "english": {
+            "addressed": 20,
+            "changed_companion": 11,
+            "losses": 0,
+            "mixed": {
+              "answer_nll": 0.680508890748024,
+              "exact": 20,
+              "first": 20,
+              "stale": 0
+            },
+            "native": {
+              "answer_nll": 5.165491527318954,
+              "exact": 1,
+              "first": 1,
+              "stale": 0
+            },
+            "queries": 20,
+            "use_both": 0,
+            "wins": 19
+          }
+        },
+        "paired": {
+          "answer_nll": {
+            "ci95": [
+              -4.466646209843457,
+              -3.9900834852457048
+            ],
+            "estimate": -4.248529574275016
+          },
+          "exact": {
+            "ci95": [
+              0.875,
+              1.0
+            ],
+            "estimate": 0.95
+          }
+        },
+        "totals": {
+          "addressed": 40,
+          "changed_companion": 14,
+          "losses": 0,
+          "mixed": {
+            "answer_nll": 0.6804362773895264,
+            "exact": 40,
+            "first": 40,
+            "stale": 0
+          },
+          "native": {
+            "answer_nll": 4.928965851664543,
+            "exact": 2,
+            "first": 3,
+            "stale": 0
+          },
+          "queries": 40,
+          "use_both": 0,
+          "wins": 38
+        }
+      }
+    },
+    "stratified": true,
+    "unit": "document"
+  },
+  "source": {
+    "beta": 0.5,
+    "bindings": "1095113ea939dfaf1c5447d24951eaf89c2c5bc457091ba0a589aa7a8238ffcb",
+    "data": "214f5ce73b76a915f2a27026cdfb9a7b8d6ad7ffa026a03a56e34c53d0095dd2",
+    "device": "CPU",
+    "exploratory": true,
+    "layouts": "e58ec0225fd74f94b85600bb4f7f7b7610614b7267da846e9e67f6bb023e402a",
+    "mixture": "6529d20ed3fcd1763b97b1adf75b0f85b1cba858d748962b9ef4a828aaa5fe98",
+    "native": {
+      "checkpoint": "769601fffb49208a3fa4a42daceaa5499c9aa0ab5702a7f804d745e5827f8572",
+      "cpu": "a1e900e9fc606c18bfd129a1a468896614e4e7b64a43426b3dc29eb9f81b4575",
+      "device": "CPU",
+      "evaluator": "72c1e50d31563ba765cad9c3c9259cd74110eef5908de6c918de10c3fb63e96c",
+      "exploratory": true,
+      "observer": "37f3d331175ad7f836dae75ee76b584f92fdf8bb3dff0ae5fdf5e3e9aae88ce8",
+      "precision": "bf16",
+      "protected": "a8cacdf0388d87b7357bed3cdc37efabeee10117ef2aea2d068a4d39e1d810b2",
+      "protocol": "icml2027-s17-protected-pair-v1",
+      "reader": "64f989a2c535a1d5c3b3ceea04cac648c2de24bb539c5da17f27fae0e5b33fd1",
+      "release": "a721636ed5018f4b4cc0f0948eca92cb01b973627ea12e20de39f6c81243f802",
+      "replay": "e22d0117dbf77d4f178838aeef9c19069978a7f08acc12341727e5161eebfe7c",
+      "split": "development",
+      "threads": 1,
+      "torch": "2.8.0a0+5228986c39.nv25.06",
+      "trainer": "cab00d6abf8a36d68f363c7fb88fcfd3af318cee89cc9075df4c6f1df498d284"
+    },
+    "observer": "52a872be9035e0b529c8ce43d5cdaf6004031f3332b99b7a231f0b3d7c2bd769",
+    "protocol": "prefix-id-mixture-v1",
+    "selector": "be74079759d4e17ccda08e6b5d0e5a400008e422d5b2e5af77db06faf1120a70",
+    "split": "development"
+  },
+  "verifier": "a179aa61bcd25bff1a33b92abb98c5f9e6826762f7e2d81a7f6306d54d8849dc"
+}

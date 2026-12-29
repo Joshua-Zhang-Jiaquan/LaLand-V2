@@ -1,0 +1,3320 @@
+{
+  "device": "cpu",
+  "experiment": "time",
+  "rows": [
+    {
+      "case": {
+        "batch": 2,
+        "checkpoint": false,
+        "dim": 32,
+        "heads": 2,
+        "name": "batched",
+        "pattern": "random",
+        "prior": 0,
+        "segment": 4096,
+        "width": 4096
+      },
+      "medians": {
+        "compact": {
+          "backward_ns": 4045829,
+          "forward_ns": 2120731,
+          "thread_ns": 6280774,
+          "wall_ns": 6283611
+        },
+        "grouped": {
+          "backward_ns": 4754411,
+          "forward_ns": 2234049,
+          "thread_ns": 7021458,
+          "wall_ns": 7024903
+        },
+        "original": {
+          "backward_ns": 4057862,
+          "forward_ns": 2174139,
+          "thread_ns": 6261262,
+          "wall_ns": 6263874
+        },
+        "padded": {
+          "backward_ns": 6237190,
+          "forward_ns": 3129052,
+          "thread_ns": 9369152,
+          "wall_ns": 9653031
+        },
+        "select": {
+          "backward_ns": 2070890,
+          "forward_ns": 1954384,
+          "thread_ns": 4169609,
+          "wall_ns": 4172493
+        },
+        "selective": {
+          "backward_ns": 3991806,
+          "forward_ns": 2162553,
+          "thread_ns": 6226700,
+          "wall_ns": 6229544
+        },
+        "static": {
+          "backward_ns": 6288911,
+          "forward_ns": 2363781,
+          "thread_ns": 8655758,
+          "wall_ns": 8658880
+        }
+      },
+      "samples": {
+        "compact": [
+          {
+            "backward_ns": 4016670,
+            "forward_ns": 2264104,
+            "thread_ns": 6280774,
+            "wall_ns": 6283611
+          },
+          {
+            "backward_ns": 3971631,
+            "forward_ns": 2088457,
+            "thread_ns": 6060088,
+            "wall_ns": 6061984
+          },
+          {
+            "backward_ns": 4045829,
+            "forward_ns": 2116370,
+            "thread_ns": 6162199,
+            "wall_ns": 6174495
+          },
+          {
+            "backward_ns": 3960460,
+            "forward_ns": 2068864,
+            "thread_ns": 6029324,
+            "wall_ns": 6032334
+          },
+          {
+            "backward_ns": 4271159,
+            "forward_ns": 2120731,
+            "thread_ns": 6391890,
+            "wall_ns": 14415512
+          },
+          {
+            "backward_ns": 4586295,
+            "forward_ns": 2419823,
+            "thread_ns": 7006118,
+            "wall_ns": 7008583
+          },
+          {
+            "backward_ns": 4345754,
+            "forward_ns": 2397816,
+            "thread_ns": 6743570,
+            "wall_ns": 6746532
+          }
+        ],
+        "grouped": [
+          {
+            "backward_ns": 4787409,
+            "forward_ns": 2234049,
+            "thread_ns": 7021458,
+            "wall_ns": 7024903
+          },
+          {
+            "backward_ns": 4787035,
+            "forward_ns": 2315360,
+            "thread_ns": 7102395,
+            "wall_ns": 7106152
+          },
+          {
+            "backward_ns": 4654863,
+            "forward_ns": 2130346,
+            "thread_ns": 6785209,
+            "wall_ns": 6813107
+          },
+          {
+            "backward_ns": 4750136,
+            "forward_ns": 2199332,
+            "thread_ns": 6949468,
+            "wall_ns": 6953003
+          },
+          {
+            "backward_ns": 4726097,
+            "forward_ns": 2151726,
+            "thread_ns": 6877823,
+            "wall_ns": 6880896
+          },
+          {
+            "backward_ns": 4809559,
+            "forward_ns": 2614545,
+            "thread_ns": 7424104,
+            "wall_ns": 7427779
+          },
+          {
+            "backward_ns": 4754411,
+            "forward_ns": 2397165,
+            "thread_ns": 7151576,
+            "wall_ns": 7154848
+          }
+        ],
+        "original": [
+          {
+            "backward_ns": 4053632,
+            "forward_ns": 2430913,
+            "thread_ns": 6484545,
+            "wall_ns": 6487891
+          },
+          {
+            "backward_ns": 3977132,
+            "forward_ns": 2186058,
+            "thread_ns": 6163190,
+            "wall_ns": 6165430
+          },
+          {
+            "backward_ns": 4142450,
+            "forward_ns": 2118812,
+            "thread_ns": 6261262,
+            "wall_ns": 6263874
+          },
+          {
+            "backward_ns": 3986848,
+            "forward_ns": 2174139,
+            "thread_ns": 6160987,
+            "wall_ns": 6164042
+          },
+          {
+            "backward_ns": 4057862,
+            "forward_ns": 2119809,
+            "thread_ns": 6177671,
+            "wall_ns": 6179865
+          },
+          {
+            "backward_ns": 4297553,
+            "forward_ns": 2157230,
+            "thread_ns": 6454783,
+            "wall_ns": 6470837
+          },
+          {
+            "backward_ns": 4291449,
+            "forward_ns": 2364476,
+            "thread_ns": 6655925,
+            "wall_ns": 6658146
+          }
+        ],
+        "padded": [
+          {
+            "backward_ns": 6146682,
+            "forward_ns": 2925067,
+            "thread_ns": 9071749,
+            "wall_ns": 13082331
+          },
+          {
+            "backward_ns": 6138372,
+            "forward_ns": 3230780,
+            "thread_ns": 9369152,
+            "wall_ns": 9372410
+          },
+          {
+            "backward_ns": 6201123,
+            "forward_ns": 3060266,
+            "thread_ns": 9261389,
+            "wall_ns": 9264739
+          },
+          {
+            "backward_ns": 6483801,
+            "forward_ns": 3165899,
+            "thread_ns": 9649700,
+            "wall_ns": 9653031
+          },
+          {
+            "backward_ns": 6237190,
+            "forward_ns": 3083781,
+            "thread_ns": 9320971,
+            "wall_ns": 9324448
+          },
+          {
+            "backward_ns": 6552088,
+            "forward_ns": 3129052,
+            "thread_ns": 9681140,
+            "wall_ns": 9684263
+          },
+          {
+            "backward_ns": 6401174,
+            "forward_ns": 3428358,
+            "thread_ns": 9829532,
+            "wall_ns": 9833227
+          }
+        ],
+        "select": [
+          {
+            "backward_ns": 2070890,
+            "forward_ns": 2023034,
+            "thread_ns": 4093924,
+            "wall_ns": 4096588
+          },
+          {
+            "backward_ns": 2219459,
+            "forward_ns": 1954384,
+            "thread_ns": 4173843,
+            "wall_ns": 4176214
+          },
+          {
+            "backward_ns": 2227015,
+            "forward_ns": 1942594,
+            "thread_ns": 4169609,
+            "wall_ns": 4172493
+          },
+          {
+            "backward_ns": 1967821,
+            "forward_ns": 2327581,
+            "thread_ns": 4295402,
+            "wall_ns": 4297936
+          },
+          {
+            "backward_ns": 1846563,
+            "forward_ns": 1937327,
+            "thread_ns": 3783890,
+            "wall_ns": 3786730
+          },
+          {
+            "backward_ns": 1959644,
+            "forward_ns": 1966647,
+            "thread_ns": 3926291,
+            "wall_ns": 3929067
+          },
+          {
+            "backward_ns": 2468134,
+            "forward_ns": 1760359,
+            "thread_ns": 4228493,
+            "wall_ns": 4231224
+          }
+        ],
+        "selective": [
+          {
+            "backward_ns": 3963690,
+            "forward_ns": 2208558,
+            "thread_ns": 6172248,
+            "wall_ns": 6174202
+          },
+          {
+            "backward_ns": 3991064,
+            "forward_ns": 2340055,
+            "thread_ns": 6331119,
+            "wall_ns": 6348762
+          },
+          {
+            "backward_ns": 4176123,
+            "forward_ns": 2050577,
+            "thread_ns": 6226700,
+            "wall_ns": 6229544
+          },
+          {
+            "backward_ns": 3964126,
+            "forward_ns": 2142911,
+            "thread_ns": 6107037,
+            "wall_ns": 6109198
+          },
+          {
+            "backward_ns": 4339068,
+            "forward_ns": 2162553,
+            "thread_ns": 6501621,
+            "wall_ns": 6504737
+          },
+          {
+            "backward_ns": 3991806,
+            "forward_ns": 2107937,
+            "thread_ns": 6099743,
+            "wall_ns": 6102837
+          },
+          {
+            "backward_ns": 4312530,
+            "forward_ns": 2321806,
+            "thread_ns": 6634336,
+            "wall_ns": 30667079
+          }
+        ],
+        "static": [
+          {
+            "backward_ns": 6262538,
+            "forward_ns": 2323793,
+            "thread_ns": 8586331,
+            "wall_ns": 8589107
+          },
+          {
+            "backward_ns": 6362808,
+            "forward_ns": 2358746,
+            "thread_ns": 8721554,
+            "wall_ns": 8724363
+          },
+          {
+            "backward_ns": 6288911,
+            "forward_ns": 2366847,
+            "thread_ns": 8655758,
+            "wall_ns": 8658880
+          },
+          {
+            "backward_ns": 6274541,
+            "forward_ns": 2364103,
+            "thread_ns": 8638644,
+            "wall_ns": 8641933
+          },
+          {
+            "backward_ns": 6102766,
+            "forward_ns": 2363781,
+            "thread_ns": 8466547,
+            "wall_ns": 8469602
+          },
+          {
+            "backward_ns": 6378504,
+            "forward_ns": 2413829,
+            "thread_ns": 8792333,
+            "wall_ns": 8795499
+          },
+          {
+            "backward_ns": 6517492,
+            "forward_ns": 2210143,
+            "thread_ns": 8727635,
+            "wall_ns": 8730921
+          }
+        ]
+      },
+      "seed": 130127
+    },
+    {
+      "case": {
+        "batch": 2,
+        "checkpoint": false,
+        "dim": 8,
+        "heads": 2,
+        "name": "no-pages",
+        "pattern": "empty",
+        "prior": 0,
+        "segment": 4096,
+        "width": 16384
+      },
+      "medians": {
+        "compact": {
+          "backward_ns": 6850485,
+          "forward_ns": 3825798,
+          "thread_ns": 10679403,
+          "wall_ns": 10683152
+        },
+        "grouped": {
+          "backward_ns": 2416998,
+          "forward_ns": 4111523,
+          "thread_ns": 6528521,
+          "wall_ns": 6531357
+        },
+        "original": {
+          "backward_ns": 6549955,
+          "forward_ns": 3843157,
+          "thread_ns": 10362312,
+          "wall_ns": 10365734
+        },
+        "padded": {
+          "backward_ns": 8200254,
+          "forward_ns": 4528606,
+          "thread_ns": 12750980,
+          "wall_ns": 12802066
+        },
+        "select": {
+          "backward_ns": 4154344,
+          "forward_ns": 3769251,
+          "thread_ns": 7946095,
+          "wall_ns": 7949146
+        },
+        "selective": {
+          "backward_ns": 6579455,
+          "forward_ns": 3712729,
+          "thread_ns": 10254385,
+          "wall_ns": 10257272
+        },
+        "static": {
+          "backward_ns": 8303377,
+          "forward_ns": 3963326,
+          "thread_ns": 12275965,
+          "wall_ns": 12278794
+        }
+      },
+      "samples": {
+        "compact": [
+          {
+            "backward_ns": 6938653,
+            "forward_ns": 3902513,
+            "thread_ns": 10841166,
+            "wall_ns": 10844498
+          },
+          {
+            "backward_ns": 6814943,
+            "forward_ns": 3747223,
+            "thread_ns": 10562166,
+            "wall_ns": 10565270
+          },
+          {
+            "backward_ns": 6851105,
+            "forward_ns": 3773365,
+            "thread_ns": 10624470,
+            "wall_ns": 10627925
+          },
+          {
+            "backward_ns": 6853605,
+            "forward_ns": 3825798,
+            "thread_ns": 10679403,
+            "wall_ns": 10683152
+          },
+          {
+            "backward_ns": 6850485,
+            "forward_ns": 3907812,
+            "thread_ns": 10758297,
+            "wall_ns": 10761673
+          },
+          {
+            "backward_ns": 6788649,
+            "forward_ns": 3895680,
+            "thread_ns": 10684329,
+            "wall_ns": 10687981
+          },
+          {
+            "backward_ns": 6573627,
+            "forward_ns": 3720638,
+            "thread_ns": 10294265,
+            "wall_ns": 10297273
+          }
+        ],
+        "grouped": [
+          {
+            "backward_ns": 2383992,
+            "forward_ns": 4220037,
+            "thread_ns": 6604029,
+            "wall_ns": 6607401
+          },
+          {
+            "backward_ns": 2466909,
+            "forward_ns": 4270260,
+            "thread_ns": 6737169,
+            "wall_ns": 6740264
+          },
+          {
+            "backward_ns": 2449072,
+            "forward_ns": 4190734,
+            "thread_ns": 6639806,
+            "wall_ns": 6642611
+          },
+          {
+            "backward_ns": 2376760,
+            "forward_ns": 4058748,
+            "thread_ns": 6435508,
+            "wall_ns": 6439049
+          },
+          {
+            "backward_ns": 2416998,
+            "forward_ns": 4111523,
+            "thread_ns": 6528521,
+            "wall_ns": 6531357
+          },
+          {
+            "backward_ns": 2422703,
+            "forward_ns": 4035031,
+            "thread_ns": 6457734,
+            "wall_ns": 6460853
+          },
+          {
+            "backward_ns": 2377321,
+            "forward_ns": 4003747,
+            "thread_ns": 6381068,
+            "wall_ns": 6384001
+          }
+        ],
+        "original": [
+          {
+            "backward_ns": 6533610,
+            "forward_ns": 3767198,
+            "thread_ns": 10300808,
+            "wall_ns": 10304373
+          },
+          {
+            "backward_ns": 6576127,
+            "forward_ns": 3843157,
+            "thread_ns": 10419284,
+            "wall_ns": 10422768
+          },
+          {
+            "backward_ns": 6575953,
+            "forward_ns": 3892979,
+            "thread_ns": 10468932,
+            "wall_ns": 18474803
+          },
+          {
+            "backward_ns": 6549955,
+            "forward_ns": 3812357,
+            "thread_ns": 10362312,
+            "wall_ns": 10365734
+          },
+          {
+            "backward_ns": 6400724,
+            "forward_ns": 3880710,
+            "thread_ns": 10281434,
+            "wall_ns": 10284571
+          },
+          {
+            "backward_ns": 6550788,
+            "forward_ns": 3856148,
+            "thread_ns": 10406936,
+            "wall_ns": 10410661
+          },
+          {
+            "backward_ns": 6306219,
+            "forward_ns": 3634379,
+            "thread_ns": 9940598,
+            "wall_ns": 9943516
+          }
+        ],
+        "padded": [
+          {
+            "backward_ns": 8268267,
+            "forward_ns": 4482713,
+            "thread_ns": 12750980,
+            "wall_ns": 12802066
+          },
+          {
+            "backward_ns": 8200254,
+            "forward_ns": 4807329,
+            "thread_ns": 13007583,
+            "wall_ns": 21028655
+          },
+          {
+            "backward_ns": 8143290,
+            "forward_ns": 4694477,
+            "thread_ns": 12837767,
+            "wall_ns": 12840862
+          },
+          {
+            "backward_ns": 8118968,
+            "forward_ns": 4536711,
+            "thread_ns": 12655679,
+            "wall_ns": 12676477
+          },
+          {
+            "backward_ns": 8677299,
+            "forward_ns": 4528606,
+            "thread_ns": 13205905,
+            "wall_ns": 17226489
+          },
+          {
+            "backward_ns": 8248010,
+            "forward_ns": 3981496,
+            "thread_ns": 12229506,
+            "wall_ns": 12231806
+          },
+          {
+            "backward_ns": 8064042,
+            "forward_ns": 4445384,
+            "thread_ns": 12509426,
+            "wall_ns": 12531355
+          }
+        ],
+        "select": [
+          {
+            "backward_ns": 4169448,
+            "forward_ns": 3674757,
+            "thread_ns": 7844205,
+            "wall_ns": 7847919
+          },
+          {
+            "backward_ns": 4132090,
+            "forward_ns": 3489856,
+            "thread_ns": 7621946,
+            "wall_ns": 7625109
+          },
+          {
+            "backward_ns": 4176844,
+            "forward_ns": 3769251,
+            "thread_ns": 7946095,
+            "wall_ns": 7949146
+          },
+          {
+            "backward_ns": 4154344,
+            "forward_ns": 3644549,
+            "thread_ns": 7798893,
+            "wall_ns": 7811900
+          },
+          {
+            "backward_ns": 4269868,
+            "forward_ns": 3782679,
+            "thread_ns": 8052547,
+            "wall_ns": 8055352
+          },
+          {
+            "backward_ns": 4138410,
+            "forward_ns": 4077740,
+            "thread_ns": 8216150,
+            "wall_ns": 8219798
+          },
+          {
+            "backward_ns": 4067249,
+            "forward_ns": 4055204,
+            "thread_ns": 8122453,
+            "wall_ns": 8136455
+          }
+        ],
+        "selective": [
+          {
+            "backward_ns": 6591226,
+            "forward_ns": 3712729,
+            "thread_ns": 10303955,
+            "wall_ns": 12430380
+          },
+          {
+            "backward_ns": 6479816,
+            "forward_ns": 3665087,
+            "thread_ns": 10144903,
+            "wall_ns": 10148330
+          },
+          {
+            "backward_ns": 6361047,
+            "forward_ns": 3678248,
+            "thread_ns": 10039295,
+            "wall_ns": 10043175
+          },
+          {
+            "backward_ns": 6579455,
+            "forward_ns": 3602821,
+            "thread_ns": 10182276,
+            "wall_ns": 10185796
+          },
+          {
+            "backward_ns": 6633604,
+            "forward_ns": 3809280,
+            "thread_ns": 10442884,
+            "wall_ns": 10446271
+          },
+          {
+            "backward_ns": 6607656,
+            "forward_ns": 4175395,
+            "thread_ns": 10783051,
+            "wall_ns": 14802217
+          },
+          {
+            "backward_ns": 6505375,
+            "forward_ns": 3749010,
+            "thread_ns": 10254385,
+            "wall_ns": 10257272
+          }
+        ],
+        "static": [
+          {
+            "backward_ns": 8249251,
+            "forward_ns": 4026714,
+            "thread_ns": 12275965,
+            "wall_ns": 12278794
+          },
+          {
+            "backward_ns": 8258792,
+            "forward_ns": 3963326,
+            "thread_ns": 12222118,
+            "wall_ns": 12225243
+          },
+          {
+            "backward_ns": 8349530,
+            "forward_ns": 3936652,
+            "thread_ns": 12286182,
+            "wall_ns": 12289414
+          },
+          {
+            "backward_ns": 8446122,
+            "forward_ns": 3995189,
+            "thread_ns": 12441311,
+            "wall_ns": 12443723
+          },
+          {
+            "backward_ns": 8251002,
+            "forward_ns": 3995537,
+            "thread_ns": 12246539,
+            "wall_ns": 12248970
+          },
+          {
+            "backward_ns": 8453011,
+            "forward_ns": 3882571,
+            "thread_ns": 12335582,
+            "wall_ns": 12338554
+          },
+          {
+            "backward_ns": 8303377,
+            "forward_ns": 3709869,
+            "thread_ns": 12013246,
+            "wall_ns": 12015692
+          }
+        ]
+      },
+      "seed": 130384
+    },
+    {
+      "case": {
+        "batch": 2,
+        "checkpoint": false,
+        "dim": 8,
+        "heads": 2,
+        "name": "repeated",
+        "pattern": "repeat",
+        "prior": 0,
+        "segment": 4096,
+        "width": 16384
+      },
+      "medians": {
+        "compact": {
+          "backward_ns": 6835418,
+          "forward_ns": 3865511,
+          "thread_ns": 10689884,
+          "wall_ns": 10692384
+        },
+        "grouped": {
+          "backward_ns": 7876397,
+          "forward_ns": 4065698,
+          "thread_ns": 11921789,
+          "wall_ns": 11925140
+        },
+        "original": {
+          "backward_ns": 6452475,
+          "forward_ns": 3804015,
+          "thread_ns": 10177895,
+          "wall_ns": 10180826
+        },
+        "padded": {
+          "backward_ns": 8208452,
+          "forward_ns": 4383828,
+          "thread_ns": 12608029,
+          "wall_ns": 12611097
+        },
+        "select": {
+          "backward_ns": 4242422,
+          "forward_ns": 3496253,
+          "thread_ns": 7656734,
+          "wall_ns": 7669445
+        },
+        "selective": {
+          "backward_ns": 6453396,
+          "forward_ns": 3661174,
+          "thread_ns": 10158565,
+          "wall_ns": 10161456
+        },
+        "static": {
+          "backward_ns": 8559326,
+          "forward_ns": 3935389,
+          "thread_ns": 12517198,
+          "wall_ns": 12519882
+        }
+      },
+      "samples": {
+        "compact": [
+          {
+            "backward_ns": 6835418,
+            "forward_ns": 3958188,
+            "thread_ns": 10793606,
+            "wall_ns": 10796032
+          },
+          {
+            "backward_ns": 6954893,
+            "forward_ns": 3808162,
+            "thread_ns": 10763055,
+            "wall_ns": 10765935
+          },
+          {
+            "backward_ns": 6724562,
+            "forward_ns": 3718309,
+            "thread_ns": 10442871,
+            "wall_ns": 10445209
+          },
+          {
+            "backward_ns": 6788485,
+            "forward_ns": 3865511,
+            "thread_ns": 10653996,
+            "wall_ns": 10656712
+          },
+          {
+            "backward_ns": 6874654,
+            "forward_ns": 3801754,
+            "thread_ns": 10676408,
+            "wall_ns": 10679310
+          },
+          {
+            "backward_ns": 6757834,
+            "forward_ns": 3932050,
+            "thread_ns": 10689884,
+            "wall_ns": 10692384
+          },
+          {
+            "backward_ns": 6905051,
+            "forward_ns": 3869439,
+            "thread_ns": 10774490,
+            "wall_ns": 10776753
+          }
+        ],
+        "grouped": [
+          {
+            "backward_ns": 7856091,
+            "forward_ns": 4065698,
+            "thread_ns": 11921789,
+            "wall_ns": 11925140
+          },
+          {
+            "backward_ns": 7949558,
+            "forward_ns": 4284060,
+            "thread_ns": 12233618,
+            "wall_ns": 12237785
+          },
+          {
+            "backward_ns": 7988012,
+            "forward_ns": 4111514,
+            "thread_ns": 12099526,
+            "wall_ns": 12102186
+          },
+          {
+            "backward_ns": 7871980,
+            "forward_ns": 3845515,
+            "thread_ns": 11717495,
+            "wall_ns": 11720615
+          },
+          {
+            "backward_ns": 7876397,
+            "forward_ns": 3942672,
+            "thread_ns": 11819069,
+            "wall_ns": 11821630
+          },
+          {
+            "backward_ns": 7921714,
+            "forward_ns": 4107201,
+            "thread_ns": 12028915,
+            "wall_ns": 12031571
+          },
+          {
+            "backward_ns": 7858857,
+            "forward_ns": 3931479,
+            "thread_ns": 11790336,
+            "wall_ns": 11793406
+          }
+        ],
+        "original": [
+          {
+            "backward_ns": 6473274,
+            "forward_ns": 3829259,
+            "thread_ns": 10302533,
+            "wall_ns": 10305761
+          },
+          {
+            "backward_ns": 6406102,
+            "forward_ns": 3654982,
+            "thread_ns": 10061084,
+            "wall_ns": 10063584
+          },
+          {
+            "backward_ns": 6492840,
+            "forward_ns": 3812222,
+            "thread_ns": 10305062,
+            "wall_ns": 10307660
+          },
+          {
+            "backward_ns": 6452475,
+            "forward_ns": 3672893,
+            "thread_ns": 10125368,
+            "wall_ns": 10128531
+          },
+          {
+            "backward_ns": 6466023,
+            "forward_ns": 3647984,
+            "thread_ns": 10114007,
+            "wall_ns": 10116504
+          },
+          {
+            "backward_ns": 6382783,
+            "forward_ns": 3804015,
+            "thread_ns": 10186798,
+            "wall_ns": 10189447
+          },
+          {
+            "backward_ns": 6363358,
+            "forward_ns": 3814537,
+            "thread_ns": 10177895,
+            "wall_ns": 10180826
+          }
+        ],
+        "padded": [
+          {
+            "backward_ns": 8105480,
+            "forward_ns": 4304215,
+            "thread_ns": 12409695,
+            "wall_ns": 12412585
+          },
+          {
+            "backward_ns": 8290879,
+            "forward_ns": 4383828,
+            "thread_ns": 12674707,
+            "wall_ns": 12677241
+          },
+          {
+            "backward_ns": 8228727,
+            "forward_ns": 4497360,
+            "thread_ns": 12726087,
+            "wall_ns": 12729112
+          },
+          {
+            "backward_ns": 8095459,
+            "forward_ns": 4245805,
+            "thread_ns": 12341264,
+            "wall_ns": 12343981
+          },
+          {
+            "backward_ns": 8208452,
+            "forward_ns": 4399577,
+            "thread_ns": 12608029,
+            "wall_ns": 12611097
+          },
+          {
+            "backward_ns": 8269464,
+            "forward_ns": 4117312,
+            "thread_ns": 12386776,
+            "wall_ns": 12389605
+          },
+          {
+            "backward_ns": 8192880,
+            "forward_ns": 4456518,
+            "thread_ns": 12649398,
+            "wall_ns": 12652124
+          }
+        ],
+        "select": [
+          {
+            "backward_ns": 4382325,
+            "forward_ns": 3298245,
+            "thread_ns": 7680570,
+            "wall_ns": 7682798
+          },
+          {
+            "backward_ns": 4178536,
+            "forward_ns": 3589342,
+            "thread_ns": 7767878,
+            "wall_ns": 7776311
+          },
+          {
+            "backward_ns": 4242422,
+            "forward_ns": 3362352,
+            "thread_ns": 7604774,
+            "wall_ns": 7607552
+          },
+          {
+            "backward_ns": 4311388,
+            "forward_ns": 3190054,
+            "thread_ns": 7501442,
+            "wall_ns": 7503886
+          },
+          {
+            "backward_ns": 4135449,
+            "forward_ns": 3496253,
+            "thread_ns": 7631702,
+            "wall_ns": 7635358
+          },
+          {
+            "backward_ns": 4334206,
+            "forward_ns": 3647231,
+            "thread_ns": 7981437,
+            "wall_ns": 7984079
+          },
+          {
+            "backward_ns": 4157880,
+            "forward_ns": 3498854,
+            "thread_ns": 7656734,
+            "wall_ns": 7669445
+          }
+        ],
+        "selective": [
+          {
+            "backward_ns": 6596123,
+            "forward_ns": 3644672,
+            "thread_ns": 10240795,
+            "wall_ns": 10243913
+          },
+          {
+            "backward_ns": 6526050,
+            "forward_ns": 3555480,
+            "thread_ns": 10081530,
+            "wall_ns": 10083687
+          },
+          {
+            "backward_ns": 6376768,
+            "forward_ns": 3688899,
+            "thread_ns": 10065667,
+            "wall_ns": 10067720
+          },
+          {
+            "backward_ns": 6406029,
+            "forward_ns": 3786487,
+            "thread_ns": 10192516,
+            "wall_ns": 10194996
+          },
+          {
+            "backward_ns": 6440977,
+            "forward_ns": 3721166,
+            "thread_ns": 10162143,
+            "wall_ns": 10165290
+          },
+          {
+            "backward_ns": 6453396,
+            "forward_ns": 3661174,
+            "thread_ns": 10114570,
+            "wall_ns": 10118026
+          },
+          {
+            "backward_ns": 6503185,
+            "forward_ns": 3655380,
+            "thread_ns": 10158565,
+            "wall_ns": 10161456
+          }
+        ],
+        "static": [
+          {
+            "backward_ns": 8624169,
+            "forward_ns": 3923207,
+            "thread_ns": 12547376,
+            "wall_ns": 12550016
+          },
+          {
+            "backward_ns": 8520809,
+            "forward_ns": 4072231,
+            "thread_ns": 12593040,
+            "wall_ns": 12595567
+          },
+          {
+            "backward_ns": 8559326,
+            "forward_ns": 3895629,
+            "thread_ns": 12454955,
+            "wall_ns": 12457575
+          },
+          {
+            "backward_ns": 8590925,
+            "forward_ns": 3935389,
+            "thread_ns": 12526314,
+            "wall_ns": 12529226
+          },
+          {
+            "backward_ns": 8538301,
+            "forward_ns": 3970329,
+            "thread_ns": 12508630,
+            "wall_ns": 12511244
+          },
+          {
+            "backward_ns": 8513334,
+            "forward_ns": 3957194,
+            "thread_ns": 12470528,
+            "wall_ns": 12473116
+          },
+          {
+            "backward_ns": 8612184,
+            "forward_ns": 3905014,
+            "thread_ns": 12517198,
+            "wall_ns": 12519882
+          }
+        ]
+      },
+      "seed": 130641
+    },
+    {
+      "case": {
+        "batch": 2,
+        "checkpoint": false,
+        "dim": 4,
+        "heads": 2,
+        "name": "prior",
+        "pattern": "random",
+        "prior": 4096,
+        "segment": 4096,
+        "width": 32768
+      },
+      "medians": {
+        "compact": {
+          "backward_ns": 9705763,
+          "forward_ns": 5567238,
+          "thread_ns": 15280928,
+          "wall_ns": 15283981
+        },
+        "grouped": {
+          "backward_ns": 14398797,
+          "forward_ns": 6025431,
+          "thread_ns": 20469554,
+          "wall_ns": 20472893
+        },
+        "original": {
+          "backward_ns": 9331216,
+          "forward_ns": 5426034,
+          "thread_ns": 14702862,
+          "wall_ns": 14706284
+        },
+        "padded": {
+          "backward_ns": 10935458,
+          "forward_ns": 6106933,
+          "thread_ns": 17042391,
+          "wall_ns": 17045450
+        },
+        "select": {
+          "backward_ns": 7213085,
+          "forward_ns": 5888094,
+          "thread_ns": 13124220,
+          "wall_ns": 13202278
+        },
+        "selective": {
+          "backward_ns": 10020886,
+          "forward_ns": 5781454,
+          "thread_ns": 15813664,
+          "wall_ns": 15817440
+        },
+        "static": {
+          "backward_ns": 11802348,
+          "forward_ns": 5718161,
+          "thread_ns": 17488545,
+          "wall_ns": 17545489
+        }
+      },
+      "samples": {
+        "compact": [
+          {
+            "backward_ns": 9705763,
+            "forward_ns": 5660743,
+            "thread_ns": 15366506,
+            "wall_ns": 15370062
+          },
+          {
+            "backward_ns": 9713690,
+            "forward_ns": 5567238,
+            "thread_ns": 15280928,
+            "wall_ns": 15283981
+          },
+          {
+            "backward_ns": 9715206,
+            "forward_ns": 5705236,
+            "thread_ns": 15420442,
+            "wall_ns": 15424357
+          },
+          {
+            "backward_ns": 10167549,
+            "forward_ns": 5979559,
+            "thread_ns": 16147108,
+            "wall_ns": 16150804
+          },
+          {
+            "backward_ns": 9704258,
+            "forward_ns": 5397134,
+            "thread_ns": 15101392,
+            "wall_ns": 15104749
+          },
+          {
+            "backward_ns": 9587981,
+            "forward_ns": 5554992,
+            "thread_ns": 15142973,
+            "wall_ns": 15145518
+          },
+          {
+            "backward_ns": 9577386,
+            "forward_ns": 5348246,
+            "thread_ns": 14925632,
+            "wall_ns": 14928523
+          }
+        ],
+        "grouped": [
+          {
+            "backward_ns": 14385417,
+            "forward_ns": 6018904,
+            "thread_ns": 20404321,
+            "wall_ns": 20407858
+          },
+          {
+            "backward_ns": 14282341,
+            "forward_ns": 6153924,
+            "thread_ns": 20436265,
+            "wall_ns": 20440311
+          },
+          {
+            "backward_ns": 16019553,
+            "forward_ns": 6011420,
+            "thread_ns": 22030973,
+            "wall_ns": 22034160
+          },
+          {
+            "backward_ns": 14444123,
+            "forward_ns": 6025431,
+            "thread_ns": 20469554,
+            "wall_ns": 20472893
+          },
+          {
+            "backward_ns": 14444585,
+            "forward_ns": 6168614,
+            "thread_ns": 20613199,
+            "wall_ns": 20616079
+          },
+          {
+            "backward_ns": 14367213,
+            "forward_ns": 5940076,
+            "thread_ns": 20307289,
+            "wall_ns": 20310380
+          },
+          {
+            "backward_ns": 14398797,
+            "forward_ns": 6143554,
+            "thread_ns": 20542351,
+            "wall_ns": 20545728
+          }
+        ],
+        "original": [
+          {
+            "backward_ns": 9406761,
+            "forward_ns": 5588316,
+            "thread_ns": 14995077,
+            "wall_ns": 14997957
+          },
+          {
+            "backward_ns": 9331216,
+            "forward_ns": 5426034,
+            "thread_ns": 14757250,
+            "wall_ns": 14760163
+          },
+          {
+            "backward_ns": 9296021,
+            "forward_ns": 5402478,
+            "thread_ns": 14698499,
+            "wall_ns": 14701411
+          },
+          {
+            "backward_ns": 9214440,
+            "forward_ns": 5488422,
+            "thread_ns": 14702862,
+            "wall_ns": 14706284
+          },
+          {
+            "backward_ns": 9403943,
+            "forward_ns": 5456831,
+            "thread_ns": 14860774,
+            "wall_ns": 14863169
+          },
+          {
+            "backward_ns": 9371001,
+            "forward_ns": 5180017,
+            "thread_ns": 14551018,
+            "wall_ns": 14553855
+          },
+          {
+            "backward_ns": 9232700,
+            "forward_ns": 5423052,
+            "thread_ns": 14655752,
+            "wall_ns": 14688547
+          }
+        ],
+        "padded": [
+          {
+            "backward_ns": 10935458,
+            "forward_ns": 6106933,
+            "thread_ns": 17042391,
+            "wall_ns": 17045450
+          },
+          {
+            "backward_ns": 10925907,
+            "forward_ns": 5858423,
+            "thread_ns": 16784330,
+            "wall_ns": 16787633
+          },
+          {
+            "backward_ns": 11067308,
+            "forward_ns": 6155431,
+            "thread_ns": 17222739,
+            "wall_ns": 17225754
+          },
+          {
+            "backward_ns": 11092306,
+            "forward_ns": 6152884,
+            "thread_ns": 17245190,
+            "wall_ns": 17248314
+          },
+          {
+            "backward_ns": 10905401,
+            "forward_ns": 5687279,
+            "thread_ns": 16592680,
+            "wall_ns": 16595444
+          },
+          {
+            "backward_ns": 11125381,
+            "forward_ns": 6124888,
+            "thread_ns": 17250269,
+            "wall_ns": 17253034
+          },
+          {
+            "backward_ns": 10875580,
+            "forward_ns": 5921170,
+            "thread_ns": 16796750,
+            "wall_ns": 16799633
+          }
+        ],
+        "select": [
+          {
+            "backward_ns": 7311186,
+            "forward_ns": 5888094,
+            "thread_ns": 13199280,
+            "wall_ns": 13202278
+          },
+          {
+            "backward_ns": 7213085,
+            "forward_ns": 5721689,
+            "thread_ns": 12934774,
+            "wall_ns": 12937616
+          },
+          {
+            "backward_ns": 7179248,
+            "forward_ns": 5882272,
+            "thread_ns": 13061520,
+            "wall_ns": 13063721
+          },
+          {
+            "backward_ns": 7263640,
+            "forward_ns": 6293094,
+            "thread_ns": 13556734,
+            "wall_ns": 13559592
+          },
+          {
+            "backward_ns": 7348592,
+            "forward_ns": 5908192,
+            "thread_ns": 13256784,
+            "wall_ns": 13259929
+          },
+          {
+            "backward_ns": 7150919,
+            "forward_ns": 5973301,
+            "thread_ns": 13124220,
+            "wall_ns": 13127604
+          },
+          {
+            "backward_ns": 7164763,
+            "forward_ns": 5672469,
+            "thread_ns": 12837232,
+            "wall_ns": 16900258
+          }
+        ],
+        "selective": [
+          {
+            "backward_ns": 10200471,
+            "forward_ns": 5862176,
+            "thread_ns": 16062647,
+            "wall_ns": 16066393
+          },
+          {
+            "backward_ns": 10148654,
+            "forward_ns": 5781454,
+            "thread_ns": 15930108,
+            "wall_ns": 15933805
+          },
+          {
+            "backward_ns": 9974132,
+            "forward_ns": 5703550,
+            "thread_ns": 15677682,
+            "wall_ns": 15680846
+          },
+          {
+            "backward_ns": 10069185,
+            "forward_ns": 5798225,
+            "thread_ns": 15867410,
+            "wall_ns": 15870997
+          },
+          {
+            "backward_ns": 9788421,
+            "forward_ns": 5667525,
+            "thread_ns": 15455946,
+            "wall_ns": 15459024
+          },
+          {
+            "backward_ns": 9988047,
+            "forward_ns": 5825617,
+            "thread_ns": 15813664,
+            "wall_ns": 15817440
+          },
+          {
+            "backward_ns": 10020886,
+            "forward_ns": 5461193,
+            "thread_ns": 15482079,
+            "wall_ns": 15485528
+          }
+        ],
+        "static": [
+          {
+            "backward_ns": 11802348,
+            "forward_ns": 5740729,
+            "thread_ns": 17543077,
+            "wall_ns": 17545489
+          },
+          {
+            "backward_ns": 11526203,
+            "forward_ns": 5629759,
+            "thread_ns": 17155962,
+            "wall_ns": 17159017
+          },
+          {
+            "backward_ns": 12016797,
+            "forward_ns": 5718161,
+            "thread_ns": 17734958,
+            "wall_ns": 17738464
+          },
+          {
+            "backward_ns": 12022762,
+            "forward_ns": 6060799,
+            "thread_ns": 18083561,
+            "wall_ns": 18086434
+          },
+          {
+            "backward_ns": 11728508,
+            "forward_ns": 5760037,
+            "thread_ns": 17488545,
+            "wall_ns": 17491435
+          },
+          {
+            "backward_ns": 11807878,
+            "forward_ns": 5562161,
+            "thread_ns": 17370039,
+            "wall_ns": 17372969
+          },
+          {
+            "backward_ns": 11606645,
+            "forward_ns": 5476708,
+            "thread_ns": 17083353,
+            "wall_ns": 25129805
+          }
+        ]
+      },
+      "seed": 130898
+    },
+    {
+      "case": {
+        "batch": 1,
+        "checkpoint": false,
+        "dim": 4,
+        "heads": 2,
+        "name": "shared",
+        "pattern": "random",
+        "prior": 0,
+        "segment": 4096,
+        "width": 65536
+      },
+      "medians": {
+        "compact": {
+          "backward_ns": 15579316,
+          "forward_ns": 9236621,
+          "thread_ns": 24878885,
+          "wall_ns": 24882387
+        },
+        "grouped": {
+          "backward_ns": 22812457,
+          "forward_ns": 10173769,
+          "thread_ns": 32986226,
+          "wall_ns": 32990164
+        },
+        "original": {
+          "backward_ns": 15023994,
+          "forward_ns": 8628525,
+          "thread_ns": 23616856,
+          "wall_ns": 23621603
+        },
+        "padded": {
+          "backward_ns": 16664425,
+          "forward_ns": 9592058,
+          "thread_ns": 26302251,
+          "wall_ns": 26305459
+        },
+        "select": {
+          "backward_ns": 12562007,
+          "forward_ns": 9172683,
+          "thread_ns": 21730298,
+          "wall_ns": 21737547
+        },
+        "selective": {
+          "backward_ns": 16784770,
+          "forward_ns": 9588288,
+          "thread_ns": 26362880,
+          "wall_ns": 26366719
+        },
+        "static": {
+          "backward_ns": 18021995,
+          "forward_ns": 9493305,
+          "thread_ns": 27483961,
+          "wall_ns": 27499758
+        }
+      },
+      "samples": {
+        "compact": [
+          {
+            "backward_ns": 15579316,
+            "forward_ns": 9411356,
+            "thread_ns": 24990672,
+            "wall_ns": 24994322
+          },
+          {
+            "backward_ns": 15447556,
+            "forward_ns": 9045104,
+            "thread_ns": 24492660,
+            "wall_ns": 24496475
+          },
+          {
+            "backward_ns": 15585945,
+            "forward_ns": 9324777,
+            "thread_ns": 24910722,
+            "wall_ns": 24913939
+          },
+          {
+            "backward_ns": 15642264,
+            "forward_ns": 9236621,
+            "thread_ns": 24878885,
+            "wall_ns": 24882387
+          },
+          {
+            "backward_ns": 15429600,
+            "forward_ns": 9153026,
+            "thread_ns": 24582626,
+            "wall_ns": 24586213
+          },
+          {
+            "backward_ns": 15413701,
+            "forward_ns": 9052116,
+            "thread_ns": 24465817,
+            "wall_ns": 24468625
+          },
+          {
+            "backward_ns": 15613342,
+            "forward_ns": 9519070,
+            "thread_ns": 25132412,
+            "wall_ns": 25136411
+          }
+        ],
+        "grouped": [
+          {
+            "backward_ns": 22996269,
+            "forward_ns": 10116707,
+            "thread_ns": 33112976,
+            "wall_ns": 33116669
+          },
+          {
+            "backward_ns": 22785340,
+            "forward_ns": 10189108,
+            "thread_ns": 32974448,
+            "wall_ns": 32978139
+          },
+          {
+            "backward_ns": 22812457,
+            "forward_ns": 10173769,
+            "thread_ns": 32986226,
+            "wall_ns": 32990164
+          },
+          {
+            "backward_ns": 22811976,
+            "forward_ns": 10141728,
+            "thread_ns": 32953704,
+            "wall_ns": 32956622
+          },
+          {
+            "backward_ns": 22999208,
+            "forward_ns": 10270604,
+            "thread_ns": 33269812,
+            "wall_ns": 33273030
+          },
+          {
+            "backward_ns": 22648870,
+            "forward_ns": 10085568,
+            "thread_ns": 32734438,
+            "wall_ns": 32738019
+          },
+          {
+            "backward_ns": 23057716,
+            "forward_ns": 10226219,
+            "thread_ns": 33283935,
+            "wall_ns": 33287802
+          }
+        ],
+        "original": [
+          {
+            "backward_ns": 15135505,
+            "forward_ns": 8481351,
+            "thread_ns": 23616856,
+            "wall_ns": 23621603
+          },
+          {
+            "backward_ns": 15065401,
+            "forward_ns": 8703213,
+            "thread_ns": 23768614,
+            "wall_ns": 23772126
+          },
+          {
+            "backward_ns": 15034652,
+            "forward_ns": 8883505,
+            "thread_ns": 23918157,
+            "wall_ns": 23922087
+          },
+          {
+            "backward_ns": 15023994,
+            "forward_ns": 8430114,
+            "thread_ns": 23454108,
+            "wall_ns": 23458102
+          },
+          {
+            "backward_ns": 14960635,
+            "forward_ns": 8782829,
+            "thread_ns": 23743464,
+            "wall_ns": 23747758
+          },
+          {
+            "backward_ns": 14763819,
+            "forward_ns": 8517660,
+            "thread_ns": 23281479,
+            "wall_ns": 23285663
+          },
+          {
+            "backward_ns": 14963690,
+            "forward_ns": 8628525,
+            "thread_ns": 23592215,
+            "wall_ns": 23603831
+          }
+        ],
+        "padded": [
+          {
+            "backward_ns": 17236601,
+            "forward_ns": 9714219,
+            "thread_ns": 26950820,
+            "wall_ns": 26954734
+          },
+          {
+            "backward_ns": 16717436,
+            "forward_ns": 9259423,
+            "thread_ns": 25976859,
+            "wall_ns": 25980335
+          },
+          {
+            "backward_ns": 16664425,
+            "forward_ns": 9592058,
+            "thread_ns": 26256483,
+            "wall_ns": 26290149
+          },
+          {
+            "backward_ns": 16585219,
+            "forward_ns": 9400039,
+            "thread_ns": 25985258,
+            "wall_ns": 25988558
+          },
+          {
+            "backward_ns": 16654978,
+            "forward_ns": 9705032,
+            "thread_ns": 26360010,
+            "wall_ns": 26362741
+          },
+          {
+            "backward_ns": 17099627,
+            "forward_ns": 9388609,
+            "thread_ns": 26488236,
+            "wall_ns": 26491062
+          },
+          {
+            "backward_ns": 16546660,
+            "forward_ns": 9755591,
+            "thread_ns": 26302251,
+            "wall_ns": 26305459
+          }
+        ],
+        "select": [
+          {
+            "backward_ns": 12669756,
+            "forward_ns": 9497455,
+            "thread_ns": 22167211,
+            "wall_ns": 22170769
+          },
+          {
+            "backward_ns": 12474537,
+            "forward_ns": 8873244,
+            "thread_ns": 21347781,
+            "wall_ns": 21399356
+          },
+          {
+            "backward_ns": 12681479,
+            "forward_ns": 9161036,
+            "thread_ns": 21842515,
+            "wall_ns": 21845627
+          },
+          {
+            "backward_ns": 12562007,
+            "forward_ns": 9172683,
+            "thread_ns": 21734690,
+            "wall_ns": 21737547
+          },
+          {
+            "backward_ns": 12291809,
+            "forward_ns": 9354303,
+            "thread_ns": 21646112,
+            "wall_ns": 21649368
+          },
+          {
+            "backward_ns": 12604809,
+            "forward_ns": 9106016,
+            "thread_ns": 21710825,
+            "wall_ns": 21713094
+          },
+          {
+            "backward_ns": 12342539,
+            "forward_ns": 9387759,
+            "thread_ns": 21730298,
+            "wall_ns": 25741186
+          }
+        ],
+        "selective": [
+          {
+            "backward_ns": 16654820,
+            "forward_ns": 9542310,
+            "thread_ns": 26197130,
+            "wall_ns": 26201150
+          },
+          {
+            "backward_ns": 16565150,
+            "forward_ns": 9588288,
+            "thread_ns": 26153438,
+            "wall_ns": 26156777
+          },
+          {
+            "backward_ns": 16861148,
+            "forward_ns": 9603977,
+            "thread_ns": 26465125,
+            "wall_ns": 26469107
+          },
+          {
+            "backward_ns": 16748738,
+            "forward_ns": 9545961,
+            "thread_ns": 26294699,
+            "wall_ns": 26298189
+          },
+          {
+            "backward_ns": 16784770,
+            "forward_ns": 9614891,
+            "thread_ns": 26399661,
+            "wall_ns": 26433557
+          },
+          {
+            "backward_ns": 16875825,
+            "forward_ns": 9487055,
+            "thread_ns": 26362880,
+            "wall_ns": 26366719
+          },
+          {
+            "backward_ns": 17089948,
+            "forward_ns": 9924149,
+            "thread_ns": 27014097,
+            "wall_ns": 35057963
+          }
+        ],
+        "static": [
+          {
+            "backward_ns": 18021995,
+            "forward_ns": 9604233,
+            "thread_ns": 27626228,
+            "wall_ns": 27628880
+          },
+          {
+            "backward_ns": 17525341,
+            "forward_ns": 9662869,
+            "thread_ns": 27188210,
+            "wall_ns": 27230305
+          },
+          {
+            "backward_ns": 18166880,
+            "forward_ns": 9317081,
+            "thread_ns": 27483961,
+            "wall_ns": 27499758
+          },
+          {
+            "backward_ns": 17950643,
+            "forward_ns": 9369552,
+            "thread_ns": 27320195,
+            "wall_ns": 27323057
+          },
+          {
+            "backward_ns": 18383384,
+            "forward_ns": 9493305,
+            "thread_ns": 27876689,
+            "wall_ns": 27880021
+          },
+          {
+            "backward_ns": 17581407,
+            "forward_ns": 9269520,
+            "thread_ns": 26850927,
+            "wall_ns": 26854232
+          },
+          {
+            "backward_ns": 18058460,
+            "forward_ns": 9574181,
+            "thread_ns": 27632641,
+            "wall_ns": 27636184
+          }
+        ]
+      },
+      "seed": 131155
+    },
+    {
+      "case": {
+        "batch": 1,
+        "checkpoint": false,
+        "dim": 4,
+        "heads": 2,
+        "name": "hot-page",
+        "pattern": "repeat",
+        "prior": 0,
+        "segment": 4096,
+        "width": 65536
+      },
+      "medians": {
+        "compact": {
+          "backward_ns": 15807037,
+          "forward_ns": 9087081,
+          "thread_ns": 24821992,
+          "wall_ns": 25128318
+        },
+        "grouped": {
+          "backward_ns": 17434121,
+          "forward_ns": 10080251,
+          "thread_ns": 27514372,
+          "wall_ns": 27518184
+        },
+        "original": {
+          "backward_ns": 15134289,
+          "forward_ns": 8539655,
+          "thread_ns": 23721163,
+          "wall_ns": 23724073
+        },
+        "padded": {
+          "backward_ns": 15575803,
+          "forward_ns": 9617935,
+          "thread_ns": 25204120,
+          "wall_ns": 25418993
+        },
+        "select": {
+          "backward_ns": 12194496,
+          "forward_ns": 9490616,
+          "thread_ns": 21782196,
+          "wall_ns": 21927701
+        },
+        "selective": {
+          "backward_ns": 15638832,
+          "forward_ns": 9520426,
+          "thread_ns": 25139212,
+          "wall_ns": 25143583
+        },
+        "static": {
+          "backward_ns": 16957861,
+          "forward_ns": 9377985,
+          "thread_ns": 26326634,
+          "wall_ns": 26408852
+        }
+      },
+      "samples": {
+        "compact": [
+          {
+            "backward_ns": 15523251,
+            "forward_ns": 8621843,
+            "thread_ns": 24145094,
+            "wall_ns": 24149316
+          },
+          {
+            "backward_ns": 15825935,
+            "forward_ns": 8996057,
+            "thread_ns": 24821992,
+            "wall_ns": 24825547
+          },
+          {
+            "backward_ns": 15513044,
+            "forward_ns": 9087081,
+            "thread_ns": 24600125,
+            "wall_ns": 24604278
+          },
+          {
+            "backward_ns": 15973434,
+            "forward_ns": 9150283,
+            "thread_ns": 25123717,
+            "wall_ns": 25128318
+          },
+          {
+            "backward_ns": 15646155,
+            "forward_ns": 8977125,
+            "thread_ns": 24623280,
+            "wall_ns": 32662448
+          },
+          {
+            "backward_ns": 16081663,
+            "forward_ns": 9245587,
+            "thread_ns": 25327250,
+            "wall_ns": 25331136
+          },
+          {
+            "backward_ns": 15807037,
+            "forward_ns": 9416715,
+            "thread_ns": 25223752,
+            "wall_ns": 25229149
+          }
+        ],
+        "grouped": [
+          {
+            "backward_ns": 17304771,
+            "forward_ns": 9705176,
+            "thread_ns": 27009947,
+            "wall_ns": 27013276
+          },
+          {
+            "backward_ns": 17529372,
+            "forward_ns": 10247470,
+            "thread_ns": 27776842,
+            "wall_ns": 31811676
+          },
+          {
+            "backward_ns": 17513030,
+            "forward_ns": 10175713,
+            "thread_ns": 27688743,
+            "wall_ns": 27708127
+          },
+          {
+            "backward_ns": 17389906,
+            "forward_ns": 10032626,
+            "thread_ns": 27422532,
+            "wall_ns": 27426193
+          },
+          {
+            "backward_ns": 17434121,
+            "forward_ns": 10080251,
+            "thread_ns": 27514372,
+            "wall_ns": 27518184
+          },
+          {
+            "backward_ns": 17417458,
+            "forward_ns": 10143797,
+            "thread_ns": 27561255,
+            "wall_ns": 27579849
+          },
+          {
+            "backward_ns": 17445265,
+            "forward_ns": 10039625,
+            "thread_ns": 27484890,
+            "wall_ns": 27488549
+          }
+        ],
+        "original": [
+          {
+            "backward_ns": 14785269,
+            "forward_ns": 8453208,
+            "thread_ns": 23238477,
+            "wall_ns": 23242041
+          },
+          {
+            "backward_ns": 15459055,
+            "forward_ns": 8920699,
+            "thread_ns": 24379754,
+            "wall_ns": 24384042
+          },
+          {
+            "backward_ns": 15134289,
+            "forward_ns": 8647227,
+            "thread_ns": 23781516,
+            "wall_ns": 31815287
+          },
+          {
+            "backward_ns": 15080145,
+            "forward_ns": 8641018,
+            "thread_ns": 23721163,
+            "wall_ns": 23724073
+          },
+          {
+            "backward_ns": 15136736,
+            "forward_ns": 8539655,
+            "thread_ns": 23676391,
+            "wall_ns": 23692219
+          },
+          {
+            "backward_ns": 15357062,
+            "forward_ns": 8506438,
+            "thread_ns": 23863500,
+            "wall_ns": 23868097
+          },
+          {
+            "backward_ns": 14948319,
+            "forward_ns": 8510581,
+            "thread_ns": 23458900,
+            "wall_ns": 23462848
+          }
+        ],
+        "padded": [
+          {
+            "backward_ns": 15355215,
+            "forward_ns": 9848905,
+            "thread_ns": 25204120,
+            "wall_ns": 25207474
+          },
+          {
+            "backward_ns": 15997009,
+            "forward_ns": 9898108,
+            "thread_ns": 25895117,
+            "wall_ns": 25898078
+          },
+          {
+            "backward_ns": 15408741,
+            "forward_ns": 9583579,
+            "thread_ns": 24992320,
+            "wall_ns": 24995311
+          },
+          {
+            "backward_ns": 15575803,
+            "forward_ns": 9526988,
+            "thread_ns": 25102791,
+            "wall_ns": 33145618
+          },
+          {
+            "backward_ns": 15797371,
+            "forward_ns": 9617935,
+            "thread_ns": 25415306,
+            "wall_ns": 25418993
+          },
+          {
+            "backward_ns": 15826212,
+            "forward_ns": 10043078,
+            "thread_ns": 25869290,
+            "wall_ns": 25872826
+          },
+          {
+            "backward_ns": 15389255,
+            "forward_ns": 9592994,
+            "thread_ns": 24982249,
+            "wall_ns": 24985425
+          }
+        ],
+        "select": [
+          {
+            "backward_ns": 11975168,
+            "forward_ns": 9475017,
+            "thread_ns": 21450185,
+            "wall_ns": 21452925
+          },
+          {
+            "backward_ns": 13151028,
+            "forward_ns": 9717288,
+            "thread_ns": 22868316,
+            "wall_ns": 58902777
+          },
+          {
+            "backward_ns": 11938226,
+            "forward_ns": 9490616,
+            "thread_ns": 21428842,
+            "wall_ns": 21432227
+          },
+          {
+            "backward_ns": 12498199,
+            "forward_ns": 9426864,
+            "thread_ns": 21925063,
+            "wall_ns": 21927701
+          },
+          {
+            "backward_ns": 12194496,
+            "forward_ns": 9569110,
+            "thread_ns": 21763606,
+            "wall_ns": 29794135
+          },
+          {
+            "backward_ns": 12440837,
+            "forward_ns": 9475014,
+            "thread_ns": 21915851,
+            "wall_ns": 21918648
+          },
+          {
+            "backward_ns": 12177202,
+            "forward_ns": 9604994,
+            "thread_ns": 21782196,
+            "wall_ns": 29817299
+          }
+        ],
+        "selective": [
+          {
+            "backward_ns": 15245807,
+            "forward_ns": 9138490,
+            "thread_ns": 24384297,
+            "wall_ns": 24388200
+          },
+          {
+            "backward_ns": 15580549,
+            "forward_ns": 9552790,
+            "thread_ns": 25133339,
+            "wall_ns": 25136812
+          },
+          {
+            "backward_ns": 15891445,
+            "forward_ns": 9611484,
+            "thread_ns": 25502929,
+            "wall_ns": 25507073
+          },
+          {
+            "backward_ns": 15764417,
+            "forward_ns": 9599959,
+            "thread_ns": 25364376,
+            "wall_ns": 33400571
+          },
+          {
+            "backward_ns": 15618786,
+            "forward_ns": 9520426,
+            "thread_ns": 25139212,
+            "wall_ns": 25143583
+          },
+          {
+            "backward_ns": 15638832,
+            "forward_ns": 9464677,
+            "thread_ns": 25103509,
+            "wall_ns": 25121672
+          },
+          {
+            "backward_ns": 16042606,
+            "forward_ns": 9344581,
+            "thread_ns": 25387187,
+            "wall_ns": 33476614
+          }
+        ],
+        "static": [
+          {
+            "backward_ns": 16957861,
+            "forward_ns": 9368773,
+            "thread_ns": 26326634,
+            "wall_ns": 26329751
+          },
+          {
+            "backward_ns": 17552874,
+            "forward_ns": 9888396,
+            "thread_ns": 27441270,
+            "wall_ns": 43460865
+          },
+          {
+            "backward_ns": 16935919,
+            "forward_ns": 9377985,
+            "thread_ns": 26313904,
+            "wall_ns": 42350335
+          },
+          {
+            "backward_ns": 16951791,
+            "forward_ns": 9356061,
+            "thread_ns": 26307852,
+            "wall_ns": 26310698
+          },
+          {
+            "backward_ns": 16955057,
+            "forward_ns": 9327299,
+            "thread_ns": 26282356,
+            "wall_ns": 26285553
+          },
+          {
+            "backward_ns": 16979440,
+            "forward_ns": 9425339,
+            "thread_ns": 26404779,
+            "wall_ns": 26408852
+          },
+          {
+            "backward_ns": 17081795,
+            "forward_ns": 9384479,
+            "thread_ns": 26466274,
+            "wall_ns": 26469343
+          }
+        ]
+      },
+      "seed": 131412
+    },
+    {
+      "case": {
+        "batch": 1,
+        "checkpoint": false,
+        "dim": 2,
+        "heads": 4,
+        "name": "wide",
+        "pattern": "random",
+        "prior": 0,
+        "segment": 4096,
+        "width": 65536
+      },
+      "medians": {
+        "compact": {
+          "backward_ns": 15867028,
+          "forward_ns": 9295245,
+          "thread_ns": 25103904,
+          "wall_ns": 25107397
+        },
+        "grouped": {
+          "backward_ns": 23196249,
+          "forward_ns": 10254659,
+          "thread_ns": 33478960,
+          "wall_ns": 33617832
+        },
+        "original": {
+          "backward_ns": 15173270,
+          "forward_ns": 8720282,
+          "thread_ns": 24032070,
+          "wall_ns": 24401172
+        },
+        "padded": {
+          "backward_ns": 16965591,
+          "forward_ns": 9790789,
+          "thread_ns": 26706725,
+          "wall_ns": 26710179
+        },
+        "select": {
+          "backward_ns": 12557560,
+          "forward_ns": 9307440,
+          "thread_ns": 21889120,
+          "wall_ns": 22341639
+        },
+        "selective": {
+          "backward_ns": 16934892,
+          "forward_ns": 9661158,
+          "thread_ns": 26639660,
+          "wall_ns": 26857334
+        },
+        "static": {
+          "backward_ns": 18580038,
+          "forward_ns": 9710455,
+          "thread_ns": 28411681,
+          "wall_ns": 28616625
+        }
+      },
+      "samples": {
+        "compact": [
+          {
+            "backward_ns": 15877667,
+            "forward_ns": 9402511,
+            "thread_ns": 25280178,
+            "wall_ns": 25284253
+          },
+          {
+            "backward_ns": 15372562,
+            "forward_ns": 9232840,
+            "thread_ns": 24605402,
+            "wall_ns": 24608705
+          },
+          {
+            "backward_ns": 18824085,
+            "forward_ns": 11138300,
+            "thread_ns": 29962385,
+            "wall_ns": 29966067
+          },
+          {
+            "backward_ns": 16083840,
+            "forward_ns": 9392353,
+            "thread_ns": 25476193,
+            "wall_ns": 25504412
+          },
+          {
+            "backward_ns": 15719311,
+            "forward_ns": 9244194,
+            "thread_ns": 24963505,
+            "wall_ns": 24967320
+          },
+          {
+            "backward_ns": 15808659,
+            "forward_ns": 9295245,
+            "thread_ns": 25103904,
+            "wall_ns": 25107397
+          },
+          {
+            "backward_ns": 15867028,
+            "forward_ns": 9185938,
+            "thread_ns": 25052966,
+            "wall_ns": 25057687
+          }
+        ],
+        "grouped": [
+          {
+            "backward_ns": 23196249,
+            "forward_ns": 10189337,
+            "thread_ns": 33385586,
+            "wall_ns": 41414584
+          },
+          {
+            "backward_ns": 23906266,
+            "forward_ns": 10522810,
+            "thread_ns": 34429076,
+            "wall_ns": 58450372
+          },
+          {
+            "backward_ns": 23724695,
+            "forward_ns": 10254659,
+            "thread_ns": 33979354,
+            "wall_ns": 33982952
+          },
+          {
+            "backward_ns": 22927809,
+            "forward_ns": 10033508,
+            "thread_ns": 32961317,
+            "wall_ns": 32965579
+          },
+          {
+            "backward_ns": 23071677,
+            "forward_ns": 10407283,
+            "thread_ns": 33478960,
+            "wall_ns": 33482901
+          },
+          {
+            "backward_ns": 22998110,
+            "forward_ns": 10074020,
+            "thread_ns": 33072130,
+            "wall_ns": 33075845
+          },
+          {
+            "backward_ns": 23234505,
+            "forward_ns": 10378747,
+            "thread_ns": 33613252,
+            "wall_ns": 33617832
+          }
+        ],
+        "original": [
+          {
+            "backward_ns": 15217874,
+            "forward_ns": 9179626,
+            "thread_ns": 24397500,
+            "wall_ns": 24401172
+          },
+          {
+            "backward_ns": 15173270,
+            "forward_ns": 8507120,
+            "thread_ns": 23680390,
+            "wall_ns": 23683282
+          },
+          {
+            "backward_ns": 15549210,
+            "forward_ns": 8907066,
+            "thread_ns": 24456276,
+            "wall_ns": 24460456
+          },
+          {
+            "backward_ns": 14977220,
+            "forward_ns": 8505047,
+            "thread_ns": 23482267,
+            "wall_ns": 27495299
+          },
+          {
+            "backward_ns": 15066777,
+            "forward_ns": 8537185,
+            "thread_ns": 23603962,
+            "wall_ns": 23607749
+          },
+          {
+            "backward_ns": 15145207,
+            "forward_ns": 9003529,
+            "thread_ns": 24148736,
+            "wall_ns": 24180226
+          },
+          {
+            "backward_ns": 15311788,
+            "forward_ns": 8720282,
+            "thread_ns": 24032070,
+            "wall_ns": 44042038
+          }
+        ],
+        "padded": [
+          {
+            "backward_ns": 17534596,
+            "forward_ns": 10551737,
+            "thread_ns": 28086333,
+            "wall_ns": 28089867
+          },
+          {
+            "backward_ns": 16838147,
+            "forward_ns": 9868578,
+            "thread_ns": 26706725,
+            "wall_ns": 26710179
+          },
+          {
+            "backward_ns": 16965591,
+            "forward_ns": 9790789,
+            "thread_ns": 26756380,
+            "wall_ns": 26759410
+          },
+          {
+            "backward_ns": 16606383,
+            "forward_ns": 9910111,
+            "thread_ns": 26516494,
+            "wall_ns": 26519407
+          },
+          {
+            "backward_ns": 16442527,
+            "forward_ns": 9198008,
+            "thread_ns": 25640535,
+            "wall_ns": 25657016
+          },
+          {
+            "backward_ns": 17199412,
+            "forward_ns": 9289571,
+            "thread_ns": 26488983,
+            "wall_ns": 26491948
+          },
+          {
+            "backward_ns": 17119349,
+            "forward_ns": 9601771,
+            "thread_ns": 26721120,
+            "wall_ns": 26724692
+          }
+        ],
+        "select": [
+          {
+            "backward_ns": 13066139,
+            "forward_ns": 10121796,
+            "thread_ns": 23187935,
+            "wall_ns": 23191872
+          },
+          {
+            "backward_ns": 12353714,
+            "forward_ns": 9122430,
+            "thread_ns": 21476144,
+            "wall_ns": 21478993
+          },
+          {
+            "backward_ns": 12557560,
+            "forward_ns": 9331560,
+            "thread_ns": 21889120,
+            "wall_ns": 29907249
+          },
+          {
+            "backward_ns": 13031547,
+            "forward_ns": 9307440,
+            "thread_ns": 22338987,
+            "wall_ns": 22341639
+          },
+          {
+            "backward_ns": 12454569,
+            "forward_ns": 9154330,
+            "thread_ns": 21608899,
+            "wall_ns": 21611848
+          },
+          {
+            "backward_ns": 12459671,
+            "forward_ns": 9099084,
+            "thread_ns": 21558755,
+            "wall_ns": 21561948
+          },
+          {
+            "backward_ns": 13090057,
+            "forward_ns": 9939542,
+            "thread_ns": 23029599,
+            "wall_ns": 23032715
+          }
+        ],
+        "selective": [
+          {
+            "backward_ns": 16934892,
+            "forward_ns": 9908878,
+            "thread_ns": 26843770,
+            "wall_ns": 26857334
+          },
+          {
+            "backward_ns": 16985312,
+            "forward_ns": 10089369,
+            "thread_ns": 27074681,
+            "wall_ns": 27090646
+          },
+          {
+            "backward_ns": 16799662,
+            "forward_ns": 9477017,
+            "thread_ns": 26276679,
+            "wall_ns": 30300394
+          },
+          {
+            "backward_ns": 16519129,
+            "forward_ns": 9661158,
+            "thread_ns": 26180287,
+            "wall_ns": 26184047
+          },
+          {
+            "backward_ns": 16883554,
+            "forward_ns": 9434517,
+            "thread_ns": 26318071,
+            "wall_ns": 26321370
+          },
+          {
+            "backward_ns": 17043426,
+            "forward_ns": 9942164,
+            "thread_ns": 26985590,
+            "wall_ns": 26990030
+          },
+          {
+            "backward_ns": 17059498,
+            "forward_ns": 9580162,
+            "thread_ns": 26639660,
+            "wall_ns": 26643991
+          }
+        ],
+        "static": [
+          {
+            "backward_ns": 18580038,
+            "forward_ns": 9831708,
+            "thread_ns": 28411746,
+            "wall_ns": 52449577
+          },
+          {
+            "backward_ns": 18132314,
+            "forward_ns": 9412786,
+            "thread_ns": 27545100,
+            "wall_ns": 30862365
+          },
+          {
+            "backward_ns": 18967620,
+            "forward_ns": 11017604,
+            "thread_ns": 29985224,
+            "wall_ns": 29988360
+          },
+          {
+            "backward_ns": 18701226,
+            "forward_ns": 9710455,
+            "thread_ns": 28411681,
+            "wall_ns": 28415228
+          },
+          {
+            "backward_ns": 17581208,
+            "forward_ns": 9234836,
+            "thread_ns": 26816044,
+            "wall_ns": 26819603
+          },
+          {
+            "backward_ns": 18688482,
+            "forward_ns": 9924303,
+            "thread_ns": 28612785,
+            "wall_ns": 28616625
+          },
+          {
+            "backward_ns": 18446852,
+            "forward_ns": 9444385,
+            "thread_ns": 27891237,
+            "wall_ns": 27894685
+          }
+        ]
+      },
+      "seed": 131669
+    },
+    {
+      "case": {
+        "batch": 1,
+        "checkpoint": true,
+        "dim": 4,
+        "heads": 2,
+        "name": "replay",
+        "pattern": "random",
+        "prior": 0,
+        "segment": 1024,
+        "width": 65536
+      },
+      "medians": {
+        "compact": {
+          "backward_ns": 133849286,
+          "forward_ns": 45493482,
+          "thread_ns": 179474725,
+          "wall_ns": 189561701
+        },
+        "grouped": {
+          "backward_ns": 191270516,
+          "forward_ns": 62016598,
+          "thread_ns": 253510154,
+          "wall_ns": 269564781
+        },
+        "original": {
+          "backward_ns": 124669747,
+          "forward_ns": 43447016,
+          "thread_ns": 168176181,
+          "wall_ns": 180216509
+        },
+        "padded": {
+          "backward_ns": 168380019,
+          "forward_ns": 62715524,
+          "thread_ns": 307408549,
+          "wall_ns": 307425938
+        },
+        "select": {
+          "backward_ns": 125755548,
+          "forward_ns": 43867445,
+          "thread_ns": 169644538,
+          "wall_ns": 170237332
+        },
+        "selective": {
+          "backward_ns": 165500006,
+          "forward_ns": 63244106,
+          "thread_ns": 234634146,
+          "wall_ns": 306751173
+        },
+        "static": {
+          "backward_ns": 167041922,
+          "forward_ns": 60003183,
+          "thread_ns": 227057478,
+          "wall_ns": 275155360
+        }
+      },
+      "samples": {
+        "compact": [
+          {
+            "backward_ns": 136925459,
+            "forward_ns": 45708982,
+            "thread_ns": 182634441,
+            "wall_ns": 386751278
+          },
+          {
+            "backward_ns": 130684629,
+            "forward_ns": 45329768,
+            "thread_ns": 176014397,
+            "wall_ns": 176021015
+          },
+          {
+            "backward_ns": 132607943,
+            "forward_ns": 44645743,
+            "thread_ns": 177253686,
+            "wall_ns": 177260266
+          },
+          {
+            "backward_ns": 133849286,
+            "forward_ns": 45625439,
+            "thread_ns": 179474725,
+            "wall_ns": 179481233
+          },
+          {
+            "backward_ns": 132360878,
+            "forward_ns": 45170927,
+            "thread_ns": 177531805,
+            "wall_ns": 189561701
+          },
+          {
+            "backward_ns": 222552344,
+            "forward_ns": 45798705,
+            "thread_ns": 268351049,
+            "wall_ns": 284458151
+          },
+          {
+            "backward_ns": 135107643,
+            "forward_ns": 45493482,
+            "thread_ns": 180601125,
+            "wall_ns": 276702117
+          }
+        ],
+        "grouped": [
+          {
+            "backward_ns": 197230074,
+            "forward_ns": 160827275,
+            "thread_ns": 358057349,
+            "wall_ns": 478195383
+          },
+          {
+            "backward_ns": 192232163,
+            "forward_ns": 62016598,
+            "thread_ns": 254248761,
+            "wall_ns": 254255943
+          },
+          {
+            "backward_ns": 190201566,
+            "forward_ns": 62262245,
+            "thread_ns": 252463811,
+            "wall_ns": 252515194
+          },
+          {
+            "backward_ns": 190779044,
+            "forward_ns": 61348255,
+            "thread_ns": 252127299,
+            "wall_ns": 252144648
+          },
+          {
+            "backward_ns": 197724101,
+            "forward_ns": 61613587,
+            "thread_ns": 259337688,
+            "wall_ns": 271357410
+          },
+          {
+            "backward_ns": 190641560,
+            "forward_ns": 61937094,
+            "thread_ns": 252578654,
+            "wall_ns": 276621682
+          },
+          {
+            "backward_ns": 191270516,
+            "forward_ns": 62239638,
+            "thread_ns": 253510154,
+            "wall_ns": 269564781
+          }
+        ],
+        "original": [
+          {
+            "backward_ns": 132070143,
+            "forward_ns": 43966593,
+            "thread_ns": 176036736,
+            "wall_ns": 192188699
+          },
+          {
+            "backward_ns": 192983294,
+            "forward_ns": 43137806,
+            "thread_ns": 236121100,
+            "wall_ns": 236128068
+          },
+          {
+            "backward_ns": 124121077,
+            "forward_ns": 43447016,
+            "thread_ns": 167568093,
+            "wall_ns": 167574337
+          },
+          {
+            "backward_ns": 124228524,
+            "forward_ns": 42934969,
+            "thread_ns": 167163493,
+            "wall_ns": 167169704
+          },
+          {
+            "backward_ns": 124987149,
+            "forward_ns": 122180717,
+            "thread_ns": 247167866,
+            "wall_ns": 247174500
+          },
+          {
+            "backward_ns": 124669747,
+            "forward_ns": 43506434,
+            "thread_ns": 168176181,
+            "wall_ns": 180216509
+          },
+          {
+            "backward_ns": 124605574,
+            "forward_ns": 43214339,
+            "thread_ns": 167819913,
+            "wall_ns": 167836309
+          }
+        ],
+        "padded": [
+          {
+            "backward_ns": 166582393,
+            "forward_ns": 144104799,
+            "thread_ns": 310687192,
+            "wall_ns": 334722654
+          },
+          {
+            "backward_ns": 168559396,
+            "forward_ns": 62715524,
+            "thread_ns": 231274920,
+            "wall_ns": 231280948
+          },
+          {
+            "backward_ns": 245694251,
+            "forward_ns": 61714298,
+            "thread_ns": 307408549,
+            "wall_ns": 307425938
+          },
+          {
+            "backward_ns": 166175713,
+            "forward_ns": 62544914,
+            "thread_ns": 228720627,
+            "wall_ns": 228759925
+          },
+          {
+            "backward_ns": 168380019,
+            "forward_ns": 62605532,
+            "thread_ns": 230985551,
+            "wall_ns": 230991745
+          },
+          {
+            "backward_ns": 167821615,
+            "forward_ns": 163744361,
+            "thread_ns": 331565976,
+            "wall_ns": 343688308
+          },
+          {
+            "backward_ns": 265924266,
+            "forward_ns": 63588439,
+            "thread_ns": 329512705,
+            "wall_ns": 429706102
+          }
+        ],
+        "select": [
+          {
+            "backward_ns": 126344637,
+            "forward_ns": 43886482,
+            "thread_ns": 170231119,
+            "wall_ns": 170237332
+          },
+          {
+            "backward_ns": 124581908,
+            "forward_ns": 43727110,
+            "thread_ns": 168309018,
+            "wall_ns": 168325646
+          },
+          {
+            "backward_ns": 126351868,
+            "forward_ns": 43249623,
+            "thread_ns": 169601491,
+            "wall_ns": 169607079
+          },
+          {
+            "backward_ns": 125550243,
+            "forward_ns": 44291825,
+            "thread_ns": 169842068,
+            "wall_ns": 169846966
+          },
+          {
+            "backward_ns": 127660794,
+            "forward_ns": 43867445,
+            "thread_ns": 171528239,
+            "wall_ns": 171545358
+          },
+          {
+            "backward_ns": 125755548,
+            "forward_ns": 43888990,
+            "thread_ns": 169644538,
+            "wall_ns": 193682008
+          },
+          {
+            "backward_ns": 125480156,
+            "forward_ns": 42945942,
+            "thread_ns": 168426098,
+            "wall_ns": 184459300
+          }
+        ],
+        "selective": [
+          {
+            "backward_ns": 170430786,
+            "forward_ns": 64203360,
+            "thread_ns": 234634146,
+            "wall_ns": 510788426
+          },
+          {
+            "backward_ns": 250046869,
+            "forward_ns": 61640856,
+            "thread_ns": 311687725,
+            "wall_ns": 311735078
+          },
+          {
+            "backward_ns": 163765134,
+            "forward_ns": 60859308,
+            "thread_ns": 224624442,
+            "wall_ns": 224631365
+          },
+          {
+            "backward_ns": 165500006,
+            "forward_ns": 141243605,
+            "thread_ns": 306743611,
+            "wall_ns": 306751173
+          },
+          {
+            "backward_ns": 163872648,
+            "forward_ns": 63244106,
+            "thread_ns": 227116754,
+            "wall_ns": 231133457
+          },
+          {
+            "backward_ns": 163567885,
+            "forward_ns": 61778321,
+            "thread_ns": 225346206,
+            "wall_ns": 233406974
+          },
+          {
+            "backward_ns": 166465950,
+            "forward_ns": 145198625,
+            "thread_ns": 311664575,
+            "wall_ns": 391760994
+          }
+        ],
+        "static": [
+          {
+            "backward_ns": 167934403,
+            "forward_ns": 60074995,
+            "thread_ns": 228009398,
+            "wall_ns": 288066556
+          },
+          {
+            "backward_ns": 164976831,
+            "forward_ns": 59701145,
+            "thread_ns": 224677976,
+            "wall_ns": 224683616
+          },
+          {
+            "backward_ns": 166551630,
+            "forward_ns": 59691081,
+            "thread_ns": 226242711,
+            "wall_ns": 226248460
+          },
+          {
+            "backward_ns": 242459041,
+            "forward_ns": 60003183,
+            "thread_ns": 302462224,
+            "wall_ns": 302468745
+          },
+          {
+            "backward_ns": 166924159,
+            "forward_ns": 59702528,
+            "thread_ns": 226626687,
+            "wall_ns": 226632159
+          },
+          {
+            "backward_ns": 167041922,
+            "forward_ns": 60015556,
+            "thread_ns": 227057478,
+            "wall_ns": 275155360
+          },
+          {
+            "backward_ns": 173602779,
+            "forward_ns": 61009842,
+            "thread_ns": 234612621,
+            "wall_ns": 390784912
+          }
+        ]
+      },
+      "seed": 131926
+    },
+    {
+      "case": {
+        "batch": 1,
+        "checkpoint": false,
+        "dim": 64,
+        "heads": 2,
+        "name": "head64",
+        "pattern": "random",
+        "prior": 0,
+        "segment": 1024,
+        "width": 8192
+      },
+      "medians": {
+        "compact": {
+          "backward_ns": 18737742,
+          "forward_ns": 9939164,
+          "thread_ns": 28893052,
+          "wall_ns": 28896937
+        },
+        "grouped": {
+          "backward_ns": 21621212,
+          "forward_ns": 10655697,
+          "thread_ns": 32196253,
+          "wall_ns": 52379786
+        },
+        "original": {
+          "backward_ns": 18615451,
+          "forward_ns": 9597069,
+          "thread_ns": 28246444,
+          "wall_ns": 28305978
+        },
+        "padded": {
+          "backward_ns": 17596696,
+          "forward_ns": 10041547,
+          "thread_ns": 28050197,
+          "wall_ns": 28053392
+        },
+        "select": {
+          "backward_ns": 13039020,
+          "forward_ns": 9080494,
+          "thread_ns": 22498585,
+          "wall_ns": 22520605
+        },
+        "selective": {
+          "backward_ns": 19385809,
+          "forward_ns": 10051861,
+          "thread_ns": 29382125,
+          "wall_ns": 29955306
+        },
+        "static": {
+          "backward_ns": 19243458,
+          "forward_ns": 9629014,
+          "thread_ns": 28911105,
+          "wall_ns": 52517840
+        }
+      },
+      "samples": {
+        "compact": [
+          {
+            "backward_ns": 18737742,
+            "forward_ns": 10155310,
+            "thread_ns": 28893052,
+            "wall_ns": 28896937
+          },
+          {
+            "backward_ns": 19873389,
+            "forward_ns": 9939164,
+            "thread_ns": 29812553,
+            "wall_ns": 85868187
+          },
+          {
+            "backward_ns": 18566430,
+            "forward_ns": 9832141,
+            "thread_ns": 28398571,
+            "wall_ns": 28402693
+          },
+          {
+            "backward_ns": 19146677,
+            "forward_ns": 10237839,
+            "thread_ns": 29384516,
+            "wall_ns": 29388331
+          },
+          {
+            "backward_ns": 19449510,
+            "forward_ns": 9994331,
+            "thread_ns": 29443841,
+            "wall_ns": 53472679
+          },
+          {
+            "backward_ns": 18714379,
+            "forward_ns": 9717067,
+            "thread_ns": 28431446,
+            "wall_ns": 28435365
+          },
+          {
+            "backward_ns": 18364795,
+            "forward_ns": 9753723,
+            "thread_ns": 28118518,
+            "wall_ns": 28121509
+          }
+        ],
+        "grouped": [
+          {
+            "backward_ns": 21557120,
+            "forward_ns": 10906380,
+            "thread_ns": 32463500,
+            "wall_ns": 88503860
+          },
+          {
+            "backward_ns": 21228608,
+            "forward_ns": 10706888,
+            "thread_ns": 31935496,
+            "wall_ns": 80446577
+          },
+          {
+            "backward_ns": 21645547,
+            "forward_ns": 10550706,
+            "thread_ns": 32196253,
+            "wall_ns": 32199925
+          },
+          {
+            "backward_ns": 21634057,
+            "forward_ns": 10705238,
+            "thread_ns": 32339295,
+            "wall_ns": 52379786
+          },
+          {
+            "backward_ns": 21621212,
+            "forward_ns": 10655697,
+            "thread_ns": 32276909,
+            "wall_ns": 32280916
+          },
+          {
+            "backward_ns": 21319564,
+            "forward_ns": 10279988,
+            "thread_ns": 31599552,
+            "wall_ns": 31603398
+          },
+          {
+            "backward_ns": 21657680,
+            "forward_ns": 10512150,
+            "thread_ns": 32169830,
+            "wall_ns": 56188785
+          }
+        ],
+        "original": [
+          {
+            "backward_ns": 19033911,
+            "forward_ns": 9971001,
+            "thread_ns": 29004912,
+            "wall_ns": 29008888
+          },
+          {
+            "backward_ns": 18513443,
+            "forward_ns": 9768968,
+            "thread_ns": 28282411,
+            "wall_ns": 28305978
+          },
+          {
+            "backward_ns": 18257425,
+            "forward_ns": 9307818,
+            "thread_ns": 27565243,
+            "wall_ns": 27585068
+          },
+          {
+            "backward_ns": 18505490,
+            "forward_ns": 9530914,
+            "thread_ns": 28036404,
+            "wall_ns": 28050610
+          },
+          {
+            "backward_ns": 18735704,
+            "forward_ns": 9256998,
+            "thread_ns": 27992702,
+            "wall_ns": 52015628
+          },
+          {
+            "backward_ns": 18615451,
+            "forward_ns": 9908384,
+            "thread_ns": 28523835,
+            "wall_ns": 28528096
+          },
+          {
+            "backward_ns": 18649375,
+            "forward_ns": 9597069,
+            "thread_ns": 28246444,
+            "wall_ns": 28250654
+          }
+        ],
+        "padded": [
+          {
+            "backward_ns": 17690620,
+            "forward_ns": 10359577,
+            "thread_ns": 28050197,
+            "wall_ns": 28053392
+          },
+          {
+            "backward_ns": 18632587,
+            "forward_ns": 10041547,
+            "thread_ns": 28674134,
+            "wall_ns": 73119544
+          },
+          {
+            "backward_ns": 17100213,
+            "forward_ns": 9947337,
+            "thread_ns": 27047550,
+            "wall_ns": 27065104
+          },
+          {
+            "backward_ns": 17966603,
+            "forward_ns": 10725303,
+            "thread_ns": 28691906,
+            "wall_ns": 52713539
+          },
+          {
+            "backward_ns": 17449703,
+            "forward_ns": 9856968,
+            "thread_ns": 27306671,
+            "wall_ns": 27309964
+          },
+          {
+            "backward_ns": 17596696,
+            "forward_ns": 10592429,
+            "thread_ns": 28189125,
+            "wall_ns": 28192510
+          },
+          {
+            "backward_ns": 17064800,
+            "forward_ns": 9907722,
+            "thread_ns": 26972522,
+            "wall_ns": 26975747
+          }
+        ],
+        "select": [
+          {
+            "backward_ns": 13605803,
+            "forward_ns": 9596906,
+            "thread_ns": 23202709,
+            "wall_ns": 75207560
+          },
+          {
+            "backward_ns": 13039020,
+            "forward_ns": 9534822,
+            "thread_ns": 22573842,
+            "wall_ns": 22577573
+          },
+          {
+            "backward_ns": 13683283,
+            "forward_ns": 8815302,
+            "thread_ns": 22498585,
+            "wall_ns": 22520605
+          },
+          {
+            "backward_ns": 12946404,
+            "forward_ns": 9080494,
+            "thread_ns": 22026898,
+            "wall_ns": 22029942
+          },
+          {
+            "backward_ns": 12678297,
+            "forward_ns": 8853012,
+            "thread_ns": 21531309,
+            "wall_ns": 21534647
+          },
+          {
+            "backward_ns": 13669009,
+            "forward_ns": 9028187,
+            "thread_ns": 22697196,
+            "wall_ns": 46718024
+          },
+          {
+            "backward_ns": 12949236,
+            "forward_ns": 9178162,
+            "thread_ns": 22127398,
+            "wall_ns": 22130557
+          }
+        ],
+        "selective": [
+          {
+            "backward_ns": 19385809,
+            "forward_ns": 10136487,
+            "thread_ns": 29522296,
+            "wall_ns": 81537100
+          },
+          {
+            "backward_ns": 19458110,
+            "forward_ns": 10491975,
+            "thread_ns": 29950085,
+            "wall_ns": 29955306
+          },
+          {
+            "backward_ns": 19413497,
+            "forward_ns": 9968628,
+            "thread_ns": 29382125,
+            "wall_ns": 53412660
+          },
+          {
+            "backward_ns": 19835353,
+            "forward_ns": 10073479,
+            "thread_ns": 29908832,
+            "wall_ns": 29912992
+          },
+          {
+            "backward_ns": 18949529,
+            "forward_ns": 9927369,
+            "thread_ns": 28876898,
+            "wall_ns": 28881053
+          },
+          {
+            "backward_ns": 19357098,
+            "forward_ns": 9885225,
+            "thread_ns": 29242323,
+            "wall_ns": 53262132
+          },
+          {
+            "backward_ns": 19102604,
+            "forward_ns": 10051861,
+            "thread_ns": 29154465,
+            "wall_ns": 29158353
+          }
+        ],
+        "static": [
+          {
+            "backward_ns": 19666093,
+            "forward_ns": 9771705,
+            "thread_ns": 29437798,
+            "wall_ns": 81442105
+          },
+          {
+            "backward_ns": 19372920,
+            "forward_ns": 9629014,
+            "thread_ns": 29001934,
+            "wall_ns": 29006921
+          },
+          {
+            "backward_ns": 18952393,
+            "forward_ns": 9561509,
+            "thread_ns": 28513902,
+            "wall_ns": 52517840
+          },
+          {
+            "backward_ns": 19071342,
+            "forward_ns": 9839763,
+            "thread_ns": 28911105,
+            "wall_ns": 28914237
+          },
+          {
+            "backward_ns": 19519281,
+            "forward_ns": 9782791,
+            "thread_ns": 29302072,
+            "wall_ns": 53331934
+          },
+          {
+            "backward_ns": 19243458,
+            "forward_ns": 9616767,
+            "thread_ns": 28860225,
+            "wall_ns": 60880712
+          },
+          {
+            "backward_ns": 18855874,
+            "forward_ns": 9442685,
+            "thread_ns": 28298559,
+            "wall_ns": 44315459
+          }
+        ]
+      },
+      "seed": 132183
+    }
+  ],
+  "threads": 1,
+  "torch": "2.8.0a0+5228986c39.nv25.06"
+}

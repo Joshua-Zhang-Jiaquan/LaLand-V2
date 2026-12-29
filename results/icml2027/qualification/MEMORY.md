@@ -49,3 +49,7 @@ python -I -B "$PWD/experiments/icml2027/long_probe/qualify.py" \
   --verify-summary "$PWD/results/icml2027/qualification/memory-65k/summary.json" \
   --summary-sha256 288b9ecd0a2ee861eb9df8c7532bc5215e54e5a7314fc7e2ab0a736d533ff1c2
 ```
+
+## CPU follow-up
+
+The [selective grouping study](../../../experiments/icml2027/fixed_adjoint/README.md) found that compacting isolated leaf gradients understated the peak with actual nonleaf projections. Selectively grouping archive chunks spanning at least eight cuts gave 5.209 MiB compared with 7.039 MiB in a 128-cut CPU projection fixture. It was still 6–12% slower than native on three 16-cut fixtures. A direct index substitution changed 86,323 derivatives and is excluded. None of these CPU alternatives has passed a corresponding H100 deployment check.
