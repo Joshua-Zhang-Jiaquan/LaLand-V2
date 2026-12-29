@@ -32,3 +32,11 @@ Run the isolated CPU test suite with the same import paths.
 ```bash
 OMP_NUM_THREADS=1 python -m pytest -q experiments/icml2027/evaluation/tests
 ```
+
+## Matched development scores
+
+`evaluation.development.evaluate(m, root, rank, world, n, retrieve)` returns one shard of the development panel. `aggregate(parts)` verifies every shard and returns a report. `select(a, b)` compares strict causal NLL using a stratified paired document bootstrap. `gate(report, reference)` applies 14/20 region hits and two net exact recoveries independently in English and Chinese. The short-context 2% regression limit applies separately in English, Chinese, math and QA. The short-context check uses causal NLL and, for diffusion, internal masked CE as well. Recent-only, bounded and indexed arms label region coverage induced by the final shortlist separately from explicit coarse top-four lookup.
+
+The 256-document development panel uses 64 equal-length suffixes each for English, Chinese, math and QA. Every score uses the same last 256 tokens of the first 16,384 positions, once with 4,096 positions and once with all 16,384. The model sees the clean earlier blocks via exclusive prefix preparation. Diffusion predicts slot k with only its preceding slots visible at level ceil((32−k)/8). The causal decoder shifts clean labels internally and masks future attention. Perplexity and bits per byte derive from causal NLL only. Byte counts use the pinned ByteLevel tokenizer at `hl-next16/raw/tokenizer.json` beside the pilot data root, counting split UTF-8 bytes exactly and rejecting special tokens. The `denoise` field is null on causal decoders.
+
+At retrieval checkpoints above 16K the same code scores the last 256 positions of 40 constructed streams with a short prefix and the requested context. It reports these separately. The 40 development binding probes retain the historical varying insertion positions. At 524K all of their gaps exceed 262,144. These probes use constructed data and remain distinct from independent locked trials.
