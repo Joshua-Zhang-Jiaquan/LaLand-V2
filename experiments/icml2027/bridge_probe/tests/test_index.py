@@ -14,8 +14,8 @@ def grams(page, k):
     return {tuple(map(int, page[i : i + k])) for i in range(17 - k)}
 
 
-def code(gram):
-    return (gram[0] * 1000003 ^ gram[1] * 104729) % 262144
+def code(gram, bits=18):
+    return (gram[0] * 1000003 ^ gram[1] * 104729) % (1 << bits)
 
 
 def score(source, other, omit=None):
@@ -28,19 +28,19 @@ def score(source, other, omit=None):
     return len(pairs) + 2 * len(triples)
 
 
-def dictionary(pages):
+def dictionary(pages, bits=18):
     buckets = defaultdict(list)
     for page, position in zip(pages[:-1], range(len(pages) - 1), strict=True):
-        for id_ in {code(k) for k in grams(page, 2)}:
+        for id_ in {code(k, bits) for k in grams(page, 2)}:
             buckets[id_].append(position)
     return buckets
 
 
-def slow(pages, policy="score"):
-    postings = dictionary(pages)
+def slow(pages, policy="score", bits=18):
+    postings = dictionary(pages, bits)
     q = pages[-1]
     matched = grams(q, 2)
-    direct = {p for key in matched for p in postings[code(key)][-2:]}
+    direct = {p for key in matched for p in postings[code(key, bits)][-2:]}
     order = sorted(
         (p for p in direct if score(q, pages[p])),
         key=lambda p: (-score(q, pages[p]), tuple(pages[p]), p),
@@ -59,7 +59,7 @@ def slow(pages, policy="score"):
     trigram = policy in ("trigram", "guarded")
     if trigram:
         value = -1
-    residual = {code(g) for p in anchors for g in grams(pages[p], 2) - matched}
+    residual = {code(g, bits) for p in anchors for g in grams(pages[p], 2) - matched}
     keys = sorted(
         (k for k in residual if len(postings[k]) >= 2), key=lambda k: (len(postings[k]), k)
     )
@@ -234,3 +234,21 @@ def test_ambiguous_cases_are_identical_at_selection_and_distinct_at_scoring():
     different = np.flatnonzero((clean.prefix != clash.prefix).reshape(-1, 16).any(axis=1))
     assert different.tolist() == [examples["changed"].required[-1]]
     assert clean.required == clash.required
+
+
+@pytest.mark.parametrize("bits", [18, 19, 20])
+def test_guarded_width_oracle_and_memory_ceiling(bits):
+    for row in cases(20391, 2048):
+        idx = PrefixIndex(bucket_bits=bits).extend(row.prefix[:1600]).extend(row.prefix[1600:])
+        result = idx.select(policy="guarded")
+        expected, initial, more = slow(row.prefix.reshape(-1, 16), "guarded", bits)
+        assert expected == result.selected
+        assert (
+            set(result.direct_candidates) == initial and set(result.additional_candidates) == more
+        )
+        assert idx.storage["posting_bytes"] + idx.storage["frequency_bytes"] == 6 * (1 << bits)
+        assert idx.storage["allocated_raw_bytes"] + 6 * (1 << bits) <= 8 * (1 << 20)
+    with pytest.raises(ValueError):
+        PrefixIndex(bucket_bits=21)
+    with pytest.raises(ValueError):
+        PrefixIndex(bucket_bits=20, depth=4)

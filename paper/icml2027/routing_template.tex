@@ -1,0 +1,97 @@
+\section{Can the reader use retrieved tokens?}
+\label{sec:screen}
+
+\paragraph{The pilot at the 16K boundary.}
+At update 8,834 (4.63 billion positions) the second pilot reached
+a causal loss of @PILOTSHORT@ with 4K context and @PILOTFULL@ with 16K.
+The cost of extra context was @PILOTDELTA@ nats per token
+(paired 95\% interval [@PILOTLO@, @PILOTHI@]).
+The pilot retrieved none of the 768 required pages in the linked panel.
+Even with those pages supplied it produced zero complete answers.
+We held this run at 16K and separated three possible interventions.
+
+\paragraph{Loss normalization.}
+Each global update contains 24 plain rows and eight linked rows.
+Let \(P\) be inverse-mask-weighted loss per plain position, \(A\) the
+loss per active answer position and \(U\) the mean router loss across
+rows. We tested
+\begin{equation}
+(1-w)P + w\,c_A A + 0.05\,c_U U,
+\end{equation}
+with \(c_A,c_U\) independently set to \(1/16384\) or \(1\)
+at \(w=0.01\). We also ran \(w=0.05,0.10\) with both coefficients
+at one. After rejecting recipes with over 2\% short-loss regression
+in any domain, we ranked by single-key net exact, then linked first-token
+loss on those probes, then text block-start loss.
+The selected 5\% recipe reduced linked causal loss on the separate
+512-question panel by @WEIGHTDELTA@ nats per token
+[@WEIGHTLO@, @WEIGHTHI@] relative to the original scaling.
+Every recipe gave zero complete answers, including with forced reads.
+
+\paragraph{A pointer to the selected pages.}
+For each output slot we mix the vocabulary law \(p_v\) with a
+distribution over the 32 tokens of the two older pages. With \(x_i\)
+the token at address \(i\), \(\alpha_i\) a normalized learned
+address weight and \(g\) a learned gate, the output is
+\begin{equation}
+ p(y)=(1-g)p_v(y)+g\sum_{i:x_i=y}\alpha_i .
+\end{equation}
+The address weights can change during decoding without changing the
+selected pages. The pointer adds 54,945 parameters.
+
+\paragraph{Retrieval.}
+We compare a learned exhaustive region scan, an indexed learned search
+and a deterministic lexical index. The learned searches receive
+evidence supervision in training. The lexical search uses no routing
+loss. The latest completed page contributes 16 token IDs and 15 adjacent
+pairs. Each feature nominates up to two older pages. We remove duplicate
+page IDs, verify matches against the stored tokens and add \(16+j\)
+for a matched unigram whose last occurrence ends at zero-based query
+position \(j\), or twice that for a pair. Ties favor recent pages.
+The two highest scoring pages fill the historical slots, with a recency
+fallback. The posting tables use 6\,MiB per stream. They limit proposals
+to 62 per query, while the stored prefix grows with length.
+
+\begin{table}[t]
+\caption{Matched development runs at 268,435,456 positions each.
+Text denotes 16K causal loss and Link the loss on linked answers.
+Pages counts questions with all required pages in the selected pair.
+Exact counts complete answers out of 512.}
+\label{tab:screen}
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Reader & Text & Link & Pages & Exact \\
+\midrule
+@ROWS@
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{results/routing.pdf}
+\caption{Lexical retrieval and generated answers at step 512.
+Each task has 128 questions. Arithmetic exhibits a large gap after
+successful retrieval. For related keys the required pair never enters
+the reader.}
+\label{fig:routing}
+\end{figure}
+
+\paragraph{Where retrieval helps.}
+All four runs use the same 16K examples, seed and optimizer schedule
+(Table~\ref{tab:screen}). Adding a pointer to the exhaustive search
+reduced text loss, yet the search still found complete evidence for
+only two questions. Lexical retrieval with a pointer recovered many
+spans and updates (Figure~\ref{fig:routing}). The two tasks that require
+both operands or an indirect key yielded no complete answers.
+Changing the search also changed its training signals. We cannot
+attribute differences between these systems to indexing alone.
+
+The lexical model found the correct page in all 40 single-key trials
+at each of three checkpoints. At steps 128, 273 and 512 the linked
+panel yielded @QHIST@ exact answers, respectively, while net single-key
+recovery was @PHIST@. Thus two plausible measures of retrieval quality
+moved in different directions late in the run. None of the four models
+achieved a lower text loss with 16K than with 4K context.

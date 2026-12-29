@@ -148,7 +148,10 @@ def verify(source):
         check(rows == expected.pop(key), f"Table {key} disagrees with the source records")
         n += len(rows)
     main = (ROOT / "main.tex").read_text()
-    manuscript = main + results + (ROOT / "appendix.tex").read_text()
+    from screen_records import verify as verify_routing, PINNED
+    routing = verify_routing(source.parent)
+    check(r"\input{results/routing}" in main,"Missing routing insert")
+    manuscript = main + results + routing + (ROOT / "appendix.tex").read_text()
     bib = (ROOT / "references.bib").read_text()
     entries = re.findall(r"@\w+\{([\w-]+),", bib)
     cites = re.findall(r"\\cite[pt]?\{([^}]+)\}", manuscript)
@@ -160,7 +163,7 @@ def verify(source):
     check(r"\usepackage{icml2027}" in main and r"\icmlauthor{Anonymous Authors}" in main,
           "Review style")
     check("github.com/" not in manuscript + bib, "Repository link in paper")
-    print(f"{len(data)} frozen records, {len(tables)} tables, {n} rows, {len(keys)} citations verified")
+    print(f"{len(data)} pilot and {len(PINNED)} additional records, {len(tables)+1} tables, {n+4} rows, {len(keys)} citations verified")
 
 
 if __name__ == "__main__":

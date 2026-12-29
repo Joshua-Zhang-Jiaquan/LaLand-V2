@@ -1,4 +1,4 @@
-"""Synthetic-only routing diagnostic. Import has no training or data side effects."""
+"""Bounded prefix search and isolated routing diagnostics. Import has no training or data side effects."""
 
 from .index import PrefixIndex, Selection
 

@@ -6,6 +6,8 @@ dataset, labels, answer offset, record layout or task flags enter the selector.
 No generation or training ran. Correct pages are necessary for some copy
 behaviors but do not establish correct answers.
 
+For the separate pinned training replay, see [TRAINING.md](TRAINING.md).
+
 ## Reproduction
 
 Run from the checkout root with Python 3.12 and NumPy 1.26.4. Pytest is used
@@ -178,3 +180,35 @@ order, with eight calls per policy and stream. Both recovered 32/32 pairs at
 each length from 16K through 262K and 27/32 at 524K. Every anchor was nominated
 at 524K. Only 27 replies were nominated. Guarded median and p95 CPU times
 were 463 and 607 µs at 524K, compared with 458 and 606 µs for score.
+
+## Vary hash capacity with the same 62 posting reads
+
+[The width sweep](evidence/width.json) changes only the bucket count in the
+guarded policy. Reproduce it with `python -m bridge_probe.width --out
+/tmp/new-width-report.json`. All widths keep two postings per key and the
+same 18-bit ID representation. To diagnose misses after selection, an offline
+scorer checks whether an exact dictionary would have retained any supporting
+bigram. This check is excluded from lookup timing.
+
+| Bucket bits | Total state | Earlier 524K | Fresh 524K | Overwritten 524K | Fresh 16K |
+|---:|---:|---:|---:|---:|---:|
+| 18 | 3.5 MiB | 41/48 | 118/128 | 0/32 | 128/128 |
+| 19 | 5 MiB | 45/48 | 126/128 | 0/32 | 128/128 |
+| 20 | 8 MiB | 47/48 | 128/128 | 0/32 | 128/128 |
+
+The earlier 48 streams combine the first two scaling samples. Seven misses
+with 18-bit buckets all lost older replies to bucket collisions. The fresh
+524K streams (90300–90427) had two missing anchors and eight such collisions
+at 18 bits. Widening to 20 bits gained ten hits (paired bootstrap 95% interval
++3.9 to +12.5 percentage points). Average staged pages fell from 35.5 to 19.9.
+Median CPU process time over four calls per stream went from 525 to 475 µs.
+The adversarial streams (90428–90459) add true repeats of each link bigram.
+Every width loses these under a last-two rule. Shorter streams (90460–90587)
+showed no hit-rate change.
+
+**Frozen for subsequent coverage measurement** is
+`PrefixIndex(bucket_bits=20).extend(prefix).select(policy="guarded")`.
+This choice spends 6 MiB on the table and 2 MiB on raw IDs per row. It was
+selected using synthetic outcomes and has no measured language or exact-answer
+advantage. The original 18-bit score policy remains the default so the
+initial experiment is reproducible.

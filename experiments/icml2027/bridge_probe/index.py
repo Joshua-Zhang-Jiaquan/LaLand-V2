@@ -18,8 +18,8 @@ def _pairs(tokens):
     return (x[..., :-1] << 18) | x[..., 1:]
 
 
-def _hash(pairs):
-    return (((pairs >> 18) * 1000003) ^ ((pairs & (BUCKETS - 1)) * 104729)) & (BUCKETS - 1)
+def _hash(pairs, bits=18):
+    return (((pairs >> 18) * 1000003) ^ ((pairs & (BUCKETS - 1)) * 104729)) & ((1 << bits) - 1)
 
 
 def _features(source, candidates, omit=None):
@@ -65,13 +65,21 @@ class PrefixIndex:
     Delay indexing that page until the next append to enforce exclusivity.
     """
 
-    def __init__(self, *, depth=2):
+    def __init__(self, *, depth=2, bucket_bits=18):
         if depth not in (2, 4):
             raise ValueError("two postings for bridge search or four for the direct control")
+        if (
+            type(bucket_bits) is not int
+            or bucket_bits not in (18, 19, 20)
+            or (depth == 4 and bucket_bits != 18)
+        ):
+            raise ValueError("bridge supports 18–20 bucket bits, the direct control uses 18")
         self.depth = depth
+        self.bucket_bits = bucket_bits
+        buckets = 1 << bucket_bits
         # Zero is padding. Positive uint16 values encode absolute IDs plus one.
-        self.postings = np.zeros((BUCKETS, depth), dtype=np.uint16)
-        self.frequency = np.zeros(BUCKETS, dtype=np.uint16)
+        self.postings = np.zeros((buckets, depth), dtype=np.uint16)
+        self.frequency = np.zeros(buckets, dtype=np.uint16)
         self.tokens = np.empty((CAPACITY, PAGE), dtype=np.int32)
         self.size = 0
 
@@ -106,7 +114,7 @@ class PrefixIndex:
         return self
 
     def _insert(self, start, end):
-        code = _hash(_pairs(self.tokens[start:end]))
+        code = _hash(_pairs(self.tokens[start:end]), self.bucket_bits)
         page = np.arange(start, end, dtype=np.int64)
         # Each stage touches at most TILE * 15 records. Hash collisions and
         # repeated terms within a page yield a single posting in this bucket.
@@ -136,7 +144,7 @@ class PrefixIndex:
         if not len(anchors):
             return np.empty(0, dtype=np.int64), 0
         possible = np.unique(anchors)
-        codes = np.unique(_hash(possible[~np.isin(possible, query)]))
+        codes = np.unique(_hash(possible[~np.isin(possible, query)], self.bucket_bits))
         freq = self.frequency[codes]
         # A single-occurrence bucket contains only the originating page.
         useful = np.flatnonzero(freq >= 2)
@@ -154,7 +162,7 @@ class PrefixIndex:
         if self.size == 0:
             raise ValueError("supply at least one complete query page")
         query = _pairs(self.tokens[self.size - 1])
-        ids = self._pages(_hash(query))
+        ids = self._pages(_hash(query, self.bucket_bits))
         staged = self.tokens[ids]
         grams = _pairs(staged)
         scores, coverage, _ = _features(query, grams)

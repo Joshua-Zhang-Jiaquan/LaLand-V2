@@ -1,0 +1,230 @@
+"""Render the pilot endpoint and routing-screen insert from verified aggregate bytes only."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ART = HERE / "results"
+BASE = HERE.parents[1] / "results" / "icml2027"
+ARMS = {"07": "evidence", "08": "pointer", "14": "index", "17": "lexical"}
+TASKS = ("span", "update", "math", "related")
+PINNED = {
+    "phase-a/endpoint-8834.json",
+    "phase-a/score-pilot-16k.json",
+    "objective/objectives.json",
+    "objective/score-objectives.json",
+    "screens/anchor.json",
+    *(f"screens/s{slot}-{label}-s42.json" for slot, label in ARMS.items()),
+}
+
+
+def check(valid, what):
+    if not valid:
+        raise ValueError(what)
+
+
+def load(base=BASE):
+    items = {}
+    for line in (ART / "routing.sha256").read_text().splitlines():
+        sha, name = line.split()
+        check(name in PINNED and name not in items, "unexpected routing record")
+        raw = (base / name).read_bytes()
+        check(hashlib.sha256(raw).hexdigest() == sha, "aggregate changed")
+        items[name] = json.loads(raw)
+    check(set(items) == PINNED, "missing routing records")
+    end = items["phase-a/endpoint-8834.json"]
+    serial = items["phase-a/score-pilot-16k.json"]
+    (final,) = serial["measurements"]
+    check(
+        end["step"] == 8834
+        and end["positions"] == 4631290880
+        and end["gate"]["state"] == "held at development gate"
+        and end["checkpoint"] == final["checkpoint"]["sha256"],
+        "pilot identity",
+    )
+    sel = items["objective/objectives.json"]
+    causal = items["objective/score-objectives.json"]
+    knob = sel["objective"]
+    check(
+        knob == "a1r1-w5"
+        and len(causal["measurements"]) == 6
+        and set(sel["checkpoints"].values())
+        == {q["checkpoint"]["sha256"] for q in causal["measurements"]},
+        "objectives",
+    )
+    check(
+        all(
+            q["linked"]["overall"][cond]["exact"] == 0
+            for q in causal["measurements"]
+            for cond in ("learned", "oracle")
+        ),
+        "unexpected answer",
+    )
+    anchor = items["screens/anchor.json"]
+    check(
+        anchor["anchor"] == "17-lexical"
+        and not any(q["gate_counts"] for q in anchor["rows"].values()),
+        "screen identity",
+    )
+    runs = {}
+    for k, label in ARMS.items():
+        key = k + "-" + label
+        row = items["screens/s" + key + "-s42.json"]
+        dev = row["intervals"][-1]["development"]
+        check(
+            row["step"] == 512
+            and row["positions"] == 268435456
+            and row["seed"] == 42
+            and row["status"] == "complete"
+            and row["world"] == 8
+            and row["split"] == "development"
+            and row["recipe"]["answer_weight"] == 0.05
+            and dev["linked"]["overall"]["queries"] == 512
+            and not dev["linked"]["oracle"]
+            and dev["retrieve"]
+            and dev["decoder"] == "diffusion"
+            and row["params"] == (199635840 if k == "07" else 199690785),
+            "different arms",
+        )
+        if k != "07":
+            check(anchor["rows"][key]["checkpoint"] == row["checkpoint"], "anchor mismatch")
+        runs[k] = row
+    check(
+        len({r["source"] for r in runs.values()}) == 1
+        and len({r["checkpoint"] for r in runs.values()}) == 4,
+        "source",
+    )
+    docs = [r["intervals"][-1]["development"] for r in runs.values()]
+    check(
+        all(
+            d["panel"] == docs[0]["panel"]
+            and d["linked"]["bindings"] == docs[0]["linked"]["bindings"]
+            for d in docs
+        ),
+        "different panels",
+    )
+    return serial, causal, runs
+
+
+def build(base=BASE):
+    end, weights, runs = load(base)
+    last = end["measurements"][0]["language"]["metrics"]
+    delta = end["context_short_minus_long"][0]
+    weight = weights["linked_vs_reference"]["obj-a1r1-w5-s42"]["learned_causal_nll"]
+    lines = []
+    for (slot, run), label in zip(
+        runs.items(), ["Scan", "Scan + copy", "Index + copy", "Lexical + copy"], strict=True
+    ):
+        dev = run["intervals"][-1]["development"]
+        link = dev["linked"]["overall"]
+        lines.append(
+            f"{label} & {dev['causal']:.3f} & {link['learned']['causal_nll']:.3f} & {link['complete_hits']} & {link['learned']['exact']*512:.0f} "
+            + r"\\"
+        )
+    template = (HERE / "routing_template.tex").read_text()
+    history = [
+        item["development"] for item in runs["17"]["intervals"] if item["development"]["retrieve"]
+    ]
+    check(len(history) == 3, "lexical history")
+    tokens = {
+        "ROWS": "\n".join(lines),
+        "PILOTSHORT": f"{last['short']['nll']:.4f}",
+        "PILOTFULL": f"{last['long']['nll']:.4f}",
+        "PILOTDELTA": f"{-delta['estimate']:.4f}",
+        "PILOTLO": f"{-delta['ci95'][1]:.4f}",
+        "PILOTHI": f"{-delta['ci95'][0]:.4f}",
+        "WEIGHTDELTA": f"{-weight['estimate']:.3f}",
+        "WEIGHTLO": f"{-weight['ci95'][1]:.3f}",
+        "WEIGHTHI": f"{-weight['ci95'][0]:.3f}",
+        "QHIST": ", ".join(
+            str(round(x["linked"]["overall"]["learned"]["exact"] * 512)) for x in history
+        ),
+        "PHIST": ", ".join(
+            str(sum(x["domains"][d]["net"] for d in ("english", "chinese"))) for x in history
+        ),
+    }
+    for k, v in tokens.items():
+        check("@" + k + "@" in template, "missing placeholder " + k)
+        template = template.replace("@" + k + "@", v)
+    import re
+
+    check(not re.findall(r"@[A-Z]+@", template), "unresolved claim")
+    return template
+
+
+def draw(base=BASE):
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    _, _, runs = load(base)
+    table = runs["17"]["intervals"][-1]["development"]["linked"]["tasks"]
+    plt.rcParams.update(
+        {
+            "font.family": "DejaVu Sans",
+            "font.size": 8,
+            "pdf.fonttype": 42,
+            "text.color": "#132e3c",
+            "ytick.color": "#132e3c",
+            "xtick.color": "#405466",
+        }
+    )
+    fig, ax = plt.subplots(figsize=(3.35, 1.78))
+    fig.subplots_adjust(left=0.182, right=0.93, bottom=0.21, top=0.81)
+    for idx, t in enumerate(TASKS):
+        row = table[t]
+        check(row["queries"] == 128, "unbalanced task")
+        for j, (value, clr, label) in enumerate(
+            [
+                (row["complete_hits"], "#afc2cf", "Complete evidence"),
+                (round(row["learned"]["exact"] * 128), "#04695b", "Exact answer"),
+            ]
+        ):
+            y = 3 - idx + 0.172 - j * 0.344
+            ax.barh(y, value, height=0.30, color=clr, label=label if idx == 0 else None)
+            ax.text(value + 2.1, y, str(value), va="center", ha="left", fontsize=7.1)
+    ax.set_yticks([3, 2, 1, 0], ["Span", "Update", "Math", "Related"])
+    ax.set_xlim(0, 139)
+    ax.set_xticks([0, 32, 64, 96, 128])
+    ax.set_ylim(-0.53, 3.55)
+    ax.legend(
+        ncol=2,
+        loc="lower center",
+        bbox_to_anchor=(0.49, 1),
+        frameon=False,
+        fontsize=7.5,
+        columnspacing=1.2,
+        handlelength=1.05,
+        handletextpad=0.45,
+        borderaxespad=0.05,
+    )
+    ax.tick_params(axis="both", length=0, pad=3)
+    ax.grid(axis="x", color="#dde5e8", linewidth=0.6)
+    ax.set_axisbelow(True)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    fig.savefig(
+        ART / "routing.pdf",
+        metadata={"CreationDate": None, "ModDate": None, "Creator": "matplotlib"},
+    )
+    plt.close(fig)
+
+
+def verify(base=BASE):
+    expected = build(base)
+    check(expected == (ART / "routing.tex").read_text(), "regenerate the routing section")
+    check((ART / "routing.pdf").read_bytes().startswith(b"%PDF"), "missing figure")
+    return expected
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--render", action="store_true")
+    if p.parse_args().render:
+        (ART / "routing.tex").write_text(build())
+        draw()
+    verify()
+    print(len(PINNED), "routing inputs and rendered text verified")

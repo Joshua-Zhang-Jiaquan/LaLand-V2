@@ -22,18 +22,20 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-A language model can assign higher probability to an answer when given the right
-evidence and still fail to produce that answer. We study this distinction in a
-block language model that combines a compressed history with exact reads of
-selected pages. Frozen development experiments separate prefix-only prediction,
-retrieval, sensitivity to forced evidence and exact generation. Adjusting the
-relative weight of the two memory paths improved early language prediction,
-yet a later checkpoint predicted the same suffix less accurately with more
-context. Forcing the correct page lowered answer loss relative to a wrong page
-at that checkpoint, but neither forced nor learned reads yielded an exact
-answer on either retrieval panel. We describe controls needed to test whether
-repeated computation over one retrieved set can improve both prediction and
-recall at matched cost.
+How much does finding the right evidence help a language model use
+a long prefix? We separate causal prediction, page selection and
+exact generation in a 200M-parameter model with linear memory and
+two sparse historical reads per block. In an initial pilot, giving
+the reader the correct pages reduced answer loss relative to wrong
+pages but recovered no complete answers. We then screened objectives,
+a copy mechanism and bounded search on matched training streams.
+A lexical index with a pointer recovered 235 of 512 answers, all on
+span and update tasks. It retrieved both operands for 114 of 128
+arithmetic questions but solved none. On indirect queries it never
+located both pages. All four routing-screen models predicted identical
+text suffixes less accurately at 16K than at 4K. These single-seed
+development results distinguish success at copying from improved
+language modeling with additional context.
 \end{abstract}
 
 \section{Introduction}
@@ -58,10 +60,10 @@ selection and the generated answer?
 \item With the prefix and model fixed, how much does reading the right page
 change the distribution over answers?
 \end{enumerate}
-We report an exploratory, single-seed diagnosis. Our interventions expose
-both rare retrieval and a failure to generate from supplied evidence.
-We use these observations to specify how a subsequent test of iterative
-state refinement could fail.
+We pair frozen interventions with matched training runs. A reader
+can copy a revision on one panel yet fail to keep a changed value
+on another. Differences across tasks reveal which errors are likely
+to persist even when a search improves.
 
 \section{Related work}
 \paragraph{Compressed and explicit memory.}
@@ -189,9 +191,10 @@ empirical bootstrap with no successes cannot estimate a population upper
 bound. The development contrasts are exploratory.
 
 \input{results/phase_a}
+\input{results/routing}
 
 \section{What the interventions leave unresolved}
-The live reader rarely exposed the target to exact attention. A copy
+The pilot's live reader rarely exposed the target to exact attention. A copy
 head restricted to those pages would therefore face a coverage limit.
 At the same time, the forced-page comparison shows that the decoder can
 change its scores while still missing every complete answer. Evaluating
@@ -209,11 +212,12 @@ weighting has no matched late checkpoint here.
 
 \section{Proposed tests of a reusable read}
 \label{sec:proposed}
-The following tests are prospective. We would first separate supervision
-on evidence selection from the relative weight of answer tokens. A
-pointer control would compare the vocabulary head to a copy mixture on
-the same retrieved pages. Holding the read fixed prevents a second
-search from changing the question under study.
+We selected the lexical read for the next comparison using
+single-key net recovery among bounded routes with a short-loss guard.
+This choice reuses development data. The pilot's stopping criterion
+also requires two net recoveries per language. At the lexical
+endpoint English reached only one, and Chinese reached three.
+Consequently the next experiments concern the 16K stage.
 
 For block \(b\), let \(R_b\) be a cached read from the prefix and \(s_b^0\)
 a prefix-conditioned state. A candidate runs
@@ -228,13 +232,13 @@ control can falsify the case for iteration. Appendix~\ref{app:future}
 specifies tests for accuracy, exposure, cost and distance.
 
 \section{Conclusion}
-At this stage, better early language prediction coexists with rare
-retrieval and failed exact generation. The clearest evidence that the
-reader responds to a correct page comes from an intervention unavailable
-during ordinary inference. Demonstrating useful long-range memory will
-require accurate live recovery and improved causal prediction together.
-The present results support neither a scaling claim nor a serving-cost
-advantage.
+On fixed development streams, lexical retrieval with a pointer
+supported copying and some revisions. Indirect questions still failed
+at selection, and arithmetic failed even with both operands available.
+The gain on constructed tasks did not extend to better text prediction
+when the prefix grew. The next test is whether repeated state updates
+improve use of a fixed read at matched cost. Evidence across training
+seeds, longer distances and model sizes remains open.
 
 \section*{AI Disclosure Statement}
 Generative AI coding assistants proposed experiments, drafted and tested

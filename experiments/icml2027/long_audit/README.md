@@ -41,3 +41,5 @@ python -m pytest -q experiments/icml2027/long_audit/tests/test_long_path.py
 ```
 
 The tests exercise 18 miniature cuts, including 17 with no CE targets, an outer group of 16, absolute evidence labels, detached latent targets, exact checkpoint replay gradients, prefix commits across uneven cuts, and same-token or future mutations. They cover five research variants and the five supplied causal controls. The lexical address check uses a zero-stride repeated page and a single synthetic final block. No full long sequence is trained or scored. The tests establish local implementation properties. Full GPU memory, runtime, cross-node reproducibility, retrieval accuracy and useful long-context behavior remain unverified.
+
+See the [sparse backward experiment](SPARSE_BACKWARD.md) for two isolated approaches to reducing archive gradient allocation.

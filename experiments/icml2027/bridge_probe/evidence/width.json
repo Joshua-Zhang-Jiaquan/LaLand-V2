@@ -1,0 +1,315 @@
+{
+  "fresh": {
+    "allocated_bytes": {
+      "18": 3670016,
+      "19": 5242880,
+      "20": 8388608
+    },
+    "condition": "related",
+    "counts": {
+      "18": {
+        "all_nominated": 118,
+        "anchor_absent": 2,
+        "anchor_nominated": 126,
+        "collision_eviction": 8,
+        "miss_with_earlier_reply": 8,
+        "posting_slots": 7462,
+        "raw_pages": 4546,
+        "recovered": 118,
+        "reply_earlier": 64,
+        "rows": 128
+      },
+      "19": {
+        "all_nominated": 126,
+        "anchor_nominated": 128,
+        "collision_eviction": 2,
+        "miss_with_earlier_reply": 2,
+        "posting_slots": 7368,
+        "raw_pages": 3490,
+        "recovered": 126,
+        "reply_earlier": 64,
+        "rows": 128
+      },
+      "20": {
+        "all_nominated": 128,
+        "anchor_nominated": 128,
+        "miss_with_earlier_reply": 0,
+        "posting_slots": 6942,
+        "raw_pages": 2542,
+        "recovered": 128,
+        "reply_earlier": 64,
+        "rows": 128
+      }
+    },
+    "paired_vs_18": {
+      "19": {
+        "ci95": [
+          0.0234375,
+          0.109375
+        ],
+        "estimate": 0.0625,
+        "losses": 0,
+        "wins": 8
+      },
+      "20": {
+        "ci95": [
+          0.0390625,
+          0.125
+        ],
+        "estimate": 0.078125,
+        "losses": 0,
+        "wins": 10
+      }
+    },
+    "per_stream_queries": 4,
+    "positions": 524288,
+    "query_us": {
+      "18": {
+        "median": 524.507,
+        "p95": 779.539
+      },
+      "19": {
+        "median": 501.284,
+        "p95": 753.973
+      },
+      "20": {
+        "median": 475.267,
+        "p95": 737.966
+      }
+    }
+  },
+  "numpy": "1.26.4",
+  "overwritten": {
+    "allocated_bytes": {
+      "18": 3670016,
+      "19": 5242880,
+      "20": 8388608
+    },
+    "condition": "overwritten_pairs",
+    "counts": {
+      "18": {
+        "all_nominated": 0,
+        "anchor_nominated": 32,
+        "miss_with_earlier_reply": 16,
+        "posting_slots": 1912,
+        "raw_pages": 1288,
+        "reply_earlier": 16,
+        "rows": 32,
+        "true_repeats": 32
+      },
+      "19": {
+        "all_nominated": 0,
+        "anchor_nominated": 32,
+        "miss_with_earlier_reply": 16,
+        "posting_slots": 1872,
+        "raw_pages": 1074,
+        "reply_earlier": 16,
+        "rows": 32,
+        "true_repeats": 32
+      },
+      "20": {
+        "all_nominated": 0,
+        "anchor_nominated": 32,
+        "miss_with_earlier_reply": 16,
+        "posting_slots": 1722,
+        "raw_pages": 897,
+        "reply_earlier": 16,
+        "rows": 32,
+        "true_repeats": 32
+      }
+    },
+    "paired_vs_18": {
+      "19": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "estimate": 0.0,
+        "losses": 0,
+        "wins": 0
+      },
+      "20": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "estimate": 0.0,
+        "losses": 0,
+        "wins": 0
+      }
+    },
+    "per_stream_queries": 4,
+    "positions": 524288,
+    "query_us": {
+      "18": {
+        "median": 543.947,
+        "p95": 802.956
+      },
+      "19": {
+        "median": 512.484,
+        "p95": 769.497
+      },
+      "20": {
+        "median": 503.446,
+        "p95": 768.478
+      }
+    }
+  },
+  "peak_process_kib": 62104,
+  "platform": "CPU NumPy synthetic",
+  "retrospective": {
+    "allocated_bytes": {
+      "18": 3670016,
+      "19": 5242880,
+      "20": 8388608
+    },
+    "condition": "related",
+    "counts": {
+      "18": {
+        "all_nominated": 41,
+        "anchor_nominated": 48,
+        "collision_eviction": 7,
+        "miss_with_earlier_reply": 7,
+        "posting_slots": 2724,
+        "raw_pages": 1652,
+        "recovered": 41,
+        "reply_earlier": 22,
+        "rows": 48
+      },
+      "19": {
+        "all_nominated": 45,
+        "anchor_nominated": 48,
+        "collision_eviction": 3,
+        "miss_with_earlier_reply": 3,
+        "posting_slots": 2694,
+        "raw_pages": 1262,
+        "recovered": 45,
+        "reply_earlier": 22,
+        "rows": 48
+      },
+      "20": {
+        "all_nominated": 47,
+        "anchor_nominated": 48,
+        "collision_eviction": 1,
+        "miss_with_earlier_reply": 1,
+        "posting_slots": 2544,
+        "raw_pages": 884,
+        "recovered": 47,
+        "reply_earlier": 22,
+        "rows": 48
+      }
+    },
+    "paired_vs_18": {
+      "19": {
+        "ci95": [
+          0.020833333333333332,
+          0.16666666666666666
+        ],
+        "estimate": 0.08333333333333333,
+        "losses": 0,
+        "wins": 4
+      },
+      "20": {
+        "ci95": [
+          0.041666666666666664,
+          0.22916666666666666
+        ],
+        "estimate": 0.125,
+        "losses": 0,
+        "wins": 6
+      }
+    },
+    "per_stream_queries": 4,
+    "positions": 524288,
+    "query_us": {
+      "18": {
+        "median": 505.328,
+        "p95": 781.578
+      },
+      "19": {
+        "median": 485.935,
+        "p95": 747.193
+      },
+      "20": {
+        "median": 462.695,
+        "p95": 739.829
+      }
+    }
+  },
+  "short": {
+    "allocated_bytes": {
+      "18": 3670016,
+      "19": 5242880,
+      "20": 8388608
+    },
+    "condition": "related",
+    "counts": {
+      "18": {
+        "all_nominated": 128,
+        "anchor_nominated": 128,
+        "miss_with_earlier_reply": 0,
+        "posting_slots": 5290,
+        "raw_pages": 511,
+        "recovered": 128,
+        "reply_earlier": 61,
+        "rows": 128
+      },
+      "19": {
+        "all_nominated": 128,
+        "anchor_nominated": 128,
+        "miss_with_earlier_reply": 0,
+        "posting_slots": 5246,
+        "raw_pages": 430,
+        "recovered": 128,
+        "reply_earlier": 61,
+        "rows": 128
+      },
+      "20": {
+        "all_nominated": 128,
+        "anchor_nominated": 128,
+        "miss_with_earlier_reply": 0,
+        "posting_slots": 5218,
+        "raw_pages": 387,
+        "recovered": 128,
+        "reply_earlier": 61,
+        "rows": 128
+      }
+    },
+    "paired_vs_18": {
+      "19": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "estimate": 0.0,
+        "losses": 0,
+        "wins": 0
+      },
+      "20": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "estimate": 0.0,
+        "losses": 0,
+        "wins": 0
+      }
+    },
+    "per_stream_queries": 4,
+    "positions": 16384,
+    "query_us": {
+      "18": {
+        "median": 322.899,
+        "p95": 531.555
+      },
+      "19": {
+        "median": 319.847,
+        "p95": 542.655
+      },
+      "20": {
+        "median": 322.479,
+        "p95": 543.356
+      }
+    }
+  }
+}
