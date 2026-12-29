@@ -1,0 +1,85 @@
+\section{Numerical and storage limits on CPU}
+\label{app:cpuop}
+We ran synthetic comparisons on one CPU thread to distinguish arithmetic
+errors, storage held by the caller and repeated reads. The measurements
+leave trained-model accuracy and H100 latency open.
+
+\paragraph{When a mass test fails.}
+A positive denominator can coexist with a wrong value. Consider an
+excluded page with a value of \(2^{26}\) and three retained pages with
+uniform keys. In one coordinate, retaining just the latter pages gives
+mass @MASS@ and numerator @EXACT@. FP32 accumulation can round away the
+smaller contributions. Subtracting the excluded write then yields
+the correct mass and numerator @ZERO@. A check on mass alone misses this
+error. The constructed scale illustrates a failure mode. Its frequency
+during training is unknown.
+
+\paragraph{Selective exclusion.}
+We tested a shortcut after examining the stress cases. The recent page
+is already absent from the older state. If at least one older background
+page should remain and any mass coordinate after subtracting selected
+pages is at most \(1/@DEN@\) of its previous value, we recompute that
+query from positive terms. The recomputation excludes the selected
+writes and retains their forget factors. Gradients follow the chosen
+branch. The heuristic triggered on @ALARMS@ of @CASES@ examples.
+Table~\ref{tab:repair} shows that a large denominator error can have
+little effect on the mixed read. The separate numerator example above
+is outside this panel.
+
+\begin{table}[ht]
+\centering
+\caption{Generated FP32 comparisons with explicit FP64 exclusion. The first
+numeric column totals nonpositive query masses. Other columns give maxima
+over the same stress panel. State and key/value gradient errors use relative
+\(\ell_2\) norms. The last column is an absolute error.}
+\label{tab:repair}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Nonpositive & Relative mass & State & K/V gradient & Mixed read \\
+\midrule
+@ERROR_ROWS@
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Cost of an alarm.}
+A separate timing grid used at most 4,096 positions, fixed
+page choices and one 64-wide head. Each ratio uses the median of six
+CPU process times for forward and first backward, followed by the median
+over schedules. Two runs gave selective-to-positive ratios of @SP@
+and selective-to-subtraction ratios of @SN@ on the @ROUTES@ ordinary
+schedules (@REPAIRS@ repairs across @CALLS@ calls). On four schedules
+constructed to trigger frequent repair, the corresponding ratios were
+@FP@ and @FN@. The method retains both the ordinary history and a
+second collection of partial sums. A late first alarm may require
+processing a whole prefix. These schedules reuse inputs across cuts
+and do not estimate the prevalence of alarms.
+
+\paragraph{Stored history versus traffic.}
+Two-layer controls with 16 channels used a 16,384-position request at
+batch one. We counted simultaneous BF16 key and value storage across
+visible snapshots, excluding workspace. Request-local append buffers
+reduced the full prefill peak from @FULL@ to @BASE@ MiB for dense,
+sparse and hybrid attention. On a separate prompt followed by 256 generated
+positions, the dense peak fell from @DENSE@ to @BASE@ MiB. Sparse
+and hybrid attention each saved only @SAVE@ bytes because they already
+shared most of the prompt. Reusing the selected historical keys and
+values within each 32-token block reduced the old-page payload from
+@BEFORE@ to @AFTER@ KiB during generation. The prompt still required
+@PROMPT@ KiB. This staged gather operated entirely on CPU.
+
+\paragraph{Shared archive.}
+A different prototype used the lexical block model with reduced width.
+During clean prompt processing, a private builder can write each final
+archive group once, transfer ownership of the posting table after reading
+its predecessors and skip a concatenation used only for queries.
+Across @N@ batch, length and precision combinations, the native state
+matched all three storage policies. At 4,096 positions and batch one,
+copying every unmerged group added @PENALTY@ KiB of destination
+writes in BF16. Keeping keys and IDs while copying values saved @SMALL@
+KiB. Keeping all original views saved @LARGE@ KiB but retained @EXTRA@
+KiB more backing storage. For a 16,384-position BF16 prompt, all pieces
+merged and all three policies saved @TOTAL@ MiB of writes. These counts cover archive
+concatenations and copies, posting table clones and old-state concatenations
+only. Hardware allocation and runtime require separate measurements.

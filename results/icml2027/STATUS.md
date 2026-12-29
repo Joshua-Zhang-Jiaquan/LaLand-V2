@@ -357,3 +357,7 @@ The [selected-page reuse study](../../experiments/icml2027/page_staging/README.m
 ## 2026-12-29 20:13 UTC
 
 The [S17 prefill comparison](../../experiments/icml2027/packed_prefill/README.md) produced the same native state across 20 generated CPU prompts and precision combinations for three storage policies. A second run reproduced both receipts. The default saved 19.625 MiB of traced destination writes at 16K on the tiny BF16 model and added 128 KiB at 4K. Keeping original keys and IDs and copying values changed the latter to a 16 KiB saving. All 24 tests passed, including independently authored checks of selected pages, generation and sibling continuations. CPU copy counts support no GPU speed or quality estimate.
+
+## 2026-12-29 20:18 UTC
+
+The [paper appendix](../../paper/icml2027/main.pdf) now includes the numerical counterexample, all three correction modes, both CPU timing repetitions, and the measured cache and prompt tradeoffs. The [independent renderer](../../paper/icml2027/operator_records.py) reads seven additional pinned measurements. The manuscript passed 53 tests and reconciled 15 tables, 67 rows and 16 citations. The rebuilt anonymous PDF is 16 pages with the conclusion on page seven. No new hardware or trained-model result is inferred from this appendix.

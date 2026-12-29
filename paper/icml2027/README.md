@@ -23,6 +23,8 @@ Confirm eight main pages or fewer, all body floats before the references, a legi
 
 ## Results interface
 
+Run `python operator_records.py --render` to rebuild the CPU appendix from seven pinned receipts. It reconstructs stress errors, process-time ratios, snapshot sizes, selected-page reads and prompt writes. The hardware comparison is separate. The [CPU accounting](../../experiments/icml2027/packed_prefill/README.md) includes the negative short-prefix result.
+
 Run `python copy_records.py --render` to reproduce the additional reader appendix. It verifies the shared checkpoint and CPU conditions, recomputes task totals and the equal-domain NLL decomposition, and checks the training-only gate against its ranking and target-support counts. It uses seven fixed aggregates, including the existing lexical checkpoint and the training-only comparison of overlap counts and affine scores. The extra reader performs another search. These results carry no evidence of a serving speedup or a validated 524K context.
 
 Run `python state_records.py --render` to reproduce the state section, its appendix table and Figure 3. The source pins cover six frozen endpoint reports, six paired trajectories, the teacher preparation receipt and the CPU initialization replay. The lexical endpoint is shared with the routing insert. Figure 3 uses one versus two applications of the same cell (S31 and S21). Matplotlib 3.9.2 rendered the archived PDF and SVG. The checker pins their exact bytes. Inspect changed renderings before updating the figure hashes.
@@ -35,7 +37,8 @@ Run the standard-library checks from this directory.
 
     python decoder_records.py --render
     python stack_records.py --render
-    python -m unittest -q test_decoder_records test_stack_records test_copy_records
+    python operator_records.py --render
+    python -m unittest -q test_decoder_records test_stack_records test_copy_records test_operator_records
     python verify.py
 
 The independent graph checks require NumPy. The [operator verifier](../../experiments/icml2027/long_probe/README.md) checks the registered source identity, full safety schema, thresholds and timing arithmetic. Run these commands from this directory.
