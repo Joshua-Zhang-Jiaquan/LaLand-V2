@@ -325,3 +325,7 @@ The [draft appendix](../../paper/icml2027/main.pdf#page=13) now reports how stro
 ## 2026-12-29 18:54 UTC
 
 Eleven focused CPU tests and two independent distributed runs passed for [direct vocabulary gradients](../../experiments/icml2027/projection_grad/README.md). The 1,052 candidate gradients in each run covered five architectures under accumulation, rematerialization and two-rank synchronization. The full-width CPU allocation probes reproduced the exact 248,070-row temporary savings in both execution orders. No H100 qualification or training change follows from these numbers.
+
+## 2026-12-29 18:57 UTC
+
+Two passes through the [24 synthetic timing cases](../../experiments/icml2027/positive_tile/README.md) agree that batching lowered the cost of the positive memory reader. Median CPU time fell 28–30% relative to the preceding positive implementation, with no reduction in retained tensor storage. Native subtraction remained faster in every timed comparison. Reusing page products had no consistent incremental speed benefit. Both independent runs reproduced the same 47-case numerical results. Seventeen implementation tests and seven separate public report checks passed. No training, hardware or promotion decision changed.
