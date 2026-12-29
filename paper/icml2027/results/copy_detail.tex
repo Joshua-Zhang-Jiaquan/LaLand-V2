@@ -1,0 +1,92 @@
+\section{A second reader can recover indirect answers at a language cost}
+\label{app:address}
+The frozen companion-page intervention improved coverage without recovering
+the newly reachable indirect answers. We therefore asked whether the same
+checkpoint could use these pages through a different output path.
+We retained the original neural lexical read. A separate index proposed
+a protected pair of historical pages. A selector fitted on training data
+kept the first or both pages. A small reader trained on synthetic examples
+assigned weights to addresses in the selected pages. This CPU experiment
+used the same neural weights, prefixes and reveal schedules within each pair.
+It requires additional search and access to raw token IDs. The results do
+not measure the cost or quality of a single shared retrieval.
+
+\paragraph{Probability rule.}
+Let \(M\in[0,1]\) be the reader's total address mass and \(A_y\) the sum
+over addresses containing token \(y\). For the first four positions of
+each 32-token block we used
+\[
+  p'(y)=(1-M/2)p(y)+A_y/2 .
+\]
+The rest of the block retained its original output rule. A missing target
+(\(A_y=0\)) incurs a penalty of \(-\log(1-M/2)\) nats. A target present at
+some addresses helps only when \(A_y>M p(y)\). Having the right ID available
+therefore gives no guarantee that copying it will improve likelihood.
+
+\begin{table}[!ht]
+\centering
+\caption{Paired development generation with an extra address distribution.
+Each task contributes eight documents of 16 questions. Wins and losses
+refer to whole generated replies. The final columns count correct first IDs.
+Neural and mixed use the same CPU BF16 neural computation.}
+\label{tab:addresses}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+&\multicolumn{2}{c}{Exact replies}&\multicolumn{2}{c}{Changes}&\multicolumn{2}{c}{First ID}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Task & Neural & Mixed & Wins & Losses & Neural & Mixed\\
+\midrule
+Direct span & 122 & 124 & 2 & 0 & 123 & 124\\
+Indirect & 0 & 119 & 119 & 0 & 4 & 119\\
+Latest revision & 113 & 120 & 8 & 1 & 119 & 120\\
+Arithmetic & 0 & 0 & 0 & 0 & 79 & 17\\
+\midrule
+All & 235 & 363 & 129 & 1 & 325 & 380\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Concentration of the gain.}
+The overall exact change was +25.00 [23.63, 26.56] percentage points.
+Indirect questions accounted for 119 of the 129 newly correct
+answers. Arithmetic did not improve, and first-ID accuracy fell on that
+task. Considering only the first question per document gave
+15/32 and 23/32. These measurements use earlier clean blocks. They cannot
+establish successful generation over a long history of model errors.
+
+\begin{table}[!ht]
+\centering
+\caption{Change in causal negative log likelihood per suffix token on
+ordinary text, mixed minus neural. Each length uses the same 256 positions
+per document and 64 documents in each of four domains. The first two
+columns add to the total before rounding. Intervals here and for exact
+generation use 10,000 paired document draws within strata.}
+\label{tab:addressloss}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Prefix window & Unsupported & Supported & Total & Paired 95\% interval\\
+\midrule
+4K & +0.015762 & -0.007926 & +0.007836 & [+0.003277, +0.011959]\\
+16K & +0.017500 & -0.011300 & +0.006201 & [+0.000118, +0.011491]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{An abstention failure.}
+We fitted an affine score on 16 overlap and order features to predict
+complete correct linked proposals, treating ordinary continuations as
+negative examples. A strict cutoff at the third-largest ordinary row
+maximum limited activations to two of 3,072 calibration rows.
+The maximum spanned eight suffix blocks at each length. On another
+training packet the rule retained none of 12,518 correct linked
+proposals and activated on 4 ordinary rows. In both the fit
+and the second packet, the best correct proposal ranked below the same
+56 calibration rows. Lowering the cutoff cannot retain a
+correct proposal within the two-row limit. Among these 56
+retrospective maxima, 19 predicted all four targets but
+102 of 224 positions lacked any copy support for their
+target. Later prefixes can contain earlier targets, so the maximum is
+only a description of this ranking. These training diagnostics neither
+measure generated answers nor revise the model comparison.

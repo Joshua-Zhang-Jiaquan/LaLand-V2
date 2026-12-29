@@ -68,3 +68,29 @@ The second check asked whether identical inputs forced the conflict. For each co
 An identical vector appearing in three ordinary documents would rule out that proposal under any deterministic decision based solely on eligibility and those features. The count was zero in both packets. This leaves room to investigate how the score combines its inputs. It does not establish that another decision function can generalize or that many proposals can be accepted jointly within the budget. No alternative gate was fitted or selected.
 
 The ordering aggregate's SHA-256 is `2f6dd6b8087736c851d4647ec3a540a06b181c38c6be58301a55dacabb0b9f92`.
+
+## What the 56 high scores mean
+
+The [support audit](../../../experiments/icml2027/copy_support/README.md) found that the same 56 ordinary calibration rows outrank every correct linked proposal on both packets. They include correct repeats and unsupported answers. This matters because the fit labeled every ordinary continuation negative, including repeats. The original abstention rule remains rejected.
+
+The [aggregate](copy-support.json) selects one highest-scoring eligible block per ordinary row. It resolves ties in favor of 4K and then the earliest block. Of the 56 high rows, 36 tied across lengths. The highest block is a retrospective description of the ranking. A later prefix can already include earlier targets. This selection cannot be used as a live decision.
+
+| Highest eligible block | Rows | Four IDs correct | Zero slots supported | One to three supported | All four supported | Slots without support |
+|---|---:|---:|---:|---:|---:|---:|
+| Above both linked peaks | 56 | 19 | 12 | 24 | 20 | 102/224 |
+| Remaining eligible | 2,372 | 127 | 691 | 1,393 | 288 | 5,968/9,488 |
+
+An additional 644 rows had no eligible block. Support means strictly positive copy mass on the target. A correct top choice requires more. Among the 224 slots in the first row, 103 were top-correct, 102 received no correct mass, and the remaining 19 received some correct mass without a correct top choice.
+
+For a target with neural probability `p`, total copy mass `M` and correct mass `A`, the change in loss is `−ln(1 − M/2 + A/(2p))`. When `A = 0` the exact penalty depends only on `M`. Other slots can improve or worsen. The 102 unsupported positions in the high group would contribute 70.6980 nats in total if all those blocks were activated. The upper bound for the entire group is 83.8743 nats. The first quantity is part of the second. Neither is the measured total loss.
+
+### Actual threshold activations
+
+Here every block is scored from its own prefix with the fixed rule. Counts pool both lengths. The same row can contribute more than one block. The separate training packet was scored using the already fitted cutoff.
+
+| Ordinary packet | Active rows | Active blocks | Four IDs correct | Unsupported slots | Unsupported penalty, summed nats | All-slot ceiling, summed nats |
+|---|---:|---:|---:|---:|---:|---:|
+| Calibration | 2 | 4 | 2 | 2/16 | 1.3862 | 1.3872 |
+| Separate training | 4 | 6 | 4 | 8/24 | 5.5449 | 5.5461 |
+
+The two runs reproduced all counts and numerical summaries. A documentation correction between them clarified the retrospective selection and changed the source digest. The archived second receipt is `2089770bad143ea611afabc3f469d96c0d8f06749aaa5ffe658cbe3b699f54bc`. Twelve generated tests passed. The [next training-only comparison](../../../experiments/icml2027/signature_gate/DESIGN.md) tests a different score on fixed training roles. None of these counts represents model generation or a benchmark result.

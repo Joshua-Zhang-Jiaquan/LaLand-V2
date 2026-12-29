@@ -301,3 +301,9 @@ The [training-only ordering diagnostic](screens/CALIBRATION.md#why-a-different-c
 ## 2026-12-29 17:51 UTC
 
 The CPU suite on `9cde17b` passed in two groups, 2,087 checks and 27 isolated checks, for 2,114 total. The subsequent [streamed update study](../../experiments/icml2027/stream_update/README.md) passed 57 focused checks, which overlap the earlier suite. Two fresh two-rank CPU runs matched on losses, gradients, weights and AdamW through two updates on each of five generated variants. A dry release verified 120 input addresses and 1,011,829,793 parameters in both 1B modes. A simulated orchestration test checked save and restore, failure cleanup and external receipt validation. No hardware measurement or admission follows. The live scheduler still requires reauthentication.
+
+## 2026-12-29 18:12 UTC
+
+The [training support replay](screens/CALIBRATION.md#what-the-56-high-scores-mean) verified identical membership of the 56 calibration rows that block the affine gate. Nineteen retrospective maxima correctly predicted all four slots. Across the same blocks, 102 of the 224 slots had no target support. The result shows why treating every ordinary continuation as a negative can suppress useful repeats. It does not establish that enabling this reader improves language modeling.
+
+[Appendix D](../../paper/icml2027/main.pdf#page=12) now distinguishes the original two-reader CPU result from the ongoing shared-pair evaluation. The anonymous build has eight pages through the references and six appendix pages. The verifier checks 14 tables, 64 rows and eight citations. The [training-only protocol](../../experiments/icml2027/signature_gate/DESIGN.md) was committed before fitting either new score. The scheduler remains unavailable. No new H100 launch, nomination or change to the frozen screens was made.

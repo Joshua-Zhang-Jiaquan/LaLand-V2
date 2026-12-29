@@ -23,6 +23,8 @@ Confirm eight main pages or fewer, all body floats before the references, a legi
 
 ## Results interface
 
+Run `python copy_records.py --render` to reproduce the additional reader appendix. It verifies the shared checkpoint and CPU conditions, recomputes task totals and the equal-domain NLL decomposition, and checks the training-only gate against its ranking and target-support counts. It uses six fixed aggregates including the existing lexical checkpoint. The extra reader performs another search. These results carry no evidence of a serving speedup or a validated 524K context.
+
 Run `python state_records.py --render` to reproduce the state section, its appendix table and Figure 3. The source pins cover six frozen endpoint reports, six paired trajectories, the teacher preparation receipt and the CPU initialization replay. The lexical endpoint is shared with the routing insert. Figure 3 uses one versus two applications of the same cell (S31 and S21). Matplotlib 3.9.2 rendered the archived PDF and SVG. The checker pins their exact bytes. Inspect changed renderings before updating the figure hashes.
 
 The first trainer-clock crossing and the equal-exposure endpoint use different checkpoints. The table uses each trainer's exit hours, adding the separately measured pre-save teacher charge to both dependent recipes. The finalist clock uses the pre-save student crossing and follows a distinct rule. These comparisons remain exploratory.
@@ -70,6 +72,7 @@ The checker reads 11 pilot aggregates, one synthetic order probe and 51 addition
 | Other state recipes | trajectory-21-17.json, trajectory-22-21.json, trajectory-23-21.json, trajectory-24-22.json, trajectory-24-23.json and corresponding endpoints | Local, persistent and latent interventions |
 | Decoder and cell | factorial-hl.json, trajectory-25-17.json, trajectory-26-21.json, trajectory-26-25.json, S25 and S26 reports | Shared document draws and exploratory contrasts at fixed positions and first alarms |
 | Stack, decoder and cell | factorial-full.json, S27–S30, eight additional trajectories | Complete 2 × 2 × 2 exploratory screen and the change in 4K versus 16K benefit |
+| Second address reader | selector-generation.json, selector-text.json, copy-calibration-training.json, copy-calibration-ordering.json and copy-support.json | Frozen two-reader generation, collateral language loss and training-only abstention failure |
 | Synthetic operator safety | qualification/memory-65k/summary.json | Independent verification of 33 operator checks including eight failures and zero training updates |
 | Clock accounting | timing-full.json, timing-hl.json and state-clocks.json | Steady training, validation plus synchronization, pre-save endpoints, trainer exit and allocation |
 | Prefix intervention | prefix-order.json | Native masked checkpoints only, 256 natural continuations and 32 distant binding trials |

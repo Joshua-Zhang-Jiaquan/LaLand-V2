@@ -170,7 +170,10 @@ def verify(source):
     check("Moving the planning layers into the decoder lowered text loss and reduced linked "
           "recovery across four development comparisons at one training seed." in abstract,
           "Recheck factorial abstract")
-    manuscript = main + results + routing + state + decoder + stack + appendix
+    from copy_records import verify as verify_copy, SOURCES as COPY_INPUTS
+    copy_detail = verify_copy(source.parent)
+    check(appendix.count(r"\input{results/copy_detail}") == 1, "Missing address comparison")
+    manuscript = main + results + routing + state + decoder + stack + appendix + copy_detail
     bib = (ROOT / "references.bib").read_text()
     entries = re.findall(r"@\w+\{([\w-]+),", bib)
     cites = re.findall(r"\\cite[pt]?\{([^}]+)\}", manuscript)
@@ -182,13 +185,13 @@ def verify(source):
     check(r"\usepackage{icml2027}" in main and r"\icmlauthor{Anonymous Authors}" in main,
           "Review style")
     check("github.com/" not in manuscript + bib, "Repository link in paper")
-    total_inputs = 1 + len(PINNED | STACK_INPUTS | {"screens/" + k for k in SOURCES | EXTRA if k != INITIAL})
+    total_inputs = 1 + len(PINNED | STACK_INPUTS | set(COPY_INPUTS) | {"screens/" + k for k in SOURCES | EXTRA if k != INITIAL})
     check("initial fully masked slot-zero argmax" in " ".join(results.split())
           and "Initial counts correct" in routing,
           "Incorrect initial top-1 description")
     print(f"{len(data) - 1} pilot aggregates, one synthetic order probe and "
-          f"{total_inputs} additional unique records, {len(tables)+6} tables, "
-          f"{n+8+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES)} rows, {len(keys)} citations verified")
+          f"{total_inputs} additional unique records, {len(tables)+8} tables, "
+          f"{n+15+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES)} rows, {len(keys)} citations verified")
 
 
 if __name__ == "__main__":
