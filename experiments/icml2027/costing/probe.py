@@ -236,6 +236,10 @@ def window_proxy(q, k, v, window, tile):
 
 def probe(case):
     """No real tensors, checkpoint files, tokenizer, held-out rows or GPUs."""
+    return _sample(case)
+
+
+def _sample(case, projected=None):
     if not isinstance(case, Case):
         raise TypeError("use a bounded Case")
     if case.stream:
@@ -272,7 +276,10 @@ def probe(case):
             attention_mode = patch.object(attention, "banded", window_proxy)
         with attention_mode, tr:
             with torch.autocast("cpu", torch.bfloat16, cache_enabled=False):
-                outputs = net(x, mask, t, weight, **opts)
+                inputs = x, mask, t, weight
+                outputs = (
+                    net(*inputs, **opts) if projected is None else projected(net, inputs, opts, tr)
+                )
                 loss = sum(v.sum() for v in outputs)
             tr.measure("after_forward")
             forward_peak = tr.high

@@ -157,3 +157,50 @@ ones. Use the sum of stage durations to check the full budget.
    for a paired fixed-route ablation. Training evaluates the live head.
    Preserve the [scientific gates](../../../PLAN.md) at every boundary.
    The standalone 524K test and locked panels remain out of scope.
+
+## Streamed execution alternatives
+
+The [18 synthetic stream traces](streaming.jsonl) compare one plain row
+of the H/L evidence-copy model. Reproduce them with the same CPU environment.
+
+```bash
+python -m costing.streaming > /tmp/laland-streaming.jsonl
+python -m costing.streaming --mode whole --size 1b
+python -m costing.budget --size 1b --long-rates 60000 18000 18000 18000
+```
+
+Each row in the table uses one or two pieces with a single outer group.
+The matrix column is logical GFLOP per plain input position, including
+the backward pass. The memory column reports sampled peak GiB for that
+specific fixture. It excludes earlier context beyond the indicated pieces.
+
+| Layout | 200M pieces | GFLOP | GiB | 1B pieces | GFLOP | GiB |
+|---|---:|---:|---:|---:|---:|---:|
+| Original nested replay, 256 CE rows | 1 × 16K | 1.728 | 5.62 | 1 × 16K | 9.320 | 22.07 |
+| Original replay, 1,024 CE rows | 1 × 16K | 1.728 | 7.65 | 1 × 16K | 9.320 | 22.85 |
+| Checkpoint only each segment | 2 × 16K | 1.442 | 44.66 | 2 × 4K | 7.830 | 46.20 |
+| Whole row, selective retention | 1 × 64K | 1.258 | 68.44 | 1 × 64K | 7.245 | 63.24 |
+
+At 64K, a single row has as many input positions as four 16K rows.
+Keeping selected layer and CE activations avoids replay of the entire row.
+For subsequent widths, one checkpoint per segment reconstructs that
+segment once with its internal checkpoints disabled. In that case the
+number of saved tensors must be independent of allocator pressure.
+The 1B two-piece 8K alternative already reached 69.77 GiB before allocator
+and larger-prefix costs. Prefer 4K pieces at 1B until the long-stage
+profile demonstrates headroom.
+
+Increasing the CE chunk from 256 to 1,024 reduces projection launches
+fourfold on the plain 16K fixture and leaves the matrix count unchanged.
+For four 4K pieces, an extra replay group increased work by about 10%.
+These are reasons to measure the new layouts. Actual speed depends on
+kernel efficiency, the full carry, vocabulary casts and rank imbalance.
+The tiny CPU controls compare all four objective outputs and gradients at
+fixed chunk size. Altering chunk size separately changes floating-point
+reduction order and needs its own replay check.
+
+If transfer sustained 69,497 positions/s at 16K and 60,000 at 64K, the
+remaining 131K–524K stages would need an effective 17,359 positions/s.
+At 18,000 positions/s over those lengths the pair would consume about
+1,563 H100-hours including the illustrative 20% overhead. This small
+margin makes measured qualification necessary.
