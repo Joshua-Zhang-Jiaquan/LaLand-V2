@@ -12,7 +12,7 @@ from ops import controller as ops
 from transfer_qualify import worker as hardware_check
 from transfer_training import receipts
 
-from . import protocol as p
+from . import protocol as p, store
 from .campaign import registered
 from .mission import teacher_path
 
@@ -45,7 +45,8 @@ def rank(private, pilot, work, approval, pin):
         "different transfer operation",
     )
     arm = registered(private, a).run(op["run"])
-    paths = gates.layout(private / "transfer" / "pairs" / approval, arm)
+    root = store.pair_root(private, approval, a, pilot=pilot, src=ops.REPO)
+    paths = gates.layout(root, arm)
     grant = p.pinned(private, op["permit"])
     hardware_check.hardware(hardware_check.environment(os.environ))
     launch(paths, arm, grant, op["permit"], pilot, teacher_path(private, arm))

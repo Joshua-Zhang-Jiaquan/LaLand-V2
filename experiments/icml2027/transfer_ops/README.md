@@ -12,7 +12,7 @@ This adapter runs one authorized interval on eight H100s. The two fresh 1B arms 
 
 ## Reviewed reservation
 
-A calibration allocation has this schema. The protocol value for all adapter records is `seed45-operation-v1`.
+A calibration allocation has this schema. The protocol value for operation records is `seed45-operation-v1`.
 
 | Field | Meaning |
 |---|---|
@@ -61,7 +61,7 @@ Retain the calibration designation fields. Change `kind` to `training` and add a
 
 The calibration permit must carry the same 200M registration, review and decision as the training packet. The producer replays all four profiles in a CPU subprocess under the original archive. The exact calibration debit is the sum of those four independently inspected scheduler runtimes in milliseconds multiplied by 8 and divided by 3,600,000. Register this value in `budget.charged_transfer_hours`. It is already in the shared scheduler ledger. Do not charge it again. The controller checks the frozen teacher path and digest only when the registered student needs its targets.
 
-For independent review, `mission.proposal(ctx, run_id, width, until, checkpoint=..., clearance=..., qualification=...)` returns an unsigned training grant candidate and its digest. The context is a verified `campaign.Campaign.load(private, source, release, template, authorization)` with a production designation. The helper writes nothing. It does not issue an operation or authorize execution. A reviewer must inspect the full prior history, approve the grant and separately pin the new operation. Use the original [131K observer](../long_dev131/README.md) plan after step 10,882.
+For independent review, `mission.proposal(ctx, run_id, width, until, checkpoint=..., clearance=..., qualification=...)` returns an unsigned training grant candidate and its digest. The context is a verified `campaign.Campaign.load(private, source, release, template, authorization, pilot=pilot)` with a production designation. The helper writes nothing. It does not issue an operation or authorize execution. A reviewer must inspect the full prior history, approve the grant and separately pin the new operation. Use the original [131K observer](../long_dev131/README.md) plan after step 10,882.
 
 | Width | First update | Profile stop | Stage end |
 |---:|---:|---:|---:|
@@ -71,7 +71,26 @@ For independent review, `mission.proposal(ctx, run_id, width, until, checkpoint=
 | 262,144 | 11,395 | 11,514 | 11,650 |
 | 524,288 | 11,651 | 11,770 | 11,778 |
 
-Each profile includes the native step-2 replay, 20 warmups and 100 measurements. Review current throughput, memory headroom, forecast and remaining funds before every continuation. Only eight updates remain after the final profile. The original optimizer, objective, RNG schedule, checkpoint writer and development checks remain in force. Worker outputs stay under `$PRIVATE/transfer/pairs/<authorization>`. The adapter cannot start an independent 524K test.
+Each profile includes the native step-2 replay, 20 warmups and 100 measurements. Review current throughput, memory headroom, forecast and remaining funds before every continuation. Only eight updates remain after the final profile. The original optimizer, objective, RNG schedule, checkpoint writer and development checks remain in force. By default, worker outputs stay under `$PRIVATE/transfer/pairs/<authorization>`. The adapter cannot start an independent 524K test.
+
+## Optional separate volume for a new production pair
+
+The [storage projection](../retention_review/README.md#space-remaining-after-23-verified-screens) leaves a possible shortage after confirmation. A storage choice applies to both new 1B arms from the first grant. Neither an existing run nor a confirmation checkpoint is moved. The default remains `$PRIVATE/transfer/pairs/<authorization>`. A runtime path argument, environment variable or symlink cannot select a second location.
+
+For a new pair only, a production designation may include `output_store`. This is the independently verified digest of a private canonical JSON record kept with the other locks. The record has exactly the following fields.
+
+| Field | Content |
+|---|---|
+| `protocol` | `seed45-output-store-v1` |
+| `base` | Existing canonical absolute path to a dedicated, owner-only directory on the reviewed volume |
+| `marker` | Digest of the canonical bytes in `.laland-transfer-store.json` in that directory |
+| `release`, `allocation`, `calibration_approval` | The same three commitments as the production designation |
+
+Provision the base and its marker independently. The marker has protocol `seed45-store-marker-v1` and a unique lowercase 64-hex `store_id`. The marker has mode 0600 and a single link. The base and the pair directory have mode 0700. Keep the base separate from private campaign files, the pilot, the checkout and the deployment. Do not include the production authorization digest in the store record. The authorization commits to the store, then its own digest names the pair directory. Provision `<base>/<authorization>` after the authorization has been issued and before its first use. Leave the stage directories absent on fresh admission.
+
+Both arms share this root. The `parent16`, `parent65`, `preflight` and `staged` trees include their local locks, costs, status, restart points and observations. The shared ledger, campaign pause, approvals, hardware records, calibration scratch, teacher, data and standalone hold remain at the original locations. Use `ctx.completed(witness, expected=...)` for final review under this authorization. It rechecks the chosen store before calling the existing pair verifier. The controller, worker and training ranks use [one resolver](store.py). A missing directory, a changed marker or a different authorization fails validation. Missing data are never retried against a different root.
+
+The marker identifies provisioned bytes. It cannot establish the physical identity of a filesystem, reserve space or prove that ranks see the same files. During hardware qualification, check the same mounted path and marker from each worker and verify private visibility, shared locking, atomic rename, recovery, free quota and write performance. Include the entire pair, concurrent temporary files, additional recovery points and other jobs in the space estimate. Keep those measured admission decisions separate from later accounting and readback. The release containing this resolver must go through the normal smoke and calibration before use.
 
 ## Controller and inspection
 

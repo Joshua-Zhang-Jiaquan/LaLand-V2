@@ -96,6 +96,9 @@ def designation(row, pin, commit, release, template):
         if production
         else set()
     )
+    if production and "output_store" in row:
+        check(c.is_hash(row["output_store"]), "a pinned output store is required")
+        extra.add("output_store")
     check(
         set(row) == COMMON | extra
         and row["kind"] in (PROFILE, PAIR)

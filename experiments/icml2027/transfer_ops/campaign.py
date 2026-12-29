@@ -17,7 +17,7 @@ from ops import controller as ops
 from transfer_qualify import protocol as producer
 from transfer_training import registration as transfer
 
-from . import protocol as p
+from . import protocol as p, store
 
 PREFIX = "experiments/icml2027/transfer_ops"
 
@@ -165,9 +165,10 @@ class Campaign:
     grant: producer.Grant
     scratch: Path
     roster: object
+    pilot: Path | None = None
 
     @classmethod
-    def load(cls, private, src, release_pin, template, approval):
+    def load(cls, private, src, release_pin, template, approval, *, pilot=None):
         a = p.designation(p.pinned(private, approval), approval, src.name, release_pin, template)
         if a["kind"] == p.PAIR:
             initial = a["calibration_approval"]
@@ -219,11 +220,24 @@ class Campaign:
             arms,
         )
         roster = registered(private, a) if a["kind"] == p.PAIR else None
-        return cls(private, src, template, approval, a, settings, grant, root, roster)
+        result = cls(private, src, template, approval, a, settings, grant, root, roster, pilot)
+        if "output_store" in a:
+            # Check on the controller and worker, before any rank can create a stage.
+            store.pair_root(private, approval, a, pilot=pilot, src=src)
+        return result
 
     @property
     def root(self):
-        return confined(self.private, "transfer", "pairs", self.approval)
+        return store.pair_root(
+            self.private, self.approval, self.auth, pilot=self.pilot, src=self.src
+        )
+
+    def completed(self, witness, *, expected):
+        """Verify the registered paths using the same storage decision as the trainer."""
+        from transfer_training import receipts
+
+        check(self.roster is not None, "no registered pair")
+        return receipts.completed(self.roster, self.root, witness, expected=expected)
 
     @property
     def bounds(self):

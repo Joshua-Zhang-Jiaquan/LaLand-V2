@@ -131,7 +131,7 @@ def dispatch(args):
         ops.validate_template(template, reference)
         account.full_node(reference)
         src, pin = campaign.release(private, args.commit)
-        ctx = campaign.Campaign.load(private, src, pin, template, args.authorization)
+        ctx = campaign.Campaign.load(private, src, pin, template, args.authorization, pilot=pilot)
         if args.action == "inspect":
             return inspect(
                 ctx, pilot, args.operation, args.attempt, args.acknowledgement, args.evidence

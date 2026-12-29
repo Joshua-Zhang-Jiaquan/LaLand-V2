@@ -28,7 +28,12 @@ def verify(work, private, pilot, expected):
     src, pin = campaign.release(private, m["commit"], worker=True)
     check(src == ops.REPO and pin == m["release"], "wrong worker release")
     ctx = campaign.Campaign.load(
-        private, src, pin, ops.read(confined(pilot, "request-003.json", file=True)), m["approval"]
+        private,
+        src,
+        pin,
+        ops.read(confined(pilot, "request-003.json", file=True)),
+        m["approval"],
+        pilot=pilot,
     )
     # A scheduler can start the worker before returning its own job ID to the controller.
     # The scheduler command pins the manifest and request. Inspection requires the receipt.
