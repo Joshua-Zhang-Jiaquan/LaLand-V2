@@ -151,7 +151,7 @@ def verify(source):
     from screen_records import verify as verify_routing, PINNED
     routing = verify_routing(source.parent)
     check(r"\input{results/routing}" in main,"Missing routing insert")
-    from state_records import verify as verify_state
+    from state_records import verify as verify_state, STATE, PERSISTENT
     state = verify_state(source.parent)
     check(r"\input{results/state}" in main, "Missing iterative state comparison")
     manuscript = main + results + routing + state + (ROOT / "appendix.tex").read_text()
@@ -166,7 +166,11 @@ def verify(source):
     check(r"\usepackage{icml2027}" in main and r"\icmlauthor{Anonymous Authors}" in main,
           "Review style")
     check("github.com/" not in manuscript + bib, "Repository link in paper")
-    print(f"{len(data)} pilot and {len(PINNED)+2} additional unique records, {len(tables)+2} tables, {n+8} rows, {len(keys)} citations verified")
+    total_inputs = len(PINNED | {"screens/" + name for name in STATE + PERSISTENT})
+    check("initial fully masked slot-zero argmax" in " ".join(results.split())
+          and "Initial counts correct" in routing,
+          "Incorrect initial top-1 description")
+    print(f"{len(data)} pilot and {total_inputs} additional unique records, {len(tables)+2} tables, {n+8} rows, {len(keys)} citations verified")
 
 
 if __name__ == "__main__":

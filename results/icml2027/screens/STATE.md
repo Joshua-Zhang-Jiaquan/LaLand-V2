@@ -55,3 +55,33 @@ The −11.72 point difference [−15.43, −7.81] reverses the endpoint ranking.
 ## Verification
 
 The [trajectory](trajectory-21-17.json) pins the [S17](s17-lexical-s42.json) and [S21](s21-local-s42.json) reports. The [replay](../../../experiments/icml2027/analysis_dev/README.md) checks the clock payload hashes and reconstructs language and answer panels. Intervals use 10,000 paired document draws, stratified separately for each panel. They measure document uncertainty conditional on a single seed. Telemetry covers 100 synchronized updates after 20 warmups. Activity is a time fraction. It does not measure floating-point efficiency.
+
+## What changes with a persistent carry?
+
+[S22](s22-persistent-s42.json) adds 102,560 parameters to S21 and uses the preceding state from an affine scan over committed clean blocks. Both models use two tied updates at each read. The [paired trajectory](trajectory-22-21.json) preserves the same examples and seed. It compares the complete systems, including downstream differences in initialization. The persistent version must construct its carry during prefill. Prefill costs require separate measurement even if training speeds are close.
+
+| Updates | Local S21 NLL | Persistent S22 NLL | Difference, paired 95% interval |
+|---:|---:|---:|---:|
+| 128 | 7.1900 | 7.2853 | +0.0953 [0.0754, 0.1162] |
+| 256 | 7.1673 | 7.1913 | +0.0240 [0.0167, 0.0314] |
+| 384 | 7.1024 | 7.1034 | +0.0010 [−0.0062, 0.0079] |
+| 512 | 7.0249 | 7.0363 | +0.0114 [0.0039, 0.0188] |
+
+S22 had higher causal loss on all four domains at the endpoint and also had higher 4K loss by 0.0103 [0.0026, 0.0175] nats. The change in the short-minus-long benefit was −0.0011 [−0.0045, 0.0024] nats. Both variants still gave higher loss at 16K than 4K.
+
+| Endpoint | Local S21 | Persistent S22 |
+|---|---:|---:|
+| All required page sets | 359/512 | 359/512 |
+| Complete answers | 242/512 | 245/512 |
+| Direct spans | 123/128 | 124/128 |
+| Latest value | 119/128 | 121/128 |
+| Related records | 0/128 | 0/128 |
+| Arithmetic | 0/128 | 0/128 |
+| Single-key net, English / Chinese | 2 / 4 | 4 / 5 |
+| Training positions/s | 410,460 | 411,112 |
+| Sampled board usage | 90.57% | 90.53% |
+| Sampled activity | 98.37% | 98.27% |
+
+The exact recovery difference is +0.59 percentage points [0.00, 1.37]. The single-key difference is +7.5 points [−2.5, 17.5]. Both intervals include zero.
+
+S22 reached the first trainer-hour alarm at step 259 with 1.0745 recorded hours. It recovered 143/512 versus S21's 139/512 at step 264 and 1.0741 hours. NLL favored S22 by 0.0168 nats [0.0064, 0.0273] at that alarm, driven by the Chinese slice. Both times include evaluation and exceed the one-hour threshold by more than 2%. The alarm and the equal-position endpoint are separate comparisons. The later finalist rule uses a prospective clock target.

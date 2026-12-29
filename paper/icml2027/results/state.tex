@@ -20,9 +20,9 @@ training seed is fixed. This is a system comparison.
 \centering
 \includegraphics[width=\columnwidth]{results/state.pdf}
 \caption{The language advantage narrows during training. The first
-clock measures the first update to cross one trainer GPU-hour. Equal
-clock thresholds and equal numbers of updates yield different rankings
-on complete answers.}
+clock marks the first update to cross one trainer GPU-hour.
+The ordering on complete answers differs between this early
+checkpoint and the 512-update endpoint.}
 \label{fig:reuse}
 \end{figure}
 
@@ -39,9 +39,19 @@ The loop reduced measured training throughput by 2.67\% on eight
 H100s over 100 updates after 20 warmups. At the first clock crossing,
 the loop and the baseline reached steps 264 and 273. Including the
 development evaluation, the recorded costs were 1.074 and 1.071 GPU-hours.
-The loop recovered 139 versus 199 linked answers with the same complete
-evidence count. At 512 updates, the ordering reversed to 242 versus 235
+Both exceeded one hour by over 2\%. This early check cannot
+serve as the registered matched-cost comparison. The loop recovered
+139 versus 199 linked answers, a difference of \(-11.72 [-15.43, -7.81]\) percentage points. At 512 updates, the ordering reversed to 242 versus 235
 (Figure~\ref{fig:reuse}), a difference of 1.37 [0.59, 2.15] percentage points.
 The loop recovered 2 and 4 net single-key answers out of 20 in English
 and Chinese respectively. These small counts and the change in
 ranking warrant replication at matched cost.
+
+\paragraph{Carrying state across blocks.}
+A second variant adds 102,560 parameters to retain a decayed
+state across clean commits. The read for each block uses only the
+preceding carry. At the early clock crossing the persistent variant
+had lower loss than the local one, with a difference of \(-0.0168 [-0.0273, -0.0064]\) nats. At equal exposure its loss reached 7.0363 and was higher
+in all four domains, averaging 0.0114 [0.0039, 0.0188] nats more per token.
+It recovered 245 linked answers. The paired difference
+was \(0.59 [0.00, 1.37]\) percentage points. Its interval includes zero.

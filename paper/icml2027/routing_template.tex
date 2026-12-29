@@ -98,15 +98,16 @@ achieved a lower text loss with 16K than with 4K context.
 
 \begin{table}[t]
 \caption{Interventions on the frozen lexical reader. Loss is the
-conditional NLL on linked answer tokens. First and Exact count free
-generations with a correct first token or complete answer out of 512.
+conditional NLL on linked answer tokens. Initial counts correct
+top predictions at slot zero with the entire block masked. Exact counts complete
+generated answers out of 512. A later pass may reveal slot zero.
 The same prefix is used for all four interventions.}
 \label{tab:frozenreader}
 \centering
 \small
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-Read & Loss & First & Exact \\
+Read & Loss & Initial & Exact \\
 \midrule
 @INTERVENTIONS@
 \bottomrule
@@ -138,5 +139,20 @@ trigram link exceeded direct pair coverage and the proposed pair
 included the first page. It changed @PAIRSCHANGED@ pairs. Complete
 evidence rose from @COMPLETEOLD@ to @COMPLETENEW@ of 512
 (+@PAIRSHIFT@ percentage points). Every gain was on indirect keys.
-The extra index adds 2\,MiB per stream at capacity. These counts
-measure access to evidence before generation.
+The extra index adds 2\,MiB per stream at capacity. A separate paired
+CPU BF16 replay found @CPULIVE@ exact answers on the original route
+and @CPUPROTECTED@ with the new companion. All @CPULOST@ losses
+were on direct spans. No answer was gained. The original first
+page remained available in every case.
+
+\paragraph{Changing the pointer.}
+In a separate H100 comparison on the same checkpoint, we replaced
+the pointer distribution on four slots with a frozen convolution
+trained on synthetic matches. We kept the native gate and lexical
+route. Original single-key successes rose from @DIRECTNATIVE@ to
+@DIRECTFROZEN@ of 40. Moving the query one token earlier left every
+target page ranked first but the replacement then recovered
+zero answers. Linked revisions fell from
+@DIRECTUPDATES@ to @UPDATEFROZEN@ of 128. Counting only the first
+query of each linked document, the replacement recovered
+@FIRSTFROZEN@ of 32 versus @FIRSTNATIVE@ with the trained pointer.

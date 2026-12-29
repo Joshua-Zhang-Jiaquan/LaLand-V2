@@ -149,8 +149,8 @@ The linked panel yields no exact answer under live or forced-correct
 reads in 512 queries at any checkpoint. At B-4736 the correct
 intervention reduces causal answer loss by 0.06919
 \([0.05596,0.08400]\) relative to the wrong intervention
-(Table~\ref{tab:linked}). The live reader generates the correct
-first token in 14 of 512 queries. The absence of a complete live
+(Table~\ref{tab:linked}). The live reader's initial
+fully masked slot-zero argmax is correct in 14 of 512 queries. The absence of a complete live
 page hit leaves exact generation conditional on such a hit
 undefined.
 

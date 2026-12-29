@@ -20,9 +20,9 @@ training seed is fixed. This is a system comparison.
 \centering
 \includegraphics[width=\columnwidth]{results/state.pdf}
 \caption{The language advantage narrows during training. The first
-clock measures the first update to cross one trainer GPU-hour. Equal
-clock thresholds and equal numbers of updates yield different rankings
-on complete answers.}
+clock marks the first update to cross one trainer GPU-hour.
+The ordering on complete answers differs between this early
+checkpoint and the 512-update endpoint.}
 \label{fig:reuse}
 \end{figure}
 
@@ -39,9 +39,19 @@ The loop reduced measured training throughput by @COST@\% on eight
 H100s over 100 updates after 20 warmups. At the first clock crossing,
 the loop and the baseline reached steps @UPDATES@. Including the
 development evaluation, the recorded costs were @CLOCK@ GPU-hours.
-The loop recovered @ANS@ linked answers with the same complete
-evidence count. At 512 updates, the ordering reversed to @FINAL@
+Both exceeded one hour by over 2\%. This early check cannot
+serve as the registered matched-cost comparison. The loop recovered
+@ANS@ linked answers, a difference of \(@EXACTALARM@\) percentage points. At 512 updates, the ordering reversed to @FINAL@
 (Figure~\ref{fig:reuse}), a difference of @DELTA@ percentage points.
 The loop recovered @NET@ net single-key answers out of 20 in English
 and Chinese respectively. These small counts and the change in
 ranking warrant replication at matched cost.
+
+\paragraph{Carrying state across blocks.}
+A second variant adds @CARRYEXTRA@ parameters to retain a decayed
+state across clean commits. The read for each block uses only the
+preceding carry. At the early clock crossing the persistent variant
+had lower loss than the local one, with a difference of \(@ALARMLOSS@\) nats. At equal exposure its loss reached @CARRYLOSS@ and was higher
+in all four domains, averaging @CARRYCOST@ nats more per token.
+It recovered @CARRYNUM@ linked answers. The paired difference
+was \(@CARRYEXACT@\) percentage points. Its interval includes zero.

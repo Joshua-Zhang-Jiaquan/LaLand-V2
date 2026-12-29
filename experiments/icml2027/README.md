@@ -16,8 +16,9 @@ Use Python 3.12 with PyTorch 2.8, NumPy 1.26 and pytest. Run the CPU suite with 
 | How do tied updates, hierarchy, and the token decoder affect prediction? | [Matched runs](../../results/icml2027/screens/README.md), [trajectory checks](analysis_dev/README.md) |
 | Could prefill randomness change a persistent latent carry? | [S24 paired sensitivity protocol](seed_dev/README.md) |
 | How are costs and checkpoint identities matched? | [Finalist rules](finalist_dev/README.md), [separate serving measurements](finalist_worker/README.md) |
+| How are the six fresh confirmation runs admitted? | [Three paired seeds and parent admission](phase_d_parent/README.md) |
 | Can a passing 16K parent start longer training? | [Gated continuation and 120-update review](long_training/README.md), [131K preflight](long_dev131/README.md), [later stages](staged_training/README.md) |
-| Which panels remain sealed? | [Confirmation](confirmation/README.md), [benchmarks](benchmark_review/README.md) |
+| Which panels remain sealed? | [Confirmation](confirmation/README.md), [cost and distant-answer audit](claim_audit/README.md), [benchmarks](benchmark_review/README.md) |
 
 The original screen code runs from release `a721636`. Only S23 and S24 use the separately verified placement release `ebdcad0`. Preserve those exact releases for continuation. The screen measurements do not establish a benefit beyond 16K. A controlled longer-distance claim requires the separate gates in the research plan.
 

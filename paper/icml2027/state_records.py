@@ -1,4 +1,4 @@
-"""Render the first 16K state comparison from three immutable public aggregates."""
+"""Render the first 16K state comparison from five immutable public aggregates."""
 
 from pathlib import Path
 import argparse
@@ -10,22 +10,24 @@ import re
 from screen_records import ART, BASE, HERE, check
 
 STATE = ("trajectory-21-17.json", "s21-local-s42.json", "s17-lexical-s42.json")
+PERSISTENT = ("trajectory-22-21.json", "s22-persistent-s42.json", STATE[1])
 STEPS = ("128", "256", "384", "512")
 
 
-def load(base=BASE):
+def load(base=BASE, *, persistent=False):
+    files = PERSISTENT if persistent else STATE
     pins = {path: key for key, path in
             (line.split() for line in (ART / "state.sha256").read_text().splitlines())}
-    check(set(pins) == set(STATE), "wrong state inventory")
+    check(set(pins) == set(STATE + PERSISTENT), "wrong state inventory")
     rows = []
-    for name in STATE:
+    for name in files:
         raw = (base / "screens" / name).read_bytes()
         check(hashlib.sha256(raw).hexdigest() == pins[name], "changed state report")
         rows.append(json.loads(raw))
     curve, candidate, control = rows
     check(set(curve["common"]) == set(STEPS) and curve["draws"] == 10000
           and curve["exploratory"] and curve["split"] == "development", "wrong comparison")
-    for key, report, file in zip(("first", "second"), rows[1:], STATE[1:], strict=True):
+    for key, report, file in zip(("first", "second"), rows[1:], files[1:], strict=True):
         check(curve[key + "_report"] == pins[file]
               and report["recipe"]["id"] == curve[key] == file[:-5]
               and report["step"] == 512 and report["positions"] == 268435456
@@ -48,9 +50,9 @@ def load(base=BASE):
                       and all(part["net"][k] == panel["domains"][k]["net"]
                               for k in ("english", "chinese")), "answer mismatch")
     cfg = lambda r: {k: v for k, v in r["recipe"].items() if k not in ("id", "architecture")}
+    change = dict(location="persistent") if persistent else dict(refinement="deterministic", rounds=2)
     check(cfg(candidate) == cfg(control)
-          and candidate["recipe"]["architecture"] == dict(control["recipe"]["architecture"],
-                                                            refinement="deterministic", rounds=2)
+          and candidate["recipe"]["architecture"] == dict(control["recipe"]["architecture"], **change)
           and candidate["source"] == control["source"]
           and curve["endpoint"]["language"] == curve["common"]["512"]["first_minus_second"]
           and curve["first_clock"]["billed_ratio"] <= 1.02, "comparison design")
@@ -77,7 +79,28 @@ def build(base=BASE):
         a, b = sorted(k*f for k in v["ci95"])
         return f"{f*v['estimate']:.{n}f} [{a:.{n}f}, {b:.{n}f}]"
 
+    carry, extra, same = load(base, persistent=True)
+    last = carry["common"]["512"]
+    cost = carry["first_clock"]
+    delta_carry = carry["endpoint"]
+    gain = delta_carry["linked"]["learned_exact"]
+    diff = delta_carry["language"]["long_nll"]
+    alarm = clock["effects"]["linked"]["learned_exact"]
+    check(same == cand and all(x > 0 for x in diff["domains"].values())
+          and diff["ci95"][0] > 0 and gain["ci95"][0] <= 0 <= gain["ci95"][1]
+          and diff["estimate"] == last["first"]["long_nll"] - last["second"]["long_nll"]
+          and gain["estimate"] == (last["first"]["correct"] - last["second"]["correct"]) / 512
+          and cost["effects"]["language"]["long_nll"]["estimate"] < 0
+          and all(1.02 < clock[role]["hours"] for role in ("first","second")),
+          "revisit cost and persistent state description")
     tokens = {
+        "EXACTALARM": interval(alarm, 100, 2),
+        "ALARMLOSS": interval(cost["effects"]["language"]["long_nll"], 1, 4),
+        "CARRYCOST": interval(diff, 1, 4),
+        "CARRYEXACT": interval(gain, 100, 2),
+        "CARRYNUM": str(last["first"]["correct"]),
+        "CARRYLOSS": f"{last['first']['long_nll']:.4f}",
+        "CARRYEXTRA": f"{extra['params']-same['params']:,}",
         "PARAMS": f"{cand['params'] - ctrl['params']:,}",
         "NEW": f"{p:.4f}", "OLD": f"{q:.4f}",
         "GAIN": f"{100 * (1 - p/q):.2f}",

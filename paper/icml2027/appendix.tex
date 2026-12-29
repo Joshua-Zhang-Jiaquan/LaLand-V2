@@ -1,11 +1,9 @@
 \section{Reading the development comparisons}
 \label{app:estimands}
 \paragraph{Training versus evaluation.}
-The historical checkpoints are fixed for all interventions. The only
-comparison of attention weighting at equal positions is the early A/B
-pair. The later measurement follows the same B trajectory. Training
-positions count input slots, including those without a prediction
-target. Position counts alone cannot establish equal training cost.
+We hold weights fixed for interventions. A and B have equal exposure
+only at the early checkpoint. Position counts include unscored tokens.
+Training times can differ at equal exposure.
 
 \paragraph{Scoring units.}
 Let \(d\) denote a document and \(r\) a fresh binding. For a trial-level
@@ -17,42 +15,30 @@ contrast \(\delta_{dr}\), the single-key estimator is
  \frac{1}{2}\sum_{r=1}^{2}\delta_{dr},
 \end{equation}
 where \(S_\ell\) is the document set for language \(\ell\).
-The two readings of a query share its answer and background. Within each
-draw the same resampled documents enter both conditions. For causal
-language prediction we first average over the fixed suffix of each
-document, then over documents in each domain, then over domains. For
-linked answers we divide the sum of all answer-token losses by the
-number of answer tokens. This accounts for the variable length of
-arithmetic responses. We count a whole-answer exact match once per
-query, regardless of its length.
+The two pilot readings share an answer and background. Each later
+screen uses one binding, omitting the inner average. We use the same
+resampled documents for both arms. For causal loss we average over
+each suffix, then documents within domains, then domains. For linked
+answers we weight loss by answer length and exact recovery equally
+by query.
 
 \paragraph{Interpreting a correct answer.}
-The live route measures whether the evidence reaches the reader
-during inference. A successful forced read demonstrates what can
-happen when the correct page is supplied, even if the learned route
-would miss it. Its loss can exceed that of the live read because the
-page replacement also changes the compressed history. Treating the
-forced read as an upper bound would require an additional monotonicity
-assumption. If every live route misses the complete evidence set, the
-conditional success rate given a live hit has zero denominator.
+Changing the selected page also changes the compressed background.
+A forced answer can be worse than a live one. Success conditional on
+complete evidence is undefined when no live selection contains it.
 
 \paragraph{Reproducibility and scope.}
-The paired analysis checks prompt and target digests for intact,
-removed, revised and unrelated cases. The first binding reuses a
-historical seed for replay. The CPU plan probe and the accelerator
-single-key study therefore overlap. The linked documents differ
-from the single-key documents, but the task panels should not be
-treated as independent experiments on disjoint corpora. Differences
-between masked loss and causal loss combine differences in conditioning
-and target distributions. We never use their ratio as a perplexity
-comparison. The exploratory intervals omit training-seed uncertainty
-and multiplicity adjustment. The same development panels can guide
-repairs, which precludes treating them as a final test.
+We verify prompt and target digests across conditions. The initial
+binding reuses a historical seed, so the CPU plan and accelerator
+single-key probes overlap. The linked and single-key documents differ
+within a common corpus. Masked and causal losses condition on
+different inputs. The development intervals exclude training-seed
+variance and multiplicity adjustment. Reuse for diagnostics precludes
+treating these panels as a final test.
 
 \section{Prospective controls and decision criteria}
 \label{app:future}
-All quantities in this section specify proposed experiments. They do
-not describe completed measurements.
+We describe the proposed comparisons and their advancement criteria.
 
 \subsection{Training objective}
 For paired runs we would hold the global data order fixed and draw 75\%
@@ -62,20 +48,18 @@ Let \(P\) count all ordinary positions across the global update,
 ordinary position \(i\). For the masked decoder, an initial objective is
 \begin{equation}
  \mathcal L =
- \frac{0.99}{P}\sum_{i\in\mathrm{ordinary}}
+ \frac{1-\lambda_a}{P}\sum_{i\in\mathrm{ordinary}}
        \frac{\mathbf{1}\{i\ \mathrm{masked}\}}{\pi_i}\ell_i
  + \frac{\lambda_a}{A}\sum_{i\in\mathrm{answers}}\ell_i
  + \lambda_r\mathcal L_{\mathrm{route}}
  + \lambda_s\mathcal L_{\mathrm{state}}.
 \end{equation}
+This expression applies when both normalizations are enabled.
 The normalizers are global across ranks and accumulation steps.
 Only training objectives may use evidence labels or clean state targets.
-We would start with \(\lambda_a=0.01\), \(\lambda_r=0.05\) and
-\(\lambda_s=0.01\) when the state objective applies. We would also
-screen \(\lambda_a\in\{0.05,0.10\}\), keeping the router manipulation
-separate to distinguish normalization from supervision. A trained
-vocabulary-only decoder and a fixed-read pointer intervention address
-different questions and should be reported separately.
+We start at \(\lambda_a=0.01\), \(\lambda_r=0.05\) and, when applicable,
+\(\lambda_s=0.01\). The objective screen varies the answer weight
+through \(0.05\) and \(0.10\) separately from router normalization.
 
 \subsection{Memory accounting and state depth}
 Consider diagonal per-feature forget and write gates \(f_t,w_t\).
@@ -136,8 +120,9 @@ difference in exact-match rates between intact and evidence-removed
 conditions. We would require at least 0.5\% relative causal loss
 improvement and five percentage points of net exact improvement,
 positive lower paired 95\% bounds from 10,000 hierarchical seed and
-document draws, and at least two positive seeds. Secondary comparisons
-would use Holm correction. With only three paired seeds, uncertainty
+document draws, and at least two positive seeds. Secondary comparisons use Holm correction.
+Three whole-seed sign flips permit a minimum one-sided \(p=1/8\).
+No secondary endpoint can attain \(0.05\) under this test. With only three paired seeds, uncertainty
 over training runs remains difficult to estimate. We would publish
 individual paired effects alongside any pooled estimate.
 
@@ -148,7 +133,11 @@ and length across ten depth bins. A distinct subset at total length
 We would report English and Chinese separately and distinguish naturally
 long documents from constructed streams. The thresholds for controlled
 single-key tasks are 70\% region recall and 20\% net exact per language,
-with additional evidence required at the longest distances. Revised
+pooled over lengths. At distances above 262,144 we would require
+a positive lower bound on the candidate's own net recovery per
+language. A paired gain at that distance is a separate estimand.
+The registered key and answer use a fixed layout within each page.
+A distance result cannot establish transfer across layouts. Revised
 values, unrelated-key preservation and shuffled contexts test failure
 modes that a single intact query cannot expose.
 

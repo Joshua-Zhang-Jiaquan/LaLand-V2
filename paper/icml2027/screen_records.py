@@ -18,6 +18,8 @@ PINNED = {
     "screens/anchor.json",
     "screens/route-posthoc.json",
     "screens/conditional-coverage.json",
+    "screens/conditional-cpu.json",
+    "screens/content-posthoc.json",
     *(f"screens/s{slot}-{label}-s42.json" for slot, label in ARMS.items()),
 }
 
@@ -165,6 +167,36 @@ def intervention_tokens(runs, base=BASE):
         "interpretation requires revision",
     )
 
+    cpu = json.loads((base / "screens/conditional-cpu.json").read_bytes())
+    on_cpu = cpu["results"]["linked"]
+    before = on_cpu["overall"]["counts"]
+    content = json.loads((base / "screens/content-posthoc.json").read_bytes())
+    h100 = content["anchors"]["s17-lexical-s42"]
+    bindings = h100["results"]["bindings"]["overall"]
+    q = h100["results"]["linked"]
+    comparison = q["overall"]["all"]
+    update = q["tasks"]["update"]["all"]
+    native = runs["17"]["checkpoint"]
+    check(cpu["metadata"]["device"] == "CPU" and cpu["metadata"]["precision"] == "bf16"
+          and cpu["metadata"]["checkpoint"] == h100["checkpoint"]["sha256"] == native
+          and cpu["metadata"]["split"] == content["split"] == "development"
+          and content["exploratory"] and h100["results"]["draws"] == 10000
+          and q["bindings"] == linked["bindings"], "unmatched reader intervention")
+    check(before["lexical"]["complete_hits"] == stats["lexical"]
+          and before["protected"]["complete_hits"] == stats["protected"]
+          and before["complete_gains"] == stats["gains"]
+          and before["exact_gains"] == 0
+          and before["exact_losses"] == on_cpu["tasks"]["span"]["counts"]["exact_losses"]
+          == before["lexical"]["exact"] - before["protected"]["exact"] > 0,
+          "review CPU comparison")
+    check(bindings["original"]["queries"] == bindings["query_earlier"]["queries"] == 40
+          and bindings["query_earlier"]["reply_first"] == 40
+          and bindings["query_earlier"]["frozen"]["exact"] == 0
+          and comparison["learned"]["exact"] == 512 * linked["overall"]["learned"]["exact"]
+          and comparison["learned"]["exact"] - comparison["frozen"]["exact"]
+          == update["learned"]["exact"] - update["frozen"]["exact"] > 0
+          and q["overall"]["first_query"]["queries"] == 32, "review H100 replacement")
+
     def interval(v, factor=1, digits=3):
         def fmt(x):
             return f"{x * factor:.{digits}f}"
@@ -185,6 +217,14 @@ def intervention_tokens(runs, base=BASE):
         "COMPLETENEW": str(stats["protected"]),
         "PAIRSHIFT": interval(coverage["linked"]["change"], 100, 2),
         "PAIRSCHANGED": str(stats["new_pair"]),
+        "CPULIVE": str(before["lexical"]["exact"]),
+        "CPUPROTECTED": str(before["protected"]["exact"]),
+        "CPULOST": str(before["exact_losses"]),
+        "DIRECTNATIVE": str(bindings["original"]["learned"]["exact"]),
+        "DIRECTFROZEN": str(bindings["original"]["frozen"]["exact"]),
+        "UPDATEFROZEN": str(update["frozen"]["exact"]),
+        "FIRSTNATIVE": str(q["overall"]["first_query"]["learned"]["exact"]),
+        "FIRSTFROZEN": str(q["overall"]["first_query"]["frozen"]["exact"]),
     }
 
 

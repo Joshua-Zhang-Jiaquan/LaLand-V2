@@ -25,7 +25,7 @@
 How much does finding the right evidence help a language model use
 a long prefix? We separate causal prediction, page selection and
 exact generation in a 200M-parameter model with linear memory and
-two sparse historical reads per block. In an initial pilot, giving
+one retrieval of two historical pages per block. In an initial pilot, giving
 the reader the correct pages reduced answer loss relative to wrong
 pages but recovered no complete answers. We then screened objectives,
 a copy mechanism and bounded search on matched training streams.
@@ -36,8 +36,8 @@ located both pages. Forcing the labeled pages lowered answer loss
 but reduced exact answers to 220. All four routing-screen models had
 higher causal loss on the same suffixes at 16K than at 4K. Two tied
 updates over one lexical read lowered text loss by 0.70\% at the same
-training exposure. The extra context still failed to help. The answer
-ranking reversed at a comparable training cost. These exploratory
+training exposure. The extra context still failed to help. The loop gave fewer
+complete answers at an earlier clock crossing but more at the endpoint. These exploratory
 measurements use one training seed.
 \end{abstract}
 
@@ -54,7 +54,7 @@ summarize the prefix cheaply while a small set of retrieved tokens preserves
 details. An aggregate language loss can improve through the compressed path
 even if the retrieved tokens contribute little. Conversely, a forced read can
 increase the probability of an answer without changing a single decoded token.
-We ask three questions.
+We ask four questions.
 \begin{enumerate}
 \item Does a change in attention weighting improve strict next-token prediction
 at a fixed training exposure? Does extra context help at fixed weights?
@@ -62,6 +62,8 @@ at a fixed training exposure? Does extra context help at fixed weights?
 selection and the generated answer?
 \item With the prefix and model fixed, how much does reading the right page
 change the distribution over answers?
+\item With a fixed read, does another hidden-state update help
+prediction or retrieval when its cost is included?
 \end{enumerate}
 We pair frozen interventions with matched training runs. A reader
 can copy a revision on one panel yet fail to keep a changed value
@@ -111,16 +113,19 @@ At the level of the two sufficient statistics the exclusion is
   \sum_{i\in P} a_i(v_i,1) - \sum_{i\in E} a_i(v_i,1).
 \end{equation}
 This notation describes the history partition before combining the linear
-and exact reads. It leaves their relative calibration explicit as a design
-choice. The original weighting defines pilot A. Pilot B adjusts weighting
-for length. We compare these settings at equal early training exposure.
+and exact reads. Pilot A uses a learned log scale for the linear mass.
+With \(n_e\) valid exact positions including the current block and
+\(n_b\) background positions, pilot B adds
+\(\log \min(1,n_e/\max(n_b,1))\) to this scale. Absent background
+gets zero weight. We compare these settings at equal early training exposure.
 Only B has a later checkpoint in this comparison.
 
 \section{Development protocol}
 \label{sec:protocol}
 All reported measurements come from development or synthetic data.
 We evaluate immutable checkpoints in BF16 on eight H100 accelerators
-per replay. A separate CPU probe checks sensitivity to the plan.
+per GPU replay. We label CPU comparisons separately and pair them
+within the same backend.
 Language and binding scores use the same tokenizer. We use natural
 logarithms throughout.
 
@@ -146,7 +151,8 @@ indicates a benefit from additional context.
 
 \subsection{Single-key retrieval and intervention}
 We place fresh key--value associations in English and Chinese development
-documents. Each of 20 documents per language supplies two bindings. The
+documents. For the pilot, each of 20 documents per language supplies two bindings
+(80 trials). The later screens use one binding per document (40 trials). The
 prefix occupies 16,352 positions. A fully masked block follows it. The
 mean negative log probability of its four answer tokens in the first
 pass defines \emph{masked answer loss}. Separately, we require the
@@ -173,13 +179,17 @@ removed. Removal changes the prefix itself, so it addresses a separate
 question from forcing the final read.
 
 \subsection{Linked answers}
-A second development panel uses 32 other documents, 16 in each language.
+The single-key and linked probes use disjoint slices of the same
+language panel. The linked slice contains 32 documents, four per
+language and task.
 It contains span lookup, two-hop links, arithmetic and revisions. Each
 document contributes 16 prompts, giving 512 queries with 1,999 answer
 tokens and 768 required pages. A revision requires the current value.
 Two-hop and arithmetic questions require both relevant pages. We report
 complete page recovery per query, causal loss per answer token and
-whole-answer exact generation. Forced controls replace the relevant
+whole-answer exact generation. Each later query sees earlier clean
+answers in its prefix. The first query per document removes that
+source of within-document repetition. Forced controls replace the relevant
 page set. They cannot establish performance under learned routing.
 
 \subsection{Uncertainty}
@@ -215,9 +225,7 @@ qualification applies to removing the plan. We cannot attribute the
 later checkpoint's behavior to the weighting change because the original
 weighting has no matched late checkpoint here.
 
-\paragraph{Remaining tests.}
 \label{sec:proposed}
-A persistent carry could preserve past computation or propagate errors.
 Continuous latent denoising offers an alternative to deterministic
 updates. We also need to vary hierarchy and token denoising independently.
 Appendix~\ref{app:future} specifies tests for accuracy, exposure,
@@ -226,7 +234,9 @@ cost and distance.
 \section{Conclusion}
 On fixed development streams, lexical retrieval with a pointer
 supported copying and some revisions. A second search recovered most
-missing indirect evidence on this panel. Even the labeled pages left
+missing indirect evidence on this panel. In paired generation it
+also cost exact span answers without a gain on indirect queries.
+Even the labeled pages left
 indirect and arithmetic questions unanswered. The gain on constructed
 tasks did not extend to better text prediction
 when the prefix grew. Two local state updates improved text loss at
