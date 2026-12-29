@@ -51,7 +51,7 @@ The repository holds immutable experiment definitions, code and aggregates. The 
 
 ```bash
 export PYTHONPATH="$PWD/experiments/icml2027:$PWD/experiments/hl-block200:$PWD"
-python -m ops.controller --private "$PRIVATE" --pilot "$PILOT"
+python -m dispatch_guard ops --private "$PRIVATE" --pilot "$PILOT"
 ```
 
-An explicit `--submit path/to/spec.json` requests one worker. It requires the verified private project template, a published source release, a clear lease, the legacy hold and remaining resources. Every accepted job runs from a digest-checked snapshot. The controller counts queued and running commitments on the shared training group, including the pilot. A fresh submission cannot replace an ambiguous receipt. The scheduler records actual GPU-hours at termination. Reservations for pending jobs count at their maximum duration until reconciled. Never use CI to schedule training.
+The [shared dispatch guard](dispatch_guard/README.md) also covers restarting and temporarily omitted jobs. An explicit `--submit path/to/spec.json` requests one worker. It requires the verified private project template, a published source release, a clear lease, the legacy hold and remaining resources. Every accepted job runs from a digest-checked snapshot. The controller counts queued and running commitments on the shared training group, including the pilot. A fresh submission cannot replace an ambiguous receipt. The scheduler records actual GPU-hours at termination. Reservations for pending jobs count at their maximum duration until reconciled. Never use CI to schedule training.

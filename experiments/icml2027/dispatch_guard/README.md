@@ -1,0 +1,20 @@
+# Count shared accelerator commitments through restarts
+
+Use this process-local admission wrapper for new launches. The single dispatch lease, target controller, project checks, resource cap and release verification remain in force. The [earlier operator](../ops/controller.py) is a pinned dependency of the original training and confirmation releases. Calling that module directly misses the restart state.
+
+```bash
+export PYTHONPATH="$PWD/experiments/icml2027:$PWD/experiments/hl-block200:$PWD"
+python -m dispatch_guard ops --private "$PRIVATE" --pilot "$PILOT"
+python -m dispatch_guard context --private "$PRIVATE" --pilot "$PILOT" \
+    --commit "$REVIEWED_RELEASE" --group decoder
+```
+
+These invocations do not dispatch. For a reviewed confirmation operation, use `python -m dispatch_guard confirmation` followed by the original operator arguments. All three controllers acquire the same dispatch lock before reading the shared inventory. Workers continue to use the immutable bytes approved for their experiment. A status read can reconcile terminal receipts and update the private commitment inventory.
+
+## Failure and mitigation
+
+One filtered list omitted a peer during an automatic restart. The live service supports `job_restarting`. Including it restored the full shared inventory. At a previous admission there were two 8-card research jobs, one listed 8-card peer and one missing 8-card peer. An 8-card evaluation joined the queue. Counting the restarting peer puts total commitments at 40 against a cap of 32. The evaluation's billed interval started seven seconds after the older training allocation finished. No recorded execution overlap took active use beyond 32.
+
+The wrapper adds the restart filter, then records the IDs and card counts of known commitments privately. For a missing previously observed job, it calls the scheduler by ID in the same locked inventory check. A terminal receipt releases the reservation. Read failures, unrecognized states on a tracked job, mismatched IDs and reduced active counts stop admission. The recommendation for other processes is to use the same lease. The controller cannot prevent concurrent submissions from unrelated processes or identify a never-seen job missing from its first result. Double-check known peers independently before scheduling.
+
+The [tests](tests/test_commitments.py) exercise the live filter, a missing peer, all four terminal statuses, exhausted allocations, a timeout, a lower reported count, malformed inventory and process-local restoration after an exception. No GPU or scheduler credentials are needed.

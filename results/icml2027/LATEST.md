@@ -2,13 +2,13 @@
 
 [Experiment protocol](../../PLAN.md) · [Dated updates](STATUS.md) · [Paper draft](../../paper/icml2027/main.pdf)
 
-**21 of 38 screens have verified endpoints.** The [six objective runs](objective/README.md) chose the training loss. The table includes the other 15 completed variants. Each used eight H100s, seed 42, 512 updates and 268,435,456 positions. Their combined scheduler bill including the six objective runs was 41.87 H100-hours. Pilot, additional evaluation, active and queued jobs are excluded.
+**23 of 38 screens have verified endpoints.** The [six objective runs](objective/README.md) chose the training loss. The table includes the other 17 completed variants. Each used eight H100s, seed 42, 512 updates and 268,435,456 positions. Their combined scheduler bill including the six objective runs was 46.16 H100-hours. Pilot, additional evaluation, active and queued jobs are excluded.
 
 ## Which results lead at equal positions?
 
 | Measurement | Best observed development value |
 |---|---|
-| Lowest causal 16K NLL | [S29](screens/s29-flat-ar-s42.json) (6.6824) |
+| Lowest causal 16K NLL | [S30](screens/s30-flat-ar-loop-s42.json) (6.6271) |
 | Most exact linked answers | [S22](screens/s22-persistent-s42.json) (245/512) |
 | Highest net single-key recovery | [S27](screens/s27-flat-s42.json), [S28](screens/s28-flat-loop-s42.json) (11/40) |
 
@@ -32,9 +32,11 @@ These leaders use one training seed. The [nomination rule](../../experiments/icm
 | [s27 flat](screens/s27-flat-s42.json) | 6.9757 | -0.0241 | 217 | 3 / 8 | 417,887 | 2.309 |
 | [s28 flat-loop](screens/s28-flat-loop-s42.json) | 6.9672 | -0.0211 | 221 | 4 / 7 | 409,380 | 2.362 |
 | [s29 flat-ar](screens/s29-flat-ar-s42.json) | 6.6824 | -0.0253 | 221 | 0 / 7 | 361,071 | 2.302 |
+| [s30 flat-ar-loop](screens/s30-flat-ar-loop-s42.json) | 6.6271 | -0.0354 | 219 | 0 / 6 | 357,389 | 2.304 |
 | [s31 one](screens/s31-one-s42.json) | 7.0639 | -0.0130 | 243 | 3 / 4 | 417,800 | 1.944 |
+| [s32 four](screens/s32-four-s42.json) | 7.0478 | -0.0103 | 240 | 1 / 3 | 410,106 | 1.980 |
 
-No completed endpoint is listed yet for screens 10, 11, 12, 13, 15, 16, 18, 19, 20, 30, 32, 33, 34, 35, 36, 37, 38.
+No completed endpoint is listed yet for screens 10, 11, 12, 13, 15, 16, 18, 19, 20, 33, 34, 35, 36, 37, 38.
 
 ## Interpreting the evidence
 

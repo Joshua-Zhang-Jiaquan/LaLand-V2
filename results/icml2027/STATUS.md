@@ -233,3 +233,9 @@ The [synthetic transfer profiler](../../experiments/icml2027/transfer_qualify/RE
 ## 2026-12-29 12:06 UTC
 
 The [checkpoint forecast](../../experiments/icml2027/retention_review/README.md) was reproduced byte for byte and passed 20 tests. The four-finalist scenario through 200M confirmation fits the current planning envelope. Retaining the additional 1B pair requires more space under the present quota. Existing checkpoints remain in place. No training beyond the screen phase has been authorized.
+
+## 2026-12-29 12:17 UTC
+
+[23 of 38 screens](LATEST.md) have verified endpoints and cost 46.16 H100-hours. In all [eight architecture cells](screens/FACTORIAL.md), the loop improved text prediction within each matched pair. S30 reached 6.6271 NLL and recovered zero net English keys. [Four trained rounds and eight inference rounds](screens/STATE.md#how-deep-should-the-local-state-update-be) provided no advantage over S21's two rounds.
+
+The [restart audit and fix](../../experiments/icml2027/dispatch_guard/README.md) covers an admission that briefly brought queued and active commitments to 40 when a peer was omitted from the filtered inventory. The evaluation started after the older trainer exited. The revised admission suite passed 96 CPU tests across shared dispatch, screening, context evaluation and confirmation. Scheduler access subsequently required renewed sign-in. S33 was running at the last successful inventory read.
