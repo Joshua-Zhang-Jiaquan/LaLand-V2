@@ -44,7 +44,7 @@ Optional `pin_steps` and `pin_hours` arrays retain exact updates and the first u
 
 ## Research arms
 
-Use `model` equal to `research` and mount the paired architecture and evaluation packages. The training path imports the development and linked-answer evaluators plus the historical links generator. Freeze each release before starting a matched family. The objective-only worker in commit `1dde7e1` has its own source digest and should be used when resuming those probes.
+Use `model` equal to `research` and mount the paired architecture and evaluation packages. The training path imports the development and linked-answer evaluators plus the historical links generator. Freeze each release before starting a matched family. The objective-only worker in commit `c069587` has its own source digest and should be used when resuming those probes.
 
 Example for a gated state loop with fresh initialization
 
@@ -107,3 +107,21 @@ Profile comparisons require the same source, model, seed, optimizer recipe and d
 The [aggregate audit](audits/nex-10b-bindings.json) covers all 111 training bundles and checks each payload digest. Of 1,319,104 verified answer blocks, 527,648 were span queries, 329,776 two-hop, 197,856 updates and 263,824 arithmetic. Every answer could be recovered from the pages targeted by the training annotations. This verifies the constructed supervision. Learned retrieval quality requires separate development evidence.
 
 To reproduce the aggregate without reading held-out cases, run `python -m training.audit inventory --data "$DATA" --bindings all`. The check needs the training tokenizer and approximately 40 GB of sequential reads.
+
+## Execution accounting
+
+The telemetry worker measures the discarded copy of update two at each length. It then compares the ordinary replay against that copy before saving the accepted update. This adds instrumentation to five existing replay checks in a complete run. Timed updates 21–120 run without the operation counter. The single 15,936-position adjustment has no separate replay profile.
+
+* `execution-<width>.json` stores the per-operation and per-phase counts across all ranks, rank-local logical model, gradient, buffer, teacher and optimizer bytes, process peak RSS, peak allocator usage, and instrumented timings. The replay receipt and checkpoint contain a SHA-256 commitment. CUDA event intervals time the current stream. The synchronized update wall time includes rank skew.
+* `profile-<width>.json` reports separate uninstrumented measurements, including board memory and throughput. `cost-profile-<width>.json` multiplies the sampled matrix FLOPs per physical position by measured steady throughput. Divide this result by world size for the estimated per-GPU matrix TFLOP/s. Active targets and routing can vary by update, so this is a sample-based rate. The trainer and scheduler ledgers remain authoritative for elapsed cost.
+* `python -m training.audit profiles` checks the digest and recomputes the rate when the replay receipt commits to a counter record. For earlier worker releases the historical profile is preserved.
+
+### Counting convention
+
+Matrix contractions count two FLOPs per multiply-accumulate. The counter uses operator dispatch output shapes and the contracted input dimension. Matrix keys carry the input precision. Separate categories record scalar arithmetic estimates, special-function element counts and unsupported floating-output elements. Unsupported elements are a coverage warning and have no assigned FLOPs. Comparisons, casts, views, indexing, communication volume, random numbers and byte movement have no assigned arithmetic cost.
+
+The decomposition includes input corruption, teacher targets, forward, backward, gradient clipping and AdamW. Backward includes activation replay. The `backward_grad_enabled` category isolates its grad-enabled portion. Recomputed operations inside no-grad scopes stay in the other backward bucket. Each executed matrix contributes once. The optimizer estimate counts twelve scalar operations and one square root per trained parameter plus one multiply for decoupled decay when enabled. It omits group-level scalar preparation. This convention works with either fused or ordinary AdamW.
+
+### CPU cross-check
+
+The independent C++ profiler and hand calculations agree at 900 matrix FLOPs for the small matrix plus batched-matrix test and 240 FLOPs for the checkpointed linear example. With the full packed tiny pilot, the counter and PyTorch's independent `FlopCounterMode` counted 504,719,616 dispatched matrix FLOPs. The C++ profiler on the original build also logged three attempted 1,152 × 64 by 64 × 32 multiplies that stopped before dispatch during checkpoint reconstruction. Temporarily allowing full checkpoint replay in a CPU test gave 518,875,392 FLOPs in both the counter and profiler. The production worker keeps ordinary early termination. See [test_execution.py](tests/test_execution.py) for reproductions.

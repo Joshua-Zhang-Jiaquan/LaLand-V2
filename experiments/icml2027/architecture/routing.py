@@ -25,6 +25,7 @@ class RouteLabels(NamedTuple):
     history: object
     log_at_read: object
     state_cost: torch.Tensor
+    features: object = None
 
 
 def latest(pos, width, batch):
@@ -78,6 +79,29 @@ def select(c, q, route, pos, indexed, diagnostics):
     return chosen, ids
 
 
+def _gain_change(q, qr, scale, ctx, sl):
+    ids = ctx.ids[:, sl]
+    q, qr, scale = q[:, sl], qr[:, sl], scale[:, sl]
+    if ctx.features is None:
+        keys = ctx.keys.fetch(ids).float()
+        vals = ctx.values.fetch(ids)
+        features = block.phi(keys)
+    else:
+        # IDs are in range or -1. Invalid entries are masked after the
+        # contraction and cannot affect the detached labels.
+        keys = block.gather(ctx.keys.chunks[0], ids).float()
+        vals = block.gather(ctx.values.chunks[0], ids)
+        features = block.gather(ctx.features, ids)
+    exact = ((q.unsqueeze(2) @ keys.transpose(-1, -2)) / math.sqrt(q.size(-1))).exp()
+    at_read = None if ctx.log_at_read is None else ctx.log_at_read[:, sl]
+    weights = coefficients(ctx.history, at_read, ids)
+    if weights is not None:
+        features = features * weights.transpose(-1, -2)
+    approx = scale.unsqueeze(2) * (qr.unsqueeze(2) @ features.transpose(-1, -2))
+    change = (exact - approx) @ block.append_one(vals)
+    return (change * (ids >= 0)[..., None, None, None]).transpose(2, 3)
+
+
 @torch.no_grad()
 def gain_labels(anchor, ctx, causal):
     """Legacy greedy gain targets with transported diagonal write coefficients."""
@@ -96,15 +120,20 @@ def gain_labels(anchor, ctx, causal):
             active = active & (torch.arange(48, device=q.device) <= limit[:, None])
         a = ((q @ r.transpose(-1, -2)) / math.sqrt(q.size(-1))).exp()
         base = scale * (qr @ ctx.old) + (a * active) @ block.append_one(rv)
-        keys = ctx.keys.fetch(ids).transpose(2, 3).float()
-        vals = ctx.values.fetch(ids).transpose(2, 3)
-        exact = ((q.unsqueeze(3) @ keys.transpose(-1, -2)) / math.sqrt(q.size(-1))).exp()
-        weights = coefficients(ctx.history, ctx.log_at_read, ids)
-        features = block.phi(keys).transpose(-1, -2)
-        if weights is not None:
-            features = features * weights.transpose(2, 3)
-        approx = scale.unsqueeze(3) * (qr.unsqueeze(3) @ features)
-        change = ((exact - approx) @ block.append_one(vals)) * (ids >= 0)[:, :, None, :, None, None]
+        # Bound each transient expanded feature tensor to about 128 MiB.
+        # This calculation is over disjoint blocks, never over a reduced axis.
+        volume = len(q) * ids.size(2) * q.size(2) * 16 * 2 * q.size(-1)
+        tile = max(1, (1 << 25) // volume)
+        if q.size(1) <= tile:
+            change = _gain_change(q, qr, scale, ctx, slice(None))
+        else:
+            change = torch.cat(
+                [
+                    _gain_change(q, qr, scale, ctx, slice(i, i + tile))
+                    for i in range(0, q.size(1), tile)
+                ],
+                1,
+            )
 
         def mean(x):
             return x[..., :-1] / x[..., -1:].clamp_min(1e-12)

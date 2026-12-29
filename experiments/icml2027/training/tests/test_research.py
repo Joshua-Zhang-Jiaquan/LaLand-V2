@@ -13,7 +13,7 @@ from data import read, release, sha
 from model import LaLaLanD, tiny
 from torch.nn.parallel import DistributedDataParallel as DDP
 
-from training import store, train
+from training import execution, store, train
 from training.config import INVENTORY, LONG_DEV, STARTS, STEPS, Recipe
 from training.qualification import prefer, replay_check, sample, summarize
 from training.targets import Targets, evidence, load_teacher
@@ -165,7 +165,7 @@ def integration(rank, store_url, root, research):
                         id="integration",
                         model="research",
                         steps=2,
-                        policy=[1, 128, 32],
+                        policy=[1, 32, 32],
                         architecture=opts,
                         teacher_sha256="f" * 64 if t else None,
                     )
@@ -174,9 +174,15 @@ def integration(rank, store_url, root, research):
                     net = DDP(student, gradient_as_bucket_view=True, broadcast_buffers=False)
                     opt = train.optimizer(student, False)
                     for i in range(2):
-                        metrics = train.update(
-                            net, opt, bundle, 8 * i, 288, 8, i + 1, cpu, recipe, extra
-                        )
+                        trace = execution.Trace(cpu)
+                        with torch.autocast("cpu", dtype=torch.bfloat16, cache_enabled=False):
+                            metrics = train.update(
+                                net, opt, bundle, 8 * i, 288, 8, i + 1, cpu, recipe, extra, trace
+                            )
+                        costs = trace.finish(net, opt, t)
+                        counts = execution.reduce_ops([costs])
+                        assert counts["total"]["matrix_flops"] > 0
+                        assert (counts["phases"]["targets"]["matrix_flops"] > 0) == (t is not None)
                         assert metrics["grad"] > 0 and (metrics["state_loss"] > 0) == (
                             t is not None
                         )
@@ -184,7 +190,7 @@ def integration(rank, store_url, root, research):
             return
         steps = ((0, 288, 8),) * 2
         digest = sha(root / "screen" / "release.json")
-        recipe = Recipe(id="resume", steps=2, policy=[1, 128, 32], pin_hours=[1e-9])
+        recipe = Recipe(id="resume", steps=2, policy=[1, 32, 32], pin_hours=[1e-9])
 
         class TinyModel(LaLaLanD):
             def owners(self):
@@ -221,7 +227,25 @@ def integration(rank, store_url, root, research):
             for key in ("model", "optimizer"):
                 torch.testing.assert_close(full[key], restored[key], atol=0, rtol=0)
             assert restored["meta"]["cost_steps"] == {"1e-09": 1}
-            assert read(interrupted / "replay-288.json")["checks"][0]["max_abs"] == 0
+            proof = read(interrupted / "replay-288.json")
+            assert proof["checks"][0]["max_abs"] == 0
+            meter = interrupted / "execution-288.json"
+            assert (
+                sha(meter)
+                == proof["execution_sha256"]
+                == restored["meta"]["replays"]["0"]["execution_sha256"]
+            )
+            costs = read(meter)
+            assert costs["positions"] == 8 * 288 and costs["world"] == 2
+            assert costs["total"]["matrix_flops"] == sum(
+                w["matrix_flops"] for w in costs["workers"]
+            )
+            # DDP may rebuild buckets on update 2 of a continuous run. Its broadcast,
+            # view and copy calls differ from the first update after a restart.
+            ordinary = read(uninterrupted / "execution-288.json")
+            for field in execution.FIELDS[1:]:
+                assert costs["total"][field] == ordinary["total"][field]
+            assert costs["workers"][0]["logical_bytes"] == ordinary["workers"][0]["logical_bytes"]
     finally:
         dist.destroy_process_group()
 

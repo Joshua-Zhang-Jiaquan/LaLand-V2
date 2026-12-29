@@ -57,3 +57,7 @@ The fixed development slice uses English and Chinese documents 20–35 from the 
 Every query commits only its preceding clean text, including earlier gold answers in that document. A dummy all-mask next block drives the live router. Greedy prediction finishes before teacher forcing reveals any answer tokens. `causal_nll` scores each answer token with only preceding slots visible. `first_nll` scores the first token. `masked_nll` is the internal first-pass masked-block loss for diffusion. Answer NLLs are token weighted. Exact accuracy and first-token scores are query weighted. All measures under `learned` use the live selected pages. Retrieval recall credits the later page for an update, both pages for two-hop and arithmetic, and one page for a span. The optional correct and incorrect forced pairs are secondary controls with recomputed background. They retain a common companion on one-page tasks. Confidence intervals resample whole documents within each language and task for 10,000 paired draws.
 
 The separate `--language` option evaluates the fixed natural 4K and 16K suffix panel. No external suite, independent confirmation set or sealed test data is read by this program.
+
+See the [independent context protocol and metadata-only feasibility audit](LONG_CONTEXT.md).
+
+See the [paired scientific review protocol](DECISIONS.md).

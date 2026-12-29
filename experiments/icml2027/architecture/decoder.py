@@ -63,12 +63,12 @@ def causal_layer(layer, x, rot, bank):
     return x, (q.detach(), k.detach(), v.detach(), log_c.detach()), frac.detach().mean()
 
 
-def ar_denoise(model, noisy, rot, plan, bank, ck):
+def ar_denoise(model, noisy, rot, plan, bank, ck, keep_body=0):
     # A learned boundary symbol is followed by exactly slots 0..30. Current
     # clean tokens cannot enter their own logits through either residual path.
     x = model.embed(F.pad(noisy[..., :-1], (1, 0), value=model.cfg.mask_id)) + plan
-    for layer in model.body:
-        if ck:
+    for i, layer in enumerate(model.body):
+        if ck and i >= keep_body:
             x, anchor, mass = checkpoint(
                 causal_layer, layer, x, rot, bank, use_reentrant=False, preserve_rng_state=False
             )

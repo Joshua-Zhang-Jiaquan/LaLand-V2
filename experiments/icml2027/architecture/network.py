@@ -7,7 +7,7 @@ from torch.nn import functional as F
 from torch.utils.checkpoint import checkpoint
 
 import model as block
-from . import archive, decoder, memory, routing
+from . import archive, decoder, memory, routing, vocabulary
 from .config import ModelConfig
 from .refinement import Refinement
 
@@ -98,7 +98,13 @@ class Model(block.LaLaLanD):
         rkeys = F.normalize(self.router.k(means).float(), dim=-1, eps=1e-6)
         forget, write = self.gates(means)
         width = c.resident_pages if c.correction == "evicted" else None
-        scan = memory.scan(block.state_of(pk, pv), forget, write, past, width, offload)
+        # Reuse the exact clean-key feature map for packed gain labels. Never
+        # retain an expanded page-feature archive across streaming segments.
+        with block.fp32(pk):
+            features = block.phi(pk)
+            per = features.transpose(-1, -2) @ block.append_one(pv)
+        scan = memory.scan(per, forget, write, past, width, offload)
+        for_labels = features.detach() if past is None and not offload else None
 
         def append(existing, value):
             return archive.Pages.append(existing, value.cpu() if offload else value)
@@ -106,7 +112,7 @@ class Model(block.LaLaLanD):
         keys = append(None if past is None else past.keys, pk)
         values = append(None if past is None else past.values, pv)
         route = archive.Pages.append(None if past is None else past.route, rkeys)
-        return x, enc, scan, keys, values, route, rkeys
+        return x, enc, scan, keys, values, route, rkeys, for_labels
 
     def _read_only(self, blocks, past):
         """Single-block query without speculative memory or index writes."""
@@ -139,7 +145,7 @@ class Model(block.LaLaLanD):
                 evicted = (start * suffix[..., 0], queue, suffix)
         at_read = None if history is None else history[0]
         scan = memory.Scan(full, prior, prior, full, history, at_read, delay, evicted)
-        return x, enc, scan, keys, values, route, None
+        return x, enc, scan, keys, values, route, None, None
 
     def prepare(
         self,
@@ -167,7 +173,7 @@ class Model(block.LaLaLanD):
         offset = 0 if past is None else past.keys.size(1)
         last = self.bos.view(1, 1, d).expand(b, 1, d) if past is None else past.last
         pos = offset + torch.arange(0, 2 * s, 2, device=blocks.device)
-        x, enc, scan, keys, values, route, rkeys = (
+        x, enc, scan, keys, values, route, rkeys, for_labels = (
             self._read_only(blocks, past)
             if read_only
             else self._pages(blocks, rot, past, ck, keep_encoder, offload)
@@ -262,13 +268,33 @@ class Model(block.LaLaLanD):
                 scan.history,
                 scan.log_at_read,
                 state_cost,
+                for_labels,
             )
         return plan, bank, chosen, aux, carry()
 
-    def denoise(self, noisy, t, rot, plan, bank, ck=False):
+    def denoise(self, noisy, t, rot, plan, bank, ck=False, keep_body=0):
         if self.cfg.decoder == "ar":
-            return decoder.ar_denoise(self, noisy, rot, plan, bank, ck)
-        return super().denoise(noisy, t, rot, plan, bank, ck)
+            return decoder.ar_denoise(self, noisy, rot, plan, bank, ck, keep_body)
+        if not ck or not keep_body:
+            return super().denoise(noisy, t, rot, plan, bank, ck)
+        # Without a separate H stack, the former encoder layers are at the
+        # front of the decoder. Apply the retention policy there instead.
+        x = self.embed(noisy) + plan + self.time(t - 1).unsqueeze(2)
+        for i, layer in enumerate(self.body):
+            if i < keep_body:
+                x, anchor, mass = layer(x, rot, bank)
+            else:
+                x, anchor, mass = checkpoint(
+                    layer, x, rot, bank, use_reentrant=False, preserve_rng_state=False
+                )
+        return self.final(x), anchor, mass
+
+    def _ce(self, h, y, cache=None):
+        if cache is None:
+            return super()._ce(h, y)
+        reduced = F.linear(h, self.projection.weight.T)
+        logits = F.linear(reduced, vocabulary.view(cache)).float()
+        return F.cross_entropy(logits, y, reduction="none")
 
     @torch.no_grad()
     def commit(self, ids, state=None, seeds=None, diagnostics=None):
@@ -299,20 +325,26 @@ class Model(block.LaLaLanD):
             blocks, rot, ck, True, past, keep_encoder=keep, seeds=seeds, teacher=teacher
         )
         noisy = blocks if self.cfg.decoder == "ar" else blocks.masked_fill(mask, self.cfg.mask_id)
-        h, anchor, mass = self.denoise(noisy, t, rot, plan, bank, ck)
+        keep_body = 0 if self.cfg.hierarchy else min(keep, self.cfg.encoder_layers)
+        h, anchor, mass = self.denoise(noisy, t, rot, plan, bank, ck, keep_body)
         losses = routing.losses(self.cfg, anchor, aux, evidence)
         idx = weight.flatten().nonzero().flatten()
         features = h.flatten(0, 2).index_select(0, idx)
         targets = blocks.flatten().index_select(0, idx)
+        cache = None
+        if policy is not None and len(features) > chunk:
+            cache = vocabulary.cache(self.table.weight[: self.cfg.text_vocab])
         costs = []
         for f, y in zip(features.split(chunk), targets.split(chunk), strict=True):
             if not ck or (
                 limit
                 and (not ids.is_cuda or torch.cuda.memory_allocated(ids.device) < limit * 2**30)
             ):
-                ce = self._ce(f, y)
+                ce = self._ce(f, y, cache)
             else:
-                ce = checkpoint(self._ce, f, y, use_reentrant=False, preserve_rng_state=False)
+                ce = checkpoint(
+                    self._ce, f, y, cache, use_reentrant=False, preserve_rng_state=False
+                )
             costs.append(ce)
         cost = (
             h.new_zeros(b * n, dtype=torch.float32)

@@ -14,6 +14,7 @@ import torch.distributed as dist
 from data import Bundle, bundle_path, bundles, check, read, save, sha
 from torch.nn.parallel import DistributedDataParallel as DDP
 
+from . import execution
 from .config import ENDS, INVENTORY, LINKS, LONG_DEV, STARTS, STEPS, Recipe, identity, releases
 from .objective import Batch, combine, inputs, placements
 from .qualification import memory, profile, replay_check, sample
@@ -43,29 +44,37 @@ def optimizer(model, fused):
     return torch.optim.AdamW(groups, lr=0.0003, betas=(0.9, 0.95), fused=fused)
 
 
-def backward(net, bundle, begin, portion, step, batch, device, recipe, packed, extra=None):
+def backward(
+    net, bundle, begin, portion, step, batch, device, recipe, packed, extra=None, trace=None
+):
     """Denominators are global. DDP averages rank gradients exactly once per step."""
     rank, world = dist.get_rank(), dist.get_world_size()
     groups = placements(portion, rank, world, packed)
     stat = torch.zeros(5, device=device)
     for k, idx in enumerate(groups):
-        rows, linked, seeds = inputs(bundle, begin, idx, step, device, recipe)
+        with execution.section(trace, "inputs"):
+            rows, linked, seeds = inputs(bundle, begin, idx, step, device, recipe)
         options = {"policy": tuple(recipe.policy) if packed else None}
         if not packed:
             segment, group = recipe.stream.get(str(batch.width), [4096, 16])
             options.update(segment=segment, group=group)
         if extra:
-            options.update(extra(bundle, [begin + j for j in idx], rows, seeds))
+            with execution.section(trace, "targets"):
+                options.update(extra(bundle, [begin + j for j in idx], rows, seeds))
         with net.no_sync() if k + 1 < len(groups) else nullcontext():
-            with torch.autocast(
-                device.type,
-                dtype=torch.bfloat16,
-                cache_enabled=False,
-                enabled=device.type == "cuda",
+            with (
+                execution.section(trace, "forward"),
+                torch.autocast(
+                    device.type,
+                    dtype=torch.bfloat16,
+                    cache_enabled=False,
+                    enabled=device.type == "cuda",
+                ),
             ):
                 out = net(*rows, **options)
                 loss, chunk = combine(out, linked, batch, recipe, world)
-            loss.backward()
+            with execution.section(trace, "backward"):
+                loss.backward()
         stat += chunk
         del out, loss, rows, chunk, options
     dist.all_reduce(stat)
@@ -73,7 +82,7 @@ def backward(net, bundle, begin, portion, step, batch, device, recipe, packed, e
     return stat
 
 
-def update(net, opt, data, begin, n, b, step, device, recipe, extra=None):
+def update(net, opt, data, begin, n, b, step, device, recipe, extra=None, trace=None):
     dist.barrier()
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats(device)
@@ -83,9 +92,11 @@ def update(net, opt, data, begin, n, b, step, device, recipe, extra=None):
     batch = Batch.from_rows(portion, n)
     packed = recipe.policy is not None and b == 4 * dist.get_world_size() and n <= 16384
     opt.zero_grad(set_to_none=True)
-    stat = backward(net, data, begin, portion, step, batch, device, recipe, packed, extra)
-    norm = torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0, error_if_nonfinite=True)
-    opt.step()
+    stat = backward(net, data, begin, portion, step, batch, device, recipe, packed, extra, trace)
+    with execution.section(trace, "clip"):
+        norm = torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0, error_if_nonfinite=True)
+    with execution.section(trace, "optimizer"):
+        opt.step()
     if device.type == "cuda":
         torch.cuda.synchronize(device)
     elapsed_t = torch.tensor(time.monotonic() - start, device=device, dtype=torch.float64)
@@ -199,7 +210,9 @@ def run(recipe, root, out, device, charge, teacher_path=None):
         reconcile(out, state["step"])
         for i, first in enumerate(STARTS):
             if state["step"] >= first + 119:
-                profile(out, i)
+                execution.finalize(
+                    out, profile(out, i), state["replays"][str(i)]["execution_sha256"]
+                )
         check(charge.previous + 1e-6 >= state["hours"], "missing wall accounting")
         save(
             out / "run.json",
@@ -235,15 +248,19 @@ def run(recipe, root, out, device, charge, teacher_path=None):
             stage = STEPS[step - 1][0]
             tokens = state["tokens"] + n * b
 
-            def advance():
+            def advance(trace=None):
                 for group in opt.param_groups:
                     group["lr"] = recipe.lr(step, tokens)
-                return update(net, opt, data, (step - start) * b, n, b, step, device, recipe, extra)
+                return update(
+                    net, opt, data, (step - start) * b, n, b, step, device, recipe, extra, trace
+                )
 
-            metrics = advance()
             first = STARTS[stage]
+            trace = execution.Trace(device) if step == first + 1 else None
+            metrics = advance(trace)
             if step == first + 1:
                 # Restore the previous committed state, then execute this exact update again.
+                costs = trace.finish(net, opt, teacher)
                 before = sample(net, opt)
                 cursor = consensus(read(latest))
                 check(cursor["step"] == first, "missing replay reference")
@@ -251,6 +268,11 @@ def run(recipe, root, out, device, charge, teacher_path=None):
                 replay = advance()
                 stats = replay_check(metrics, replay, before, sample(net, opt))
                 state["replays"][str(stage)] = dict(step=step, checks=gather(stats))
+                parts = gather(costs)
+                if not rank:
+                    file = out / f"execution-{n}.json"
+                    save(file, execution.combine(parts, step, metrics, replay))
+                    state["replays"][str(stage)]["execution_sha256"] = sha(file)
                 metrics = replay
                 if not rank:
                     save(out / f"replay-{n}.json", state["replays"][str(stage)])
@@ -297,7 +319,9 @@ def run(recipe, root, out, device, charge, teacher_path=None):
                 row = dict(step=step, tokens=tokens, stage=stage, hours=state["hours"], **metrics)
                 append(out / "training.jsonl", row)
                 if step == first + 119:
-                    profile(out, stage)
+                    execution.finalize(
+                        out, profile(out, stage), state["replays"][str(stage)]["execution_sha256"]
+                    )
                 if step in ENDS:
                     check(
                         str(stage) in state["replays"]

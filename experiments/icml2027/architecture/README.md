@@ -69,3 +69,5 @@ Pass a mutable `diagnostics` dictionary to `prepare` or `predict`. It returns ab
 - `rounds` overrides tied depth for evaluation. Apply the same override to persistent prefill and generation.
 
 The tests cover explicit FP64 exclusion, collision-heavy index replay, strict legacy packed gradients, stream checkpoint recomputation, the eight hierarchy/decoder/state combinations, training-only labels, seeded diffusion, and one selection plus one clean write on generation. They establish implementation behavior on synthetic CPU cases. H100 throughput, long-context recall and learning quality require independent measured runs.
+
+See [packed path measurements](PROFILE.md) for CPU reproduction, archive scaling and the proposed H100 qualification policies. With a single stack, the retained layer count applies to former encoder layers now at the front of the decoder.

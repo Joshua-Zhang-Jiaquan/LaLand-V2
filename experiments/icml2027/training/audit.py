@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 from data import TOKENIZER, TOTAL, Bundle, bundle_path, bundles, check, read, sha
 
+from . import execution
 from .config import INVENTORY, LINKS, LONG_DEV, STARTS, STEPS, releases
 from .objective import Batch
 from .qualification import prefer, summarize
@@ -164,6 +165,13 @@ def profiles(paths, width):
             rows = [json.loads(line) for i, line in enumerate(f, 1) if first <= i < first + 120]
         r = summarize(rows, stage)
         check(read(out / f"profile-{width}.json") == r, "profile mismatch")
+        if "execution_sha256" in replay:
+            meter = out / f"execution-{width}.json"
+            check(sha(meter) == replay["execution_sha256"], "execution digest")
+            work = read(meter)
+            expected = execution.rates(work, r)
+            check(read(out / f"cost-profile-{width}.json") == expected, "execution rates")
+            r["cost"] = expected
         records.append(
             dict(
                 **r,
