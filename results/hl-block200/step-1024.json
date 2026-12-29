@@ -1,0 +1,50 @@
+{
+  "arm": "B",
+  "config": {
+    "adjusted": true,
+    "block_size": 32,
+    "body_ffn": 1856,
+    "ce_chunk": 256,
+    "d_model": 640,
+    "denoiser_layers": 8,
+    "embed_width": 256,
+    "encoder_layers": 20,
+    "ffn": 2048,
+    "grad_clip": 1.0,
+    "kv_heads": 2,
+    "loops": 1,
+    "lr": 0.0003,
+    "mask_id": 248319,
+    "max_seq": 524288,
+    "min_lr_ratio": 0.1,
+    "n_heads": 10,
+    "name": "hl200",
+    "page_size": 16,
+    "rope_base": 10000.0,
+    "router_dim": 128,
+    "router_weight": 0.05,
+    "steps": 4,
+    "text_vocab": 248070,
+    "vocab_size": 248320,
+    "warmup_steps": 64,
+    "weight_decay": 0.1
+  },
+  "long_dev": "48e2eef6d7a2ee5e257f5d14064535de99a4c039ae50f07c92a72bc409c75fbb",
+  "pre_pack": {
+    "sha256": "9fd1524f05fa21ff7a1682d49c0620f9ebec9708db39b53403a0c9359dbadc95",
+    "source": "daea3bf9bc5703a97716407e2894b66d19e588557b274b7124631b0080f1e50c",
+    "step": 815
+  },
+  "pre_retune": {
+    "sha256": "02d2668763c7bc177600b1126be02f4c21d8c3845d72d4923f6b22aa0b87d071",
+    "source": "5098bf7d68cd21c2c1f8129402e82d4e3b984518ed605be03a93d9902606d0b7",
+    "step": 922
+  },
+  "screen": "2c98e65cd02fa7174fc21e00255d01bc30a4d43f99651aaffca6d3c1df68abf1",
+  "seed": 42,
+  "sha256": "6dc04eee2b986b1363d309a3c9653ca091932412b068bd5e526b0e5b66981f01",
+  "source": "4d930c8874169572211b271f5f941a8b0cca954f079d5d66e933ddccb0d6185e",
+  "step": 1024,
+  "tokens": 536870912,
+  "world": 8
+}

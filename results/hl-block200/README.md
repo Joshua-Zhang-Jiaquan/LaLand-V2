@@ -2,6 +2,18 @@
 
 [Trainer](../../experiments/hl-block200/README.md) · [Training updates](updates.csv) · [Development metrics](development.json) · [Resume receipt](handoff.json) · [Inventory](inventory.json)
 
+## Both utilization targets met at 16K
+
+The [second calibration](calibration-923.json) chose 12 retained encoder layers, 1,536 target rows per CE chunk and a 64 GiB retention threshold. The [per-device report](packed-923.json) covers 60 samples per H100 over two minutes, with training updates 939–1,023 completed during the sample. The lowest individual mean GPU busy rate was 92.95%. Every card averaged 92.75% memory use, about 73.87 GiB including allocator cache. The [measurement script](measure.py) uses nvidia-smi device counters. Busy time measures the fraction of time a GPU kernel runs. It does not measure the fraction of theoretical FLOPs achieved.
+
+| Worker | GPU busy | Memory used | Median training positions/s |
+|---|---:|---:|---:|
+| Original | 50.21% | 10.53% | 78,270 |
+| First packed | 96.19% | 83.96% | 408,159 |
+| Retuned | 97.25% | 92.75% | 417,743 |
+
+The retuned median is 5.34× the original. Update timing excludes validation and saves. The results apply to this measured 16K window. Longer stages use the separate streaming path. After resuming at step 923, the run reached [step 1,024](step-1024.json) with 536,870,912 positions and masked development CE 7.232530. Independent CPU reload verified the SHA-256, model weights, optimizer state and data cursor.
+
 ## Screen and continuation
 
 Each variant saw 67,108,864 positions in the same 128 updates. B had lower fully masked 16K development CE by 0.147612. The paired 95% interval was [0.118006, 0.179287] over 256 documents. The interval measures document variation at one seed. B continued from its own optimizer state.
