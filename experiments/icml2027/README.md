@@ -1,0 +1,35 @@
+# Read once, refine repeatedly
+
+[Research plan](../../PLAN.md) · [Progress](../../results/icml2027/STATUS.md) · [Diagnostics](evaluation/README.md) · [Training](training/README.md)
+
+Use Python 3.12 with PyTorch 2.8, NumPy 1.26 and pytest. Run the CPU suite with `bash scripts/icml2027-check.sh` from the repository root. Neither an accelerator nor the training store is required for the suite.
+
+## Frozen diagnosis
+
+Use the four immutable `configs/diag-*.json` specifications in phase A. The first three checkpoints are the matched A/B screens and the preselected later B snapshot. The fourth is eligible only after B commits the 16K-stage endpoint. The first binding per document must reproduce the pilot's original development retrieval trial where available. Compare the forced correct read against a forced wrong read sharing the identical companion page. Use the sign and paired interval of the first-pass four-token NLL contrast together with exact generation to separate problems in answer use and routing. A positive contrast alone does not show a deployable benefit.
+
+## Objective screen
+
+Six paired 512-update development runs start from the same random initialization. Keep the 10B optimizer horizon throughout. `a` and `r` toggle answer and router normalization. With a flag off its coefficient is divided by 16,384. Turning both off preserves the legacy task ratios, with an overall rescaling before clipping. The weight suffix is a percentage. Every run includes restoration at steps 1 and 2, a timed profile, a step-128 checkpoint, a one-trainer-H100-hour checkpoint and a step-512 checkpoint.
+
+| Configuration | Answer coefficient | Router coefficient |
+| --- | ---: | ---: |
+| a0r0 | 0.01 / 16384 | 0.05 / 16384 |
+| a1r0 | 0.01 | 0.05 / 16384 |
+| a0r1 | 0.01 / 16384 | 0.05 |
+| a1r1 | 0.01 | 0.05 |
+| a1r1-w5 | 0.05 | 0.05 |
+| a1r1-w10 | 0.10 | 0.05 |
+
+The step-512 endpoint is the primary development comparison. Report English and Chinese linked first-token NLL and exact recovery on the fixed 40-document probe, plus the equal-domain prefix-only first-token NLL on 256 documents. The latter samples eight block starts per document. Report masked CE separately. All effects use paired document resampling within domain. Limit candidates to a 2% relative short-context loss regression in each domain versus a0r0. Prioritize evidence use when selecting the objective for the mechanistic studies. Rank admissible recipes by net exact, lower linked first-token NLL, then lower equal-domain first-token NLL. Retain a0r0 as the reference. Evidence use still requires a correct-versus-wrong read check. If the decoder remains insensitive to accessible evidence, investigate supervision before advancing the architecture. Screen intervals are exploratory. Confirmation requires matched costs, additional seeds, the locked panel and the thresholds in the plan.
+
+## Reproduction and safety
+
+The repository holds immutable experiment definitions, code and aggregates. The private store holds raw data, scheduler templates, per-example scores and model payloads. The single authorized operator first reads live status with the following command in the training environment.
+
+```bash
+export PYTHONPATH="$PWD/experiments/icml2027:$PWD/experiments/hl-block200:$PWD"
+python -m ops.controller --private "$PRIVATE" --pilot "$PILOT"
+```
+
+An explicit `--submit path/to/spec.json` requests one worker. It requires the verified private project template, a published source release, a clear lease, the legacy hold and remaining resources. Every accepted job runs from a digest-checked snapshot. The controller counts queued and running commitments on the shared training group, including the pilot. A fresh submission cannot replace an ambiguous receipt. The scheduler records actual GPU-hours at termination. Reservations for pending jobs count at their maximum duration until reconciled. Never use CI to schedule training.

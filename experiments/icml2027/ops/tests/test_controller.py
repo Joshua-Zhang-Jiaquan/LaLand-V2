@@ -74,3 +74,22 @@ def test_ambiguous(tmp_path, monkeypatch):
     monkeypatch.setattr(c, "list_mine", lambda *_: {})
     with pytest.raises(ValueError, match="ambiguous"):
         c.recover_receipt(tmp_path, {"name": "queued"})
+
+
+def test_published_objective_design():
+    from training.config import Recipe
+
+    paths = sorted((c.REPO / "experiments/icml2027/configs").glob("obj-*.json"))
+    seen = set()
+    for path in paths:
+        spec = c.read(path)
+        assert c.validate_spec(spec) == path.stem
+        r = Recipe(**spec["config"])
+        assert r.policy == [12, 1536, 64] and r.seed == 42 and r.steps == 512
+        assert r.router_weight == 0.05 and r.pin_hours == [1.0]
+        seen.add((r.answer_norm, r.router_norm, r.answer_weight))
+    assert len(paths) == len(seen) == 6
+    assert seen == {(a, r, 0.01) for a in (False, True) for r in (False, True)} | {
+        (True, True, 0.05),
+        (True, True, 0.10),
+    }
