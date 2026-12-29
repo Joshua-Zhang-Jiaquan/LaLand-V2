@@ -131,3 +131,9 @@ The [vocabulary projection prototype](../../experiments/icml2027/vocab_probe/REA
 The [frozen content intervention](screens/CONTENT.md) completed on eight H100s across S08, S14 and S17. S17 recovered 36/40 original single-key answers versus 4/40, then 0/40 after moving the query one token earlier. Linked updates dropped from 113 to 29 of 128. Its learned copy reader remains the control. The independent CPU [companion ablations](../../experiments/icml2027/pair_pointer/README.md) expose a separate tradeoff between shared text and near-duplicate keys.
 
 S22 finished its 100 measured updates at 411,112 positions/s with 98.27% sampled activity and 90.53% board memory use. S23 was submitted when the intervention released eight cards. The [131K development review](../../experiments/icml2027/long_dev131/README.md) and [ordered training continuation](../../experiments/icml2027/staged_training/README.md) passed an integrated suite of 65 synthetic CPU checks with the 65K worker. No model qualified for longer training through these code tests.
+
+## 2026-12-29 10:08 UTC
+
+The [prefix selector on development documents](../../experiments/icml2027/chain_dev/README.md) addressed 363/512 complete answers compared with 223/512 from the first page alone and 237/512 from both. It recovered the IDs for 119/128 related questions and 0/128 arithmetic questions. The [synthetic abstention audit](../../experiments/icml2027/selective_copy/README.md) found failures on unfamiliar templates and contradictory labels with identical local observations. A separate paired generation run and ordinary-text interference check are in progress. Neither is part of model selection.
+
+At the first trainer-hour crossings, S22, S21 and S17 had 16K causal NLL of 7.1774, 7.1943 and 7.2427, respectively. Their complete linked answers were 143, 139 and 199 out of 512 at updates 259, 264 and 273. At equal update 256 the lowest loss was S21's 7.1673. The S22 endpoint is pending.

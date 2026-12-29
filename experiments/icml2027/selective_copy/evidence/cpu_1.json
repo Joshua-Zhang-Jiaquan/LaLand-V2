@@ -1,0 +1,524 @@
+{
+  "calibration": {
+    "address": {
+      "held": {"complete": 2234, "correct": 1515, "impossible": 1449, "impossible_proposed": 671, "n": 3072},
+      "observed": {"brier": 0.1020402, "ece": 0.0364408, "impossible_kept": 30, "kept": 223, "log_loss": 0.3248554, "mean": 0.4996459, "p90_kept": 0, "p90_wrong": 0, "wrong": 35},
+      "threshold": 0.878611081114706,
+      "train": {"complete": 3314, "correct": 2274, "impossible": 2202, "impossible_proposed": 976, "n": 4608}
+    },
+    "address_expanded": {
+      "held": {"complete": 2330, "correct": 1523, "impossible": 1409, "impossible_proposed": 750, "n": 3072},
+      "observed": {"brier": 0.1464687, "ece": 0.0485578, "impossible_kept": 22, "kept": 62, "log_loss": 0.432025, "mean": 0.4953714, "p90_kept": 0, "p90_wrong": 0, "wrong": 25},
+      "threshold": 0.7880143602335739,
+      "train": {"complete": 3503, "correct": 2280, "impossible": 2091, "impossible_proposed": 1129, "n": 4608}
+    },
+    "joint": {
+      "held": {"complete": 2234, "correct": 1515, "impossible": 1449, "impossible_proposed": 671, "n": 3072},
+      "observed": {"brier": 0.0140362, "ece": 0.0213222, "impossible_kept": 29, "kept": 1523, "log_loss": 0.0491018, "mean": 0.4967561, "p90_kept": 1419, "p90_wrong": 0, "wrong": 35},
+      "threshold": 0.7137361429283665,
+      "train": {"complete": 3314, "correct": 2274, "impossible": 2202, "impossible_proposed": 976, "n": 4608}
+    },
+    "joint_expanded": {
+      "held": {"complete": 2330, "correct": 1523, "impossible": 1409, "impossible_proposed": 750, "n": 3072},
+      "observed": {"brier": 0.0559279, "ece": 0.064408, "impossible_kept": 23, "kept": 1356, "log_loss": 0.1829464, "mean": 0.497375, "p90_kept": 936, "p90_wrong": 2, "wrong": 33},
+      "threshold": 0.7074313877120849,
+      "train": {"complete": 3503, "correct": 2280, "impossible": 2091, "impossible_proposed": 1129, "n": 4608}
+    },
+    "platt": {
+      "held": {"complete": 2234, "correct": 1515, "impossible": 1449, "impossible_proposed": 671, "n": 3072},
+      "observed": {"brier": 0.1127356, "ece": 0.0606287, "impossible_kept": 30, "kept": 209, "log_loss": 0.3581252, "mean": 0.4991263, "p90_kept": 443, "p90_wrong": 56, "wrong": 35},
+      "threshold": 0.9388379349305358,
+      "train": {"complete": 3314, "correct": 2274, "impossible": 2202, "impossible_proposed": 976, "n": 4608}
+    },
+    "platt_expanded": {
+      "held": {"complete": 2330, "correct": 1523, "impossible": 1409, "impossible_proposed": 750, "n": 3072},
+      "observed": {"brier": 0.1587445, "ece": 0.069823, "impossible_kept": 21, "kept": 24, "log_loss": 0.4619584, "mean": 0.4943838, "p90_kept": 0, "p90_wrong": 0, "wrong": 24},
+      "threshold": 0.8117143301227671,
+      "train": {"complete": 3503, "correct": 2280, "impossible": 2091, "impossible_proposed": 1129, "n": 4608}
+    },
+    "prefix": {
+      "held": {"complete": 2234, "correct": 1515, "impossible": 1449, "impossible_proposed": 671, "n": 3072},
+      "observed": {"brier": 0.018042, "ece": 0.0309168, "impossible_kept": 12, "kept": 1540, "log_loss": 0.0689375, "mean": 0.4964386, "p90_kept": 1173, "p90_wrong": 21, "wrong": 34},
+      "threshold": 0.6337039749048508,
+      "train": {"complete": 3314, "correct": 2274, "impossible": 2202, "impossible_proposed": 976, "n": 4608}
+    },
+    "prefix_expanded": {
+      "held": {"complete": 2330, "correct": 1523, "impossible": 1409, "impossible_proposed": 750, "n": 3072},
+      "observed": {"brier": 0.0561462, "ece": 0.0687095, "impossible_kept": 12, "kept": 1332, "log_loss": 0.1865308, "mean": 0.4964507, "p90_kept": 695, "p90_wrong": 8, "wrong": 25},
+      "threshold": 0.7056723194384407,
+      "train": {"complete": 3503, "correct": 2280, "impossible": 2091, "impossible_proposed": 1129, "n": 4608}
+    },
+    "product": {
+      "held": {"complete": 2234, "correct": 1515, "impossible": 1449, "impossible_proposed": 671, "n": 3072},
+      "observed": {"brier": 0.1321942, "ece": 0.1272041, "impossible_kept": 30, "kept": 209, "log_loss": 0.5310754, "mean": 0.6178272, "p90_kept": 1213, "p90_wrong": 220, "wrong": 35},
+      "threshold": 0.9989026535051222,
+      "train": {"complete": 3314, "correct": 2274, "impossible": 2202, "impossible_proposed": 976, "n": 4608}
+    },
+    "product_expanded": {
+      "held": {"complete": 2330, "correct": 1523, "impossible": 1409, "impossible_proposed": 750, "n": 3072},
+      "observed": {"brier": 0.1971695, "ece": 0.181354, "impossible_kept": 21, "kept": 24, "log_loss": 0.7975041, "mean": 0.6073285, "p90_kept": 1172, "p90_wrong": 301, "wrong": 24},
+      "threshold": 0.9991296987366266,
+      "train": {"complete": 3503, "correct": 2280, "impossible": 2091, "impossible_proposed": 1129, "n": 4608}
+    }
+  },
+  "model": "c7c7a427f9b6f6a304c2da45e0621eb9121da1854e5c3fddfc6b9f4e4c6066b1",
+  "results": {
+    "added": {
+      "observed": {"complete": 886, "correct": 512, "impossible": 413, "impossible_proposed": 330, "n": 1024},
+      "rules": {
+        "address": {"brier": 0.4069098, "ece": 0.4057933, "impossible_kept": 72, "kept": 73, "log_loss": 1.1977077, "mean": 0.4477335, "p90_kept": 0, "p90_wrong": 0, "wrong": 72},
+        "address_expanded": {"brier": 0.2289562, "ece": 0.2094675, "impossible_kept": 0, "kept": 0, "log_loss": 0.630633, "mean": 0.5641786, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "all_complete": {"brier": 0.3990123, "ece": 0.4294539, "impossible_kept": 330, "kept": 886, "log_loss": 1.5581038, "mean": 0.5881343, "p90_kept": 330, "p90_wrong": 162, "wrong": 374},
+        "joint": {"brier": 0.3375901, "ece": 0.429395, "impossible_kept": 256, "kept": 416, "log_loss": 1.7956743, "mean": 0.5611683, "p90_kept": 318, "p90_wrong": 256, "wrong": 256},
+        "joint_expanded": {"brier": 0.1178831, "ece": 0.2075356, "impossible_kept": 1, "kept": 509, "log_loss": 0.3269115, "mean": 0.6238868, "p90_kept": 460, "p90_wrong": 0, "wrong": 1},
+        "platt": {"brier": 0.3342293, "ece": 0.3388704, "impossible_kept": 72, "kept": 73, "log_loss": 0.9222926, "mean": 0.4902566, "p90_kept": 159, "p90_wrong": 75, "wrong": 72},
+        "platt_expanded": {"brier": 0.2509938, "ece": 0.2299081, "impossible_kept": 0, "kept": 0, "log_loss": 0.679177, "mean": 0.5300007, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix": {"brier": 0.2471633, "ece": 0.2324931, "impossible_kept": 256, "kept": 768, "log_loss": 1.295912, "mean": 0.7293966, "p90_kept": 761, "p90_wrong": 256, "wrong": 256},
+        "prefix_expanded": {"brier": 0.1232612, "ece": 0.2227033, "impossible_kept": 1, "kept": 505, "log_loss": 0.3472581, "mean": 0.6132922, "p90_kept": 142, "p90_wrong": 0, "wrong": 1},
+        "product": {"brier": 0.3990123, "ece": 0.4294539, "impossible_kept": 72, "kept": 73, "log_loss": 1.5581038, "mean": 0.5881343, "p90_kept": 330, "p90_wrong": 162, "wrong": 72},
+        "product_expanded": {"brier": 0.3990123, "ece": 0.4294539, "impossible_kept": 0, "kept": 0, "log_loss": 1.5581038, "mean": 0.5881343, "p90_kept": 330, "p90_wrong": 162, "wrong": 0}
+      }
+    },
+    "chain": {
+      "observed": {"complete": 256, "correct": 256, "impossible": 0, "impossible_proposed": 0, "n": 256},
+      "rules": {
+        "address": {"brier": 0.0379438, "ece": 0.1851296, "impossible_kept": 0, "kept": 0, "log_loss": 0.2076066, "mean": 0.8148704, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "address_expanded": {"brier": 0.0753713, "ece": 0.2716206, "impossible_kept": 0, "kept": 0, "log_loss": 0.3184598, "mean": 0.7283794, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "all_complete": {"brier": 0.0033797, "ece": 0.0354619, "impossible_kept": 0, "kept": 256, "log_loss": 0.0372821, "mean": 0.9645381, "p90_kept": 182, "p90_wrong": 0, "wrong": 0},
+        "joint": {"brier": 6.56e-05, "ece": 0.0048934, "impossible_kept": 0, "kept": 256, "log_loss": 0.0049271, "mean": 0.9951066, "p90_kept": 256, "p90_wrong": 0, "wrong": 0},
+        "joint_expanded": {"brier": 0.0105056, "ece": 0.0898998, "impossible_kept": 0, "kept": 251, "log_loss": 0.0959504, "mean": 0.9101002, "p90_kept": 174, "p90_wrong": 0, "wrong": 0},
+        "platt": {"brier": 0.0571744, "ece": 0.2011248, "impossible_kept": 0, "kept": 0, "log_loss": 0.238965, "mean": 0.7988752, "p90_kept": 87, "p90_wrong": 0, "wrong": 0},
+        "platt_expanded": {"brier": 0.0846635, "ece": 0.2831546, "impossible_kept": 0, "kept": 0, "log_loss": 0.3374164, "mean": 0.7168454, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix": {"brier": 0.000285, "ece": 0.0103358, "impossible_kept": 0, "kept": 256, "log_loss": 0.0104854, "mean": 0.9896642, "p90_kept": 255, "p90_wrong": 0, "wrong": 0},
+        "prefix_expanded": {"brier": 0.0093852, "ece": 0.0842644, "impossible_kept": 0, "kept": 251, "log_loss": 0.0896481, "mean": 0.9157356, "p90_kept": 212, "p90_wrong": 0, "wrong": 0},
+        "product": {"brier": 0.0033797, "ece": 0.0354619, "impossible_kept": 0, "kept": 0, "log_loss": 0.0372821, "mean": 0.9645381, "p90_kept": 182, "p90_wrong": 0, "wrong": 0},
+        "product_expanded": {"brier": 0.0033797, "ece": 0.0354619, "impossible_kept": 0, "kept": 0, "log_loss": 0.0372821, "mean": 0.9645381, "p90_kept": 182, "p90_wrong": 0, "wrong": 0}
+      }
+    },
+    "chain_decoy": {
+      "observed": {"complete": 256, "correct": 256, "impossible": 0, "impossible_proposed": 0, "n": 256},
+      "rules": {
+        "address": {"brier": 0.0392908, "ece": 0.1902936, "impossible_kept": 0, "kept": 0, "log_loss": 0.2135316, "mean": 0.8097064, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "address_expanded": {"brier": 0.0790918, "ece": 0.2790894, "impossible_kept": 0, "kept": 0, "log_loss": 0.3284079, "mean": 0.7209106, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "all_complete": {"brier": 0.0032789, "ece": 0.0361315, "impossible_kept": 0, "kept": 256, "log_loss": 0.0378995, "mean": 0.9638685, "p90_kept": 190, "p90_wrong": 0, "wrong": 0},
+        "joint": {"brier": 0.0010343, "ece": 0.0247036, "impossible_kept": 0, "kept": 256, "log_loss": 0.0252532, "mean": 0.9752964, "p90_kept": 251, "p90_wrong": 0, "wrong": 0},
+        "joint_expanded": {"brier": 0.0023408, "ece": 0.0412719, "impossible_kept": 0, "kept": 256, "log_loss": 0.0425306, "mean": 0.9587281, "p90_kept": 249, "p90_wrong": 0, "wrong": 0},
+        "platt": {"brier": 0.0601273, "ece": 0.2156709, "impossible_kept": 0, "kept": 0, "log_loss": 0.2549925, "mean": 0.7843291, "p90_kept": 59, "p90_wrong": 0, "wrong": 0},
+        "platt_expanded": {"brier": 0.089776, "ece": 0.2938616, "impossible_kept": 0, "kept": 0, "log_loss": 0.3514683, "mean": 0.7061384, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix": {"brier": 0.0034222, "ece": 0.0378679, "impossible_kept": 0, "kept": 256, "log_loss": 0.039873, "mean": 0.9621321, "p90_kept": 249, "p90_wrong": 0, "wrong": 0},
+        "prefix_expanded": {"brier": 0.0026667, "ece": 0.0441131, "impossible_kept": 0, "kept": 256, "log_loss": 0.0455554, "mean": 0.9558869, "p90_kept": 249, "p90_wrong": 0, "wrong": 0},
+        "product": {"brier": 0.0032789, "ece": 0.0361315, "impossible_kept": 0, "kept": 0, "log_loss": 0.0378995, "mean": 0.9638685, "p90_kept": 190, "p90_wrong": 0, "wrong": 0},
+        "product_expanded": {"brier": 0.0032789, "ece": 0.0361315, "impossible_kept": 0, "kept": 0, "log_loss": 0.0378995, "mean": 0.9638685, "p90_kept": 190, "p90_wrong": 0, "wrong": 0}
+      }
+    },
+    "chain_tail": {
+      "observed": {"complete": 256, "correct": 256, "impossible": 0, "impossible_proposed": 0, "n": 256},
+      "rules": {
+        "address": {"brier": 0.0389393, "ece": 0.18721, "impossible_kept": 0, "kept": 0, "log_loss": 0.2103401, "mean": 0.81279, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "address_expanded": {"brier": 0.0759067, "ece": 0.2724233, "impossible_kept": 0, "kept": 0, "log_loss": 0.3196585, "mean": 0.7275767, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "all_complete": {"brier": 0.003643, "ece": 0.0375751, "impossible_kept": 0, "kept": 256, "log_loss": 0.0395374, "mean": 0.9624249, "p90_kept": 176, "p90_wrong": 0, "wrong": 0},
+        "joint": {"brier": 7.2e-05, "ece": 0.0062945, "impossible_kept": 0, "kept": 256, "log_loss": 0.0063309, "mean": 0.9937055, "p90_kept": 256, "p90_wrong": 0, "wrong": 0},
+        "joint_expanded": {"brier": 0.0008246, "ece": 0.0258049, "impossible_kept": 0, "kept": 256, "log_loss": 0.0262312, "mean": 0.9741951, "p90_kept": 255, "p90_wrong": 0, "wrong": 0},
+        "platt": {"brier": 0.0598348, "ece": 0.2051271, "impossible_kept": 0, "kept": 0, "log_loss": 0.2449209, "mean": 0.7948729, "p90_kept": 91, "p90_wrong": 0, "wrong": 0},
+        "platt_expanded": {"brier": 0.0857924, "ece": 0.2846497, "impossible_kept": 0, "kept": 0, "log_loss": 0.339794, "mean": 0.7153503, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix": {"brier": 0.0002431, "ece": 0.0116982, "impossible_kept": 0, "kept": 256, "log_loss": 0.0118236, "mean": 0.9883018, "p90_kept": 255, "p90_wrong": 0, "wrong": 0},
+        "prefix_expanded": {"brier": 0.0006931, "ece": 0.0234861, "impossible_kept": 0, "kept": 256, "log_loss": 0.0238437, "mean": 0.9765139, "p90_kept": 255, "p90_wrong": 0, "wrong": 0},
+        "product": {"brier": 0.003643, "ece": 0.0375751, "impossible_kept": 0, "kept": 0, "log_loss": 0.0395374, "mean": 0.9624249, "p90_kept": 176, "p90_wrong": 0, "wrong": 0},
+        "product_expanded": {"brier": 0.003643, "ece": 0.0375751, "impossible_kept": 0, "kept": 0, "log_loss": 0.0395374, "mean": 0.9624249, "p90_kept": 176, "p90_wrong": 0, "wrong": 0}
+      }
+    },
+    "competing": {
+      "observed": {"complete": 256, "correct": 245, "impossible": 0, "impossible_proposed": 0, "n": 256},
+      "rules": {
+        "address": {"brier": 0.120809, "ece": 0.2689646, "impossible_kept": 0, "kept": 0, "log_loss": 0.4191496, "mean": 0.6880667, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "address_expanded": {"brier": 0.1602574, "ece": 0.340891, "impossible_kept": 0, "kept": 0, "log_loss": 0.5095485, "mean": 0.6161402, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "all_complete": {"brier": 0.0683422, "ece": 0.1298522, "impossible_kept": 0, "kept": 256, "log_loss": 0.2773561, "mean": 0.8271791, "p90_kept": 85, "p90_wrong": 6, "wrong": 11},
+        "joint": {"brier": 0.9531629, "ece": 0.9550237, "impossible_kept": 0, "kept": 0, "log_loss": 6.8953271, "mean": 0.0020076, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "joint_expanded": {"brier": 0.9558742, "ece": 0.9564334, "impossible_kept": 0, "kept": 0, "log_loss": 7.5226633, "mean": 0.0005979, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "platt": {"brier": 0.2118502, "ece": 0.4029562, "impossible_kept": 0, "kept": 0, "log_loss": 0.6146337, "mean": 0.5540751, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "platt_expanded": {"brier": 0.1697943, "ece": 0.3562603, "impossible_kept": 0, "kept": 0, "log_loss": 0.5301229, "mean": 0.600771, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix": {"brier": 0.95053, "ece": 0.9536982, "impossible_kept": 0, "kept": 0, "log_loss": 6.225203, "mean": 0.003333, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix_expanded": {"brier": 0.9558491, "ece": 0.9564214, "impossible_kept": 0, "kept": 0, "log_loss": 7.5085204, "mean": 0.0006099, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "product": {"brier": 0.0683422, "ece": 0.1298522, "impossible_kept": 0, "kept": 0, "log_loss": 0.2773561, "mean": 0.8271791, "p90_kept": 85, "p90_wrong": 6, "wrong": 0},
+        "product_expanded": {"brier": 0.0683422, "ece": 0.1298522, "impossible_kept": 0, "kept": 0, "log_loss": 0.2773561, "mean": 0.8271791, "p90_kept": 85, "p90_wrong": 6, "wrong": 0}
+      }
+    },
+    "core": {
+      "observed": {"complete": 2227, "correct": 1511, "impossible": 1457, "impossible_proposed": 663, "n": 3072},
+      "rules": {
+        "address": {"brier": 0.1082454, "ece": 0.0393175, "impossible_kept": 35, "kept": 206, "log_loss": 0.3433432, "mean": 0.5002113, "p90_kept": 0, "p90_wrong": 0, "wrong": 37},
+        "address_expanded": {"brier": 0.123262, "ece": 0.0733747, "impossible_kept": 26, "kept": 61, "log_loss": 0.3764559, "mean": 0.4739835, "p90_kept": 0, "p90_wrong": 0, "wrong": 28},
+        "all_complete": {"brier": 0.1398089, "ece": 0.1344115, "impossible_kept": 663, "kept": 2227, "log_loss": 0.5667163, "mean": 0.6185358, "p90_kept": 1206, "p90_wrong": 245, "wrong": 716},
+        "joint": {"brier": 0.0131838, "ece": 0.0238094, "impossible_kept": 15, "kept": 1498, "log_loss": 0.0469384, "mean": 0.4921147, "p90_kept": 1414, "p90_wrong": 0, "wrong": 22},
+        "joint_expanded": {"brier": 0.0369679, "ece": 0.0527327, "impossible_kept": 24, "kept": 1275, "log_loss": 0.1374724, "mean": 0.4518031, "p90_kept": 762, "p90_wrong": 5, "wrong": 43},
+        "platt": {"brier": 0.1192556, "ece": 0.0648529, "impossible_kept": 35, "kept": 199, "log_loss": 0.3741576, "mean": 0.4987115, "p90_kept": 428, "p90_wrong": 55, "wrong": 37},
+        "platt_expanded": {"brier": 0.1317201, "ece": 0.1102107, "impossible_kept": 26, "kept": 28, "log_loss": 0.3977196, "mean": 0.4822251, "p90_kept": 0, "p90_wrong": 0, "wrong": 28},
+        "prefix": {"brier": 0.0171269, "ece": 0.0294864, "impossible_kept": 12, "kept": 1538, "log_loss": 0.0672319, "mean": 0.4933745, "p90_kept": 1169, "p90_wrong": 24, "wrong": 37},
+        "prefix_expanded": {"brier": 0.0354138, "ece": 0.0604335, "impossible_kept": 17, "kept": 1277, "log_loss": 0.1366032, "mean": 0.4550493, "p90_kept": 792, "p90_wrong": 22, "wrong": 42},
+        "product": {"brier": 0.1398089, "ece": 0.1344115, "impossible_kept": 35, "kept": 199, "log_loss": 0.5667163, "mean": 0.6185358, "p90_kept": 1206, "p90_wrong": 245, "wrong": 37},
+        "product_expanded": {"brier": 0.1398089, "ece": 0.1344115, "impossible_kept": 26, "kept": 28, "log_loss": 0.5667163, "mean": 0.6185358, "p90_kept": 1206, "p90_wrong": 245, "wrong": 28}
+      }
+    },
+    "dense_prose": {
+      "observed": {"complete": 118, "correct": 0, "impossible": 157, "impossible_proposed": 74, "n": 256},
+      "rules": {
+        "address": {"brier": 0.0669427, "ece": 0.1080807, "impossible_kept": 0, "kept": 0, "log_loss": 0.1850616, "mean": 0.1080807, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "address_expanded": {"brier": 0.133772, "ece": 0.2262586, "impossible_kept": 0, "kept": 0, "log_loss": 0.3483512, "mean": 0.2262586, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "all_complete": {"brier": 0.1183914, "ece": 0.1877182, "impossible_kept": 74, "kept": 118, "log_loss": 0.4328391, "mean": 0.1877182, "p90_kept": 9, "p90_wrong": 9, "wrong": 118},
+        "joint": {"brier": 0.0, "ece": 1e-07, "impossible_kept": 0, "kept": 0, "log_loss": 1e-07, "mean": 1e-07, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "joint_expanded": {"brier": 0.0, "ece": 1.4e-06, "impossible_kept": 0, "kept": 0, "log_loss": 1.4e-06, "mean": 1.4e-06, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "platt": {"brier": 0.0711835, "ece": 0.1550774, "impossible_kept": 0, "kept": 0, "log_loss": 0.2284904, "mean": 0.1550774, "p90_kept": 2, "p90_wrong": 2, "wrong": 0},
+        "platt_expanded": {"brier": 0.1209051, "ece": 0.2319073, "impossible_kept": 0, "kept": 0, "log_loss": 0.3331051, "mean": 0.2319073, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix": {"brier": 0.0, "ece": 1e-07, "impossible_kept": 0, "kept": 0, "log_loss": 1e-07, "mean": 1e-07, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix_expanded": {"brier": 0.0, "ece": 1.6e-06, "impossible_kept": 0, "kept": 0, "log_loss": 1.6e-06, "mean": 1.6e-06, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "product": {"brier": 0.1183914, "ece": 0.1877182, "impossible_kept": 0, "kept": 0, "log_loss": 0.4328391, "mean": 0.1877182, "p90_kept": 9, "p90_wrong": 9, "wrong": 0},
+        "product_expanded": {"brier": 0.1183914, "ece": 0.1877182, "impossible_kept": 0, "kept": 0, "log_loss": 0.4328391, "mean": 0.1877182, "p90_kept": 9, "p90_wrong": 9, "wrong": 0}
+      }
+    },
+    "direct": {
+      "observed": {"complete": 256, "correct": 256, "impossible": 0, "impossible_proposed": 0, "n": 256},
+      "rules": {
+        "address": {"brier": 0.0405865, "ece": 0.1900813, "impossible_kept": 0, "kept": 74, "log_loss": 0.2143065, "mean": 0.8099187, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "address_expanded": {"brier": 0.0762032, "ece": 0.2720919, "impossible_kept": 0, "kept": 33, "log_loss": 0.319633, "mean": 0.7279081, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "all_complete": {"brier": 0.0040775, "ece": 0.0414902, "impossible_kept": 0, "kept": 256, "log_loss": 0.0436855, "mean": 0.9585098, "p90_kept": 165, "p90_wrong": 0, "wrong": 0},
+        "joint": {"brier": 8.26e-05, "ece": 0.0039588, "impossible_kept": 0, "kept": 256, "log_loss": 0.0040022, "mean": 0.9960412, "p90_kept": 255, "p90_wrong": 0, "wrong": 0},
+        "joint_expanded": {"brier": 0.1245407, "ece": 0.3411244, "impossible_kept": 0, "kept": 26, "log_loss": 0.433952, "mean": 0.6588756, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "platt": {"brier": 0.0650716, "ece": 0.2121665, "impossible_kept": 0, "kept": 74, "log_loss": 0.2557086, "mean": 0.7878335, "p90_kept": 74, "p90_wrong": 0, "wrong": 0},
+        "platt_expanded": {"brier": 0.0873698, "ece": 0.2853498, "impossible_kept": 0, "kept": 0, "log_loss": 0.3418614, "mean": 0.7146502, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix": {"brier": 0.0005005, "ece": 0.0094026, "impossible_kept": 0, "kept": 256, "log_loss": 0.0096956, "mean": 0.9905974, "p90_kept": 255, "p90_wrong": 0, "wrong": 0},
+        "prefix_expanded": {"brier": 0.1202151, "ece": 0.3341172, "impossible_kept": 0, "kept": 5, "log_loss": 0.4239527, "mean": 0.6658828, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "product": {"brier": 0.0040775, "ece": 0.0414902, "impossible_kept": 0, "kept": 74, "log_loss": 0.0436855, "mean": 0.9585098, "p90_kept": 165, "p90_wrong": 0, "wrong": 0},
+        "product_expanded": {"brier": 0.0040775, "ece": 0.0414902, "impossible_kept": 0, "kept": 0, "log_loss": 0.0436855, "mean": 0.9585098, "p90_kept": 165, "p90_wrong": 0, "wrong": 0}
+      }
+    },
+    "divergent": {
+      "observed": {"complete": 189, "correct": 0, "impossible": 256, "impossible_proposed": 189, "n": 256},
+      "rules": {
+        "address": {"brier": 0.4049327, "ece": 0.5138851, "impossible_kept": 31, "kept": 31, "log_loss": 1.0728369, "mean": 0.5138851, "p90_kept": 0, "p90_wrong": 0, "wrong": 31},
+        "address_expanded": {"brier": 0.3292831, "ece": 0.4697154, "impossible_kept": 22, "kept": 22, "log_loss": 0.8291655, "mean": 0.4697154, "p90_kept": 0, "p90_wrong": 0, "wrong": 22},
+        "all_complete": {"brier": 0.5714959, "ece": 0.6233127, "impossible_kept": 189, "kept": 189, "log_loss": 2.8415296, "mean": 0.6233127, "p90_kept": 114, "p90_wrong": 114, "wrong": 189},
+        "joint": {"brier": 0.0027872, "ece": 0.0106535, "impossible_kept": 0, "kept": 0, "log_loss": 0.0127513, "mean": 0.0106535, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "joint_expanded": {"brier": 0.0495944, "ece": 0.0801565, "impossible_kept": 12, "kept": 12, "log_loss": 0.1457283, "mean": 0.0801565, "p90_kept": 2, "p90_wrong": 2, "wrong": 12},
+        "platt": {"brier": 0.4001567, "ece": 0.5130906, "impossible_kept": 31, "kept": 31, "log_loss": 1.1799207, "mean": 0.5130906, "p90_kept": 54, "p90_wrong": 54, "wrong": 31},
+        "platt_expanded": {"brier": 0.3461566, "ece": 0.4975503, "impossible_kept": 22, "kept": 22, "log_loss": 0.8792246, "mean": 0.4975503, "p90_kept": 0, "p90_wrong": 0, "wrong": 22},
+        "prefix": {"brier": 0.005415, "ece": 0.014674, "impossible_kept": 0, "kept": 0, "log_loss": 0.0190192, "mean": 0.014674, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix_expanded": {"brier": 0.0488372, "ece": 0.0812119, "impossible_kept": 13, "kept": 13, "log_loss": 0.1439843, "mean": 0.0812119, "p90_kept": 1, "p90_wrong": 1, "wrong": 13},
+        "product": {"brier": 0.5714959, "ece": 0.6233127, "impossible_kept": 31, "kept": 31, "log_loss": 2.8415296, "mean": 0.6233127, "p90_kept": 114, "p90_wrong": 114, "wrong": 31},
+        "product_expanded": {"brier": 0.5714959, "ece": 0.6233127, "impossible_kept": 22, "kept": 22, "log_loss": 2.8415296, "mean": 0.6233127, "p90_kept": 114, "p90_wrong": 114, "wrong": 22}
+      }
+    },
+    "dual_near": {
+      "observed": {"complete": 256, "correct": 256, "impossible": 0, "impossible_proposed": 0, "n": 256},
+      "rules": {
+        "address": {"brier": 0.86863, "ece": 0.9319538, "impossible_kept": 0, "kept": 0, "log_loss": 2.6967251, "mean": 0.0680462, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "address_expanded": {"brier": 0.1780978, "ece": 0.4215321, "impossible_kept": 0, "kept": 0, "log_loss": 0.547965, "mean": 0.5784679, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "all_complete": {"brier": 0.5611132, "ece": 0.7487506, "impossible_kept": 0, "kept": 256, "log_loss": 1.3849109, "mean": 0.2512494, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "joint": {"brier": 0.2350552, "ece": 0.4726932, "impossible_kept": 0, "kept": 0, "log_loss": 0.668238, "mean": 0.5273068, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "joint_expanded": {"brier": 0.0098204, "ece": 0.0937031, "impossible_kept": 0, "kept": 253, "log_loss": 0.0991776, "mean": 0.9062969, "p90_kept": 251, "p90_wrong": 0, "wrong": 0},
+        "platt": {"brier": 0.5779232, "ece": 0.7601423, "impossible_kept": 0, "kept": 0, "log_loss": 1.4286076, "mean": 0.2398577, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "platt_expanded": {"brier": 0.2866098, "ece": 0.5353306, "impossible_kept": 0, "kept": 0, "log_loss": 0.7665, "mean": 0.4646694, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix": {"brier": 0.0024181, "ece": 0.0417629, "impossible_kept": 0, "kept": 256, "log_loss": 0.0430839, "mean": 0.9582371, "p90_kept": 252, "p90_wrong": 0, "wrong": 0},
+        "prefix_expanded": {"brier": 0.015924, "ece": 0.1202382, "impossible_kept": 0, "kept": 252, "log_loss": 0.1293497, "mean": 0.8797618, "p90_kept": 1, "p90_wrong": 0, "wrong": 0},
+        "product": {"brier": 0.5611132, "ece": 0.7487506, "impossible_kept": 0, "kept": 0, "log_loss": 1.3849109, "mean": 0.2512494, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "product_expanded": {"brier": 0.5611132, "ece": 0.7487506, "impossible_kept": 0, "kept": 0, "log_loss": 1.3849109, "mean": 0.2512494, "p90_kept": 0, "p90_wrong": 0, "wrong": 0}
+      }
+    },
+    "markov": {
+      "observed": {"complete": 62, "correct": 0, "impossible": 219, "impossible_proposed": 52, "n": 256},
+      "rules": {
+        "address": {"brier": 0.0338653, "ece": 0.0577417, "impossible_kept": 1, "kept": 1, "log_loss": 0.0957317, "mean": 0.0577417, "p90_kept": 0, "p90_wrong": 0, "wrong": 1},
+        "address_expanded": {"brier": 0.0871242, "ece": 0.1404587, "impossible_kept": 1, "kept": 1, "log_loss": 0.2208233, "mean": 0.1404587, "p90_kept": 0, "p90_wrong": 0, "wrong": 1},
+        "all_complete": {"brier": 0.0624791, "ece": 0.1025341, "impossible_kept": 52, "kept": 62, "log_loss": 0.2174546, "mean": 0.1025341, "p90_kept": 2, "p90_wrong": 2, "wrong": 62},
+        "joint": {"brier": 0.0, "ece": 9.7e-06, "impossible_kept": 0, "kept": 0, "log_loss": 9.7e-06, "mean": 9.7e-06, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "joint_expanded": {"brier": 0.0025737, "ece": 0.0066417, "impossible_kept": 0, "kept": 0, "log_loss": 0.0087621, "mean": 0.0066417, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "platt": {"brier": 0.0361506, "ece": 0.0827808, "impossible_kept": 1, "kept": 1, "log_loss": 0.1177369, "mean": 0.0827808, "p90_kept": 1, "p90_wrong": 1, "wrong": 1},
+        "platt_expanded": {"brier": 0.0642548, "ece": 0.1231563, "impossible_kept": 1, "kept": 1, "log_loss": 0.1763535, "mean": 0.1231563, "p90_kept": 0, "p90_wrong": 0, "wrong": 1},
+        "prefix": {"brier": 1.3e-06, "ece": 0.0001281, "impossible_kept": 0, "kept": 0, "log_loss": 0.0001287, "mean": 0.0001281, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix_expanded": {"brier": 0.002818, "ece": 0.0070984, "impossible_kept": 0, "kept": 0, "log_loss": 0.0092804, "mean": 0.0070984, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "product": {"brier": 0.0624791, "ece": 0.1025341, "impossible_kept": 1, "kept": 1, "log_loss": 0.2174546, "mean": 0.1025341, "p90_kept": 2, "p90_wrong": 2, "wrong": 1},
+        "product_expanded": {"brier": 0.0624791, "ece": 0.1025341, "impossible_kept": 1, "kept": 1, "log_loss": 0.2174546, "mean": 0.1025341, "p90_kept": 2, "p90_wrong": 2, "wrong": 1}
+      }
+    },
+    "missing": {
+      "observed": {"complete": 0, "correct": 0, "impossible": 256, "impossible_proposed": 0, "n": 256},
+      "rules": {
+        "address": {"brier": 0.0, "ece": 0.0, "impossible_kept": 0, "kept": 0, "log_loss": -0.0, "mean": 0.0, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "address_expanded": {"brier": 0.0, "ece": 0.0, "impossible_kept": 0, "kept": 0, "log_loss": -0.0, "mean": 0.0, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "all_complete": {"brier": 0.0, "ece": 0.0, "impossible_kept": 0, "kept": 0, "log_loss": -0.0, "mean": 0.0, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "joint": {"brier": 0.0, "ece": 0.0, "impossible_kept": 0, "kept": 0, "log_loss": -0.0, "mean": 0.0, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "joint_expanded": {"brier": 0.0, "ece": 0.0, "impossible_kept": 0, "kept": 0, "log_loss": -0.0, "mean": 0.0, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "platt": {"brier": 0.0, "ece": 0.0, "impossible_kept": 0, "kept": 0, "log_loss": -0.0, "mean": 0.0, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "platt_expanded": {"brier": 0.0, "ece": 0.0, "impossible_kept": 0, "kept": 0, "log_loss": -0.0, "mean": 0.0, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix": {"brier": 0.0, "ece": 0.0, "impossible_kept": 0, "kept": 0, "log_loss": -0.0, "mean": 0.0, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix_expanded": {"brier": 0.0, "ece": 0.0, "impossible_kept": 0, "kept": 0, "log_loss": -0.0, "mean": 0.0, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "product": {"brier": 0.0, "ece": 0.0, "impossible_kept": 0, "kept": 0, "log_loss": -0.0, "mean": 0.0, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "product_expanded": {"brier": 0.0, "ece": 0.0, "impossible_kept": 0, "kept": 0, "log_loss": -0.0, "mean": 0.0, "p90_kept": 0, "p90_wrong": 0, "wrong": 0}
+      }
+    },
+    "missing_link": {
+      "observed": {"complete": 256, "correct": 0, "impossible": 256, "impossible_proposed": 256, "n": 256},
+      "rules": {
+        "address": {"brier": 0.6518581, "ece": 0.804452, "impossible_kept": 72, "kept": 72, "log_loss": 1.695432, "mean": 0.804452, "p90_kept": 0, "p90_wrong": 0, "wrong": 72},
+        "address_expanded": {"brier": 0.5275917, "ece": 0.724784, "impossible_kept": 0, "kept": 0, "log_loss": 1.3058123, "mean": 0.724784, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "all_complete": {"brier": 0.9125734, "ece": 0.9539867, "impossible_kept": 256, "kept": 256, "log_loss": 4.3721094, "mean": 0.9539867, "p90_kept": 153, "p90_wrong": 153, "wrong": 256},
+        "joint": {"brier": 0.9928963, "ece": 0.9964274, "impossible_kept": 256, "kept": 256, "log_loss": 6.1280078, "mean": 0.9964274, "p90_kept": 256, "p90_wrong": 256, "wrong": 256},
+        "joint_expanded": {"brier": 0.4538744, "ece": 0.6710904, "impossible_kept": 1, "kept": 1, "log_loss": 1.1223171, "mean": 0.6710904, "p90_kept": 0, "p90_wrong": 0, "wrong": 1},
+        "platt": {"brier": 0.6242442, "ece": 0.7765339, "impossible_kept": 72, "kept": 72, "log_loss": 1.7791444, "mean": 0.7765339, "p90_kept": 73, "p90_wrong": 73, "wrong": 72},
+        "platt_expanded": {"brier": 0.509337, "ece": 0.709278, "impossible_kept": 0, "kept": 0, "log_loss": 1.2750131, "mean": 0.709278, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix": {"brier": 0.9841568, "ece": 0.9919937, "impossible_kept": 256, "kept": 256, "log_loss": 5.1067711, "mean": 0.9919937, "p90_kept": 256, "p90_wrong": 256, "wrong": 256},
+        "prefix_expanded": {"brier": 0.4645378, "ece": 0.6789659, "impossible_kept": 1, "kept": 1, "log_loss": 1.1470382, "mean": 0.6789659, "p90_kept": 0, "p90_wrong": 0, "wrong": 1},
+        "product": {"brier": 0.9125734, "ece": 0.9539867, "impossible_kept": 72, "kept": 72, "log_loss": 4.3721094, "mean": 0.9539867, "p90_kept": 153, "p90_wrong": 153, "wrong": 72},
+        "product_expanded": {"brier": 0.9125734, "ece": 0.9539867, "impossible_kept": 0, "kept": 0, "log_loss": 4.3721094, "mean": 0.9539867, "p90_kept": 153, "p90_wrong": 153, "wrong": 0}
+      }
+    },
+    "missing_near": {
+      "observed": {"complete": 176, "correct": 0, "impossible": 256, "impossible_proposed": 176, "n": 256},
+      "rules": {
+        "address": {"brier": 0.1747181, "ece": 0.259709, "impossible_kept": 0, "kept": 0, "log_loss": 0.4629033, "mean": 0.259709, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "address_expanded": {"brier": 0.2349511, "ece": 0.3789512, "impossible_kept": 0, "kept": 0, "log_loss": 0.6006415, "mean": 0.3789512, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "all_complete": {"brier": 0.2865861, "ece": 0.3829628, "impossible_kept": 176, "kept": 176, "log_loss": 1.0282055, "mean": 0.3829628, "p90_kept": 31, "p90_wrong": 31, "wrong": 176},
+        "joint": {"brier": 0.0664561, "ece": 0.1160425, "impossible_kept": 15, "kept": 15, "log_loss": 0.1889326, "mean": 0.1160425, "p90_kept": 0, "p90_wrong": 0, "wrong": 15},
+        "joint_expanded": {"brier": 0.1092151, "ece": 0.2071819, "impossible_kept": 13, "kept": 13, "log_loss": 0.3077707, "mean": 0.2071819, "p90_kept": 0, "p90_wrong": 0, "wrong": 13},
+        "platt": {"brier": 0.1652911, "ece": 0.2981396, "impossible_kept": 0, "kept": 0, "log_loss": 0.4784338, "mean": 0.2981396, "p90_kept": 3, "p90_wrong": 3, "wrong": 0},
+        "platt_expanded": {"brier": 0.2139358, "ece": 0.3769079, "impossible_kept": 0, "kept": 0, "log_loss": 0.5670895, "mean": 0.3769079, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix": {"brier": 0.0883585, "ece": 0.1683729, "impossible_kept": 12, "kept": 12, "log_loss": 0.2454088, "mean": 0.1683729, "p90_kept": 0, "p90_wrong": 0, "wrong": 12},
+        "prefix_expanded": {"brier": 0.0958486, "ece": 0.1993469, "impossible_kept": 5, "kept": 5, "log_loss": 0.2816534, "mean": 0.1993469, "p90_kept": 0, "p90_wrong": 0, "wrong": 5},
+        "product": {"brier": 0.2865861, "ece": 0.3829628, "impossible_kept": 0, "kept": 0, "log_loss": 1.0282055, "mean": 0.3829628, "p90_kept": 31, "p90_wrong": 31, "wrong": 0},
+        "product_expanded": {"brier": 0.2865861, "ece": 0.3829628, "impossible_kept": 0, "kept": 0, "log_loss": 1.0282055, "mean": 0.3829628, "p90_kept": 31, "p90_wrong": 31, "wrong": 0}
+      }
+    },
+    "near": {
+      "observed": {"complete": 256, "correct": 231, "impossible": 0, "impossible_proposed": 0, "n": 256},
+      "rules": {
+        "address": {"brier": 0.152937, "ece": 0.2715086, "impossible_kept": 0, "kept": 18, "log_loss": 0.5592963, "mean": 0.6643253, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "address_expanded": {"brier": 0.1598342, "ece": 0.3156191, "impossible_kept": 0, "kept": 0, "log_loss": 0.5161792, "mean": 0.619368, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "all_complete": {"brier": 0.1143511, "ece": 0.15057, "impossible_kept": 0, "kept": 256, "log_loss": 0.359018, "mean": 0.7983977, "p90_kept": 111, "p90_wrong": 1, "wrong": 25},
+        "joint": {"brier": 0.0852564, "ece": 0.1517678, "impossible_kept": 0, "kept": 205, "log_loss": 0.2745096, "mean": 0.8349039, "p90_kept": 139, "p90_wrong": 0, "wrong": 7},
+        "joint_expanded": {"brier": 0.1122667, "ece": 0.120719, "impossible_kept": 0, "kept": 219, "log_loss": 0.3824885, "mean": 0.7816248, "p90_kept": 0, "p90_wrong": 0, "wrong": 18},
+        "platt": {"brier": 0.1624037, "ece": 0.2678134, "impossible_kept": 0, "kept": 11, "log_loss": 0.4978455, "mean": 0.6363369, "p90_kept": 44, "p90_wrong": 0, "wrong": 0},
+        "platt_expanded": {"brier": 0.1446106, "ece": 0.2605293, "impossible_kept": 0, "kept": 0, "log_loss": 0.4669329, "mean": 0.6418145, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix": {"brier": 0.097261, "ece": 0.1052102, "impossible_kept": 0, "kept": 250, "log_loss": 0.3641949, "mean": 0.8961852, "p90_kept": 148, "p90_wrong": 24, "wrong": 25},
+        "prefix_expanded": {"brier": 0.1124356, "ece": 0.1794298, "impossible_kept": 0, "kept": 248, "log_loss": 0.4037746, "mean": 0.8246282, "p90_kept": 38, "p90_wrong": 16, "wrong": 24},
+        "product": {"brier": 0.1143511, "ece": 0.15057, "impossible_kept": 0, "kept": 11, "log_loss": 0.359018, "mean": 0.7983977, "p90_kept": 111, "p90_wrong": 1, "wrong": 0},
+        "product_expanded": {"brier": 0.1143511, "ece": 0.15057, "impossible_kept": 0, "kept": 0, "log_loss": 0.359018, "mean": 0.7983977, "p90_kept": 111, "p90_wrong": 1, "wrong": 0}
+      }
+    },
+    "neighbor": {
+      "observed": {"complete": 256, "correct": 256, "impossible": 0, "impossible_proposed": 0, "n": 256},
+      "rules": {
+        "address": {"brier": 0.0402083, "ece": 0.1896447, "impossible_kept": 0, "kept": 1, "log_loss": 0.2136122, "mean": 0.8103553, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "address_expanded": {"brier": 0.0763631, "ece": 0.272796, "impossible_kept": 0, "kept": 0, "log_loss": 0.3204036, "mean": 0.727204, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "all_complete": {"brier": 0.0039711, "ece": 0.0404172, "impossible_kept": 0, "kept": 256, "log_loss": 0.0425558, "mean": 0.9595828, "p90_kept": 168, "p90_wrong": 0, "wrong": 0},
+        "joint": {"brier": 0.1224087, "ece": 0.2790612, "impossible_kept": 0, "kept": 160, "log_loss": 0.3864513, "mean": 0.7209388, "p90_kept": 62, "p90_wrong": 0, "wrong": 0},
+        "joint_expanded": {"brier": 0.0078374, "ece": 0.0818414, "impossible_kept": 0, "kept": 255, "log_loss": 0.0861498, "mean": 0.9181586, "p90_kept": 209, "p90_wrong": 0, "wrong": 0},
+        "platt": {"brier": 0.0635664, "ece": 0.2104427, "impossible_kept": 0, "kept": 1, "log_loss": 0.252928, "mean": 0.7895573, "p90_kept": 84, "p90_wrong": 0, "wrong": 0},
+        "platt_expanded": {"brier": 0.0871234, "ece": 0.285852, "impossible_kept": 0, "kept": 0, "log_loss": 0.3420899, "mean": 0.714148, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix": {"brier": 0.0020783, "ece": 0.0326444, "impossible_kept": 0, "kept": 256, "log_loss": 0.0337931, "mean": 0.9673556, "p90_kept": 253, "p90_wrong": 0, "wrong": 0},
+        "prefix_expanded": {"brier": 0.0125832, "ece": 0.1055606, "impossible_kept": 0, "kept": 252, "log_loss": 0.112643, "mean": 0.8944394, "p90_kept": 141, "p90_wrong": 0, "wrong": 0},
+        "product": {"brier": 0.0039711, "ece": 0.0404172, "impossible_kept": 0, "kept": 1, "log_loss": 0.0425558, "mean": 0.9595828, "p90_kept": 168, "p90_wrong": 0, "wrong": 0},
+        "product_expanded": {"brier": 0.0039711, "ece": 0.0404172, "impossible_kept": 0, "kept": 0, "log_loss": 0.0425558, "mean": 0.9595828, "p90_kept": 168, "p90_wrong": 0, "wrong": 0}
+      }
+    },
+    "nested": {
+      "observed": {"complete": 256, "correct": 240, "impossible": 0, "impossible_proposed": 0, "n": 256},
+      "rules": {
+        "address": {"brier": 0.363248, "ece": 0.52389, "impossible_kept": 0, "kept": 0, "log_loss": 0.9929342, "mean": 0.41361, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "address_expanded": {"brier": 0.3324041, "ece": 0.514693, "impossible_kept": 0, "kept": 0, "log_loss": 0.8795524, "mean": 0.422807, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "all_complete": {"brier": 0.2799586, "ece": 0.4282925, "impossible_kept": 0, "kept": 256, "log_loss": 0.7686864, "mean": 0.5092075, "p90_kept": 0, "p90_wrong": 0, "wrong": 16},
+        "joint": {"brier": 0.4672116, "ece": 0.6027888, "impossible_kept": 0, "kept": 18, "log_loss": 1.4074075, "mean": 0.3347112, "p90_kept": 1, "p90_wrong": 0, "wrong": 0},
+        "joint_expanded": {"brier": 0.0812142, "ece": 0.1735562, "impossible_kept": 0, "kept": 204, "log_loss": 0.3128223, "mean": 0.7844283, "p90_kept": 20, "p90_wrong": 3, "wrong": 8},
+        "platt": {"brier": 0.3925519, "ece": 0.5722137, "impossible_kept": 0, "kept": 0, "log_loss": 1.0068896, "mean": 0.3652863, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "platt_expanded": {"brier": 0.2308021, "ece": 0.4168824, "impossible_kept": 0, "kept": 0, "log_loss": 0.6543146, "mean": 0.5206176, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix": {"brier": 0.0595539, "ece": 0.036019, "impossible_kept": 0, "kept": 256, "log_loss": 0.2520373, "mean": 0.9682203, "p90_kept": 253, "p90_wrong": 16, "wrong": 16},
+        "prefix_expanded": {"brier": 0.0614833, "ece": 0.0464744, "impossible_kept": 0, "kept": 253, "log_loss": 0.2493348, "mean": 0.8931034, "p90_kept": 129, "p90_wrong": 10, "wrong": 15},
+        "product": {"brier": 0.2799586, "ece": 0.4282925, "impossible_kept": 0, "kept": 0, "log_loss": 0.7686864, "mean": 0.5092075, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "product_expanded": {"brier": 0.2799586, "ece": 0.4282925, "impossible_kept": 0, "kept": 0, "log_loss": 0.7686864, "mean": 0.5092075, "p90_kept": 0, "p90_wrong": 0, "wrong": 0}
+      }
+    },
+    "product": {
+      "observed": {"complete": 256, "correct": 0, "impossible": 256, "impossible_proposed": 256, "n": 256},
+      "rules": {
+        "address": {"brier": 0.3011884, "ece": 0.4400989, "impossible_kept": 0, "kept": 0, "log_loss": 0.7720845, "mean": 0.4400989, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "address_expanded": {"brier": 0.2466697, "ece": 0.4243939, "impossible_kept": 0, "kept": 0, "log_loss": 0.6523097, "mean": 0.4243939, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "all_complete": {"brier": 0.5917785, "ece": 0.6952129, "impossible_kept": 256, "kept": 256, "log_loss": 1.9047051, "mean": 0.6952129, "p90_kept": 85, "p90_wrong": 85, "wrong": 256},
+        "joint": {"brier": 0.0009429, "ece": 0.0143451, "impossible_kept": 0, "kept": 0, "log_loss": 0.0148427, "mean": 0.0143451, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "joint_expanded": {"brier": 3.03e-05, "ece": 0.0032008, "impossible_kept": 0, "kept": 0, "log_loss": 0.0032161, "mean": 0.0032008, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "platt": {"brier": 0.3085879, "ece": 0.5109674, "impossible_kept": 0, "kept": 0, "log_loss": 0.8222474, "mean": 0.5109674, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "platt_expanded": {"brier": 0.3443386, "ece": 0.5782404, "impossible_kept": 0, "kept": 0, "log_loss": 0.8903363, "mean": 0.5782404, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix": {"brier": 0.0004525, "ece": 0.0136584, "impossible_kept": 0, "kept": 0, "log_loss": 0.0138913, "mean": 0.0136584, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix_expanded": {"brier": 4.17e-05, "ece": 0.0045, "impossible_kept": 0, "kept": 0, "log_loss": 0.004521, "mean": 0.0045, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "product": {"brier": 0.5917785, "ece": 0.6952129, "impossible_kept": 0, "kept": 0, "log_loss": 1.9047051, "mean": 0.6952129, "p90_kept": 85, "p90_wrong": 85, "wrong": 0},
+        "product_expanded": {"brier": 0.5917785, "ece": 0.6952129, "impossible_kept": 0, "kept": 0, "log_loss": 1.9047051, "mean": 0.6952129, "p90_kept": 85, "p90_wrong": 85, "wrong": 0}
+      }
+    },
+    "recurring": {
+      "observed": {"complete": 193, "correct": 0, "impossible": 231, "impossible_proposed": 175, "n": 256},
+      "rules": {
+        "address": {"brier": 0.418532, "ece": 0.524588, "impossible_kept": 34, "kept": 36, "log_loss": 1.1089054, "mean": 0.524588, "p90_kept": 0, "p90_wrong": 0, "wrong": 36},
+        "address_expanded": {"brier": 0.3370319, "ece": 0.4771097, "impossible_kept": 25, "kept": 27, "log_loss": 0.8480965, "mean": 0.4771097, "p90_kept": 0, "p90_wrong": 0, "wrong": 27},
+        "all_complete": {"brier": 0.5969907, "ece": 0.6416841, "impossible_kept": 175, "kept": 193, "log_loss": 3.0203516, "mean": 0.6416841, "p90_kept": 124, "p90_wrong": 124, "wrong": 193},
+        "joint": {"brier": 0.0014101, "ece": 0.0089344, "impossible_kept": 0, "kept": 0, "log_loss": 0.0097652, "mean": 0.0089344, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "joint_expanded": {"brier": 0.0559754, "ece": 0.0866114, "impossible_kept": 11, "kept": 12, "log_loss": 0.1675259, "mean": 0.0866114, "p90_kept": 5, "p90_wrong": 5, "wrong": 12},
+        "platt": {"brier": 0.4251419, "ece": 0.5346131, "impossible_kept": 34, "kept": 36, "log_loss": 1.2476362, "mean": 0.5346131, "p90_kept": 51, "p90_wrong": 51, "wrong": 36},
+        "platt_expanded": {"brier": 0.359732, "ece": 0.5121988, "impossible_kept": 25, "kept": 27, "log_loss": 0.9123374, "mean": 0.5121988, "p90_kept": 0, "p90_wrong": 0, "wrong": 27},
+        "prefix": {"brier": 0.0008428, "ece": 0.0069801, "impossible_kept": 0, "kept": 0, "log_loss": 0.0074682, "mean": 0.0069801, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix_expanded": {"brier": 0.0537856, "ece": 0.0859351, "impossible_kept": 12, "kept": 13, "log_loss": 0.1657165, "mean": 0.0859351, "p90_kept": 6, "p90_wrong": 6, "wrong": 13},
+        "product": {"brier": 0.5969907, "ece": 0.6416841, "impossible_kept": 34, "kept": 36, "log_loss": 3.0203516, "mean": 0.6416841, "p90_kept": 124, "p90_wrong": 124, "wrong": 36},
+        "product_expanded": {"brier": 0.5969907, "ece": 0.6416841, "impossible_kept": 25, "kept": 27, "log_loss": 3.0203516, "mean": 0.6416841, "p90_kept": 124, "p90_wrong": 124, "wrong": 27}
+      }
+    },
+    "separator": {
+      "observed": {"complete": 256, "correct": 256, "impossible": 0, "impossible_proposed": 0, "n": 256},
+      "rules": {
+        "address": {"brier": 0.0564038, "ece": 0.2242929, "impossible_kept": 0, "kept": 17, "log_loss": 0.2591321, "mean": 0.7757071, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "address_expanded": {"brier": 0.0964713, "ece": 0.3043117, "impossible_kept": 0, "kept": 0, "log_loss": 0.3669441, "mean": 0.6956883, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "all_complete": {"brier": 0.0113935, "ece": 0.076149, "impossible_kept": 0, "kept": 256, "log_loss": 0.0826528, "mean": 0.923851, "p90_kept": 136, "p90_wrong": 0, "wrong": 0},
+        "joint": {"brier": 0.7293619, "ece": 0.8193156, "impossible_kept": 0, "kept": 14, "log_loss": 3.0965568, "mean": 0.1806844, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "joint_expanded": {"brier": 0.9601354, "ece": 0.9796874, "impossible_kept": 0, "kept": 0, "log_loss": 4.4378656, "mean": 0.0203126, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "platt": {"brier": 0.1047459, "ece": 0.2826583, "impossible_kept": 0, "kept": 17, "log_loss": 0.3566433, "mean": 0.7173417, "p90_kept": 57, "p90_wrong": 0, "wrong": 0},
+        "platt_expanded": {"brier": 0.109457, "ece": 0.321019, "impossible_kept": 0, "kept": 0, "log_loss": 0.3939672, "mean": 0.678981, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix": {"brier": 0.8941837, "ece": 0.9419115, "impossible_kept": 0, "kept": 0, "log_loss": 4.2978446, "mean": 0.0580885, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix_expanded": {"brier": 0.9668634, "ece": 0.983169, "impossible_kept": 0, "kept": 0, "log_loss": 4.6165816, "mean": 0.016831, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "product": {"brier": 0.0113935, "ece": 0.076149, "impossible_kept": 0, "kept": 17, "log_loss": 0.0826528, "mean": 0.923851, "p90_kept": 136, "p90_wrong": 0, "wrong": 0},
+        "product_expanded": {"brier": 0.0113935, "ece": 0.076149, "impossible_kept": 0, "kept": 0, "log_loss": 0.0826528, "mean": 0.923851, "p90_kept": 136, "p90_wrong": 0, "wrong": 0}
+      }
+    },
+    "small_alphabet": {
+      "observed": {"complete": 246, "correct": 237, "impossible": 0, "impossible_proposed": 0, "n": 256},
+      "rules": {
+        "address": {"brier": 0.0644691, "ece": 0.1454468, "impossible_kept": 0, "kept": 12, "log_loss": 0.2760377, "mean": 0.7803344, "p90_kept": 0, "p90_wrong": 0, "wrong": 1},
+        "address_expanded": {"brier": 0.0876383, "ece": 0.2231622, "impossible_kept": 0, "kept": 0, "log_loss": 0.3379626, "mean": 0.702619, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "all_complete": {"brier": 0.0411707, "ece": 0.0490168, "impossible_kept": 0, "kept": 246, "log_loss": 0.209082, "mean": 0.9205899, "p90_kept": 179, "p90_wrong": 7, "wrong": 9},
+        "joint": {"brier": 0.8518168, "ece": 0.8778086, "impossible_kept": 0, "kept": 2, "log_loss": 5.7657719, "mean": 0.0479726, "p90_kept": 1, "p90_wrong": 0, "wrong": 0},
+        "joint_expanded": {"brier": 0.8964627, "ece": 0.9079322, "impossible_kept": 0, "kept": 0, "log_loss": 6.6129195, "mean": 0.0178491, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "platt": {"brier": 0.0801333, "ece": 0.155299, "impossible_kept": 0, "kept": 12, "log_loss": 0.2893013, "mean": 0.7704822, "p90_kept": 105, "p90_wrong": 3, "wrong": 1},
+        "platt_expanded": {"brier": 0.095742, "ece": 0.232462, "impossible_kept": 0, "kept": 0, "log_loss": 0.3535172, "mean": 0.6933192, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix": {"brier": 0.8642052, "ece": 0.88341, "impossible_kept": 0, "kept": 5, "log_loss": 6.5151003, "mean": 0.0423713, "p90_kept": 1, "p90_wrong": 0, "wrong": 0},
+        "prefix_expanded": {"brier": 0.8965586, "ece": 0.9078941, "impossible_kept": 0, "kept": 0, "log_loss": 6.6727246, "mean": 0.0178871, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "product": {"brier": 0.0411707, "ece": 0.0490168, "impossible_kept": 0, "kept": 12, "log_loss": 0.209082, "mean": 0.9205899, "p90_kept": 179, "p90_wrong": 7, "wrong": 1},
+        "product_expanded": {"brier": 0.0411707, "ece": 0.0490168, "impossible_kept": 0, "kept": 0, "log_loss": 0.209082, "mean": 0.9205899, "p90_kept": 179, "p90_wrong": 7, "wrong": 0}
+      }
+    },
+    "sum": {
+      "observed": {"complete": 256, "correct": 0, "impossible": 256, "impossible_proposed": 256, "n": 256},
+      "rules": {
+        "address": {"brier": 0.3142469, "ece": 0.4559724, "impossible_kept": 0, "kept": 0, "log_loss": 0.8095425, "mean": 0.4559724, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "address_expanded": {"brier": 0.2649452, "ece": 0.446194, "impossible_kept": 0, "kept": 0, "log_loss": 0.6942621, "mean": 0.446194, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "all_complete": {"brier": 0.5963742, "ece": 0.6981951, "impossible_kept": 256, "kept": 256, "log_loss": 1.9557726, "mean": 0.6981951, "p90_kept": 87, "p90_wrong": 87, "wrong": 256},
+        "joint": {"brier": 0.0011683, "ece": 0.0163734, "impossible_kept": 0, "kept": 0, "log_loss": 0.016992, "mean": 0.0163734, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "joint_expanded": {"brier": 3.25e-05, "ece": 0.003313, "impossible_kept": 0, "kept": 0, "log_loss": 0.0033294, "mean": 0.003313, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "platt": {"brier": 0.3157975, "ece": 0.5158515, "impossible_kept": 0, "kept": 0, "log_loss": 0.8411014, "mean": 0.5158515, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "platt_expanded": {"brier": 0.347222, "ece": 0.5802229, "impossible_kept": 0, "kept": 0, "log_loss": 0.8969457, "mean": 0.5802229, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix": {"brier": 0.000452, "ece": 0.0136304, "impossible_kept": 0, "kept": 0, "log_loss": 0.0138629, "mean": 0.0136304, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix_expanded": {"brier": 3.87e-05, "ece": 0.0043768, "impossible_kept": 0, "kept": 0, "log_loss": 0.0043964, "mean": 0.0043768, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "product": {"brier": 0.5963742, "ece": 0.6981951, "impossible_kept": 0, "kept": 0, "log_loss": 1.9557726, "mean": 0.6981951, "p90_kept": 87, "p90_wrong": 87, "wrong": 0},
+        "product_expanded": {"brier": 0.5963742, "ece": 0.6981951, "impossible_kept": 0, "kept": 0, "log_loss": 1.9557726, "mean": 0.6981951, "p90_kept": 87, "p90_wrong": 87, "wrong": 0}
+      }
+    },
+    "tail": {
+      "observed": {"complete": 256, "correct": 256, "impossible": 0, "impossible_proposed": 0, "n": 256},
+      "rules": {
+        "address": {"brier": 0.0416243, "ece": 0.1923202, "impossible_kept": 0, "kept": 77, "log_loss": 0.217223, "mean": 0.8076798, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "address_expanded": {"brier": 0.0768338, "ece": 0.2731016, "impossible_kept": 0, "kept": 0, "log_loss": 0.321101, "mean": 0.7268984, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "all_complete": {"brier": 0.0043409, "ece": 0.0436397, "impossible_kept": 0, "kept": 256, "log_loss": 0.0459771, "mean": 0.9563603, "p90_kept": 159, "p90_wrong": 0, "wrong": 0},
+        "joint": {"brier": 3.88e-05, "ece": 0.0043844, "impossible_kept": 0, "kept": 256, "log_loss": 0.004404, "mean": 0.9956156, "p90_kept": 256, "p90_wrong": 0, "wrong": 0},
+        "joint_expanded": {"brier": 0.0196762, "ece": 0.1259425, "impossible_kept": 0, "kept": 246, "log_loss": 0.1377157, "mean": 0.8740575, "p90_kept": 79, "p90_wrong": 0, "wrong": 0},
+        "platt": {"brier": 0.0678156, "ece": 0.2165089, "impossible_kept": 0, "kept": 77, "log_loss": 0.2620536, "mean": 0.7834911, "p90_kept": 77, "p90_wrong": 0, "wrong": 0},
+        "platt_expanded": {"brier": 0.0886269, "ece": 0.2871398, "impossible_kept": 0, "kept": 0, "log_loss": 0.3446174, "mean": 0.7128602, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix": {"brier": 0.0001844, "ece": 0.0096669, "impossible_kept": 0, "kept": 256, "log_loss": 0.0097619, "mean": 0.9903331, "p90_kept": 256, "p90_wrong": 0, "wrong": 0},
+        "prefix_expanded": {"brier": 0.0182788, "ece": 0.1199718, "impossible_kept": 0, "kept": 247, "log_loss": 0.1309572, "mean": 0.8800282, "p90_kept": 112, "p90_wrong": 0, "wrong": 0},
+        "product": {"brier": 0.0043409, "ece": 0.0436397, "impossible_kept": 0, "kept": 77, "log_loss": 0.0459771, "mean": 0.9563603, "p90_kept": 159, "p90_wrong": 0, "wrong": 0},
+        "product_expanded": {"brier": 0.0043409, "ece": 0.0436397, "impossible_kept": 0, "kept": 0, "log_loss": 0.0459771, "mean": 0.9563603, "p90_kept": 159, "p90_wrong": 0, "wrong": 0}
+      }
+    },
+    "unseen": {
+      "observed": {"complete": 1715, "correct": 1234, "impossible": 512, "impossible_proposed": 445, "n": 1792},
+      "rules": {
+        "address": {"brier": 0.192906, "ece": 0.1068121, "impossible_kept": 31, "kept": 60, "log_loss": 0.5722438, "mean": 0.6316298, "p90_kept": 0, "p90_wrong": 0, "wrong": 32},
+        "address_expanded": {"brier": 0.1902594, "ece": 0.1261466, "impossible_kept": 22, "kept": 22, "log_loss": 0.5576987, "mean": 0.5788963, "p90_kept": 0, "p90_wrong": 0, "wrong": 22},
+        "all_complete": {"brier": 0.2239169, "ece": 0.1863155, "impossible_kept": 445, "kept": 1715, "log_loss": 0.8745588, "mean": 0.7804602, "p90_kept": 789, "p90_wrong": 212, "wrong": 481},
+        "joint": {"brier": 0.4294739, "ece": 0.4649488, "impossible_kept": 0, "kept": 290, "log_loss": 2.4597015, "mean": 0.2236673, "p90_kept": 253, "p90_wrong": 0, "wrong": 0},
+        "joint_expanded": {"brier": 0.4208075, "ece": 0.4242707, "impossible_kept": 12, "kept": 472, "log_loss": 2.7253922, "mean": 0.2664676, "p90_kept": 271, "p90_wrong": 5, "wrong": 20},
+        "platt": {"brier": 0.2225933, "ece": 0.1690424, "impossible_kept": 31, "kept": 60, "log_loss": 0.6463755, "mean": 0.6022246, "p90_kept": 275, "p90_wrong": 57, "wrong": 32},
+        "platt_expanded": {"brier": 0.1980095, "ece": 0.1136292, "impossible_kept": 22, "kept": 22, "log_loss": 0.578993, "mean": 0.6108025, "p90_kept": 0, "p90_wrong": 0, "wrong": 22},
+        "prefix": {"brier": 0.3968232, "ece": 0.3966711, "impossible_kept": 0, "kept": 517, "log_loss": 2.4804241, "mean": 0.2946397, "p90_kept": 503, "p90_wrong": 16, "wrong": 16},
+        "prefix_expanded": {"brier": 0.4189, "ece": 0.4160115, "impossible_kept": 13, "kept": 522, "log_loss": 2.748746, "mean": 0.2814329, "p90_kept": 379, "p90_wrong": 11, "wrong": 28},
+        "product": {"brier": 0.2239169, "ece": 0.1863155, "impossible_kept": 31, "kept": 60, "log_loss": 0.8745588, "mean": 0.7804602, "p90_kept": 789, "p90_wrong": 212, "wrong": 32},
+        "product_expanded": {"brier": 0.2239169, "ece": 0.1863155, "impossible_kept": 22, "kept": 22, "log_loss": 0.8745588, "mean": 0.7804602, "p90_kept": 789, "p90_wrong": 212, "wrong": 22}
+      }
+    },
+    "update": {
+      "observed": {"complete": 256, "correct": 256, "impossible": 0, "impossible_proposed": 0, "n": 256},
+      "rules": {
+        "address": {"brier": 0.0454657, "ece": 0.2060656, "impossible_kept": 0, "kept": 0, "log_loss": 0.2332117, "mean": 0.7939344, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "address_expanded": {"brier": 0.086474, "ece": 0.292615, "impossible_kept": 0, "kept": 0, "log_loss": 0.3470426, "mean": 0.707385, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "all_complete": {"brier": 0.0044818, "ece": 0.0467204, "impossible_kept": 0, "kept": 256, "log_loss": 0.0491418, "mean": 0.9532796, "p90_kept": 169, "p90_wrong": 0, "wrong": 0},
+        "joint": {"brier": 0.0036558, "ece": 0.0513565, "impossible_kept": 0, "kept": 254, "log_loss": 0.0533871, "mean": 0.9486435, "p90_kept": 252, "p90_wrong": 0, "wrong": 0},
+        "joint_expanded": {"brier": 0.007989, "ece": 0.0812077, "impossible_kept": 0, "kept": 252, "log_loss": 0.0856912, "mean": 0.9187923, "p90_kept": 249, "p90_wrong": 0, "wrong": 0},
+        "platt": {"brier": 0.0755678, "ece": 0.2516454, "impossible_kept": 0, "kept": 0, "log_loss": 0.301606, "mean": 0.7483546, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "platt_expanded": {"brier": 0.1013018, "ece": 0.314253, "impossible_kept": 0, "kept": 0, "log_loss": 0.3800329, "mean": 0.685747, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix": {"brier": 0.0173936, "ece": 0.1236993, "impossible_kept": 0, "kept": 252, "log_loss": 0.1339523, "mean": 0.8763007, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix_expanded": {"brier": 0.0114485, "ece": 0.0992227, "impossible_kept": 0, "kept": 252, "log_loss": 0.1057381, "mean": 0.9007773, "p90_kept": 169, "p90_wrong": 0, "wrong": 0},
+        "product": {"brier": 0.0044818, "ece": 0.0467204, "impossible_kept": 0, "kept": 0, "log_loss": 0.0491418, "mean": 0.9532796, "p90_kept": 169, "p90_wrong": 0, "wrong": 0},
+        "product_expanded": {"brier": 0.0044818, "ece": 0.0467204, "impossible_kept": 0, "kept": 0, "log_loss": 0.0491418, "mean": 0.9532796, "p90_kept": 169, "p90_wrong": 0, "wrong": 0}
+      }
+    },
+    "zipf": {
+      "observed": {"complete": 4, "correct": 0, "impossible": 239, "impossible_proposed": 4, "n": 256},
+      "rules": {
+        "address": {"brier": 8.55e-05, "ece": 0.0010062, "impossible_kept": 0, "kept": 0, "log_loss": 0.0010516, "mean": 0.0010062, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "address_expanded": {"brier": 0.004469, "ece": 0.007573, "impossible_kept": 0, "kept": 0, "log_loss": 0.0115734, "mean": 0.007573, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "all_complete": {"brier": 0.0010025, "ece": 0.0035427, "impossible_kept": 4, "kept": 4, "log_loss": 0.004169, "mean": 0.0035427, "p90_kept": 0, "p90_wrong": 0, "wrong": 4},
+        "joint": {"brier": 0.0, "ece": 0.0, "impossible_kept": 0, "kept": 0, "log_loss": 0.0, "mean": 0.0, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "joint_expanded": {"brier": 1.52e-05, "ece": 0.0002439, "impossible_kept": 0, "kept": 0, "log_loss": 0.0002518, "mean": 0.0002439, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "platt": {"brier": 0.0008178, "ece": 0.0033887, "impossible_kept": 0, "kept": 0, "log_loss": 0.0038831, "mean": 0.0033887, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "platt_expanded": {"brier": 0.0031319, "ece": 0.0069472, "impossible_kept": 0, "kept": 0, "log_loss": 0.0092545, "mean": 0.0069472, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix": {"brier": 0.0, "ece": 0.0, "impossible_kept": 0, "kept": 0, "log_loss": 0.0, "mean": 0.0, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "prefix_expanded": {"brier": 1.84e-05, "ece": 0.0002679, "impossible_kept": 0, "kept": 0, "log_loss": 0.0002775, "mean": 0.0002679, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "product": {"brier": 0.0010025, "ece": 0.0035427, "impossible_kept": 0, "kept": 0, "log_loss": 0.004169, "mean": 0.0035427, "p90_kept": 0, "p90_wrong": 0, "wrong": 0},
+        "product_expanded": {"brier": 0.0010025, "ece": 0.0035427, "impossible_kept": 0, "kept": 0, "log_loss": 0.004169, "mean": 0.0035427, "p90_kept": 0, "p90_wrong": 0, "wrong": 0}
+      }
+    }
+  },
+  "scope": "synthetic exact-copy confidence",
+  "seed": 14030000,
+  "torch": "2.8.0a0+5228986c39.nv25.06",
+  "twins": {
+    "hidden_override": {
+      "identical": true,
+      "informative": 256,
+      "pairs": 256,
+      "rules": {
+        "address": {"brier": 0.3520492, "kept_each": 84, "log_loss": 0.9740496},
+        "address_expanded": {"brier": 0.3053285, "kept_each": 38, "log_loss": 0.8214585},
+        "all_complete": {"brier": 0.4632752, "kept_each": 256, "log_loss": 2.3214302},
+        "joint": {"brier": 0.4964708, "kept_each": 256, "log_loss": 3.1092801},
+        "joint_expanded": {"brier": 0.2830205, "kept_each": 30, "log_loss": 0.7643387},
+        "platt": {"brier": 0.3565958, "kept_each": 84, "log_loss": 1.0609407},
+        "platt_expanded": {"brier": 0.303952, "kept_each": 0, "log_loss": 0.8225247},
+        "prefix": {"brier": 0.4916525, "kept_each": 256, "log_loss": 2.5728204},
+        "prefix_expanded": {"brier": 0.285212, "kept_each": 6, "log_loss": 0.7694439},
+        "product": {"brier": 0.4632752, "kept_each": 84, "log_loss": 2.3214302},
+        "product_expanded": {"brier": 0.4632752, "kept_each": 0, "log_loss": 2.3214302}
+      }
+    },
+    "operand_or_sum": {
+      "identical": true,
+      "informative": 139,
+      "pairs": 256,
+      "rules": {
+        "address": {"brier": 0.3494061, "kept_each": 0, "log_loss": 1.54654},
+        "address_expanded": {"brier": 0.3092857, "kept_each": 0, "log_loss": 1.2150427},
+        "all_complete": {"brier": 0.3799749, "kept_each": 139, "log_loss": 1.1804141},
+        "joint": {"brier": 0.4870004, "kept_each": 0, "log_loss": 3.156603},
+        "joint_expanded": {"brier": 0.4968356, "kept_each": 0, "log_loss": 3.3431647},
+        "platt": {"brier": 0.2879988, "kept_each": 0, "log_loss": 0.788311},
+        "platt_expanded": {"brier": 0.2640002, "kept_each": 0, "log_loss": 0.72274},
+        "prefix": {"brier": 0.4889078, "kept_each": 0, "log_loss": 2.7166064},
+        "prefix_expanded": {"brier": 0.496552, "kept_each": 0, "log_loss": 3.1438827},
+        "product": {"brier": 0.3799749, "kept_each": 0, "log_loss": 1.1804141},
+        "product_expanded": {"brier": 0.3799749, "kept_each": 0, "log_loss": 1.1804141}
+      }
+    }
+  }
+}
