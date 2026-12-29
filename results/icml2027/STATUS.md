@@ -421,3 +421,7 @@ The [lexical replay worker](../../experiments/icml2027/route_profile/README.md) 
 ## 2026-12-29 23:04 UTC
 
 The [signature lookup](../../experiments/icml2027/signature_dev/README.md) added 66 exact linked answers to S17's protected neural arm. Lookup reached 276/512, compared with 210 for neural or the paired affine rule and 363 for always mixing. The primary lookup gain was 12.89 percentage points [10.55, 15.43]. Related keys accounted for 64 of 66 gains. Single-key net stayed at 4/40. Both recorded runs matched, an independent calculation reproduced every switch and the primary interval, and 30 tests passed. Ordinary-text loss still needs verification. No promotion follows from this exploratory comparison.
+
+## 2026-12-29 23:08 UTC
+
+The [20-page draft](../../paper/icml2027/main.pdf) now includes generated outcomes under the lookup rule and the lexical frequency studies. The inserts separate gains in generated answers from preserved standalone copy choices. Two clean builds produced byte-identical PDFs. The paper suite passed 108 tests. The checker reconciled 19 tables, 84 measured rows and 16 citations. Neural transfer of the frequency change remains unmeasured.

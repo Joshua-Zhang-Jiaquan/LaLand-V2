@@ -215,10 +215,16 @@ def verify(source):
     from placement_records import verify as verify_placement, SOURCES as PLACEMENT_INPUTS
     verify_placement()
     check(appendix.count(r"\input{results/placement}") == 1, "Missing placement check")
+    from frequency_records import verify as verify_frequency, SOURCES as FREQUENCY_INPUTS
+    from lookup_records import verify as verify_lookup, SOURCES as LOOKUP_INPUTS
+    verify_frequency()
+    verify_lookup()
+    check(appendix.count(r"\input{results/frequency}") == 1, "Missing frequency comparison")
+    check(appendix.count(r"\input{results/lookup}") == 1, "Missing lookup replay")
     manuscript = expand(main)
     table_count, data_rows = inventory(manuscript)
-    check(table_count == len(tables)+12 and
-          data_rows == n+32+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES),
+    check(table_count == len(tables)+13 and
+          data_rows == n+35+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES),
           "Table inventory differs from verified row counts")
     bib = (ROOT / "references.bib").read_text()
     entries = re.findall(r"@\w+\{([\w-]+),", bib)
@@ -231,7 +237,7 @@ def verify(source):
     check(r"\usepackage{icml2027}" in main and r"\icmlauthor{Anonymous Authors}" in main,
           "Review style")
     check("github.com/" not in manuscript + bib, "Repository link in paper")
-    total_inputs = 1 + len(CPU_INPUTS) + len(VALUE_INPUTS) + len(PLACEMENT_INPUTS) + len(PINNED | STACK_INPUTS | set(COPY_INPUTS) | set(SHARED_INPUTS) | {"screens/" + k for k in SOURCES | EXTRA if k != INITIAL})
+    total_inputs = 1 + len(CPU_INPUTS) + len(VALUE_INPUTS) + len(PLACEMENT_INPUTS) + len(FREQUENCY_INPUTS) + len(LOOKUP_INPUTS) + len(PINNED | STACK_INPUTS | set(COPY_INPUTS) | set(SHARED_INPUTS) | {"screens/" + k for k in SOURCES | EXTRA if k != INITIAL})
     check("initial fully masked slot-zero argmax" in " ".join(results.split())
           and "Initial counts correct" in routing,
           "Incorrect initial top-1 description")

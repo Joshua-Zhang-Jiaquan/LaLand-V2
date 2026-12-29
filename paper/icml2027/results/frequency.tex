@@ -1,0 +1,69 @@
+\section{Prefix frequency and the decision to copy}
+\label{app:frequency}
+Can prefix counts improve the standalone reader in
+Appendix~\ref{app:placement}? We used unedited training data for this
+exploratory comparison. At each block boundary let \(C_y\) count
+earlier occurrences of ID \(y\) in the same row, excluding the query page
+and both retrieved pages even if the reader drops one. Set
+\(N=\sum_y C_y\) and \(V=248{,}070\). The shared lexical fallback is
+\(b_y=(C_y+1/V)/(N+1)\).
+
+\paragraph{Adjustment.}
+For each of the first four slots, multiply each address weight by
+\((1+C_y)^\theta\) for its ID and renormalize within each page to
+preserve page mass. With the pooled ID mass \(A_y\) and total copy mass
+\(M\) of Appendix~\ref{app:address}, score \((1-M/2)b_y+A_y/2\).
+The remaining 28 slots use \(b_y\). All slots share the same prefix.
+The original uses \(\theta=0\). A shuffle permutes counts across distinct
+retained IDs once per block and leaves the fallback unchanged.
+
+On a separate training packet we minimized suffix loss over
+\(\{0,-0.5,0.5,-1,1\}\). Real counts selected \(-1\) and shuffled
+counts selected zero, duplicating the original. On the previously
+examined training packet the direct adjustment lowered mean lexical loss
+but lost 7 exact linked answers. We then fixed \(\theta=-1\) for
+both real and shuffled counts on two new training packets. In each
+slot where the standalone proposal or abstention changed, the guard
+restored both pages' original weights before seeing any target.
+
+\begin{table}[!ht]
+\centering
+\caption{Lexical negative log likelihood per token in nats. Changes are
+rule minus control in thousandths of a nat, with paired 95\% percentile
+intervals from 10,000 bootstrap resamples of whole rows within each
+packet. The dash marks the duplicated control. The last column counts
+rows where the rule raised loss relative to the original.}
+\label{tab:frequency}
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Rule & Original & Rule NLL & Change vs.\ original & Change vs.\ shuffle & Rows worse\\
+\midrule
+Direct & 8.421860 & 8.420121 & \(-1.740\,[-1.938,-1.545]\) & --- & 1,693\\
+Guard 1 & 8.536017 & 8.534707 & \(-1.310\,[-1.479,-1.144]\) & \(-1.340\,[-1.568,-1.116]\) & 1,820\\
+Guard 2 & 8.364308 & 8.362773 & \(-1.535\,[-1.733,-1.343]\) & \(-1.392\,[-1.628,-1.165]\) & 1,823\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{What the mean conceals.}
+Each packet contributes the last 256 tokens of 3,072 ordinary rows
+of length 16,384. On all three packets loss increased on most rows,
+yet the mean fell (Table~\ref{tab:frequency}). Without the guard the two
+later losses were 8.534724 and 8.362780. With real
+counts the guard restored 155 and 183 of 98,304
+active slots, respectively.
+
+Each packet also contains 16,384 linked questions. The unrestricted
+adjustment lost 36 and 0 exact answers on the two later
+packets. All losses across the three packets were indirect answers,
+with no offsetting wins. In the first replication, incorrect acceptances
+rose from 5 to 22 without restoration. The guard preserves
+the original proposals and lookup decisions by design.
+
+A 32-bit count per ID costs 992,280 bytes per stream. Each committed
+block adds 32 increments. Adjusting the addresses adds up to 32 counter
+reads and no further page search. Comparing proposals adds work. A neural
+mixture can still change its top token. Measuring that effect and end-to-end
+speed requires a separate experiment.
