@@ -272,6 +272,14 @@ def check_inputs(private, pilot, s):
     return checks
 
 
+def score_module(s):
+    if s.get("content"):
+        return "content_reader.development"
+    if s.get("position"):
+        return "evaluation.lexical"
+    return "evaluation.score_checkpoint"
+
+
 def validate_spec(s):
     rid = s.get("id", "")
     require(re.fullmatch("[a-z0-9][a-z0-9-]{1,36}", rid), "bad run ID")
@@ -286,6 +294,19 @@ def validate_spec(s):
         )
     elif s["kind"] == "score":
         refs = s["checkpoints"]
+        require(type(s.get("content", False)) == bool, "invalid content flag")
+        if s.get("content") or rid == "score-content":
+            require(
+                rid == "score-content"
+                and s.get("content")
+                and not any(s.get(k) for k in ("language", "position", "oracle", "head_off"))
+                and refs
+                == [
+                    f"results/{arm}/step-000512.pt"
+                    for arm in ("s08-pointer-s42", "s14-index-s42", "s17-lexical-s42")
+                ],
+                "content audit is restricted to the frozen, live development comparison",
+            )
         require(
             s["phase"] == "evaluate"
             and type(refs) == list
@@ -456,8 +477,8 @@ def submit(private, pilot, template, s, commit, restart):
         "train": "training/train.py",
         "score": "evaluation/score_checkpoint.py",
     }[s["kind"]]
-    if s.get("position"):
-        module = "evaluation/lexical.py"
+    if s["kind"] == "score":
+        module = score_module(s).replace(".", "/") + ".py"
     require((source / "experiments/icml2027" / module).is_file(), "missing module")
     release = digest(source / "files.sha256")
     inputs = check_inputs(private, pilot, s)

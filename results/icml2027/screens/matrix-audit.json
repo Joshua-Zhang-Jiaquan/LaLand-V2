@@ -1,0 +1,120 @@
+{
+  "evidence": {
+    "ce_projection_share": 0.18662771135825015,
+    "ce_replayed_targets": 165077,
+    "ce_targets": 246997,
+    "estimated_matrix_tflops_per_gpu": {
+      "bfloat16": 59.74632688472043,
+      "excluding_grad_enabled_replay": 53.23768400499281,
+      "float32": 1.651995984710968,
+      "including_replay": 61.3983228694314
+    },
+    "estimated_peak_board_gib": 72.35052490234375,
+    "matrix_by_phase": {
+      "backward": {
+        "bfloat16": 348106893424640,
+        "float32": 9263707586560
+      },
+      "backward_grad_enabled": {
+        "bfloat16": 79432381168640,
+        "float32": 2738041651200
+      },
+      "forward": {
+        "bfloat16": 174053446712320,
+        "float32": 4632390664192
+      }
+    },
+    "matrix_flops": 618226861207552,
+    "matrix_flops_per_position": 1179174158.4921875,
+    "mean_end_board_fraction": 0.9137167462167461,
+    "mean_nvml_busy": 0.999975,
+    "mean_traced_ms": {
+      "backward": 908.6846237182617,
+      "clip": 3.8919079899787903,
+      "forward": 381.11290740966797,
+      "inputs": 11.352272152900696,
+      "optimizer": 2.7902960181236267,
+      "targets": 0.3188280016183853
+    },
+    "measured_positions_per_second": 416551.3460569154,
+    "parameters": 199635840,
+    "peak_allocated_gib_trace": 68.26208400726318,
+    "peak_reserved_gib": 70.779296875,
+    "positions": 524288,
+    "positions_per_trainer_second": 415452.47501465474,
+    "rank_max_over_min_matrix": 1.0091155693199352,
+    "replay_share": 0.1329130582571915,
+    "sampled_memory": {
+      "coordinates": 4177920,
+      "flagged": 0,
+      "nonfinite": 0,
+      "nonpositive": 0
+    },
+    "sampled_replay_exact": true,
+    "sampled_replay_values_per_rank": 10192,
+    "step": 2,
+    "unmodeled_float_outputs": 0,
+    "variant": "evidence",
+    "world": 8
+  },
+  "pointer": {
+    "ce_projection_share": 0.18657849608754132,
+    "ce_replayed_targets": 165077,
+    "ce_targets": 246997,
+    "estimated_matrix_tflops_per_gpu": {
+      "bfloat16": 59.79303964806288,
+      "excluding_grad_enabled_replay": 53.28164362067973,
+      "float32": 1.6534974151302444,
+      "including_replay": 61.44653706319313
+    },
+    "estimated_peak_board_gib": 72.35052490234375,
+    "matrix_by_phase": {
+      "backward": {
+        "bfloat16": 348211314817024,
+        "float32": 9268002553856
+      },
+      "backward_grad_enabled": {
+        "bfloat16": 79432381168640,
+        "float32": 2738041651200
+      },
+      "forward": {
+        "bfloat16": 174105657408512,
+        "float32": 4634538147840
+      }
+    },
+    "matrix_flops": 618389935747072,
+    "matrix_flops_per_position": 1179485198.4921875,
+    "mean_end_board_fraction": 0.9137398095731429,
+    "mean_nvml_busy": 1.0,
+    "mean_traced_ms": {
+      "backward": 912.8156661987305,
+      "clip": 4.243687987327576,
+      "forward": 387.8042411804199,
+      "inputs": 11.588208079338074,
+      "optimizer": 2.8872399628162384,
+      "targets": 0.3799320012331009
+    },
+    "measured_positions_per_second": 416768.5165816017,
+    "parameters": 199690785,
+    "peak_allocated_gib_trace": 68.4504246711731,
+    "peak_reserved_gib": 70.779296875,
+    "positions": 524288,
+    "positions_per_trainer_second": 415628.8145684036,
+    "rank_max_over_min_matrix": 1.009113153263845,
+    "replay_share": 0.13287800798467161,
+    "sampled_memory": {
+      "coordinates": 4177920,
+      "flagged": 0,
+      "nonfinite": 0,
+      "nonpositive": 0
+    },
+    "sampled_replay_exact": true,
+    "sampled_replay_values_per_rank": 10539,
+    "step": 2,
+    "unmodeled_float_outputs": 2097152,
+    "variant": "pointer",
+    "world": 8
+  },
+  "pointer_matrix_flops_per_position": 311040,
+  "schema": "packed-16k-audit-v1"
+}

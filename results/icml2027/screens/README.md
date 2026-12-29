@@ -1,0 +1,42 @@
+# Matched 16K development screens
+
+3 verified component and control runs after the six [objective runs](../objective/README.md). Each consumed 268,435,456 positions at seed 42. Combined scheduling cost for the rows below was 5.840 H100-hours. These comparisons hold positions fixed. Training time, teacher cost, supervision and decoding can differ. All screens are exploratory. No confirmation or benchmark cases enter this table.
+
+## Language and answers
+
+The text panel scores identical 256-token suffixes in 256 documents across four domains. NLL is in natural units per token. Positive 4K minus 16K favors longer context. Linked NLL scores 1,999 answer tokens with the correct preceding tokens available. Exact requires free generation of each whole answer before showing any correct answer tokens.
+
+| Run | 4K NLL | 16K NLL | 4K − 16K | Bits/byte | Linked NLL | Exact of 512 |
+|---|---:|---:|---:|---:|---:|---:|
+| [07-evidence](s07-evidence-s42.json) | 7.5751 | 7.5768 | -0.0018 | 2.9176 | 7.1712 | 0 |
+| [08-pointer](s08-pointer-s42.json) | 7.3526 | 7.4289 | -0.0763 | 2.8606 | 6.8914 | 0 |
+| [17-lexical](s17-lexical-s42.json) | 7.0627 | 7.0744 | -0.0117 | 2.7241 | 3.0222 | 235 |
+
+## Retrieval and generation
+
+The first column of counts requires all evidence pages for a question. Each of the next four columns counts exact answers out of 128. The last two columns use separate English and Chinese single-key probes with 20 questions per language. Net is exact minus exact with evidence removed. A dash means that an explicit route or a subtraction counter is unavailable.
+
+| Slot | All pages of 512 | Span | Update | Math | Related | Regions EN / ZH | Net EN / ZH |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 07 | 2 | 0 | 0 | 0 | 0 | 0 / 1 | 0 / 0 |
+| 08 | 2 | 0 | 0 | 0 | 0 | 0 / 1 | 0 / 0 |
+| 17 | 359 | 122 | 113 | 0 | 0 | 20 / 20 | 1 / 3 |
+
+## Paired changes
+
+The left slot minus the right slot measures each contrast. Lower NLL and higher exact are favorable. Intervals are the middle 95% of 10,000 paired document bootstrap draws stratified by domain or language and task. The 512 questions share 32 documents. These intervals describe variation within this panel, with a single seed and no multiplicity correction. When all trials fail, the bootstrap cannot quantify uncertainty about future successes. See the [registered comparisons](../../../experiments/icml2027/campaign/README.md) and [full estimates](paired.json).
+
+| Slots | Text NLL at 16K | Linked NLL | Linked exact in percentage points |
+|---|---:|---:|---:|
+| 08-07 | -0.1479 [-0.1960, -0.1063] | -0.2798 [-0.3660, -0.1666] | +0.0000 [+0.0000, +0.0000] |
+| 17-08 | -0.3545 [-0.3986, -0.3116] | -3.8692 [-4.1318, -3.6030] | +45.8984 [+43.7451, +47.8516] |
+
+## Eight-H100 profiles
+
+Rates cover 100 synchronized updates after 20 warmups. The matrix estimate applies the sampled update's operator counts to that window and includes replay. GPU busy measures time with running kernels. Board use averages telemetry over time and GPUs. Flags count suspect sampled background coordinates. The final column includes startup, development and checkpoint time within each successful job. It excludes the separate teacher preparation and subsequent scoring jobs.
+
+| Slot | Params M | Positions/s | GPU busy | GiB/card | Board use | Matrix TFLOP/s/card | Flags | H100-hours |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 07 | 199.64 | 416,551 | 98.64% | 72.35 | 90.84% | 61.4 | 0 | 1.951 |
+| 08 | 199.69 | 416,769 | 98.30% | 72.35 | 90.84% | 61.4 | 0 | 1.951 |
+| 17 | 199.69 | 421,739 | 99.36% | 72.35 | 90.84% | 62.2 | 0 | 1.938 |

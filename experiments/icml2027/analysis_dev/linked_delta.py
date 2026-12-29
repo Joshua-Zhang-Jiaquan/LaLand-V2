@@ -8,6 +8,7 @@ from data import check
 def linked_effects(left, right, *, draws=10000, seed=42):
     docs = defaultdict(list)
     fingerprints = set()
+    availability = tuple(row[0]["answers"][0]["selected"] is not None for row in (left, right))
     require_oracle = "oracle" in left[0]["answers"][0]
     for a, b in zip(left, right, strict=True):
         check(
@@ -31,7 +32,20 @@ def linked_effects(left, right, *, draws=10000, seed=42):
             counts["answers"] += 1
             counts["tokens"] += x["tokens"]
             counts["pages"] += x["pages"]
-            counts["page_recall"] += x["selected"] - y["selected"]
+            check(
+                tuple(q["selected"] is not None for q in (x, y)) == availability,
+                "mixed route availability",
+            )
+            check(
+                all(
+                    q["selected"] is None
+                    or (type(q["selected"]) is int and 0 <= q["selected"] <= q["pages"])
+                    for q in (x, y)
+                ),
+                "invalid selected count",
+            )
+            if all(availability):
+                counts["page_recall"] += x["selected"] - y["selected"]
             for mode in ["learned", "oracle"] if require_oracle else ["learned"]:
                 for name in ("first_nll", "exact", "causal_nll"):
                     k = mode + "_" + name

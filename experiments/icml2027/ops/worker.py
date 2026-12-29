@@ -5,7 +5,16 @@ import sys
 import subprocess
 import time
 from pathlib import Path
-from .controller import REPO, TOKENIZERS, TOKENIZER_WHEEL, digest, read, require, validate_spec
+from .controller import (
+    score_module,
+    REPO,
+    TOKENIZERS,
+    TOKENIZER_WHEEL,
+    digest,
+    read,
+    require,
+    validate_spec,
+)
 
 
 def launch_arguments(work, private, pilot, expected):
@@ -42,7 +51,7 @@ def launch_arguments(work, private, pilot, expected):
     elif s["kind"] == "score":
         require(not target.exists() and set(s["checkpoints"]) == set(m["inputs"]), "score inputs")
         module = [
-            "evaluation.lexical" if s.get("position") else "evaluation.score_checkpoint",
+            score_module(s),
             "--checkpoint",
             *(str(private / name) for name in s["checkpoints"]),
         ]

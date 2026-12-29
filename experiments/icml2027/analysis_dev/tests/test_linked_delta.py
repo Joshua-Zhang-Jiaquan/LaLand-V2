@@ -80,3 +80,15 @@ def test_paired_rows_must_match(key):
         row["answers"][0][key] += 1
     with pytest.raises(ValueError):
         linked_effects(variant, base, draws=5)
+
+
+def test_missing_route_is_unobserved():
+    controls = support()
+    for doc in controls:
+        for q in doc["answers"]:
+            q["selected"] = None
+    result = linked_effects(controls, support(), draws=10)
+    assert "page_recall" not in result and "learned_causal_nll" in result
+    controls[-1]["answers"][-1]["selected"] = 0
+    with pytest.raises(ValueError, match="mixed route"):
+        linked_effects(controls, support(), draws=10)

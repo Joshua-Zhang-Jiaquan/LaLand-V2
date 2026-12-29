@@ -163,6 +163,35 @@ def test_position_audit_binds_known_inputs_and_explicit_interventions(tmp_path, 
     ):
         with pytest.raises(ValueError):
             c.validate_spec(dict(spec, **change))
+    args = _score_args(tmp_path, monkeypatch, spec, identity)
+    assert {"evaluation.lexical", "--position", "--head-off", "--oracle", "--language"} <= set(args)
+
+
+def test_frozen_reader_uses_only_live_proposals(tmp_path, monkeypatch):
+    spec = c.read(c.REPO / "experiments/icml2027/configs/score-content.json")
+    identity = c.validate_spec(spec)
+    for change in (
+        dict(content=False),
+        dict(id="other"),
+        dict(content=1),
+        dict(position=True),
+        dict(oracle=True),
+        dict(language=True),
+        dict(head_off=True),
+        dict(checkpoints=spec["checkpoints"][::-1]),
+        dict(checkpoints=["pins/B/step-008834.pt"]),
+    ):
+        with pytest.raises(ValueError):
+            c.validate_spec(dict(spec, **change))
+    args = _score_args(tmp_path, monkeypatch, spec, identity)
+    assert {"content_reader.development", "--checkpoint", "--data", "--out"} <= set(args)
+    assert not {"--position", "--head-off", "--oracle", "--language"} & set(args)
+    assert args[args.index("--checkpoint") + 1 : args.index("--data")] == [
+        str(tmp_path / k) for k in spec["checkpoints"]
+    ]
+
+
+def _score_args(tmp_path, monkeypatch, spec, identity):
     work = tmp_path / "ledger" / identity / "001"
     pilot = tmp_path / "pilot"
     repo = tmp_path / "release/test"
@@ -191,4 +220,4 @@ def test_position_audit_binds_known_inputs_and_explicit_interventions(tmp_path, 
         ),
     )
     args, _ = w.launch_arguments(work, tmp_path, pilot, c.digest(work / "manifest.json"))
-    assert {"evaluation.lexical", "--position", "--head-off", "--oracle", "--language"} <= set(args)
+    return args

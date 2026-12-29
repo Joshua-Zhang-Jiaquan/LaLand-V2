@@ -55,3 +55,30 @@ python -m analysis_dev.scoring --private "$PRIVATE" --name score-objectives --li
 ```
 
 Use the attention command above on the pinned B step 8,834 checkpoint. Only publish aggregate outputs. The linked bootstrap draws documents within language and task and recomputes the token, page and query denominators for each draw. A degenerate interval when all answers failed says only that the observed sample had no between-condition differences.
+
+## Paired 16K component screens
+
+Preserve each verified 512-step report before any continuation. Supply the independent reports from the [operations reader](../ops/report.py) in a directory containing only the named screen exports. A common origin, exact recipe, seed, positions, training release and development documents are required. Producing a paired report does not select an anchor.
+
+```sh
+python -m ops.report --private "$PRIVATE" --pilot "$PILOT" --run "$ID" --out "$REPORTS/$ID.json"
+python -m analysis_dev.screens --private "$PRIVATE" --reports "$REPORTS" --out "$REPORTS/paired.json"
+python -m analysis_dev.screen_table --root "$REPORTS" > "$REPORTS/README.md"
+```
+
+Include `--anchor "$DECISION"` in the second command for slots 21–33. That file must equal the result of repeating the [routing decision](../campaign/anchor.py) on the three original reports. Use a new output file for a fresh replay. The [independent profile audit](../profile_audit/README.md) reconstructs logical matrix work for slots 07 and 08.
+
+| Slots | How to interpret the difference |
+|---|---|
+| 08 − 07 | Add a pointer read. Parameter count changes by 54,945. |
+| 09–11 versus 08 | Cross diagonal forget and write on the same exhaustive route. |
+| 12 − 08, 13 − 11 | Remove length correction with and without decay. |
+| 14, 15 and 17 versus 08 | Change routing. Slots 15 and 17 have no supervised router loss. |
+| 16 − 07 | Remove exact historical pages from the non-pointer model. |
+| 18–20 versus 08 | Vary exclusion and background on the exhaustive route. |
+| 21–24 | Compare tied state updates, local versus persistent state and the optional latent target. |
+| Anchor, 21, 25–30 | Cross H/L hierarchy, token decoder and state refinement. |
+| 31–33 versus 21 | Change update count or untie state layers. |
+| Anchor or 21 versus 34–38 | Compare to five standalone controls at the same number of positions. |
+
+For each completed pair we resample the text suffixes, single-key probes and linked documents separately. Language effects use 64 documents per domain, seed 77. Single-key effects use 20 documents per language, seed 42. Linked effects use four documents per language and task, seed 42. Never pool these panels. Every interval uses 10,000 resamples. Hardware telemetry and actual costs remain separate. No raw documents, individual predictions, private file names or model weights are in the table.
