@@ -18,3 +18,7 @@ The projection is sensitive to actual streamed throughput. It does not establish
 ## Distance and claims
 
 The [independent distance audit](../../../experiments/icml2027/distance_review/README.md) separates five depth bins beyond 262,144 positions. The replacement records in the current generator are 131,084 to 262,108 positions from their query. A positive remote original-key result would establish nothing about remote replacements. The audit used synthetic cases only.
+
+## Memory and archive operators
+
+The [eight-H100 synthetic run](MEMORY.md) passed 25 of 33 checks through 65,536 positions. The original K/V path remains in use. The report includes the numerical failures, wall time and additional allocation for each grouped archive shape.

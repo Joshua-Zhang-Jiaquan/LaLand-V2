@@ -215,3 +215,11 @@ The [timing audit](../../experiments/icml2027/timing_dev/README.md), [batched sc
 ## 2026-12-29 11:48 UTC
 
 The [suffix timing protocol](../../experiments/icml2027/suffix_profile/README.md) is ready for a development-only hardware comparison of S17, S21, S27 and S28. It uses 256 natural documents at 4K and 16K. All four checkpoint identities and the observer implementation matched independent commitments. The packed scorer, observer and admission suites passed 36, 37 and 20 CPU checks. All reported model results still use serial evaluation. The separate synthetic memory qualification is queued.
+
+## 2026-12-29 11:57 UTC
+
+The [65K operator report](qualification/MEMORY.md) records all 33 checks and eight failures. A high-contrast correction failure escaped the warning counter. Grouped K/V preserved bitwise parity while increasing operator time by 1.49–3.53×. The earlier standalone long-context test remains on hold.
+
+## 2026-12-29 11:59 UTC
+
+[21 of 38 screens](LATEST.md) have verified endpoints. The [flat autoregressive model](screens/STACK.md#what-changes-with-a-flat-autoregressive-decoder) reached the lowest observed 16K text NLL at 6.6824. Its 4K NLL was lower still. Its net single-key count was zero in English and seven in Chinese. The completed screens used 41.87 H100-hours. The four-round state and flat autoregressive loop runs are in progress.

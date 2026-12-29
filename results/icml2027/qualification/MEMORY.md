@@ -1,0 +1,51 @@
+# Memory and archive checks through 65,536 positions
+
+The eight-H100 [synthetic probe](../../../experiments/icml2027/long_probe/README.md) completed all 33 checks on December 29. **25 passed and eight failed.** There were no execution errors. The scheduler charged 43 seconds on eight H100s (0.0956 H100-hours). The [recorded aggregate](memory-65k/summary.json) includes all failures, seeds, shape definitions, checks and timings. The stack used CUDA 12.9 and PyTorch 2.8.0a0. The probe ran zero training updates.
+
+**Decision.** Keep the original archive implementation. The grouped alternative reduced peak additional allocations but increased wall time in every case. Reject the sparse gradient alternative at this checkpoint of the investigation. Keep high-contrast and adversarial cancellation in the numerical gate. A small final read error or a zero warning count alone cannot clear a gated memory implementation.
+
+## Which updates survive subtraction?
+
+The FP64 reference omits the selected writes and applies every forget factor. The tested implementation subtracts the surviving writes in FP32. Inputs were quantized to BF16. Each row reports the worst error across ranks and a total count over 1,024 coordinates.
+
+| Case | Relative mass error | Relative gradient L2 error | Flagged | Result |
+|---|---:|---:|---:|---|
+| Additive | 2.13e−7 | 8.45e−8 | 0 | Pass |
+| Initial gates | 2.16e−7 | 8.01e−8 | 0 | Pass |
+| Sustained decay | 3.13e−7 | 1.52e−7 | 0 | Pass |
+| High write contrast | 3.29e−4 | 9.40e−4 | 0 | Fail |
+| Adversarial cancellation | 4.54 | 8.10e−4 | 512 | Fail |
+
+The high-contrast case had a relative state error of 7.43e−4 with no flag. In the adversarial case, eight coordinates and all 1,280 query masses were nonpositive. The final absolute read errors were only 3.11e−7 and 1.17e−7 respectively. An independent positive FP32 exclusion replay passed all five forward checks. Its backward performance needs separate validation. These constructed cases give no frequency estimate for natural inputs.
+
+## Archive operators
+
+Grouped K/V matched the original forward and gradient values bit for bit in eight of eight cases. This comparison is against the production reduction order. The maximum difference from the separate high-precision gradient reference was 0.02763 in relative L2. Sparse K/V returned identical forward values but changed 9,625,062 gradient entries across six cases. Only batched and no-pages passed. The worst relative gradient L2 difference from the original was 0.00469 on the hot page.
+
+| Shape | Original ms | Grouped ms | Time ratio | Original extra MiB | Grouped extra MiB |
+|---|---:|---:|---:|---:|---:|
+| Batched | 0.799 | 1.843 | 2.31× | 13.03 | 12.07 |
+| Hot page | 22.195 | 65.600 | 2.96× | 145.53 | 113.00 |
+| No pages | 4.647 | 6.934 | 1.49× | 59.05 | 51.01 |
+| Prior | 7.251 | 25.589 | 3.53× | 125.04 | 101.01 |
+| Repeated | 3.850 | 13.270 | 3.45× | 59.05 | 51.01 |
+| Replay | 262.183 | 576.412 | 2.20× | 184.01 | 132.00 |
+| Shared | 18.956 | 64.616 | 3.41× | 145.53 | 113.00 |
+| Wide | 19.571 | 64.327 | 3.29× | 291.03 | 226.00 |
+
+After two warmups each timing is the median of five slowest-rank wall times for the archive operator alone. The extra allocation is the peak above the resident inputs. Grouping saved 7.4% to 28.3% of this increment. The measurement excludes the rest of the model.
+
+## Causality and dense bias
+
+Both tiny prefix checks gave zero prediction and route discrepancies. At 4,096 × 8,192 and 128 × 65,536 the native bias constructor conflicted with the observer on all eight ranks. The [scoped constructor](../../../experiments/icml2027/long_training/policy.py) passed both registered tolerances. Future influence was zero in the probe. Gradient comparisons were within tolerance with a maximum relative difference of 3.44e−5. Neither was bitwise identical.
+
+## Verify the aggregate
+
+Run from the repository root with the source identity from the registered release and the result digest read from the independent worker log.
+
+```bash
+python -I -B "$PWD/experiments/icml2027/long_probe/qualify.py" \
+  --source-sha256 3fecb7321017d9a82e108bb7b927a98400675326d02623a5ed27b258f136078a \
+  --verify-summary "$PWD/results/icml2027/qualification/memory-65k/summary.json" \
+  --summary-sha256 288b9ecd0a2ee861eb9df8c7532bc5215e54e5a7314fc7e2ab0a736d533ff1c2
+```

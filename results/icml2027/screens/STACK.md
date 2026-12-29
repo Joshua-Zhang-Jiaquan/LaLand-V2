@@ -39,3 +39,11 @@ Adding the two local updates to the flat model reduced 16K causal NLL from 6.975
 [S28 versus S21](trajectory-28-21.json) compares both stacks with the same number of state updates. Removing the hierarchy lowered NLL by 0.0577 [0.0400, 0.0771] and lost 21 linked answers [14, 29]. The net single-key difference was +12.5 points [−2.5, 27.5]. The 4K NLL advantage over 16K was 0.0211 nats for S28, so the loop has not resolved the natural-context penalty.
 
 [All four masked timers](timing-masked.json) retain the original scoring costs. S28 reached 409,380 positions/s in qualification and 257,414 including startup, validation and saves. Its full trainer charge exceeded S21's. The separate common-cost gate remains necessary.
+
+## What changes with a flat autoregressive decoder?
+
+At equal positions, [S29 versus S25](trajectory-29-25.json) lowered 16K causal NLL by 0.2838 nats [0.2594, 0.3085] with improvements in every domain. It lost 21 of 512 linked answers [15, 27]. Net single-key recovery rose by one of 40 [−4, 6]. The 4K advantage over 16K widened by 0.0254 nats [0.0184, 0.0329]. This is a substantial language gain alongside weaker use of longer context.
+
+Within the flat single-pass pair, [S29 versus S27](trajectory-29-27.json) lowered NLL by 0.2933 [0.2708, 0.3151]. The difference was only 0.0271 in Chinese and 0.4417 in math. At step 384 the average gap had been 0.0274. At step 512 the linked difference was +4 answers [−1, 9] and net single-key recovery changed by −4 [−9, 0]. S29 had zero net recovery in English. All intervals reflect paired development resampling under one training seed.
+
+S29 averaged 361,071 positions/s during qualification. Measured board use was 71.68 GiB (89.99%) with 99.35% sampled GPU activity. Its first common-clock snapshot was at step 226, compared with step 257 for both S25 and S27. The first snapshots and equal-position endpoints answer different questions.
