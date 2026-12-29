@@ -341,3 +341,7 @@ The [generated S17 derivative comparison](../../experiments/icml2027/projection_
 ## 2026-12-29 19:34 UTC
 
 [Cache lifetimes](../../experiments/icml2027/cache_lifetime/README.md) explain why the final footprint understates the cost of three single-pass controls. At 200M and batch eight the standard 524K full prefill retains at least 111.5625 GiB of BF16 K/V. Seven standard-library checks passed. The regenerated 160 rows have SHA-256 `2f94042bc7203c36251d5786bb79a4c7f963fd7f9269e789a40f903ff3fa1bb2`. This is static accounting. No long-context test ran and no comparison or model is promoted.
+
+## 2026-12-29 19:45 UTC
+
+The [revised literature review](../../paper/icml2027/PRIOR_WORK.md) records direct precedents for removing a selected contribution, adjusting the denominator, sharing the cache and reusing the selection. The [anonymous draft](../../paper/icml2027/main.pdf) now cites 16 works. The central evidence is the paired intervention on a fixed reader. Architecture priority, long-distance recall and matched-cost superiority remain unclaimed. All 46 paper checks passed, the 14 tables reconciled and the anonymous PDF rebuilt. The conclusion ends on page seven. The impact statement, disclosure and references follow.

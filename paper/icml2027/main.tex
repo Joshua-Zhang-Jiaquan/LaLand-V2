@@ -69,25 +69,31 @@ on another. Differences across tasks reveal which errors are likely
 to persist even when a search improves.
 
 \section{Related work}
-\paragraph{Compressed and explicit memory.}
-Positive kernel features allow recurrent accumulation of key--value statistics
-\citep{katharopoulos2020linear}. Gated linear attention also learns how
-previous writes persist \citep{yang2024gated}. Scatterbrain combines a
-low-rank estimate with a sparse correction on selected entries
-\citep{chen2021scatterbrain}. This precedent motivates accounting for the
-mass assigned to retrieved positions in both paths. Our diagnostic concerns
-the effect of changing which entries are read in a frozen model.
+\paragraph{Which history contributes?}
+Linear attention accumulates feature statistics, optionally gating
+earlier writes \citep{katharopoulos2020linear,yang2024gated}.
+Scatterbrain corrects a low-rank estimate on sparse entries
+\citep{chen2021scatterbrain}. In visual diffusion, SLA assigns
+blocks to sparse or linear paths or skips them \citep{zhang2026sla}.
+SPLA subtracts the selected blocks'
+linear output \citep{wang2026spla}. For partial-cache decoding,
+\citet{hoshi2026residual} subtract retrieved tokens from both feature
+sums before combining residual and exact reads. YOCO shares a key--value
+cache across decoder layers \citep{sun2024yoco}, and cross-layer
+sparse attention also shares the selected indices \citep{sun2026index}. HySparse2 found retrieval gains
+from selecting tokens instead of 64-token blocks \citep{wei2026hysparse}.
+We fix the page size at 16 and ask how changing a single page affects
+coverage, likelihood and generation together.
 
-\paragraph{Evidence use and decoding.}
-Evidence position affects long-context performance \citep{liu2024middle},
-and controlled tasks probe effective context at different lengths
-\citep{hsieh2024ruler}. We pair interventions on an identical query with a
-separate natural-language prediction measure. Block diffusion combines
-autoregression across blocks with denoising inside a block
-\citep{arriola2025block}. We distinguish that decoder from recurrent
-computation in hidden space \citep{dehghani2019universal}. A pointer that
-copies from selected tokens \citep{see2017pointer} supplies a further
-control for answer production when selection is held fixed.
+\paragraph{What does another update buy?}
+Evidence position and context length affect retrieval
+\citep{liu2024middle,hsieh2024ruler}. Our comparisons distinguish
+a copy pointer \citep{see2017pointer}, within-block denoising
+\citep{arriola2025block} and hidden-state recurrence
+\citep{dehghani2019universal,geiping2025scaling}.
+Reusing parameters adds compute, and a recurrence can be worth less
+than a distinct block at equal depth \citep{schwethelm2026iso}.
+We therefore distinguish equal exposure from equal cost.
 
 \section{Frozen pilot}
 \label{sec:pilot}

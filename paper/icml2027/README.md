@@ -1,6 +1,6 @@
 # Anonymous ICML 2027 working draft
 
-[Compiled working draft](main.pdf) · [Figure generator](figure.py)
+[Compiled working draft](main.pdf) · [Prior work and claim limits](PRIOR_WORK.md) · [Figure generator](figure.py)
 
 The draft has not been submitted. The review footer comes from the official template. The manuscript reports development and synthetic measurements, plus a separate training-only comparison of two rules for accepting copies. The paired development results cover routing, the frozen reader, a protected-search H100 replay, six state comparisons, an eight-cell stack, decoder and state comparison and five frozen prefix interventions at one training seed. Synthetic H100 operator checks cover lengths up to 65,536 positions, without training a long-context model. Confirmation remains outside this draft. Human verification and a final anonymity review are pending. No submission or release is authorized by this directory.
 
