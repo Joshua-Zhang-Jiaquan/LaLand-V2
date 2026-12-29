@@ -100,3 +100,30 @@ S22 reached the first trainer-hour alarm at step 259 with 1.0745 recorded hours.
 S23 lost on all four 16K domains and at 4K. The change in short-minus-long benefit was +0.0029 [−0.0006, 0.0062] nats. Both models retrieved 359/512 complete sets. S23 generated 238/512 exact answers, comprising 122 spans and 116 updates. S21 generated 242/512. The difference was −0.78 percentage points [−1.76, 0.20]. Both recovered zero arithmetic and zero related answers. S23 recovered 1/20 English and 2/20 Chinese single keys net of removals. The English count falls below the stage threshold.
 
 The S23 profile recorded 348,682 positions/s versus 410,460 for S21. The first trainer-hour alarm at step 234 gave 7.2321 NLL and 59 exact answers for S23. Its recorded trainer cost was 1.0759 H100-hours before adding 0.4774 for teacher preparation. At the 512 endpoint these costs sum to 2.6952 H100-hours. The ledger bills the shared teacher once. Any scientific comparison prices its preparation in each dependent recipe. These observations do not match elapsed cost.
+
+## What does the second tied update contribute?
+
+[S31](s31-one-s42.json) and [S21](s21-local-s42.json) use 200,198,305 parameters each. Their training configs differ only in run ID and the number of passes through the same cell. They use the same training seed, initialization policy and data order. This [paired comparison](trajectory-31-21.json) separates update count more directly than adding the entire cell to S17. Both models use one lexical lookup per block and four token-reveal passes.
+
+| Updates | S31 one pass | S21 two passes | S31 − S21 causal NLL, paired 95% interval |
+|---:|---:|---:|---:|
+| 128 | 7.2924 | 7.1900 | +0.1025 [0.0798, 0.1271] |
+| 256 | 7.2386 | 7.1673 | +0.0713 [0.0616, 0.0813] |
+| 384 | 7.1308 | 7.1024 | +0.0284 [0.0208, 0.0362] |
+| 512 | 7.0639 | 7.0249 | +0.0389 [0.0293, 0.0481] |
+
+The second update lowered 16K NLL by 0.55% at the endpoint. The difference favored two updates in every domain. At 4K the reduction was 0.0354 [0.0252, 0.0446] nats. Subtracting the two context gains gives +0.0035 [−0.0005, 0.0078] nats in favor of the second update. This leaves the specific value of a longer prefix unresolved.
+
+| Outcome | One pass | Two passes |
+|---|---:|---:|
+| First alarm, step | 271 | 264 |
+| First alarm, recorded H100-hours | 1.0724 | 1.0741 |
+| First alarm, linked exact | 110/512 | 139/512 |
+| Endpoint, complete evidence | 359/512 | 359/512 |
+| Endpoint, linked exact | 243/512 | 242/512 |
+| Endpoint, direct spans | 122/128 | 123/128 |
+| Endpoint, latest values | 121/128 | 119/128 |
+| Endpoint, net single keys in English / Chinese | 3 / 4 | 2 / 4 |
+| Training positions/s | 417,800 | 410,460 |
+
+With two passes, complete answer accuracy at the early clock was 5.66 points higher [0.59, 10.74]. At 512 updates it was 0.20 points lower [−0.98, 0.39]. Neither model recovered any related or arithmetic answers. Two passes cost 1.76% of training throughput. The first alarm overshot by more than 2% in both cases. The numerical NLL improvement meets the magnitude criterion at equal positions for this one seed. The registered test also needs net-exact gains, matched costs, independent seeds and long-distance evidence.

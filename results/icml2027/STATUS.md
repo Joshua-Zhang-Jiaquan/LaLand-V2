@@ -169,3 +169,9 @@ Both [immutable lexical index variants](../../experiments/icml2027/lexical_cow/R
 [Refitting the support selector without relative page order](../../experiments/icml2027/order_ablation/README.md) increased synthetic indirect recovery from 360/720 to 720/720. It lost five updated answers on a separate 16,384-query training packet. Strong rivals without evidence still induced 720/720 unsupported four-ID commitments. Two runs agreed byte for byte. No trained language checkpoint changed.
 
 The [source audit](../../experiments/icml2027/source_audit/README.md) checks ordered document fragments, permitted paired reuse, exclusions and unresolved provenance. Together the audit and selector refit passed 69 integrated CPU checks. The synthetic audit cannot attest disjointness of real benchmark or confirmation sources. No such cases have been inspected.
+
+## 2026-12-29 10:49 UTC
+
+[S31 and S21](screens/STATE.md#what-does-the-second-tied-update-contribute) share 200,198,305 parameters. Two updates reduced 16K causal NLL by 0.0389 [0.0293, 0.0481] nats versus one after the same 268,435,456 positions. Exact linked answers were 242 versus 243. Neither model shows a demonstrated benefit specific to the extra context. S31 is the fifteenth completed screen. S25 has started with an autoregressive H/L decoder.
+
+The new [confirmation training runtime](../../experiments/icml2027/confirmation_training/README.md) passed 13 integration tests. Its synthetic trajectory covered 11,778 updates, externally bound profiles, clean restart and development stops. Fresh seeds bind the physical training order and independent row keys. This is a CPU implementation result. No confirmation job has been admitted and the panels remain sealed.
