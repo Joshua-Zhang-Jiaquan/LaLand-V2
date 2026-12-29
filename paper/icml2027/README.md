@@ -2,7 +2,7 @@
 
 [Compiled working draft](main.pdf) · [Figure generator](figure.py)
 
-The draft has not been submitted. The review footer comes from the official template. The manuscript reports development and synthetic measurements only. The routing screens are complete. Iterative-state results and confirmation remain outside this draft. Human verification and a final anonymity review are pending. No submission or release is authorized by this directory.
+The draft has not been submitted. The review footer comes from the official template. The manuscript reports development and synthetic measurements only. The routing screens are complete. The first local state loop has a paired single-seed comparison. Confirmation remains outside this draft. Human verification and a final anonymity review are pending. No submission or release is authorized by this directory.
 
 ## Build and review
 
@@ -23,13 +23,15 @@ Confirm eight main pages or fewer, all body floats before the references, a legi
 
 ## Results interface
 
+Run `python state_records.py --render` to reproduce the first iterative comparison, including its PDF and SVG figure. The source pins identify two frozen endpoint reports and their trajectory. The lexical endpoint is shared with the routing insert. The first trainer-clock crossing and the equal-exposure comparison use different checkpoints. They do not replace the prospective finalist comparison.
+
 The main file loads results/phase_a.tex and the generated results/routing.tex. Regenerate the second insert and Figure 2 with `python screen_records.py --render` from this directory. The template uses the nine inputs listed in results/routing.sha256. The generated table and figure should be checked against the originals before uploading a PDF. Run `python paper/icml2027/figure.py` at the repository root to regenerate the single-column figure in results/phase_a.pdf. It plots the wrong-minus-correct masked loss and paired 95% intervals for A-128, B-128 and B-4736 from the three diagnostic aggregates. The horizontal axis includes zero. Increasing positive values favor correct pages. The plot excludes identifying metadata. The pilot section compiles without its figure.
 
 Run this check from this directory after integration with the published aggregate directory.
 
     python verify.py --phase-a ../../results/icml2027/phase-a
 
-The checker reads 11 pilot aggregates, one synthetic order probe and eleven additional routing and endpoint records, verifies their hashes, reconstructs every measured table row, and checks pilot identities, counts, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
+The checker reads 11 pilot aggregates, one synthetic order probe and thirteen additional unique routing, endpoint and state records, verifies their hashes, reconstructs every measured table row, and checks pilot identities, counts, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
 
 | Evidence | Aggregate files | Scope |
 |---|---|---|

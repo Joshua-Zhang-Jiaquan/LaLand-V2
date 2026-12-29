@@ -151,7 +151,10 @@ def verify(source):
     from screen_records import verify as verify_routing, PINNED
     routing = verify_routing(source.parent)
     check(r"\input{results/routing}" in main,"Missing routing insert")
-    manuscript = main + results + routing + (ROOT / "appendix.tex").read_text()
+    from state_records import verify as verify_state
+    state = verify_state(source.parent)
+    check(r"\input{results/state}" in main, "Missing iterative state comparison")
+    manuscript = main + results + routing + state + (ROOT / "appendix.tex").read_text()
     bib = (ROOT / "references.bib").read_text()
     entries = re.findall(r"@\w+\{([\w-]+),", bib)
     cites = re.findall(r"\\cite[pt]?\{([^}]+)\}", manuscript)
@@ -163,7 +166,7 @@ def verify(source):
     check(r"\usepackage{icml2027}" in main and r"\icmlauthor{Anonymous Authors}" in main,
           "Review style")
     check("github.com/" not in manuscript + bib, "Repository link in paper")
-    print(f"{len(data)} pilot and {len(PINNED)} additional records, {len(tables)+2} tables, {n+8} rows, {len(keys)} citations verified")
+    print(f"{len(data)} pilot and {len(PINNED)+2} additional unique records, {len(tables)+2} tables, {n+8} rows, {len(keys)} citations verified")
 
 
 if __name__ == "__main__":

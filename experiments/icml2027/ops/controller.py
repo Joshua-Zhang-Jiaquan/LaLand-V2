@@ -329,6 +329,7 @@ REVIEW_MODULES = {
         ["17-lexical", "21-local", "22-persistent", "23-latent", "24-latent-persistent"],
     ),
     "score-r8": ("context_dev", ["21-local"]),
+    "score-seed": ("seed_dev", ["24-latent-persistent"]),
 }
 
 
@@ -346,6 +347,28 @@ def review_mode(s):
         "nonmatching review",
     )
     return module
+
+
+def seed_inputs(private, inputs):
+    """Bind both ancillary files before reserving a node and again on dispatch."""
+    name = "s24-latent-persistent-s42"
+    root = private / "results" / name
+    ref = f"results/{name}/step-000512.pt"
+    report = private / "screen" / "reports" / (name + ".json")
+    dev = root / "dev-512.json"
+    require(
+        set(inputs) == {ref} and all(f.resolve() == f and f.is_file() for f in (report, dev)),
+        "missing S24 development input",
+    )
+    row = read(report)
+    require(
+        row["checkpoint"] == inputs[ref] and row["step"] == 512
+        and row["status"] == "complete" and row["split"] == "development"
+        and row["receipt"]["id"] == name
+        and read(dev)["split"] == "development",
+        "mismatched S24 development report",
+    )
+    return {"report": digest(report), "development": digest(dev)}
 
 
 def train_module(s):
@@ -593,6 +616,7 @@ def submit(private, pilot, template, s, commit, restart):
         require(pin == s["source"], "wrong qualification release")
     release = digest(source / "files.sha256")
     inputs = check_inputs(private, pilot, s)
+    seed_pair = seed_inputs(private, inputs) if rid == "score-seed" else None
     snapshot = account(private, template, pilot)
     eligible(snapshot, s)
     attempt = f"{len(prior)+1:03d}"
@@ -611,6 +635,8 @@ def submit(private, pilot, template, s, commit, restart):
         created=int(time.time()),
         before=snapshot["committed"],
     )
+    if seed_pair is not None:
+        manifest["seed_inputs"] = seed_pair
     save(work / "manifest.json", manifest)
     cmd = shlex.join(
         [

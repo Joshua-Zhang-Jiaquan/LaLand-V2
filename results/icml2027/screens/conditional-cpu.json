@@ -1,0 +1,1114 @@
+{
+  "metadata": {
+    "checkpoint": "769601fffb49208a3fa4a42daceaa5499c9aa0ab5702a7f804d745e5827f8572",
+    "cpu": "a1e900e9fc606c18bfd129a1a468896614e4e7b64a43426b3dc29eb9f81b4575",
+    "device": "CPU",
+    "evaluator": "72c1e50d31563ba765cad9c3c9259cd74110eef5908de6c918de10c3fb63e96c",
+    "exploratory": true,
+    "observer": "37f3d331175ad7f836dae75ee76b584f92fdf8bb3dff0ae5fdf5e3e9aae88ce8",
+    "precision": "bf16",
+    "protected": "a8cacdf0388d87b7357bed3cdc37efabeee10117ef2aea2d068a4d39e1d810b2",
+    "protocol": "icml2027-s17-protected-pair-v1",
+    "reader": "64f989a2c535a1d5c3b3ceea04cac648c2de24bb539c5da17f27fae0e5b33fd1",
+    "release": "a721636ed5018f4b4cc0f0948eca92cb01b973627ea12e20de39f6c81243f802",
+    "replay": "e22d0117dbf77d4f178838aeef9c19069978a7f08acc12341727e5161eebfe7c",
+    "split": "development",
+    "threads": 2,
+    "torch": "2.8.0a0+5228986c39.nv25.06",
+    "trainer": "cab00d6abf8a36d68f363c7fb88fcfd3af318cee89cc9075df4c6f1df498d284"
+  },
+  "results": {
+    "linked": {
+      "languages": {
+        "chinese": {
+          "changed_answer": 49,
+          "changed_pair": 81,
+          "complete_gains": 61,
+          "complete_losses": 0,
+          "exact_gains": 0,
+          "exact_losses": 11,
+          "lexical": {
+            "causal_nll": 3.224347844111979,
+            "complete_hits": 181,
+            "exact": 116,
+            "exact_given_complete_count": 116,
+            "first": 166,
+            "first_nll": 2.946616693327087,
+            "masked_nll": 3.224476833337575,
+            "ranks": {
+              "anchor": {
+                "first": 64,
+                "missing": 0,
+                "second": 0
+              },
+              "operand_one": {
+                "first": 56,
+                "missing": 6,
+                "second": 2
+              },
+              "operand_two": {
+                "first": 4,
+                "missing": 4,
+                "second": 56
+              },
+              "reply": {
+                "first": 110,
+                "missing": 69,
+                "second": 13
+              },
+              "stale": {
+                "first": 13,
+                "missing": 6,
+                "second": 45
+              }
+            },
+            "stale": 1,
+            "stale_queries": 64
+          },
+          "newly_complete_exact": {
+            "lexical": 0,
+            "protected": 0
+          },
+          "protected": {
+            "causal_nll": 2.4523111424635893,
+            "complete_hits": 242,
+            "exact": 105,
+            "exact_given_complete_count": 105,
+            "first": 165,
+            "first_nll": 2.1672330973524367,
+            "masked_nll": 2.452481215391586,
+            "ranks": {
+              "anchor": {
+                "first": 64,
+                "missing": 0,
+                "second": 0
+              },
+              "operand_one": {
+                "first": 56,
+                "missing": 6,
+                "second": 2
+              },
+              "operand_two": {
+                "first": 4,
+                "missing": 4,
+                "second": 56
+              },
+              "reply": {
+                "first": 110,
+                "missing": 8,
+                "second": 74
+              },
+              "stale": {
+                "first": 13,
+                "missing": 6,
+                "second": 45
+              }
+            },
+            "stale": 1,
+            "stale_queries": 64
+          },
+          "queries": 256,
+          "tokens": 1005
+        },
+        "english": {
+          "changed_answer": 36,
+          "changed_pair": 83,
+          "complete_gains": 58,
+          "complete_losses": 0,
+          "exact_gains": 0,
+          "exact_losses": 14,
+          "lexical": {
+            "causal_nll": 2.8171090680798536,
+            "complete_hits": 178,
+            "exact": 119,
+            "exact_given_complete_count": 119,
+            "first": 159,
+            "first_nll": 2.562780114581983,
+            "masked_nll": 2.8172320838365517,
+            "ranks": {
+              "anchor": {
+                "first": 59,
+                "missing": 4,
+                "second": 1
+              },
+              "operand_one": {
+                "first": 52,
+                "missing": 7,
+                "second": 5
+              },
+              "operand_two": {
+                "first": 7,
+                "missing": 5,
+                "second": 52
+              },
+              "reply": {
+                "first": 113,
+                "missing": 70,
+                "second": 9
+              },
+              "stale": {
+                "first": 7,
+                "missing": 10,
+                "second": 47
+              }
+            },
+            "stale": 1,
+            "stale_queries": 64
+          },
+          "newly_complete_exact": {
+            "lexical": 0,
+            "protected": 0
+          },
+          "protected": {
+            "causal_nll": 2.515656355955831,
+            "complete_hits": 236,
+            "exact": 105,
+            "exact_given_complete_count": 105,
+            "first": 156,
+            "first_nll": 2.2681336862951866,
+            "masked_nll": 2.5155566560640423,
+            "ranks": {
+              "anchor": {
+                "first": 59,
+                "missing": 4,
+                "second": 1
+              },
+              "operand_one": {
+                "first": 52,
+                "missing": 7,
+                "second": 5
+              },
+              "operand_two": {
+                "first": 7,
+                "missing": 5,
+                "second": 52
+              },
+              "reply": {
+                "first": 113,
+                "missing": 12,
+                "second": 67
+              },
+              "stale": {
+                "first": 7,
+                "missing": 10,
+                "second": 47
+              }
+            },
+            "stale": 1,
+            "stale_queries": 64
+          },
+          "queries": 256,
+          "tokens": 994
+        }
+      },
+      "overall": {
+        "counts": {
+          "changed_answer": 85,
+          "changed_pair": 164,
+          "complete_gains": 119,
+          "complete_losses": 0,
+          "exact_gains": 0,
+          "exact_losses": 25,
+          "lexical": {
+            "causal_nll": 3.021848922963438,
+            "complete_hits": 359,
+            "exact": 235,
+            "exact_given_complete_count": 235,
+            "first": 325,
+            "first_nll": 2.754698403954535,
+            "masked_nll": 3.0219749418898427,
+            "ranks": {
+              "anchor": {
+                "first": 123,
+                "missing": 4,
+                "second": 1
+              },
+              "operand_one": {
+                "first": 108,
+                "missing": 13,
+                "second": 7
+              },
+              "operand_two": {
+                "first": 11,
+                "missing": 9,
+                "second": 108
+              },
+              "reply": {
+                "first": 223,
+                "missing": 139,
+                "second": 22
+              },
+              "stale": {
+                "first": 20,
+                "missing": 16,
+                "second": 92
+              }
+            },
+            "stale": 2,
+            "stale_queries": 128
+          },
+          "newly_complete_exact": {
+            "lexical": 0,
+            "protected": 0
+          },
+          "protected": {
+            "causal_nll": 2.4838094627293663,
+            "complete_hits": 478,
+            "exact": 210,
+            "exact_given_complete_count": 210,
+            "first": 321,
+            "first_nll": 2.2176833918238117,
+            "masked_nll": 2.483845391493848,
+            "ranks": {
+              "anchor": {
+                "first": 123,
+                "missing": 4,
+                "second": 1
+              },
+              "operand_one": {
+                "first": 108,
+                "missing": 13,
+                "second": 7
+              },
+              "operand_two": {
+                "first": 11,
+                "missing": 9,
+                "second": 108
+              },
+              "reply": {
+                "first": 223,
+                "missing": 20,
+                "second": 141
+              },
+              "stale": {
+                "first": 20,
+                "missing": 16,
+                "second": 92
+              }
+            },
+            "stale": 2,
+            "stale_queries": 128
+          },
+          "queries": 512,
+          "tokens": 1999
+        },
+        "protected_minus_lexical": {
+          "causal_nll": {
+            "ci95": [
+              -0.7607876674540822,
+              -0.35684090521453693
+            ],
+            "estimate": -0.5380394602340719
+          },
+          "complete": {
+            "ci95": [
+              0.22265625,
+              0.2421875
+            ],
+            "estimate": 0.232421875
+          },
+          "exact": {
+            "ci95": [
+              -0.06640625,
+              -0.037109375
+            ],
+            "estimate": -0.048828125
+          },
+          "first": {
+            "ci95": [
+              -0.021484375,
+              0.005859375
+            ],
+            "estimate": -0.0078125
+          },
+          "first_nll": {
+            "ci95": [
+              -0.8004690664412919,
+              -0.3119997746971422
+            ],
+            "estimate": -0.5370150121307233
+          },
+          "masked_nll": {
+            "ci95": [
+              -0.7607876757468903,
+              -0.35686820507713474
+            ],
+            "estimate": -0.5381295503959946
+          }
+        }
+      },
+      "tasks": {
+        "math": {
+          "counts": {
+            "changed_answer": 1,
+            "changed_pair": 1,
+            "complete_gains": 0,
+            "complete_losses": 0,
+            "exact_gains": 0,
+            "exact_losses": 0,
+            "lexical": {
+              "causal_nll": 2.0797350751658494,
+              "complete_hits": 114,
+              "exact": 0,
+              "exact_given_complete_count": 0,
+              "first": 79,
+              "first_nll": 1.442799404496327,
+              "masked_nll": 2.080040480096706,
+              "ranks": {
+                "operand_one": {
+                  "first": 108,
+                  "missing": 13,
+                  "second": 7
+                },
+                "operand_two": {
+                  "first": 11,
+                  "missing": 9,
+                  "second": 108
+                }
+              }
+            },
+            "newly_complete_exact": {
+              "lexical": 0,
+              "protected": 0
+            },
+            "protected": {
+              "causal_nll": 2.078173908250121,
+              "complete_hits": 114,
+              "exact": 0,
+              "exact_given_complete_count": 0,
+              "first": 79,
+              "first_nll": 1.440878385445103,
+              "masked_nll": 2.0785797929660808,
+              "ranks": {
+                "operand_one": {
+                  "first": 108,
+                  "missing": 13,
+                  "second": 7
+                },
+                "operand_two": {
+                  "first": 11,
+                  "missing": 9,
+                  "second": 108
+                }
+              }
+            },
+            "queries": 128,
+            "tokens": 463
+          },
+          "protected_minus_lexical": {
+            "causal_nll": {
+              "ci95": [
+                -0.004673406995576003,
+                0.0
+              ],
+              "estimate": -0.0015611669157287729
+            },
+            "complete": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            },
+            "exact": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            },
+            "first": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            },
+            "first_nll": {
+              "ci95": [
+                -0.00576305715367198,
+                0.0
+              ],
+              "estimate": -0.0019210190512239933
+            },
+            "masked_nll": {
+              "ci95": [
+                -0.004372617294048441,
+                0.0
+              ],
+              "estimate": -0.001460687130625253
+            }
+          }
+        },
+        "related": {
+          "counts": {
+            "changed_answer": 55,
+            "changed_pair": 120,
+            "complete_gains": 119,
+            "complete_losses": 0,
+            "exact_gains": 0,
+            "exact_losses": 0,
+            "lexical": {
+              "causal_nll": 8.79625766724348,
+              "complete_hits": 0,
+              "exact": 0,
+              "exact_given_complete_count": 0,
+              "first": 4,
+              "first_nll": 8.499341383576393,
+              "masked_nll": 8.796467430889606,
+              "ranks": {
+                "anchor": {
+                  "first": 123,
+                  "missing": 4,
+                  "second": 1
+                },
+                "reply": {
+                  "first": 0,
+                  "missing": 128,
+                  "second": 0
+                }
+              }
+            },
+            "newly_complete_exact": {
+              "lexical": 0,
+              "protected": 0
+            },
+            "protected": {
+              "causal_nll": 5.923902936279774,
+              "complete_hits": 119,
+              "exact": 0,
+              "exact_given_complete_count": 0,
+              "first": 11,
+              "first_nll": 5.701588431373239,
+              "masked_nll": 5.923516474664211,
+              "ranks": {
+                "anchor": {
+                  "first": 123,
+                  "missing": 4,
+                  "second": 1
+                },
+                "reply": {
+                  "first": 0,
+                  "missing": 9,
+                  "second": 119
+                }
+              }
+            },
+            "queries": 128,
+            "tokens": 512
+          },
+          "protected_minus_lexical": {
+            "causal_nll": {
+              "ci95": [
+                -3.6725263154134153,
+                -2.2219022544100895
+              ],
+              "estimate": -2.872354730963707
+            },
+            "complete": {
+              "ci95": [
+                0.890625,
+                0.96875
+              ],
+              "estimate": 0.9296875
+            },
+            "exact": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            },
+            "first": {
+              "ci95": [
+                0.0234375,
+                0.0859375
+              ],
+              "estimate": 0.0546875
+            },
+            "first_nll": {
+              "ci95": [
+                -3.8281218014657497,
+                -1.9190164934843779
+              ],
+              "estimate": -2.7977529522031546
+            },
+            "masked_nll": {
+              "ci95": [
+                -3.6732075194828213,
+                -2.2224621948786094
+              ],
+              "estimate": -2.872950956225395
+            }
+          }
+        },
+        "span": {
+          "counts": {
+            "changed_answer": 27,
+            "changed_pair": 38,
+            "complete_gains": 0,
+            "complete_losses": 0,
+            "exact_gains": 0,
+            "exact_losses": 25,
+            "lexical": {
+              "causal_nll": 0.4030414519656915,
+              "complete_hits": 124,
+              "exact": 122,
+              "exact_given_complete_count": 122,
+              "first": 123,
+              "first_nll": 0.38931157400656957,
+              "masked_nll": 0.4030503050016705,
+              "ranks": {
+                "reply": {
+                  "first": 124,
+                  "missing": 4,
+                  "second": 0
+                }
+              }
+            },
+            "newly_complete_exact": {
+              "lexical": 0,
+              "protected": 0
+            },
+            "protected": {
+              "causal_nll": 1.1516331950260792,
+              "complete_hits": 124,
+              "exact": 97,
+              "exact_given_complete_count": 97,
+              "first": 112,
+              "first_nll": 1.0290493840147974,
+              "masked_nll": 1.1517435585847124,
+              "ranks": {
+                "reply": {
+                  "first": 124,
+                  "missing": 4,
+                  "second": 0
+                }
+              }
+            },
+            "queries": 128,
+            "tokens": 512
+          },
+          "protected_minus_lexical": {
+            "causal_nll": {
+              "ci95": [
+                0.5594245046086144,
+                0.9933766726317113
+              ],
+              "estimate": 0.7485917430603877
+            },
+            "complete": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            },
+            "exact": {
+              "ci95": [
+                -0.265625,
+                -0.1484375
+              ],
+              "estimate": -0.1953125
+            },
+            "first": {
+              "ci95": [
+                -0.1328125,
+                -0.0390625
+              ],
+              "estimate": -0.0859375
+            },
+            "first_nll": {
+              "ci95": [
+                0.4523339114675764,
+                0.875126043432101
+              ],
+              "estimate": 0.6397378100082278
+            },
+            "masked_nll": {
+              "ci95": [
+                0.5594659523048904,
+                0.9935541550294142
+              ],
+              "estimate": 0.748693253583042
+            }
+          }
+        },
+        "update": {
+          "counts": {
+            "changed_answer": 2,
+            "changed_pair": 5,
+            "complete_gains": 0,
+            "complete_losses": 0,
+            "exact_gains": 0,
+            "exact_losses": 0,
+            "lexical": {
+              "causal_nll": 0.7181982581387274,
+              "complete_hits": 121,
+              "exact": 113,
+              "exact_given_complete_count": 113,
+              "first": 119,
+              "first_nll": 0.6873412537388504,
+              "masked_nll": 0.7181954800325911,
+              "ranks": {
+                "reply": {
+                  "first": 99,
+                  "missing": 7,
+                  "second": 22
+                },
+                "stale": {
+                  "first": 20,
+                  "missing": 16,
+                  "second": 92
+                }
+              },
+              "stale": 2,
+              "stale_queries": 128
+            },
+            "newly_complete_exact": {
+              "lexical": 0,
+              "protected": 0
+            },
+            "protected": {
+              "causal_nll": 0.7427072211867198,
+              "complete_hits": 121,
+              "exact": 113,
+              "exact_given_complete_count": 113,
+              "first": 119,
+              "first_nll": 0.6992173664621077,
+              "masked_nll": 0.7427565555262845,
+              "ranks": {
+                "reply": {
+                  "first": 99,
+                  "missing": 7,
+                  "second": 22
+                },
+                "stale": {
+                  "first": 20,
+                  "missing": 16,
+                  "second": 92
+                }
+              },
+              "stale": 2,
+              "stale_queries": 128
+            },
+            "queries": 128,
+            "tokens": 512
+          },
+          "protected_minus_lexical": {
+            "causal_nll": {
+              "ci95": [
+                0.0,
+                0.06243684788933024
+              ],
+              "estimate": 0.024508963047992438
+            },
+            "complete": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            },
+            "exact": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            },
+            "first": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            },
+            "first_nll": {
+              "ci95": [
+                0.0,
+                0.03548867889912799
+              ],
+              "estimate": 0.011876112723257393
+            },
+            "masked_nll": {
+              "ci95": [
+                0.0,
+                0.062422711635008454
+              ],
+              "estimate": 0.024561075493693352
+            },
+            "stale": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            }
+          }
+        }
+      }
+    },
+    "paired_inputs": "51fc1b8d5316d10be5e43e5898fcd7ca0b0efeb356f0100aae85687576c6a7b3",
+    "single": {
+      "latest": {
+        "counts": {
+          "changed_answer": 0,
+          "changed_pair": 0,
+          "complete_gains": 0,
+          "complete_losses": 0,
+          "exact_gains": 0,
+          "exact_losses": 0,
+          "lexical": {
+            "causal_nll": 4.401174473762512,
+            "complete_hits": 40,
+            "exact": 4,
+            "exact_given_complete_count": 4,
+            "first": 7,
+            "first_nll": 4.1112596489489075,
+            "masked_nll": 4.401267597079277,
+            "ranks": {
+              "reply": {
+                "first": 30,
+                "missing": 0,
+                "second": 10
+              },
+              "stale": {
+                "first": 10,
+                "missing": 0,
+                "second": 30
+              }
+            },
+            "stale": 0,
+            "stale_queries": 40
+          },
+          "newly_complete_exact": {
+            "lexical": 0,
+            "protected": 0
+          },
+          "protected": {
+            "causal_nll": 4.401174473762512,
+            "complete_hits": 40,
+            "exact": 4,
+            "exact_given_complete_count": 4,
+            "first": 7,
+            "first_nll": 4.1112596489489075,
+            "masked_nll": 4.401267597079277,
+            "ranks": {
+              "reply": {
+                "first": 30,
+                "missing": 0,
+                "second": 10
+              },
+              "stale": {
+                "first": 10,
+                "missing": 0,
+                "second": 30
+              }
+            },
+            "stale": 0,
+            "stale_queries": 40
+          },
+          "queries": 40,
+          "tokens": 160
+        },
+        "protected_minus_lexical": {
+          "causal_nll": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "complete": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "exact": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "first": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "first_nll": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "masked_nll": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "stale": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          }
+        }
+      },
+      "original": {
+        "counts": {
+          "changed_answer": 4,
+          "changed_pair": 13,
+          "complete_gains": 0,
+          "complete_losses": 0,
+          "exact_gains": 0,
+          "exact_losses": 0,
+          "lexical": {
+            "causal_nll": 4.525401214510202,
+            "complete_hits": 40,
+            "exact": 4,
+            "exact_given_complete_count": 4,
+            "first": 9,
+            "first_nll": 4.2354346446692945,
+            "masked_nll": 4.525654704868794,
+            "ranks": {
+              "reply": {
+                "first": 40,
+                "missing": 0,
+                "second": 0
+              }
+            }
+          },
+          "newly_complete_exact": {
+            "lexical": 0,
+            "protected": 0
+          },
+          "protected": {
+            "causal_nll": 4.441942282021046,
+            "complete_hits": 40,
+            "exact": 4,
+            "exact_given_complete_count": 4,
+            "first": 11,
+            "first_nll": 4.132048831135035,
+            "masked_nll": 4.442210419476032,
+            "ranks": {
+              "reply": {
+                "first": 40,
+                "missing": 0,
+                "second": 0
+              }
+            }
+          },
+          "queries": 40,
+          "tokens": 160
+        },
+        "protected_minus_lexical": {
+          "causal_nll": {
+            "ci95": [
+              -0.19548917209729552,
+              0.02448563778772941
+            ],
+            "estimate": -0.08345893248915673
+          },
+          "complete": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "exact": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "first": {
+            "ci95": [
+              0.0,
+              0.125
+            ],
+            "estimate": 0.05
+          },
+          "first_nll": {
+            "ci95": [
+              -0.25300686569884423,
+              0.03482601627707477
+            ],
+            "estimate": -0.1033858135342598
+          },
+          "masked_nll": {
+            "ci95": [
+              -0.1954600331187248,
+              0.024548105970025005
+            ],
+            "estimate": -0.08344428539276123
+          }
+        }
+      },
+      "removed": {
+        "counts": {
+          "changed_answer": 3,
+          "changed_pair": 7,
+          "exact_gains": 0,
+          "exact_losses": 0,
+          "lexical": {
+            "causal_nll": 10.606736969947814,
+            "exact": 0,
+            "first": 0,
+            "first_nll": 10.236470866203309,
+            "masked_nll": 10.606432104110718
+          },
+          "protected": {
+            "causal_nll": 10.599816608428956,
+            "exact": 0,
+            "first": 0,
+            "first_nll": 10.248444938659668,
+            "masked_nll": 10.599593114852905
+          },
+          "queries": 40,
+          "tokens": 160
+        },
+        "protected_minus_lexical": {
+          "causal_nll": {
+            "ci95": [
+              -0.016237993836402894,
+              -0.00013914108276367188
+            ],
+            "estimate": -0.006920361518859863
+          },
+          "exact": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "first": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "first_nll": {
+            "ci95": [
+              -0.004241025447845459,
+              0.0400154000520706
+            ],
+            "estimate": 0.011974072456359864
+          },
+          "masked_nll": {
+            "ci95": [
+              -0.016009843945503234,
+              -0.00011472821235656772
+            ],
+            "estimate": -0.0068389892578125
+          }
+        }
+      },
+      "unrelated": {
+        "counts": {
+          "changed_answer": 6,
+          "changed_pair": 14,
+          "complete_gains": 0,
+          "complete_losses": 0,
+          "exact_gains": 0,
+          "exact_losses": 1,
+          "lexical": {
+            "causal_nll": 4.928965851664543,
+            "complete_hits": 40,
+            "exact": 2,
+            "exact_given_complete_count": 2,
+            "first": 3,
+            "first_nll": 4.791690102219581,
+            "masked_nll": 4.929188966751099,
+            "ranks": {
+              "reply": {
+                "first": 40,
+                "missing": 0,
+                "second": 0
+              }
+            }
+          },
+          "newly_complete_exact": {
+            "lexical": 0,
+            "protected": 0
+          },
+          "protected": {
+            "causal_nll": 4.965944540500641,
+            "complete_hits": 40,
+            "exact": 1,
+            "exact_given_complete_count": 1,
+            "first": 2,
+            "first_nll": 4.8262171924114226,
+            "masked_nll": 4.965756100416184,
+            "ranks": {
+              "reply": {
+                "first": 40,
+                "missing": 0,
+                "second": 0
+              }
+            }
+          },
+          "queries": 40,
+          "tokens": 160
+        },
+        "protected_minus_lexical": {
+          "causal_nll": {
+            "ci95": [
+              -0.0755953848361969,
+              0.20747602880001062
+            ],
+            "estimate": 0.036978688836097715
+          },
+          "complete": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "exact": {
+            "ci95": [
+              -0.075,
+              0.0
+            ],
+            "estimate": -0.025
+          },
+          "first": {
+            "ci95": [
+              -0.075,
+              0.0
+            ],
+            "estimate": -0.025
+          },
+          "first_nll": {
+            "ci95": [
+              -0.08309142351150513,
+              0.2164750674366951
+            ],
+            "estimate": 0.03452709019184112
+          },
+          "masked_nll": {
+            "ci95": [
+              -0.0758913241326809,
+              0.2070479871332645
+            ],
+            "estimate": 0.036567133665084836
+          }
+        }
+      }
+    }
+  }
+}

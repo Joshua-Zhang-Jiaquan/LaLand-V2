@@ -1,0 +1,2399 @@
+{
+  "anchor": "17",
+  "campaign_matrix_sha256": "c7250cc4b1ae8b7dd4fbd68ccb2d024dab4aaa67bda477f53cc7e47ec7261a63",
+  "initialization": {
+    "08_09": {
+      "changed": [
+        "copy_head.k.weight",
+        "copy_head.q.weight",
+        "copy_head.slot",
+        "copy_head.source"
+      ],
+      "shared": 48
+    },
+    "08_10": {
+      "changed": [
+        "copy_head.k.weight",
+        "copy_head.q.weight",
+        "copy_head.slot",
+        "copy_head.source"
+      ],
+      "shared": 48
+    },
+    "08_11": {
+      "changed": [
+        "copy_head.k.weight",
+        "copy_head.q.weight",
+        "copy_head.slot",
+        "copy_head.source"
+      ],
+      "shared": 48
+    },
+    "08_14": {
+      "changed": [],
+      "shared": 48
+    },
+    "08_17": {
+      "changed": [],
+      "shared": 48
+    },
+    "09_10": {
+      "changed": [],
+      "shared": 48
+    },
+    "17_21": {
+      "changed": [
+        "copy_head.k.weight",
+        "copy_head.q.weight",
+        "copy_head.slot",
+        "copy_head.source"
+      ],
+      "shared": 48
+    },
+    "17_25": {
+      "changed": [],
+      "shared": 48
+    },
+    "17_27": {
+      "changed": [],
+      "shared": 48
+    },
+    "21_22": {
+      "changed": [
+        "copy_head.k.weight",
+        "copy_head.q.weight",
+        "copy_head.slot",
+        "copy_head.source",
+        "refiner.cells.0.cond.weight",
+        "refiner.cells.0.down.weight",
+        "refiner.cells.0.out.weight",
+        "refiner.cells.0.qkv.weight",
+        "refiner.cells.0.up.weight",
+        "refiner.exact.weight",
+        "refiner.output.weight",
+        "refiner.project.weight"
+      ],
+      "shared": 60
+    },
+    "21_23": {
+      "changed": [
+        "copy_head.k.weight",
+        "copy_head.q.weight",
+        "copy_head.slot",
+        "copy_head.source",
+        "refiner.cells.0.cond.weight",
+        "refiner.cells.0.down.weight",
+        "refiner.cells.0.out.weight",
+        "refiner.cells.0.qkv.weight",
+        "refiner.cells.0.up.weight",
+        "refiner.exact.weight",
+        "refiner.output.weight",
+        "refiner.project.weight"
+      ],
+      "shared": 59
+    },
+    "21_28": {
+      "changed": [],
+      "shared": 60
+    },
+    "21_31": {
+      "changed": [],
+      "shared": 60
+    },
+    "21_32": {
+      "changed": [],
+      "shared": 60
+    },
+    "21_33": {
+      "changed": [
+        "copy_head.k.weight",
+        "copy_head.q.weight",
+        "copy_head.slot",
+        "copy_head.source",
+        "refiner.cells.0.cond.weight",
+        "refiner.cells.0.down.weight",
+        "refiner.cells.0.out.weight",
+        "refiner.cells.0.qkv.weight",
+        "refiner.cells.0.up.weight",
+        "refiner.exact.weight",
+        "refiner.output.weight",
+        "refiner.project.weight"
+      ],
+      "shared": 60
+    },
+    "23_24": {
+      "changed": [
+        "copy_head.k.weight",
+        "copy_head.q.weight",
+        "copy_head.slot",
+        "copy_head.source",
+        "refiner.cells.0.clock.weight",
+        "refiner.cells.0.cond.weight",
+        "refiner.cells.0.down.weight",
+        "refiner.cells.0.out.weight",
+        "refiner.cells.0.qkv.weight",
+        "refiner.cells.0.up.weight",
+        "refiner.exact.weight",
+        "refiner.output.weight",
+        "refiner.project.weight"
+      ],
+      "shared": 60
+    }
+  },
+  "memory": {
+    "additive": {
+      "corrected": {
+        "max_abs": 4.57212058222467e-05,
+        "rel_l2": 4.192532371591434e-08
+      },
+      "full": {
+        "max_abs": 3.3679076238968264e-05,
+        "rel_l2": 3.203389288388952e-08
+      },
+      "keys": {
+        "max_abs": 6.345071055235962e-06,
+        "rel_l2": 1.0427419813942999e-07
+      },
+      "values": {
+        "max_abs": 7.624406663353511e-06,
+        "rel_l2": 8.937163028353787e-08
+      }
+    },
+    "forget": {
+      "corrected": {
+        "max_abs": 4.622124968989283e-05,
+        "rel_l2": 2.2924557523144776e-07
+      },
+      "forget": {
+        "max_abs": 1.4783665395867729e-05,
+        "rel_l2": 3.905811862942615e-07
+      },
+      "full": {
+        "max_abs": 5.047850106620899e-05,
+        "rel_l2": 1.951151309146775e-07
+      },
+      "keys": {
+        "max_abs": 3.844072017145095e-06,
+        "rel_l2": 2.1749497104483957e-07
+      },
+      "values": {
+        "max_abs": 4.992232954137421e-06,
+        "rel_l2": 1.9575538155256004e-07
+      }
+    },
+    "gated": {
+      "corrected": {
+        "max_abs": 2.0805229361542388e-05,
+        "rel_l2": 2.2088293038082915e-07
+      },
+      "forget": {
+        "max_abs": 4.686473221937604e-06,
+        "rel_l2": 3.4537690000739154e-07
+      },
+      "full": {
+        "max_abs": 2.6007139823036596e-05,
+        "rel_l2": 1.8634639546882466e-07
+      },
+      "keys": {
+        "max_abs": 3.1857474169783018e-06,
+        "rel_l2": 2.208582781567256e-07
+      },
+      "values": {
+        "max_abs": 3.2129637448363724e-06,
+        "rel_l2": 2.0176732028237395e-07
+      },
+      "write": {
+        "max_abs": 3.8278651288692345e-06,
+        "rel_l2": 2.1648574044532784e-07
+      }
+    },
+    "write": {
+      "corrected": {
+        "max_abs": 2.1513522398208806e-05,
+        "rel_l2": 4.849490327631779e-08
+      },
+      "full": {
+        "max_abs": 1.4924287285111859e-05,
+        "rel_l2": 4.087902553313362e-08
+      },
+      "keys": {
+        "max_abs": 3.9773407571885855e-06,
+        "rel_l2": 1.2050505966666113e-07
+      },
+      "values": {
+        "max_abs": 3.7128214422921246e-06,
+        "rel_l2": 1.0155655927170529e-07
+      },
+      "write": {
+        "max_abs": 6.9942560294578016e-06,
+        "rel_l2": 1.2531975872850176e-07
+      }
+    }
+  },
+  "native": "a721636ed5018f4b4cc0f0948eca92cb01b973627ea12e20de39f6c81243f802",
+  "placement": {
+    "1b_23": {
+      "basis_device": "cpu",
+      "basis_shape": [
+        640,
+        256
+      ],
+      "project_device": "meta",
+      "unequal_buffers": [
+        "refiner.target_basis"
+      ]
+    },
+    "1b_24": {
+      "basis_device": "cpu",
+      "basis_shape": [
+        640,
+        256
+      ],
+      "project_device": "meta",
+      "unequal_buffers": [
+        "refiner.target_basis"
+      ]
+    },
+    "200m_23": {
+      "basis_device": "cpu",
+      "basis_shape": [
+        640,
+        160
+      ],
+      "project_device": "meta",
+      "unequal_buffers": [
+        "refiner.target_basis"
+      ]
+    },
+    "200m_24": {
+      "basis_device": "cpu",
+      "basis_shape": [
+        640,
+        160
+      ],
+      "project_device": "meta",
+      "unequal_buffers": [
+        "refiner.target_basis"
+      ]
+    }
+  },
+  "prefix": {
+    "07": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "08": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "09": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "10": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "11": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "12": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "13": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "14": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "15": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "16": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "17": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "18": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "19": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "20": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "21": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "22": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "23": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "24": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "25": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "26": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "27": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "28": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "29": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "30": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "31": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "32": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "33": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    },
+    "stress": {
+      "max_abs_future_effect": 0.0,
+      "max_abs_live_error": 0.0
+    }
+  },
+  "replay": {
+    "07": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 0.001220703125,
+            "rel_l2": 0.0030994406007930284
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 5.403051987228724e-08
+          },
+          "tensors": 40,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 0.0015869140625,
+            "rel_l2": 0.0030402729184249903
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.010104130860891e-08
+          },
+          "tensors": 40,
+          "worst_gradient": "encoder.1.out.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 1.7881393432617188e-07,
+            "rel_l2": 4.295231945387012e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 4.9568837149962925e-08
+          },
+          "tensors": 40,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 1.4901161193847656e-07,
+            "rel_l2": 4.673914230729146e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.505046088427044e-08
+          },
+          "tensors": 40,
+          "worst_gradient": "encoder.0.out.weight"
+        }
+      }
+    },
+    "08": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 0.001220703125,
+            "rel_l2": 0.0031076595243125673
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 4.111419351715469e-08
+          },
+          "tensors": 48,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 0.0015869140625,
+            "rel_l2": 0.0030310941593027015
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 4.95652150661481e-08
+          },
+          "tensors": 48,
+          "worst_gradient": "encoder.1.out.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 1.6391277313232422e-07,
+            "rel_l2": 4.3091862485953895e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 4.9564290360051246e-08
+          },
+          "tensors": 48,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 1.210719347000122e-07,
+            "rel_l2": 4.6921306350474836e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.83680240738445e-08
+          },
+          "tensors": 48,
+          "worst_gradient": "table.weight"
+        }
+      }
+    },
+    "09": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 0.00164794921875,
+            "rel_l2": 0.0031359699018879356
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 4.1188784025678085e-08
+          },
+          "tensors": 50,
+          "worst_gradient": "encoder.0.out.weight"
+        },
+        "singleton": {
+          "grad": {
+            "max_abs": 0.001669168472290039,
+            "rel_l2": 0.0030277869156826597
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 5.960464477539063e-08,
+            "rel_l2": 3.4225622417758224e-11
+          },
+          "tensors": 50,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "stream": {
+          "checkpoint_max_abs": 0.0,
+          "grad": {
+            "max_abs": 0.001953125,
+            "rel_l2": 0.0031609347031109573
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 5.960464477539063e-08,
+            "rel_l2": 3.4225622417758224e-11
+          },
+          "tensors": 50,
+          "worst_gradient": "encoder.1.out.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 2.905726432800293e-07,
+            "rel_l2": 4.891990050157703e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.836807530199835e-08
+          },
+          "tensors": 50,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "singleton": {
+          "grad": {
+            "max_abs": 1.6391277313232422e-07,
+            "rel_l2": 3.7203964411113355e-07
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 4.9564965595378777e-08
+          },
+          "tensors": 50,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "stream": {
+          "checkpoint_max_abs": 0.0,
+          "grad": {
+            "max_abs": 1.6391277313232422e-07,
+            "rel_l2": 4.132525689955574e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 4.956402319997746e-08
+          },
+          "tensors": 50,
+          "worst_gradient": "encoder.1.out.weight"
+        }
+      }
+    },
+    "10": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 0.0013427734375,
+            "rel_l2": 0.003067353684741413
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 4.111899659327865e-08
+          },
+          "tensors": 50,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 0.00152587890625,
+            "rel_l2": 0.003097613422655787
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.009421801755583e-08
+          },
+          "tensors": 50,
+          "worst_gradient": "encoder.1.out.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 1.7881393432617188e-07,
+            "rel_l2": 5.028616626073631e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 8.5847837781978e-08
+          },
+          "tensors": 50,
+          "worst_gradient": "encoder.0.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 1.2665987014770508e-07,
+            "rel_l2": 4.3485283069598903e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.009464289378712e-08
+          },
+          "tensors": 50,
+          "worst_gradient": "encoder.0.out.weight"
+        }
+      }
+    },
+    "11": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 0.00128173828125,
+            "rel_l2": 0.0031717556287212713
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 5.4082075808135356e-08
+          },
+          "tensors": 52,
+          "worst_gradient": "encoder.0.out.weight"
+        },
+        "singleton": {
+          "grad": {
+            "max_abs": 0.0016107559204101562,
+            "rel_l2": 0.0030745526487365436
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.504809364976609e-08
+          },
+          "tensors": 52,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "stream": {
+          "checkpoint_max_abs": 0.0,
+          "grad": {
+            "max_abs": 0.001861572265625,
+            "rel_l2": 0.0031161840592835595
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.504809364976609e-08
+          },
+          "tensors": 52,
+          "worst_gradient": "encoder.1.out.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 3.2782554626464844e-07,
+            "rel_l2": 4.813490578959606e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 4.957609989087176e-08
+          },
+          "tensors": 52,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "singleton": {
+          "grad": {
+            "max_abs": 1.7881393432617188e-07,
+            "rel_l2": 4.244396710711338e-07
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.50652166160876e-08
+          },
+          "tensors": 52,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "stream": {
+          "checkpoint_max_abs": 0.0,
+          "grad": {
+            "max_abs": 1.9371509552001953e-07,
+            "rel_l2": 3.9518083992061035e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.506414760349292e-08
+          },
+          "tensors": 52,
+          "worst_gradient": "encoder.1.out.weight"
+        }
+      }
+    },
+    "12": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 0.0010986328125,
+            "rel_l2": 0.0027790241307548208
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 4.76837158203125e-07,
+            "rel_l2": 2.7383227681991747e-10
+          },
+          "tensors": 48,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 0.0013427734375,
+            "rel_l2": 0.003081821025497775
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.5051601073959585e-08
+          },
+          "tensors": 48,
+          "worst_gradient": "encoder.1.out.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 1.7881393432617188e-07,
+            "rel_l2": 5.033818283538532e-07
+          },
+          "loss_abs": 9.5367431640625e-07,
+          "output": {
+            "max_abs": 0.00018310546875,
+            "rel_l2": 1.0515459591175511e-07
+          },
+          "tensors": 48,
+          "worst_gradient": "encoder.0.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 1.1920928955078125e-07,
+            "rel_l2": 3.4223386517965437e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 4.956900726761348e-08
+          },
+          "tensors": 48,
+          "worst_gradient": "encoder.1.out.weight"
+        }
+      }
+    },
+    "13": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 0.001220703125,
+            "rel_l2": 0.0027530946345077317
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 2.9802322387695312e-08,
+            "rel_l2": 1.7114415692878385e-11
+          },
+          "tensors": 52,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 0.001708984375,
+            "rel_l2": 0.0030880454427170308
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 4.956864558611839e-08
+          },
+          "tensors": 52,
+          "worst_gradient": "encoder.1.out.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 1.9371509552001953e-07,
+            "rel_l2": 5.579491948194891e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.837547535430627e-08
+          },
+          "tensors": 52,
+          "worst_gradient": "encoder.0.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 1.6391277313232422e-07,
+            "rel_l2": 4.068638929117417e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 9.913740084237154e-08
+          },
+          "tensors": 52,
+          "worst_gradient": "encoder.0.out.weight"
+        }
+      }
+    },
+    "14": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 0.00140380859375,
+            "rel_l2": 0.0030856981635990276
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 4.1118640528709254e-08
+          },
+          "tensors": 48,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 0.0015869140625,
+            "rel_l2": 0.0030683489070739986
+          },
+          "loss_abs": 9.5367431640625e-07,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.837448194258241e-08
+          },
+          "tensors": 48,
+          "worst_gradient": "encoder.1.out.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 2.086162567138672e-07,
+            "rel_l2": 4.4507272332830084e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.837247766177295e-08
+          },
+          "tensors": 48,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 1.341104507446289e-07,
+            "rel_l2": 4.3808593194753196e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.009847337544541e-08
+          },
+          "tensors": 48,
+          "worst_gradient": "encoder.1.out.weight"
+        }
+      }
+    },
+    "15": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 2.2649765014648438e-05,
+            "rel_l2": 0.0020846706269224764
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 4.956913101809974e-08
+          },
+          "tensors": 46,
+          "worst_gradient": "encoder.0.qkv.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 1.71661376953125e-05,
+            "rel_l2": 0.0020679961739892114
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.009872602844438e-08
+          },
+          "tensors": 46,
+          "worst_gradient": "encoder.0.out.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 3.725290298461914e-09,
+            "rel_l2": 3.8341565921079575e-07
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 8.585352628402395e-08
+          },
+          "tensors": 46,
+          "worst_gradient": "encoder.0.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 3.259629011154175e-09,
+            "rel_l2": 3.494771255813734e-07
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.837326647922831e-08
+          },
+          "tensors": 46,
+          "worst_gradient": "encoder.0.out.weight"
+        }
+      }
+    },
+    "16": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 1.7404556274414062e-05,
+            "rel_l2": 0.002099249246099633
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.5050545755114975e-08
+          },
+          "tensors": 38,
+          "worst_gradient": "encoder.1.qkv.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 1.6927719116210938e-05,
+            "rel_l2": 0.002049872461905411
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0,
+            "rel_l2": 0.0
+          },
+          "tensors": 38,
+          "worst_gradient": "encoder.0.out.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 2.7939677238464355e-09,
+            "rel_l2": 3.6824614184333714e-07
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 1.9073486328125e-06,
+            "rel_l2": 1.1291698416304866e-09
+          },
+          "tensors": 38,
+          "worst_gradient": "encoder.1.qkv.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 3.259629011154175e-09,
+            "rel_l2": 3.507135353638128e-07
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 1.9073486328125e-06,
+            "rel_l2": 1.1291698416304866e-09
+          },
+          "tensors": 38,
+          "worst_gradient": "projection.weight"
+        }
+      }
+    },
+    "17": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 2.0742416381835938e-05,
+            "rel_l2": 0.0021940803320437295
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.837253139518795e-08
+          },
+          "tensors": 46,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "singleton": {
+          "grad": {
+            "max_abs": 1.653376966714859e-05,
+            "rel_l2": 0.0020667142502684235
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 8.585216225235597e-08
+          },
+          "tensors": 46,
+          "worst_gradient": "projection.weight"
+        },
+        "stream": {
+          "checkpoint_max_abs": 0.0,
+          "grad": {
+            "max_abs": 1.621246337890625e-05,
+            "rel_l2": 0.002038415838381958
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 8.585172388330617e-08
+          },
+          "tensors": 46,
+          "worst_gradient": "encoder.0.qkv.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 3.958120942115784e-09,
+            "rel_l2": 3.932248373296064e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 1.0514648147158253e-07
+          },
+          "tensors": 46,
+          "worst_gradient": "copy_head.gate.weight"
+        },
+        "singleton": {
+          "grad": {
+            "max_abs": 4.6566128730773926e-09,
+            "rel_l2": 3.2682321646067685e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.837156005512689e-08
+          },
+          "tensors": 46,
+          "worst_gradient": "copy_head.gate.weight"
+        },
+        "stream": {
+          "checkpoint_max_abs": 0.0,
+          "grad": {
+            "max_abs": 4.6566128730773926e-09,
+            "rel_l2": 3.7396973974404397e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.837156005512689e-08
+          },
+          "tensors": 46,
+          "worst_gradient": "encoder.0.out.weight"
+        }
+      }
+    },
+    "18": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 0.001220703125,
+            "rel_l2": 0.00312750529091907
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 4.111419351715469e-08
+          },
+          "tensors": 48,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 0.0015869140625,
+            "rel_l2": 0.003033370709542625
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 4.956521802035235e-08
+          },
+          "tensors": 48,
+          "worst_gradient": "encoder.1.out.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 1.6391277313232422e-07,
+            "rel_l2": 4.27240957554206e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 4.9564290360051246e-08
+          },
+          "tensors": 48,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 1.1920928955078125e-07,
+            "rel_l2": 4.6555491792572054e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.83680240738445e-08
+          },
+          "tensors": 48,
+          "worst_gradient": "table.weight"
+        }
+      }
+    },
+    "19": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 0.001220703125,
+            "rel_l2": 0.003126333681931927
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 4.1128169736041456e-08
+          },
+          "tensors": 48,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 0.0015869140625,
+            "rel_l2": 0.003042641725441219
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.5065671232750945e-08
+          },
+          "tensors": 48,
+          "worst_gradient": "encoder.1.out.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 3.129243850708008e-07,
+            "rel_l2": 4.463979199315406e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.504724573770358e-08
+          },
+          "tensors": 48,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 1.341104507446289e-07,
+            "rel_l2": 4.782134793880504e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 2.9802322387695312e-08,
+            "rel_l2": 1.7112912957863075e-11
+          },
+          "tensors": 48,
+          "worst_gradient": "encoder.1.out.weight"
+        }
+      }
+    },
+    "20": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 0.001220703125,
+            "rel_l2": 0.003224938504302755
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 4.111419351715469e-08
+          },
+          "tensors": 48,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 0.0015869140625,
+            "rel_l2": 0.00302199791792797
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 4.956521802035235e-08
+          },
+          "tensors": 48,
+          "worst_gradient": "encoder.1.out.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 1.6391277313232422e-07,
+            "rel_l2": 4.313573341518172e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 4.9564290360051246e-08
+          },
+          "tensors": 48,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 1.1920928955078125e-07,
+            "rel_l2": 4.6486996336276746e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.83680240738445e-08
+          },
+          "tensors": 48,
+          "worst_gradient": "projection.weight"
+        }
+      }
+    },
+    "21": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 2.3245811462402344e-05,
+            "rel_l2": 0.0023855372626286984
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 4.958132019977127e-08
+          },
+          "tensors": 58,
+          "worst_gradient": "encoder.0.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 1.633167266845703e-05,
+            "rel_l2": 0.002196086099460484
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.506466886460044e-08
+          },
+          "tensors": 58,
+          "worst_gradient": "encoder.1.out.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 4.6566128730773926e-09,
+            "rel_l2": 3.9382682745607807e-07
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.83769000043585e-08
+          },
+          "tensors": 58,
+          "worst_gradient": "encoder.0.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 2.7939677238464355e-09,
+            "rel_l2": 3.5438640827443405e-07
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 1.9073486328125e-06,
+            "rel_l2": 1.12894429522946e-09
+          },
+          "tensors": 58,
+          "worst_gradient": "encoder.0.out.weight"
+        }
+      }
+    },
+    "22": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 2.384185791015625e-05,
+            "rel_l2": 0.002441275440428035
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 8.763164434349197e-08
+          },
+          "tensors": 60,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "singleton": {
+          "grad": {
+            "max_abs": 1.919269561767578e-05,
+            "rel_l2": 0.00211407179695855
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.838010194718187e-08
+          },
+          "tensors": 60,
+          "worst_gradient": "encoder.0.qkv.weight"
+        },
+        "stream": {
+          "checkpoint_max_abs": 0.0,
+          "grad": {
+            "max_abs": 1.5974044799804688e-05,
+            "rel_l2": 0.002054318631061233
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.83801000784775e-08
+          },
+          "tensors": 60,
+          "worst_gradient": "encoder.1.qkv.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 3.725290298461914e-09,
+            "rel_l2": 3.8646322812693397e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.5052438328726065e-08
+          },
+          "tensors": 60,
+          "worst_gradient": "encoder.0.out.weight"
+        },
+        "singleton": {
+          "grad": {
+            "max_abs": 1.979060471057892e-09,
+            "rel_l2": 3.0021571492018265e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 1.051573149861782e-07
+          },
+          "tensors": 60,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "stream": {
+          "checkpoint_max_abs": 0.0,
+          "grad": {
+            "max_abs": 3.259629011154175e-09,
+            "rel_l2": 3.464605355994349e-07
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 1.0515767155741537e-07
+          },
+          "tensors": 60,
+          "worst_gradient": "projection.weight"
+        }
+      }
+    },
+    "23": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 2.2411346435546875e-05,
+            "rel_l2": 0.0023170076099670576
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.512182287337879e-08
+          },
+          "tensors": 58,
+          "worst_gradient": "encoder.0.out.weight"
+        },
+        "singleton": {
+          "grad": {
+            "max_abs": 1.6689300537109375e-05,
+            "rel_l2": 0.002198118903243203
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 4.76837158203125e-07,
+            "rel_l2": 2.7649383214523563e-10
+          },
+          "tensors": 58,
+          "worst_gradient": "encoder.0.out.weight"
+        },
+        "stream": {
+          "checkpoint_max_abs": 0.0,
+          "grad": {
+            "max_abs": 1.71661376953125e-05,
+            "rel_l2": 0.002177871886356886
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 5.960464477539063e-08,
+            "rel_l2": 3.4229077109385697e-11
+          },
+          "tensors": 58,
+          "worst_gradient": "encoder.0.out.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 3.725290298461914e-09,
+            "rel_l2": 3.759278240046395e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 1.7881393432617188e-07,
+            "rel_l2": 1.2921207340634e-10
+          },
+          "tensors": 58,
+          "worst_gradient": "encoder.1.qkv.weight"
+        },
+        "singleton": {
+          "grad": {
+            "max_abs": 1.862645149230957e-09,
+            "rel_l2": 2.982890480254184e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.010126813628043e-08
+          },
+          "tensors": 58,
+          "worst_gradient": "projection.weight"
+        },
+        "stream": {
+          "checkpoint_max_abs": 0.0,
+          "grad": {
+            "max_abs": 2.7939677238464355e-09,
+            "rel_l2": 3.462026150496895e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.010126813628043e-08
+          },
+          "tensors": 58,
+          "worst_gradient": "encoder.0.out.weight"
+        }
+      }
+    },
+    "24": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 2.09808349609375e-05,
+            "rel_l2": 0.0022402243958037867
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 1.9073486328125e-06,
+            "rel_l2": 1.311554711590113e-09
+          },
+          "tensors": 60,
+          "worst_gradient": "encoder.0.out.weight"
+        },
+        "singleton": {
+          "grad": {
+            "max_abs": 1.4901161193847656e-05,
+            "rel_l2": 0.00212888061860662
+          },
+          "loss_abs": 9.5367431640625e-07,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.5071252366532006e-08
+          },
+          "tensors": 60,
+          "worst_gradient": "encoder.0.qkv.weight"
+        },
+        "stream": {
+          "checkpoint_max_abs": 0.0,
+          "grad": {
+            "max_abs": 1.4781486243009567e-05,
+            "rel_l2": 0.002047783992632009
+          },
+          "loss_abs": 9.5367431640625e-07,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.5071252366532006e-08
+          },
+          "tensors": 60,
+          "worst_gradient": "projection.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 3.259629011154175e-09,
+            "rel_l2": 3.843612357720665e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 5.960464477539063e-08,
+            "rel_l2": 4.8406279038623604e-11
+          },
+          "tensors": 60,
+          "worst_gradient": "encoder.0.out.weight"
+        },
+        "singleton": {
+          "grad": {
+            "max_abs": 2.0372681319713593e-09,
+            "rel_l2": 3.004209983863489e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.5049894134336466e-08
+          },
+          "tensors": 60,
+          "worst_gradient": "projection.weight"
+        },
+        "stream": {
+          "checkpoint_max_abs": 0.0,
+          "grad": {
+            "max_abs": 3.026798367500305e-09,
+            "rel_l2": 3.494316857078613e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.5049894134336466e-08
+          },
+          "tensors": 60,
+          "worst_gradient": "encoder.0.out.weight"
+        }
+      }
+    },
+    "25": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 1.5348196029663086e-05,
+            "rel_l2": 0.002197221450157653
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 0.00018310546875,
+            "rel_l2": 1.0896685721494504e-07
+          },
+          "tensors": 45,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 1.3579148799180984e-05,
+            "rel_l2": 0.0020863807975358886
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.705029893311313e-08
+          },
+          "tensors": 45,
+          "worst_gradient": "projection.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 3.14321368932724e-09,
+            "rel_l2": 3.7064631507091336e-07
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 8.44049153306454e-08
+          },
+          "tensors": 45,
+          "worst_gradient": "copy_head.gate.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 2.7939677238464355e-09,
+            "rel_l2": 3.5761469730637137e-07
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 5.968359037102214e-08
+          },
+          "tensors": 45,
+          "worst_gradient": "copy_head.gate.weight"
+        }
+      }
+    },
+    "26": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 1.259148120880127e-05,
+            "rel_l2": 0.0021705878056736037
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 8.440082619833166e-08
+          },
+          "tensors": 57,
+          "worst_gradient": "refiner.output.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 1.430511474609375e-05,
+            "rel_l2": 0.0021237137663266646
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0,
+            "rel_l2": 0.0
+          },
+          "tensors": 57,
+          "worst_gradient": "encoder.1.qkv.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 2.0954757928848267e-09,
+            "rel_l2": 3.6750440567644805e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 2.9802322387695312e-08,
+            "rel_l2": 1.6824192740190793e-11
+          },
+          "tensors": 57,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 2.3283064365386963e-09,
+            "rel_l2": 3.5043222129705404e-07
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 4.8728810698298896e-08
+          },
+          "tensors": 57,
+          "worst_gradient": "encoder.1.qkv.weight"
+        }
+      }
+    },
+    "27": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 1.6679055988788605e-05,
+            "rel_l2": 0.0017329686304986612
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.010926527327061e-08
+          },
+          "tensors": 46,
+          "worst_gradient": "projection.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 1.6215257346630096e-05,
+            "rel_l2": 0.0015103902767828518
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.838250871232434e-08
+          },
+          "tensors": 46,
+          "worst_gradient": "projection.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 2.561137080192566e-09,
+            "rel_l2": 2.2023899143697682e-07
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.506826012555869e-08
+          },
+          "tensors": 46,
+          "worst_gradient": "projection.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 2.3283064365386963e-09,
+            "rel_l2": 2.268692879644863e-07
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.838246532770382e-08
+          },
+          "tensors": 46,
+          "worst_gradient": "table.weight"
+        }
+      }
+    },
+    "28": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 1.3262731954455376e-05,
+            "rel_l2": 0.0017345634561014207
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.504903128536591e-08
+          },
+          "tensors": 58,
+          "worst_gradient": "projection.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 1.9138678908348083e-05,
+            "rel_l2": 0.0015914340130918781
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.504903128536591e-08
+          },
+          "tensors": 58,
+          "worst_gradient": "projection.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 2.7939677238464355e-09,
+            "rel_l2": 2.3287948869426717e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.010660964988365e-08
+          },
+          "tensors": 58,
+          "worst_gradient": "table.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 2.7939677238464355e-09,
+            "rel_l2": 2.3358402617625059e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 1.9073486328125e-06,
+            "rel_l2": 1.0952820825128357e-09
+          },
+          "tensors": 58,
+          "worst_gradient": "table.weight"
+        }
+      }
+    },
+    "29": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 1.4394521713256836e-05,
+            "rel_l2": 0.0018178721529189651
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.7066803855898e-08
+          },
+          "tensors": 45,
+          "worst_gradient": "table.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 1.189112663269043e-05,
+            "rel_l2": 0.001575844040522758
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 1.9073486328125e-06,
+            "rel_l2": 1.1100735865533842e-09
+          },
+          "tensors": 45,
+          "worst_gradient": "table.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 2.3283064365386963e-09,
+            "rel_l2": 2.2877511958724666e-07
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 4.76837158203125e-07,
+            "rel_l2": 2.697577392577801e-10
+          },
+          "tensors": 45,
+          "worst_gradient": "table.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 1.862645149230957e-09,
+            "rel_l2": 2.3480035168417613e-07
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.4462803906767235e-08
+          },
+          "tensors": 45,
+          "worst_gradient": "table.weight"
+        }
+      }
+    },
+    "30": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 1.5020370483398438e-05,
+            "rel_l2": 0.0018417744950073316
+          },
+          "loss_abs": 9.5367431640625e-07,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.705603895682377e-08
+          },
+          "tensors": 57,
+          "worst_gradient": "table.weight"
+        },
+        "singleton": {
+          "grad": {
+            "max_abs": 1.4082994312047958e-05,
+            "rel_l2": 0.0018567823995301427
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 6.891986011497245e-08
+          },
+          "tensors": 57,
+          "worst_gradient": "projection.weight"
+        },
+        "stream": {
+          "checkpoint_max_abs": 0.0,
+          "grad": {
+            "max_abs": 1.1437572538852692e-05,
+            "rel_l2": 0.001646744236171551
+          },
+          "loss_abs": 9.5367431640625e-07,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 6.892143752316886e-08
+          },
+          "tensors": 57,
+          "worst_gradient": "projection.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 2.2118911147117615e-09,
+            "rel_l2": 2.488017299438638e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 8.44360861089349e-08
+          },
+          "tensors": 57,
+          "worst_gradient": "copy_head.gate.weight"
+        },
+        "singleton": {
+          "grad": {
+            "max_abs": 1.6298145055770874e-09,
+            "rel_l2": 2.1917874572968845e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.4526910740231516e-08
+          },
+          "tensors": 57,
+          "worst_gradient": "table.weight"
+        },
+        "stream": {
+          "checkpoint_max_abs": 0.0,
+          "grad": {
+            "max_abs": 1.862645149230957e-09,
+            "rel_l2": 2.3914406285683336e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.4526910740231516e-08
+          },
+          "tensors": 57,
+          "worst_gradient": "table.weight"
+        }
+      }
+    },
+    "31": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 2.671126276254654e-05,
+            "rel_l2": 0.002369183809610766
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 5.2576745865670845e-08
+          },
+          "tensors": 58,
+          "worst_gradient": "projection.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 1.8595485016703606e-05,
+            "rel_l2": 0.002198940671115452
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.837687404056326e-08
+          },
+          "tensors": 58,
+          "worst_gradient": "projection.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 3.725290298461914e-09,
+            "rel_l2": 4.0025324473453666e-07
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.83769133889534e-08
+          },
+          "tensors": 58,
+          "worst_gradient": "encoder.0.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 3.259629011154175e-09,
+            "rel_l2": 3.5098319422764506e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 1.9073486328125e-06,
+            "rel_l2": 1.0952370281347125e-09
+          },
+          "tensors": 58,
+          "worst_gradient": "encoder.0.out.weight"
+        }
+      }
+    },
+    "32": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 2.288818359375e-05,
+            "rel_l2": 0.0024011567651451497
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 1.2814998626708984e-06,
+            "rel_l2": 7.851520215197676e-10
+          },
+          "tensors": 58,
+          "worst_gradient": "encoder.0.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 1.5676021575927734e-05,
+            "rel_l2": 0.0021496463291367407
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.009563339634355e-08
+          },
+          "tensors": 58,
+          "worst_gradient": "encoder.0.out.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 3.4924596548080444e-09,
+            "rel_l2": 3.931560783343953e-07
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 1.21408653181944e-07
+          },
+          "tensors": 58,
+          "worst_gradient": "encoder.1.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 3.259629011154175e-09,
+            "rel_l2": 3.562476671710104e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.504756703432533e-08
+          },
+          "tensors": 58,
+          "worst_gradient": "projection.weight"
+        }
+      }
+    },
+    "33": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 2.384185791015625e-05,
+            "rel_l2": 0.0022791279116586433
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.742010879081324e-08
+          },
+          "tensors": 66,
+          "worst_gradient": "encoder.0.out.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 1.9073486328125e-05,
+            "rel_l2": 0.0021108619538173817
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.01079434278307e-08
+          },
+          "tensors": 66,
+          "worst_gradient": "encoder.0.out.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 4.6566128730773926e-09,
+            "rel_l2": 3.993754717923355e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.837356769163409e-08
+          },
+          "tensors": 66,
+          "worst_gradient": "encoder.0.qkv.weight"
+        },
+        "stream": {
+          "grad": {
+            "max_abs": 3.725290298461914e-09,
+            "rel_l2": 3.681184628425263e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 0.0001220703125,
+            "rel_l2": 7.837356769163409e-08
+          },
+          "tensors": 66,
+          "worst_gradient": "encoder.1.qkv.weight"
+        }
+      }
+    },
+    "stress": {
+      "bf16": {
+        "packed": {
+          "grad": {
+            "max_abs": 1.9550323486328125e-05,
+            "rel_l2": 0.0017444544953945501
+          },
+          "loss_abs": 9.5367431640625e-07,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.446643655007851e-08
+          },
+          "tensors": 63,
+          "worst_gradient": "table.weight"
+        },
+        "singleton": {
+          "grad": {
+            "max_abs": 1.271907240152359e-05,
+            "rel_l2": 0.0017879778805397252
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.4462036955181816e-08
+          },
+          "tensors": 63,
+          "worst_gradient": "projection.weight"
+        },
+        "stream": {
+          "checkpoint_max_abs": 0.0,
+          "grad": {
+            "max_abs": 1.4722347259521484e-05,
+            "rel_l2": 0.0015780233603031066
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.446203284698761e-08
+          },
+          "tensors": 63,
+          "worst_gradient": "table.weight"
+        }
+      },
+      "fp32": {
+        "packed": {
+          "grad": {
+            "max_abs": 2.3283064365386963e-09,
+            "rel_l2": 2.360681144365963e-07
+          },
+          "loss_abs": 4.76837158203125e-07,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 3.44799926047798e-08
+          },
+          "tensors": 63,
+          "worst_gradient": "table.weight"
+        },
+        "singleton": {
+          "grad": {
+            "max_abs": 1.862645149230957e-09,
+            "rel_l2": 2.2015194857402088e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 4.8748622677418094e-08
+          },
+          "tensors": 63,
+          "worst_gradient": "table.weight"
+        },
+        "stream": {
+          "checkpoint_max_abs": 0.0,
+          "grad": {
+            "max_abs": 1.862645149230957e-09,
+            "rel_l2": 2.372598002428765e-07
+          },
+          "loss_abs": 0.0,
+          "output": {
+            "max_abs": 6.103515625e-05,
+            "rel_l2": 4.874862558163873e-08
+          },
+          "tensors": 63,
+          "worst_gradient": "table.weight"
+        }
+      }
+    }
+  },
+  "research_identity": "cab00d6abf8a36d68f363c7fb88fcfd3af318cee89cc9075df4c6f1df498d284",
+  "row_seeds": [
+    106,
+    107,
+    108,
+    109
+  ],
+  "scope": "synthetic tiny CPU",
+  "seed": 42,
+  "seeds": {
+    "22": [
+      {
+        "causal_nll_delta": 0.0,
+        "different_tokens": 0,
+        "first_logits": 0.0,
+        "latent": 0.0,
+        "plan": 0.0
+      },
+      {
+        "causal_nll_delta": 0.0,
+        "different_tokens": 0,
+        "first_logits": 0.0,
+        "latent": 0.0,
+        "plan": 0.0
+      }
+    ],
+    "23": [
+      {
+        "causal_nll_delta": 0.0,
+        "different_tokens": 0,
+        "first_logits": 0.0,
+        "latent": 0.0,
+        "plan": 0.0
+      },
+      {
+        "causal_nll_delta": 0.0,
+        "different_tokens": 0,
+        "first_logits": 0.0,
+        "latent": 0.0,
+        "plan": 0.0
+      }
+    ],
+    "24": [
+      {
+        "causal_nll_delta": -4.76837158203125e-06,
+        "different_tokens": 0,
+        "first_logits": 3.814697265625e-05,
+        "latent": 0.021705880761146545,
+        "plan": 0.0074259936809539795
+      },
+      {
+        "causal_nll_delta": 1.33514404296875e-05,
+        "different_tokens": 0,
+        "first_logits": 7.390975952148438e-05,
+        "latent": 0.043415069580078125,
+        "plan": 0.009428493678569794
+      }
+    ]
+  },
+  "sequence_length": 224,
+  "state": {
+    "21": {
+      "calls": 2,
+      "distinct_cells": 1,
+      "grad": {
+        "max_abs": 3.4332275390625e-05,
+        "rel_l2": 3.299398744167025e-07
+      },
+      "output": {
+        "max_abs": 1.3817376176561424e-07,
+        "rel_l2": 2.6678771601406058e-08
+      }
+    },
+    "22": {
+      "calls": 2,
+      "distinct_cells": 1,
+      "grad": {
+        "max_abs": 4.1961669921875e-05,
+        "rel_l2": 3.67557681044253e-07
+      },
+      "output": {
+        "max_abs": 2.0995308069871044e-07,
+        "rel_l2": 2.5567214928414872e-08
+      }
+    },
+    "23": {
+      "calls": 4,
+      "distinct_cells": 1,
+      "grad": {
+        "max_abs": 2.6702880859375e-05,
+        "rel_l2": 3.3156122634229294e-07
+      },
+      "output": {
+        "max_abs": 1.2650275849068748e-07,
+        "rel_l2": 2.6002960848638778e-08
+      }
+    },
+    "24": {
+      "calls": 4,
+      "distinct_cells": 1,
+      "grad": {
+        "max_abs": 3.0517578125e-05,
+        "rel_l2": 2.9375651905001145e-07
+      },
+      "output": {
+        "max_abs": 1.9520189598054571e-07,
+        "rel_l2": 2.6080402853533348e-08
+      }
+    },
+    "31": {
+      "calls": 1,
+      "distinct_cells": 1,
+      "grad": {
+        "max_abs": 3.0517578125e-05,
+        "rel_l2": 3.4221658676489326e-07
+      },
+      "output": {
+        "max_abs": 1.2927120440764384e-07,
+        "rel_l2": 2.634148107946303e-08
+      }
+    },
+    "32": {
+      "calls": 4,
+      "distinct_cells": 1,
+      "grad": {
+        "max_abs": 6.103515625e-05,
+        "rel_l2": 3.96582799235804e-07
+      },
+      "output": {
+        "max_abs": 1.9590432653870948e-07,
+        "rel_l2": 2.6728372923819937e-08
+      }
+    },
+    "33": {
+      "calls": 2,
+      "distinct_cells": 2,
+      "grad": {
+        "max_abs": 4.1961669921875e-05,
+        "rel_l2": 3.4543761714423837e-07
+      },
+      "output": {
+        "max_abs": 1.3309343671608076e-07,
+        "rel_l2": 2.634053130986502e-08
+      }
+    }
+  },
+  "stream_group": 2,
+  "stream_segment": 64,
+  "teacher": {
+    "aux": 0.010760068893432617,
+    "aux_gradient": 0.00019824256014544517,
+    "ce_gradient": 0.0,
+    "token_ce": 0.0
+  },
+  "torch": "2.8.0a0+5228986c39.nv25.06"
+}

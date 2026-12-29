@@ -4,6 +4,21 @@
 
 Use Python 3.12 with PyTorch 2.8, NumPy 1.26 and pytest. Run the CPU suite with `bash scripts/icml2027-check.sh` from the repository root. Neither an accelerator nor the training store is required for the suite.
 
+## Reading the evidence
+
+| Question | Reproduction entry point |
+|---|---|
+| Do token, router and teacher losses have the intended scale? | [Objective screens](../../results/icml2027/objective/README.md), [target preflight](ops/LATENT.md) |
+| Does the fixed read contain the evidence and can the decoder use it? | [H100 intervention results](../../results/icml2027/screens/CONDITIONAL.md), [second-page search](bridge_probe/CONDITIONAL.md) |
+| Do exclusion, state updates and chunking agree with an independent reference? | [Numerical review](mechanism_audit/README.md), [65,536-position operator qualification](long_probe/README.md) |
+| How do tied updates, hierarchy, and the token decoder affect prediction? | [Matched runs](../../results/icml2027/screens/README.md), [trajectory checks](analysis_dev/README.md) |
+| Could prefill randomness change a persistent latent carry? | [S24 paired sensitivity protocol](seed_dev/README.md) |
+| How are costs and checkpoint identities matched? | [Finalist rules](finalist_dev/README.md), [separate serving measurements](finalist_worker/README.md) |
+| Can a passing 16K parent start longer training? | [Gated continuation and 120-update review](long_training/README.md) |
+| Which panels remain sealed? | [Confirmation](confirmation/README.md), [benchmarks](benchmark_review/README.md) |
+
+The original screen code runs from release `a721636`. Only S23 and S24 use the separately verified placement release `ebdcad0`. Preserve those exact releases for continuation. The screen measurements do not establish a benefit beyond 16K. A controlled longer-distance claim requires the separate gates in the research plan.
+
 ## Frozen diagnosis
 
 Use the four immutable `configs/diag-*.json` specifications in phase A. The first three checkpoints are the matched A/B screens and the preselected later B snapshot. The fourth is eligible only after B commits the 16K-stage endpoint. The first binding per document must reproduce the pilot's original development retrieval trial where available. Compare the forced correct read against a forced wrong read sharing the identical companion page. Use the sign and paired interval of the first-pass four-token NLL contrast together with exact generation to separate problems in answer use and routing. A positive contrast alone does not show a deployable benefit.

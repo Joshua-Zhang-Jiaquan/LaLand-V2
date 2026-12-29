@@ -8,6 +8,7 @@ from pathlib import Path
 from .controller import (
     finalist_plan,
     score_module,
+    seed_inputs,
     train_module,
     REPO,
     TOKENIZERS,
@@ -78,6 +79,16 @@ def launch_arguments(work, private, pilot, expected):
             "--checkpoint",
             *(str(private / name) for name in s["checkpoints"]),
         ]
+        if score_module(s) == "seed_dev":
+            extra = seed_inputs(private, m["inputs"])
+            require(extra == m.get("seed_inputs"), "changed S24 review files")
+            (checkpoint,) = s["checkpoints"]
+            report = private / "screen/reports/s24-latent-persistent-s42.json"
+            module.extend([
+                "--sha256", m["inputs"][checkpoint],
+                "--report", str(report), "--report-sha256", extra["report"],
+                "--dev-sha256", extra["development"],
+            ])
         if score_module(s) == "context_dev":
             module.extend(["--sha256", *(m["inputs"][name] for name in s["checkpoints"])])
             if s["id"] == "score-r8":

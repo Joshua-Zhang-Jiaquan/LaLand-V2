@@ -105,6 +105,7 @@ def render(root):
         "These comparisons hold positions fixed. Training time, teacher cost, supervision and decoding can differ. "
         "All screens are exploratory. No confirmation or benchmark cases enter this table.",
         "",
+        "The [first state comparison](STATE.md) tracks equal exposure and the initial clock crossing. "
         "The [routing interventions](CONDITIONAL.md) reuse three frozen readers. "
         "S23 and S24 alone use the [teacher placement adapter](../../../experiments/icml2027/ops/LATENT.md). "
         "Every screen has a fixed source, data and checkpoint identity. The comparisons share the seed "

@@ -34,9 +34,11 @@ span and update tasks. It retrieved both operands for 114 of 128
 arithmetic questions but solved none. On indirect queries it never
 located both pages. Forcing the labeled pages lowered answer loss
 but reduced exact answers to 220. All four routing-screen models had
-higher causal loss on the same suffixes at 16K than at 4K. These single-seed
-development results distinguish success at copying from improved
-language modeling with additional context.
+higher causal loss on the same suffixes at 16K than at 4K. Two tied
+updates over one lexical read lowered text loss by 0.70\% at the same
+training exposure. The extra context still failed to help. The answer
+ranking reversed at a comparable training cost. These exploratory
+measurements use one training seed.
 \end{abstract}
 
 \section{Introduction}
@@ -194,6 +196,8 @@ bound. The development contrasts are exploratory.
 \input{results/phase_a}
 \input{results/routing}
 
+\input{results/state}
+
 \section{What the interventions leave unresolved}
 The pilot's live reader rarely exposed the target to exact attention. A copy
 head restricted to those pages would therefore face a coverage limit.
@@ -211,26 +215,13 @@ qualification applies to removing the plan. We cannot attribute the
 later checkpoint's behavior to the weighting change because the original
 weighting has no matched late checkpoint here.
 
-\section{Proposed tests of a reusable read}
+\paragraph{Remaining tests.}
 \label{sec:proposed}
-We selected the lexical read for the next comparison using
-single-key net recovery among bounded routes with a short-loss guard.
-This choice reuses development data. The pilot's stopping criterion
-also requires two net recoveries per language. At the lexical
-endpoint English reached only one, and Chinese reached three.
-Consequently the next experiments concern the 16K stage.
-
-For block \(b\), let \(R_b\) be a cached read from the prefix and \(s_b^0\)
-a prefix-conditioned state. A candidate runs
-\begin{equation}
- s_b^{r+1}=F_\theta(s_b^r,R_b),\qquad 0\leq r<K,
-\end{equation}
-then commits one state update. This design isolates repeated computation
-from repeated retrieval. The alternatives include deterministic tied
-layers and continuous state denoising. We would independently switch the
-hierarchy, token denoising and state updates on or off. A single-pass
-control can falsify the case for iteration. Appendix~\ref{app:future}
-specifies tests for accuracy, exposure, cost and distance.
+A persistent carry could preserve past computation or propagate errors.
+Continuous latent denoising offers an alternative to deterministic
+updates. We also need to vary hierarchy and token denoising independently.
+Appendix~\ref{app:future} specifies tests for accuracy, exposure,
+cost and distance.
 
 \section{Conclusion}
 On fixed development streams, lexical retrieval with a pointer
@@ -238,9 +229,9 @@ supported copying and some revisions. A second search recovered most
 missing indirect evidence on this panel. Even the labeled pages left
 indirect and arithmetic questions unanswered. The gain on constructed
 tasks did not extend to better text prediction
-when the prefix grew. The next test is whether repeated state updates
-improve use of a fixed read at matched cost. Evidence across training
-seeds, longer distances and model sizes remains open.
+when the prefix grew. Two local state updates improved text loss at
+equal exposure. Whether the updates improve distant recall at matched
+cost remains open across seeds, context lengths and model sizes.
 
 \section*{AI Disclosure Statement}
 Generative AI coding assistants proposed experiments, drafted and tested

@@ -210,12 +210,23 @@ def _score_args(tmp_path, monkeypatch, spec, identity):
         path.write_text(name)
         inputs[name] = c.digest(path)
         c.save(path.with_suffix(".json"), dict(sha256=inputs[name]))
+    extra = {}
+    if identity == "score-seed":
+        report = tmp_path / "screen/reports/s24-latent-persistent-s42.json"
+        report.parent.mkdir(parents=True)
+        c.save(report, dict(
+            step=512, split="development", status="complete", checkpoint=inputs[name],
+            receipt=dict(id=path.parent.name),
+        ))
+        c.save(path.parent / "dev-512.json", dict(split="development"))
+        extra["seed_inputs"] = c.seed_inputs(tmp_path, inputs)
     c.save(
         work / "manifest.json",
         dict(
             spec=c.digest(work / "spec.json"),
             phase="evaluate",
             name=f"{identity}/001",
+            **extra,
             release=c.digest(repo / "files.sha256"),
             inputs=inputs,
             commit="test",
@@ -344,3 +355,19 @@ def test_synthetic_qualification_never_accepts_corpus_or_checkpoint(tmp_path, mo
     assert {"--no-python", "-B", "-u", "-I", str(cli), "--nproc-per-node=8"} <= set(args)
     assert not {"--data", "--module", "--checkpoint", str(pilot)} & set(args)
     assert c.check_inputs(tmp_path, pilot, req) == {}
+
+
+def test_seed_receipts_are_fixed_at_admission(tmp_path, monkeypatch):
+    spec = c.read(c.REPO / "experiments/icml2027/configs/score-seed.json")
+    args = _score_args(tmp_path, monkeypatch, spec, "score-seed")
+    report = Path(args[args.index("--report") + 1])
+    assert c.digest(report) == args[args.index("--report-sha256") + 1]
+    dev = tmp_path / "results/s24-latent-persistent-s42/dev-512.json"
+    assert c.digest(dev) == args[args.index("--dev-sha256") + 1]
+    c.save(dev, dict(split="development", changed=True))
+    work = tmp_path / "ledger/score-seed/001"
+    with pytest.raises(ValueError, match="changed S24 review"):
+        w.launch_arguments(work, tmp_path, tmp_path / "pilot", c.digest(work / "manifest.json"))
+    c.save(dev, dict(split="test"))
+    with pytest.raises(ValueError, match="mismatched S24"):
+        w.launch_arguments(work, tmp_path, tmp_path / "pilot", c.digest(work / "manifest.json"))

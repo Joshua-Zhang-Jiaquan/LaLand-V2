@@ -121,3 +121,14 @@ python -m analysis_dev.interim --private "$PRIVATE" --out "$FRESH_INTERIM" 21 17
 ```
 
 The [first comparison](../../../results/icml2027/screens/early-21-17.json) fixes the lexical route. Positive change in context benefit means a larger short-minus-long difference relative to the other system. Both systems can still incur a penalty from the longer input. The interval resamples development documents and conditions on the observed weights.
+
+### Completed screen trajectories
+
+Run the following after independently verifying both endpoint reports. The first slot is the candidate. Use the registered order for the comparison.
+
+```sh
+python -m analysis_dev.trajectory --private "$PRIVATE" --reports "$REPORTS" \
+    --out "$FRESH_TRAJECTORY" 21 17
+```
+
+The primary trajectories align 128, 256, 384 and 512 updates. The intermediate text-only evaluations lack linked answer counts. The separate first-clock panel uses the first update reaching one trainer H100-hour before scoring and saving. Its recorded time includes that evaluation through the trainer clock reading. The two steps and actual H100-hours can differ. The panel verifies both pinned checkpoint payloads. It excludes teacher preparation and cannot serve as the finalist clock. Do not rank models on it.

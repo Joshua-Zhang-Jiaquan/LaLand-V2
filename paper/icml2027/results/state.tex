@@ -1,0 +1,47 @@
+\section{Reusing a fixed read}
+\label{sec:reuse}
+We selected the lexical read using single-key net recovery among
+bounded routes subject to a short-loss guard. This selection reuses
+development data. We added a local hidden-state loop to the lexical
+model, holding hierarchy and token denoising fixed. For block \(b\), let
+\(R_b\) be the prefix plan and the mean of valid retrieved values,
+projected to 160 dimensions. Initialize \(s_b^0=R_b\) and compute
+\begin{equation}
+ s_b^{r+1}=F_\theta(s_b^r,R_b),\qquad r\in\{0,1\}.
+\end{equation}
+The tied cell uses normalized positive-feature attention between
+the 32 slots and a gated feed-forward update. The final state adjusts
+the plan before token denoising. The block does one retrieval and one
+clean history commit. The local loop adds 507,520 parameters. Adding
+layers changes subsequent random draws for the pointer even when the
+training seed is fixed. This is a system comparison.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{results/state.pdf}
+\caption{The language advantage narrows during training. The first
+clock measures the first update to cross one trainer GPU-hour. Equal
+clock thresholds and equal numbers of updates yield different rankings
+on complete answers.}
+\label{fig:reuse}
+\end{figure}
+
+\paragraph{Prediction at equal exposure.}
+At 512 updates the loop reduced causal loss from 7.0744 to 7.0249
+(0.70\%). The reduction was 0.0495 [0.0400, 0.0587] nats per token across the
+same suffixes, with gains in all four domains. A similar improvement
+appeared with 4K context. The change in the benefit of 16K over 4K
+was 0.0023 [-0.0013, 0.0061] nats. The interval includes zero. The experiment gives
+no clear evidence that the loop improved use of additional context.
+
+\paragraph{Cost and complete answers.}
+The loop reduced measured training throughput by 2.67\% on eight
+H100s over 100 updates after 20 warmups. At the first clock crossing,
+the loop and the baseline reached steps 264 and 273. Including the
+development evaluation, the recorded costs were 1.074 and 1.071 GPU-hours.
+The loop recovered 139 versus 199 linked answers with the same complete
+evidence count. At 512 updates, the ordering reversed to 242 versus 235
+(Figure~\ref{fig:reuse}), a difference of 1.37 [0.59, 2.15] percentage points.
+The loop recovered 2 and 4 net single-key answers out of 20 in English
+and Chinese respectively. These small counts and the change in
+ranking warrant replication at matched cost.

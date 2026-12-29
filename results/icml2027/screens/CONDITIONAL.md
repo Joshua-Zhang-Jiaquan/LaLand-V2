@@ -31,3 +31,21 @@ The [training-only replay](../../../experiments/icml2027/bridge_probe/CONDITIONA
 Of 164 changed pairs, 119 gained complete coverage and none lost it. The difference was +23.24 percentage points [22.46, 24.22]. Stale-first remained 20/128 on updates and both methods found 40/40 single keys. These figures measure page selection. Generation requires a separate paired comparison. The CPU dual index and archive use 10 MiB per stream at capacity versus 8 MiB for direct lookup, excluding model weights, K/V and activations. Lookup adds a second search. We have no end-to-end dual training throughput estimate.
 
 Intervals use 10,000 paired document resamples stratified by language and task. They exclude seed uncertainty. See the [route protocol](../../../experiments/icml2027/evaluation/ROUTE_AUDIT.md) and [replay commands](../../../experiments/icml2027/analysis_dev/README.md). The [preflight](preflight.json) covers 32 training recipes in addition to six objective screens. It verifies a detached, finite teacher with immutable first-block targets when the synthetic second block changes. This checks the training target path only.
+
+## Independent CPU BF16 generation
+
+We replayed the frozen S17 checkpoint on the CPU with the original and protected choices paired within one process. The [verified aggregate](conditional-cpu.json) covers 512 linked questions and four variants of 40 single-key questions. The [replay instructions](../../../experiments/icml2027/analysis_dev/README.md) keep raw scores and page indices private. The logged receipt digest was `99df99b1db765919a7b619587d22bd2dcffd1ac121527fbd1202b532c1e57dba`. A separate process verified both digests and reconstructed the prefix decisions and aggregate.
+
+| Metric | Direct | Protected | Protected − direct, paired 95% interval |
+|---|---:|---:|---:|
+| Complete evidence | 359/512 | 478/512 | +23.24 pp [22.27, 24.22] |
+| Causal answer NLL | 3.0218 | 2.4838 | −0.5380 [−0.7608, −0.3568] |
+| First token correct | 325/512 | 321/512 | −0.78 pp [−2.15, 0.59] |
+| Exact generation | 235/512 | 210/512 | −4.88 pp [−6.64, −3.71] |
+| Span exact | 122/128 | 97/128 | |
+| Latest value exact | 113/128 | 113/128 | |
+| Related keys or arithmetic exact | 0/256 | 0/256 | |
+
+The protected pair changed 85 decoded answers, gained zero correct answers and lost 25. Every loss was a span with the correct reply page still ranked first. None of the newly complete 119 related pairs yielded an exact answer. The new companion can affect generation even when the first page is unchanged. Both methods recovered 4/40 original single keys and 0/40 after evidence removal. Unrelated-key successes fell from two to one. Paired resampling uses a shared draw across outcomes, so the coverage interval differs slightly from the earlier standalone resample.
+
+The CPU and H100 evaluators use different kernels and random number streams. We never subtract a CPU score from a GPU score. This CPU result argues for retaining direct lookup while testing the reader's handling of competing pages. The registered S17 route and all recurrent runs remain unchanged.
