@@ -157,7 +157,13 @@ def verify(source):
     appendix = (ROOT / "appendix.tex").read_text()
     check(r"\input{results/state_detail}" in appendix, "Missing state results appendix")
     verify_abstract(main, source.parent)
-    manuscript = main + results + routing + state + appendix
+    from decoder_records import verify as verify_decoder, SOURCES as EXTRA, CELLS, PREFIX
+    decoder = verify_decoder(source.parent)
+    check(r"\input{results/decoder}" in main and r"\input{results/decoder_detail}" in appendix,
+          "Missing decoder and context results")
+    check("Adding a cell changed exact recovery in opposite directions across two token decoders."
+          in " ".join(main.split()), "Recheck decoder abstract")
+    manuscript = main + results + routing + state + decoder + appendix
     bib = (ROOT / "references.bib").read_text()
     entries = re.findall(r"@\w+\{([\w-]+),", bib)
     cites = re.findall(r"\\cite[pt]?\{([^}]+)\}", manuscript)
@@ -169,13 +175,13 @@ def verify(source):
     check(r"\usepackage{icml2027}" in main and r"\icmlauthor{Anonymous Authors}" in main,
           "Review style")
     check("github.com/" not in manuscript + bib, "Repository link in paper")
-    total_inputs = 1 + len(PINNED | {"screens/" + k for k in SOURCES if k != INITIAL})
+    total_inputs = 1 + len(PINNED | {"screens/" + k for k in SOURCES | EXTRA if k != INITIAL})
     check("initial fully masked slot-zero argmax" in " ".join(results.split())
           and "Initial counts correct" in routing,
           "Incorrect initial top-1 description")
     print(f"{len(data) - 1} pilot aggregates, one synthetic order probe and "
-          f"{total_inputs} additional unique records, {len(tables)+3} tables, "
-          f"{n+8+len(ARMS)} rows, {len(keys)} citations verified")
+          f"{total_inputs} additional unique records, {len(tables)+5} tables, "
+          f"{n+8+len(ARMS)+len(CELLS)+len(PREFIX)} rows, {len(keys)} citations verified")
 
 
 if __name__ == "__main__":

@@ -27,16 +27,16 @@ a long prefix? We separate causal prediction, page selection and
 exact generation in a 200M-parameter model with linear memory and
 one retrieval of two historical pages per block. In an initial pilot, giving
 the reader the correct pages reduced answer loss relative to wrong
-pages but recovered no complete answers. We then screened objectives,
-a copy mechanism and bounded search on matched training streams.
-A lexical index with a pointer recovered 235 of 512 answers, all on
+pages but recovered no complete answers. On matched training streams,
+a lexical index with a pointer recovered 235 of 512 answers, all on
 span and update tasks. A second search located complete evidence for
 119 additional indirect queries. In a paired H100 replay the reader
 solved none of them, and exact answers fell to 209. At equal training exposure
 and parameter count, a second application of a state cell
 reduced causal text loss by 0.55\% at 16K. Exact answers changed
 from 243 to 242. Both models had higher loss at 16K than at 4K.
-These development results use one training seed.
+Adding a cell changed exact recovery in opposite directions across
+two token decoders. These development results use one training seed.
 \end{abstract}
 
 \section{Introduction}
@@ -136,10 +136,11 @@ the length budget. The score is
   L_T = -\frac{1}{m}\sum_{j=1}^m
        \log p_\theta(y_j\mid c_T,y_{<j}).
 \end{equation}
-We reveal one clean token at a time and mask the predicted token and all
-later positions in its block. This defines a causal scoring procedure for
-a denoising model. It does not estimate the joint probability of every
-possible denoising trajectory.
+For a denoising decoder we reveal one clean token at a time, masking
+the target and later positions in its block. This score conditions on
+the revealed prefix and omits alternative denoising trajectories.
+For autoregressive (AR) decoding we shift the input by one token
+and use a causal mask.
 
 We compare \(T=4{,}096\) and \(16{,}384\) with \(m=256\). English,
 Chinese, mathematics and question answering (QA) each contribute 64
@@ -151,9 +152,9 @@ indicates a benefit from additional context.
 We place fresh key--value associations in English and Chinese development
 documents. For the pilot, each of 20 documents per language supplies two bindings
 (80 trials). The later screens use one binding per document (40 trials). The
-prefix occupies 16,352 positions. A fully masked block follows it. The
-mean negative log probability of its four answer tokens in the first
-pass defines \emph{masked answer loss}. Separately, we require the
+prefix occupies 16,352 positions. For the denoising decoder, the first
+pass over a fully masked block gives \emph{masked answer loss}, the mean
+negative log probability of the four answer tokens. We require the
 generated answer to match all four target IDs for exact recovery.
 
 We record whether the target survived each selection stage. For the
@@ -205,6 +206,7 @@ bound. The development contrasts are exploratory.
 \input{results/routing}
 
 \input{results/state}
+\input{results/decoder}
 
 \section{What the interventions leave unresolved}
 The pilot's live reader rarely exposed the target to exact attention. A copy
@@ -224,11 +226,11 @@ later checkpoint's behavior to the weighting change because the original
 weighting has no matched late checkpoint here.
 
 \label{sec:proposed}
-The comparison of tied updates controls parameter count. The
-latent and persistent variants change several aspects of learning
-together. Neither comparison isolates the contribution of the
-hierarchy or the token decoder. Appendix~\ref{app:future} specifies
-separate controls for these factors.
+The one- and two-update comparison controls parameter count.
+Changing decoders also changes the training objective, density of
+supervised targets and cost. The measured interaction describes
+these recipes within a fixed hierarchy. Appendix~\ref{app:future}
+specifies further controls.
 
 \section{Conclusion}
 In a frozen lexical reader, changing the companion page improved

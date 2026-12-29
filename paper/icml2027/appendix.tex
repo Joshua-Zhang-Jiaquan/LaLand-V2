@@ -37,6 +37,7 @@ variance and multiplicity adjustment. Reuse for diagnostics precludes
 treating these panels as a final test.
 
 \input{results/state_detail}
+\input{results/decoder_detail}
 
 \section{Prospective controls and decision criteria}
 \label{app:future}
@@ -92,9 +93,9 @@ The planned depth study extends the one- and two-update runs to four
 trained rounds and separately extrapolates to eight. It compares local
 prefix-conditioned states with a persistent carry committed once per
 block. Tied updates, an untied equal-depth control and single-pass
-models should have distinct labels. The complete factorial comparison
-varies hierarchy, token diffusion and state refinement as three binary
-factors. A change in state depth must leave the number of historical
+models should have distinct labels. Extending the decoder and state
+comparisons to a model without the hierarchy would give a three-factor
+design. A change in state depth must leave the number of historical
 lookups and commits per block unchanged.
 
 \subsection{Confirmation protocol}

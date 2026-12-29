@@ -1,0 +1,18 @@
+\paragraph{Does the token decoder matter?}
+We crossed masked and AR decoding with the presence of the
+two-update local cell. At equal input counts, adding the cell
+reduced 16K loss by @MASKRED@ nats for masked decoding and @ARRED@
+for AR. The difference in loss changes (AR minus masked) was
+\(@LOSSINT@\) nats. Exact answers rose from @MASKZERO@ to @MASKTWO@
+with masked decoding and fell from @ARZERO@ to @ARTWO@ with AR.
+The interaction was \(@EXACTINT@\) answers out of 512.
+This exploratory comparison changes parameter count when adding
+the cell (Appendix~\ref{app:decoder}).
+
+\paragraph{Does distant order matter?}
+For five masked models, permuting the first 12,288 tokens in groups
+of 128 left the final 4K intact. Every interval for the loss change
+included zero. Removing an individual planted binding beyond the
+last 4K increased causal answer loss for all five models
+(Table~\ref{tab:prefix}). Sensitivity to a specific record can thus
+coexist with little detectable sensitivity to distant block order.

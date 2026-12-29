@@ -223,3 +223,9 @@ The [65K operator report](qualification/MEMORY.md) records all 33 checks and eig
 ## 2026-12-29 11:59 UTC
 
 [21 of 38 screens](LATEST.md) have verified endpoints. The [flat autoregressive model](screens/STACK.md#what-changes-with-a-flat-autoregressive-decoder) reached the lowest observed 16K text NLL at 6.6824. Its 4K NLL was lower still. Its net single-key count was zero in English and seven in Chinese. The completed screens used 41.87 H100-hours. The four-round state and flat autoregressive loop runs are in progress.
+
+## 2026-12-29 12:01 UTC
+
+The [working paper](../../paper/icml2027/main.pdf) now covers the four hierarchical decoder variants and five prefix interventions. The manuscript check reconstructed 49 rows in 11 tables from 48 unique records, and the decoder audit matched 147 point estimates and 84 simple intervals. The anonymous build has seven pages of main text. The full architecture comparison is still pending.
+
+The [synthetic transfer profiler](../../experiments/icml2027/transfer_qualify/README.md) and [independent transfer reviewer](../../experiments/icml2027/transfer_training/README.md) passed 67 CPU tests together. The tests include miniature paired histories with restart and deliberately invalid receipts. No 1B calibration or transfer training has been authorized. Transfer requires the reviewed 200M results and four measured execution paths within the remaining budget.

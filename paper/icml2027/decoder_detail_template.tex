@@ -1,0 +1,96 @@
+\section{Token decoding and prefix interventions}
+\label{app:decoder}
+
+\begin{table}[ht]
+\caption{Hierarchical models after 512 updates at seed 42. \(J=0\) omits
+the cell. The first two rows recur in Table~\ref{tab:state}. Losses are
+in nats per token. Exact counts linked answers out of 512. Net counts
+single-key answers out of 20 per language. Speed measures training
+positions per second on eight H100s over 100 updates after 20 warmups.
+Eval is validation and synchronization in wall seconds. The last two
+columns give trainer hours through exit and scheduler allocation, both
+in H100-hours.}
+\label{tab:decoder}
+\centering
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Decoder & \(J\) & 4K & 16K & Exact & Net EN/ZH & Speed & Eval & Trainer & Allocated \\
+\midrule
+@ROWS@
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Design and attribution.}
+We specified the interaction after observing all four outcomes.
+The training order, hierarchy, lexical search and pointer are common
+to all four recipes. Each recovered every required page on @COMPLETE@
+of 512 linked questions. Exact answers came entirely from spans and
+revisions. Switching decoders matched all @WITHOUT@ named initial
+tensors without the cell and all @WITH@ with it in the CPU reconstruction.
+AR freezes the time embedding and trains @FROZEN@ fewer
+parameters. Ordinary AR training scores every token, while the masked
+objective scores sampled positions. Adding the cell introduced @ADDED@ parameters and changed @CHANGED@
+shared tensors. The masked comparison of one and two applications
+holds both fixed while changing depth.
+
+\paragraph{Paired comparisons.}
+AR minus masked 16K loss was \(@ARBASE@\) nats without the cell and
+\(@ARLOOP@\) with it. For each metric, we subtract the masked change
+on adding the cell from the AR change. This interaction was
+\(@CONTEXT@\) nats for \(L_{4096}-L_{16384}\) and
+\(@PROBE@\) percentage points for net single-key recovery.
+Averaging the effect of adding the cell across decoders gives
+\(@AVERAGE@\) points on linked exact recovery.
+All four conditions share document draws within strata, retaining
+the 16 linked queries from each document together. These marginal
+intervals quantify document sampling at one training seed.
+
+\paragraph{Exposure and time.}
+At the first trainer H100-hour alarms the linked interaction was
+\(@ALARM@\) percentage points, reversing sign by equal final exposure.
+The alarms occurred at steps @STEPS@ in table order, all outside the
+2\% tolerance. AR spent less time on validation and synchronization
+and processed fewer training positions per second.
+With parameter count fixed, the one- and two-update runs used
+@ONEPRICE@ and @TWOPRICE@ H100-hours through the last update
+before saving. The scheduler recorded @ONEBILL@ and @TWOBILL@
+H100-hours respectively. Neither reading establishes an equal-cost gain.
+
+\begin{table}[ht]
+\caption{Frozen masked models at their trained depth. On 256 natural
+documents we subtract intact 16K suffix loss from loss after truncation
+or shuffling. In a separate set of 32 distant bindings, Net counts
+intact exact answers minus exact answers after removal. Answer loss
+is removed minus intact causal loss on the four known answer tokens.
+Losses are in nats per token. Brackets give paired 95\% intervals.}
+\label{tab:prefix}
+\centering
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lccrc@{}}
+\toprule
+State & 4K minus intact & Shuffled minus intact & Net & Answer loss \\
+\midrule
+@ORDERROWS@
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What each intervention changes.}
+Truncation changes target positions and can change latent noise draws.
+Reordering 96 distant blocks preserves positions, token content and
+the final 4,096 tokens, including the 256 scored tokens. Neither
+operation establishes whether particular earlier words are needed.
+Each model had higher mean loss on intact 16K inputs than at 4K.
+The order intervals allow effects of either sign.
+
+On 16 English and 16 Chinese probes whose evidence lay outside
+the last 4K, we restored the 12 original tokens at the insertion
+site. The causal score conditions on earlier true answer tokens.
+Net requires generating the entire answer correctly. These probes
+support a within-model sensitivity check, with limited precision
+for comparisons across models. The replay in Table~\ref{tab:prefix}
+used @REPLAY@ H100-hours excluding startup and final handling.
