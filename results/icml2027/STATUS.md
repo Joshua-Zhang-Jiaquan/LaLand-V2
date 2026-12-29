@@ -411,3 +411,9 @@ The [working paper](../../paper/icml2027/main.pdf) now includes the paired place
 ## 2026-12-29 22:45 UTC
 
 The [lexical replay profiler](../../experiments/icml2027/route_profile/README.md) now checks the generated 1B training fixture against a scalar reference. All eight SHA-256 digests matched across 3,840 rows and 31,457,280 ordered page entries. Memory pressure interrupted the tensor pass after six complete groups. We ran the other two groups separately and rechecked the combined output. The 52 CPU tests include a case where both arms make the same error. No H100 correctness or timing result is available.
+
+## 2026-12-29 23:00 UTC
+
+[Restoring changed copy decisions](../../experiments/icml2027/guarded_counts/README.md) preserved each of 32,768 four-slot proposals across two training packets. Mean lexical loss fell by 0.001310 and 0.001535 nats per suffix token relative to the original. Both improvements also held against a forced shuffled-count adjustment. A majority of rows had higher loss. The direct adjustment lost 36 related-key answers in the first packet and none in the second. Two complete runs matched byte for byte. Independent arithmetic reproduced the losses, restoration counts and all four paired intervals. The 41 CPU checks passed. This clears the requirement for a separate frozen neural comparison, with no change to training.
+
+The [lexical replay worker](../../experiments/icml2027/route_profile/README.md) passed an independent 729-file release rehearsal on the controller and worker paths. Its H100 speed and memory use are still unknown.

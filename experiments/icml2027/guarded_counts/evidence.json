@@ -1,0 +1,831 @@
+{
+  "four_negative_limits": true,
+  "inventory": {
+    "distinct": {
+      "cal": {
+        "doc": 29524,
+        "hash": 29524,
+        "prefix": 29524,
+        "row": 4096
+      },
+      "first": {
+        "doc": 29318,
+        "hash": 29318,
+        "prefix": 29318,
+        "row": 4096
+      },
+      "fit": {
+        "doc": 27306,
+        "hash": 27306,
+        "prefix": 27306,
+        "row": 4096
+      },
+      "out": {
+        "doc": 28631,
+        "hash": 28631,
+        "prefix": 28631,
+        "row": 4096
+      },
+      "second": {
+        "doc": 26844,
+        "hash": 26844,
+        "prefix": 26844,
+        "row": 4096
+      }
+    },
+    "shared": {
+      "cal_vs_first": {
+        "doc": 0,
+        "hash": 0,
+        "prefix": 0,
+        "row": 0
+      },
+      "cal_vs_out": {
+        "doc": 0,
+        "hash": 0,
+        "prefix": 0,
+        "row": 0
+      },
+      "cal_vs_second": {
+        "doc": 0,
+        "hash": 0,
+        "prefix": 0,
+        "row": 0
+      },
+      "first_vs_second": {
+        "doc": 0,
+        "hash": 0,
+        "prefix": 0,
+        "row": 0
+      },
+      "fit_vs_cal": {
+        "doc": 0,
+        "hash": 0,
+        "prefix": 0,
+        "row": 0
+      },
+      "fit_vs_first": {
+        "doc": 0,
+        "hash": 0,
+        "prefix": 0,
+        "row": 0
+      },
+      "fit_vs_out": {
+        "doc": 0,
+        "hash": 0,
+        "prefix": 0,
+        "row": 0
+      },
+      "fit_vs_second": {
+        "doc": 0,
+        "hash": 0,
+        "prefix": 0,
+        "row": 0
+      },
+      "out_vs_first": {
+        "doc": 0,
+        "hash": 0,
+        "prefix": 0,
+        "row": 0
+      },
+      "out_vs_second": {
+        "doc": 0,
+        "hash": 0,
+        "prefix": 0,
+        "row": 0
+      }
+    }
+  },
+  "results": {
+    "first": {
+      "linked": {
+        "all": {
+          "scores": {
+            "guarded": {
+              "accepted_exact": 5313,
+              "accepted_wrong": 5,
+              "complete": 16192,
+              "exact": 12475,
+              "questions": 16384
+            },
+            "native": {
+              "accepted_exact": 5313,
+              "accepted_wrong": 5,
+              "complete": 16192,
+              "exact": 12475,
+              "questions": 16384
+            },
+            "raw": {
+              "accepted_exact": 5296,
+              "accepted_wrong": 22,
+              "complete": 16192,
+              "exact": 12439,
+              "questions": 16384
+            },
+            "shuffle": {
+              "accepted_exact": 5313,
+              "accepted_wrong": 5,
+              "complete": 16192,
+              "exact": 12475,
+              "questions": 16384
+            }
+          },
+          "vs_native": {
+            "guarded": {
+              "losses": 0,
+              "wins": 0
+            },
+            "raw": {
+              "losses": 36,
+              "wins": 0
+            },
+            "shuffle": {
+              "losses": 0,
+              "wins": 0
+            }
+          }
+        },
+        "first": {
+          "scores": {
+            "guarded": {
+              "accepted_exact": 351,
+              "accepted_wrong": 0,
+              "complete": 1013,
+              "exact": 783,
+              "questions": 1024
+            },
+            "native": {
+              "accepted_exact": 351,
+              "accepted_wrong": 0,
+              "complete": 1013,
+              "exact": 783,
+              "questions": 1024
+            },
+            "raw": {
+              "accepted_exact": 351,
+              "accepted_wrong": 0,
+              "complete": 1013,
+              "exact": 783,
+              "questions": 1024
+            },
+            "shuffle": {
+              "accepted_exact": 351,
+              "accepted_wrong": 0,
+              "complete": 1013,
+              "exact": 783,
+              "questions": 1024
+            }
+          },
+          "vs_native": {
+            "guarded": {
+              "losses": 0,
+              "wins": 0
+            },
+            "raw": {
+              "losses": 0,
+              "wins": 0
+            },
+            "shuffle": {
+              "losses": 0,
+              "wins": 0
+            }
+          }
+        },
+        "labels": 64234,
+        "reverts": {
+          "guarded": 52,
+          "shuffle": 34
+        },
+        "slots": 65536,
+        "tasks": {
+          "math": {
+            "scores": {
+              "guarded": {
+                "accepted_exact": 0,
+                "accepted_wrong": 0,
+                "complete": 3212,
+                "exact": 0,
+                "questions": 3264
+              },
+              "native": {
+                "accepted_exact": 0,
+                "accepted_wrong": 0,
+                "complete": 3212,
+                "exact": 0,
+                "questions": 3264
+              },
+              "raw": {
+                "accepted_exact": 0,
+                "accepted_wrong": 0,
+                "complete": 3212,
+                "exact": 0,
+                "questions": 3264
+              },
+              "shuffle": {
+                "accepted_exact": 0,
+                "accepted_wrong": 0,
+                "complete": 3212,
+                "exact": 0,
+                "questions": 3264
+              }
+            },
+            "vs_native": {
+              "guarded": {
+                "losses": 0,
+                "wins": 0
+              },
+              "raw": {
+                "losses": 0,
+                "wins": 0
+              },
+              "shuffle": {
+                "losses": 0,
+                "wins": 0
+              }
+            }
+          },
+          "related": {
+            "scores": {
+              "guarded": {
+                "accepted_exact": 2160,
+                "accepted_wrong": 5,
+                "complete": 4030,
+                "exact": 3732,
+                "questions": 4080
+              },
+              "native": {
+                "accepted_exact": 2160,
+                "accepted_wrong": 5,
+                "complete": 4030,
+                "exact": 3732,
+                "questions": 4080
+              },
+              "raw": {
+                "accepted_exact": 2143,
+                "accepted_wrong": 22,
+                "complete": 4030,
+                "exact": 3696,
+                "questions": 4080
+              },
+              "shuffle": {
+                "accepted_exact": 2160,
+                "accepted_wrong": 5,
+                "complete": 4030,
+                "exact": 3732,
+                "questions": 4080
+              }
+            },
+            "vs_native": {
+              "guarded": {
+                "losses": 0,
+                "wins": 0
+              },
+              "raw": {
+                "losses": 36,
+                "wins": 0
+              },
+              "shuffle": {
+                "losses": 0,
+                "wins": 0
+              }
+            }
+          },
+          "span": {
+            "scores": {
+              "guarded": {
+                "accepted_exact": 2163,
+                "accepted_wrong": 0,
+                "complete": 6534,
+                "exact": 6392,
+                "questions": 6592
+              },
+              "native": {
+                "accepted_exact": 2163,
+                "accepted_wrong": 0,
+                "complete": 6534,
+                "exact": 6392,
+                "questions": 6592
+              },
+              "raw": {
+                "accepted_exact": 2163,
+                "accepted_wrong": 0,
+                "complete": 6534,
+                "exact": 6392,
+                "questions": 6592
+              },
+              "shuffle": {
+                "accepted_exact": 2163,
+                "accepted_wrong": 0,
+                "complete": 6534,
+                "exact": 6392,
+                "questions": 6592
+              }
+            },
+            "vs_native": {
+              "guarded": {
+                "losses": 0,
+                "wins": 0
+              },
+              "raw": {
+                "losses": 0,
+                "wins": 0
+              },
+              "shuffle": {
+                "losses": 0,
+                "wins": 0
+              }
+            }
+          },
+          "update": {
+            "scores": {
+              "guarded": {
+                "accepted_exact": 990,
+                "accepted_wrong": 0,
+                "complete": 2416,
+                "exact": 2351,
+                "questions": 2448
+              },
+              "native": {
+                "accepted_exact": 990,
+                "accepted_wrong": 0,
+                "complete": 2416,
+                "exact": 2351,
+                "questions": 2448
+              },
+              "raw": {
+                "accepted_exact": 990,
+                "accepted_wrong": 0,
+                "complete": 2416,
+                "exact": 2351,
+                "questions": 2448
+              },
+              "shuffle": {
+                "accepted_exact": 990,
+                "accepted_wrong": 0,
+                "complete": 2416,
+                "exact": 2351,
+                "questions": 2448
+              }
+            },
+            "vs_native": {
+              "guarded": {
+                "losses": 0,
+                "wins": 0
+              },
+              "raw": {
+                "losses": 0,
+                "wins": 0
+              },
+              "shuffle": {
+                "losses": 0,
+                "wins": 0
+              }
+            }
+          }
+        }
+      },
+      "ordinary": {
+        "active": 98304,
+        "blocks": 24576,
+        "draws": 10000,
+        "inactive": 688128,
+        "paired": {
+          "native": {
+            "change": -0.0013096996781832842,
+            "higher_loss": 1820,
+            "interval95": [
+              -0.0014789972973078757,
+              -0.001144000745998305
+            ],
+            "lower_loss": 1252
+          },
+          "shuffle": {
+            "change": -0.0013404055972357734,
+            "higher_loss": 1815,
+            "interval95": [
+              -0.0015679426795062658,
+              -0.0011160375507835592
+            ],
+            "lower_loss": 1257
+          }
+        },
+        "reverts": {
+          "guarded": 155,
+          "shuffle": 151
+        },
+        "rows": 3072,
+        "scores": {
+          "fallback": {
+            "active": 8.516725893033913,
+            "all": 8.547832535380854,
+            "inactive": 8.552276341430415
+          },
+          "guarded": {
+            "active": 8.411723062600853,
+            "all": 8.53470718157672,
+            "inactive": 8.552276341430415
+          },
+          "native": {
+            "active": 8.422200660026318,
+            "all": 8.536016881254904,
+            "inactive": 8.552276341430415
+          },
+          "raw": {
+            "active": 8.411861572026858,
+            "all": 8.53472449525497,
+            "inactive": 8.552276341430415
+          },
+          "shuffle": {
+            "active": 8.42244630737874,
+            "all": 8.536047587173956,
+            "inactive": 8.552276341430415
+          }
+        },
+        "seed": 25094,
+        "tokens": 786432
+      }
+    },
+    "second": {
+      "linked": {
+        "all": {
+          "scores": {
+            "guarded": {
+              "accepted_exact": 5607,
+              "accepted_wrong": 10,
+              "complete": 16177,
+              "exact": 12443,
+              "questions": 16384
+            },
+            "native": {
+              "accepted_exact": 5607,
+              "accepted_wrong": 10,
+              "complete": 16177,
+              "exact": 12443,
+              "questions": 16384
+            },
+            "raw": {
+              "accepted_exact": 5607,
+              "accepted_wrong": 10,
+              "complete": 16177,
+              "exact": 12443,
+              "questions": 16384
+            },
+            "shuffle": {
+              "accepted_exact": 5607,
+              "accepted_wrong": 10,
+              "complete": 16177,
+              "exact": 12443,
+              "questions": 16384
+            }
+          },
+          "vs_native": {
+            "guarded": {
+              "losses": 0,
+              "wins": 0
+            },
+            "raw": {
+              "losses": 0,
+              "wins": 0
+            },
+            "shuffle": {
+              "losses": 0,
+              "wins": 0
+            }
+          }
+        },
+        "first": {
+          "scores": {
+            "guarded": {
+              "accepted_exact": 358,
+              "accepted_wrong": 0,
+              "complete": 1009,
+              "exact": 790,
+              "questions": 1024
+            },
+            "native": {
+              "accepted_exact": 358,
+              "accepted_wrong": 0,
+              "complete": 1009,
+              "exact": 790,
+              "questions": 1024
+            },
+            "raw": {
+              "accepted_exact": 358,
+              "accepted_wrong": 0,
+              "complete": 1009,
+              "exact": 790,
+              "questions": 1024
+            },
+            "shuffle": {
+              "accepted_exact": 358,
+              "accepted_wrong": 0,
+              "complete": 1009,
+              "exact": 790,
+              "questions": 1024
+            }
+          },
+          "vs_native": {
+            "guarded": {
+              "losses": 0,
+              "wins": 0
+            },
+            "raw": {
+              "losses": 0,
+              "wins": 0
+            },
+            "shuffle": {
+              "losses": 0,
+              "wins": 0
+            }
+          }
+        },
+        "labels": 64286,
+        "reverts": {
+          "guarded": 4,
+          "shuffle": 8
+        },
+        "slots": 65536,
+        "tasks": {
+          "math": {
+            "scores": {
+              "guarded": {
+                "accepted_exact": 0,
+                "accepted_wrong": 0,
+                "complete": 3217,
+                "exact": 0,
+                "questions": 3280
+              },
+              "native": {
+                "accepted_exact": 0,
+                "accepted_wrong": 0,
+                "complete": 3217,
+                "exact": 0,
+                "questions": 3280
+              },
+              "raw": {
+                "accepted_exact": 0,
+                "accepted_wrong": 0,
+                "complete": 3217,
+                "exact": 0,
+                "questions": 3280
+              },
+              "shuffle": {
+                "accepted_exact": 0,
+                "accepted_wrong": 0,
+                "complete": 3217,
+                "exact": 0,
+                "questions": 3280
+              }
+            },
+            "vs_native": {
+              "guarded": {
+                "losses": 0,
+                "wins": 0
+              },
+              "raw": {
+                "losses": 0,
+                "wins": 0
+              },
+              "shuffle": {
+                "losses": 0,
+                "wins": 0
+              }
+            }
+          },
+          "related": {
+            "scores": {
+              "guarded": {
+                "accepted_exact": 2319,
+                "accepted_wrong": 8,
+                "complete": 4032,
+                "exact": 3739,
+                "questions": 4080
+              },
+              "native": {
+                "accepted_exact": 2319,
+                "accepted_wrong": 8,
+                "complete": 4032,
+                "exact": 3739,
+                "questions": 4080
+              },
+              "raw": {
+                "accepted_exact": 2319,
+                "accepted_wrong": 8,
+                "complete": 4032,
+                "exact": 3739,
+                "questions": 4080
+              },
+              "shuffle": {
+                "accepted_exact": 2319,
+                "accepted_wrong": 8,
+                "complete": 4032,
+                "exact": 3739,
+                "questions": 4080
+              }
+            },
+            "vs_native": {
+              "guarded": {
+                "losses": 0,
+                "wins": 0
+              },
+              "raw": {
+                "losses": 0,
+                "wins": 0
+              },
+              "shuffle": {
+                "losses": 0,
+                "wins": 0
+              }
+            }
+          },
+          "span": {
+            "scores": {
+              "guarded": {
+                "accepted_exact": 2185,
+                "accepted_wrong": 0,
+                "complete": 6452,
+                "exact": 6285,
+                "questions": 6528
+              },
+              "native": {
+                "accepted_exact": 2185,
+                "accepted_wrong": 0,
+                "complete": 6452,
+                "exact": 6285,
+                "questions": 6528
+              },
+              "raw": {
+                "accepted_exact": 2185,
+                "accepted_wrong": 0,
+                "complete": 6452,
+                "exact": 6285,
+                "questions": 6528
+              },
+              "shuffle": {
+                "accepted_exact": 2185,
+                "accepted_wrong": 0,
+                "complete": 6452,
+                "exact": 6285,
+                "questions": 6528
+              }
+            },
+            "vs_native": {
+              "guarded": {
+                "losses": 0,
+                "wins": 0
+              },
+              "raw": {
+                "losses": 0,
+                "wins": 0
+              },
+              "shuffle": {
+                "losses": 0,
+                "wins": 0
+              }
+            }
+          },
+          "update": {
+            "scores": {
+              "guarded": {
+                "accepted_exact": 1103,
+                "accepted_wrong": 2,
+                "complete": 2476,
+                "exact": 2419,
+                "questions": 2496
+              },
+              "native": {
+                "accepted_exact": 1103,
+                "accepted_wrong": 2,
+                "complete": 2476,
+                "exact": 2419,
+                "questions": 2496
+              },
+              "raw": {
+                "accepted_exact": 1103,
+                "accepted_wrong": 2,
+                "complete": 2476,
+                "exact": 2419,
+                "questions": 2496
+              },
+              "shuffle": {
+                "accepted_exact": 1103,
+                "accepted_wrong": 2,
+                "complete": 2476,
+                "exact": 2419,
+                "questions": 2496
+              }
+            },
+            "vs_native": {
+              "guarded": {
+                "losses": 0,
+                "wins": 0
+              },
+              "raw": {
+                "losses": 0,
+                "wins": 0
+              },
+              "shuffle": {
+                "losses": 0,
+                "wins": 0
+              }
+            }
+          }
+        }
+      },
+      "ordinary": {
+        "active": 98304,
+        "blocks": 24576,
+        "draws": 10000,
+        "inactive": 688128,
+        "paired": {
+          "native": {
+            "change": -0.0015349736034491832,
+            "higher_loss": 1823,
+            "interval95": [
+              -0.0017332948648181386,
+              -0.001343162267292474
+            ],
+            "lower_loss": 1249
+          },
+          "shuffle": {
+            "change": -0.0013920659633584315,
+            "higher_loss": 1777,
+            "interval95": [
+              -0.001628092679924267,
+              -0.0011646192173591578
+            ],
+            "lower_loss": 1295
+          }
+        },
+        "reverts": {
+          "guarded": 183,
+          "shuffle": 172
+        },
+        "rows": 3072,
+        "scores": {
+          "fallback": {
+            "active": 8.373712008096867,
+            "all": 8.376226352748894,
+            "inactive": 8.37658554484204
+          },
+          "guarded": {
+            "active": 8.266088459816235,
+            "all": 8.362773409213816,
+            "inactive": 8.37658554484204
+          },
+          "native": {
+            "active": 8.27836824864383,
+            "all": 8.364308382817264,
+            "inactive": 8.37658554484204
+          },
+          "raw": {
+            "active": 8.266137920035169,
+            "all": 8.362779591741182,
+            "inactive": 8.37658554484204
+          },
+          "shuffle": {
+            "active": 8.277224987523104,
+            "all": 8.364165475177174,
+            "inactive": 8.37658554484204
+          }
+        },
+        "seed": 25094,
+        "tokens": 786432
+      }
+    }
+  },
+  "source": {
+    "binding": "059252014fc81967e9419d16dac4d5e3a86c30950ccdd6c6bc49101072677b5e",
+    "design": "cfa84522cdcbe6af50c52ca3d8e8c72ff735299fecf09f80a0c5a70393ecbf7c",
+    "eligible_for_nomination": false,
+    "exploratory": true,
+    "gate": "ce5626712e5b95b8c7bb80e7477670773b291acf5100cfd63727fb6272ef32bf",
+    "implementation": "b644c9292bdb41840764c3f84591ad560d2aafa70dbd978331946385973a5fb5",
+    "inventory": "95c95f3f4a1bb0d51bc80003aeb97b322ff332e2a5c004cbc882ebc51bfc6659",
+    "neural_checkpoint": false,
+    "original_result": "fb36caf8d1ecf769d1ab83a79b18f453a47d642aa69cc32ecd09915b2405f60b",
+    "packets": {
+      "first": {
+        "labels": 64234,
+        "release": "a8929074926bb59201a87b18c238fb43c882bd31868159f889772112fe00b988",
+        "seeds": [
+          26001,
+          26002
+        ]
+      },
+      "second": {
+        "labels": 64286,
+        "release": "d71db50193293f4deec5b9a62ab023bc5f8abefc16dc0d2fc4ccc6a36a590e6c",
+        "seeds": [
+          26003,
+          26004
+        ]
+      }
+    },
+    "precursor": "c84ec52b14fd5f6a1d5a891565c048a4bc0a530ff8949291305c86abc4a4ba00",
+    "protocol": "guarded-copy-training-v1",
+    "selector": "be74079759d4e17ccda08e6b5d0e5a400008e422d5b2e5af77db06faf1120a70",
+    "split": "training",
+    "theta": -1
+  }
+}
