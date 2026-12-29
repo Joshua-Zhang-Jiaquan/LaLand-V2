@@ -2,6 +2,19 @@
 
 [Trainer](../../experiments/hl-block200/README.md) · [Training updates](updates.csv) · [Development metrics](development.json) · [Resume receipt](handoff.json) · [Inventory](inventory.json)
 
+## December 29, 05:38 UTC · 16K continuation
+
+The [step 2,944 checkpoint](step-2944.json) passed independent CPU reload with its optimizer, source identity, data releases and cursor at 1,543,503,872 positions. Median training throughput over the last 100 updates was 417,530 positions/s. Across [900 samples per H100](telemetry-2944.json) over 30 minutes, mean GPU busy time was 97.25% with a per-card minimum of 93.69%. Memory averaged 92.75% on every card.
+
+| Step | Masked development CE | First-slot CE | Linked training answer CE, prior 128 updates |
+|---:|---:|---:|---:|
+| 1,024 | 7.23253 | 6.94941 | 7.1121 |
+| 2,048 | 6.97597 | 6.23392 | 7.4220 |
+| 2,816 | 6.86645 | 5.74638 | 7.5760 |
+| 2,944 | 6.86732 | 5.72757 | 7.6227 |
+
+Step 2,816 remains the lowest observed masked development CE. The linked training loss is rising on changing batches. This merits checking the normalization caveat below. No new retrieval evaluation has run since the screen. Promotion still requires the end-of-stage checks.
+
 ## Both utilization targets met at 16K
 
 The [second calibration](calibration-923.json) chose 12 retained encoder layers, 1,536 target rows per CE chunk and a 64 GiB retention threshold. The [per-device report](packed-923.json) covers 60 samples per H100 over two minutes, with training updates 939–1,023 completed during the sample. The lowest individual mean GPU busy rate was 92.95%. Every card averaged 92.75% memory use, about 73.87 GiB including allocator cache. The [measurement script](measure.py) uses nvidia-smi device counters. Busy time measures the fraction of time a GPU kernel runs. It does not measure the fraction of theoretical FLOPs achieved.
