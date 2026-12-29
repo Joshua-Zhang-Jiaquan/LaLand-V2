@@ -353,3 +353,7 @@ The integrated CPU suite on `27968d3` passed in two groups, 2,301 cases and 27 i
 ## 2026-12-29 20:12 UTC
 
 The [selected-page reuse study](../../experiments/icml2027/page_staging/README.md) reproduced all 24 short generated trajectories twice. With reuse disabled the staged control reissued the same historical reads on all 32 decoding steps of a block. Reusing the selection removed 31 of those requests with identical outputs and no saving on prompt reads. All 79 combined CPU checks passed. Every calculation above 16,384 positions was integer accounting. No hardware placement, screen, checkpoint or deployment changed.
+
+## 2026-12-29 20:13 UTC
+
+The [S17 prefill comparison](../../experiments/icml2027/packed_prefill/README.md) produced the same native state across 20 generated CPU prompts and precision combinations for three storage policies. A second run reproduced both receipts. The default saved 19.625 MiB of traced destination writes at 16K on the tiny BF16 model and added 128 KiB at 4K. Keeping original keys and IDs and copying values changed the latter to a 16 KiB saving. All 24 tests passed, including independently authored checks of selected pages, generation and sibling continuations. CPU copy counts support no GPU speed or quality estimate.

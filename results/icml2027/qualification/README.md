@@ -60,3 +60,7 @@ The [append-buffer comparison](../../../experiments/icml2027/resident_cache/READ
 ## How much of the archive must return to the reader?
 
 The [selected-page experiment](../../../experiments/icml2027/page_staging/README.md) used generated CPU inputs. With the same 16K input, batch one and two tiny sparse or hybrid layers, the historical K/V read payload for 256 generated positions fell from 1,572,864 to 49,152 bytes. The prompt still required 1,089,536 bytes, reducing the saving over the whole request to 57.23%. Each unfinished block kept an additional 6,240 bytes, including IDs. This is a candidate for a later offload study. Actual host transfers, throughput and H100 capacity remain open.
+
+## Does every S17 prompt need repeated prefix copies?
+
+The [private S17 builder](../../../experiments/icml2027/packed_prefill/README.md) allocates each final merged archive once, consumes the lexical predecessor table only while privately owned and omits an unused historical state concatenation. The original summation order, prompt segmentation, branch states and generation are preserved on generated CPU inputs. Operator-level checks reproduced the measured write counts under three treatments of one-piece chunks. The less expensive option in logical writes can retain a larger final backing. The scheduled workers do not use this path.

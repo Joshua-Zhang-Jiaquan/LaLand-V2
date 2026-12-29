@@ -1,0 +1,1 @@
+"""Generated fixtures only."""
