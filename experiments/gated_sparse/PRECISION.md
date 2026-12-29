@@ -53,3 +53,15 @@ OMP_NUM_THREADS=1 python -B check_low_precision.py
 The first command also checks the FP64 oracle. The second prints the measurements as JSON. Use `prepare_packed` with `pack_decay` for natural-log decay inputs. Scalar gates and log scales have a singleton last dimension when packed. Reuse the returned plan across passes. Select `read(..., round_reductions=False)` for the lower-error control. The [packed example](check_low_precision.py) shows the complete call sequence.
 
 Before using these modes for training, compare full generation, page retention and routing, clipped gradient frequency and wall time on the same development examples. Keep the two precision modes separate from changes in the attention architecture. This branch does not schedule those experiments.
+
+## Grouped inference and routing
+
+[Grouped implementation](grouped.py) · [Grouped tests](test_grouped.py)
+
+Use `grouped.packed_bank(state, keys, values)` for a precomputed, disjoint background and exact prefix. With batch B, KV heads H, key width D and value width V, give it BF16 tensors shaped [B,H,2D,V+1], [B,H,N,D] and [B,H,N,V]. The last state column holds nonnegative mass. Keep the selected prefix and the active tokens out of the background. Supply only valid keys, with equal lengths across the batch. The function packs the state and exact tokens once.
+
+At each pass, flatten the query group and position into Q per KV head. Call `grouped.read(plan, queries, active_keys, active_values, log_scales, strict=True)` with [B,H,Q,D] queries, [B,H,T,D] active keys, [B,H,T,V] active values and [B,H,Q,1] log scales. It returns packed [B,H,Q,V] outputs. The implementation tiles query products and unpacks the bank for each read. Account for this transient memory separately. The default matches the scalar byte simulation. Set `strict=False` to retain BF16 features, scores, probabilities, products and pairwise sums. Both modes round inputs and outputs to the byte grid.
+
+For deterministic page selection, call `grouped.select(scores, ids, count=2)` with BF16 rows and unique nonnegative long IDs. Negative IDs mark unavailable candidates. Invalid scores are excluded before choosing the exponent. The helper returns selected IDs and a per-row fallback flag. If the rounded margin between the last selected and first excluded scores is at most twice the largest row error, it reranks the original row. Larger margins preserve membership because each score shifts by at most that error. It restores original order among selected scores with stable ties by candidate position. The original BF16 row must remain available during selection. This guard cannot recover information lost before BF16 scoring.
+
+Run `OMP_NUM_THREADS=1 python -B -m unittest -v test_grouped` for bitwise checks against the scalar operator, permutation and tiling checks, invalid-input handling and ranking tests.
