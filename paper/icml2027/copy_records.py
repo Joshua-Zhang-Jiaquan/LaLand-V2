@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SOURCES = {
+    "screens/signature-gate.json": "2edc5a4d59dcfa3e79c4f9da8cf9c77dd6d7db6235d56f22238ca1baf2aad47e",
     "screens/s17-lexical-s42.json": "47abf0adbe3e8f09c32605c2e57e11a2bc843d2150b3bb2882118d9495a31f85",
     "screens/selector-generation.json": "e9c26088413d1d805ac1702e94b582b6cd1fb62f484986b6647ba5e526744e08",
     "screens/selector-text.json": "f03789a778dae151bc02f3766841d1e794a78c8bf41e16068a32525010b49eea",
@@ -201,6 +202,50 @@ def abstention(base, order, support):
     )
 
 
+def signature(row):
+    check(
+        row["split"] == "training"
+        and row["eligible_for_nomination"] is False
+        and row["exploratory"] is True
+        and row["source"]["protocol"] == "protected-signature-training-v1"
+        and len(set(row["source"]["training"].values())) == 3
+        and all(all(x == 0 for x in g.values()) for g in row["inventory"]["shared"].values()),
+        "signature study scope",
+    )
+    panel = row["linked"]
+    total = panel["all"]
+    right, wrong = (total[k] for k in ("accepted_correct", "accepted_wrong"))
+    freq = panel["accepted_by_support"]["lookup"]["at_least_eight"]
+    plain = row["ordinary"]
+    check(
+        total["queries"] == 16384
+        and set(panel["by_task"]) == set(TASKS)
+        and panel["by_task"]["math"]["eligible_correct"] == 0
+        and all(
+            x["affine"] == x["both"] == x["affine_only"] == 0
+            and x["lookup"] == x["lookup_only"] == x["lookup_minus_affine"]
+            and x["neither"] + x["lookup"] == total["queries"]
+            for x in (right, wrong)
+        )
+        and freq["accepted"] == right["lookup"] + wrong["lookup"]
+        and freq["correct"] == right["lookup"]
+        and 0 < freq["distinct_keys"] <= freq["accepted"]
+        and panel["contrast_per_query"] == right["lookup"] / total["queries"]
+        and plain["documents"] == 3072
+        and all(row["calibration"][name]["above"] <= 2 for name in ("lookup", "affine"))
+        and plain["activated_union"]["lookup"] <= 2 < plain["activated_union"]["affine"],
+        "signature outcome",
+    )
+    return dict(
+        SG_N=f"{total['queries']:,}",
+        SG_OK=f"{right['lookup']:,}",
+        SG_BAD=wrong["lookup"],
+        SG_AFF=plain["activated_union"]["affine"],
+        SG_TABLE=plain["activated_union"]["lookup"],
+        SG_KEYS=freq["distinct_keys"],
+    )
+
+
 def build(items):
     a = items["selector-generation"]
     b = items["selector-text"]
@@ -221,6 +266,7 @@ def build(items):
     )
     text = (ROOT / "copy_template.tex").read_text()
     values = {
+        **signature(items["signature-gate"]),
         **answer_rows(a["results"]),
         **language_rows(b["results"]),
         **abstention(
@@ -251,4 +297,4 @@ if __name__ == "__main__":
     if args.render:
         TEX.write_text(build(read(source)))
     verify(source)
-    print("Verified six records and two copy tables")
+    print("Verified seven records and two copy tables")

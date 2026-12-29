@@ -317,3 +317,7 @@ Two independent fit files and two replays separately agreed byte for byte in the
 The [calendar review](../../experiments/icml2027/calendar_review/README.md) reproduces the earlier production forecast and adds the four serial calibration paths. At two free nodes the 200M six-arm projection takes 83 hours at flat rates or 112 with a 10% throughput loss per doubling. The 1B projection misses both limits even at flat historical proxy rates. The optimistic streamed floor is 24,565 positions/s per node. Sixteen arithmetic checks passed. This is a planning gate only.
 
 A third CPU replay of the [ordinary-text support diagnostic](screens/CALIBRATION.md) reproduced the second aggregate byte for byte after the documentation correction. The CPU development replays can resume from their last verified progress files after memory pauses. The scheduler still requires a fresh login.
+
+## 2026-12-29 18:36 UTC
+
+The [draft appendix](../../paper/icml2027/main.pdf#page=13) now reports how strongly the training-only result depends on recurring feature patterns. The paired study supplied no correct arithmetic proposals. Nine copy checks and 37 other manuscript checks passed. The renderer now includes seven source records for this section and verifies 57 additional unique records across the paper, alongside 11 pilot aggregates and a synthetic order check. The PDF still has eight pages through the references and six appendix pages. It remains an anonymous working draft. No submission was made.

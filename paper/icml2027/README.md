@@ -2,7 +2,7 @@
 
 [Compiled working draft](main.pdf) · [Figure generator](figure.py)
 
-The draft has not been submitted. The review footer comes from the official template. The manuscript reports development and synthetic measurements only. The paired development results cover routing, the frozen reader, a protected-search H100 replay, six state comparisons, an eight-cell stack, decoder and state comparison and five frozen prefix interventions at one training seed. Synthetic H100 operator checks cover lengths up to 65,536 positions, without training a long-context model. Confirmation remains outside this draft. Human verification and a final anonymity review are pending. No submission or release is authorized by this directory.
+The draft has not been submitted. The review footer comes from the official template. The manuscript reports development and synthetic measurements, plus a separate training-only comparison of two rules for accepting copies. The paired development results cover routing, the frozen reader, a protected-search H100 replay, six state comparisons, an eight-cell stack, decoder and state comparison and five frozen prefix interventions at one training seed. Synthetic H100 operator checks cover lengths up to 65,536 positions, without training a long-context model. Confirmation remains outside this draft. Human verification and a final anonymity review are pending. No submission or release is authorized by this directory.
 
 ## Build and review
 
@@ -23,7 +23,7 @@ Confirm eight main pages or fewer, all body floats before the references, a legi
 
 ## Results interface
 
-Run `python copy_records.py --render` to reproduce the additional reader appendix. It verifies the shared checkpoint and CPU conditions, recomputes task totals and the equal-domain NLL decomposition, and checks the training-only gate against its ranking and target-support counts. It uses six fixed aggregates including the existing lexical checkpoint. The extra reader performs another search. These results carry no evidence of a serving speedup or a validated 524K context.
+Run `python copy_records.py --render` to reproduce the additional reader appendix. It verifies the shared checkpoint and CPU conditions, recomputes task totals and the equal-domain NLL decomposition, and checks the training-only gate against its ranking and target-support counts. It uses seven fixed aggregates, including the existing lexical checkpoint and the training-only comparison of overlap counts and affine scores. The extra reader performs another search. These results carry no evidence of a serving speedup or a validated 524K context.
 
 Run `python state_records.py --render` to reproduce the state section, its appendix table and Figure 3. The source pins cover six frozen endpoint reports, six paired trajectories, the teacher preparation receipt and the CPU initialization replay. The lexical endpoint is shared with the routing insert. Figure 3 uses one versus two applications of the same cell (S31 and S21). Matplotlib 3.9.2 rendered the archived PDF and SVG. The checker pins their exact bytes. Inspect changed renderings before updating the figure hashes.
 
@@ -35,7 +35,7 @@ Run the standard-library checks from this directory.
 
     python decoder_records.py --render
     python stack_records.py --render
-    python -m unittest -q test_decoder_records test_stack_records
+    python -m unittest -q test_decoder_records test_stack_records test_copy_records
     python verify.py
 
 The independent graph checks require NumPy. The [operator verifier](../../experiments/icml2027/long_probe/README.md) checks the registered source identity, full safety schema, thresholds and timing arithmetic. Run these commands from this directory.
@@ -48,13 +48,13 @@ The independent graph checks require NumPy. The [operator verifier](../../experi
         --verify-summary "$ROOT/results/icml2027/qualification/memory-65k/summary.json" \
         --summary-sha256 288b9ecd0a2ee861eb9df8c7532bc5215e54e5a7314fc7e2ab0a736d533ff1c2
 
-The main file loads results/phase_a.tex, results/routing.tex, results/state.tex and results/decoder.tex, which includes results/stack.tex. The appendix loads results/state_detail.tex, results/decoder_detail.tex with the generated flat rows and stack contrasts, and results/safety.tex. Regenerate the second insert and Figure 2 with `python screen_records.py --render` from this directory. The template uses the inputs listed in results/routing.sha256. The generated table and figure should be checked against the originals before uploading a PDF. Run `python paper/icml2027/figure.py` at the repository root to regenerate the single-column figure in results/phase_a.pdf. It plots the wrong-minus-correct masked loss and paired 95% intervals for A-128, B-128 and B-4736 from the three diagnostic aggregates. The horizontal axis includes zero. Increasing positive values favor correct pages. The plot excludes identifying metadata. The pilot section compiles without its figure.
+The main file loads results/phase_a.tex, results/routing.tex, results/state.tex and results/decoder.tex, which includes results/stack.tex. The appendix loads results/state_detail.tex, results/decoder_detail.tex with the generated flat rows and stack contrasts, results/copy_detail.tex and results/safety.tex. Regenerate the second insert and Figure 2 with `python screen_records.py --render` from this directory. The template uses the inputs listed in results/routing.sha256. The generated table and figure should be checked against the originals before uploading a PDF. Run `python paper/icml2027/figure.py` at the repository root to regenerate the single-column figure in results/phase_a.pdf. It plots the wrong-minus-correct masked loss and paired 95% intervals for A-128, B-128 and B-4736 from the three diagnostic aggregates. The horizontal axis includes zero. Increasing positive values favor correct pages. The plot excludes identifying metadata. The pilot section compiles without its figure.
 
 Run this check from this directory after integration with the published aggregate directory.
 
     python verify.py --phase-a ../../results/icml2027/phase-a
 
-The checker reads 11 pilot aggregates, one synthetic order probe and 51 additional unique records, verifies their hashes, reconstructs every measured table row, and checks pilot identities, counts, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
+The checker reads 11 pilot aggregates, one synthetic order probe and 57 additional unique records, verifies their hashes, reconstructs every measured table row, and checks pilot identities, counts, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
 
 | Evidence | Aggregate files | Scope |
 |---|---|---|
@@ -72,7 +72,7 @@ The checker reads 11 pilot aggregates, one synthetic order probe and 51 addition
 | Other state recipes | trajectory-21-17.json, trajectory-22-21.json, trajectory-23-21.json, trajectory-24-22.json, trajectory-24-23.json and corresponding endpoints | Local, persistent and latent interventions |
 | Decoder and cell | factorial-hl.json, trajectory-25-17.json, trajectory-26-21.json, trajectory-26-25.json, S25 and S26 reports | Shared document draws and exploratory contrasts at fixed positions and first alarms |
 | Stack, decoder and cell | factorial-full.json, S27–S30, eight additional trajectories | Complete 2 × 2 × 2 exploratory screen and the change in 4K versus 16K benefit |
-| Second address reader | selector-generation.json, selector-text.json, copy-calibration-training.json, copy-calibration-ordering.json and copy-support.json | Frozen two-reader generation, collateral language loss and training-only abstention failure |
+| Second address reader | selector-generation.json, selector-text.json, copy-calibration-training.json, copy-calibration-ordering.json, copy-support.json and signature-gate.json | Frozen two-reader generation, collateral language loss and training-only copy decisions |
 | Synthetic operator safety | qualification/memory-65k/summary.json | Independent verification of 33 operator checks including eight failures and zero training updates |
 | Clock accounting | timing-full.json, timing-hl.json and state-clocks.json | Steady training, validation plus synchronization, pre-save endpoints, trainer exit and allocation |
 | Prefix intervention | prefix-order.json | Native masked checkpoints only, 256 natural continuations and 32 distant binding trials |

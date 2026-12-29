@@ -84,3 +84,16 @@ retrospective maxima, @@FOUR@@ predicted all four targets but
 target. Later prefixes can contain earlier targets, so the maximum is
 only a description of this ranking. These training diagnostics neither
 measure generated answers nor revise the model comparison.
+
+\paragraph{Repeated patterns.}
+We assigned three other training packets to fitting, calibration and replay
+before comparing two scores. We refit the affine rule and used the
+same measurements as keys in a table. A key with \(c\) positives among \(n\)
+fit examples scored \((c+1)/(n+2)\). Each score had to exceed its own cutoff at the same
+calibration rank and its neutral score. The table abstained on unseen keys. On @@SG_N@@ replay
+questions the table accepted @@SG_OK@@ correct proposals and @@SG_BAD@@ wrong
+ones. The affine rule accepted none. Of @@CAL_ROWS@@ ordinary rows, the table
+activated on @@SG_TABLE@@ and the affine rule on @@SG_AFF@@. All table
+acceptances came from @@SG_KEYS@@ distinct keys observed on at least eight
+fit rows each. Recurrent task formats could explain this concentration.
+The reader supplied no fully correct arithmetic proposal to either rule.

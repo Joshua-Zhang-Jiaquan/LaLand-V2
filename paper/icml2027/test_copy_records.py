@@ -18,6 +18,19 @@ class TestReaderRecords(TestCase):
         self.assertNotIn("@@", rendered)
         self.assertEqual(rendered.count(r"\begin{table}"), 2)
 
+    def test_signature_scope(self):
+        data = r.read(SOURCE)
+        data["signature-gate"]["split"] = "development"
+        with self.assertRaisesRegex(ValueError, "signature study scope"):
+            r.build(data)
+
+    def test_concentration(self):
+        data = r.read(SOURCE)
+        key = data["signature-gate"]["linked"]["accepted_by_support"]["lookup"]
+        key["at_least_eight"]["accepted"] -= 1
+        with self.assertRaisesRegex(ValueError, "signature outcome"):
+            r.build(data)
+
     def test_checksum(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
