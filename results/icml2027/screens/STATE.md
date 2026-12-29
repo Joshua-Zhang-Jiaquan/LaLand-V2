@@ -85,3 +85,18 @@ S22 had higher causal loss on all four domains at the endpoint and also had high
 The exact recovery difference is +0.59 percentage points [0.00, 1.37]. The single-key difference is +7.5 points [−2.5, 17.5]. Both intervals include zero.
 
 S22 reached the first trainer-hour alarm at step 259 with 1.0745 recorded hours. It recovered 143/512 versus S21's 139/512 at step 264 and 1.0741 hours. NLL favored S22 by 0.0168 nats [0.0064, 0.0273] at that alarm, driven by the Chinese slice. Both times include evaluation and exceed the one-hour threshold by more than 2%. The alarm and the equal-position endpoint are separate comparisons. The later finalist rule uses a prospective clock target.
+
+## Local state with latent denoising
+
+[S23](s23-latent-s42.json) tested a two-round continuous latent update with a fixed training teacher. Both S23 and S21 use the same token diffusion decoder and lexical search. The [trajectory](trajectory-23-21.json) compares complete training recipes. The S23 change includes the auxiliary objective, sampled state and teacher. It cannot isolate a single source of the difference.
+
+| Updates | S21 deterministic | S23 latent | S23 − S21 causal NLL, paired 95% interval |
+|---:|---:|---:|---:|
+| 128 | 7.1900 | 7.2883 | +0.0983 [0.0836, 0.1114] |
+| 256 | 7.1673 | 7.1891 | +0.0218 [0.0138, 0.0316] |
+| 384 | 7.1024 | 7.1247 | +0.0224 [0.0145, 0.0300] |
+| 512 | 7.0249 | 7.0571 | +0.0322 [0.0230, 0.0409] |
+
+S23 lost on all four 16K domains and at 4K. The change in short-minus-long benefit was +0.0029 [−0.0006, 0.0062] nats. Both models retrieved 359/512 complete sets. S23 generated 238/512 exact answers, comprising 122 spans and 116 updates. S21 generated 242/512. The difference was −0.78 percentage points [−1.76, 0.20]. Both recovered zero arithmetic and zero related answers. S23 recovered 1/20 English and 2/20 Chinese single keys net of removals. The English count falls below the stage threshold.
+
+The S23 profile recorded 348,682 positions/s versus 410,460 for S21. The first trainer-hour alarm at step 234 gave 7.2321 NLL and 59 exact answers for S23. Its recorded trainer cost was 1.0759 H100-hours before adding 0.4774 for teacher preparation. At the 512 endpoint these costs sum to 2.6952 H100-hours. The ledger bills the shared teacher once. Any scientific comparison prices its preparation in each dependent recipe. These observations do not match elapsed cost.

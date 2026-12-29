@@ -49,3 +49,22 @@ We replayed the frozen S17 checkpoint on the CPU with the original and protected
 The protected pair changed 85 decoded answers, gained zero correct answers and lost 25. Every loss was a span with the correct reply page still ranked first. None of the newly complete 119 related pairs yielded an exact answer. The new companion can affect generation even when the first page is unchanged. Both methods recovered 4/40 original single keys and 0/40 after evidence removal. Unrelated-key successes fell from two to one. Paired resampling uses a shared draw across outcomes, so the coverage interval differs slightly from the earlier standalone resample.
 
 The CPU and H100 evaluators use different kernels and random number streams. We never subtract a CPU score from a GPU score. This CPU result argues for retaining direct lookup while testing the reader's handling of competing pages. The registered S17 route and all recurrent runs remain unchanged.
+
+## H100 protected search replay
+
+[Eight H100s with the original S17 weights](conditional-h100.json) reproduced the direction of the CPU result. Paired BF16 comparisons use the original reveal seeds and the exact same prefixes. The CPU replay reconstructed the selected pages and matched the original H100 lexical report over all 672 blocks. The protected search kept the first page fixed and could change the second. All 85 changed decoded answers came from 164 changed pairs on the linked panel.
+
+| Metric | Live lexical | Protected | Difference, paired 95% interval |
+|---|---:|---:|---:|
+| All evidence | 359/512 | 478/512 | +23.24 pp [22.27, 24.22] |
+| Causal answer NLL | 3.0222 | 2.4840 | −0.5382 [−0.7610, −0.3570] |
+| Initial slot-zero correct | 325/512 | 321/512 | −0.78 pp [−2.15, 0.59] |
+| Exact generation | 235/512 | 209/512 | −5.08 pp [−6.84, −3.71] |
+| Direct spans | 122/128 | 96/128 | |
+| Latest values | 113/128 | 113/128 | |
+| Related keys | 0/128 | 0/128 | |
+| Arithmetic | 0/128 | 0/128 | |
+
+All 26 losses of exact answers were spans. The correct page remained first on 124/128 span queries. The added page completed the evidence for 119 related-key questions, none answered exactly. Related answer NLL still fell from 8.797 to 5.924. On the separate 40 single-key documents, both policies gave four original, zero removed, four latest and one unrelated exact match. We retain the original route. A [separate address experiment](../../../experiments/icml2027/layout_diagnosis/README.md) isolates which page a reader uses.
+
+The [replay procedure](../../../experiments/icml2027/conditional_reader/README.md) checks the conditional receipt `448af7508f389e86b880d7c81c07109bf7200b8fd83b9612fea3ddb5be7c449d` against lexical receipt `45c200b9dc87762faab3b5fee6a46389e274bc6c63603dfc2148255f3b352477`. The public aggregate file SHA-256 is `f1f4270b1e7bc0e2bd6be59f67d247ffc0a95af840d46b95b2b7f50c9de4a791`. The extra CPU search and paired scorer prevent a serving speed comparison.

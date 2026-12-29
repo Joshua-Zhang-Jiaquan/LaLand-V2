@@ -1024,6 +1024,151 @@
           "estimate": 0.05
         }
       }
+    },
+    "23-21": {
+      "language": {
+        "change_in_context_benefit": {
+          "ci95": [
+            -0.0006486601661890745,
+            0.006219375506043434
+          ],
+          "domains": {
+            "chinese": 0.0019702836871147156,
+            "english": -0.002344369888305664,
+            "math": 0.00412556529045105,
+            "qa": 0.007928423583507538
+          },
+          "estimate": 0.00291997566819191
+        },
+        "long_nll": {
+          "ci95": [
+            0.02299649219494313,
+            0.040942778182215984
+          ],
+          "domains": {
+            "chinese": 0.01108696311712265,
+            "english": 0.031449250876903534,
+            "math": 0.035542987287044525,
+            "qa": 0.05063684284687042
+          },
+          "estimate": 0.03217901103198528
+        },
+        "short_nll": {
+          "ci95": [
+            0.024710834305733443,
+            0.04467887959908694
+          ],
+          "domains": {
+            "chinese": 0.013057246804237366,
+            "english": 0.02910488098859787,
+            "math": 0.039668552577495575,
+            "qa": 0.05856526643037796
+          },
+          "estimate": 0.03509898670017719
+        }
+      },
+      "linked": {
+        "learned_causal_nll": {
+          "ci95": [
+            -0.012943892814913248,
+            0.05393660525307028
+          ],
+          "estimate": 0.020293786684763976,
+          "unit": "tokens"
+        },
+        "learned_exact": {
+          "ci95": [
+            -0.017578125,
+            0.001953125
+          ],
+          "estimate": -0.0078125,
+          "unit": "answers"
+        },
+        "learned_first_nll": {
+          "ci95": [
+            -0.022754368746404907,
+            0.03918013793047521
+          ],
+          "estimate": 0.007922244524706912,
+          "unit": "answers"
+        },
+        "page_recall": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0,
+          "unit": "pages"
+        }
+      },
+      "single_key": {
+        "exact": {
+          "ci95": [
+            -0.175,
+            0.0
+          ],
+          "domains": {
+            "chinese": -0.1,
+            "english": -0.05
+          },
+          "estimate": -0.075
+        },
+        "hit": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "domains": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "estimate": 0.0
+        },
+        "latest": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "domains": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "estimate": 0.0
+        },
+        "net": {
+          "ci95": [
+            -0.175,
+            0.0
+          ],
+          "domains": {
+            "chinese": -0.1,
+            "english": -0.05
+          },
+          "estimate": -0.075
+        },
+        "region_hit": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "domains": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "estimate": 0.0
+        },
+        "unrelated": {
+          "ci95": [
+            0.0,
+            0.075
+          ],
+          "domains": {
+            "chinese": 0.05,
+            "english": 0.0
+          },
+          "estimate": 0.025
+        }
+      }
     }
   },
   "positions": 268435456,
@@ -1122,6 +1267,20 @@
         "screen": "2c98e65cd02fa7174fc21e00255d01bc30a4d43f99651aaffca6d3c1df68abf1"
       },
       "report": "9c62128c182221482cb8f0e7dd38141234c780601c27c15bdea09063bb2c37a5",
+      "screen": "2c98e65cd02fa7174fc21e00255d01bc30a4d43f99651aaffca6d3c1df68abf1",
+      "source": "cab00d6abf8a36d68f363c7fb88fcfd3af318cee89cc9075df4c6f1df498d284",
+      "step": 512
+    },
+    "23": {
+      "arm": "s23-latent-s42",
+      "checkpoint": "74762008b6797a566c85782daf3a4de76b9be380174eca84d4f409aacf1fb019",
+      "data": {
+        "part-00129": "5538bdf4b2f9c67a06e788daee9c76e9c350e297dca41058a56fa943d09f3171",
+        "part-00257": "41920f76bceeb087fade518cd5e2677acea5db774b2a7e3a34dcc025005e00f1",
+        "part-00385": "59dc7b3bfc015a23bf1884f5f8eb2b92777afc498e564e000bb655a4e8e4e7b3",
+        "screen": "2c98e65cd02fa7174fc21e00255d01bc30a4d43f99651aaffca6d3c1df68abf1"
+      },
+      "report": "1fed013f159e57458219c95dfd6a94d485e4586733862c732c05d5d50df8b874",
       "screen": "2c98e65cd02fa7174fc21e00255d01bc30a4d43f99651aaffca6d3c1df68abf1",
       "source": "cab00d6abf8a36d68f363c7fb88fcfd3af318cee89cc9075df4c6f1df498d284",
       "step": 512
