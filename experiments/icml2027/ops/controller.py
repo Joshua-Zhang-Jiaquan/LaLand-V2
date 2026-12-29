@@ -379,13 +379,41 @@ def freeze(private, commit):
     return final
 
 
+def phase_inventory(private, spec):
+    """Count distinct scientific runs, including failed runs and queued commitments."""
+    limits = {"screen": 38, "finalist": 4, "confirmation": 6, "transfer": 2}
+    phase = spec["phase"]
+    if phase not in limits:
+        return
+    seen = set()
+    for path in (private / "ledger").glob("*/*/spec.json"):
+        earlier = read(path)
+        if earlier["phase"] == phase:
+            seen.add(earlier["id"])
+    require(len(seen | {spec["id"]}) <= limits[phase], "phase run limit")
+    if phase == "screen":
+        require(spec["config"].get("seed", 42) == 42, "screen seed")
+    if phase in ("confirmation", "transfer"):
+        allowed = (42, 43, 44) if phase == "confirmation" else (45,)
+        require(spec["config"]["seed"] in allowed, "unregistered seed")
+
+
 def submit(private, pilot, template, s, commit, restart):
     rid = validate_spec(s)
     require((pilot.parent / "hl-next16/hold").exists(), "standalone hold missing")
     require(not (private / "pause").exists(), "dispatch paused")
+    phase_inventory(private, s)
     run = private / "results" / rid
     base = private / "ledger" / rid
     prior = sorted(base.glob("*/request.json"))
+    if s["phase"] == "finalist":
+        require(restart and prior, "finalist requires a screened run")
+        previous = read(prior[-1].parent / "spec.json")
+        require(
+            previous["phase"] in ("screen", "finalist")
+            and read(run / "latest.json")["step"] >= 512,
+            "incomplete finalist source",
+        )
     if prior:
         require(restart, "previous attempt already exists")
         last = prior[-1].parent

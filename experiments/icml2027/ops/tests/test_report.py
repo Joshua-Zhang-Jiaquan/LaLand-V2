@@ -53,3 +53,25 @@ def test_dev_identity():
     report["rows"][0]["short"][1] += 1
     with pytest.raises(ValueError, match="aggregate"):
         development(report)
+
+
+def test_timed_board_sampling_filters_idle_and_refuses_a_split_profile(tmp_path):
+    from ops.report import steady
+
+    src = tmp_path / "ledger/job/001"
+    src.mkdir(parents=True)
+    log = src / "gpu.csv"
+    log.write_text(
+        "".join(
+            f"1970/01/01 00:00:0{s}.000, {i}, {99 if 1 < s < 5 else 0}, 73000, 80000, 400\n"
+            for s in range(1, 7)
+            for i in range(8)
+        )
+    )
+    ticks = [dict(step=i, event="update", attempt="first", epoch=i) for i in range(1, 5)]
+    profile = dict(first=2, last=4)
+    measured = steady(tmp_path, "job", ticks, profile)
+    assert measured["samples_per_gpu"] == 3 and measured["mean_util_pct"] == 99
+    ticks[2]["attempt"] = "second"
+    with pytest.raises(ValueError, match="interrupted"):
+        steady(tmp_path, "job", ticks, profile)

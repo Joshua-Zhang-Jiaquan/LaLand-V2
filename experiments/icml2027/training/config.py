@@ -6,6 +6,7 @@ import math
 import re
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
+from typing import Literal
 
 import data
 import model
@@ -88,7 +89,7 @@ class Recipe:
     answer_weight: float = 0.01
     router_weight: float = 0.05
     state_weight: float = 0.01
-    policy: list | None = field(default_factory=lambda: [12, 1536, 64])
+    policy: list | None | Literal["auto"] = "auto"
     stream: dict = field(default_factory=dict)
     pin_steps: list = field(default_factory=list)
     pin_hours: list = field(default_factory=list)
@@ -112,9 +113,15 @@ class Recipe:
         )
         for w in (self.answer_weight, self.router_weight, self.state_weight):
             check(type(w) in (float, int) and 0 <= w < 1, "invalid loss coefficient")
+        if self.policy == "auto":
+            # The 200M retention setting exhausts an 80 GB H100 before CE at 1B.
+            # Resolve once so checkpoint receipts bind a concrete policy.
+            larger = self.architecture.get("size") == "1b"
+            object.__setattr__(self, "policy", [1, 1024, 60] if larger else [12, 1536, 64])
         if self.policy is not None:
             check(
-                len(self.policy) == 3
+                isinstance(self.policy, (list, tuple))
+                and len(self.policy) == 3
                 and all(type(v) is int and v >= 0 for v in self.policy)
                 and self.policy[1] > 0,
                 "invalid packed policy",

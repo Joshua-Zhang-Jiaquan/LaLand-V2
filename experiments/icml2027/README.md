@@ -1,6 +1,6 @@
 # Read once, refine repeatedly
 
-[Research plan](../../PLAN.md) · [Progress](../../results/icml2027/STATUS.md) · [Diagnostics](evaluation/README.md) · [Training](training/README.md)
+[Research plan](../../PLAN.md) · [Progress](../../results/icml2027/STATUS.md) · [Diagnostics](evaluation/README.md) · [Training](training/README.md) · [38 screens](campaign/README.md) · [Manuscript](../../paper/icml2027/README.md)
 
 Use Python 3.12 with PyTorch 2.8, NumPy 1.26 and pytest. Run the CPU suite with `bash scripts/icml2027-check.sh` from the repository root. Neither an accelerator nor the training store is required for the suite.
 

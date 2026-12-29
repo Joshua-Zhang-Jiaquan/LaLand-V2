@@ -135,3 +135,17 @@ def test_no_teaching_from_confirmation(tmp_path):
     assert c.validate_spec(s) == s["id"]
     with pytest.raises(ValueError, match="development only"):
         c.check_inputs(tmp_path, tmp_path / "pilot", s)
+
+
+@pytest.mark.parametrize(
+    "phase,n", [("screen", 38), ("finalist", 4), ("confirmation", 6), ("transfer", 2)]
+)
+def test_scientific_inventory_includes_prior_attempts(tmp_path, phase, n):
+    for i in range(n):
+        folder = tmp_path / "ledger" / f"s{i}" / "001"
+        folder.mkdir(parents=True)
+        c.save(folder / "spec.json", dict(phase=phase, id=f"s{i}"))
+    cfg = dict(seed=45 if phase == "transfer" else 42)
+    c.phase_inventory(tmp_path, dict(phase=phase, id="s0", config=cfg))
+    with pytest.raises(ValueError, match="limit"):
+        c.phase_inventory(tmp_path, dict(phase=phase, id="s100", config=cfg))

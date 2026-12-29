@@ -86,6 +86,8 @@ This example uses streaming pending hardware qualification. Packed training uses
 
 ## Stage qualification
 
+An omitted packed policy, or `"auto"`, resolves to a concrete list before checkpointing. The original 200M default is `[12, 1536, 64]`. The 1B default is `[1, 1024, 60]`. These entries specify the number of retained layers, CE rows per chunk and the allocation threshold in GiB for retaining additional CE activations. The threshold takes effect after the model body. At 1B, retaining twelve layers can exceed an 80 GB device before that check runs. The new default is a starting point for qualification. Each model and kernel path still requires a measured profile. Explicit policy lists and `null` keep their original meanings.
+
 At each new length the worker restores the first committed update and runs the second update twice from the same state. It verifies loss components and gradient norm plus a deterministic sample of weights, first moments, second moments and counters for every trainable parameter. A relative tolerance of 0.002 and absolute tolerance of 0.00001 allow for GPU arithmetic. Only one update counts toward the position budget. Both attempts count toward wall cost.
 
 The profile then uses the 100 updates after 20 warmups at that length. End-of-update board usage and NVML busy fractions are samples. They do not estimate tensor-core FLOP utilization. Missing NVML telemetry remains missing. Peak board usage combines the maximum reserved allocation with an estimate of external device memory. Execution profiles above the safety threshold are excluded. Among profiles within 6% of peak stable throughput, prefer a policy with both sampled averages above 90%. If none qualifies, report the fastest safe one.

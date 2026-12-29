@@ -100,6 +100,25 @@ def test_budgets():
         replace(recipe, answer_weight=float("nan"))
 
 
+@pytest.mark.parametrize(
+    "family,options",
+    [("research", {"copy_dim": 64}), ("controls", {"family": "window"})],
+)
+def test_packed_defaults_are_resolved_before_receipts(family, options):
+    kwargs = dict(id="transfer", model=family, steps=128)
+    assert Recipe(id="legacy", steps=128).policy == [12, 1536, 64]
+    assert Recipe(**kwargs, architecture=options).policy == [12, 1536, 64]
+    kwargs["architecture"] = {"size": "1b", **options}
+    run = Recipe(**kwargs)
+    assert run.policy == [1, 1024, 60]
+    assert Recipe(**kwargs, policy="auto").fixed() == run.fixed()
+    assert Recipe(steps=512, **run.fixed()).fixed() == run.fixed()
+    assert Recipe(**kwargs, policy=None).policy is None
+    assert Recipe(**kwargs, policy=[2, 512, 56]).policy == [2, 512, 56]
+    with pytest.raises(ValueError, match="packed policy"):
+        Recipe(**kwargs, policy="unknown")
+
+
 def test_checkpoint_and_history(tmp_path):
     m = torch.nn.Linear(3, 2)
     o = optimizer(m, False)
