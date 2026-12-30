@@ -50,3 +50,7 @@ python -m loop_effect.reproduce --aggregate "$PRIVATE/language.json" --digest "$
 ```
 
 The two review runs measure repeatability of the calculation over the same scores. Direct resampling checks the implementation independently. All intervals concern one checkpoint and reused development documents.
+
+### Generation evidence
+
+[The reported answer comparison](../../../results/icml2027/screens/S21-LOOP.md) includes a separate transition check because equal margins can hide offsetting gains and losses. After both reviews above agree, run `python -m loop_results.generation` for the public consistency check. With the original private packet, run `python -m loop_results.generation --packet "$PRIVATE/generation"` and compare the printed aggregate with [the published transitions](../../../results/icml2027/screens/s21-loop-transitions.json).

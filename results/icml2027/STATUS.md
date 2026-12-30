@@ -509,3 +509,9 @@ Three concurrent CPU workers received SIGTERM without a reported Python error. W
 ## 2026-12-30 01:40 UTC
 
 [The ordinary-text retrieval comparison](screens/PHRASE-NATURAL.md) failed its advancement rule. The phrase layout recovered four extra eligible continuations on net out of 2,048 at 16K, or +0.195 percentage points [−0.293, +0.830]. Overall four-ID coverage declined by one at 16K and two at 4K. No correct four-ID proposal passed the frozen gate. Two fresh processes agreed on the full report. No model replay or training change follows from this posting study. A separate S17 CPU evaluation of the original additive and sparse read horizons began.
+
+## 2026-12-30 01:44 UTC
+
+[The frozen S21 answer replay](screens/S21-LOOP.md) finished all 72 units. Two independent reviews each reproduced 432 estimates and intervals. The projection gained two single-key answers over bypass. After projection, neither additional update changed first-ID or exact-answer correctness on any of the 592 presentations. Two minus one changed linked answer NLL by +0.000062 [−0.000111, +0.000228] nats. These are secondary endpoints. Ordinary causal language loss remains the primary diagnostic.
+
+The long S21 text replay resumed at its authenticated boundary. The original S17 fixed-encoding study reproduced both full and inactive native loss sums on its first real development batches. No locked cases were opened.
