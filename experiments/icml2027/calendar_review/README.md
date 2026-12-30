@@ -63,3 +63,7 @@ python -m calendar_review scenario 1b --packed 69497 --stream 25000 \
 ```
 
 The checks compare the independent stage, calibration and phase constants, the [earlier projection](../../../results/icml2027/qualification/transfer-projection.json), alignment, replay counts, cap, timeouts, rate floors and exposure sensitivity. They use no data or private approvals.
+
+## Above 65,536 positions
+
+The first stream profile stops before the default outer checkpoint activates. [Long-stage sensitivity](OUTER.md) and its [reproducible scenarios](../../../results/icml2027/qualification/outer-rates.json) show how an additional 10%, 25% or 50% in time per position changes the 1B pair's minimum rate.

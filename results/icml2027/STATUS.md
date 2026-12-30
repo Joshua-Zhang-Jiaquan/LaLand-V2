@@ -553,3 +553,7 @@ The wider test run also found that the [Qwen timing probe](../../experiments/icm
 ## 2026-12-30 02:54 UTC
 
 [The frozen S17 joint reader](screens/JOINT.md#execution-and-limits) reproduced all 752 direct development decisions with zero discrepancies in the two recorded losses or correctness flags. Each query prepared one bank. All three aggregate checks agreed, including a separate verification of the margins in each of 72 units. All 75 routing and result tests passed. The 301/512 linked result includes 64 gains on one familiar indirect lookup format. Net single-key recovery remains 4/40. These observations establish replay agreement on the original sample. They cannot establish transfer, speed or a new training outcome.
+
+## 2026-12-30 03:08 UTC
+
+The [1B calendar sensitivity](../../experiments/icml2027/calendar_review/OUTER.md) isolates the last three widths, where the default trainer adds an outer checkpoint. Those widths cover 3,221,225,472 fresh positions per arm. In the two-node case a hypothetical 25% increase in seconds per position at those widths pushes the minimum 16K streamed throughput from 24,565 to 28,215 positions/s per node. Two independent invocations produced the same [table](qualification/outer-rates.json). All 20 calendar tests passed. This is a planning constraint. No 1B device profile or transfer launch took place.
