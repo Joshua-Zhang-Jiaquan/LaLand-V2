@@ -50,3 +50,20 @@ export PYTHONPATH="$PWD/experiments/icml2027"
 python -B -S -m transfer_storage.december30 | cmp - results/icml2027/qualification/storage-dec30.json
 python -B -S -m unittest discover -s "$PYTHONPATH/transfer_storage/tests" -q
 ```
+
+## December 30 before the four continuations
+
+At 07:25 UTC two [observations](preflight-34-a.json) [eight seconds apart](preflight-34-b.json) found **604.20 GiB free on the research volume and 7,233.12 GiB on the project volume**. Both local file, mapping and locking trials passed. The [updated calculation](continuation.py) verifies the 28 public component receipts at the 34-screen cutoff and drops earlier allowances for eleven more completed runs. It reserves full capacity for S20 and S36–38. Later rows can be added to the paired report without changing the cutoff.
+
+| Four-finalist scenario | Remaining screens | Continuations | Research margin after continuations | Research margin through 200M confirmation | Project margin after 1B pair | Shortfall for all tensors on research volume alone |
+|---|---:|---:|---:|---:|---:|---:|
+| Fixed | 17.85 | 107.38 | 467.61 | 172.23 | 6,712.02 | 314.80 |
+| Illustrative | 35.71 | 116.33 | 440.81 | 91.72 | 6,621.40 | 485.93 |
+
+All figures are GiB. Margins include the temporary write allowance above. The single-volume shortfall counts tensors only. The illustrative case includes four saves per pending screen, 13 new saves per continuation and 26 retained payloads per 10B run. One additional publication beyond this allowance costs about 2.24 GiB at 200M or 11.33 GiB at 1B. Measure again before each stage. Occupancy from other jobs, user quotas, extra recovery points and serialization overhead can reduce these margins. No quota was reserved, no worker mount was tested and no training state was moved. The [full calculation](../../../results/icml2027/qualification/storage-34.json) includes the two original timestamps and byte counts.
+
+```sh
+export PYTHONPATH="$PWD/experiments/icml2027"
+python -B -S -m transfer_storage.continuation | cmp - results/icml2027/qualification/storage-34.json
+python -B -S -m unittest discover -s "$PYTHONPATH/transfer_storage/tests" -q
+```
