@@ -471,3 +471,9 @@ The precision appendix now derives its values from four pinned CPU records. The 
 ## 2026-12-30 00:37 UTC
 
 [Ordinary language cost of sharing S17 pages](screens/SHARED.md#ordinary-text) is now measured. Both development packets finished at 128/128. At 16K the protected page change cost 0.009210 nats per token and ID mixing on those pages added 0.006434. Their combined cost was 0.015644 [0.007910, 0.022984]. The corresponding 4K cost was 0.015592 [0.008914, 0.021967]. The frozen affine gate never mixed in either text panel. This left the cost of the page change intact. Two analyses matched byte for byte and two independent resampling calculations reconstructed 183 paired estimates and intervals each. All 22 public checks passed. The three S21 intervention packets remain in progress. No screen rank or training configuration changed.
+
+## 2026-12-30 00:41 UTC
+
+[The frozen lookup](../../experiments/icml2027/signature_dev/README.md#ordinary-text-decision) passed its exploratory rule relative to protected neural. The two text replays agreed exactly. The lookup triggered once at 4K and never at 16K. Its 4K mean cost was 0.00004230 nats per token. The sole activated block missed all four proposals. [A separate sensitivity calculation](../../experiments/icml2027/activation_risk/README.md#observed-panel) still permits costs above 0.001 under its sampling assumptions. The protected page change remains costly. The new [joint switch](../../experiments/icml2027/route_switch/DESIGN.md) will require the original lexical reference.
+
+The independent frequency-weighting comparison stopped in its first batch before any completed unit. The registered dense versus sparse check failed. The linked and ordinary lookup results above use different frozen measurements and are unaffected.

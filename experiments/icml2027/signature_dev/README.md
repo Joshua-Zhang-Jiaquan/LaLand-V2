@@ -1,4 +1,4 @@
-# Reconstruct a frozen block decision on generated answers
+# Reconstruct a frozen block decision on generated answers and ordinary text
 
 [Design](DESIGN.md) · [Model-side parent](../../../results/icml2027/screens/SHARED.md) · [Training-only fits](../../../results/icml2027/screens/SIGNATURE.md) · [Independent calculation](independent.py)
 
@@ -70,6 +70,25 @@ These six views share the same 40 cases. The table accepted 30 latest-value prop
 
 ## Decision
 
-The two generation conditions passed. The lookup improved linked exact recovery relative to both required controls, and single-key net recovery held steady. A positive overall decision also needs a verified upper bound on ordinary-text damage at both lengths. The controls used clean teacher-forced history between queries. These 16K development examples cannot establish a stronger general language model or long-context transfer.
+The two generation conditions passed. The lookup improved linked exact recovery relative to both required controls, and single-key net recovery held steady. The ordinary-text condition is evaluated below. The controls used clean teacher-forced history between queries. These 16K development examples cannot establish a stronger general language model or long-context transfer.
 
 The two offline replays matched byte for byte at SHA-256 `411b199bd935257cc879839c435e3d2da9d7579a311f4ecc7c176b0e1aa060a5`. Both recomputed the original shared-reader results and verified all 752 decisions from the serialized classifiers, paired changes and the primary bootstrap interval by an independent path. The 30 CPU checks include rejection of an invalid synthetic trial with unequal answer widths. Run `python -m signature_dev.public` to reconcile the released generation figures without loading any cases.
+
+## Ordinary-text decision
+
+[Paired observations](text.json) · [Reconciliation](text.py) · [Rare-event sensitivity](../activation_risk/README.md)
+
+The lookup passed the registered development rule **against the protected neural reader**. It retained the 66 extra linked recoveries over protected neural and the paired affine rule, with unchanged net original single-key recovery. At each length the upper identification limit for the mean added ordinary-text loss was below 0.001 nats per token. This comparison holds page choice fixed. The protected pair still costs more on ordinary text than the original lexical neural model.
+
+| Lookup on 256 development documents | 4,096 | 16,384 |
+|---|---:|---:|
+| Blocks with complete proposals | 584 / 2,048 | 647 / 2,048 |
+| Complete and previously seen | 54 | 52 |
+| Blocks accepted | 1 | 0 |
+| Difference from protected neural NLL | +0.00004230 | 0 |
+| Difference from lexical neural NLL | +0.00764147 | +0.00921016 |
+| Difference from always mixing on protected pages | −0.00795055 | −0.00643433 |
+
+The single accepted block affected one document. All four top proposals were wrong and none of the four correct IDs had extra address support. Its penalty is point identified as four log 2 terms divided by 65,536 suffix positions, even though the remaining seven blocks on that document were declined. The paired 95% document interval was [0, 0.00012691] at 4K. Neither length had any paired affine activations. The 16K sample has no variation for this contrast. The [sensitivity calculation](../activation_risk/README.md#observed-panel) explains the remaining uncertainty about deployment.
+
+Both fresh reviews gave byte-identical records. The private measurement source was `8b6ce658396fa2cc32b74f8709cb7a1b306d058e18f6ec51fdf8b8e841ce6212`, paired text digest `d9b07037862e7c6b33dcd5b1bb736e517ecfde2d0a2459623318645ad26cd8f0` and output `63e1ea9dd9edd7d869d58c792439a2e400cbb1eea16cb98bb8381b55f4f66abe`. Use the same two private worker runs above with `text` as the family and the corresponding frozen packets. For a public check, run `python -S -m signature_dev.text` with the package directory on `PYTHONPATH`. The combined signature and paired verification suite passed 63 CPU tests.

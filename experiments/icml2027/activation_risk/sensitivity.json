@@ -1,0 +1,72 @@
+{
+  "checkpoint": "S17 step 512",
+  "comparator": "protected_neural",
+  "eligible_for_nomination": false,
+  "equal_domain_weight": true,
+  "independent_documents_assumed": true,
+  "inputs": {
+    "earlier_affine": "078c7bd27569c42cbf065645c87f15d2411a3be6cc8b2fa9564de9386f139d46",
+    "paired": "d9b07037862e7c6b33dcd5b1bb736e517ecfde2d0a2459623318645ad26cd8f0",
+    "paired_rules": "63e1ea9dd9edd7d869d58c792439a2e400cbb1eea16cb98bb8381b55f4f66abe"
+  },
+  "joint_confidence": 0.95,
+  "maximum_per_document_nats_per_token": 0.086643397571,
+  "results": {
+    "earlier_affine": {
+      "affected_16k": 0,
+      "affected_4k": 0,
+      "documents": 256,
+      "individual": {
+        "added_nats_per_token_upper": 0.001007998558,
+        "event_rate_upper": 0.011633876164,
+        "rules": 1,
+        "zero_event_balanced_documents": 260
+      },
+      "simultaneous": {
+        "added_nats_per_token_upper": 0.001374711527,
+        "event_rate_upper": 0.015866316012,
+        "rules": 3,
+        "zero_event_balanced_documents": 356
+      },
+      "union_count_upper": 0
+    },
+    "lookup": {
+      "affected_16k": 0,
+      "affected_4k": 1,
+      "documents": 256,
+      "individual": {
+        "added_nats_per_token_upper": 0.001926096714,
+        "event_rate_upper": 0.022230161411,
+        "rules": 1,
+        "zero_event_balanced_documents": 260
+      },
+      "simultaneous": {
+        "added_nats_per_token_upper": 0.002357066507,
+        "event_rate_upper": 0.027204225284,
+        "rules": 3,
+        "zero_event_balanced_documents": 356
+      },
+      "union_count_upper": 1
+    },
+    "paired_affine": {
+      "affected_16k": 0,
+      "affected_4k": 0,
+      "documents": 256,
+      "individual": {
+        "added_nats_per_token_upper": 0.001007998558,
+        "event_rate_upper": 0.011633876164,
+        "rules": 1,
+        "zero_event_balanced_documents": 260
+      },
+      "simultaneous": {
+        "added_nats_per_token_upper": 0.001374711527,
+        "event_rate_upper": 0.015866316012,
+        "rules": 3,
+        "zero_event_balanced_documents": 356
+      },
+      "union_count_upper": 0
+    }
+  },
+  "split": "development",
+  "union_bound": "min(n,k4+k16)"
+}
