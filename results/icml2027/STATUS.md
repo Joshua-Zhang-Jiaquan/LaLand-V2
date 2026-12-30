@@ -585,3 +585,7 @@ The [generated training comparison](../../experiments/icml2027/row_replay/README
 ## 2026-12-30 04:23 UTC
 
 Scheduler access remains unavailable. There are [23 verified endpoints](LATEST.md), one additional local S33 endpoint awaiting scheduler reconciliation and fourteen outstanding screens. No new GPU work was submitted. The [S17 horizon audit](../../experiments/icml2027/horizon_results/README.md) and the S21 ordinary-text study resumed after a shared CPU memory spike. The first unsealed fallback text pass was stopped before producing an aggregate. Two complete [batch-sealed runs](../../experiments/icml2027/direct_blocks/README.md) must agree before the conditional model execution check. The 38-arm roster and locked data boundaries remain unchanged.
+
+## 2026-12-30 04:40 UTC
+
+Two [new storage probes](../../experiments/icml2027/transfer_storage/README.md#december-30-capacity-update) verified local file publication, integrity and locks. Recheck capacity ahead of confirmation and transfer. The [S17 precision](../../experiments/icml2027/frequency_results/README.md) and [S30 depth](../../experiments/icml2027/ar_results/README.md) aggregate auditors passed 24 synthetic tests. Model measurements for those comparisons remain pending.

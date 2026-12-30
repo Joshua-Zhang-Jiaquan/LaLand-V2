@@ -76,3 +76,7 @@ Worker access to the [second storage volume](../../../experiments/icml2027/trans
 ## Activations and repeated matrix work
 
 The [selective replay comparison](../../../experiments/icml2027/selective_replay/README.md) repeated 20 CPU settings. All 32 small BF16 training comparisons matched on scores and optimizer updates. On one fresh 4,096-position segment at 1B shape, retaining all layer and vocabulary activations removed 15.88% of masked and 16.16% of causal matrix work relative to reusing a single vocabulary cast. The sampled peaks rose from 20.05 to 40.85 GiB and from 20.59 to 42.99 GiB, respectively. The measured counts leave full-row memory, hardware throughput and transfer eligibility open.
+
+## December 30 storage review
+
+The [two-volume update](../../../experiments/icml2027/transfer_storage/README.md#december-30-capacity-update) at 04:39 UTC found 708.09 GiB free on the research volume. The larger four-finalist scenario leaves a margin of 97.36 GiB through confirmation, including temporary files. The 1B pair would still need separate storage under both scenarios. The [recomputed balance](storage-dec30.json) gives no guarantee of access on the training worker.

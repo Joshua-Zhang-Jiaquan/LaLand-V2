@@ -33,3 +33,20 @@ python -S -m transfer_storage.balance
 python -S -m unittest -q transfer_storage.tests.test_probe transfer_storage.tests.test_balance
 python -B -S -m transfer_storage.probe --private "$PRIVATE" --candidate "$CANDIDATE"
 ```
+
+## December 30 capacity update
+
+At 04:39 UTC two further [local](december30-a.json) [trials](december30-b.json) passed on the same host. Free space was 708.09 GiB on the research volume and 7,638.01 GiB on the project volume. The decreases since the December 29 pair were 39.23 GiB and 811.57 GiB. The probes cannot attribute these changes to any project. The two readings were six seconds apart. Neither provides a guarantee of future availability.
+
+| Same four-finalist scenario | Research margin through confirmation | Project margin after transfer pair | Research shortfall if all future tensors stay there |
+|---|---:|---:|---:|
+| Fixed | 226.99 GiB | 7,116.91 GiB | 260.04 GiB |
+| Illustrative | 97.36 GiB | 7,026.28 GiB | 480.28 GiB |
+
+Both split-volume margins include the transient allowances described above. Single-volume shortfalls exclude them. The [calculation](december30.py) holds the roster fixed at 23 receipts and continues to reserve storage for S33. Keep the separate project location in the transfer plan. Verify capacity and access again inside the allocated worker before writing any training state. The probes left the checkpoints untouched.
+
+```sh
+export PYTHONPATH="$PWD/experiments/icml2027"
+python -B -S -m transfer_storage.december30 | cmp - results/icml2027/qualification/storage-dec30.json
+python -B -S -m unittest discover -s "$PYTHONPATH/transfer_storage/tests" -q
+```
