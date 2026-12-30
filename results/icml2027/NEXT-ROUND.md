@@ -1,5 +1,7 @@
 # Next training round
 
+[December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
+
 **December 30 at 09:25 UTC.** The [first cost checkpoints](finalists/README.md#first-checkpoints-at-matched-trainer-cost) are in range for all four models. At [603,979,776 positions](finalists/README.md#six-common-checkpoints-through-update-1152), S37 leads in all four language domains. Every reader still favors the shorter prefix on this evaluation. Independent scoring of the four cost saves and four terminal saves is pending.
 
 **December 30 at 09:04 UTC.** All four finalists passed [step 768](finalists/README.md#four-models-at-equal-positions). S37 leads in language prediction. All four show slightly higher development loss at 16K than at 4K. S27 and S28 have [first cost checkpoints](finalists/crossings-27-28.json). Continue to step 2,048 and score both endpoints before making a decision.

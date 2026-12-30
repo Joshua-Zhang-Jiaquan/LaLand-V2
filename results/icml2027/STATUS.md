@@ -783,3 +783,7 @@ The [four-way step-768 review](finalists/README.md#four-models-at-equal-position
 S27 and S28 crossed the approved trainer budget at [steps 1,205 and 1,182](finalists/crossings-27-28.json). Both exited cleanly. The controller independently checked optimizer counters, costs, retained states and the shared allocation before each restart. S27 resumed. S28 was queued while S30 and S37 continued. The total of 24 running and eight queued cards filled the cap.
 
 The separate [offline cost witness](../../experiments/icml2027/cost_witness/README.md) passed nine generated tests, including all 128 possible 524K training steps. It checks whether the original cost decision can also be inferred from measured costs and development events. It does not recover the original pre-evaluation timestamp or change the registered worker. The long training comparison has not started.
+
+## 2026-12-30 · Four terminal receipts and iterative reader v1
+
+The [daily review](DAY-2026-12-30.md) compares the verified automatic endpoints. All models favored the shorter prefix. The [next experiment](../../experiments/icml2027/iterative/README.md) holds the archive and retrieval budget fixed while changing the read query. The independent scoring allocation uses the original development protocol and release.
