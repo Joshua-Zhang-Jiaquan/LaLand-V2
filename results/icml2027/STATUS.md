@@ -557,3 +557,7 @@ The wider test run also found that the [Qwen timing probe](../../experiments/icm
 ## 2026-12-30 03:08 UTC
 
 The [1B calendar sensitivity](../../experiments/icml2027/calendar_review/OUTER.md) isolates the last three widths, where the default trainer adds an outer checkpoint. Those widths cover 3,221,225,472 fresh positions per arm. In the two-node case a hypothetical 25% increase in seconds per position at those widths pushes the minimum 16K streamed throughput from 24,565 to 28,215 positions/s per node. Two independent invocations produced the same [table](qualification/outer-rates.json). All 20 calendar tests passed. This is a planning constraint. No 1B device profile or transfer launch took place.
+
+## 2026-12-30 03:21 UTC
+
+[An independent prefix scan](../../experiments/icml2027/direct_match/SYNTHETIC.md) agreed with the lexical fallback on all 252 generated decisions. Requiring singleton counts blocked 14 stale copies and 56 correct copies. Both policies accepted all 14 examples with an absent near key. Reversing replacement age held the counts and observed pair fixed while reversing correctness. The synthetic test supplied the proposals. It cannot establish accuracy of a trained model.
