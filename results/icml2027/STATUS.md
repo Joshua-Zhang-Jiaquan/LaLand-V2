@@ -569,3 +569,7 @@ The [generated training comparison](../../experiments/icml2027/row_replay/README
 ## 2026-12-30 03:35 UTC
 
 [Paired S17 answer selection](screens/DIRECT-MATCH.md) raised original single-key recovery from 4/40 with the joint gate to 39/40 with the singleton fallback. Removed evidence yielded zero. All 512 linked exact indicators stayed the same. The mean net gain was +87.5 points [77.5, 97.5]. The two CPU analyses produced identical bytes. The result uses an existing development panel. Ordinary language and direct policy execution remain pending.
+
+## 2026-12-30 03:41 UTC
+
+[Two prefix-only audits](../../experiments/icml2027/direct_blocks/README.md) reproduced the 4,096 S17 text decisions. The singleton condition permitted 10 additional copy blocks at 4K and five at 16K. Accounting for which documents include more than one decision, both rule comparisons together require 219 matched two-row replays. We added resumable checks for the independent repetition. The inventory establishes panel-specific bounds and leaves the paired loss estimates open.
