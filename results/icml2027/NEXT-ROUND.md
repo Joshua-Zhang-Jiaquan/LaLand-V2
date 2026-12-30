@@ -1,0 +1,48 @@
+# Next training round
+
+**Decision on December 30 at 04:48 UTC.** Complete the 200M comparison at 16,384 positions. Select up to four continuations only after every screen has a verified result or an independently reviewed exception. Keep development diagnostics separate from selection. No new allocation is confirmed in this snapshot. The scheduler session needs renewal.
+
+[Full research plan](../../PLAN.md) · [Current results](LATEST.md) · [Frozen recipes](objective/components.json) · [Offline work split](qualification/remaining-dec30.json) · [Scheduler checks](../../experiments/icml2027/dispatch_guard/README.md)
+
+## What to run
+
+There are **23 verified results out of 38**. S33 has a local step-512 endpoint. Reconcile its scheduler receipt and cost before counting it or considering a retry. The other 14 models below have 199.64M to 200.02M parameters. Each uses seed 42, 512 updates and 32 rows per global update. That is 268,435,456 training positions per arm and **3,758,096,384** across the round.
+
+| Screens | Comparison | What the result would tell us |
+|---|---|---|
+| S10, S11 | Write gate and combined forget/write gates | Do learned memory weights improve on additive and forget-only memory? |
+| S12, S13 | Unadjusted additive and gated memory | Does length correction help under either weighting? |
+| S15, S16 | Recent historical pages and no historical search | What is the incremental value of distant lexical or exhaustive reads? |
+| S18, S19, S20 | Direct subtraction, no correction and an evicted-only background | How much do overlap treatment, numerical precision and duplicate mass matter? |
+| S34–S38 | Dense, windowed, linear, sparse and hybrid single-pass controls | How does the proposed design compare with conventional causal baselines? |
+
+The original normalized loss uses answer weight 0.05 and router weight 0.05 where evidence supervision is enabled. The [S24 seed diagnostic](../../experiments/icml2027/seed_dev/README.md) is one additional evaluation of a frozen checkpoint. It measures sampling sensitivity and contributes no training positions. The local preflight rechecked 114 training files, 234 evaluation files, all 14 specifications, the S24 payload and both evaluation inputs.
+
+## How the 32-card limit applies
+
+Use priority 4 and one eight-H100 node per admitted job. Count existing reservations across the shared group, including queued, starting and restarting work. Check again under the single writer lease before each submission. Block ambiguous attempts until reconciled. The table assumes the same number of slots remains available and each job consumes its configured time limit once. Queue delays, gaps between jobs, retries, S33 reconciliation and follow-up experiments are excluded.
+
+| Continuously available H100s | Workers | Time at configured limits |
+|---:|---:|---:|
+| 8 | 1 | 20 h 30 min |
+| 16 | 2 | 10 h 15 min |
+| 24 | 3 | 7 h |
+| 32 | 4 | 5 h 15 min |
+
+The [allocation calculation](../../experiments/icml2027/calendar_review/remaining.py) divides the time limits as evenly as possible. With four slots, start the S24 check, S10, S11 and S34. At full limits the 14 screens consume 152 H100-hours and the evaluation 12. Record actual scheduler usage separately. These scenarios provide no queue forecast.
+
+## How to make the next decision
+
+1. Verify source, matched exposure, numerical safety, checkpoint restart and synchronized profiles. Report both board memory and compute utilization, together with throughput and billed time. Keep the original screen recipes fixed. No supplementary CPU experiment changes them.
+2. In each of the single-pass and repeated-state classes, take the lowest eligible causal loss and then the best remaining net single-key result under the [published tiebreaks](../../experiments/icml2027/nomination/README.md). Preserve the optimizer and continue each finalist from step 512 to 2,048. Rank the models again at equal cost, and report equal-position results alongside.
+3. S30 currently has the lowest 16K loss at 6.6271. Its 16K loss exceeded the matched 4K result by 0.0354 and net English recovery was zero. S22 leads the linked panel with 245 of 512. S27 and S28 lead net single-key recovery with 11 of 40. These are different questions. No winner is locked.
+4. Only after the pair is locked, compare three fresh 200M pairs at seeds 42–44. Each run has 10B positions across 16K, 65K, 131K, 262K and 524K. Require every [advancement gate](../../LONG_GOAL.md#advancement-and-claim-rules), including evidence farther than 262,144 positions for the long-range claim. Keep confirmation cases sealed until their approved use. The separate 524K diagnostic remains stopped.
+5. The seed-45 transfer at about 1B parameters requires positive 200M evidence and separate rate, restart and [storage checks](qualification/storage-dec30.json). The hierarchy and token diffusion remain removable. The loop must justify its measured cost.
+
+Recompute the planning table from the repository root without access to a scheduler.
+
+```sh
+export PYTHONPATH="$PWD/experiments/icml2027"
+python -B -S -m calendar_review.remaining | cmp - results/icml2027/qualification/remaining-dec30.json
+python -B -S -m unittest discover -s "$PYTHONPATH/calendar_review/tests" -q
+```

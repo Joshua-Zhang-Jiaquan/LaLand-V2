@@ -2,7 +2,7 @@
 
 **Active through the four-week research window.** The target is to improve both language prediction and precise retrieval beyond 262,144 tokens while retaining the cost advantages of sparse and linear attention. Compare a repeated-state reader with the strongest eligible single-pass model. Keep the two-model hierarchy and token diffusion as testable options. A negative result is a valid conclusion. The eventual external target is [Qwen3.5-35B-A3B-Base](HL.md#locked-comparison) under a common, locked evaluation.
 
-[Full protocol](PLAN.md) · [December 29 digest](results/icml2027/DAY-2026-12-29.md) · [Verified screen results](results/icml2027/LATEST.md) · [Dated evidence](results/icml2027/STATUS.md) · [Working paper](paper/icml2027/main.pdf) · [Team roles](AGENTS.md)
+[Full protocol](PLAN.md) · [Next training round](results/icml2027/NEXT-ROUND.md) · [December 29 digest](results/icml2027/DAY-2026-12-29.md) · [Verified screen results](results/icml2027/LATEST.md) · [Dated evidence](results/icml2027/STATUS.md) · [Working paper](paper/icml2027/main.pdf) · [Team roles](AGENTS.md)
 
 ## What has to be demonstrated
 

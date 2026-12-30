@@ -1,0 +1,240 @@
+{
+  "admission": false,
+  "already_verified": 23,
+  "assignments": {
+    "1": {
+      "loads": [
+        1230
+      ],
+      "minutes": 1230,
+      "workers": [
+        [
+          "score-seed",
+          "s34-dense-s42",
+          "s35-window-s42",
+          "s10-write-s42",
+          "s11-gated-s42",
+          "s12-add-unadjusted-s42",
+          "s13-gated-unadjusted-s42",
+          "s15-recent-s42",
+          "s16-linear-s42",
+          "s18-subtraction-s42",
+          "s19-uncorrected-s42",
+          "s20-resident-s42",
+          "s36-linear-s42",
+          "s37-sparse-s42",
+          "s38-hybrid-s42"
+        ]
+      ]
+    },
+    "2": {
+      "loads": [
+        615,
+        615
+      ],
+      "minutes": 615,
+      "workers": [
+        [
+          "s34-dense-s42",
+          "s35-window-s42",
+          "s12-add-unadjusted-s42",
+          "s15-recent-s42",
+          "s18-subtraction-s42",
+          "s20-resident-s42",
+          "s37-sparse-s42"
+        ],
+        [
+          "score-seed",
+          "s10-write-s42",
+          "s11-gated-s42",
+          "s13-gated-unadjusted-s42",
+          "s16-linear-s42",
+          "s19-uncorrected-s42",
+          "s36-linear-s42",
+          "s38-hybrid-s42"
+        ]
+      ]
+    },
+    "3": {
+      "loads": [
+        390,
+        420,
+        420
+      ],
+      "minutes": 420,
+      "workers": [
+        [
+          "score-seed",
+          "s10-write-s42",
+          "s13-gated-unadjusted-s42",
+          "s18-subtraction-s42",
+          "s36-linear-s42"
+        ],
+        [
+          "s34-dense-s42",
+          "s11-gated-s42",
+          "s15-recent-s42",
+          "s19-uncorrected-s42",
+          "s37-sparse-s42"
+        ],
+        [
+          "s35-window-s42",
+          "s12-add-unadjusted-s42",
+          "s16-linear-s42",
+          "s20-resident-s42",
+          "s38-hybrid-s42"
+        ]
+      ]
+    },
+    "4": {
+      "loads": [
+        300,
+        300,
+        315,
+        315
+      ],
+      "minutes": 315,
+      "workers": [
+        [
+          "s10-write-s42",
+          "s12-add-unadjusted-s42",
+          "s16-linear-s42",
+          "s20-resident-s42"
+        ],
+        [
+          "s11-gated-s42",
+          "s13-gated-unadjusted-s42",
+          "s18-subtraction-s42",
+          "s36-linear-s42"
+        ],
+        [
+          "s34-dense-s42",
+          "s35-window-s42",
+          "s37-sparse-s42"
+        ],
+        [
+          "score-seed",
+          "s15-recent-s42",
+          "s19-uncorrected-s42",
+          "s38-hybrid-s42"
+        ]
+      ]
+    }
+  },
+  "cap": 32,
+  "development_only": true,
+  "evaluation_h100_hours": 12.0,
+  "live_allocations_known": false,
+  "priority": 4,
+  "remaining_positions": 3758096384,
+  "scheduler_reconciliation_required": "S33",
+  "screen_h100_hours": 152.0,
+  "snapshot": "2026-12-30T04:48:23Z",
+  "tasks": [
+    {
+      "minutes": 90,
+      "positions": 0,
+      "recipe_sha256": "cdaf3c96fb7b841f49c3f3e1fc661c5fa12aece81508f1abc2a3a3451fa025f7",
+      "task": "score-seed"
+    },
+    {
+      "minutes": 75,
+      "parameters": 199854881,
+      "positions": 268435456,
+      "recipe_sha256": "8f92fd17df5f76d9470754eefddce9bec406f0b4015bda0fc3136f376fffc820",
+      "task": "s10-write-s42"
+    },
+    {
+      "minutes": 75,
+      "parameters": 200018977,
+      "positions": 268435456,
+      "recipe_sha256": "f12affef8e492ff04cdebdb6f2150e818442783bc30428ad906af40119e24f36",
+      "task": "s11-gated-s42"
+    },
+    {
+      "minutes": 75,
+      "parameters": 199690785,
+      "positions": 268435456,
+      "recipe_sha256": "99ce891ebfbd91fae5866c8d572096e2d9fc675449b078ab5b07b916836d6850",
+      "task": "s12-add-unadjusted-s42"
+    },
+    {
+      "minutes": 75,
+      "parameters": 200018977,
+      "positions": 268435456,
+      "recipe_sha256": "505fbc144a6142e4642ac998583bf968477fbde5f1e2d4edd4de1619816fc946",
+      "task": "s13-gated-unadjusted-s42"
+    },
+    {
+      "minutes": 75,
+      "parameters": 199690785,
+      "positions": 268435456,
+      "recipe_sha256": "53d65dc2c6b1a56d835352a68a72ac06b997101e1be60c77e178176f040058ce",
+      "task": "s15-recent-s42"
+    },
+    {
+      "minutes": 75,
+      "parameters": 199635840,
+      "positions": 268435456,
+      "recipe_sha256": "5e746e7e67d5dd68e24356adbe037a7954b3b7ebe6c164607eda282670caee1d",
+      "task": "s16-linear-s42"
+    },
+    {
+      "minutes": 75,
+      "parameters": 199690785,
+      "positions": 268435456,
+      "recipe_sha256": "2c37431d7cb0e55a1c8765bfcf774070b07ac3b1dc47b3372cb0f7957091381e",
+      "task": "s18-subtraction-s42"
+    },
+    {
+      "minutes": 75,
+      "parameters": 199690785,
+      "positions": 268435456,
+      "recipe_sha256": "19bfa3357988724706267162d53223d5f796bf78f4fd29e16493a72420fc5cde",
+      "task": "s19-uncorrected-s42"
+    },
+    {
+      "minutes": 75,
+      "parameters": 199690785,
+      "positions": 268435456,
+      "recipe_sha256": "e4c8cfe3855f8c3dc1fc12fac176d3e5f3b0322501f8034f0e5545071de68842",
+      "task": "s20-resident-s42"
+    },
+    {
+      "minutes": 120,
+      "parameters": 199675520,
+      "positions": 268435456,
+      "recipe_sha256": "56c9dbb2c5f3eab866ecd5b65b8d0c0fbea0cdbab5241572e4d4b5246f789958",
+      "task": "s34-dense-s42"
+    },
+    {
+      "minutes": 120,
+      "parameters": 199675520,
+      "positions": 268435456,
+      "recipe_sha256": "4f88ecd4a75fb83c9b4784ead4e60390c2f702096de385ae29827016c69ad997",
+      "task": "s35-window-s42"
+    },
+    {
+      "minutes": 75,
+      "parameters": 199675520,
+      "positions": 268435456,
+      "recipe_sha256": "1589be759ca0deda14e9d2738025bb07f50195debe9ed1f30734c5912d517449",
+      "task": "s36-linear-s42"
+    },
+    {
+      "minutes": 75,
+      "parameters": 199675520,
+      "positions": 268435456,
+      "recipe_sha256": "52030b76319e5a1130f3efba24ab5865250410669dc543b1194af3a7df2b6a5a",
+      "task": "s37-sparse-s42"
+    },
+    {
+      "minutes": 75,
+      "parameters": 199693440,
+      "positions": 268435456,
+      "recipe_sha256": "ed0fd531501a2f1622c57faf23ac186a2968f6f5bb692904759b140adf0c81c3",
+      "task": "s38-hybrid-s42"
+    }
+  ],
+  "worker_size": 8
+}

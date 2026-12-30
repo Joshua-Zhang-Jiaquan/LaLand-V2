@@ -593,3 +593,7 @@ Two [new storage probes](../../experiments/icml2027/transfer_storage/README.md#d
 ## 2026-12-30 04:43 UTC
 
 The [complete-phrase check](../../experiments/icml2027/phrase_guard/README.md) certified all 720 crowded direct keys with the source supplied. When the lexical lookup had to select the source it returned none of those 720 pages. The longer-match rule accepted 32 stale addresses per history and all 720 unsupported missing-rival proposals at the short length. Both full generated runs agreed and all 50 tests passed. Preserve the existing reader. The results distinguish the ability to certify a particular phrase from the ability to find the current answer.
+
+## 2026-12-30 04:48 UTC
+
+The [next round](NEXT-ROUND.md) has 14 locally checked training configurations and one separate S24 evaluation. Training accounts for 3,758,096,384 positions. S33 awaits reconciliation. The [time-limit scenarios](qualification/remaining-dec30.json) assume one attempt per pending job with no queue delay. The 16K S21 text pass finished shortly after this review. Its 4K partner still needs completion and both lengths require paired analysis.
