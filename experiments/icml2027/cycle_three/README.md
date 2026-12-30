@@ -52,3 +52,15 @@ Use seed 42, 524,288 positions per update, the same order, teacher-free losses a
 The fresh suffix is the final 256 tokens of each 16,896-token development sequence. Exclude targets with special tokens or duplicate 256-token sequences in the earlier target spans. Two QA examples have special tokens and three repeat earlier targets. Use the first 59 eligible examples in each domain for equal weights and 236 unspliced continuations in all. Each of the two retrieval languages has 20 new prompts with two placements per depth decile, using documents 20 through 39. Source overlap with the linked diagnostic makes that diagnostic unsuitable for independent replication.
 
 The proposed cycle requires a fresh snapshot, all eight previous screen receipts and the same numerical, memory and restart checks as cycle two. Approval to perform development experiments does not establish eligibility for confirmation. Apply the original causal, recovery, cost and context requirements before advancing.
+
+## Storage recovery
+
+The training and notebook projects can both access the pilot volume. Only the notebook can see the larger private store. The original direct launch on the private store exited before training. The second recovery version starts a worker on the common volume and verifies the launch code, input bundle, manifest, full release and checkpoint digest. A temporary directory on the worker hosts the usual trainer. All runtime checks still apply.
+
+For each submitted attempt, run the corresponding storage process on the notebook with the same pinned source, private attempt folder and pilot. It must remain online throughout the allocation.
+
+~~~bash
+python -m cycle_three.transfer store "$ATTEMPT" "$PILOT"
+~~~
+
+The store process sends the reviewed restart checkpoint and receives the final retained checkpoints, trace files and worker logs. Each file moves through a single 16 MiB buffer with a final SHA-256 comparison and readback. The worker requires a matching acknowledgment to finish successfully. An interrupted allocation can lose untransferred intermediate state. A missing acknowledgment or receipt blocks continuation. The scheduler bill includes startup and transfer. The trainer clock excludes the external transport. Use the full scheduler bill for resource planning and report both clocks.

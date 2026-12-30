@@ -819,3 +819,7 @@ The first third-cycle worker wave encountered a shared write quota. Three worker
 A private alternate volume passed a write and readback test. All 111 pilot and campaign accounting records matched after copying closed ledger metadata. The original submission root is on hold and the new one uses the same dispatch lock. Prior completed checkpoints remain in place. The recovery release uses fresh identifiers and the same scientific configurations and cases. Start with one hardware profile before concurrent work.
 
 Rescoring the cycle-two F1 checkpoint on the same CPU BF16 platform as Qwen yielded 2.343445 bits per byte, compared with the GPU measurement of 2.343526 on the identical 16 development continuations.
+
+## 2026-12-30 15:47 UTC
+
+The direct alternate-volume profile exited with code 127, no startup record and zero billed runtime. The approved training project and the notebook have different storage mounts. A bounded checkpoint transfer now uses their common private staging directory and verifies the file content at the destination. Fresh and restarted synthetic transfers passed, including a checksum rejection. The next job is a single real hardware qualification. No training checkpoint from a completed run was relocated.

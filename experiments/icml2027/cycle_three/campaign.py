@@ -8,7 +8,8 @@ from evaluation.long_context import digest
 from training import config
 from . import layout, model
 
-VERSION = "iterative-v3r1"
+from .transfer import VERSION
+
 ROSTER = ("FB", "F1", "F2", "FF", "HB", "H1", "H2", "HF")
 CONTROLS = {"FB": "F2", "HB": "H2"}
 require = previous.require

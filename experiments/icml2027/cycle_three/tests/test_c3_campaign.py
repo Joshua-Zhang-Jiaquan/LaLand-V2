@@ -32,13 +32,14 @@ def test_schedules(arm):
         c.Recipe(**dict(asdict(r), cycle=2))
 
 
-def test_bindings():
+def test_bindings(monkeypatch):
     assert (
         train.runner().__wrapped__.__globals__["score"].__globals__["development_api"]
         is c.layout.development_api
     )
     assert operator.execute.__globals__["preflight"] is train.preflight
-    assert operator.command(["bash", "/x/ops/worker.sh", "w"]) == "bash /x/cycle_three/worker.sh w"
+    monkeypatch.setattr(operator, "stage", lambda *args: args[-1])
+    assert operator.command(["bash", "/x/ops/worker.sh", "w", "p", "d", "pin"]) == "pin"
     assert max(c.registry()["parameters"]["1b"].values()) <= 10**9
     assert c.identity("research") != second.identity("research")
     assert c.layout.PANEL != second.layout.PANEL
