@@ -64,3 +64,15 @@ The [source audit](../../../experiments/icml2027/window_review/README.md) found 
 For the [registered development placements](window-reach.json), structural ceilings on the net intact-minus-removed answer count are 20, 8, 4, 2 and 0 per language at 16K, 65K, 131K, 262K and 524K. A gap above 28,636 puts every changed ID beyond reach. At 524K, intact and removed prompts must have the same answer under deterministic evaluation. S35 cannot reach the required two net recoveries per language there. This calculation uses placement arithmetic and architecture source. No long-context experiment ran.
 
 A separate [tile grouping prototype](../../../experiments/icml2027/window_groups/README.md) preserves the sliding window and changes how queries are packed. Its group-eight configuration predicts 9,984 fused attention calls per update at this geometry. The geometry, forward, gradient and cache checks passed on CPU. Peak H100 memory and speed remain unmeasured. Original S35 training and any registered continuation keep the frozen implementation.
+
+## Linear attention control
+
+[S36](s36-linear-s42.json) reached 6.7754 nats per token on 16K text and 6.8481 on linked answers. It recovered 0 of 512 linked answers and had zero net single-key recoveries in each language. The linear-only model has no discrete pages to score. Its synchronized profile measured 404,951 positions per second, and its scheduler charge was 1.916 H100-hours.
+
+| Difference at 268,435,456 positions | 16K causal loss | 4K minus 16K | Linked causal loss | Correct linked answers |
+|---|---:|---:|---:|---:|
+| S29 minus S36 | −0.0930 [−0.1899, −0.0054] | +0.0058 [−0.0067, +0.0186] | −3.7448 [−3.9951, −3.4936] | +221 |
+| S30 minus S36 | −0.1483 [−0.2398, −0.0629] | −0.0043 [−0.0186, +0.0105] | −3.7561 [−4.0012, −3.5085] | +219 |
+| S36 minus S34 | +0.1457 [+0.1088, +0.1782] | +0.0155 [+0.0005, +0.0305] | +0.1547 [+0.0900, +0.2309] | 0 |
+
+S30 processed 11.75% fewer positions per second than S36 and consumed 0.389 additional scheduler H100-hours. Both lexical models improved 16K text loss and recovery relative to S36. Neither showed a clear improvement in how much the extra prefix helped ordinary text. The comparisons combine architecture and retrieval differences at one seed. The [paired record](ar-control-36.json) reproduced twice with SHA-256 `34b6e61ef3dcd73f6437ca196757967a94126aeb5debda229bc3b5309495d66d`.

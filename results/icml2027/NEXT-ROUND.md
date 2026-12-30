@@ -1,6 +1,6 @@
 # Next training round
 
-**December 30 at 07:19 UTC.** [34 of 38 screens](LATEST.md) have verified endpoints. S18 and S19 have higher causal text loss at 16K than S08 at matched positions. All three recovered zero complete linked answers. S20, S36, S37 and S38 were queued on four eight-H100 workers at priority 4. The four commitments fill the 32-card limit. The shortlist stays open. See the [dated log](STATUS.md) for intermediate results.
+**December 30 at 07:44 UTC.** [36 of 38 screens](LATEST.md) have verified endpoints. The [resident reader](screens/CORRECTION.md) lowered ordinary text loss but cannot route to these evidence regions. The [linear attention baseline](screens/AR-CONTROLS.md#linear-attention-control) processed 404,951 positions per second and answered 0 of 512 linked questions. S37 started, S38 and the eight-H100 synthetic restart check were queued. The provisional four remain S27, S28, S30 and S35. See the [dated log](STATUS.md) for intermediate results.
 
 **December 30 at 05:10 UTC.** Scheduler access returned and [S33](screens/s33-untied-s42.json) completed successfully. That brings the count to [24 verified endpoints out of 38](LATEST.md). The S10 write gate, S34 dense control and S24 seed evaluation were each queued at priority 4 for eight H100s. Another project in the shared group held eight, filling the 32-card commitment limit. S11 is next when an eight-card slot opens. See the [dated log](STATUS.md) for subsequent receipts.
 

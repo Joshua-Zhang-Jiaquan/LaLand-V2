@@ -1,0 +1,193 @@
+{
+  "anchor": "17-lexical",
+  "bootstrap": {
+    "draws": 10000,
+    "language_seed": 77,
+    "language_strata": "domain",
+    "linked_and_probe_seed": 42,
+    "linked_strata": "domain and task",
+    "single_key_strata": "language",
+    "unit": "document"
+  },
+  "contrasts": {
+    "29-36": {
+      "context_benefit": {
+        "ci95": [
+          -0.006686370423994959,
+          0.01861137768719345
+        ],
+        "estimate": 0.005783634260296822
+      },
+      "exact": {
+        "ci95": [
+          0.412109375,
+          0.451171875
+        ],
+        "estimate": 0.431640625
+      },
+      "linked_nll": {
+        "ci95": [
+          -3.9950791554294205,
+          -3.4935670898946007
+        ],
+        "estimate": -3.7448365423845136
+      },
+      "long_nll": {
+        "ci95": [
+          -0.18988020315300674,
+          -0.005418813833966873
+        ],
+        "estimate": -0.09296484757214785
+      },
+      "probe_net": {
+        "ci95": [
+          0.075,
+          0.275
+        ],
+        "estimate": 0.175
+      },
+      "profile_rate_ratio": 0.891640831422107,
+      "scheduler_gpu_hours_delta": 0.38666666666666694
+    },
+    "30-36": {
+      "context_benefit": {
+        "ci95": [
+          -0.018613787670619785,
+          0.010522445710375902
+        ],
+        "estimate": -0.0043423473834991455
+      },
+      "exact": {
+        "ci95": [
+          0.40625,
+          0.44921875
+        ],
+        "estimate": 0.427734375
+      },
+      "linked_nll": {
+        "ci95": [
+          -4.001188032720856,
+          -3.508473223679083
+        ],
+        "estimate": -3.7560640861536037
+      },
+      "long_nll": {
+        "ci95": [
+          -0.23978192461654543,
+          -0.06289747625123711
+        ],
+        "estimate": -0.14826088678091764
+      },
+      "probe_net": {
+        "ci95": [
+          0.05,
+          0.25
+        ],
+        "estimate": 0.15
+      },
+      "profile_rate_ratio": 0.8825485185409773,
+      "scheduler_gpu_hours_delta": 0.38888888888888906
+    },
+    "36-34": {
+      "context_benefit": {
+        "ci95": [
+          0.0005434699589386589,
+          0.030514990724623204
+        ],
+        "estimate": 0.015499099157750607
+      },
+      "exact": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "estimate": 0.0
+      },
+      "linked_nll": {
+        "ci95": [
+          0.08995705447033082,
+          0.23088374546507404
+        ],
+        "estimate": 0.15474973850813192
+      },
+      "long_nll": {
+        "ci95": [
+          0.10882361014373601,
+          0.17820377314928917
+        ],
+        "estimate": 0.14569337386637926
+      },
+      "probe_net": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "estimate": 0.0
+      },
+      "profile_rate_ratio": 0.9541923956326471,
+      "scheduler_gpu_hours_delta": 0.14222222222222203
+    }
+  },
+  "control": 36,
+  "decoder": "ar",
+  "exploratory": true,
+  "positions": 268435456,
+  "runs": {
+    "29": {
+      "arm": "s29-flat-ar-s42",
+      "checkpoint": "f35cde8b735cdb4f5ef6f4c569ad16198ff8d8a2ca7e3a20aed1efb613db51cd",
+      "context_benefit": -0.025287020951509476,
+      "exact": 0.431640625,
+      "linked_nll": 3.1033097818352213,
+      "long_nll": 6.682393264956772,
+      "params": 199690785,
+      "probe_net": 0.175,
+      "profile_positions_per_second": 361070.69640179555,
+      "report": "bfb9e89840bf59b53287ab25b50f0920b3e02ff6ef8ae90e6496878ccbea4ced",
+      "scheduler_gpu_hours": 2.3022222222222224
+    },
+    "30": {
+      "arm": "s30-flat-ar-loop-s42",
+      "checkpoint": "8f069328a0853a093d5a13997ab2c8e38029059b8a60909d9658c35f3b5cf815",
+      "context_benefit": -0.03541300259530544,
+      "exact": 0.427734375,
+      "linked_nll": 3.092082238066131,
+      "long_nll": 6.6270972257480025,
+      "params": 200198305,
+      "probe_net": 0.15,
+      "profile_positions_per_second": 357388.7567370805,
+      "report": "d7b6b3a6b476cf4bc8a70cb19f5a27cf2fd93028bc1ce72afae9abcf7e419236",
+      "scheduler_gpu_hours": 2.3044444444444445
+    },
+    "34": {
+      "arm": "s34-dense-s42",
+      "checkpoint": "45d307042efb88a6723cbb96be2f85b1fbcd76ab9e9806df71ec4747d5bdc4d6",
+      "context_benefit": -0.046569754369556904,
+      "exact": 0.0,
+      "linked_nll": 6.693396585711603,
+      "long_nll": 6.629664738662541,
+      "params": 199675520,
+      "probe_net": 0.0,
+      "profile_positions_per_second": 424391.1748932201,
+      "report": "b618636ea4df94aa8b2a4b90666a9bebd2e9322bea170e8bd3319fbc4f0eb9b1",
+      "scheduler_gpu_hours": 1.7733333333333334
+    },
+    "36": {
+      "arm": "s36-linear-s42",
+      "checkpoint": "81fdda6e85f4877738cc750a4fc1e7119c5dd59b0e822a4480a090642a84cb15",
+      "context_benefit": -0.031070655211806297,
+      "exact": 0.0,
+      "linked_nll": 6.8481463242197345,
+      "long_nll": 6.77535811252892,
+      "params": 199675520,
+      "probe_net": 0.0,
+      "profile_positions_per_second": 404950.8318567154,
+      "report": "ad4c3bc9fbb8d11b5d474b5bed24127a7c5f80edef00934bbfe3e5d92df2d9c3",
+      "scheduler_gpu_hours": 1.9155555555555555
+    }
+  },
+  "seed": 42,
+  "split": "development",
+  "step": 512,
+  "version": "ar-control-panel-v1"
+}
