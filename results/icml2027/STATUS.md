@@ -769,3 +769,9 @@ One local text replay process exited by signal 15 after unit 78 of 128. Its prog
 ## December 30 at 08:32 UTC
 
 Each [64-slot lookup](../../experiments/icml2027/query_multiprobe/README.md#step-512-results) reproduced twice. Reading more angular buckets improved later hits on both models while increasing actual index traffic. No policy resolved the first-read timing issue. The [last-token intervention](../../experiments/icml2027/boundary_read/DESIGN.md) is a separate CPU-only development diagnostic. The four training jobs remained queued. Scheduler events indicated insufficient node capacity, principally CPU requests. Each job uses the same priority, project, group and node configuration as its successful screen.
+
+## December 30 at 08:48 UTC
+
+S27 and S28 resumed from their own step-512 checkpoints. Both reached [step 768](finalists/README.md#matched-positions-at-step-768), with lower text losses across all four domains than at 512. The small gap between them narrowed. Two jobs were using 16 H100s. S30 and S37 were waiting for 16 more. The four reservations stayed within the 32-card maximum. Protect the first qualifying checkpoint in the 43.54-second window for each model.
+
+The [boundary intervention](../../experiments/icml2027/boundary_read/README.md) passed 18 generated tests twice and loaded both authenticated checkpoints on CPU. The S37 diagnostic began with private recoverable prompt pairs. The [timing sensitivity analysis](../../experiments/icml2027/eval_timing/README.md) passed seven tests and reproduced all 49 modeled scenarios. Fixed work and growing prompts must be measured separately before relying on a projected 524K evaluation cost.

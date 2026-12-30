@@ -8,6 +8,33 @@
 
 [CSV](../../../experiments/icml2027/finalist_figure/nominees.csv) · [Regenerate the figure](../../../experiments/icml2027/finalist_figure/README.md)
 
+## Matched positions at step 768
+
+S27 and S28 each reached **402,653,184 positions**. On the same 256 suffixes, the two-update S28 led by 0.00158 nats per token. Its advantage was 0.00849 at step 512. The new gap is small and comes mainly from Chinese. Both models still predicted the same tokens better with the 4K prefix. The fresh retrieval score and first matched-cost comparison are pending.
+
+| Model | 16K loss at 512 | At 640 | At 768 | 4K loss at 768 | Trainer H100-hours at 768 |
+|---|---:|---:|---:|---:|---:|
+| S27 masked, one update | 6.97573 | 6.90145 | 6.84511 | 6.82950 | 3.25589 |
+| S28 masked, two updates | 6.96724 | 6.89786 | 6.84353 | 6.82778 | 3.29866 |
+
+Both sets of checkpoints preserve the same seed, optimizer history, ordered documents, 256-token suffixes and original releases. These are strict causal NLLs from ordinary development checks. None of the 640 or 768 checks ran the binding suite. This comparison alone cannot justify a repeated state update.
+
+| Model | Positions/s | GPU activity | Memory fraction | High-water estimate, GiB |
+|---|---:|---:|---:|---:|
+| S27 | 416,697 | 100.00% | 89.49% | 70.86 |
+| S28 | 409,233 | 100.00% | 90.27% | 71.47 |
+
+Each entry averages trainer measurements from updates 641–768. Activity and memory fractions are averaged across cards, with activity rounded. The last column averages each update's largest per-card [allocator high-water estimate](../../../experiments/icml2027/training/qualification.py), including external use. The rates omit validation and checkpoint time. The scheduler is the authority for the whole allocation.
+
+The [aggregate and original checkpoint digests](matched-768.json) come from a read-only replay of the pinned logs and payloads. From the repository root with the reviewed private receipt tree, use the following command. A worker appending a new update can interrupt a snapshot. Repeat the complete command on stable logs.
+
+~~~bash
+PYTHONPATH=experiments/icml2027 python -BS scripts/icml2027-finalist-progress.py \
+  --private "$PRIVATE" --through 768 --slots 27 28 | cmp - results/icml2027/finalists/matched-768.json
+~~~
+
+The [evaluation timing study](../../../experiments/icml2027/eval_timing/README.md) separates fixed 16K work from the growing long prompts. Both the price of a full check and the overlap between the two final stages matter for confirmation. The scenarios have no influence on the ranking.
+
 ## What was verified before launch
 
 1. Two isolated reads of the complete register rechecked every component checkpoint, decoded report and clock against its original release. The complete proposal had canonical digest `8a2aa73e13e201eff55a1d03cc0b11bd79482114bd5d7c08790d7208aeb698b8`. The independently recomputed public order, target and timing estimates matched the private proposal.
