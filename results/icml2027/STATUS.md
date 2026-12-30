@@ -803,3 +803,7 @@ The [eight profiles](iterative/README.md) finished cleanly. The scheduler charge
 ## 2026-12-30 13:30 UTC
 
 [Cycle one closed at 512 updates](iterative/README.md#cycle-one-decision). The local mixer gave the lowest loss at 6.54815, with zero net English and six net Chinese answers. A3 recovered the most at 10/40. No model met the bilingual floor, and no repair improved both loss and net recovery over A4. Hold all extensions, confirmation and transfer. All 26 development allocations closed successfully. They cost 33.92 H100-hours. The full ledger charged 183.64 hours with zero LaLand commitments. Eight GPUs from another group still counted toward the shared limit.
+
+## 2026-12-30 14:49 UTC
+
+[Second cycle](cycle-two/README.md) completed eight hardware qualifications. All found the correct page on every retrieval probe. No complete answers yet. Cumulative scheduler use was 189.1511 H100-hours before the first four 512-update continuations. The new reference is Qwen3.5-4B with 1B flat and 2B combined H/L parameter ceilings. Both 4B reference variants passed file and tensor verification.

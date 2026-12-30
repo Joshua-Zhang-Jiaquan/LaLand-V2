@@ -1,6 +1,6 @@
 # LaLand-V2 development results
 
-[Current iterative reader results and promotion decision](iterative/README.md) · [Historical finalist comparison](finalists/README.md)
+[Second cycle](cycle-two/README.md) · [First cycle](iterative/README.md) · [Historical finalist comparison](finalists/README.md)
 
 ## Original screen registry
 
