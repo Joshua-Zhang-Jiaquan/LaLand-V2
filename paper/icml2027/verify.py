@@ -231,10 +231,13 @@ def verify(source):
     verify_joint()
     check(appendix.count(r"\input{results/joint}") == appendix.count(r"\input{results/phrase}") == 1,
           "Missing switch or posting intervention")
+    from loop_records import verify as verify_loop, SOURCES as LOOP_INPUTS
+    verify_loop()
+    check(appendix.count(r"\input{results/loop_effect}") == 1, "Missing fixed state intervention")
     manuscript = expand(main)
     table_count, data_rows = inventory(manuscript)
-    check(table_count == len(tables)+15 and
-          data_rows == n+44+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES),
+    check(table_count == len(tables)+16 and
+          data_rows == n+48+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES),
           "Table inventory differs from verified row counts")
     bib = (ROOT / "references.bib").read_text()
     entries = re.findall(r"@\w+\{([\w-]+),", bib)
@@ -247,7 +250,7 @@ def verify(source):
     check(r"\usepackage{icml2027}" in main and r"\icmlauthor{Anonymous Authors}" in main,
           "Review style")
     check("github.com/" not in manuscript + bib, "Repository link in paper")
-    total_inputs = 1 + len(JOINT_INPUTS) + len(LANGUAGE_INPUTS) + len(PRECISION_INPUTS) + len(CPU_INPUTS) + len(VALUE_INPUTS) + len(PLACEMENT_INPUTS) + len(FREQUENCY_INPUTS) + len(LOOKUP_INPUTS) + len(PINNED | STACK_INPUTS | set(COPY_INPUTS) | set(SHARED_INPUTS) | {"screens/" + k for k in SOURCES | EXTRA if k != INITIAL})
+    total_inputs = 1 + len(LOOP_INPUTS) + len(JOINT_INPUTS) + len(LANGUAGE_INPUTS) + len(PRECISION_INPUTS) + len(CPU_INPUTS) + len(VALUE_INPUTS) + len(PLACEMENT_INPUTS) + len(FREQUENCY_INPUTS) + len(LOOKUP_INPUTS) + len(PINNED | STACK_INPUTS | set(COPY_INPUTS) | set(SHARED_INPUTS) | {"screens/" + k for k in SOURCES | EXTRA if k != INITIAL})
     check("initial fully masked slot-zero argmax" in " ".join(results.split())
           and "Initial counts correct" in routing,
           "Incorrect initial top-1 description")

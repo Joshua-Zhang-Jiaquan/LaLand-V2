@@ -515,3 +515,7 @@ Three concurrent CPU workers received SIGTERM without a reported Python error. W
 [The frozen S21 answer replay](screens/S21-LOOP.md) finished all 72 units. Two independent reviews each reproduced 432 estimates and intervals. The projection gained two single-key answers over bypass. After projection, neither additional update changed first-ID or exact-answer correctness on any of the 592 presentations. Two minus one changed linked answer NLL by +0.000062 [−0.000111, +0.000228] nats. These are secondary endpoints. Ordinary causal language loss remains the primary diagnostic.
 
 The long S21 text replay resumed at its authenticated boundary. The original S17 fixed-encoding study reproduced both full and inactive native loss sums on its first real development batches. No locked cases were opened.
+
+## 2026-12-30 01:52 UTC
+
+The [research goal](../../LONG_GOAL.md) now links the completed reader decisions and the remaining controls. In the [21-page anonymous draft](../../paper/icml2027/main.pdf), Table 10 separates the projected state and both recurrent steps at inference. The ordinary-text comparison on page 17 records why the successful synthetic phrase intervention stopped. The checker verified 22 tables, 97 rows and 16 citations. All 135 paper tests passed. Two clean builds produced SHA-256 `4a430287c2fe1af1bd65065e8613c2eb234246a32aee9c7f2aadb3e17f8f0fd3`. The 16K text intervention remains open. No GPU status or advancement decision was inferred from these CPU results.

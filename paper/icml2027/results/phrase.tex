@@ -18,3 +18,16 @@ same result. We chose the phrase width to match the generator.
 The frozen gate accepted no proposal under this interference, and
 the protected search recovered both pages of an indirect query in
 zero cases. The result concerns candidate availability only.
+
+\paragraph{Does the same posting help on ordinary text?}
+We fixed the lexical ranking and repeated the posting comparison
+on eight suffix boundaries in each of 256 development documents.
+At 16K, only 105 of 2,048 prefixes had an earlier page containing
+both the last eight IDs and the next four true IDs in sequence.
+We used the continuation only for grading. The new index retrieved
+this evidence on 69 queries versus 65, gaining 9 and losing 5.
+The change across all prefixes was 0.195 percentage points
+\([-0.293,0.830]\) under paired document resampling.
+Coverage of the next four IDs without a key requirement fell by
+one query at 16K and two at 4K. We kept the original layout and
+did not run a model with these postings.

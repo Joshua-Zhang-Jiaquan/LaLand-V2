@@ -17,6 +17,18 @@ class TestJoint(unittest.TestCase):
     def test_render(self):
         j.verify()
 
+    def test_reject_unsupported_transfer(self):
+        d = self.fresh()
+        d["phrase-natural.json"]["results"]["decision"]["replay_justified"] = True
+        with self.assertRaises(ValueError):
+            j.phrase(d)
+
+    def test_broken_natural_pair(self):
+        d = self.fresh()
+        d["phrase-natural.json"]["results"]["primary"]["losses"] += 1
+        with self.assertRaises(ValueError):
+            j.phrase(d)
+
     def test_wrong_panel(self):
         d = self.fresh()
         d["joint-generation.json"]["source"]["eligible_for_nomination"] = True

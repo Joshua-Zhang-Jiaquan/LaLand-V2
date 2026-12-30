@@ -1,0 +1,44 @@
+\paragraph{Truncating the trained loop.}
+We took the two-update local model from Table~\ref{tab:state}
+at step 512 and held its weights fixed. In a CPU BF16 replay we
+formed the prefix plan and retrieved pages once at each boundary.
+Bypass sends the plan directly to the decoder. Projection adds
+a residual computed from the plan and the average of valid
+retrieved values. One or two updates refine the same projected
+state before the output map. All variants keep the pointer and
+the four token reveals.
+
+\begin{table}[!ht]
+\caption{Fixed-weight intervention. First and exact count correct
+first IDs and complete answers. Loss is causal answer loss in nats
+per token with the true preceding IDs. The linked panel has
+1,999 scored tokens in 32 documents.}
+\label{tab:loop-effect}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Linked (512)} & \multicolumn{3}{c}{Intact keys (40)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+State & First & Exact & Loss & First & Exact & Loss \\
+\midrule
+Bypass & 324 & 242 & 2.965945 & 5 & 4 & 4.750794 \\
+Projection & 327 & 242 & 2.957337 & 7 & 6 & 4.602585 \\
+One update & 327 & 242 & 2.957416 & 7 & 6 & 4.602822 \\
+Two updates & 327 & 242 & 2.957478 & 7 & 6 & 4.602911 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Most of the change in linked loss in Table~\ref{tab:loop-effect}
+came from restoring the projection. Its difference from bypass was
+\(-0.008608\;[-0.014701,-0.003458]\) nats per token.
+One update relative to projection changed loss by
+\(+0.000079\;[-0.000175,0.000332]\), and the second
+relative to the first by \(+0.000062\;[-0.000111,0.000228]\).
+Neither update flipped a first-ID or exact-answer correctness
+flag on any of the 592 presentations, including 40 with the key
+removed. No variant solved a removed key. Wrong answers could
+still differ. These interventions leave the effects of training
+with fewer updates unresolved.

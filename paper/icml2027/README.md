@@ -55,7 +55,8 @@ Run the standard-library checks from this directory.
     python frequency_records.py --render
     python language_records.py --render
     python joint_records.py --render
-    python -m unittest -q test_decoder_records test_stack_records test_copy_records test_operator_records test_shared_records test_value_records test_placement_records test_lookup_records test_frequency_records test_precision_records test_language_records test_joint_records test_inventory
+    python loop_records.py --render
+    python -m unittest -q test_decoder_records test_stack_records test_copy_records test_operator_records test_shared_records test_value_records test_placement_records test_lookup_records test_frequency_records test_precision_records test_language_records test_joint_records test_loop_records test_inventory
     python verify.py
 
 The independent graph checks require NumPy. The [operator verifier](../../experiments/icml2027/long_probe/README.md) checks the registered source identity, full safety schema, thresholds and timing arithmetic. Run these commands from this directory.
@@ -74,7 +75,7 @@ Run this check from this directory after integration with the published aggregat
 
     python verify.py --phase-a ../../results/icml2027/phase-a
 
-The checker reads 11 pilot aggregates, one synthetic order probe and 87 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 21 tables and 93 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
+The checker reads 11 pilot aggregates, one synthetic order probe and 90 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 22 tables and 97 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
 
 | Evidence | Aggregate files | Scope |
 |---|---|---|
@@ -95,7 +96,8 @@ The checker reads 11 pilot aggregates, one synthetic order probe and 87 addition
 | Second address reader | selector-generation.json, selector-text.json, copy-calibration-training.json, copy-calibration-ordering.json, copy-support.json and signature-gate.json | Frozen two-reader generation, collateral language loss and training-only copy decisions |
 | Single shared pair | shared-generation.json, shared-transitions.json and copy-calibration-generation.json | Recompute the four-cell interaction from matched outcomes. Compare binary correctness and likelihood with separate search. |
 | Joint decision | joint-generation.json and joint-text.json | Check the exact and first-ID margins, matched answer loss and the cost of declining a proposal. |
-| Phrase postings | phrase.json | Distinguish retrieval, acceptance and synthetic transfer failures. |
+| Phrase postings | phrase.json and phrase-natural.json | Check whether an intervention preserving direct synthetic replies also finds evidence in ordinary documents. |
+| Local loop at inference | s21-loop-generation.json and s21-loop-transitions.json | Separate projection and tied updates, check turnover in correctness and verify paired loss changes. |
 | Selective copying | signature_dev/generation.json and shared generation records | Count generated answers and proposal accuracy separately. |
 | Prefix frequency | prefix_counts/evidence.json and guarded_counts/evidence.json | Distinguish the fitted shuffle from the fixed inverse exponent. Keep the majority of higher-loss rows visible. |
 | Placement | position_control/evidence.json, placement_bound/evidence.json and original signature counts | Keep the acceptance losses separate from symmetry ceilings. |

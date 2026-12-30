@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
 SCREENS = REPO / "results/icml2027/screens"
 SOURCES = {
+    "phrase-natural.json": "67274caa87f44aa7c33afa6636108585552612b5991b69e7f3ce6c5b70bf6b55",
     "joint-generation.json": "f1172c2b0ac746eb3e0d4e246f05d945c7ce29ca8d037739af6a54406b9a97c4",
     "joint-text.json": "8c7af900d50d264003734efeff2410e919c7e561848bad4fdfbaec0d6d8b914b",
     "phrase.json": "bb6fbaa13d726512b250dd55aa90aa4737762c501d999b6bf480165a86ac604e",
@@ -34,10 +35,11 @@ def load():
     sys.path.insert(0, str(REPO / "experiments/icml2027"))
     try:
         from route_results import report
-        from phrase_results import report as phrases
+        from phrase_results import report as phrases, natural as transfer
 
         need(report.review(), "joint criteria changed")
         phrases.load()
+        transfer.load()
     finally:
         sys.path.pop(0)
     out = {}
@@ -154,6 +156,45 @@ and a fresh sample would be needed to assess transfer.
 """
 
 
+def natural(d):
+    doc = d["phrase-natural.json"]
+    r = doc["results"]
+    p = r["primary"]
+    cells = r["lengths"]["16384"]["overall"]["arms"]
+    a, b = (cells[k]["counts"] for k in ("P0R0", "P1R0"))
+    delta = {}
+    for length, group in r["lengths"].items():
+        arms = group["overall"]["arms"]
+        delta[length] = arms["P1R0"]["counts"]["four"] - arms["P0R0"]["counts"]["four"]
+    need(
+        doc["source"]["language_model"] is False
+        and doc["source"]["eligible_for_nomination"] is False
+        and doc["source"]["split"] == "development"
+        and p == r["lengths"]["16384"]["contrasts"]["P1R0"]["all"]["lexical"]
+        and p["n"] == 2048
+        and p["gains"] - p["losses"] == b["lexical"] - a["lexical"] == p["delta"] * 2048
+        and a["eligible"] == b["eligible"] == 105
+        and p["ci95"][0] < 0 < p["ci95"][1]
+        and delta == {"4096": -2, "16384": -1}
+        and r["decision"]["replay_justified"] is False,
+        "natural posting decision",
+    )
+    return rf"""
+\paragraph{{Does the same posting help on ordinary text?}}
+We fixed the lexical ranking and repeated the posting comparison
+on eight suffix boundaries in each of 256 development documents.
+At 16K, only {a['eligible']} of {p['n']:,} prefixes had an earlier page containing
+both the last eight IDs and the next four true IDs in sequence.
+We used the continuation only for grading. The new index retrieved
+this evidence on {b['lexical']} queries versus {a['lexical']}, gaining {p['gains']} and losing {p['losses']}.
+The change across all prefixes was {100*p['delta']:.3f} percentage points
+\([{100*p['ci95'][0]:.3f},{100*p['ci95'][1]:.3f}]\) under paired document resampling.
+Coverage of the next four IDs without a key requirement fell by
+one query at 16K and two at 4K. We kept the original layout and
+did not run a model with these postings.
+"""
+
+
 def phrase(d):
     doc = d["phrase.json"]
     source = doc["source"]
@@ -201,7 +242,9 @@ same result. We chose the phrase width to match the generator.
 The frozen gate accepted no proposal under this interference, and
 the protected search recovered both pages of an indirect query in
 zero cases. The result concerns candidate availability only.
-"""
+""" + natural(
+        d
+    )
 
 
 def verify():

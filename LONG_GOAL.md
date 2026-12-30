@@ -6,7 +6,7 @@
 
 ## What has to be demonstrated
 
-| Milestone | Evidence required to close it | Status at the December 29 review |
+| Milestone | Evidence required to close it | Status at the December 30 review |
 |---|---|---|
 | Pilot and objective | Matched A/B controls, explicit evidence interventions, a recorded 16K decision and a chosen normalization | [Original pilot held at 16K](results/icml2027/phase-a/README.md#end-of-the-original-16k-curriculum). [All six objective runs](results/icml2027/objective/README.md) completed. |
 | Screen and diagnose | Account for all 38 seed-42 arms, original release and charge, parameters, development scores, replay and hardware profiles | [23 verified](results/icml2027/LATEST.md), including six objective arms. S33 has a local endpoint only. Fourteen more arms lack endpoints. |
@@ -19,9 +19,15 @@
 ## Next decisions
 
 1. Restore scheduler visibility and reconcile S33 before counting it or charging it twice. Verify queued, running, starting and restarting allocations across the shared group. The [shared guard](experiments/icml2027/dispatch_guard/README.md) requires a fresh snapshot on conflicts.
-2. Finish the paired CPU [shared-reader](experiments/icml2027/shared_dev/README.md) and [copy abstention](experiments/icml2027/copy_calibration/DESIGN.md) studies. Use the [S21 inference interventions](experiments/icml2027/loop_effect/DESIGN.md) to separate the first and second state updates from the projected state. Record improvements and failures on the same development cases. These exploratory decisions cannot change the frozen 38-arm comparison.
+2. Finish [S21's controlled text comparison](experiments/icml2027/loop_effect/DESIGN.md) and the [S17 read-horizon comparison](experiments/icml2027/read_horizon/DESIGN.md). The [S21 answer replay](results/icml2027/screens/S21-LOOP.md) isolated a projection benefit with no additional exact answers from either update. Verify the [joint decision](results/icml2027/screens/JOINT.md) by direct generation and audit the [numerical discrepancy](experiments/icml2027/frequency_audit/DESIGN.md). These development diagnostics leave the 38-arm roster unchanged.
 3. Finish S10–13, S15–16, S18–20 and S34–38. Reconcile each attempt and its actual charge. Complete the outstanding seed and context diagnostics and preserve the distinction between teacher-forced scoring and generated answers.
 4. Apply the [registered ranking](experiments/icml2027/nomination/README.md), review [each continuation](experiments/icml2027/phase_c_intake/README.md) and freeze the looped and single-pass pair before opening confirmation. Scheduler downtime cannot be counted as a failed arm.
+
+## Evidence behind the current choices
+
+* [Sharing two historical pages](results/icml2027/screens/SHARED.md) and copying raw IDs raised linked recovery from 235/512 to 363/512 at 16K. The ordinary-text cost and reliance on regular formats motivated [selective copying](results/icml2027/screens/SIGNATURE.md). A separate [conservative rule](results/icml2027/screens/CALIBRATION.md) accepted zero of 16,384 linked proposals on a second training packet. Retire that rule.
+* [Phrase postings](results/icml2027/screens/PHRASE-NATURAL.md) retained all 720 direct evidence pages in a synthetic interference test. Their effect on ordinary text was uncertain, and coverage of the next four IDs fell at both lengths. Keep the original postings.
+* [One versus two trained state updates](results/icml2027/screens/STATE.md) showed lower causal loss with two at the same number of positions, with no clear linked-answer gain at the endpoint. Evaluate the cost of the extra computation separately. These findings do not demonstrate long-distance transfer or an advantage over the external reference.
 
 ## Advancement and claim rules
 
