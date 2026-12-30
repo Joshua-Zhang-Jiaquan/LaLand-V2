@@ -99,3 +99,18 @@ Throughputs are from the 20-warmup, 100-update training profiles. They do not me
 - [Shared text](shared-text-2048.json). On 16 unsealed 4K continuations, F1 improved from 2.25601 to 1.89908 bits per byte. F2, H1 and H2 scored 1.90997, 1.93170 and 2.00372. The [primary Qwen3.5-4B reference](../cycle-two/qwen4b-development.json) scored 0.56448. F1 therefore requires 3.36 times as many bits per byte on this diagnostic.
 
 **Decision.** Hold confirmation and scale transfer. The principal gain in this cycle came from aligning repeated spans. Neither two-read model met the joint improvement criteria. The 10,000 paired resamples measure document variation conditional on seed 42. Training-seed uncertainty remains unmeasured. No claim about 524K performance, serving efficiency, general capability or external superiority follows.
+
+## Final intervention results
+
+[CPU replay](interventions-2048.json) matched every GPU exact-match decision across the four trained models. The same 40 probes were reused across models. Each retained 40 correct answers with feedback disabled and 40 with forced pages. Each dropped to zero when alignment, memory or copying was separately disabled.
+
+The table gives the intact model’s relative reduction in suffix NLL in percent compared with each condition. Negative entries favor the intervention. All comparisons use the same 236 documents with 10,000 paired draws conditional on seed 42.
+
+| Model and update | 4K | Shuffled prefix | Feedback disabled | Alignment disabled | Copying disabled |
+|---|---:|---:|---:|---:|---:|
+| [F2 at 512](context-F2-512.json) | -0.0316% | -0.0055% | 0.0031% | 2.5744% | 8.7650% |
+| [H2 at 512](context-H2-512.json) | -0.1219% | -0.0003% | -0.0009% | 2.6333% | 8.7654% |
+| [F2 at 2048](context-F2-2048.json) | -0.1164% | 0.0198% | -0.0018% | 2.1774% | 7.1987% |
+| [H2 at 2048](context-H2-2048.json) | -0.1366% | -0.0229% | -0.0031% | 2.0215% | 8.1819% |
+
+At 2,048 steps, the paired 95% intervals for the benefit of feedback were −0.0054% to 0.0017% for F2 and −0.0064% to 0.0003% for H2. For both readers, the intervals for comparing intact context with short and shuffled inputs also include zero. Only the alignment and copying interventions show a substantial loss increase. These observations apply to frozen checkpoints. They leave the original decision to hold promotion unchanged.
