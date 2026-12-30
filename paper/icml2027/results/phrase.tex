@@ -1,0 +1,20 @@
+\paragraph{An intact phrase under recent competition.}
+In a separate synthetic experiment we sampled 16 families of unique
+IDs. Each direct example put an eight-ID key and a four-ID reply
+on an earlier page. We used five reply offsets and nine query shifts
+per family. We inserted 768 new pages immediately before the final
+visible page. In one version, four recent pages repeated seven of
+the eight key IDs. Each adjacent pair recurred at
+least twice without an intact key. Keeping the two latest pages per
+unigram and bigram then recovered the direct reply page in 0 of 720
+queries, down from 720 with the neutral insertion. Giving exact
+matches priority in reranking did not restore any missing page.
+
+We instead replaced the second unigram posting with the latest
+posting for each hashed eight-ID sequence. The direct index stayed
+at 2\,MiB. Bucket-page updates rose by 29\%. Both rankings now
+retained the reply in all 720 queries. All 16 families had the
+same result. We chose the phrase width to match the generator.
+The frozen gate accepted no proposal under this interference, and
+the protected search recovered both pages of an indirect query in
+zero cases. The result concerns candidate availability only.

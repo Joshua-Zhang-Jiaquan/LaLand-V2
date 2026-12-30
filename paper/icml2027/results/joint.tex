@@ -1,0 +1,41 @@
+\paragraph{Switching the neural pages as well.}
+We also used the fixed lookup to choose which two pages to read.
+On acceptance the joint rule uses the protected pair and mixes
+in the ID reader. On rejection it restores the lexical pair
+and uses only the neural prediction. This exploratory comparison
+recombines recorded outcomes on the same development documents.
+Table~\ref{tab:joint} shows why the choice of pages matters.
+
+\begin{table}[!ht]
+\caption{Joint decision on the lexical checkpoint. Exact and first-ID
+counts use 512 linked queries. Answer loss weights the 1,999
+scored tokens equally. The final columns give ordinary suffix
+loss at 4K and 16K. All losses are nats per token.}
+\label{tab:joint}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Rule & Exact & First & Answer & 4K & 16K \\
+\midrule
+Lexical & 235 & 325 & 3.022 & 7.0626 & 7.0743 \\
+Protected + IDs & 363 & 380 & 1.234 & 7.0782 & 7.0900 \\
+Protected + lookup & 276 & 380 & 1.817 & 7.0703 & 7.0836 \\
+Joint & 301 & 388 & 1.907 & 7.0627 & 7.0743 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The joint rule accepted 144 queries. Relative to the lexical
+checkpoint it gained 66 exact answers and lost none, a change
+of 12.89 points [10.55, 15.43].
+Of these gains, 64 involved indirect lookups and 2 involved
+updates. Net original single-key recovery stayed at 4 of 40.
+Compared with keeping the protected pair on rejection, the joint
+rule gained 25 exact answers while increasing causal answer loss by
+0.0895 [0.0086, 0.1613]. Ordinary loss relative
+to the lexical checkpoint increased by 0.0000423
+[0, 0.0001269] at 4K and was unchanged at 16K. This panel
+reuses previously observed question formats. Independent layouts
+and a fresh sample would be needed to assess transfer.
