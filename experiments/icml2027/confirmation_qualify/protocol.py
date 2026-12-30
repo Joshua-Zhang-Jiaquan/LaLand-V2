@@ -8,10 +8,10 @@ from data import check, sha
 from confirmation_training import registration as reg
 from long_training import contract as c
 
-VERSION = "confirmation-h100-smoke-v1"
+VERSION = "confirmation-h100-smoke-v2"
 RUNTIME = "e8eecec02fe951e0bd278d72d2b1f88bd12eb9580e2dd58b051e0d07287a622d"
 WORLD = 8
-CALLS = (1, 2, 2, 3, 4, 5, 6)
+CALLS = (1, 2, 2, 2, 3, 4, 5, 6)
 PROFILE = (3, 4, 5, 6)
 WIDTH = 16384
 POSITIONS = WIDTH * 4 * WORLD
@@ -37,9 +37,7 @@ def source(release_sha256, *, worker=False):
     check(c.is_hash(release_sha256) and reg.sources() == RUNTIME, "unapproved execution runtime")
     here = Path(__file__).resolve().parent
     root = here.parents[2]
-    check(
-        here == root / "experiments/icml2027/confirmation_qualify", "unexpected module location"
-    )
+    check(here == root / "experiments/icml2027/confirmation_qualify", "unexpected module location")
     check(sorted(p.stem for p in here.glob("*.py")) == sorted(FILES), "wrong smoke source")
     for name, module in tuple(sys.modules.items()):
         if (
@@ -53,6 +51,11 @@ def source(release_sha256, *, worker=False):
         path = here / (name + ".py")
         check(path.resolve() == path and path.is_file(), "redirected worker code")
         files[str(path.relative_to(root))] = sha(path)
+    from confirmation_ops import matrix_meter
+
+    meter = here.parent / "confirmation_ops" / "matrix_meter.py"
+    check(meter.resolve() == meter == Path(matrix_meter.__file__).resolve(), "unexpected meter")
+    files[str(meter.relative_to(root))] = sha(meter)
     verify_archive(root, release_sha256, files, worker)
     return dict(
         protocol=VERSION,

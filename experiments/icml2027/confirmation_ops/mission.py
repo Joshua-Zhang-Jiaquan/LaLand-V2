@@ -9,7 +9,7 @@ from long_dev131 import contract as observer, verify as replay131
 from long_training import contract as c
 from ops import controller as ops
 
-from . import policy
+from . import policy, provenance
 
 
 def confined(base, *relative, file=False):
@@ -114,6 +114,7 @@ class Mission:
         reg = registration.Registration(
             packet, lock, a["registered"], a["registration"], a["approved"]
         ).verify()
+        provenance.bound(private, a, reg)
         arm = reg.run(op["run"])
         check(
             arm.release == release and arm.recipe.seed == policy.job(op)["config"]["seed"],
@@ -141,7 +142,7 @@ class Mission:
     def training_args(self, pilot):
         a, op = self.approval, self.operation
         args = [
-            "confirmation_training",
+            "confirmation_ops.metered",
             "run",
             "--packet",
             self.artifact(a["registration"]),

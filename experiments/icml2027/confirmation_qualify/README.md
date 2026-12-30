@@ -9,7 +9,7 @@ This one-shot check exercises the opt-in `confirmation_training` runtime under N
 * Only rank 0 writes the new first-step snapshot in the scratch directory. The worker recreates the student, teacher, optimizer and DDP wrapper before loading the verified bytes on every rank. It replays update 2 and compares all clipped gradients, parameters, both moments, AdamW counters and loss components. The scratch checkpoint is removed after every rank restores successfully.
 * Three seed labels, eight ranks and six row shapes exercise the real balanced order, corruption, masked and AR target agreement, absolute latent offsets and split invariance. Shapes include the 15,936 alignment row and the widths 16,384 through 524,288. The longer checks generate only addresses, synthetic inputs, masks and small noise slices. No long model forward or standalone context benchmark runs.
 * The CPU oracle uses full Python integer products and a published Philox4x32-10 zero-vector check. It independently derives each permutation, rank placement, stochastic key and final counter. Each rank compares 128 words per case, totaling 18,432 raw words, and checks the corresponding inverse-normal conversion against the scalar CPU reference. Native corruption masks are regenerated on their original device.
-* Calls follow steps 1, 2, restored 2, 3, 4, 5 and 6. Only the final four updates contribute to reported synthetic throughput. A separate operator trace on the initial update 2 counts logical matrix work including the teacher. Timings and occupancy for this tiny shape cannot establish the production model's throughput or memory requirements.
+* Calls follow steps 1, 2, two independent restores of 2, then 3, 4, 5 and 6. Only the final four updates contribute to reported synthetic throughput. A separate operator trace on the initial update 2 counts logical matrix work including the teacher. Version 2 meters each retained update and requires the first restored pass to reproduce the sampled count on each rank. A second restore repeats that update without instrumentation. Check the losses, all gradients, parameters and moments against the metered pass using the frozen replay tolerances. The smoke binds the [observer source](../confirmation_ops/matrix_meter.py). Historical v1 receipts belong to their original releases. Timings and occupancy for this tiny shape cannot establish the production model's throughput or memory requirements.
 
 ## Resources and release
 
@@ -40,3 +40,9 @@ python -m pytest --import-mode=importlib -q experiments/icml2027/confirmation_qu
 ```
 
 The CPU suite uses a real BF16 forward/backward at 256 tokens, an invented reduction, an AdamW restart, synthetic placement at every scheduled width and fabricated telemetry for receipt fault injection. It measures no H100 performance and provides no evidence of model quality.
+
+### Numerical check for version 2
+
+On the single-thread CPU BF16 teacher and student fixture, an exact comparison between a measured and an uninstrumented update initially failed. The largest absolute difference was 4.55 × 10⁻¹³ in the combined parameter and optimizer vector and 1.14 × 10⁻¹³ in the gradient. Separate observations of forward, backward, clipping and the optimizer isolated the difference to backward. The full ATen tracer and light observer agreed exactly on this fixture.
+
+The [regression](../confirmation_ops/tests/test_totals.py) requires exact agreement between observers and checks the uninstrumented CPU result with zero relative tolerance and 10⁻¹⁰ absolute tolerance. Hardware qualification also requires a restore without either observer and the original independent numerical limits. The synthetic result cannot establish bitwise equality for an H100 run or negligible training overhead.

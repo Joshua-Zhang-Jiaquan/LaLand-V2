@@ -24,7 +24,7 @@ def mock_setup(root, monkeypatch):
     monkeypatch.setattr(ledger, "release", lambda *a, **kw: (source, B))
     monkeypatch.setattr(ops, "REPO", source)
     snapshot = dict(committed=24, states={}, charged_and_reserved={k: 0.0 for k in ops.PHASE_HOURS})
-    monkeypatch.setattr(ops, "account", lambda *a: snapshot)
+    monkeypatch.setattr(ledger, "account", lambda *a, **kw: snapshot)
     template = dict(
         project_id=ops.PROJECT,
         logic_compute_group_id=ops.GROUP,

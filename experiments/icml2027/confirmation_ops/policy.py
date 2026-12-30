@@ -5,7 +5,7 @@ import re
 from data import check
 from long_training.contract import digest, is_hash
 
-PROTOCOL = "phase-d-operation-v1"
+PROTOCOL = "phase-d-operation-v2"
 TRAIN = "paired"
 PREFLIGHT = "development131"
 STAGES = {
@@ -15,7 +15,7 @@ STAGES = {
     262144: (11395, 11514, 11650),
     524288: (11651, 11770, 11778),
 }
-PINS = ("registration", "registered", "approved", "release", "hardware")
+PINS = ("registration", "registered", "approved", "release", "hardware", "endorsement")
 FIELDS = {"protocol", "run", "kind", "approval", "permit", "prior", "minutes"}
 
 

@@ -55,11 +55,10 @@ def reductions(workers, require):
     replay = 0.0
     worst = 0.0
     local = set()
-    counts = []
+    counts, retained = [], []
+    observer = 0.0
     for worker in workers:
-        require(
-            digest(worker["broadcast_sha256"]) == worker["initial_sha256"], "initial_broadcast"
-        )
+        require(digest(worker["broadcast_sha256"]) == worker["initial_sha256"], "initial_broadcast")
         batches = worker["batches"]
         check(len(batches) == len(p.CALLS), "incomplete synchronized run")
         require(digest(worker["restored_sha256"]) == batches[0]["state_sha256"], "reload")
@@ -75,6 +74,14 @@ def reductions(workers, require):
         )
         require(number(ref["clip_error"]) <= p.GRAD_ABS + p.GRAD_REL, "clipped_reference")
         worst = max(worst, number(ref["tolerance_ratio"]))
+        require(
+            digest(worker["plain_restored_sha256"]) == batches[0]["state_sha256"], "plain_reload"
+        )
+        difference = worker["observer_effect"]
+        number(difference["max_gradient_error"])
+        observer = max(
+            observer, number(difference["parameters_and_moments"]), number(difference["gradients"])
+        )
         stats = worker["restart"]
         number(stats["max_gradient_error"])
         replay = max(replay, number(stats["parameters_and_moments"]), number(stats["gradients"]))
@@ -91,9 +98,23 @@ def reductions(workers, require):
             number(row["wall_seconds"], positive=True)
             number(row["cuda_ms"], positive=True)
             if i == 1:
+                check(
+                    type(row["matrix_flops"]) is int and row["retained_matrix_flops"] is None,
+                    "sampled work",
+                )
                 counts.append(number(row["matrix_flops"], positive=True))
+            elif i == 3:
+                check(
+                    row["matrix_flops"] is None and row["retained_matrix_flops"] is None,
+                    "plain reference must be unobserved",
+                )
             else:
                 check(row["matrix_flops"] is None, "unexpected trace")
+                value = row["retained_matrix_flops"]
+                check(type(value) is int and value > 0, "missing retained work")
+                if i == 2:
+                    require(value == batches[1]["matrix_flops"], "matrix_replay")
+                retained.append(value)
             for value in row["loss"].values():
                 number(value)
             require(
@@ -101,7 +122,8 @@ def reductions(workers, require):
                 "inactive_objective",
             )
         for key in shape:
-            x, y = (batches[i]["loss"][key] for i in (1, 2))
+            x, y, z = (batches[i]["loss"][key] for i in (1, 2, 3))
+            require(math.isclose(y, z, rel_tol=p.REPLAY_REL, abs_tol=p.REPLAY_ABS), "observer_loss")
             require(math.isclose(x, y, rel_tol=p.REPLAY_REL, abs_tol=p.REPLAY_ABS), "replay_loss")
     for i in range(len(p.CALLS)):
         for key in ("gradient_sha256", "state_sha256", "loss"):
@@ -114,11 +136,14 @@ def reductions(workers, require):
     require(len(local) == p.WORLD, "rank_inputs")
     require(worst <= 1.000001, "reduction")
     require(replay <= 1.000001, "optimizer_replay")
+    require(observer <= 1.000001, "observer_replay")
     return dict(
         distinct_local_gradients=len(local),
         reduction_tolerance_used=worst,
         restart_tolerance_used=replay,
+        observer_tolerance_used=observer,
         sampled_forward_backward_matrix_flops=sum(counts),
+        retained_matrix_flops=sum(retained),
     )
 
 
@@ -151,9 +176,7 @@ def timing(evidence, require):
             cuda.append(max(w["batches"][i]["cuda_ms"] for w in evidence["workers"]))
             if row["mean_gpu_busy"] is not None:
                 busy.append(row["mean_gpu_busy"])
-    check(
-        sum(times) <= elapsed and sum(wall) <= elapsed and len(times) == len(p.PROFILE), "clock"
-    )
+    check(sum(times) <= elapsed and sum(wall) <= elapsed and len(times) == len(p.PROFILE), "clock")
     require(elapsed < p.DEADLINE <= p.MAX_SECONDS, "wall_budget")
     return dict(
         measured_steps=list(p.PROFILE),

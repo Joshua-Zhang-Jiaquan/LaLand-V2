@@ -1,5 +1,6 @@
 """Single-node, synthetic H100 checks. No scheduler, dataset or incoming model."""
 
+from contextlib import nullcontext
 from datetime import timedelta
 from hashlib import sha256
 import io
@@ -12,6 +13,7 @@ import torch.distributed as dist
 from torch.nn.parallel import DistributedDataParallel as DDP
 
 from data import check
+from confirmation_ops.matrix_meter import Meter
 from confirmation_schedule import plan
 from confirmation_schedule.runtime import OrderedBundle
 from confirmation_training import runtime
@@ -72,8 +74,7 @@ class Local:
                 self.values[i].add_(x.detach().float())
 
         self.hooks = [
-            param.register_hook(lambda x, i=i: capture(i, x))
-            for i, param in enumerate(self.params)
+            param.register_hook(lambda x, i=i: capture(i, x)) for i, param in enumerate(self.params)
         ]
 
     def finish(self):
@@ -145,19 +146,20 @@ class Trial:
         begin, end = (torch.cuda.Event(enable_timing=True) for _ in range(2))
         start = time.perf_counter()
         begin.record()
-        metrics = self.update(
-            self.net,
-            self.opt,
-            self.view,
-            (step - 1) * 32,
-            p.WIDTH,
-            32,
-            step,
-            self.device,
-            self.recipe,
-            self.targets,
-            trace,
-        )
+        with nullcontext() if trace or i == 3 else Meter() as meter:
+            metrics = self.update(
+                self.net,
+                self.opt,
+                self.view,
+                (step - 1) * 32,
+                p.WIDTH,
+                32,
+                step,
+                self.device,
+                self.recipe,
+                self.targets,
+                trace,
+            )
         end.record()
         torch.cuda.synchronize(self.device)
         elapsed = time.perf_counter() - start
@@ -185,6 +187,7 @@ class Trial:
                 cuda_ms=begin.elapsed_time(end),
                 wall_seconds=elapsed,
                 matrix_flops=matrices,
+                retained_matrix_flops=None if meter is None else meter.total,
                 loss={
                     k: metrics[k]
                     for k in ("objective", "denoise", "answers", "router", "state_loss", "grad")
@@ -194,9 +197,7 @@ class Trial:
 
         info, values, local = local_check(collect)
         if first:
-            all_ranks = torch.empty(
-                (p.WORLD, local.numel()), device=self.device, dtype=local.dtype
-            )
+            all_ranks = torch.empty((p.WORLD, local.numel()), device=self.device, dtype=local.dtype)
             dist.all_gather_into_tensor(all_ranks.flatten(), local.contiguous())
             info["reference"] = reference(all_ranks, values[1], metrics["grad"])
             info["local_sha256"] = f.tensor_id(local)
@@ -251,7 +252,7 @@ def trial(rank, device, out, source, start):
     records = []
     for i, step in enumerate(p.CALLS):
         clock(start, device)
-        if i == 2:
+        if i in (2, 3):
             del model
             model = Trial(rank, device)
 
@@ -271,8 +272,9 @@ def trial(rank, device, out, source, start):
                     meta,
                 )
 
-            row["restored_sha256"] = local_check(reload)
-            primary(lambda: scratch.unlink())
+            row["restored_sha256" if i == 2 else "plain_restored_sha256"] = local_check(reload)
+            if i == 3:
+                primary(lambda: scratch.unlink())
         info, values, timing = model.batch(i)
         row["batches"].append(info)
         records.append(timing)
@@ -291,6 +293,9 @@ def trial(rank, device, out, source, start):
             expected = values
         if i == 2:
             row["restart"] = restart_diff(expected, values)
+            expected = values
+        if i == 3:
+            row["observer_effect"] = restart_diff(expected, values)
             del expected
     rows = train.gather(row)
     return dict(

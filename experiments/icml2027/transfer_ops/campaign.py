@@ -24,7 +24,12 @@ PREFIX = "experiments/icml2027/transfer_ops"
 
 def imports(root, entries, groups):
     """Check the modules actually imported by the controller or worker."""
-    allowed = set(groups) | {"confirmation_ops", "confirmation_training", "confirmation_qualify"}
+    allowed = set(groups) | {
+        "confirmation_ops",
+        "confirmation_training",
+        "confirmation_qualify",
+        "selection_proof",
+    }
     for name, module in tuple(sys.modules.items()):
         parts = name.split(".")
         if parts[0] not in allowed or "tests" in parts or not getattr(module, "__file__", None):

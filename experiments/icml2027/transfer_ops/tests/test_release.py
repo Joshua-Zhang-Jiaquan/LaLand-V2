@@ -20,6 +20,7 @@ def test_complete_publish_tree_required_and_frozen_worker_matches(tmp_path, monk
         "confirmation_training",
         "confirmation_ops",
         "confirmation_qualify",
+        "selection_proof",
         "transfer_ops",
         "transfer_qualify",
         "transfer_training",

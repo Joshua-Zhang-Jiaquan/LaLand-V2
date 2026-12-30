@@ -178,7 +178,7 @@ def test_offline_smoke_command_and_dry_run(tmp_path, monkeypatch):
     monkeypatch.setattr(ledger, "release", lambda *a, **kw: (tmp_path, H))
     money = {k: 0.0 for k in ops.PHASE_HOURS}
     live = dict(committed=24, states={}, charged_and_reserved=money)
-    monkeypatch.setattr(ops, "account", lambda *a: live)
+    monkeypatch.setattr(ledger, "account", lambda *a, **kw: live)
     monkeypatch.setattr(ops, "q", lambda *a: pytest.fail("scheduler not allowed"))
     assert ledger.submit(pvt, pilot, {}, H)["dry_run"]
     assert not list(pvt.iterdir())

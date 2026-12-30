@@ -1,6 +1,7 @@
 """One explicit dry run, submission or post-exit inspection under the shared lease."""
 
 import argparse
+from contextlib import nullcontext
 import fcntl
 import json
 import os
@@ -8,10 +9,11 @@ from pathlib import Path
 import re
 
 from data import check
+from dispatch_guard import admission as guard
 from long_training import contract as c
 from ops import controller as ops
 
-from . import ledger
+from . import cohort, ledger
 from .mission import Mission, confined
 
 
@@ -25,6 +27,7 @@ def inspect(private, run, attempt, observer_pin):
     ledger.complete(work)
     m = ops.read(work / "manifest.json")
     task = Mission.load(private, m["approval"], m["operation"], m["commit"], m["release"])
+    cohort.review(task, inspect=True)
     check(
         task.spec == ops.read(work / "spec.json")
         and task.spec["id"] == run
@@ -58,6 +61,8 @@ def parser():
     cli.add_argument("--private", type=Path, required=True)
     cli.add_argument("--pilot", type=Path, required=True)
     modes = cli.add_subparsers(dest="action", required=True)
+    stage = modes.add_parser("stage", allow_abbrev=False)
+    stage.add_argument("--commit", required=True)
     for action in ("smoke", "operation"):
         cmd = modes.add_parser(action, allow_abbrev=False)
         cmd.add_argument("--commit", required=True)
@@ -82,13 +87,27 @@ def main():
         and (private / "release").is_dir(),
         "need existing ledger",
     )
-    with confined(private, "dispatch.lock").open("a") as lease:
+    dry = a.action in ("smoke", "operation") and not a.submit
+    guarded = getattr(ops.list_mine, "_guarded", False)
+    if dry:
+        check(not guarded, "use python -m confirmation_ops for a read-only guarded preview")
+    elif a.action != "stage":
+        check(guarded, "use python -m dispatch_guard confirmation for submission or inspection")
+    with (
+        confined(private, "dispatch.lock").open("rb" if dry else "a") as lease,
+        guard.installed(private, persist=False) if dry else nullcontext(),
+    ):
         fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if a.action == "stage":
+            ledger.safe(private, pilot)
+            _, pin = ledger.release(private, a.commit, prepare=True, published=True)
+            print(json.dumps(dict(release=pin, staged=True, dispatched=False)))
+            return
         template = ops.read(pilot / "request-003.json")
         ref = ops.read(pilot / "receipt-003.json")["Result"]["job_id"]
         ops.validate_template(template, ops.q("GetJob", dict(job_id=ref)))
-        ops.account(private, template, pilot)
         if a.action == "inspect":
+            ledger.account(private, template, pilot, dispatch=True)
             result = inspect(private, a.run, a.attempt, a.observer_receipt)
         else:
             result = ledger.submit(
@@ -99,6 +118,7 @@ def main():
                 authorization=getattr(a, "authorization", None),
                 pin=getattr(a, "operation", None),
                 dispatch=a.submit,
+                lease=lease,
             )
         print(json.dumps(result, indent=2, allow_nan=False))
 

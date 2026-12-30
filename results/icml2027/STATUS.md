@@ -705,3 +705,11 @@ S15 and S16 completed and their independently generated reports matched byte for
 [Historical search](screens/READERS.md) gave 235 extra linked answers and four additional net single-key recoveries. Lexical S17 raised ordinary 16K loss relative to recent-only S15 by 0.0354 [0.0066, 0.0648]. Throughput was within 0.2%. Neither S15 nor S16 selected a target region on this panel. The remaining memory controls test how to avoid counting the same evidence twice.
 
 S20 and S36 each received one eight-card reservation at priority 4 after the earlier workers closed. S18 and S19 were running at the last inventory. Together they commit 32 H100s. The separate 524K test remains stopped.
+
+## December 30 at 07:06 UTC
+
+The [confirmation controller](../../experiments/icml2027/confirmation_ops/README.md) now binds a single designation across the six training runs and their 131K observers. A replay of the [development selection](../../experiments/icml2027/selection_proof/README.md) must agree with the approved registration. Each admitted training update records eight logical matrix counts. The [closure check](../../experiments/icml2027/paired_closure/README.md) reconciles both endpoints, all five lengths and the extra passes required for checkpoint replay.
+
+The combined suite passed 197 CPU tests after updating the synthetic release fixture to include the selection verifier. The full 11,778-update accounting test uses invented counts and genuine schedule coordinates. It contains no model run or training tokens. The [numerical audit](../../experiments/icml2027/confirmation_qualify/README.md#numerical-check-for-version-2) records a tiny observed CPU backward discrepancy. Version 2 adds a plain restored pass for comparison on a fresh eight-H100 qualification. The previous hardware result belongs to an earlier release. No confirmation case was opened or paired training started.
+
+The unchanged Phase C scoring archive and the local reader again returned identical software identities after the 32-screen update.

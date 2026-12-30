@@ -7,11 +7,12 @@ import shlex
 import time
 from pathlib import Path
 
+from confirmation_training.binding import bind
 from data import check
 from long_training import contract as c
 from ops import controller as ops
 
-from . import policy
+from . import cohort, policy, provenance
 from .mission import Mission, confined, smoke, smoke_command
 
 PREFIX = "experiments/icml2027/confirmation_ops"
@@ -68,12 +69,13 @@ def verify_tree(src, commit, entries):
         )
 
 
-def release(private, commit, *, prepare=False):
+def release(private, commit, *, prepare=False, published=False):
     check(re.fullmatch("[0-9a-f]{40}|[0-9a-f]{64}", commit), "unregistered git commit")
     src = confined(private, "release", commit)
-    if prepare:
+    if prepare or published:
         branch = ops.git("ls-remote", "--heads", "origin", "refs/heads/" + ops.BRANCH).split()[0]
         ops.git("merge-base", "--is-ancestor", commit, branch)
+    if prepare:
         check(ops.freeze(private, commit) == src, "untracked freeze")
     manifest = confined(src, "files.sha256", file=True)
     entries = {}
@@ -95,9 +97,17 @@ def release(private, commit, *, prepare=False):
         ),
         "unexpected object in immutable release",
     )
-    if prepare:
+    if prepare or published:
         verify_tree(src, commit, entries)
-    for folder in ("confirmation_ops", "confirmation_qualify", "confirmation_training"):
+    packages = (
+        "confirmation_ops",
+        "confirmation_qualify",
+        "confirmation_training",
+        "selection_proof",
+    )
+    if published:
+        packages += ("ops", "dispatch_guard")
+    for folder in packages:
         group = "experiments/icml2027/" + folder
         modules = {
             k: v
@@ -198,7 +208,7 @@ def previous(task, *, ignore=None):
     return r, len(seq) + 1
 
 
-def plan(private, pilot, commit, sha, authorization, pin, *, ignore=None):
+def _plan(private, pilot, commit, sha, authorization, pin, *, ignore=None, lease=None):
     if authorization is None:
         check(pin is None, "unexpected request for smoke")
         spec = smoke(sha)
@@ -208,11 +218,70 @@ def plan(private, pilot, commit, sha, authorization, pin, *, ignore=None):
             or all(x == ignore or x.name == "worker.lock" for x in base.iterdir()),
             "hardware smoke already attempted",
         )
-        return spec, 1, smoke_command(private, sha)
+        return spec, 1, smoke_command(private, sha), None
     check(c.is_hash(pin), "unreviewed operation")
     task = Mission.load(private, authorization, pin, commit, sha)
+    envelope = cohort.review(task, worker=ignore is not None)
+    if ignore is None and not envelope["active"]:
+        provenance.witness(task, pilot, lease)
     previous_result, seq = previous(task, ignore=ignore)
-    return task.spec, seq, task.prepare(pilot, previous_result)
+    return task.spec, seq, task.prepare(pilot, previous_result), envelope
+
+
+def plan(private, pilot, commit, sha, authorization, pin, *, ignore=None):
+    return _plan(private, pilot, commit, sha, authorization, pin, ignore=ignore)[:3]
+
+
+def account(private, template, pilot, *, dispatch):
+    """Never recover receipts or write closed records during a preview."""
+    check(
+        getattr(ops.list_mine, "_guarded", False) and "job_restarting" in ops.ACTIVE,
+        "shared scheduler guard required",
+    )
+
+    settled = {}
+    paired = {}
+
+    def listing(req):
+        jobs = ops.list_mine(req)
+        for jid, job in jobs.items():
+            if job["status"] not in ops.ACTIVE:
+                continue
+            name = job["name"].removeprefix("laland-v2-ic27-")
+            if name != job["name"] and cohort.PREFIX.match(name):
+                paired[jid] = name
+        return jobs
+
+    def charge(job):
+        raw = job.get("running_time_ms")
+        if raw is None:
+            check(
+                job["status"] in ops.ACTIVE and job["status"] != "job_running",
+                "missing scheduler duration",
+            )
+        else:
+            check(
+                type(raw) in (int, str)
+                and str(raw).isdecimal()
+                and (job["status"] != "job_succeeded" or int(raw) > 0),
+                "invalid scheduler duration",
+            )
+        cost = ops.hours(job)
+        if job["status"] in ops.TERMINAL:
+            settled[job["job_id"]] = cost
+        return cost
+
+    def receipt(work, req):
+        return ops.read(confined(work, "receipt.json", file=True))["job_id"]
+
+    def observe(path, *args):
+        check(path.name == "closed.json", "unexpected preview mutation")
+
+    hooks = {} if dispatch else dict(recover_receipt=receipt, save=observe)
+    snapshot = bind(ops.account, hours=charge, list_mine=listing, **hooks)(private, template, pilot)
+    cohort.live(snapshot, paired)
+    # The normal display rounds charges. Keep exact terminal hours for reserve arithmetic.
+    return dict(snapshot, settled=settled)
 
 
 def request(template, src, work, private, pilot, spec):
@@ -235,19 +304,25 @@ def request(template, src, work, private, pilot, spec):
     )
 
 
-def submit(private, pilot, template, commit, *, authorization=None, pin=None, dispatch=False):
+def submit(
+    private, pilot, template, commit, *, authorization=None, pin=None, dispatch=False, lease=None
+):
     """The caller must hold the original exclusive scheduler lease."""
     safe(private, pilot)
-    src, sha = release(private, commit, prepare=True)
-    spec, seq, command = plan(private, pilot, commit, sha, authorization, pin)
+    src, sha = release(private, commit, published=True)
+    spec, seq, command, envelope = _plan(
+        private, pilot, commit, sha, authorization, pin, lease=lease
+    )
     ops.phase_inventory(private, spec)
     if spec["kind"] != "paired-smoke":
         check(
             ops.digest(pilot.parent / "runtime/wheels" / ops.TOKENIZERS) == ops.TOKENIZER_WHEEL,
             "unavailable tokenizer",
         )
-    snap = ops.account(private, template, pilot)
+    snap = account(private, template, pilot, dispatch=dispatch)
     ops.eligible(snap, spec)
+    if envelope is not None:
+        cohort.reserve(envelope, snap, spec)
     if not dispatch:
         return dict(
             dry_run=True,
@@ -261,6 +336,13 @@ def submit(private, pilot, template, commit, *, authorization=None, pin=None, di
     idx = len(list(base.glob("*/request.json"))) + 1
     check(1 <= idx <= 999, "attempt identifier unavailable")
     work = confined(base, f"{idx:03d}")
+    check(not work.exists(), "ambiguous next attempt")
+    if authorization is not None:
+        safe(private, pilot)
+        check(
+            cohort.marker(private, authorization, create=not envelope["active"]),
+            "missing cohort marker",
+        )
     work.mkdir(parents=True, exist_ok=False)
     ops.save(work / "spec.json", spec, True)
     m = dict(

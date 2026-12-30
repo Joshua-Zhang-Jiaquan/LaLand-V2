@@ -45,6 +45,7 @@ def evidence(source):
                 cuda_ms=200.0,
                 wall_seconds=0.25,
                 matrix_flops=800 if i == 1 else None,
+                retained_matrix_flops=None if i in (1, 3) else 800,
                 loss=dict(
                     objective=2.0, denoise=1.0, answers=3.0, state_loss=0.1, router=0.0, grad=0.42
                 ),
@@ -72,9 +73,11 @@ def evidence(source):
                 broadcast_sha256=c.digest(0),
                 batches=batches,
                 restored_sha256=batches[0]["state_sha256"],
-                restart=dict(
-                    parameters_and_moments=0.01, gradients=0.1, max_gradient_error=1.0e-6
+                plain_restored_sha256=batches[0]["state_sha256"],
+                observer_effect=dict(
+                    parameters_and_moments=0.001, gradients=0.03, max_gradient_error=1e-7
                 ),
+                restart=dict(parameters_and_moments=0.01, gradients=0.1, max_gradient_error=1.0e-6),
             )
         )
     return dict(
@@ -145,6 +148,10 @@ def test_measurement_failures_are_verified_without_authorizing_promotion(invente
         lambda w: w["batches"][2].update(gradient_sha256=c.digest("drift")),
         lambda w: w["batches"][0]["reference"].update(tolerance_ratio=2.0),
         lambda w: w["batches"][3].update(bf16_calls=0),
+        lambda w: w["batches"][2].update(retained_matrix_flops=799),
+        lambda w: w["observer_effect"].update(gradients=2),
+        lambda w: w["batches"][3]["loss"].update(denoise=50.0),
+        lambda w: w.update(plain_restored_sha256=c.digest("wrong reference")),
         lambda w: w["batches"][4].update(teacher_frozen=False),
         lambda w: w.update(restored_sha256=c.digest("wrong checkpoint")),
         lambda w: w["restart"].update(parameters_and_moments=1.01),
@@ -156,6 +163,7 @@ def test_measurement_failures_are_verified_without_authorizing_promotion(invente
         assert result["verified"] and not result["passed"] and result["failures"]
     for mutate in (
         lambda d: d["workers"].pop(),
+        lambda d: d["workers"][4]["batches"][3].update(retained_matrix_flops=True),
         lambda d: d["measurements"][1].update(seconds=0.5),
         lambda d: d["workers"][2].update(device="A100"),
         lambda d: d.update(backend="gloo"),
