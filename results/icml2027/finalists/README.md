@@ -2,7 +2,53 @@
 
 [Plan](../NEXT-ROUND.md) · [Seed-42 baseline table](../LATEST.md) · [Shortlist calculation](../qualification/shortlist-38.json) · [Admission record](admission.json)
 
-**December 30 at 09:04 UTC.** All four models passed update 768. S27 resumed from its protected save. S28's restart is queued. S30 and S37 are training. The ledger counted 24 H100s running and eight queued. The first two cost checkpoints still need independent scoring.
+**December 30 at 09:25 UTC.** All four models now have a first checkpoint in the registered cost interval. The [comparison at equal positions](#six-common-checkpoints-through-update-1152) still favors S37 for prediction and shorter context for all four readers. The decision requires a separate matched evaluation.
+
+## First checkpoints at matched trainer cost
+
+| Model | Save step | Positions | Trainer H100-hours | Above target | Seconds before upper limit |
+|---|---:|---:|---:|---:|---:|
+| S27 | 1,205 | 631,767,040 | 4.848888 | 0.2291% | 38.55 |
+| S28 | 1,182 | 619,708,416 | 4.847174 | 0.1937% | 39.32 |
+| S30 | 1,258 | 659,554,304 | 4.866295 | 0.5890% | 30.72 |
+| S37 | 1,664 | 872,415,232 | 4.933830 | 1.9849% | 0.33 |
+
+[Three clean pauses](crossings-27-28-30.json) · [S37 regular checkpoints](s37-1664.json)
+
+The maximum difference relative to the lowest observed cost is **1.788%**. S37's next regular save after update 1,536 entered the interval with 0.328 seconds remaining. No pause was needed there. The other three saved between grid points, exited successfully and retained their optimizer state. A scheduler read failed during the first S30 restart preview. It succeeded on retry before the operation was approved and dispatched once. As of 09:24 UTC, the restart was queued, and the other three jobs were running.
+
+Two independent checks agreed on all four payload digests and clock summaries. S37 alone has a routine text score at this crossing. Compare updated language loss, exact recovery, removal controls and serving time only after the [common scoring pass](../../../experiments/icml2027/phase_c_handoff/README.md). The scheduler bill includes allocation time outside the trainer clocks.
+
+~~~bash
+export PYTHONPATH=experiments/icml2027
+python -BS scripts/icml2027-finalist-pause.py --private "$PRIVATE" --slots 27 28 30 \
+  | cmp - results/icml2027/finalists/crossings-27-28-30.json
+python -BS scripts/icml2027-finalist-progress.py --private "$PRIVATE" --through 1664 --slots 37 \
+  | cmp - results/icml2027/finalists/s37-1664.json
+~~~
+
+## Six common checkpoints through update 1,152
+
+At update 1,152 each model had seen **603,979,776 positions**. S37 leads the 16K language evaluation in all four domains at each of the six checkpoints. Its loss fell by 17.85% since 512. Over the same period S30 improved by 8.52%. **All 24 aggregate comparisons still favor 4K** on exactly the same suffixes. This finding applies to ordinary text prediction in this sample. The new checkpoints between 512 and 1,152 did not include the linked retrieval evaluation.
+
+![Matched causal loss, differences between the two masked models and the effect of additional context at six checkpoints](../../../experiments/icml2027/finalist_trends/trends-1152.svg)
+
+[Aggregate evidence](all-four-1152.json) · [Full precision CSV](../../../experiments/icml2027/finalist_trends/trends-1152.csv) · [Reproduce the chart](../../../experiments/icml2027/finalist_trends/README.md)
+
+| Model | 16K loss | 4K loss | 16K minus 4K | Positions/s | Mean GPU busy | Board memory |
+|---|---:|---:|---:|---:|---:|---:|
+| S37 sparse | 4.93796 | 4.91883 | +0.01913 | 472,507 | 100.00% | 70.92 GiB |
+| S30 AR loop | 6.06233 | 6.05049 | +0.01184 | 354,907 | 100.00% | 71.39 GiB |
+| S28 masked loop | 6.74040 | 6.71490 | +0.02550 | 409,360 | 99.99% | 71.47 GiB |
+| S27 masked | 6.74621 | 6.72062 | +0.02558 | 416,569 | 100.00% | 70.86 GiB |
+
+The last three columns average training updates 1,025–1,152. GPU busy time is a utilization sample. It does not measure achieved FLOPs. Rates are for each eight-card worker. S28 trailed S27 by 0.00122 nats at 1,024 and led by 0.00581 at 1,152. Neither gap resolves the value of a second state update across seeds.
+
+~~~bash
+export PYTHONPATH=experiments/icml2027
+python -BS scripts/icml2027-finalist-progress.py --private "$PRIVATE" --through 1152 --slots 27 28 30 37 \
+  | cmp - results/icml2027/finalists/all-four-1152.json
+~~~
 
 ## Four models at equal positions
 

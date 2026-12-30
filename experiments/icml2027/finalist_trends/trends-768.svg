@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 962" width="1080" height="962" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Strict causal loss at matched training positions</title>
+<desc id="desc">Seed 42 development means from update 512 through 768. Upper curves show 16K loss. The shaded row gives S28 minus S27 at labeled position counts. Lower curves show 16K minus 4K on the same suffixes. Both panels use nats per token.</desc>
+<rect width="1080" height="962" fill="white"/>
+<text x="32.00" y="36.00" font-size="18" font-weight="700" fill="#145E9B" text-anchor="start">PHASE C  ·  DEVELOPMENT</text>
+<text x="1046.00" y="36.00" font-size="19" font-weight="400" fill="#445E70" text-anchor="end">Seed 42  ·  256 documents  ·  256 suffix tokens each</text>
+<text x="32.00" y="83.00" font-size="34" font-weight="700" fill="#142D40" text-anchor="start">Strict causal loss at matched training positions</text>
+<polyline points="34.00,120.00 79.00,120.00" fill="none" stroke-linejoin="round" stroke="#145E9B" stroke-width="4"/>
+<g transform="translate(56.50 120.00)" fill="#145E9B"><circle r="7" fill="white" stroke="#145E9B" stroke-width="3"/></g>
+<text x="92.00" y="127.00" font-size="20" font-weight="700" fill="#145E9B" text-anchor="start">S27</text>
+<text x="144.00" y="127.00" font-size="19" font-weight="400" fill="#142D40" text-anchor="start">Masked ×1</text>
+<polyline points="302.00,120.00 347.00,120.00" fill="none" stroke-linejoin="round" stroke-dasharray="10 7" stroke="white" stroke-width="5"/>
+<polyline points="302.00,120.00 347.00,120.00" fill="none" stroke-linejoin="round" stroke-dasharray="10 7" stroke="#B44610" stroke-width="3"/>
+<g transform="translate(324.50 120.00)" fill="#B44610"><path d="M0 -5 L5 0 L0 5 L-5 0 Z"/></g>
+<text x="360.00" y="127.00" font-size="20" font-weight="700" fill="#B44610" text-anchor="start">S28</text>
+<text x="412.00" y="127.00" font-size="19" font-weight="400" fill="#142D40" text-anchor="start">Masked ×2</text>
+<polyline points="569.00,120.00 614.00,120.00" fill="none" stroke-linejoin="round" stroke="#7946A0" stroke-width="3"/>
+<g transform="translate(591.50 120.00)" fill="#7946A0"><path d="M0 -8 L7 6 L-7 6 Z"/></g>
+<text x="627.00" y="127.00" font-size="20" font-weight="700" fill="#7946A0" text-anchor="start">S30</text>
+<text x="679.00" y="127.00" font-size="19" font-weight="400" fill="#142D40" text-anchor="start">AR ×2</text>
+<polyline points="794.00,120.00 839.00,120.00" fill="none" stroke-linejoin="round" stroke="#007569" stroke-width="3"/>
+<g transform="translate(816.50 120.00)" fill="#007569"><rect x="-6" y="-6" width="12" height="12" rx="1"/></g>
+<text x="852.00" y="127.00" font-size="20" font-weight="700" fill="#007569" text-anchor="start">S37</text>
+<text x="904.00" y="127.00" font-size="19" font-weight="400" fill="#142D40" text-anchor="start">Sparse AR ×1</text>
+<line x1="32.00" y1="146.00" x2="1046.00" y2="146.00" stroke="#D6E1E8" stroke-width="1"/>
+<g id="nll_16k">
+<text x="32.00" y="176.00" font-size="25" font-weight="700" fill="#142D40" text-anchor="start">16K loss</text>
+<text x="175.00" y="176.00" font-size="19" font-weight="400" fill="#445E70" text-anchor="start">Nats per token · Lower is better</text>
+<text x="1046.00" y="176.00" font-size="18" font-weight="600" fill="#445E70" text-anchor="end">At update 768</text>
+<line x1="108.00" y1="202.00" x2="108.00" y2="438.00" stroke="#E5EBF0" stroke-width="1"/>
+<line x1="458.00" y1="202.00" x2="458.00" y2="438.00" stroke="#E5EBF0" stroke-width="1"/>
+<line x1="808.00" y1="202.00" x2="808.00" y2="438.00" stroke="#E5EBF0" stroke-width="1"/>
+<line x1="108.00" y1="411.70" x2="808.00" y2="411.70" stroke="#D6E1E8" stroke-width="1"/>
+<text x="89.00" y="417.70" font-size="18" font-weight="400" fill="#445E70" text-anchor="end">5.50</text>
+<line x1="108.00" y1="346.16" x2="808.00" y2="346.16" stroke="#D6E1E8" stroke-width="1"/>
+<text x="89.00" y="352.16" font-size="18" font-weight="400" fill="#445E70" text-anchor="end">6.00</text>
+<line x1="108.00" y1="280.63" x2="808.00" y2="280.63" stroke="#D6E1E8" stroke-width="1"/>
+<text x="89.00" y="286.63" font-size="18" font-weight="400" fill="#445E70" text-anchor="end">6.50</text>
+<line x1="108.00" y1="215.09" x2="808.00" y2="215.09" stroke="#D6E1E8" stroke-width="1"/>
+<text x="89.00" y="221.09" font-size="18" font-weight="400" fill="#445E70" text-anchor="end">7.00</text>
+<line x1="817.00" y1="235.40" x2="852.00" y2="235.40" stroke="#145E9B" stroke-width="1.5"/>
+<text x="863.00" y="242.40" font-size="20" font-weight="700" fill="#145E9B" text-anchor="start">S27</text>
+<text x="1046.00" y="242.40" font-size="20" font-weight="600" fill="#142D40" text-anchor="end">6.84511</text>
+<polyline points="108.00,218.28 458.00,228.01 808.00,235.40" fill="none" stroke-linejoin="round" stroke="#145E9B" stroke-width="4"/>
+<line x1="817.00" y1="235.60" x2="852.00" y2="266.40" stroke="#B44610" stroke-width="1.5"/>
+<text x="863.00" y="273.40" font-size="20" font-weight="700" fill="#B44610" text-anchor="start">S28</text>
+<text x="1046.00" y="273.40" font-size="20" font-weight="600" fill="#142D40" text-anchor="end">6.84353</text>
+<polyline points="108.00,219.39 458.00,228.48 808.00,235.60" fill="none" stroke-linejoin="round" stroke-dasharray="10 7" stroke="white" stroke-width="5"/>
+<polyline points="108.00,219.39 458.00,228.48 808.00,235.60" fill="none" stroke-linejoin="round" stroke-dasharray="10 7" stroke="#B44610" stroke-width="3"/>
+<line x1="817.00" y1="309.98" x2="852.00" y2="309.98" stroke="#7946A0" stroke-width="1.5"/>
+<text x="863.00" y="316.98" font-size="20" font-weight="700" fill="#7946A0" text-anchor="start">S30</text>
+<text x="1046.00" y="316.98" font-size="20" font-weight="600" fill="#142D40" text-anchor="end">6.27608</text>
+<polyline points="108.00,263.97 458.00,285.03 808.00,309.98" fill="none" stroke-linejoin="round" stroke="#7946A0" stroke-width="3"/>
+<line x1="817.00" y1="421.72" x2="852.00" y2="421.72" stroke="#007569" stroke-width="1.5"/>
+<text x="863.00" y="428.72" font-size="20" font-weight="700" fill="#007569" text-anchor="start">S37</text>
+<text x="1046.00" y="428.72" font-size="20" font-weight="600" fill="#142D40" text-anchor="end">5.42349</text>
+<polyline points="108.00,344.77 458.00,387.39 808.00,421.72" fill="none" stroke-linejoin="round" stroke="#007569" stroke-width="3"/>
+<g transform="translate(108.00 218.28)" fill="#145E9B"><title>S27 · 268,435,456 positions · 16K loss 6.9757284</title><circle r="7" fill="white" stroke="#145E9B" stroke-width="3"/></g>
+<g transform="translate(458.00 228.01)" fill="#145E9B"><title>S27 · 335,544,320 positions · 16K loss 6.9014454</title><circle r="7" fill="white" stroke="#145E9B" stroke-width="3"/></g>
+<g transform="translate(808.00 235.40)" fill="#145E9B"><title>S27 · 402,653,184 positions · 16K loss 6.8451086</title><circle r="7" fill="white" stroke="#145E9B" stroke-width="3"/></g>
+<g transform="translate(108.00 219.39)" fill="#B44610"><title>S28 · 268,435,456 positions · 16K loss 6.9672430</title><path d="M0 -5 L5 0 L0 5 L-5 0 Z"/></g>
+<g transform="translate(458.00 228.48)" fill="#B44610"><title>S28 · 335,544,320 positions · 16K loss 6.8978628</title><path d="M0 -5 L5 0 L0 5 L-5 0 Z"/></g>
+<g transform="translate(808.00 235.60)" fill="#B44610"><title>S28 · 402,653,184 positions · 16K loss 6.8435296</title><path d="M0 -5 L5 0 L0 5 L-5 0 Z"/></g>
+<g transform="translate(108.00 263.97)" fill="#7946A0"><title>S30 · 268,435,456 positions · 16K loss 6.6270972</title><path d="M0 -8 L7 6 L-7 6 Z"/></g>
+<g transform="translate(458.00 285.03)" fill="#7946A0"><title>S30 · 335,544,320 positions · 16K loss 6.4664105</title><path d="M0 -8 L7 6 L-7 6 Z"/></g>
+<g transform="translate(808.00 309.98)" fill="#7946A0"><title>S30 · 402,653,184 positions · 16K loss 6.2760790</title><path d="M0 -8 L7 6 L-7 6 Z"/></g>
+<g transform="translate(108.00 344.77)" fill="#007569"><title>S37 · 268,435,456 positions · 16K loss 6.0106233</title><rect x="-6" y="-6" width="12" height="12" rx="1"/></g>
+<g transform="translate(458.00 387.39)" fill="#007569"><title>S37 · 335,544,320 positions · 16K loss 5.6854244</title><rect x="-6" y="-6" width="12" height="12" rx="1"/></g>
+<g transform="translate(808.00 421.72)" fill="#007569"><title>S37 · 402,653,184 positions · 16K loss 5.4234944</title><rect x="-6" y="-6" width="12" height="12" rx="1"/></g>
+</g>
+<rect x="32" y="452" width="1014" height="78" rx="6" fill="#EFF4F8"/>
+<text x="50.00" y="480.00" font-size="19" font-weight="700" fill="#142D40" text-anchor="start">S28 minus S27 at 16K</text>
+<text x="1028.00" y="480.00" font-size="18" font-weight="400" fill="#445E70" text-anchor="end">Negative values favor S28</text>
+<text x="108.00" y="515.00" font-size="18" font-weight="600" fill="#142D40" text-anchor="middle">−0.00849</text>
+<text x="458.00" y="515.00" font-size="18" font-weight="600" fill="#142D40" text-anchor="middle">−0.00358</text>
+<text x="808.00" y="515.00" font-size="18" font-weight="600" fill="#142D40" text-anchor="middle">−0.00158</text>
+<g id="gap_16k_minus_4k">
+<text x="32.00" y="580.00" font-size="25" font-weight="700" fill="#142D40" text-anchor="start">16K minus 4K</text>
+<text x="250.00" y="580.00" font-size="19" font-weight="400" fill="#445E70" text-anchor="start">Nats per token · Negative values favor 16K</text>
+<text x="1046.00" y="580.00" font-size="18" font-weight="600" fill="#445E70" text-anchor="end">At update 768</text>
+<line x1="108.00" y1="606.00" x2="108.00" y2="842.00" stroke="#E5EBF0" stroke-width="1"/>
+<line x1="458.00" y1="606.00" x2="458.00" y2="842.00" stroke="#E5EBF0" stroke-width="1"/>
+<line x1="808.00" y1="606.00" x2="808.00" y2="842.00" stroke="#E5EBF0" stroke-width="1"/>
+<line x1="108.00" y1="825.72" x2="808.00" y2="825.72" stroke="#667F8C" stroke-width="2"/>
+<text x="89.00" y="831.72" font-size="18" font-weight="700" fill="#142D40" text-anchor="end">0</text>
+<line x1="108.00" y1="768.27" x2="808.00" y2="768.27" stroke="#D6E1E8" stroke-width="1"/>
+<text x="89.00" y="774.27" font-size="18" font-weight="400" fill="#445E70" text-anchor="end">+0.010</text>
+<line x1="108.00" y1="710.82" x2="808.00" y2="710.82" stroke="#D6E1E8" stroke-width="1"/>
+<text x="89.00" y="716.82" font-size="18" font-weight="400" fill="#445E70" text-anchor="end">+0.020</text>
+<line x1="108.00" y1="653.37" x2="808.00" y2="653.37" stroke="#D6E1E8" stroke-width="1"/>
+<text x="89.00" y="659.37" font-size="18" font-weight="400" fill="#445E70" text-anchor="end">+0.030</text>
+<line x1="817.00" y1="736.03" x2="852.00" y2="766.23" stroke="#145E9B" stroke-width="1.5"/>
+<text x="863.00" y="773.23" font-size="20" font-weight="700" fill="#145E9B" text-anchor="start">S27</text>
+<text x="1046.00" y="773.23" font-size="20" font-weight="600" fill="#142D40" text-anchor="end">+0.01561</text>
+<polyline points="108.00,687.52 458.00,728.29 808.00,736.03" fill="none" stroke-linejoin="round" stroke="#145E9B" stroke-width="4"/>
+<line x1="817.00" y1="735.23" x2="852.00" y2="735.23" stroke="#B44610" stroke-width="1.5"/>
+<text x="863.00" y="742.23" font-size="20" font-weight="700" fill="#B44610" text-anchor="start">S28</text>
+<text x="1046.00" y="742.23" font-size="20" font-weight="600" fill="#142D40" text-anchor="end">+0.01575</text>
+<polyline points="108.00,704.70 458.00,724.06 808.00,735.23" fill="none" stroke-linejoin="round" stroke-dasharray="10 7" stroke="white" stroke-width="5"/>
+<polyline points="108.00,704.70 458.00,724.06 808.00,735.23" fill="none" stroke-linejoin="round" stroke-dasharray="10 7" stroke="#B44610" stroke-width="3"/>
+<line x1="817.00" y1="685.67" x2="852.00" y2="685.67" stroke="#7946A0" stroke-width="1.5"/>
+<text x="863.00" y="692.67" font-size="20" font-weight="700" fill="#7946A0" text-anchor="start">S30</text>
+<text x="1046.00" y="692.67" font-size="20" font-weight="600" fill="#142D40" text-anchor="end">+0.02438</text>
+<polyline points="108.00,622.28 458.00,670.77 808.00,685.67" fill="none" stroke-linejoin="round" stroke="#7946A0" stroke-width="3"/>
+<line x1="817.00" y1="782.64" x2="852.00" y2="797.23" stroke="#007569" stroke-width="1.5"/>
+<text x="863.00" y="804.23" font-size="20" font-weight="700" fill="#007569" text-anchor="start">S37</text>
+<text x="1046.00" y="804.23" font-size="20" font-weight="600" fill="#142D40" text-anchor="end">+0.00750</text>
+<polyline points="108.00,785.92 458.00,788.88 808.00,782.64" fill="none" stroke-linejoin="round" stroke="#007569" stroke-width="3"/>
+<g transform="translate(108.00 687.52)" fill="#145E9B"><title>S27 · 268,435,456 positions · 16K minus 4K +0.0240572</title><circle r="7" fill="white" stroke="#145E9B" stroke-width="3"/></g>
+<g transform="translate(458.00 728.29)" fill="#145E9B"><title>S27 · 335,544,320 positions · 16K minus 4K +0.0169595</title><circle r="7" fill="white" stroke="#145E9B" stroke-width="3"/></g>
+<g transform="translate(808.00 736.03)" fill="#145E9B"><title>S27 · 402,653,184 positions · 16K minus 4K +0.0156128</title><circle r="7" fill="white" stroke="#145E9B" stroke-width="3"/></g>
+<g transform="translate(108.00 704.70)" fill="#B44610"><title>S28 · 268,435,456 positions · 16K minus 4K +0.0210664</title><path d="M0 -5 L5 0 L0 5 L-5 0 Z"/></g>
+<g transform="translate(458.00 724.06)" fill="#B44610"><title>S28 · 335,544,320 positions · 16K minus 4K +0.0176958</title><path d="M0 -5 L5 0 L0 5 L-5 0 Z"/></g>
+<g transform="translate(808.00 735.23)" fill="#B44610"><title>S28 · 402,653,184 positions · 16K minus 4K +0.0157514</title><path d="M0 -5 L5 0 L0 5 L-5 0 Z"/></g>
+<g transform="translate(108.00 622.28)" fill="#7946A0"><title>S30 · 268,435,456 positions · 16K minus 4K +0.0354130</title><path d="M0 -8 L7 6 L-7 6 Z"/></g>
+<g transform="translate(458.00 670.77)" fill="#7946A0"><title>S30 · 335,544,320 positions · 16K minus 4K +0.0269720</title><path d="M0 -8 L7 6 L-7 6 Z"/></g>
+<g transform="translate(808.00 685.67)" fill="#7946A0"><title>S30 · 402,653,184 positions · 16K minus 4K +0.0243779</title><path d="M0 -8 L7 6 L-7 6 Z"/></g>
+<g transform="translate(108.00 785.92)" fill="#007569"><title>S37 · 268,435,456 positions · 16K minus 4K +0.0069280</title><rect x="-6" y="-6" width="12" height="12" rx="1"/></g>
+<g transform="translate(458.00 788.88)" fill="#007569"><title>S37 · 335,544,320 positions · 16K minus 4K +0.0064136</title><rect x="-6" y="-6" width="12" height="12" rx="1"/></g>
+<g transform="translate(808.00 782.64)" fill="#007569"><title>S37 · 402,653,184 positions · 16K minus 4K +0.0074995</title><rect x="-6" y="-6" width="12" height="12" rx="1"/></g>
+</g>
+<text x="108.00" y="872.00" font-size="19" font-weight="600" fill="#142D40" text-anchor="middle">268.4M</text>
+<text x="458.00" y="872.00" font-size="19" font-weight="600" fill="#142D40" text-anchor="middle">335.5M</text>
+<text x="808.00" y="872.00" font-size="19" font-weight="600" fill="#142D40" text-anchor="middle">402.7M</text>
+<text x="108.00" y="898.00" font-size="18" font-weight="400" fill="#445E70" text-anchor="middle">512</text>
+<text x="458.00" y="898.00" font-size="18" font-weight="400" fill="#445E70" text-anchor="middle">640</text>
+<text x="808.00" y="898.00" font-size="18" font-weight="400" fill="#445E70" text-anchor="middle">768</text>
+<text x="1046.00" y="872.00" font-size="19" font-weight="600" fill="#142D40" text-anchor="end">Positions</text>
+<text x="1046.00" y="898.00" font-size="18" font-weight="400" fill="#445E70" text-anchor="end">Update</text>
+<line x1="32.00" y1="914.00" x2="1046.00" y2="914.00" stroke="#D6E1E8" stroke-width="1"/>
+<text x="32.00" y="944.00" font-size="18" font-weight="400" fill="#445E70" text-anchor="start">Each update covers 524,288 positions. Compute varies by model. The multiplier counts state updates.</text>
+</svg>
