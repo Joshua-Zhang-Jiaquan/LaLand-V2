@@ -1,0 +1,13 @@
+# Does the second read recover the intended page?
+
+**Development diagnostic recorded before observing the S37 and S38 endpoints.** As of December 30 at 07:34 UTC, both controls were queued. The selection rule, causal shift, probe, model, and training schedule stay fixed. The [query alignment check](../query_timing/README.md) shows that the first prediction uses a page decision taken before the final eight prompt tokens, while the next prediction can use those tokens in its lookup. The first prediction can still depend on the tokens through local attention.
+
+## Protocol
+
+* After each control's step-512 report is verified, authenticate that checkpoint against the report and replay its token table and deterministic search on a CPU. Use only the existing forty English and Chinese development trials at 16,384 positions. No other split, selection threshold, fine-tuning or additional H100 work enters this diagnostic.
+* Reproduce the same intact prefixes and score the first and next route. The first uses the last committed route. Appending a fixed placeholder opens the new block. Verify that changing only the placeholder leaves the discrete page decision unchanged. No teacher answer or true evidence location may influence either lookup.
+* The primary comparison is the number of trials gaining or losing the exact evidence page among the two selected pages from the first to the next route. Also report the candidate set, shortlist and region, with separate English and Chinese counts. An empty slot cannot count as evidence. Distinguish gains, losses, hits at both reads and misses at both. Keep the two models separate.
+* For a paired negative control, replace only the last eight prompt IDs with the unrelated key from the fourth trial of the same generated case. Preserve the earlier history. Require exact invariance of the first discrete route. Measure changes to the next selected pair. Do not assume an improvement or that the next choice must change.
+* Compare CPU FP32 intact first-route aggregate counts with the original GPU profile from the trainer. Retain both records if they differ. Investigate numerical differences before equating results. Limit public output to aggregate counts and evidence digests. Repeat the calculation from a fresh process and compare the two results exactly.
+
+An increased hit rate on the next route would identify an opportunity to change when the query is constructed. It cannot establish that the decoder can use the evidence, that the first answer would improve, or that the model passes any long-range gate. A negative result leaves hash coverage and ranking as separate failure modes. This diagnostic cannot replace a registered first-route score or choose a finalist.
