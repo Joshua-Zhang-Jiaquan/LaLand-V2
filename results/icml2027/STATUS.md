@@ -671,3 +671,11 @@ S11 measured 414,081 positions/s, 98.53% GPU busy, 71.85 GiB per card and 1.964 
 The first [fixed-decoder comparison](screens/AR-CONTROLS.md) found similar causal text loss for S30 and S34 and a 42.77-point advantage in linked exact recovery for S30. Single-pass S29 had a similar advantage. Six synthetic checks passed and both exports matched. The [gate analysis](../../experiments/icml2027/gate_panel/README.md) passed three synthetic checks. It awaits both unadjusted screens.
 
 Staged the [Phase C scoring code](https://github.com/Joshua-Zhang-Jiaquan/LaLand-V2/commit/b313f143a2821a56aaec009ca5d5796960ac899969ce7326e8bf8a6d22fee9b4) separately from the original screen workers. Two local checks verified all 930 release entries and reproduced the controller and worker identities from both source trees. The release manifest digest is `603dea705883df403684173ef00aba1e4cccecc3cf835fd51ea85cc65a7267bc`. This is preparation only. No model was nominated and no finalist scoring job ran.
+
+## December 30 at 06:31 UTC
+
+The [unadjusted additive model](screens/s12-add-unadjusted-s42.json) reached 7.7472 text loss. Relative to S08, removing count adjustment increased loss by 0.3182 [0.2705, 0.3682] on ordinary 16K text and 0.6940 [0.6493, 0.7389] on linked answer tokens. Both models recovered 0/512 linked answers. These [paired development comparisons](screens/README.md) use one training seed. Retain count adjustment for this additive recipe while awaiting the combined gate result.
+
+S12 measured 420,482 positions/s, 99.06% GPU busy, 72.35 GiB per card and 1.904 H100-hours. Both exports, paired analyses and nomination previews matched. [28 verified screens](LATEST.md) cost 55.74 H100-hours and all 22 post-objective profiles so far qualify. Ten results remain.
+
+The other project finished and S12 exited successfully. S15 and S16 each entered the queue at priority 4 after an eight-card opening was verified. At 06:31 S13 and S35 were running with those two jobs queued, totaling 32 commitments.
