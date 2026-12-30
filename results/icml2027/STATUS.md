@@ -795,3 +795,7 @@ All eight [independent scores](DAY-2026-12-30.md#independent-scoring-at-matched-
 ## 2026-12-30 11:51 UTC
 
 The [eight profiles](iterative/README.md) finished cleanly. The scheduler charged 5.73778 additional H100-hours. The ledger had zero remaining commitments before the four A0, A2, A3 and A4 continuations were accepted. Each uses eight H100s, priority 4 and an upper bound of 60 minutes for the continuation to 512. Keep A5 on hold pending A4 versus A2. All step-120 states are retained privately.
+
+## 2026-12-30 12:47 UTC
+
+[All nine Round A screens](iterative/README.md#round-a-at-512-updates) completed at seed 42. A4 had the lowest NLL, but its advantage over projection-only A1 was 0.08%. A3 recovered the most answers. Feedback removal left every exact count unchanged. Do not promote. Test individual repairs against A4 on the same cycle-one monitor. The scheduler charged 23.64667 H100-hours for the nine screens. A transient disagreement between the scheduler list and a terminal read blocked the first ledger refresh. A second read resolved it before any new admission. With eight other GPUs committed, three eight-GPU repair profiles entered the queue.

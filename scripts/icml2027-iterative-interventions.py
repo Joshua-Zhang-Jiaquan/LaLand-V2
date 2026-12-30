@@ -110,6 +110,7 @@ def evaluate(private, pilot, recipe):
         scores[language] = dict(n=20, exact_disagreements_vs_gpu=drift, counts=counts)
     return dict(
         arm=recipe.arm,
+        **({"repair": recipe.repair} if recipe.repair else {}),
         steps=recipe.steps,
         seed=42,
         split="development",
@@ -125,11 +126,12 @@ if __name__ == "__main__":
     parser.add_argument("--private", type=Path, required=True)
     parser.add_argument("--pilot", type=Path, required=True)
     parser.add_argument("--arm", required=True)
+    parser.add_argument("--repair")
     parser.add_argument("--steps", required=True, type=int)
     args = parser.parse_args()
     print(
         json.dumps(
-            evaluate(args.private, args.pilot, Recipe(**design(args.arm, args.steps))),
+            evaluate(args.private, args.pilot, Recipe(**design(args.arm, args.steps, args.repair))),
             sort_keys=True,
             indent=2,
         )

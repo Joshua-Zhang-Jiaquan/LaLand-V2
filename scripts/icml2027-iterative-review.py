@@ -1,4 +1,4 @@
-"""Read-only review of completed Round A workers. Output contains aggregates only."""
+"""Read-only review of completed development workers. Output contains aggregates only."""
 
 import argparse
 import json
@@ -108,7 +108,9 @@ def review(private, commit, steps, arms):
     models = {}
     reference = None
     for arm in arms:
-        recipe = Recipe(**design(arm, steps))
+        base, sep, repair = arm.partition("-")
+        require(not sep or repair, "missing repair")
+        recipe = Recipe(**design(base, steps, repair or None))
         out = private / "results" / recipe.id
         run = audit.metadata(out)
         record = read(out / f"step-{steps:06d}.json")

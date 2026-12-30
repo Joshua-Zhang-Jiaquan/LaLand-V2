@@ -111,3 +111,49 @@ def test_four_prefix_matches_full_decoder():
             short = four(model, state, 103, dict(option))
             _, full, _, _ = model.predict(state, seed=103, diagnostics=dict(option))
             assert torch.equal(short, full[:, :4])
+
+
+def test_replica_norm():
+    import torch
+
+    program = Path(__file__).resolve().parents[4] / "scripts/icml2027-iterative-replication.py"
+    difference = runpy.run_path(str(program))["difference"]
+    a = torch.tensor([3.0, 4.0])
+    b = torch.tensor([3.0, 3.0])
+    assert difference([(a, b)]) == dict(elements=2, max_abs=1.0, relative_l2=0.2)
+    with pytest.raises(ValueError, match="layout"):
+        difference([(a, b[:1])])
+
+
+def test_paired_report(monkeypatch):
+    from copy import deepcopy
+    from evaluate import DOMAINS
+
+    program = Path(__file__).resolve().parents[4] / "scripts/icml2027-iterative-pairs.py"
+    contrast = runpy.run_path(str(program))["contrast"]
+    monkeypatch.setattr(contrast.__globals__["development"], "_paired", lambda a, b: None)
+    monkeypatch.setitem(contrast.__globals__, "cases", lambda a: a["identities"])
+
+    def monitor(loss):
+        return dict(
+            identities="same",
+            causal=loss,
+            rows=[dict(domain=d, long=dict(nll=loss)) for d in DOMAINS for _ in range(64)],
+            domains={d: dict(long=dict(nll=loss), net=0) for d in DOMAINS},
+            trials=[
+                dict(domain=d, id=i, exact=0, removed=0) for d in DOMAINS[:2] for i in range(20)
+            ],
+        )
+
+    a, b = monitor(1.0), monitor(2.0)
+    a["trials"][0]["exact"] = 1
+    a["domains"][DOMAINS[0]]["net"] = 1
+    summary = contrast(a, b)
+    assert summary["relative_loss_gain"] == 0.5 and summary["net_gain_points"] == 2.5
+    bad = deepcopy(a)
+    bad["identities"] = "other"
+    with pytest.raises(ValueError, match="misaligned"):
+        contrast(bad, b)
+    a["trials"][0]["removed"] = 1
+    with pytest.raises(ValueError, match="net"):
+        contrast(a, b)

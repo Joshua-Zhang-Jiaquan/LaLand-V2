@@ -2,6 +2,8 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
+**December 30 at 12:47 UTC.** [All nine Round A screens](iterative/README.md#round-a-at-512-updates) completed at seed 42. A4 had the lowest NLL, but its advantage over projection-only A1 was 0.08%. A3 recovered the most answers. Feedback removal left every exact count unchanged. Do not promote. Test individual repairs against A4 on the same cycle-one monitor.
+
 **December 30 at 11:51 UTC.** The [hardware profiles](iterative/README.md) cleared all eight readers for the 512-update screen. A5 remains conditional on A4 improving over A2 in both loss and net recovery.
 
 **December 30 at 11:33 UTC.** All eight [independent scores](DAY-2026-12-30.md#independent-scoring-at-matched-cost) passed review. S37 led in text prediction. S27 led in net exact recovery at matched cost. The registered comparison selected S30 and S37 for development review. Proceed to controlled reader profiling. Confirmation remains sealed.

@@ -75,7 +75,7 @@ python "$OPS/scripts/icml2027-iterative-operation.py" --private "$PRIVATE" worke
   --pilot "$PILOT" --review "$REVIEW" --id "$ID" "$BATCH"
 ~~~
 
-Reconcile the ledger after exit. Review the observations before starting any continuation. The read-only exporter checks the active endpoint and all prior allocations for each named arm. It expects unrepaired Round A models at the same step in cycle one. The profile covers only updates 21 to 120. The maximum gradient spans the entire observed training trace. Trainer time includes the student run and the cost of executing any teacher. Scientific time adds that teacher's original preparation cost. The scheduler column counts the actual student allocations.
+Reconcile the ledger after exit. Review the observations before starting any continuation. The read-only exporter checks the active endpoint and all prior allocations for each named arm. It expects models at the same step in cycle one. Identify a single repair with the arm and repair name, for example `A4-slots` or `A4-local`. The profile covers only updates 21 to 120. The maximum gradient spans the entire observed training trace. Trainer time includes the student run and the cost of executing any teacher. Scientific time adds that teacher's original preparation cost. The scheduler column counts the actual student allocations.
 
 ~~~bash
 python "$OPS/scripts/icml2027-iterative-review.py" --private "$PRIVATE" \

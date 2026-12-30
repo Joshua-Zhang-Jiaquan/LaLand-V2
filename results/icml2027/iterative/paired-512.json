@@ -1,0 +1,378 @@
+{
+  "a5_screen": true,
+  "basis": "equal_positions",
+  "contrasts": [
+    {
+      "candidate": "A2",
+      "comparison": "read versus projection",
+      "control": "A1",
+      "domain_losses": {
+        "chinese": {
+          "candidate": 7.945399112999439,
+          "control": 7.947108030319214,
+          "higher": 25,
+          "lower": 39
+        },
+        "english": {
+          "candidate": 6.754428833723068,
+          "control": 6.754272468388081,
+          "higher": 28,
+          "lower": 36
+        },
+        "math": {
+          "candidate": 6.0430289432406425,
+          "control": 6.009198505431414,
+          "higher": 39,
+          "lower": 25
+        },
+        "qa": {
+          "candidate": 5.705601915717125,
+          "control": 5.6166718527674675,
+          "higher": 39,
+          "lower": 25
+        }
+      },
+      "net_answers": {
+        "chinese": {
+          "better": 1,
+          "change": -1,
+          "worse": 2
+        },
+        "english": {
+          "better": 0,
+          "change": 0,
+          "worse": 0
+        }
+      },
+      "net_gain_points": -2.5,
+      "relative_loss_gain": -0.004603896906398841,
+      "scientific_cost_ratio": 1.015338324869187
+    },
+    {
+      "candidate": "A4",
+      "comparison": "second adaptive read",
+      "control": "A2",
+      "domain_losses": {
+        "chinese": {
+          "candidate": 7.97906256467104,
+          "control": 7.945399112999439,
+          "higher": 48,
+          "lower": 16
+        },
+        "english": {
+          "candidate": 6.717727817595005,
+          "control": 6.754428833723068,
+          "higher": 11,
+          "lower": 53
+        },
+        "math": {
+          "candidate": 6.001459553837776,
+          "control": 6.0430289432406425,
+          "higher": 19,
+          "lower": 45
+        },
+        "qa": {
+          "candidate": 5.608011078089476,
+          "control": 5.705601915717125,
+          "higher": 19,
+          "lower": 45
+        }
+      },
+      "net_answers": {
+        "chinese": {
+          "better": 3,
+          "change": 2,
+          "worse": 1
+        },
+        "english": {
+          "better": 1,
+          "change": 1,
+          "worse": 0
+        }
+      },
+      "net_gain_points": 7.5,
+      "relative_loss_gain": 0.0053764112507167505,
+      "scientific_cost_ratio": 0.9990199090233358
+    },
+    {
+      "candidate": "A4",
+      "comparison": "query feedback",
+      "control": "A3",
+      "domain_losses": {
+        "chinese": {
+          "candidate": 7.97906256467104,
+          "control": 7.981434240937233,
+          "higher": 31,
+          "lower": 33
+        },
+        "english": {
+          "candidate": 6.717727817595005,
+          "control": 6.8167586624622345,
+          "higher": 1,
+          "lower": 63
+        },
+        "math": {
+          "candidate": 6.001459553837776,
+          "control": 6.135389633476734,
+          "higher": 3,
+          "lower": 61
+        },
+        "qa": {
+          "candidate": 5.608011078089476,
+          "control": 5.719659719616175,
+          "higher": 6,
+          "lower": 58
+        }
+      },
+      "net_answers": {
+        "chinese": {
+          "better": 1,
+          "change": -3,
+          "worse": 4
+        },
+        "english": {
+          "better": 0,
+          "change": -1,
+          "worse": 1
+        }
+      },
+      "net_gain_points": -10.0,
+      "relative_loss_gain": 0.013018350223960473,
+      "scientific_cost_ratio": 1.0016477751761421
+    },
+    {
+      "candidate": "A4",
+      "comparison": "new reader versus S30",
+      "control": "A0",
+      "domain_losses": {
+        "chinese": {
+          "candidate": 7.97906256467104,
+          "control": 7.971761107444763,
+          "higher": 34,
+          "lower": 30
+        },
+        "english": {
+          "candidate": 6.717727817595005,
+          "control": 6.736722104251385,
+          "higher": 19,
+          "lower": 45
+        },
+        "math": {
+          "candidate": 6.001459553837776,
+          "control": 6.024557866156101,
+          "higher": 20,
+          "lower": 44
+        },
+        "qa": {
+          "candidate": 5.608011078089476,
+          "control": 5.614395301789045,
+          "higher": 23,
+          "lower": 41
+        }
+      },
+      "net_answers": {
+        "chinese": {
+          "better": 4,
+          "change": 3,
+          "worse": 1
+        },
+        "english": {
+          "better": 1,
+          "change": 1,
+          "worse": 0
+        }
+      },
+      "net_gain_points": 10.0,
+      "relative_loss_gain": 0.001562784509836157,
+      "scientific_cost_ratio": 0.9995181419038945
+    },
+    {
+      "candidate": "A5",
+      "comparison": "four versus two reads",
+      "control": "A4",
+      "domain_losses": {
+        "chinese": {
+          "candidate": 7.957648366689682,
+          "control": 7.97906256467104,
+          "higher": 24,
+          "lower": 40
+        },
+        "english": {
+          "candidate": 6.79056753963232,
+          "control": 6.717727817595005,
+          "higher": 61,
+          "lower": 3
+        },
+        "math": {
+          "candidate": 6.092068415135145,
+          "control": 6.001459553837776,
+          "higher": 57,
+          "lower": 7
+        },
+        "qa": {
+          "candidate": 5.72565059363842,
+          "control": 5.608011078089476,
+          "higher": 58,
+          "lower": 6
+        }
+      },
+      "net_answers": {
+        "chinese": {
+          "better": 4,
+          "change": 3,
+          "worse": 1
+        },
+        "english": {
+          "better": 1,
+          "change": 0,
+          "worse": 1
+        }
+      },
+      "net_gain_points": 7.5,
+      "relative_loss_gain": -0.009871182406430368,
+      "scientific_cost_ratio": 1.017056116130557
+    },
+    {
+      "candidate": "A8",
+      "comparison": "untied update",
+      "control": "A4",
+      "domain_losses": {
+        "chinese": {
+          "candidate": 7.989910297095776,
+          "control": 7.97906256467104,
+          "higher": 29,
+          "lower": 35
+        },
+        "english": {
+          "candidate": 6.82490773499012,
+          "control": 6.717727817595005,
+          "higher": 61,
+          "lower": 3
+        },
+        "math": {
+          "candidate": 6.084082890301943,
+          "control": 6.001459553837776,
+          "higher": 54,
+          "lower": 10
+        },
+        "qa": {
+          "candidate": 5.685694135725498,
+          "control": 5.608011078089476,
+          "higher": 50,
+          "lower": 14
+        }
+      },
+      "net_answers": {
+        "chinese": {
+          "better": 1,
+          "change": -1,
+          "worse": 2
+        },
+        "english": {
+          "better": 0,
+          "change": -1,
+          "worse": 1
+        }
+      },
+      "net_gain_points": -5.0,
+      "relative_loss_gain": -0.010580524680792402,
+      "scientific_cost_ratio": 1.0008273150964149
+    },
+    {
+      "candidate": "A7",
+      "comparison": "teacher supervision",
+      "control": "A4",
+      "domain_losses": {
+        "chinese": {
+          "candidate": 7.997519426047802,
+          "control": 7.97906256467104,
+          "higher": 35,
+          "lower": 29
+        },
+        "english": {
+          "candidate": 6.785864166915417,
+          "control": 6.717727817595005,
+          "higher": 59,
+          "lower": 5
+        },
+        "math": {
+          "candidate": 6.108731999993324,
+          "control": 6.001459553837776,
+          "higher": 60,
+          "lower": 4
+        },
+        "qa": {
+          "candidate": 5.684630762785673,
+          "control": 5.608011078089476,
+          "higher": 48,
+          "lower": 16
+        }
+      },
+      "net_answers": {
+        "chinese": {
+          "better": 3,
+          "change": 3,
+          "worse": 0
+        },
+        "english": {
+          "better": 0,
+          "change": -1,
+          "worse": 1
+        }
+      },
+      "net_gain_points": 5.0,
+      "relative_loss_gain": -0.010282165960528555,
+      "scientific_cost_ratio": 1.3120533343200032
+    },
+    {
+      "candidate": "A6",
+      "comparison": "latent denoising",
+      "control": "A7",
+      "domain_losses": {
+        "chinese": {
+          "candidate": 7.989786379039288,
+          "control": 7.997519426047802,
+          "higher": 20,
+          "lower": 44
+        },
+        "english": {
+          "candidate": 6.76158481836319,
+          "control": 6.785864166915417,
+          "higher": 21,
+          "lower": 43
+        },
+        "math": {
+          "candidate": 6.04359695315361,
+          "control": 6.108731999993324,
+          "higher": 10,
+          "lower": 54
+        },
+        "qa": {
+          "candidate": 5.63784721121192,
+          "control": 5.684630762785673,
+          "higher": 18,
+          "lower": 46
+        }
+      },
+      "net_answers": {
+        "chinese": {
+          "better": 0,
+          "change": 0,
+          "worse": 0
+        },
+        "english": {
+          "better": 1,
+          "change": 1,
+          "worse": 0
+        }
+      },
+      "net_gain_points": 2.5,
+      "relative_loss_gain": 0.005415673989871639,
+      "scientific_cost_ratio": 1.0048253642769558
+    }
+  ],
+  "positions": 268435456,
+  "seed": 42,
+  "split": "development",
+  "width": 16384
+}
