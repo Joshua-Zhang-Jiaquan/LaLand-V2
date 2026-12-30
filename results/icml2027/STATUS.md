@@ -775,3 +775,11 @@ Each [64-slot lookup](../../experiments/icml2027/query_multiprobe/README.md#step
 S27 and S28 resumed from their own step-512 checkpoints. Both reached [step 768](finalists/README.md#matched-positions-at-step-768), with lower text losses across all four domains than at 512. The small gap between them narrowed. Two jobs were using 16 H100s. S30 and S37 were waiting for 16 more. The four reservations stayed within the 32-card maximum. Protect the first qualifying checkpoint in the 43.54-second window for each model.
 
 The [boundary intervention](../../experiments/icml2027/boundary_read/README.md) passed 18 generated tests twice and loaded both authenticated checkpoints on CPU. The S37 diagnostic began with private recoverable prompt pairs. The [timing sensitivity analysis](../../experiments/icml2027/eval_timing/README.md) passed seven tests and reproduced all 49 modeled scenarios. Fixed work and growing prompts must be measured separately before relying on a projected 524K evaluation cost.
+
+## December 30 at 09:04 UTC
+
+The [four-way step-768 review](finalists/README.md#four-models-at-equal-positions) verified 12 payloads, the original development commitments and aligned target suffixes. S37 had the lowest language loss at 5.42349 nats per token. The more distant prefix still raised loss slightly on every model. The new grid checks did not measure retrieval.
+
+S27 and S28 crossed the approved trainer budget at [steps 1,205 and 1,182](finalists/crossings-27-28.json). Both exited cleanly. The controller independently checked optimizer counters, costs, retained states and the shared allocation before each restart. S27 resumed. S28 was queued while S30 and S37 continued. The total of 24 running and eight queued cards filled the cap.
+
+The separate [offline cost witness](../../experiments/icml2027/cost_witness/README.md) passed nine generated tests, including all 128 possible 524K training steps. It checks whether the original cost decision can also be inferred from measured costs and development events. It does not recover the original pre-evaluation timestamp or change the registered worker. The long training comparison has not started.

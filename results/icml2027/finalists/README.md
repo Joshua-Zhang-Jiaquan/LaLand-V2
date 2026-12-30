@@ -2,6 +2,42 @@
 
 [Plan](../NEXT-ROUND.md) · [Seed-42 baseline table](../LATEST.md) · [Shortlist calculation](../qualification/shortlist-38.json) · [Admission record](admission.json)
 
+**December 30 at 09:04 UTC.** All four models passed update 768. S27 resumed from its protected save. S28's restart is queued. S30 and S37 are training. The ledger counted 24 H100s running and eight queued. The first two cost checkpoints still need independent scoring.
+
+## Four models at equal positions
+
+All four models completed 768 updates, or **402,653,184 training positions each**. The [four-way audit](all-four-768.json) includes the same S27 and S28 measurements as the [earlier two-arm snapshot](matched-768.json). Across the 256 development documents, S37 had the lowest strict causal loss in each domain. It had also recovered zero of 512 linked answers at step 512. No model improved text loss by extending the context from 4K to 16K on these suffixes.
+
+| Model | 16K loss at 512 | At 640 | At 768 | 4K loss at 768 | 16K minus 4K | Positions/s |
+|---|---:|---:|---:|---:|---:|---:|
+| S37 sparse, one update | 6.01062 | 5.68542 | **5.42349** | 5.41599 | +0.00750 | 472,222 |
+| S30 AR, two updates | 6.62710 | 6.46641 | 6.27608 | 6.25170 | +0.02438 | 355,938 |
+| S28 masked, two updates | 6.96724 | 6.89786 | 6.84353 | 6.82778 | +0.01575 | 409,233 |
+| S27 masked, one update | 6.97573 | 6.90145 | 6.84511 | 6.82950 | +0.01561 | 416,697 |
+
+Rates average updates 641–768. S37 trained fastest and reduced its own 16K loss by 9.77% since step 512. This comparison changes architecture and readout. S27 versus S28 is the closer test of repeated state computation. At this checkpoint S28's 0.00158-nat lead is smaller than its 0.00849-nat lead at step 512. Short checks at these new grid points do not measure exact recovery.
+
+## First two matched-cost saves
+
+Both masked readers needed a clean pause between regular saves. Their [first eligible publications](crossings-27-28.json) differed by 0.035% in cumulative trainer cost. Each stopped after completing an update, saved the optimizer and exited cleanly. The receipt check and new launch protected that checkpoint as well as the entire original 128-update grid. The stored weights have no automatic development score from the off-grid step. The [scoring protocol](../../../experiments/icml2027/phase_c_handoff/README.md) will measure them alongside the terminal checkpoints.
+
+| Model | Save step | Training positions | Trainer H100-hours | Above target | Seconds before upper limit |
+|---|---:|---:|---:|---:|---:|
+| S27 | 1,205 | 631,767,040 | 4.848888 | 0.2291% | 38.55 |
+| S28 | 1,182 | 619,708,416 | 4.847174 | 0.1937% | 39.32 |
+
+The time limit for these comparisons is relative to 4.83780277559881 H100-hours. The first saved state above the target must be at most 2% above it. All real payloads are verified locally. Only their commitments and aggregate measurements are public. These receipts remain subject to the terminal review.
+
+~~~bash
+export PYTHONPATH=experiments/icml2027
+python -BS scripts/icml2027-finalist-progress.py --private "$PRIVATE" --through 768 --slots 27 28 30 37 \
+  | cmp - results/icml2027/finalists/all-four-768.json
+python -BS scripts/icml2027-finalist-pause.py --private "$PRIVATE" --slots 27 28 \
+  | cmp - results/icml2027/finalists/crossings-27-28.json
+~~~
+
+## Initial admissions
+
 **December 30 at 08:19 UTC.** The scheduler accepted all four jobs at priority 4. It showed 32 H100s queued, zero running and zero other commitments. Each request is for eight H100s. The 112 H100-hours reserved at admission cover four maximum 210-minute allocations. The scheduler had billed zero finalist hours at that point.
 
 ![Shared-scale development losses and answer counts for the four nominees at step 512](../../../experiments/icml2027/finalist_figure/nominees.svg)

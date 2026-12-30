@@ -1,5 +1,7 @@
 # Next training round
 
+**December 30 at 09:04 UTC.** All four finalists passed [step 768](finalists/README.md#four-models-at-equal-positions). S37 leads in language prediction. All four show slightly higher development loss at 16K than at 4K. S27 and S28 have [first cost checkpoints](finalists/crossings-27-28.json). Continue to step 2,048 and score both endpoints before making a decision.
+
 **December 30 at 08:48 UTC.** S27 and S28 resumed with eight H100s each. S30 and S37 remain queued. At [matched step 768](finalists/README.md#matched-positions-at-step-768), S28 has 0.00158 nats lower development loss than S27. The first matched-cost observations, step 2,048 and repeat scoring are pending. No pair has been selected.
 
 **December 30 at 08:19 UTC.** All [38 endpoints](LATEST.md) are verified. The [public ordering and timing review](qualification/shortlist-38.json) reproduces S37, S27, S30 and S28. The [approved continuations](finalists/README.md) entered the queue by 08:19 UTC with 32 H100s committed. See the [dated log](STATUS.md) for intermediate results.
