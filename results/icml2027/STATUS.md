@@ -807,3 +807,7 @@ The [eight profiles](iterative/README.md) finished cleanly. The scheduler charge
 ## 2026-12-30 14:49 UTC
 
 [Second cycle](cycle-two/README.md) completed eight hardware qualifications. All found the correct page on every retrieval probe. No complete answers yet. Cumulative scheduler use was 189.1511 H100-hours before the first four 512-update continuations. The new reference is Qwen3.5-4B with 1B flat and 2B combined H/L parameter ceilings. Both 4B reference variants passed file and tensor verification.
+
+## 2026-12-30 15:24 UTC
+
+[Cycle two](cycle-two/README.md#decision-after-512-updates) completed all eight screens. Each second read lost two net answers and increased language loss. Diffusion lost five answers against its deterministic control. Cumulative scheduler use reached 203.80 H100-hours. No 2,048-step extension selected in this cycle. The next development design targets address selection in the retrieved pair. The first Qwen3.5-4B shared-text diagnostic establishes a substantial remaining language gap.
