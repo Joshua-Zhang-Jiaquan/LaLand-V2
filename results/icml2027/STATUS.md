@@ -791,3 +791,7 @@ The [daily review](DAY-2026-12-30.md) compares the verified automatic endpoints.
 ## 2026-12-30 11:33 UTC
 
 All eight [independent scores](DAY-2026-12-30.md#independent-scoring-at-matched-cost) passed review. S37 led in text prediction. S27 led in net exact recovery at matched cost. The registered comparison selected S30 and S37 for development review. Proceed to controlled reader profiling. Confirmation remains sealed. The repeat evaluation cost 5.6956 H100-hours.
+
+## 2026-12-30 11:51 UTC
+
+The [eight profiles](iterative/README.md) finished cleanly. The scheduler charged 5.73778 additional H100-hours. The ledger had zero remaining commitments before the four A0, A2, A3 and A4 continuations were accepted. Each uses eight H100s, priority 4 and an upper bound of 60 minutes for the continuation to 512. Keep A5 on hold pending A4 versus A2. All step-120 states are retained privately.

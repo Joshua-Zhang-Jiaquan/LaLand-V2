@@ -90,3 +90,24 @@ def test_operator_requires_binding_and_existing_review(tmp_path, monkeypatch):
     ticket["minutes"]["arm"] = 210
     with pytest.raises(ValueError, match="wrong review"):
         operate(*args, True)
+
+
+def test_four_prefix_matches_full_decoder():
+    import torch
+    from iterative.model import Model, preset
+
+    program = Path(__file__).resolve().parents[4] / "scripts/icml2027-iterative-interventions.py"
+    four = runpy.run_path(str(program))["four"]
+    model = Model(preset("A4", "tiny")).eval()
+    with torch.inference_mode():
+        state = model.commit(torch.randint(model.cfg.text_vocab, (1, 160)))
+        for option in (
+            {},
+            dict(no_memory=True),
+            dict(no_copy=True),
+            dict(no_feedback=True),
+            dict(force=torch.tensor([[[0, -1]]])),
+        ):
+            short = four(model, state, 103, dict(option))
+            _, full, _, _ = model.predict(state, seed=103, diagnostics=dict(option))
+            assert torch.equal(short, full[:, :4])

@@ -2,6 +2,8 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
+**December 30 at 11:51 UTC.** The [hardware profiles](iterative/README.md) cleared all eight readers for the 512-update screen. A5 remains conditional on A4 improving over A2 in both loss and net recovery.
+
 **December 30 at 11:33 UTC.** All eight [independent scores](DAY-2026-12-30.md#independent-scoring-at-matched-cost) passed review. S37 led in text prediction. S27 led in net exact recovery at matched cost. The registered comparison selected S30 and S37 for development review. Proceed to controlled reader profiling. Confirmation remains sealed.
 
 **December 30 at 09:25 UTC.** The [first cost checkpoints](finalists/README.md#first-checkpoints-at-matched-trainer-cost) are in range for all four models. At [603,979,776 positions](finalists/README.md#six-common-checkpoints-through-update-1152), S37 leads in all four language domains. Every reader still favors the shorter prefix on this evaluation. Independent scoring of the four cost saves and four terminal saves is pending.
