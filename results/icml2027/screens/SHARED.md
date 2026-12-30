@@ -78,3 +78,5 @@ The companion page changed on 316 of 2,048 blocks at 4K and 373 at 16K. Each arm
 Both 128-batch packets completed. Interrupted passes resumed from independently checked progress digests under shared host memory pressure. Two fresh analyses gave byte-identical paired and gate records. Two direct-index replays each reproduced all 183 paired estimates and intervals. The independent inactive-slot check agreed on all 1,792 audited tokens per length in the summed comparison.
 
 **Decision.** Keep the lexical model as the development reference. Declining ID mixing on the protected route cannot recover the entire ordinary-text penalty. Test whether declining both changes together preserves language quality. The 38-arm roster, promotion rules and held-out seals remain unchanged.
+
+The [joint switch](JOINT.md) subsequently restored lexical pages whenever the frozen lookup declined a copy. This preserved 301/512 linked answers with little measured ordinary-text damage. The same development documents are reused.

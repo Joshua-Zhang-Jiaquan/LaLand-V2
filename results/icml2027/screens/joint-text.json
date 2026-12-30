@@ -1,0 +1,996 @@
+{
+  "development_component_passed": true,
+  "execution": {
+    "changed_block_sums": 0,
+    "max_address_mass_error": 0.0,
+    "max_block_nll_error": 0.0,
+    "max_document_nll_error": 0.0,
+    "max_parent_nll_error": 0.0,
+    "mixed_documents": 1,
+    "one_row_blocks": 8,
+    "parent_batches": 1,
+    "parent_blocks": 32,
+    "parent_route_documents": 4,
+    "parent_totals_checked": 12,
+    "protected_decisions": 16,
+    "work": {
+      "accepted": 1,
+      "bank_preparations": 1,
+      "causal_slots": 256,
+      "copy_id_pages": 16,
+      "declined": 7,
+      "gate_decisions": 8,
+      "gate_id_pages": 16,
+      "gate_visible_pages": 8,
+      "index_queries": 8,
+      "key_pages": 24,
+      "lexical_pairs_reused": 8,
+      "mixed_causal_slots": 4,
+      "native_queries": 0,
+      "pointer_extra_lookups": 8,
+      "prepared_blocks": 8,
+      "protected_queries": 8,
+      "value_pages": 24
+    }
+  },
+  "receipt": null,
+  "results": {
+    "16384": {
+      "accepted_blocks": 0,
+      "affected_documents": 0,
+      "blocks": 2048,
+      "copy_slots": 0,
+      "declined_blocks": 2048,
+      "documents": 256,
+      "domains": {
+        "chinese": {
+          "accepted_blocks": 0,
+          "affected_documents": 0,
+          "blocks": 512,
+          "cells": {
+            "always": {
+              "ci95": [
+                8.137807226456086,
+                8.505284010662487
+              ],
+              "estimate": 8.33226487944804
+            },
+            "joint": {
+              "ci95": [
+                8.113281670866126,
+                8.486481543531681
+              ],
+              "estimate": 8.310269746605627
+            },
+            "lexical_neural": {
+              "ci95": [
+                8.113281670866126,
+                8.486481543531681
+              ],
+              "estimate": 8.310269746605627
+            },
+            "lookup": {
+              "ci95": [
+                8.130368907472985,
+                8.494621362415819
+              ],
+              "estimate": 8.323270628610771
+            }
+          },
+          "contrasts": {
+            "always_minus_lexical_neural": {
+              "ci95": [
+                0.00702450461729958,
+                0.037215625278239635
+              ],
+              "estimate": 0.021995132842412696
+            },
+            "joint_minus_always": {
+              "ci95": [
+                -0.03721562527823964,
+                -0.007024504617299585
+              ],
+              "estimate": -0.021995132842412696
+            },
+            "joint_minus_lexical_neural": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            },
+            "joint_minus_lookup": {
+              "ci95": [
+                -0.027023692832881353,
+                0.002515462347946585
+              ],
+              "estimate": -0.013000882005144376
+            },
+            "lookup_minus_always": {
+              "ci95": [
+                -0.015604194716169155,
+                -0.0018937496408175747
+              ],
+              "estimate": -0.00899425083726832
+            },
+            "lookup_minus_lexical_neural": {
+              "ci95": [
+                -0.0025154623479465947,
+                0.027023692832881346
+              ],
+              "estimate": 0.013000882005144376
+            }
+          },
+          "copy_slots": 0,
+          "declined_blocks": 512,
+          "documents": 64,
+          "mixed_documents": 0,
+          "protected_positions": 0,
+          "tokens": 16384
+        },
+        "english": {
+          "accepted_blocks": 0,
+          "affected_documents": 0,
+          "blocks": 512,
+          "cells": {
+            "always": {
+              "ci95": [
+                7.055607205911162,
+                7.427631549699046
+              ],
+              "estimate": 7.2462812898455065
+            },
+            "joint": {
+              "ci95": [
+                7.053903373751564,
+                7.42431549848443
+              ],
+              "estimate": 7.2428575866433675
+            },
+            "lexical_neural": {
+              "ci95": [
+                7.053903373751564,
+                7.42431549848443
+              ],
+              "estimate": 7.2428575866433675
+            },
+            "lookup": {
+              "ci95": [
+                7.057048663662681,
+                7.427077276491036
+              ],
+              "estimate": 7.245560042123543
+            }
+          },
+          "contrasts": {
+            "always_minus_lexical_neural": {
+              "ci95": [
+                -0.015457659819260627,
+                0.018409933744046387
+              ],
+              "estimate": 0.0034237032021389585
+            },
+            "joint_minus_always": {
+              "ci95": [
+                -0.01840993374404639,
+                0.015457659819260623
+              ],
+              "estimate": -0.0034237032021389585
+            },
+            "joint_minus_lexical_neural": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            },
+            "joint_minus_lookup": {
+              "ci95": [
+                -0.010557171262553311,
+                0.004786760450588189
+              ],
+              "estimate": -0.0027024554801755585
+            },
+            "lookup_minus_always": {
+              "ci95": [
+                -0.013169165756099778,
+                0.016647951476542557
+              ],
+              "estimate": -0.0007212477219634
+            },
+            "lookup_minus_lexical_neural": {
+              "ci95": [
+                -0.00478676045058819,
+                0.010557171262553306
+              ],
+              "estimate": 0.0027024554801755585
+            }
+          },
+          "copy_slots": 0,
+          "declined_blocks": 512,
+          "documents": 64,
+          "mixed_documents": 0,
+          "protected_positions": 0,
+          "tokens": 16384
+        },
+        "math": {
+          "accepted_blocks": 0,
+          "affected_documents": 0,
+          "blocks": 512,
+          "cells": {
+            "always": {
+              "ci95": [
+                6.430965061118191,
+                6.803012017742781
+              ],
+              "estimate": 6.622855141000264
+            },
+            "joint": {
+              "ci95": [
+                6.413084278636961,
+                6.787098191582663
+              ],
+              "estimate": 6.605923456962046
+            },
+            "lexical_neural": {
+              "ci95": [
+                6.413084278636961,
+                6.787098191582663
+              ],
+              "estimate": 6.605923456962046
+            },
+            "lookup": {
+              "ci95": [
+                6.422071374418738,
+                6.792234621910211
+              ],
+              "estimate": 6.6129370178277895
+            }
+          },
+          "contrasts": {
+            "always_minus_lexical_neural": {
+              "ci95": [
+                0.0052833693060646185,
+                0.028668252667795973
+              ],
+              "estimate": 0.016931684038218903
+            },
+            "joint_minus_always": {
+              "ci95": [
+                -0.02866825266779598,
+                -0.005283369306064621
+              ],
+              "estimate": -0.016931684038218903
+            },
+            "joint_minus_lexical_neural": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            },
+            "joint_minus_lookup": {
+              "ci95": [
+                -0.016458602525653985,
+                0.002476661383752796
+              ],
+              "estimate": -0.007013560865743784
+            },
+            "lookup_minus_always": {
+              "ci95": [
+                -0.01676671007884022,
+                -0.0023544779418262925
+              ],
+              "estimate": -0.009918123172475118
+            },
+            "lookup_minus_lexical_neural": {
+              "ci95": [
+                -0.0024766613837527984,
+                0.016458602525653978
+              ],
+              "estimate": 0.007013560865743784
+            }
+          },
+          "copy_slots": 0,
+          "declined_blocks": 512,
+          "documents": 64,
+          "mixed_documents": 0,
+          "protected_positions": 0,
+          "tokens": 16384
+        },
+        "qa": {
+          "accepted_blocks": 0,
+          "affected_documents": 0,
+          "blocks": 512,
+          "cells": {
+            "always": {
+              "ci95": [
+                5.753794242121198,
+                6.535386632781575
+              ],
+              "estimate": 6.1585477767877865
+            },
+            "joint": {
+              "ci95": [
+                5.743303313429533,
+                6.506805348601665
+              ],
+              "estimate": 6.1383203485384
+            },
+            "lexical_neural": {
+              "ci95": [
+                5.743303313429533,
+                6.506805348601665
+              ],
+              "estimate": 6.1383203485384
+            },
+            "lookup": {
+              "ci95": [
+                5.755697576538705,
+                6.522484977352269
+              ],
+              "estimate": 6.152444090263089
+            }
+          },
+          "contrasts": {
+            "always_minus_lexical_neural": {
+              "ci95": [
+                0.0026966164163164507,
+                0.03590265791133354
+              ],
+              "estimate": 0.02022742824938669
+            },
+            "joint_minus_always": {
+              "ci95": [
+                -0.03590265791133354,
+                -0.0026966164163164663
+              ],
+              "estimate": -0.02022742824938669
+            },
+            "joint_minus_lexical_neural": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            },
+            "joint_minus_lookup": {
+              "ci95": [
+                -0.024746850439942136,
+                -0.004621940095057654
+              ],
+              "estimate": -0.014123741724688443
+            },
+            "lookup_minus_always": {
+              "ci95": [
+                -0.018094914144340255,
+                0.008808402735601297
+              ],
+              "estimate": -0.006103686524698247
+            },
+            "lookup_minus_lexical_neural": {
+              "ci95": [
+                0.0046219400950576525,
+                0.024746850439942132
+              ],
+              "estimate": 0.014123741724688443
+            }
+          },
+          "copy_slots": 0,
+          "declined_blocks": 512,
+          "documents": 64,
+          "mixed_documents": 0,
+          "protected_positions": 0,
+          "tokens": 16384
+        }
+      },
+      "full": {
+        "cells": {
+          "always": {
+            "ci95": [
+              6.960844060334766,
+              7.211006449953038
+            ],
+            "estimate": 7.0899872717703945
+          },
+          "joint": {
+            "ci95": [
+              6.945105782414089,
+              7.194965547969014
+            ],
+            "estimate": 7.07434278468736
+          },
+          "lexical_neural": {
+            "ci95": [
+              6.945105782414089,
+              7.194965547969014
+            ],
+            "estimate": 7.07434278468736
+          },
+          "lookup": {
+            "ci95": [
+              6.954664136435804,
+              7.203013031618116
+            ],
+            "estimate": 7.083552944706298
+          }
+        },
+        "contrasts": {
+          "always_minus_lexical_neural": {
+            "ci95": [
+              0.007910484900660805,
+              0.02298392472673335
+            ],
+            "estimate": 0.015644487083039314
+          },
+          "joint_minus_always": {
+            "ci95": [
+              -0.02298392472673335,
+              -0.007910484900660805
+            ],
+            "estimate": -0.015644487083039314
+          },
+          "joint_minus_lexical_neural": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "joint_minus_lookup": {
+            "ci95": [
+              -0.014455445551379852,
+              -0.0037538885624940122
+            ],
+            "estimate": -0.00921016001893804
+          },
+          "lookup_minus_always": {
+            "ci95": [
+              -0.011728022817292709,
+              -0.0003663307963349943
+            ],
+            "estimate": -0.006434327064101271
+          },
+          "lookup_minus_lexical_neural": {
+            "ci95": [
+              0.0037538885624940122,
+              0.014455445551379847
+            ],
+            "estimate": 0.00921016001893804
+          }
+        }
+      },
+      "mixed_documents": 0,
+      "protected_positions": 0,
+      "tokens": 65536
+    },
+    "4096": {
+      "accepted_blocks": 1,
+      "affected_documents": 1,
+      "blocks": 2048,
+      "copy_slots": 4,
+      "declined_blocks": 2047,
+      "documents": 256,
+      "domains": {
+        "chinese": {
+          "accepted_blocks": 0,
+          "affected_documents": 0,
+          "blocks": 512,
+          "cells": {
+            "always": {
+              "ci95": [
+                8.106241651128627,
+                8.465117217727958
+              ],
+              "estimate": 8.296714765050053
+            },
+            "joint": {
+              "ci95": [
+                8.087711993204902,
+                8.4523437677517
+              ],
+              "estimate": 8.28150852388353
+            },
+            "lexical_neural": {
+              "ci95": [
+                8.087711993204902,
+                8.4523437677517
+              ],
+              "estimate": 8.28150852388353
+            },
+            "lookup": {
+              "ci95": [
+                8.098054191945266,
+                8.45782673464837
+              ],
+              "estimate": 8.288595967635047
+            }
+          },
+          "contrasts": {
+            "always_minus_lexical_neural": {
+              "ci95": [
+                0.0005439000827382321,
+                0.028846339939488316
+              ],
+              "estimate": 0.015206241166521237
+            },
+            "joint_minus_always": {
+              "ci95": [
+                -0.02884633993948833,
+                -0.0005439000827382421
+              ],
+              "estimate": -0.015206241166521237
+            },
+            "joint_minus_lexical_neural": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            },
+            "joint_minus_lookup": {
+              "ci95": [
+                -0.021151493259276323,
+                0.008954127050492382
+              ],
+              "estimate": -0.007087443751515821
+            },
+            "lookup_minus_always": {
+              "ci95": [
+                -0.01416259160928715,
+                -0.0013411219658895912
+              ],
+              "estimate": -0.008118797415005416
+            },
+            "lookup_minus_lexical_neural": {
+              "ci95": [
+                -0.008954127050492389,
+                0.02115149325927632
+              ],
+              "estimate": 0.007087443751515821
+            }
+          },
+          "copy_slots": 0,
+          "declined_blocks": 512,
+          "documents": 64,
+          "mixed_documents": 0,
+          "protected_positions": 0,
+          "tokens": 16384
+        },
+        "english": {
+          "accepted_blocks": 1,
+          "affected_documents": 1,
+          "blocks": 512,
+          "cells": {
+            "always": {
+              "ci95": [
+                7.0632192542124255,
+                7.435726028284036
+              ],
+              "estimate": 7.253601991106378
+            },
+            "joint": {
+              "ci95": [
+                7.055280600291275,
+                7.427552662380071
+              ],
+              "estimate": 7.2456140642561735
+            },
+            "lexical_neural": {
+              "ci95": [
+                7.054946398929497,
+                7.427532100581812
+              ],
+              "estimate": 7.245444848376792
+            },
+            "lookup": {
+              "ci95": [
+                7.055589381725904,
+                7.430565450941375
+              ],
+              "estimate": 7.24701037598696
+            }
+          },
+          "contrasts": {
+            "always_minus_lexical_neural": {
+              "ci95": [
+                6.989886388874212e-05,
+                0.016376238772922404
+              ],
+              "estimate": 0.008157142729587424
+            },
+            "joint_minus_always": {
+              "ci95": [
+                -0.016223635200384903,
+                3.979805710782725e-05
+              ],
+              "estimate": -0.007987926850205967
+            },
+            "joint_minus_lexical_neural": {
+              "ci95": [
+                0.0,
+                0.0005076476381443706
+              ],
+              "estimate": 0.00016921587938145688
+            },
+            "joint_minus_lookup": {
+              "ci95": [
+                -0.008323865433339961,
+                0.004648191184060123
+              ],
+              "estimate": -0.0013963117307866924
+            },
+            "lookup_minus_always": {
+              "ci95": [
+                -0.011829658033842184,
+                -0.001100818243815991
+              ],
+              "estimate": -0.006591615119419275
+            },
+            "lookup_minus_lexical_neural": {
+              "ci95": [
+                -0.0044845314341871445,
+                0.00843995508748776
+              ],
+              "estimate": 0.0015655276101681492
+            }
+          },
+          "copy_slots": 4,
+          "declined_blocks": 511,
+          "documents": 64,
+          "mixed_documents": 1,
+          "protected_positions": 32,
+          "tokens": 16384
+        },
+        "math": {
+          "accepted_blocks": 0,
+          "affected_documents": 0,
+          "blocks": 512,
+          "cells": {
+            "always": {
+              "ci95": [
+                6.404032046326944,
+                6.78162401825913
+              ],
+              "estimate": 6.5984739299727035
+            },
+            "joint": {
+              "ci95": [
+                6.390828242802672,
+                6.7684894175910815
+              ],
+              "estimate": 6.585950489752577
+            },
+            "lexical_neural": {
+              "ci95": [
+                6.390828242802672,
+                6.7684894175910815
+              ],
+              "estimate": 6.585950489752577
+            },
+            "lookup": {
+              "ci95": [
+                6.395681746482478,
+                6.7720533398767655
+              ],
+              "estimate": 6.589245742550702
+            }
+          },
+          "contrasts": {
+            "always_minus_lexical_neural": {
+              "ci95": [
+                0.0008198929875782028,
+                0.02427939225479996
+              ],
+              "estimate": 0.012523440220126525
+            },
+            "joint_minus_always": {
+              "ci95": [
+                -0.02427939225479996,
+                -0.0008198929875782038
+              ],
+              "estimate": -0.012523440220126525
+            },
+            "joint_minus_lexical_neural": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            },
+            "joint_minus_lookup": {
+              "ci95": [
+                -0.013678504301060457,
+                0.007479750127822625
+              ],
+              "estimate": -0.003295252798125148
+            },
+            "lookup_minus_always": {
+              "ci95": [
+                -0.0156617758212266,
+                -0.0024887580989823377
+              ],
+              "estimate": -0.009228187422001377
+            },
+            "lookup_minus_lexical_neural": {
+              "ci95": [
+                -0.007479750127822626,
+                0.013678504301060455
+              ],
+              "estimate": 0.003295252798125148
+            }
+          },
+          "copy_slots": 0,
+          "declined_blocks": 512,
+          "documents": 64,
+          "mixed_documents": 0,
+          "protected_positions": 0,
+          "tokens": 16384
+        },
+        "qa": {
+          "accepted_blocks": 0,
+          "affected_documents": 0,
+          "blocks": 512,
+          "cells": {
+            "always": {
+              "ci95": [
+                5.7573661551303585,
+                6.536984077806263
+              ],
+              "estimate": 6.164052504750889
+            },
+            "joint": {
+              "ci95": [
+                5.742591079473459,
+                6.504758560393929
+              ],
+              "estimate": 6.137571259961987
+            },
+            "lexical_neural": {
+              "ci95": [
+                5.742591079473459,
+                6.504758560393929
+              ],
+              "estimate": 6.137571259961987
+            },
+            "lookup": {
+              "ci95": [
+                5.7585168868379695,
+                6.525071753992597
+              ],
+              "estimate": 6.15618890515907
+            }
+          },
+          "contrasts": {
+            "always_minus_lexical_neural": {
+              "ci95": [
+                0.008873128573994154,
+                0.0422011691113462
+              ],
+              "estimate": 0.026481244788899204
+            },
+            "joint_minus_always": {
+              "ci95": [
+                -0.04220116911134621,
+                -0.008873128573994169
+              ],
+              "estimate": -0.026481244788899204
+            },
+            "joint_minus_lexical_neural": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0
+            },
+            "joint_minus_lookup": {
+              "ci95": [
+                -0.028010233096756564,
+                -0.009866793496803439
+              ],
+              "estimate": -0.01861764519708231
+            },
+            "lookup_minus_always": {
+              "ci95": [
+                -0.01996342210406481,
+                0.007257146529534942
+              ],
+              "estimate": -0.007863599591816893
+            },
+            "lookup_minus_lexical_neural": {
+              "ci95": [
+                0.009866793496803439,
+                0.028010233096756564
+              ],
+              "estimate": 0.01861764519708231
+            }
+          },
+          "copy_slots": 0,
+          "declined_blocks": 512,
+          "documents": 64,
+          "mixed_documents": 0,
+          "protected_positions": 0,
+          "tokens": 16384
+        }
+      },
+      "full": {
+        "cells": {
+          "always": {
+            "ci95": [
+              6.947585812934962,
+              7.198875134357613
+            ],
+            "estimate": 7.078210797720002
+          },
+          "joint": {
+            "ci95": [
+              6.932897460761321,
+              7.182130233998364
+            ],
+            "estimate": 7.062661084463567
+          },
+          "lexical_neural": {
+            "ci95": [
+              6.93288189505829,
+              7.182086872429272
+            ],
+            "estimate": 7.062618780493722
+          },
+          "lookup": {
+            "ci95": [
+              6.940671554606706,
+              7.19010993285681
+            ],
+            "estimate": 7.070260247832945
+          }
+        },
+        "contrasts": {
+          "always_minus_lexical_neural": {
+            "ci95": [
+              0.008914277944544616,
+              0.02196663928383326
+            ],
+            "estimate": 0.015592017226283597
+          },
+          "joint_minus_always": {
+            "ci95": [
+              -0.02192450471796788,
+              -0.008868072050421139
+            ],
+            "estimate": -0.015549713256438233
+          },
+          "joint_minus_lexical_neural": {
+            "ci95": [
+              0.0,
+              0.00012691190953609266
+            ],
+            "estimate": 4.230396984536422e-05
+          },
+          "joint_minus_lookup": {
+            "ci95": [
+              -0.012842524386269361,
+              -0.0020437200666492575
+            ],
+            "estimate": -0.007599163369377493
+          },
+          "lookup_minus_always": {
+            "ci95": [
+              -0.012079959860569277,
+              -0.0034104728972688355
+            ],
+            "estimate": -0.00795054988706074
+          },
+          "lookup_minus_lexical_neural": {
+            "ci95": [
+              0.002093141209633042,
+              0.012872248633217225
+            ],
+            "estimate": 0.007641467339222857
+          }
+        }
+      },
+      "mixed_documents": 1,
+      "protected_positions": 32,
+      "tokens": 65536
+    },
+    "short_minus_full": {
+      "cells": {
+        "always": {
+          "ci95": [
+            -0.023623952709152032,
+            0.0009871858003981655
+          ],
+          "estimate": -0.011776474050394108
+        },
+        "joint": {
+          "ci95": [
+            -0.02126278078924096,
+            -0.002012945783354871
+          ],
+          "estimate": -0.011681700223793029
+        },
+        "lexical_neural": {
+          "ci95": [
+            -0.02129968055912741,
+            -0.0020778145130862053
+          ],
+          "estimate": -0.011724004193638393
+        },
+        "lookup": {
+          "ci95": [
+            -0.023430331759766432,
+            -0.0029881576954247082
+          ],
+          "estimate": -0.013292696873353577
+        }
+      },
+      "contrasts": {
+        "always_minus_lexical_neural": {
+          "ci95": [
+            -0.005912066538178584,
+            0.006128890642382605
+          ],
+          "estimate": -5.246985675571442e-05
+        },
+        "joint_minus_always": {
+          "ci95": [
+            -0.006101089585976736,
+            0.005954367784379541
+          ],
+          "estimate": 9.477382660107864e-05
+        },
+        "joint_minus_lexical_neural": {
+          "ci95": [
+            0.0,
+            0.00012691190953609266
+          ],
+          "estimate": 4.230396984536422e-05
+        },
+        "joint_minus_lookup": {
+          "ci95": [
+            -0.002764748422271168,
+            0.0060070348429121624
+          ],
+          "estimate": 0.0016109966495605477
+        },
+        "lookup_minus_always": {
+          "ci95": [
+            -0.0059960173002166954,
+            0.001784977080113042
+          ],
+          "estimate": -0.001516222822959469
+        },
+        "lookup_minus_lexical_neural": {
+          "ci95": [
+            -0.0059581987738921965,
+            0.0028087972354112955
+          ],
+          "estimate": -0.0015686926797151834
+        }
+      }
+    }
+  },
+  "source": {
+    "checkpoint": "769601fffb49208a3fa4a42daceaa5499c9aa0ab5702a7f804d745e5827f8572",
+    "design": {
+      "DESIGN.md": "545902b6d281dfe8b1141d97bf90783472464ac4ac4db1ca411432a2c024c82b",
+      "EXECUTION.md": "04513c9713e9b01ee29c4ec93185ef9aeca63ebfd45d7aab01eaf3d0dbc7873b"
+    },
+    "device": "cpu",
+    "draws": 10000,
+    "eligible_for_nomination": false,
+    "exploratory": true,
+    "gate": "ce5626712e5b95b8c7bb80e7477670773b291acf5100cfd63727fb6272ef32bf",
+    "implementation": "1e81806fb7cde85dd55ab2199c2e57867be59fa11a9906084c0a1daccdebb6fc",
+    "kind": "text",
+    "lookup_sha256": "63e1ea9dd9edd7d869d58c792439a2e400cbb1eea16cb98bb8381b55f4f66abe",
+    "paired_sha256": "d9b07037862e7c6b33dcd5b1bb736e517ecfde2d0a2459623318645ad26cd8f0",
+    "precision": "bf16",
+    "previous": "8b6ce658396fa2cc32b74f8709cb7a1b306d058e18f6ec51fdf8b8e841ce6212",
+    "scheduled_training": false,
+    "seed": 20261229,
+    "selector": "be74079759d4e17ccda08e6b5d0e5a400008e422d5b2e5af77db06faf1120a70",
+    "split": "development",
+    "version": "s17-joint-development-v1"
+  }
+}

@@ -487,3 +487,9 @@ The independent frequency-weighting comparison stopped in its first batch before
 ## 2026-12-30 00:56 UTC
 
 [The joint page and ID switch](../../experiments/icml2027/route_switch/README.md) passed 49 CPU tests including one-row execution, a generated mixed document, causal isolation, rejection of reordered scores and independent resampling. Two retrospective replays reconstructed 301/512 linked recoveries versus 235 for original lexical neural, an increase of 12.89 percentage points [10.55, 15.43]. They found 66 improvements and no regressions. Sixty-four improvements were on indirect questions. Original single-key recovery stayed unchanged. Always using the protected ID reader recovered 363/512 linked answers, at a larger ordinary-language cost than lexical neural. The mixed-document comparison and full direct execution still require verification. These exploratory comparisons do not alter any training release.
+
+## 2026-12-30 01:01 UTC
+
+[Joint S17 decision](screens/JOINT.md) met the registered development criteria in two byte-identical analyses. Added ordinary-text NLL versus lexical neural was 0.00004230 [0, 0.00012691] at 4K and zero at 16K. All 12 parent sums matched for the mixed document and the direct one-row replay reproduced all eight block sums. The generation comparison is retrospective. Direct generation is still running. Of 66 extra linked recoveries, 64 were indirect. Net original keys stayed at 4/40. No generalization or scaling decision follows.
+
+Three concurrent CPU workers received SIGTERM without a reported Python error. We verified their progress digests at 31/72 S21 generation, 27/128 S21 long text and 13/128 frequency batches. The first and third workers resumed. The two S21 text arms have valid partial digests and are staggered to reduce host pressure. The launcher for the old standalone long-context test stays held.
