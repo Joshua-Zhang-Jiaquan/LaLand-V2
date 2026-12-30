@@ -23,7 +23,7 @@ Confirm eight main pages or fewer, all body floats before the references, a legi
 
 ## Results interface
 
-Run `python lookup_records.py --render` for the separate development replay with the training-fitted rules. Run `python frequency_records.py --render` to compare the original, adjusted and guarded probabilities on training packets. Both inserts keep the standalone proposal and generated answer results separate.
+Run `python language_records.py --render` for the ordinary-text comparison and its rare-activation sensitivity calculation. Run `python lookup_records.py --render` for the separate development replay with the training-fitted rules. Run `python frequency_records.py --render` to compare the original, adjusted and guarded probabilities on training packets. Both inserts keep the standalone proposal and generated answer results separate.
 
 Run `python placement_records.py --render` for the placement appendix. It reconciles the original acceptance counts, paired displacement results and information limits for readers equivariant to ID relabeling at fixed auxiliary input. These are constructed edits on training questions.
 
@@ -72,7 +72,7 @@ Run this check from this directory after integration with the published aggregat
 
     python verify.py --phase-a ../../results/icml2027/phase-a
 
-The checker reads 11 pilot aggregates, one synthetic order probe and 80 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 19 tables and 84 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
+The checker reads 11 pilot aggregates, one synthetic order probe and 84 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 20 tables and 89 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
 
 | Evidence | Aggregate files | Scope |
 |---|---|---|

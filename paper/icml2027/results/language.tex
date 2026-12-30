@@ -1,0 +1,53 @@
+\paragraph{The cost of changing pages.}
+The additional ID reader can mix probabilities only in four slots of each
+32-token block. Its page selection also changes the neural predictions.
+We tested the two interventions on the same suffixes used in the earlier
+two-search experiment (Table~\ref{tab:ordinary-share}).
+At 16K, switching the neural pages increased NLL by 0.00921 [0.00375, 0.01446]
+nats per token. Adding the ID mixture on those pages cost a further
+0.00643 [0.00037, 0.01173]. Intervals are marginal paired document intervals at one seed.
+Even in the other 28 slots the neural route change increased mean loss
+by 0.00672. A policy that disables only the mixture leaves this effect intact.
+
+\begin{table}[!ht]
+\centering
+\caption{Ordinary causal NLL and change from lexical neural. Both contexts
+score the same final 256 tokens on each of 256 development documents
+in four equally weighted domains. Earlier blocks use clean history.}
+\label{tab:ordinary-share}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Neural route and intervention & 4K & 16K & $\Delta$ at 4K & $\Delta$ at 16K\\
+\midrule
+Lexical & 7.062619 & 7.074343 & +0.000000 & +0.000000 \\
+Lexical + IDs & 7.067958 & 7.078472 & +0.005339 & +0.004129 \\
+Protected & 7.070218 & 7.083553 & +0.007599 & +0.009210 \\
+Protected + IDs & 7.078211 & 7.089987 & +0.015592 & +0.015644 \\
+Protected + lookup & 7.070260 & 7.083553 & +0.007641 & +0.009210 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{How much does rare activation tell us?}
+Both affine rules declined all 2,048 blocks per length. The lookup
+activated once at 4K and never at 16K. The four activated positions
+lacked target support. The reader can abstain partially. The measured increase
+of 0.0000423 nats per token at 4K relative to the protected neural
+reader was just below the $4\log(2)/65{,}536$ ceiling. This passes the development threshold of
+0.001 nats per token for adding the mixture.
+
+For a sensitivity analysis, count a document if either context triggers
+the rule. Suppose these indicators are independent with a common average
+event probability $q$ across the balanced sample. Invert the Bernoulli
+lower-tail Chernoff bound at $p=1/256$ by solving
+$256\,D_{\mathrm{KL}}(p\Vert q)=\log(20m)$ for $q>p$.
+Even when an entire suffix triggers, the cost of adding the mixture
+is at most $\log(2)/8$ per token, since it retains at least half
+the neural probability in the affected slots. Multiplying by the upper
+event probability yields a conservative one-sided 95\% upper bound
+of 0.001926 for the fixed lookup ($m=1$), or 0.002357 with a union bound
+over all three rules ($m=3$). The panel therefore cannot rule out
+larger costs on new documents under this model. These limits exclude
+the effect of changing pages and can fail under dependent sampling or
+distribution shift.
