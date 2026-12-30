@@ -533,3 +533,7 @@ The benchmark suites passed 201 CPU checks. On invented prompts, the original an
 Two independent read-only passes over all 17 published architecture checkpoints produced the same [startup rehearsal](qualification/restart-17.json). The checks include the two original worker releases, 112 release receipts and two teacher-dependent arms. They stop before nomination and activation. The [replay procedure](../../experiments/icml2027/retention_review/README.md#worker-startup-rehearsal) explains which checks still depend on a reviewed attempt.
 
 All three CPU diagnostic processes were paused after verified records when shared memory pressure rose. The host recorded one additional out-of-memory kill while the workers were stopped. They resumed from their recorded digests. The [S30 design with a matched S29 text comparison](../../experiments/icml2027/ar_effect/DESIGN.md) is registered before measurement. Scheduler reconciliation remains pending.
+
+## 2026-12-30 02:23 UTC
+
+[The flat causal replay](../../experiments/icml2027/ar_effect/README.md) is implemented. All 45 CPU tests passed on generated inputs. The two trained configurations and sidecars matched the recorded step-512 S29 and S30 identities. Two code paths produced the same five source digests. The ordinary analysis will require four complete packets with matching documents and suffixes. The answer analysis is independent. There are no trained-model findings from this intervention yet.
