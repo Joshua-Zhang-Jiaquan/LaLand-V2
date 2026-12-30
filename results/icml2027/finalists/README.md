@@ -16,3 +16,7 @@
 4. The local S37 preview first encountered a PyTorch import cycle while reconstructing the optimizer layout on the meta device. Preloading the existing controls module at process start fixed the preview. The reviewed operation, dry run and launch used the same code as the other arms. The failed preview issued no training request.
 
 The first checkpoint published at or above 4.83780277559881 cumulative trainer H100-hours must stay at or below 4.934558831110786. Use the [clock policy](../../../experiments/icml2027/crossing_review/README.md) even when validation falls near the boundary. Compare the resulting checkpoint and step 2,048 on development cases only. Await [measurement and reconciliation](../../../experiments/icml2027/phase_c_handoff/README.md) before selecting a pair. The confirmation and test panels remain sealed.
+
+## Cost risk before confirmation
+
+All four possible combinations have been [priced separately](../../../experiments/icml2027/finalist_budget/README.md) under common rate assumptions. The final stage covers only 1,073,741,824 of 10B positions. Different processing rates or a long evaluation during the first cost crossing can prevent a common target even when total cost fits. Before registration, replay the winner's measured clocks and identify assumptions about the later widths. Keep the originally selected pair and tolerance fixed. A timing forecast alone cannot authorize a run.

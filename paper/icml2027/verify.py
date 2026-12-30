@@ -242,14 +242,18 @@ def verify(source):
     check(appendix.count(r"\input{results/loop_effect}") == 1, "Missing fixed state intervention")
     from gate_records import verify as verify_gates, NEW as GATE_INPUTS
     from window_records import verify as verify_window, SOURCES as WINDOW_INPUTS
+    from correction_records import verify as verify_correction, NEW as CORRECTION_INPUTS
+    from coverage_records import verify as verify_coverage, SOURCES as COVERAGE_INPUTS
+    verify_coverage()
+    verify_correction()
     verify_gates()
     verify_window()
-    for artifact in ("gates", "window"):
+    for artifact in ("gates", "window", "correction", "coverage"):
         check(appendix.count(r"\input{results/" + artifact + "}") == 1, "Missing control evidence")
     manuscript = expand(main)
     table_count, data_rows = inventory(manuscript)
-    check(table_count == len(tables)+21 and
-          data_rows == n+72+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES),
+    check(table_count == len(tables)+23 and
+          data_rows == n+81+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES),
           "Table inventory differs from verified row counts")
     bib = (ROOT / "references.bib").read_text()
     entries = re.findall(r"@\w+\{([\w-]+),", bib)
@@ -262,7 +266,7 @@ def verify(source):
     check(r"\usepackage{icml2027}" in main and r"\icmlauthor{Anonymous Authors}" in main,
           "Review style")
     check("github.com/" not in manuscript + bib, "Repository link in paper")
-    total_inputs = 1 + len(GATE_INPUTS) + len(WINDOW_INPUTS) + len(READ_INPUTS) + len(LOOP_INPUTS) + len(JOINT_INPUTS) + len(LANGUAGE_INPUTS) + len(PRECISION_INPUTS) + len(CPU_INPUTS) + len(VALUE_INPUTS) + len(PLACEMENT_INPUTS) + len(FREQUENCY_INPUTS) + len(LOOKUP_INPUTS) + len(PINNED | STACK_INPUTS | set(COPY_INPUTS) | set(SHARED_INPUTS) | {"screens/" + k for k in SOURCES | EXTRA if k != INITIAL})
+    total_inputs = 1 + len(COVERAGE_INPUTS) + len(CORRECTION_INPUTS) + len(GATE_INPUTS) + len(WINDOW_INPUTS) + len(READ_INPUTS) + len(LOOP_INPUTS) + len(JOINT_INPUTS) + len(LANGUAGE_INPUTS) + len(PRECISION_INPUTS) + len(CPU_INPUTS) + len(VALUE_INPUTS) + len(PLACEMENT_INPUTS) + len(FREQUENCY_INPUTS) + len(LOOKUP_INPUTS) + len(PINNED | STACK_INPUTS | set(COPY_INPUTS) | set(SHARED_INPUTS) | {"screens/" + k for k in SOURCES | EXTRA if k != INITIAL})
     check("initial fully masked slot-zero argmax" in " ".join(results.split())
           and "Initial counts correct" in routing,
           "Incorrect initial top-1 description")

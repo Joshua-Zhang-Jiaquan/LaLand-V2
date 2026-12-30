@@ -1,0 +1,44 @@
+\paragraph{Correcting duplicate reads.}
+Among the three additive models with the same historical search,
+the model that kept exact pages in the background sum and token
+count had the highest loss at both lengths (Table~\ref{tab:correction}).
+The reference omits the latest page before subtracting the selected
+older writes. Subtracting all exact pages together gives the same
+background in exact arithmetic.
+The difference between the trained models cannot establish a
+floating-point cause. At update two, each subtraction audit sampled
+4,177,920 background mass coordinates. All were finite and positive,
+and none triggered a flag. These audits cannot establish stability
+later in training or at longer spans.
+
+\begin{table}[!ht]
+\caption{Mean causal loss in nats per token on the same final 256
+positions across four development domains. Changes compare each row
+with the first. Brackets give pointwise 95\% intervals from 10,000
+paired document bootstrap draws within domain. The four models
+trained for 512 updates on 268,435,456 positions at seed 42.}
+\label{tab:correction}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Background rule & 16K & Change at 16K & 4K & Change at 4K \\
+\midrule
+Omit latest first & 7.4289 & --- & 7.3526 & --- \\
+Subtract all & 7.4553 & \(+0.0264\;[+0.0053,+0.0479]\) & 7.3560 & \(+0.0034\;[-0.0291,+0.0315]\) \\
+Keep duplicates & 7.5089 & \(+0.0799\;[+0.0523,+0.1108]\) & 7.4316 & \(+0.0789\;[+0.0479,+0.1075]\) \\
+Resident queue & 7.1924 & \(-0.2366\;[-0.2834,-0.1932]\) & 7.1907 & \(-0.1619\;[-0.2098,-0.1196]\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The resident queue accumulates evictions and adds unselected resident
+writes. It had the lowest loss at both lengths. Every model had higher
+loss at 16K than at 4K. The queue also limits historical search to 15
+pages, so this comparison cannot isolate the effect of eviction.
+On the 16K single-key probes these pages span regions
+125--127, beyond the latest target region (118). This limits routing
+credit even if the accumulated state retains the answer. Each model
+had zero net exact recoveries on 20 probes per language and solved
+none of 512 linked queries.

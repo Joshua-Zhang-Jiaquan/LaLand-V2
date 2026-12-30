@@ -757,3 +757,11 @@ The [four development jobs](finalists/README.md) entered the queue with 32 H100s
 ## December 30 at 08:23 UTC
 
 Two [independent runs per model](../../experiments/icml2027/query_coverage/README.md#what-the-trained-lookups-missed) reproduced the previous development replays and decomposed failures by retrieval stage. On the next query, exhaustive scoring selected the evidence in 27/40 S37 and 28/40 S38 prompts, compared with 4/40 and 6/40 under the trained readers' original index. The high-ranking pages missed by the index were usually absent from all four matching buckets. The [prospective comparison](../../experiments/icml2027/query_multiprobe/DESIGN.md) holds the posting budget at 64. The continuation recipes and selection rules are unchanged.
+
+## December 30 at 08:27 UTC
+
+The four priority-4 continuations remained queued with zero running. They have not consumed any additional training positions. The [working draft](../../paper/icml2027/main.pdf) now reports duplicate-page correction, all five autoregressive attention controls and the two trained retrieval replays. Two independent builds produced identical 25-page PDFs with SHA-256 `0a57ebabec00cb0b82c5cfb85cac86449399938bbb4cb95097997342fa6606b1`. The 184 standard-library tests passed. The checker verified 29 tables, 130 data rows, 16 citations and the source commitments. The template produced its existing empty-anchor warning on the affiliation notice. No overfull boxes were reported. The manuscript remains a development draft.
+
+The [budget sensitivity calculation](../../experiments/icml2027/finalist_budget/README.md) reproduced all four possible pairings. At unchanged 16K profile rates, six 10B runs project to 305–346 trainer H100-hours before added costs. Amortizing the 2,048 forecasts gives 382–451. Assuming final evaluation overhead grows linearly with length and ordinary training prices stay fixed, no pair has a shared 524K cost window in that scenario. The data do not yet establish long-width training or evaluation prices. Retain the 2% tolerance. Check feasibility before any confirmation registration.
+
+One local text replay process exited by signal 15 after unit 78 of 128. Its progress digest was verified before resuming. This CPU calculation is outside the finalist decision.

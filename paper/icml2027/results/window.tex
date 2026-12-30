@@ -1,5 +1,5 @@
 \subsection{Autoregressive attention controls}
-We compared four approximately 200M-parameter models after
+Each model has about 200M parameters. We compared them after
 512 updates on 268,435,456 positions at seed 42.
 The lexical models use a flat stack, with either no state updates
 or two tied updates. This exploratory comparison was specified
@@ -24,15 +24,28 @@ Lexical & 6.6824 & 3.1033 & 221 & 361,071 \\
 Lexical + cell & 6.6271 & 3.0921 & 219 & 357,389 \\
 Dense & 6.6297 & 6.6934 & 0 & 424,391 \\
 Window & 6.0480 & 6.5347 & 0 & 129,725 \\
+Linear & 6.7754 & 6.8481 & 0 & 404,951 \\
+Sparse & 6.0106 & 6.4109 & 0 & 469,385 \\
+Hybrid & 6.0271 & 6.4351 & 0 & 310,590 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The window model had the lowest text loss in Table~\ref{tab:window}.
+In Table~\ref{tab:window}, the window model had lower text loss
+than the dense, linear and two lexical models.
 Its difference from dense was \(-0.5817\) nats per token
 (95\% interval \([-0.6250, -0.5422]\), 10,000 paired document
-resamples within domain). Both controls missed every linked answer.
+resamples within domain). Dense, window and linear attention each
+missed every linked answer.
 The interval excludes variation across training seeds.
+
+Relative to linear attention, the lexical reader with a state cell
+changed 16K loss by \(-0.1483\;[-0.2398,-0.0629]\) nats per token
+and processed 11.75\% fewer positions per second.
+Its change in 4K minus 16K loss was
+\(-0.0043\;[-0.0186,0.0105]\). The interval leaves open which
+model benefited more from extra context. The models differ in both
+retrieval and architecture.
 
 At update two, the window model issued 39,936 fused cuDNN attention
 calls across the eight devices and dense issued 576, including
@@ -53,3 +66,14 @@ first logits and hence identical greedy continuations. Intact
 minus removed exact recovery must be zero even if both answers
 are correct. This bound follows from the architecture and probe
 placement. It leaves actual use of reachable tokens unresolved.
+
+\paragraph{When the selector sees the key.}
+In the sparse and hybrid controls, the first answer token at a block
+boundary \(z\) uses the state at \(z-1\). Its selector queries the
+page \([z-48,z-32)\). The final eight key IDs enter the next
+selection through \([z-16,z)\). In a generated CPU example with
+constructed weights (\texttt{query-timing.json}), changing the
+key left the first page choices fixed and changed the first logits
+in both controls. The next selection followed the edited key.
+This example illustrates selection timing. It provides no estimate
+of retrieval accuracy with trained weights.

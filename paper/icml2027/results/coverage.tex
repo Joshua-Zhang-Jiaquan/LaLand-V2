@@ -1,0 +1,38 @@
+\paragraph{Timing and index coverage with trained weights.}
+We replayed both trained embedding tables from Table~\ref{tab:window}
+on 20 English and 20 Chinese single-key development prompts.
+For the first answer position, even ranking all 1,019 legal pages
+by the same cosine similarity placed the evidence in the top two
+on zero prompts for either model. Repeating the search with the next
+query sharply increased coverage (Table~\ref{tab:coverage}).
+Restricting this later search to the original pool preserved
+every exhaustive top-two hit and miss. Substituting an unrelated
+key left one such hit in each model. The edit changed the ordered
+indexed pair in 36 of 40 later lookups and in none of the first lookups.
+
+\begin{table}[!ht]
+\caption{Evidence page counts on the later lookup, with 1,021 legal
+pages. Indexed and Full count top-two hits under the bounded and
+exhaustive rankings. Shared counts hits common to both. Missed
+bucket and Cap partition full-only hits according to whether any
+projection table matched and whether its posting list retained the page.
+Extra counts indexed-only hits.}
+\label{tab:coverage}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Control & Indexed & Full & Shared & Missed bucket & Cap & Extra \\
+\midrule
+Sparse & 4 & 27 & 4 & 22 & 1 & 0 \\
+Hybrid & 6 & 28 & 5 & 21 & 2 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each index missed 23 pages that exhaustive scoring ranked in the
+top two. Most missed all four angular buckets. Reranking a fixed
+candidate list cannot restore an absent page. These FP32 CPU replays
+matched the original GPU first-read counts by language. They measure
+page coverage on the same exploratory probes. They neither recompute
+answers nor establish performance at other lengths.

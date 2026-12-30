@@ -2,7 +2,7 @@
 
 [Compiled working draft](main.pdf) · [Prior work and claim limits](PRIOR_WORK.md) · [Figure generator](figure.py)
 
-The draft has not been submitted. The review footer comes from the official template. The manuscript reports development and synthetic measurements, plus a separate training-only comparison of two rules for accepting copies. The paired development results cover routing, the frozen reader, a protected-search H100 replay, tied and untied state updates, an eight-cell architecture comparison, prefix interventions, fallback after declined lookups and the separate effects of recent state and recent page search. The screens use one training seed. Synthetic H100 operator checks cover lengths up to 65,536 positions, without training a long-context model. Confirmation remains outside this draft. Human verification and a final anonymity review are pending. No submission or release is authorized by this directory.
+The draft has not been submitted. The review footer comes from the official template. The manuscript reports development and synthetic measurements, plus a separate training-only comparison of two rules for accepting copies. The paired development results cover routing, the frozen reader, a protected-search H100 replay, tied and untied state updates, an eight-cell architecture comparison, prefix interventions, fallback after declined lookups and the separate effects of recent state and recent page search. The screens use one training seed. The appendix covers all five autoregressive attention controls, four ways to handle overlap and the timing and coverage of sparse reads with trained embeddings. Synthetic H100 operator checks cover lengths up to 65,536 positions, without training a long-context model. Confirmation remains outside this draft. Human verification and a final anonymity review are pending. No submission or release is authorized by this directory.
 
 ## Build and review
 
@@ -58,8 +58,10 @@ Run the standard-library checks from this directory.
     python read_records.py --render
     python loop_records.py --render
     python gate_records.py --render
+    python coverage_records.py --render
+    python correction_records.py --render
     python window_records.py --render
-    python -m unittest -q test_decoder_records test_stack_records test_copy_records test_operator_records test_shared_records test_value_records test_placement_records test_lookup_records test_frequency_records test_precision_records test_language_records test_joint_records test_loop_records test_read_records test_gate_records test_window_records test_inventory
+    python -m unittest -q test_decoder_records test_stack_records test_copy_records test_operator_records test_shared_records test_value_records test_placement_records test_lookup_records test_frequency_records test_precision_records test_language_records test_joint_records test_loop_records test_read_records test_gate_records test_window_records test_correction_records test_coverage_records test_inventory
     python verify.py
 
 The independent graph checks require NumPy. The [operator verifier](../../experiments/icml2027/long_probe/README.md) checks the registered source identity, full safety schema, thresholds and timing arithmetic. Run these commands from this directory.
@@ -78,7 +80,7 @@ Run this check from this directory after integration with the published aggregat
 
     python verify.py --phase-a ../../results/icml2027/phase-a
 
-The checker reads 11 pilot aggregates, one synthetic order probe and 109 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 27 tables and 121 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
+The checker reads 11 pilot aggregates, one synthetic order probe and 123 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 29 tables and 130 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
 
 | Evidence | Aggregate files | Scope |
 |---|---|---|
@@ -104,7 +106,9 @@ The checker reads 11 pilot aggregates, one synthetic order probe and 109 additio
 | Read interventions | read-horizon.json and direct-match-generation.json | Verify routing changes, document gains, answer counts and fallbacks on development cases. |
 | Local loop at inference | s21-loop-generation.json, s21-loop-transitions.json and s21-loop-text.json | Compare projection and tied updates on text and generated answers. |
 | Gates and retrieval | memory-gates.json, six gating endpoints, S15, S17 and paired.json | Rebuild the count interaction and the change from recent to lexical access. |
-| Ordinary text and local reach | ar-control-34.json, ar-control-35.json, attention-34-35.json, window-reach.json, S34 and S35 | Contrast dense, windowed and lexical readers. Verify call counts and the reach bound. |
+| Query timing and index coverage | route-control-37.json, route-control-38.json, coverage-37.json and coverage-38.json | Reconcile indexed and exhaustive rankings, common-pool and key controls, and the first-read counts against GPU aggregates. |
+| Corrected memory | S08, S18, S19, S20 and paired.json | Check the two subtraction orders, duplication, eviction, mass audit and region bound. |
+| Ordinary text and local reach | ar-control-34.json through ar-control-38.json, attention-34-35.json, window-reach.json, S34 through S38 and query-timing.json | Contrast autoregressive readers. Verify call counts, the window reach bound and the synthetic first-route timing test. |
 | Selective copying | signature_dev/generation.json and shared generation records | Count generated answers and proposal accuracy separately. |
 | Prefix frequency | prefix_counts/evidence.json and guarded_counts/evidence.json | Distinguish the fitted shuffle from the fixed inverse exponent. Keep the majority of higher-loss rows visible. |
 | Placement | position_control/evidence.json, placement_bound/evidence.json and original signature counts | Keep the acceptance losses separate from symmetry ceilings. |
