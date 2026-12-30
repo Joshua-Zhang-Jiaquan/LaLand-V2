@@ -41,9 +41,9 @@ Each entry is a median of 24 ratios, calculated within the same page count, cut,
 | Method | CPU time vs original A / B | CPU time vs positive tiles A / B | Faster than positive tiles A / B | Saved bytes vs original |
 |---|---:|---:|---:|---:|
 | Original subtraction | 1.00 / 1.00 | 0.480 / 0.484 | 24 / 24 | 1.00× |
-| Positive tiles | 2.08 / 2.06 | 1.00 / 1.00 | 0 / 0 | 0.021× |
-| Wide state | 1.64 / 1.63 | 0.728 / 0.738 | 20 / 20 | 1.39× |
-| Wide state and pages | 1.86 / 1.82 | 0.815 / 0.812 | 19 / 18 | 1.99× |
+| Positive tiles | 2.083 / 2.065 | 1.00 / 1.00 | 0 / 0 | 0.021× |
+| Wide state | 1.640 / 1.633 | 0.728 / 0.738 | 20 / 20 | 1.39× |
+| Wide state and pages | 1.859 / 1.815 | 0.815 / 0.812 | 19 / 18 | 1.99× |
 
 The **pages** variant reduced median CPU time by about 19% versus positive tiles, at roughly 101 times their retained storage. All 24 conditions in both processes were slower than original subtraction. Neither wider option is an obvious replacement for the training path. The positive implementation saves little extra storage because it reconstructs its contractions in backward. These counts cannot estimate peak allocation, available GPU memory or end-to-end throughput. The CPU was shared, and the second sweep waited for host memory before starting. No failed measurement was dropped from a completed set.
 

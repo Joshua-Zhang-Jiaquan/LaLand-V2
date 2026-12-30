@@ -450,10 +450,16 @@ Rechecked all 14 pending training specifications, the separate seed evaluation r
 
 [Precision and storage experiment](../../experiments/icml2027/wide_scan/README.md) · [Registered assumptions for rare text costs](../../experiments/icml2027/activation_risk/README.md)
 
-Both wider scans passed the four registered checks on 47 generated CPU inputs with two cut patterns. Widening the page contractions also reduced a random key-gradient discrepancy. It took 1.82–1.86 times the original median CPU time and held 1.99 times as much extra saved storage. The positive reader still has the lower saved storage cost. Keep all three as diagnostics. The prior 65K H100 failures remain open.
+Both wider scans passed the four registered checks on 47 generated CPU inputs with two cut patterns. Widening the page contractions also reduced a random key-gradient discrepancy. It took 1.815–1.859 times the original median CPU time and held 1.99 times as much extra saved storage. The positive reader still has the lower saved storage cost. Keep all three as diagnostics. The prior 65K H100 failures remain open.
 
 The scalar and stress repetitions were byte identical, and the two timing passes agreed on all numerical and saved-storage observations. All 56 tests for the wide reader and its evidence passed. The separate nine sensitivity checks passed. The S17 text and S21 inference replays have resumed from verified checkpoints after shared host pressure. No new H100 request, held-out access or model advancement occurred. The shared inventory still requires a renewed scheduler session.
 
 ## 2026-12-30 00:16 UTC
 
 [Reference first-ID timing](../../experiments/icml2027/reference_latency/README.md) now has a separate, two-pass diagnostic with a blind generation interface and no grading. The observer, its ordinary comparison and the direct local decoder agreed in all eight CPU comparisons, covering 36 synthetic requests at batch sizes one and eight. The network was randomly initialized with 38,672 parameters. The 82 tests across reference latency, metadata verification and the benchmark adapters passed. The reference weights remain unverified locally. There is no 35B latency, accuracy, serving-gate or benchmark result.
+
+## 2026-12-30 00:20 UTC
+
+[Rebuilt draft](../../paper/icml2027/main.pdf) · [Precision reconstruction](../../paper/icml2027/precision_records.py)
+
+The precision appendix now derives its values from four pinned CPU records. The two timing ratios use three decimal places directly from the unrounded medians. Pass B was 1.8149991357, giving 1.815. A previous summary rounded the four-decimal display a second time. There was no change to the raw measurements or decision. The 111 paper checks passed. Two isolated builds produced the same 20-page PDF with 19 tables, 84 data rows and 16 cited works. The official style still emitted an empty-anchor warning and some underfull boxes. There were no overfull boxes or unresolved references. The S17 lexical text replay is complete at 128/128 batches. Its protected counterpart and both S21 studies remain in progress.

@@ -1,0 +1,19 @@
+\paragraph{Sensitivity to precision.}
+We repeated @N@ synthetic inputs with a single cut and with cuts every
+two pages. Widening the recurrence, surviving coefficients and
+subtraction to FP64 kept relative query mass error below
+\(5\times 10^{-6}\). A random linear probe exposed a larger
+key-gradient error than the mean-state probe suggested. Its maximum
+relative \(\ell_2\) error was @KEY@. Widening the page contractions as
+well reduced this to @WIDE@. In two runs across 24 schedules this
+second method took @SLOW@ times the original CPU time and retained
+@STORAGE@ times the additional storage for backward (medians of
+paired ratios). This method also widened the internal archive. We
+did not measure peak workspace.
+
+In a scalar recurrence with constant forget factors, the two selected
+writes stayed one and two pages old. After 32,768 pages, differencing
+accumulated log weights in FP64 gave relative error @FEATURE@ in a
+single mass coordinate but only @QUERY@ over the query. This
+calculation uses a geometric reference and provides no evidence of
+trained-model recall.

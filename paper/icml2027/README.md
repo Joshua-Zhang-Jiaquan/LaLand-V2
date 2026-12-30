@@ -29,7 +29,7 @@ Run `python placement_records.py --render` for the placement appendix. It reconc
 
 Run `python value_records.py --render` to rebuild the retained-value subsection. Its four sources cover the generated failure cases, two CPU timing repetitions and an eight-document check with trained S17 weights. The 4K and 16K measurements repeat the same documents.
 
-Run `python operator_records.py --render` to rebuild the CPU appendix from seven pinned receipts. It reconstructs stress errors, process-time ratios, snapshot sizes, selected-page reads and prompt writes. The hardware comparison is separate. The [CPU accounting](../../experiments/icml2027/packed_prefill/README.md) includes the negative short-prefix result.
+Run `python operator_records.py --render` to rebuild the CPU appendix from seven pinned receipts. It reconstructs stress errors, process-time ratios, snapshot sizes, selected-page reads and prompt writes. The hardware comparison is separate. The [precision study](../../experiments/icml2027/wide_scan/README.md) uses four additional records to compare the gradient probes, arithmetic at longer prefixes and the CPU cost of widening two parts of the computation. The [CPU accounting](../../experiments/icml2027/packed_prefill/README.md) includes the negative short-prefix result.
 
 Run `python shared_records.py --render` to rebuild the single-search comparison. It reconstructs the four linked counts, checks the binary transitions against separate retrieval, and verifies the paired interaction, abstention and posting counts.
 
@@ -48,11 +48,12 @@ Run the standard-library checks from this directory.
     python copy_records.py --render
     python shared_records.py --render
     python operator_records.py --render
+    python precision_records.py --render
     python value_records.py --render
     python placement_records.py --render
     python lookup_records.py --render
     python frequency_records.py --render
-    python -m unittest -q test_decoder_records test_stack_records test_copy_records test_operator_records test_shared_records test_value_records test_placement_records test_lookup_records test_frequency_records test_inventory
+    python -m unittest -q test_decoder_records test_stack_records test_copy_records test_operator_records test_shared_records test_value_records test_placement_records test_lookup_records test_frequency_records test_precision_records test_inventory
     python verify.py
 
 The independent graph checks require NumPy. The [operator verifier](../../experiments/icml2027/long_probe/README.md) checks the registered source identity, full safety schema, thresholds and timing arithmetic. Run these commands from this directory.
@@ -71,7 +72,7 @@ Run this check from this directory after integration with the published aggregat
 
     python verify.py --phase-a ../../results/icml2027/phase-a
 
-The checker reads 11 pilot aggregates, one synthetic order probe and 76 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 19 tables and 84 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
+The checker reads 11 pilot aggregates, one synthetic order probe and 80 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 19 tables and 84 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
 
 | Evidence | Aggregate files | Scope |
 |---|---|---|

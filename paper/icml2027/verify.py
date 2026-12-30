@@ -221,6 +221,9 @@ def verify(source):
     verify_lookup()
     check(appendix.count(r"\input{results/frequency}") == 1, "Missing frequency comparison")
     check(appendix.count(r"\input{results/lookup}") == 1, "Missing lookup replay")
+    from precision_records import verify as verify_precision, SOURCES as PRECISION_INPUTS
+    verify_precision()
+    check(appendix.count(r"\input{results/precision}") == 1, "Missing precision comparison")
     manuscript = expand(main)
     table_count, data_rows = inventory(manuscript)
     check(table_count == len(tables)+13 and
@@ -237,7 +240,7 @@ def verify(source):
     check(r"\usepackage{icml2027}" in main and r"\icmlauthor{Anonymous Authors}" in main,
           "Review style")
     check("github.com/" not in manuscript + bib, "Repository link in paper")
-    total_inputs = 1 + len(CPU_INPUTS) + len(VALUE_INPUTS) + len(PLACEMENT_INPUTS) + len(FREQUENCY_INPUTS) + len(LOOKUP_INPUTS) + len(PINNED | STACK_INPUTS | set(COPY_INPUTS) | set(SHARED_INPUTS) | {"screens/" + k for k in SOURCES | EXTRA if k != INITIAL})
+    total_inputs = 1 + len(PRECISION_INPUTS) + len(CPU_INPUTS) + len(VALUE_INPUTS) + len(PLACEMENT_INPUTS) + len(FREQUENCY_INPUTS) + len(LOOKUP_INPUTS) + len(PINNED | STACK_INPUTS | set(COPY_INPUTS) | set(SHARED_INPUTS) | {"screens/" + k for k in SOURCES | EXTRA if k != INITIAL})
     check("initial fully masked slot-zero argmax" in " ".join(results.split())
           and "Initial counts correct" in routing,
           "Incorrect initial top-1 description")
