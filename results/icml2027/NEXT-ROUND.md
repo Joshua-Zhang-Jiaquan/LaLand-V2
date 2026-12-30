@@ -33,6 +33,10 @@ Use priority 4 and one eight-H100 node per admitted job. Count existing reservat
 
 The [allocation calculation](../../experiments/icml2027/calendar_review/remaining.py) divides the time limits as evenly as possible. With four slots, start the S24 check, S10, S11 and S34. At full limits the 14 screens consume 152 H100-hours and the evaluation 12. Record actual scheduler usage separately. These scenarios provide no queue forecast.
 
+## Which controls face a fixed limit?
+
+[The 16K region calculation](../../experiments/icml2027/region_bound/README.md) finds that S15, S16 and S20 cannot retrieve an evidence region in the original single-key panel, even with perfect ranking. The earliest available region is newer than every target. All three still measure the cost and predictive value of their memory choices. Keep them in the screen and record the constraint before any longer commitment. The [S16 reporting adapter](../../experiments/icml2027/nomination/README.md#reporting-a-linear-only-reader) distinguishes absent subtraction from missing instrumentation in a subtracting model.
+
 ## How to make the next decision
 
 1. Verify source, matched exposure, numerical safety, checkpoint restart and synchronized profiles. Report both board memory and compute utilization, together with throughput and billed time. Keep the original screen recipes fixed. No supplementary CPU experiment changes them.

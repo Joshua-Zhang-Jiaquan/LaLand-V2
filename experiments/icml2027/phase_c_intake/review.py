@@ -8,7 +8,7 @@ from campaign import matrix
 from data import check
 from evaluation.long_context import digest, is_hash
 from finalist_dev import bridge, records, reports
-from nomination import clock, monitor, register
+from nomination import clock, linear, monitor, register
 from ops import controller as ops
 from training import audit, config
 
@@ -38,6 +38,7 @@ def source():
             for package in (
                 "phase_c_intake",
                 "dispatch_guard",
+                "nomination",
                 "ops",
                 "training",
                 "long_training",
@@ -135,7 +136,7 @@ def snapshot(private, screen, releases, spec):
     teacher = audit.receipt(private / "results/obj-a1r1-s42", 128) if spec.get("teacher") else None
     # The retention audit hashes every payload, including this original screen.
     meta = load(folder / "step-000512.json")
-    rebuilt = reports.snapshot(
+    rebuilt = linear.snapshot(
         record, meta, releases, expected_report=screen["aggregate"], teacher=teacher
     )
     check(digest(rebuilt) == digest(screen), "changed original screen snapshot")

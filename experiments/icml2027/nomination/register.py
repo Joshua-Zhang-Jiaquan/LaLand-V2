@@ -15,7 +15,7 @@ from finalist_dev import bridge, profiler, reports, records
 from ops import controller
 from phase_d_parent import roster
 from training import config, audit
-from . import clock
+from . import clock, linear
 
 VERSION = "development-nomination-v1"
 ANCHOR = "17-lexical"
@@ -169,7 +169,7 @@ def observe(private, public, releases, candidates, *, authenticate):
             # Preview may inspect signed-off screen sidecars, never supply a proposal from them.
             meta = read(folder / "step-000512.json")
             teacher = read(private / "results/obj-a1r1-s42/step-000128.json") if spec.get("teacher") else None
-        screen = reports.snapshot(record, meta, releases, expected_report=digest(record), teacher=teacher)
+        screen = linear.snapshot(record, meta, releases, expected_report=digest(record), teacher=teacher)
         check((screen["commit"], screen["release"]) == screens.screen_origin(label, arch)
               and screen["source"] == screens.TRAINERS[recipe["model"]], "release identity")
         summaries.append(result(screen, record))

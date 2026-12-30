@@ -623,3 +623,9 @@ Two full CPU sweeps of the [memory and recomputation comparison](../../experimen
 ## December 30 at 05:30 UTC
 
 A synthetic [duplicate admission test](../../experiments/icml2027/dispatch_guard/README.md#duplicate-experiment-names) exposed a competing attempt that counted against GPU capacity but lacked a local ledger entry. The guarded admission now checks live experiment names before creating a new attempt. The 82 guard, intake and handoff tests plus 133 controller and downstream operations tests passed. At 05:29, shared commitments remained at 32, with 24 queued for this project and eight running in the other project. No conflicting live duplicate was observed.
+
+## December 30 at 05:32 UTC
+
+The [16K position bound](../../experiments/icml2027/region_bound/README.md) excludes region credit for S15, S16 and S20 under the original reader. The newest evidence region is 118. Their respective candidate regions are 127, none and 125–127. This rules out the 14/20 region threshold at step 8,834 for these unchanged paths. It leaves answer accuracy open. Two calculations matched, and five tests passed.
+
+The frozen reporting check required subtraction telemetry for S16 even though the linear reader returns before subtraction. The [reviewed adapter](../../experiments/icml2027/nomination/README.md#reporting-a-linear-only-reader) verifies the registered S16 path and the absence of that sample on all eight ranks. The 111 nomination, continuation, handoff, parent and finalist tests passed. A fresh S33 export matched the original byte for byte. Two nomination previews agreed with the previous 18 results, rates and ordering. The reviewer implementation digest changed. The S16 hardware result is still pending. No gates or training sources changed.

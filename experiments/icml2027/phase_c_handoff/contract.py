@@ -7,6 +7,7 @@ from data import check
 from evaluation.long_context import digest, is_hash
 from finalist_dev import bridge, clocks, records, reports
 from finalist_worker import contract as worker
+from nomination import linear
 from ops import controller as ops, report
 from phase_c_intake import evidence as intake, review as r
 from training import audit, config
@@ -192,9 +193,9 @@ def terminal(private, pilot, template, ticket, lock, name, releases):
         "wrong payload or terminal retention",
     )
     # Recompute the aggregate from its original development records. Keep raw rows private.
-    aggregate = report.research(private, name)
+    aggregate = linear.research(private, name)
     teacher = audit.receipt(private / "results/obj-a1r1-s42", 128) if screen["teacher"] else None
-    endpoint = reports.snapshot(
+    endpoint = linear.snapshot(
         aggregate, meta[-1], releases, expected_report=item["report"], teacher=teacher
     )
     bridge._continuation(screen, endpoint, trace)

@@ -41,3 +41,15 @@ python -m nomination.monitor --lock "$REVIEWED_SHORTLIST" --expected "$COMMITMEN
 ```
 
 This read-only observation uses the trailing ordinary update rate. It cannot account in advance for a score, restart or publication in progress. The post-exit [clock audit](../finalist_dev/clocks.py) remains mandatory.
+
+## Reporting a linear-only reader
+
+The [S16 adapter](linear.py) retains the frozen reporting and qualification policy for all other rows. The [native partition](../architecture/memory.py) returns the entire additive state before subtraction if sparse reads are disabled. S16 inherits the correction option, but no subtraction is executed or sampled. The original report and snapshot checks would reject a correct S16 worker record with that absent field.
+
+Require the complete registered S16 architecture, exact recipe and eight ranks. Reject any S16 mass measurement, including an explicit null field. The adapter never substitutes zero. The [regression suite](tests/test_linear.py) checks source equivalence to both frozen validators outside the narrow changes and the added S16 checks. Apply this adapter at screen export, nomination, continuation intake and terminal handoff. Original trainer sources and all 98 pinned Phase D dependencies remain unchanged.
+
+```sh
+python -B -m nomination.linear --pilot "$PILOT" --private "$PRIVATE" --run "$ID" --out "$NEW_REPORT"
+```
+
+The [S38 hybrid control](../controls/sparse.py) does use subtraction. The frozen [trainer](../training/train.py) records the sampled mass audit only for research models. Its absence in S38 leaves the numerical check unmeasured. Do not interpret that blank as zero flagged coordinates. The [region bound](../region_bound/README.md) is another limitation specific to S15, S16 and S20.
