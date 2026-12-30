@@ -77,3 +77,7 @@ Both alternatives met the numerical bounds in all 47 synthetic stress cases. The
 The [mass-based repair](../../../experiments/icml2027/mass_replay/README.md) used native subtraction before deciding whether to rebuild the linear result. It triggered on 23 of the 47 stress cases. The maximum relative mass error was 1.65e−6 with zero nonpositive query masses. With uniform keys and a very large excluded value, the guard still missed a value error of 24. This limits what a mass-only diagnostic can certify.
 
 Across 24 ordinary CPU cases, selective repair took 0.595 / 0.583 times the batched positive time and 1.208 / 1.196 times native subtraction. Frequent alarms made it slower than either alternative. It retained the native backward graph. The largest saved storage in the ordinary panel reached 53.71 MiB versus 0.84 MiB for the always-positive path. No replacement has cleared the hardware and accuracy checks.
+
+## Follow-up on the two subtraction failures
+
+The [December 30 CPU study](../../../experiments/icml2027/wide_scan/README.md) compared higher precision in the state alone and in both the state and page contractions. Both passed the short synthetic checks. A random probe exposed an additional key-gradient discrepancy when the page contractions stayed in FP32. Both wider readers used more median CPU time and retained more median storage than the original. The H100 results above stand unchanged.

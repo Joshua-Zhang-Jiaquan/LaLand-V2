@@ -445,3 +445,11 @@ The [base reference audit](../../experiments/icml2027/reference_audit/README.md)
 [Day one digest](DAY-2026-12-29.md) · [Long-term goal](../../LONG_GOAL.md)
 
 Rechecked all 14 pending training specifications, the separate seed evaluation release, the local S33 checkpoint and the recorded expenses. The 37 closed receipts reproduced the published 49.9089 H100-hour subtotal. The dashboard still has 23 verified endpoints. Live inventory remains unavailable. Both shared-reader text runs are incomplete. The S21 generation replay is paused with its last completed unit verified.
+
+## 2026-12-30 00:15 UTC
+
+[Precision and storage experiment](../../experiments/icml2027/wide_scan/README.md) · [Registered assumptions for rare text costs](../../experiments/icml2027/activation_risk/README.md)
+
+Both wider scans passed the four registered checks on 47 generated CPU inputs with two cut patterns. Widening the page contractions also reduced a random key-gradient discrepancy. It took 1.82–1.86 times the original median CPU time and held 1.99 times as much extra saved storage. The positive reader still has the lower saved storage cost. Keep all three as diagnostics. The prior 65K H100 failures remain open.
+
+The scalar and stress repetitions were byte identical, and the two timing passes agreed on all numerical and saved-storage observations. All 56 tests for the wide reader and its evidence passed. The separate nine sensitivity checks passed. The S17 text and S21 inference replays have resumed from verified checkpoints after shared host pressure. No new H100 request, held-out access or model advancement occurred. The shared inventory still requires a renewed scheduler session.
