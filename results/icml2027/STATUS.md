@@ -565,3 +565,7 @@ The [1B calendar sensitivity](../../experiments/icml2027/calendar_review/OUTER.m
 ## 2026-12-30 03:27 UTC
 
 The [generated training comparison](../../experiments/icml2027/row_replay/README.md) repeated all eight settings twice. Keeping serial rows and dropping inner checkpoints preserved the measured update and reduced counted matrix work by 14.29–16.18%. Pairing rows left every route and score unchanged but changed gradients in every condition. BF16 global relative L2 discrepancies reached 0.002094. Twenty CPU tests passed. The small models omit the learned copy head. No H100 speed, memory or quality claim follows.
+
+## 2026-12-30 03:35 UTC
+
+[Paired S17 answer selection](screens/DIRECT-MATCH.md) raised original single-key recovery from 4/40 with the joint gate to 39/40 with the singleton fallback. Removed evidence yielded zero. All 512 linked exact indicators stayed the same. The mean net gain was +87.5 points [77.5, 97.5]. The two CPU analyses produced identical bytes. The result uses an existing development panel. Ordinary language and direct policy execution remain pending.
