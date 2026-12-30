@@ -1,6 +1,6 @@
 # Next training round
 
-**December 30 at 08:06 UTC.** All [38 endpoints](LATEST.md) are verified. The [public ordering and timing review](qualification/shortlist-38.json) reproduces S37, S27, S30 and S28. The remaining prelaunch checks bind the original payloads, releases, training clocks and admission ledger. No continuation has been submitted at this cutoff. See the [dated log](STATUS.md) for intermediate results.
+**December 30 at 08:19 UTC.** All [38 endpoints](LATEST.md) are verified. The [public ordering and timing review](qualification/shortlist-38.json) reproduces S37, S27, S30 and S28. The [approved continuations](finalists/README.md) entered the queue by 08:19 UTC with 32 H100s committed. See the [dated log](STATUS.md) for intermediate results.
 
 ## Four 200M continuations at 16,384 positions
 

@@ -749,3 +749,7 @@ The [hybrid S38](screens/s38-hybrid-s42.json) finished at 6.0271 nats on ordinar
 ## December 30 at 08:14 UTC
 
 The [trained query timing replay](screens/AR-CONTROLS.md#how-much-does-the-timing-of-the-query-explain) finished twice on both controls. The first route missed all 40 exact evidence pages in each model. The next route selected four in S37 and six in S38, leaving 36 and 34 misses, respectively. All next-read evidence candidates survived the final ranking. The new [coverage study](../../experiments/icml2027/query_coverage/DESIGN.md) will distinguish missed hash collisions from the page representation and posting limits. This diagnostic changes neither model nor selection.
+
+## December 30 at 08:19 UTC
+
+The [four development jobs](finalists/README.md) entered the queue with 32 H100s committed, zero running and 112 H100-hours reserved. The public and private nomination calculations agreed exactly. A PyTorch import cycle stopped the first local S37 preview before admission. Preloading the controls module resolved it. All four workers retain the original release. The [figure and CSV](../../experiments/icml2027/finalist_figure/README.md) give the step-512 starting points, excluding any later training.

@@ -87,3 +87,16 @@ The fixtures use generated records, inert release files, synthetic schedules and
 The intake maps every retained step from 512 through the current cursor on CPU. It verifies the payload SHA-256, compares the embedded metadata with the sidecar, reconstructs the model layout on the meta device and checks the AdamW parameter groups, moment layouts, learning rates and counters. The terminal evidence commits every retained sidecar digest, including the first matching-cost publication. No check here establishes that the numerical values of intact weights are optimal or retrains a step.
 
 After step 512 a publication outside the 128-update grid must coincide with a trainer exit, an explicit recipe step or a verified hour crossing stored by the worker. An external retention list can preserve existing files. It cannot schedule a new off-grid save. A separate [development replay](../retention_review/README.md#optimizer-rehearsal) uses the published weights and recipe hashes before any shortlist exists.
+
+## Import order for the sparse control
+
+On the December 30 host, the fresh S37 preview attempted to import PyTorch's attention bias helper for the first time inside the meta-device context during the optimizer layout check. This triggered a circular import in `torch._dynamo`. Import `controls` first in the CPU verification process. The following command runs the unchanged intake module with its usual arguments.
+
+~~~sh
+python -B -c 'import controls, runpy
+runpy.run_module("phase_c_intake", run_name="__main__", alter_sys=True)' \
+  --private "$PRIVATE" --pilot "$PILOT" preview \
+  --approval "$REVIEWED_PROPOSAL_SHA256" --shortlist "$SHORTLIST_SHA256" --name "$RUN"
+~~~
+
+Keep this import order when independently verifying the same operation or reading the terminal packet. No model, optimizer, source pin or admission check changes. An import failure alone is insufficient to infer whether a dispatch occurred. Reconcile the ledger before any retry.
