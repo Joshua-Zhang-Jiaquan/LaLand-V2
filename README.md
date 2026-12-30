@@ -1,6 +1,10 @@
 # LaLand-V2
 
-[**Iterative reader v1**](experiments/icml2027/iterative/README.md) · [Cycle one results](results/icml2027/iterative/README.md) · [Finalist measurements](results/icml2027/finalists/README.md) · [Qwen3.5-9B-Base comparison](experiments/icml2027/iterative/COMPARISON.md)
+[**Current 200M results**](results/icml2027/cycle-three/README.md#four-extensions-at-2048-updates) · [H/L and diffusion controls](results/icml2027/cycle-two/README.md) · [Qwen3.5-4B comparison](experiments/icml2027/qwen4b/README.md)
+
+At 1.074B training positions the aligned single reader led on development text loss. Repeated reading gave no additional net recoveries. The 1B transfer remains on hold.
+
+[**Iterative reader v1**](experiments/icml2027/iterative/README.md) · [Cycle one results](results/icml2027/iterative/README.md) · [Finalist measurements](results/icml2027/finalists/README.md) · [Earlier 9B protocol](experiments/icml2027/iterative/COMPARISON.md)
 
 [Long-term goal and evidence gates](LONG_GOAL.md) · [**Historical 38 screens**](results/icml2027/LATEST.md) · [ICML 2027 protocol](PLAN.md) · [Research log](results/icml2027/STATUS.md) · [Team responsibilities](AGENTS.md)
 

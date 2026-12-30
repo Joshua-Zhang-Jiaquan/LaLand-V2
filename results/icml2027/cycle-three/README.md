@@ -79,3 +79,23 @@ For [F2 natural text](context-F2-512.json), the following entries are the relati
 | Disabled copying | 8.7650% | 7.6864% to 9.9364% |
 
 The tiny feedback effect is far below the target size even at the upper bound. A frozen-weight intervention answers a different question from training two independent architectures. Neither test establishes that intact distant context improves natural-text prediction.
+
+## Four extensions at 2,048 updates
+
+**The flat single reader led on language loss.** All four 200,693,283-parameter models trained for 1,073,741,824 positions at seed 42. Both single readers already reached 40/40, so another read could not meet the required five-point gain. No arm improved causal NLL at 16K over its own 4K score. These are development results.
+
+| Arm | 4K NLL | 16K NLL | First / 40 | Net EN / 20 | Net ZH / 20 | Linked / 512 | Positions/s | Trainer hours |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| F1 | 5.40598 | 5.41084 | 40 | 20 | 20 | 226 | 351,969 | 8.1698 |
+| F2 | 5.47683 | 5.48329 | 40 | 20 | 20 | 219 | 347,246 | 8.2507 |
+| H1 | 5.51744 | 5.52765 | 40 | 20 | 20 | 235 | 359,718 | 7.7212 |
+| H2 | 5.67219 | 5.67988 | 40 | 20 | 20 | 233 | 353,322 | 7.7839 |
+
+Throughputs are from the 20-warmup, 100-update training profiles. They do not measure serving speed. All four workers passed the two-update restart checks from both boundaries. [Hardware summaries](arms-2048.json) include cumulative scheduler charges. The extensions added 25.7933 H100-hours to the campaign.
+
+- [Equal positions](contrasts-2048.json). At trainer costs within 1% for each pair, the second read increased NLL by 1.339% in the flat pair (95% interval 1.147% to 1.532%) and by 2.754% for H/L (2.498% to 3.002%). H1 used 5.5% fewer trainer hours than F1 but had 2.159% higher NLL. The across-architecture comparison exceeds the 2% cost tolerance.
+- [Six-hour crossings](hour-6-2048.json). F2 temporarily led F1 by 1.578% at steps 1,493 and 1,511, respectively. Their costs were 6.135 and 6.137 hours, both above 6.120. Treat this reversal as exploratory. H2 and H1 passed the cost window at 6.072 and 6.069 hours. H2 had 2.204% higher NLL. No second read gained net recoveries in either pair.
+- [Conflicting entries](conflicts-2048.json). F1, F2, H1 and H2 selected the latest answer on 27, 25, 30 and 31 of 40 probes. The perfect primary result does not generalize to this harder task. Removing the inserted evidence eliminated all primary exact matches.
+- [Shared text](shared-text-2048.json). On 16 unsealed 4K continuations, F1 improved from 2.25601 to 1.89908 bits per byte. F2, H1 and H2 scored 1.90997, 1.93170 and 2.00372. The [primary Qwen3.5-4B reference](../cycle-two/qwen4b-development.json) scored 0.56448. F1 therefore requires 3.36 times as many bits per byte on this diagnostic.
+
+**Decision.** Hold confirmation and scale transfer. The principal gain in this cycle came from aligning repeated spans. Neither two-read model met the joint improvement criteria. The 10,000 paired resamples measure document variation conditional on seed 42. Training-seed uncertainty remains unmeasured. No claim about 524K performance, serving efficiency, general capability or external superiority follows.

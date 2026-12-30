@@ -839,3 +839,7 @@ All [eight screens](cycle-three/README.md#eight-screens-at-512-updates) passed r
 ## 2026-12-30 17:48 UTC
 
 [Four 512-step replays](cycle-three/README.md#interventions-at-512-updates) agree on the source of the binding gain. The F2 natural-text intervention shows a 2.57% alignment effect and only a 0.00308% feedback effect. A stale alias in the shared staging directory interrupted the inbound F2 restart stream. The source was verified again, and a fresh buffer continued the remaining frames. The original worker verified the complete digest before starting the extension. Its scheduler bill includes time spent waiting.
+
+## 2026-12-30 18:40 UTC
+
+The four [2,048-update endpoints](cycle-three/README.md#four-extensions-at-2048-updates) passed review. All four scheduler receipts closed successfully, including the original F2 job with its replacement transfer process. The ledger reached 260.9822 H100-hours, with no outstanding commitments. No confirmation or transfer hours were used. The single-read control led within both architectures. Hold promotion under the approved three-cycle plan.
