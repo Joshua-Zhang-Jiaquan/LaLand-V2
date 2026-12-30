@@ -25,3 +25,15 @@ done
 ```
 
 The text export omits document-dependent postings, hits, duplicate counts and storage details from the one mixed observation. It keeps totals needed to verify the number of reads and the maximum deviations. The generation record reports retrospective selection on clean prefixes. Its empty execution field reserves direct generation checks for a separately verified record.
+
+## Check each document in the direct run
+
+Run the [ordinary generation review](../route_switch/README.md) twice. For a third check of the same sealed packet, keep the arguments and assign a separate output name.
+
+```sh
+python -m route_results.unit_check review generation "${g[@]}" --out "$PRIVATE/direct" \
+    --complete "$COMPLETE_SHA" --aggregate "$PRIVATE/by-document.json"
+cmp "$PRIVATE/checked-a.json" "$PRIVATE/by-document.json"
+```
+
+The added check reconstructs the selected answer margins separately for each of 32 linked documents and 40 six-view trials. A positive error on one document cannot cancel a negative error on another. It verifies both correctness flags independently, including the parity of flip counts, and rebuilds the work sums and loss discrepancy maxima. The reviewed bytes must be unchanged. All runs reuse the same measured queries. The saved first flag scores the initial first-slot prediction and the exact flag scores the short target after four reveals. They need not be nested. The packets cannot establish identity of incorrect strings or complete logits.
