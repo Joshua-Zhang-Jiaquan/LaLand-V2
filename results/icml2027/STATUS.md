@@ -693,3 +693,7 @@ After terminal reconciliation S18 and S19 each received one eight-card reservati
 The paired [S21 text diagnostic](screens/S21-LOOP.md#ordinary-text) is complete at 4,096 and 16,384 positions. On the 16K panel, two minus one changed loss by −0.00000031 nats/token [−0.00003165, +0.00003056]. Every domain interval included zero. Projection alone remains a useful control. The earlier generation comparison had no exact-answer changes between projection, one and two iterations. Two reviews reproduced all 310 text estimates and intervals. CPU interruptions delayed the shorter run, which resumed at verified batch boundaries.
 
 The separate S17 read-horizon answer study started on development prompts. These diagnostics leave the ranking, active screens and all held-out work unchanged.
+
+## December 30 at 06:57 UTC
+
+A [timing rehearsal](NEXT-ROUND.md#how-closely-can-we-match-training-cost) identified tight margins on the first regular saves for two plausible finalists. No continuation was authorized. The [window audit](screens/AR-CONTROLS.md#where-s35-can-use-history) bounds S35's structural reach and rules out passing the 524K recovery gate with this geometry. Twenty-six CPU tests covered the audit, the separate tile grouping prototype and timing calculations. No long-context or held-out evaluation was run.

@@ -1,0 +1,883 @@
+{
+  "anchors_sha256": "ad255bd077748f07c8c23b626a37d68dd11d009c410b356fe4531ad0ff74eb97",
+  "boards": 8,
+  "estimate_only": true,
+  "hours_unit": "H100_hours",
+  "matched_cost": false,
+  "nominal_rates": {
+    "s27-flat-s42": {
+      "evaluation": 0.09980576961404741,
+      "final": 0.15361082282434713,
+      "ordinary": 0.0027857175448702254,
+      "preparation": 0.0,
+      "save": 0.022921256886588193,
+      "start": 2.273883197231011
+    },
+    "s28-flat-loop-s42": {
+      "evaluation": 0.09904771740134388,
+      "final": 0.1524709828653269,
+      "ordinary": 0.002833857103768378,
+      "preparation": 0.0,
+      "save": 0.01688238689468957,
+      "start": 2.317372435927391
+    },
+    "s30-flat-ar-loop-s42": {
+      "evaluation": 0.004982640596313592,
+      "final": 0.13034003307835929,
+      "ordinary": 0.003251044156236782,
+      "preparation": 0.0,
+      "save": 0.017281229980290025,
+      "start": 2.2580696942864193
+    },
+    "s35-window-s42": {
+      "evaluation": 0.014064805967112348,
+      "final": 0.05536325904644135,
+      "ordinary": 0.009054166823625587,
+      "preparation": 0.0,
+      "save": 0.015719598121941014,
+      "start": 5.0101143701002
+    }
+  },
+  "reports": {
+    "s27-flat-s42": {
+      "basis": "measured_components",
+      "components": {
+        "evaluation": 0.09980576961404741,
+        "final": 0.15361082282434713,
+        "ordinary": 0.0027857175448702254,
+        "save": 0.022921256886588193
+      },
+      "profile_positions_per_second": 417886.7701363701,
+      "report_sha256": "62ec69484afd8536552e19f95c6f1799f07ce2c029ed26b94160ecbd75995148",
+      "teacher_hours": 0.0,
+      "train_positions_per_second": 416127.2309792887,
+      "trainer_exit_hours": 2.273883197231011
+    },
+    "s28-flat-loop-s42": {
+      "basis": "measured_components",
+      "components": {
+        "evaluation": 0.09904771740134388,
+        "final": 0.1524709828653269,
+        "ordinary": 0.002833857103768378,
+        "save": 0.01688238689468957
+      },
+      "profile_positions_per_second": 409380.37525217247,
+      "report_sha256": "663dda4924e08d747e80d01754f746d233ae9b73539163f28770d7a1d1ea3a25",
+      "teacher_hours": 0.0,
+      "train_positions_per_second": 407819.5207635392,
+      "trainer_exit_hours": 2.317372435927391
+    },
+    "s30-flat-ar-loop-s42": {
+      "basis": "measured_components",
+      "components": {
+        "evaluation": 0.004982640596313592,
+        "final": 0.13034003307835929,
+        "ordinary": 0.003251044156236782,
+        "save": 0.017281229980290025
+      },
+      "profile_positions_per_second": 357388.7567370805,
+      "report_sha256": "d7b6b3a6b476cf4bc8a70cb19f5a27cf2fd93028bc1ce72afae9abcf7e419236",
+      "teacher_hours": 0.0,
+      "train_positions_per_second": 356109.44993436884,
+      "trainer_exit_hours": 2.2580696942864193
+    },
+    "s35-window-s42": {
+      "basis": "measured_components",
+      "components": {
+        "evaluation": 0.014064805967112348,
+        "final": 0.05536325904644135,
+        "ordinary": 0.009054166823625587,
+        "save": 0.015719598121941014
+      },
+      "profile_positions_per_second": 129725.35972810323,
+      "report_sha256": "57c654b49fa4d6555252583ed0d720dee5472b0a4cbebbba8643b45e18bbc652",
+      "teacher_hours": 0.0,
+      "train_positions_per_second": 128761.48634869306,
+      "trainer_exit_hours": 5.0101143701002
+    }
+  },
+  "scenarios": {
+    "cost_minus_10pct": {
+      "arms": {
+        "s27-flat-s42": {
+          "continuation_hours": 5.204223236926804,
+          "endpoint": 7.478106434157816,
+          "first_update": 1664,
+          "grid": {
+            "elapsed_seconds": 1737.761280290401,
+            "overshoot": 0.009600381936474944,
+            "slack_seconds": 28.44039746998699,
+            "step": 1664,
+            "total_hours": 6.13557493120968
+          },
+          "off_grid_pause": null,
+          "status": "grid_in_window"
+        },
+        "s28-flat-loop-s42": {
+          "continuation_hours": 5.202455977358931,
+          "endpoint": 7.519828413286322,
+          "first_update": 1659,
+          "grid": {
+            "elapsed_seconds": 1737.892233800867,
+            "overshoot": 0.01680436103878047,
+            "slack_seconds": 8.739286546150105,
+            "step": 1664,
+            "total_hours": 6.179355177707095
+          },
+          "off_grid_pause": {
+            "count": 5,
+            "elapsed_seconds": [
+              1692.0393476181916,
+              1696.6301961262966
+            ],
+            "steps": [
+              1659,
+              1663
+            ]
+          },
+          "status": "grid_in_window"
+        },
+        "s30-flat-ar-loop-s42": {
+          "continuation_hours": 4.831961790060627,
+          "endpoint": 7.090031484347047,
+          "first_update": 1756,
+          "grid": {
+            "elapsed_seconds": 1768.511068286375,
+            "overshoot": 0.01824236997691231,
+            "slack_seconds": 4.806685799079435,
+            "step": 1792,
+            "total_hours": 6.188094290478364
+          },
+          "off_grid_pause": {
+            "count": 36,
+            "elapsed_seconds": [
+              1719.0928750469357,
+              1765.176425961592
+            ],
+            "steps": [
+              1756,
+              1791
+            ]
+          },
+          "status": "grid_in_window"
+        },
+        "s35-window-s42": {
+          "continuation_hours": 12.861172750603437,
+          "endpoint": 17.871287120703638,
+          "first_update": 641,
+          "grid": {
+            "elapsed_seconds": 956.4949463462477,
+            "overshoot": 0.1741627842424649,
+            "slack_seconds": -421.59729637699473,
+            "step": 768,
+            "total_hours": 7.135658695314084
+          },
+          "off_grid_pause": {
+            "count": 14,
+            "elapsed_seconds": [
+              485.09762935638514,
+              532.7678176827742
+            ],
+            "steps": [
+              641,
+              654
+            ]
+          },
+          "status": "pause_only"
+        }
+      },
+      "projected_counts": {
+        "below_target": 0,
+        "grid_in_window": 3,
+        "overshoot": 0,
+        "pause_only": 1
+      },
+      "search": {
+        "high": 6.09742707653846,
+        "low": 5.1101143701002,
+        "minimum_endpoint": 7.090031484347047,
+        "overlap": true
+      },
+      "total_continuation_hours": 28.0998137549498
+    },
+    "cost_plus_10pct": {
+      "arms": {
+        "s27-flat-s42": {
+          "continuation_hours": 6.360717289577204,
+          "endpoint": 8.634600486808216,
+          "first_update": 1445,
+          "grid": {
+            "elapsed_seconds": 1886.6775119274755,
+            "overshoot": 0.06405362697706618,
+            "slack_seconds": -120.4758341670877,
+            "step": 1536,
+            "total_hours": 6.466499890403179
+          },
+          "off_grid_pause": {
+            "count": 40,
+            "elapsed_seconds": [
+              1711.7910091598428,
+              1765.5692863635625
+            ],
+            "steps": [
+              1445,
+              1484
+            ]
+          },
+          "status": "pause_only"
+        },
+        "s28-flat-loop-s42": {
+          "continuation_hours": 6.358557305660916,
+          "endpoint": 8.675929741588307,
+          "first_update": 1432,
+          "grid": {
+            "elapsed_seconds": 1887.1519202575364,
+            "overshoot": 0.07138319500440793,
+            "slack_seconds": -140.52039991051922,
+            "step": 1536,
+            "total_hours": 6.511043369833027
+          },
+          "off_grid_pause": {
+            "count": 39,
+            "elapsed_seconds": [
+              1692.2363364418754,
+              1745.5411885637584
+            ],
+            "steps": [
+              1432,
+              1470
+            ]
+          },
+          "status": "pause_only"
+        },
+        "s30-flat-ar-loop-s42": {
+          "continuation_hours": 5.905731076740766,
+          "endpoint": 8.163800771027185,
+          "first_update": 1533,
+          "grid": {
+            "elapsed_seconds": 1727.499980556407,
+            "overshoot": 0.0032461080853032342,
+            "slack_seconds": 45.817773529047216,
+            "step": 1536,
+            "total_hours": 6.096958539967324
+          },
+          "off_grid_pause": {
+            "count": 3,
+            "elapsed_seconds": [
+              1720.2057728892203,
+              1723.4243066038946
+            ],
+            "steps": [
+              1533,
+              1535
+            ]
+          },
+          "status": "grid_in_window"
+        },
+        "s35-window-s42": {
+          "continuation_hours": 15.719211139626424,
+          "endpoint": 20.729325509726625,
+          "first_update": 620,
+          "grid": {
+            "elapsed_seconds": 580.6340888986382,
+            "overshoot": 0.03672415081235392,
+            "slack_seconds": -45.7364389293851,
+            "step": 640,
+            "total_hours": 6.300412345430507
+          },
+          "off_grid_pause": {
+            "count": 12,
+            "elapsed_seconds": [
+              484.03575839102393,
+              533.3356967456651
+            ],
+            "steps": [
+              620,
+              631
+            ]
+          },
+          "status": "pause_only"
+        }
+      },
+      "projected_counts": {
+        "below_target": 0,
+        "grid_in_window": 1,
+        "overshoot": 0,
+        "pause_only": 3
+      },
+      "search": {
+        "high": 7.020868663083379,
+        "low": 5.8779365551395735,
+        "minimum_endpoint": 8.163800771027185,
+        "overlap": true
+      },
+      "total_continuation_hours": 34.34421681160531
+    },
+    "exit_average": {
+      "arms": {
+        "s27-flat-s42": {
+          "continuation_hours": 6.821649591693033,
+          "endpoint": 9.095532788924045,
+          "first_update": 1369,
+          "grid": {
+            "elapsed_seconds": 1790.6830178194214,
+            "overshoot": 0.028951934886490394,
+            "slack_seconds": -24.481340059033442,
+            "step": 1408,
+            "total_hours": 6.253178792385281
+          },
+          "off_grid_pause": {
+            "count": 27,
+            "elapsed_seconds": [
+              1712.7403418205847,
+              1764.702125819809
+            ],
+            "steps": [
+              1369,
+              1395
+            ]
+          },
+          "status": "pause_only"
+        },
+        "s28-flat-loop-s42": {
+          "continuation_hours": 6.9521173077821725,
+          "endpoint": 9.269489743709563,
+          "first_update": 1343,
+          "grid": {
+            "elapsed_seconds": 1824.9307932928205,
+            "overshoot": 0.04863119385540826,
+            "slack_seconds": -78.29927294580332,
+            "step": 1408,
+            "total_hours": 6.372774198800325
+          },
+          "off_grid_pause": {
+            "count": 27,
+            "elapsed_seconds": [
+              1692.54184065439,
+              1745.4974217097622
+            ],
+            "steps": [
+              1343,
+              1369
+            ]
+          },
+          "status": "pause_only"
+        },
+        "s30-flat-ar-loop-s42": {
+          "continuation_hours": 6.774209082859258,
+          "endpoint": 9.032278777145677,
+          "first_update": 1378,
+          "grid": {
+            "elapsed_seconds": 1778.2298842505552,
+            "overshoot": 0.02179618718934151,
+            "slack_seconds": -4.912130165100903,
+            "step": 1408,
+            "total_hours": 6.209691659287653
+          },
+          "off_grid_pause": {
+            "count": 28,
+            "elapsed_seconds": [
+              1718.6909372332375,
+              1772.2759895488234
+            ],
+            "steps": [
+              1378,
+              1405
+            ]
+          },
+          "status": "pause_only"
+        },
+        "s35-window-s42": {
+          "continuation_hours": 15.030343110300599,
+          "endpoint": 20.0404574804008,
+          "first_update": 622,
+          "grid": {
+            "elapsed_seconds": 563.6378666362726,
+            "overshoot": 0.030509251029820383,
+            "slack_seconds": -28.74021666701956,
+            "step": 640,
+            "total_hours": 6.26264296262525
+          },
+          "off_grid_pause": {
+            "count": 12,
+            "elapsed_seconds": [
+              484.3762916405467,
+              532.8139208046011
+            ],
+            "steps": [
+              622,
+              633
+            ]
+          },
+          "status": "pause_only"
+        }
+      },
+      "projected_counts": {
+        "below_target": 0,
+        "grid_in_window": 0,
+        "overshoot": 0,
+        "pause_only": 4
+      },
+      "search": {
+        "high": 7.7677597483452825,
+        "low": 6.503240719544888,
+        "minimum_endpoint": 9.032278777145677,
+        "overlap": true
+      },
+      "total_continuation_hours": 35.57831909263506
+    },
+    "nominal": {
+      "arms": {
+        "s27-flat-s42": {
+          "continuation_hours": 5.782470263252003,
+          "endpoint": 8.056353460483015,
+          "first_update": 1536,
+          "grid": {
+            "elapsed_seconds": 1715.1613744795238,
+            "overshoot": 0.0013364190663078812,
+            "slack_seconds": 51.040303280864265,
+            "step": 1536,
+            "total_hours": 6.0853529182966195
+          },
+          "off_grid_pause": null,
+          "status": "grid_in_window"
+        },
+        "s28-flat-loop-s42": {
+          "continuation_hours": 5.780506641509925,
+          "endpoint": 8.097879077437316,
+          "first_update": 1536,
+          "grid": {
+            "elapsed_seconds": 1715.5926547795787,
+            "overshoot": 0.008650216743029127,
+            "slack_seconds": 31.03886556743842,
+            "step": 1536,
+            "total_hours": 6.129800557659788
+          },
+          "off_grid_pause": null,
+          "status": "grid_in_window"
+        },
+        "s30-flat-ar-loop-s42": {
+          "continuation_hours": 5.368846433400696,
+          "endpoint": 7.626916127687116,
+          "first_update": 1632,
+          "grid": {
+            "elapsed_seconds": 1767.733412937262,
+            "overshoot": 0.017958009724058588,
+            "slack_seconds": 5.584341148192307,
+            "step": 1664,
+            "total_hours": 6.186366167480335
+          },
+          "off_grid_pause": {
+            "count": 32,
+            "elapsed_seconds": [
+              1718.676188819111,
+              1764.0282547986144
+            ],
+            "steps": [
+              1632,
+              1663
+            ]
+          },
+          "status": "grid_in_window"
+        },
+        "s35-window-s42": {
+          "continuation_hours": 14.290191945114927,
+          "endpoint": 19.300306315215128,
+          "first_update": 630,
+          "grid": {
+            "elapsed_seconds": 527.8491717260342,
+            "overshoot": 0.017422628086126712,
+            "slack_seconds": 7.048478243218836,
+            "step": 640,
+            "total_hours": 6.183112529491387
+          },
+          "off_grid_pause": {
+            "count": 10,
+            "elapsed_seconds": [
+              480.77625833451873,
+              517.4456339702025
+            ],
+            "steps": [
+              630,
+              639
+            ]
+          },
+          "status": "grid_in_window"
+        }
+      },
+      "projected_counts": {
+        "below_target": 0,
+        "grid_in_window": 4,
+        "overshoot": 0,
+        "pause_only": 0
+      },
+      "search": {
+        "high": 6.55914786981092,
+        "low": 5.491379611934723,
+        "minimum_endpoint": 7.626916127687116,
+        "overlap": true
+      },
+      "total_continuation_hours": 31.22201528327755
+    },
+    "profile_only": {
+      "arms": {
+        "s27-flat-s42": {
+          "continuation_hours": 4.282427285464605,
+          "endpoint": 6.556310482695617,
+          "first_update": 1877,
+          "grid": {
+            "elapsed_seconds": 1766.5012552541496,
+            "overshoot": 0.02010954458420766,
+            "slack_seconds": -0.2995774937615714,
+            "step": 1920,
+            "total_hours": 6.1994415422402325
+          },
+          "off_grid_pause": {
+            "count": 43,
+            "elapsed_seconds": [
+              1712.552708396246,
+              1765.2466378853608
+            ],
+            "steps": [
+              1877,
+              1919
+            ]
+          },
+          "status": "pause_only"
+        },
+        "s28-flat-loop-s42": {
+          "continuation_hours": 4.371410587437948,
+          "endpoint": 6.688783023365339,
+          "first_update": 1834,
+          "grid": {
+            "elapsed_seconds": 1803.2068673181536,
+            "overshoot": 0.04068754492380533,
+            "slack_seconds": -56.575346971136355,
+            "step": 1920,
+            "total_hours": 6.32449880774551
+          },
+          "off_grid_pause": {
+            "count": 42,
+            "elapsed_seconds": [
+              1693.0678115018459,
+              1745.5759660189228
+            ],
+            "steps": [
+              1834,
+              1875
+            ]
+          },
+          "status": "pause_only"
+        },
+        "s30-flat-ar-loop-s42": {
+          "continuation_hours": 5.007347525437673,
+          "endpoint": 7.2654172197240925,
+          "first_update": 1684,
+          "grid": {
+            "elapsed_seconds": 1877.7553220391276,
+            "overshoot": 0.058189016849986785,
+            "slack_seconds": -104.43756795367322,
+            "step": 1792,
+            "total_hours": 6.430859298817814
+          },
+          "off_grid_pause": {
+            "count": 37,
+            "elapsed_seconds": [
+              1719.3197167420763,
+              1772.1315851744266
+            ],
+            "steps": [
+              1684,
+              1720
+            ]
+          },
+          "status": "pause_only"
+        },
+        "s35-window-s42": {
+          "continuation_hours": 13.795064514891308,
+          "endpoint": 18.80517888499151,
+          "first_update": 631,
+          "grid": {
+            "elapsed_seconds": 517.3149193084239,
+            "overshoot": 0.013570635446307655,
+            "slack_seconds": 17.582730660829114,
+            "step": 640,
+            "total_hours": 6.159703079674475
+          },
+          "off_grid_pause": {
+            "count": 9,
+            "elapsed_seconds": [
+              480.9412140445505,
+              513.273396501327
+            ],
+            "steps": [
+              631,
+              639
+            ]
+          },
+          "status": "grid_in_window"
+        }
+      },
+      "projected_counts": {
+        "below_target": 0,
+        "grid_in_window": 1,
+        "overshoot": 0,
+        "pause_only": 3
+      },
+      "search": {
+        "high": 5.63842701511823,
+        "low": 5.1101143701002,
+        "minimum_endpoint": 6.556310482695617,
+        "overlap": true
+      },
+      "total_continuation_hours": 27.456249913231535
+    },
+    "restart_30s": {
+      "arms": {
+        "s27-flat-s42": {
+          "continuation_hours": 5.84913692991867,
+          "endpoint": 8.123020127149681,
+          "first_update": 1536,
+          "grid": {
+            "elapsed_seconds": 1745.1613744795236,
+            "overshoot": 0.012306327002193473,
+            "slack_seconds": 21.04030328086437,
+            "step": 1536,
+            "total_hours": 6.152019584963286
+          },
+          "off_grid_pause": null,
+          "status": "grid_in_window"
+        },
+        "s28-flat-loop-s42": {
+          "continuation_hours": 5.8471733081765915,
+          "endpoint": 8.164545744103982,
+          "first_update": 1529,
+          "grid": {
+            "elapsed_seconds": 1745.5926547795787,
+            "overshoot": 0.01962012467891472,
+            "slack_seconds": 1.0388655674385294,
+            "step": 1536,
+            "total_hours": 6.1964672243264545
+          },
+          "off_grid_pause": {
+            "count": 7,
+            "elapsed_seconds": [
+              1692.0945320721032,
+              1699.745946252278
+            ],
+            "steps": [
+              1529,
+              1535
+            ]
+          },
+          "status": "grid_in_window"
+        },
+        "s30-flat-ar-loop-s42": {
+          "continuation_hours": 5.435513100067363,
+          "endpoint": 7.693582794353782,
+          "first_update": 1612,
+          "grid": {
+            "elapsed_seconds": 1797.7334129372618,
+            "overshoot": 0.02892791765994418,
+            "slack_seconds": -24.415658851807585,
+            "step": 1664,
+            "total_hours": 6.253032834147001
+          },
+          "off_grid_pause": {
+            "count": 37,
+            "elapsed_seconds": [
+              1719.41679141298,
+              1772.083706744016
+            ],
+            "steps": [
+              1612,
+              1648
+            ]
+          },
+          "status": "pause_only"
+        },
+        "s35-window-s42": {
+          "continuation_hours": 14.356858611781593,
+          "endpoint": 19.366972981881794,
+          "first_update": 623,
+          "grid": {
+            "elapsed_seconds": 557.8491717260341,
+            "overshoot": 0.028392536022012305,
+            "slack_seconds": -22.951521756781055,
+            "step": 640,
+            "total_hours": 6.2497791961580536
+          },
+          "off_grid_pause": {
+            "count": 13,
+            "elapsed_seconds": [
+              482.2556328400982,
+              531.1481336876761
+            ],
+            "steps": [
+              623,
+              635
+            ]
+          },
+          "status": "pause_only"
+        }
+      },
+      "projected_counts": {
+        "below_target": 0,
+        "grid_in_window": 2,
+        "overshoot": 0,
+        "pause_only": 2
+      },
+      "search": {
+        "high": 6.616481203144253,
+        "low": 5.539379611934723,
+        "minimum_endpoint": 7.693582794353782,
+        "overlap": true
+      },
+      "total_continuation_hours": 31.488681949944215
+    },
+    "train_only": {
+      "arms": {
+        "s27-flat-s42": {
+          "continuation_hours": 4.300534964883699,
+          "endpoint": 6.574418162114711,
+          "first_update": 1871,
+          "grid": {
+            "elapsed_seconds": 1773.970673014526,
+            "overshoot": 0.022840838756407633,
+            "slack_seconds": -7.768995254138034,
+            "step": 1920,
+            "total_hours": 6.216040248374402
+          },
+          "off_grid_pause": {
+            "count": 43,
+            "elapsed_seconds": [
+              1712.2344777178557,
+              1765.1512165435731
+            ],
+            "steps": [
+              1871,
+              1913
+            ]
+          },
+          "status": "pause_only"
+        },
+        "s28-flat-loop-s42": {
+          "continuation_hours": 4.388141360462954,
+          "endpoint": 6.705513796390345,
+          "first_update": 1829,
+          "grid": {
+            "elapsed_seconds": 1810.1083111909684,
+            "overshoot": 0.04321115172078738,
+            "slack_seconds": -63.476790843951306,
+            "step": 1920,
+            "total_hours": 6.3398353496850985
+          },
+          "off_grid_pause": {
+            "count": 42,
+            "elapsed_seconds": [
+              1693.1197768739385,
+              1745.8288967310618
+            ],
+            "steps": [
+              1829,
+              1870
+            ]
+          },
+          "status": "pause_only"
+        },
+        "s30-flat-ar-loop-s42": {
+          "continuation_hours": 5.025336190871894,
+          "endpoint": 7.283405885158313,
+          "first_update": 1680,
+          "grid": {
+            "elapsed_seconds": 1884.5010715769604,
+            "overshoot": 0.0606556918962724,
+            "slack_seconds": -111.18331749150605,
+            "step": 1792,
+            "total_hours": 6.445849853346331
+          },
+          "off_grid_pause": {
+            "count": 37,
+            "elapsed_seconds": [
+              1719.6072278139761,
+              1772.6088204520784
+            ],
+            "steps": [
+              1680,
+              1716
+            ]
+          },
+          "status": "pause_only"
+        },
+        "s35-window-s42": {
+          "continuation_hours": 13.89833060656364,
+          "endpoint": 18.90844497666384,
+          "first_update": 630,
+          "grid": {
+            "elapsed_seconds": 521.1873977461364,
+            "overshoot": 0.014986659844488104,
+            "slack_seconds": 13.710252223116681,
+            "step": 640,
+            "total_hours": 6.168308587313836
+          },
+          "off_grid_pause": {
+            "count": 10,
+            "elapsed_seconds": [
+              480.46963229721956,
+              517.1156212012448
+            ],
+            "steps": [
+              630,
+              639
+            ]
+          },
+          "status": "grid_in_window"
+        }
+      },
+      "projected_counts": {
+        "below_target": 0,
+        "grid_in_window": 1,
+        "overshoot": 0,
+        "pause_only": 3
+      },
+      "search": {
+        "high": 5.653999619418651,
+        "low": 5.1101143701002,
+        "minimum_endpoint": 6.574418162114711,
+        "overlap": true
+      },
+      "total_continuation_hours": 27.612343122782185
+    }
+  },
+  "search": {
+    "high": 6.55914786981092,
+    "low": 5.491379611934723,
+    "minimum_endpoint": 7.626916127687116,
+    "overlap": true
+  },
+  "selection_ready": false,
+  "status": "projected_window",
+  "target_hours": 6.077231190663056,
+  "teacher_clock_sha256": null,
+  "tolerance": 0.02,
+  "upper_hours": 6.198775814476318,
+  "window_from_exit_seconds": {
+    "s27-flat-s42": [
+      1711.5065970444202,
+      1766.201677760388
+    ],
+    "s28-flat-loop-s42": [
+      1691.9364396310496,
+      1746.6315203470172
+    ],
+    "s30-flat-ar-loop-s42": [
+      1718.6226733694866,
+      1773.3177540854542
+    ],
+    "s35-window-s42": [
+      480.20256925328533,
+      534.897649969253
+    ]
+  },
+  "window_seconds": 54.69508071596751
+}

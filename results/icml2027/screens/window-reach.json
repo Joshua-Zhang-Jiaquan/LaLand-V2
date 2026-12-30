@@ -1,0 +1,135 @@
+{
+  "checks": {
+    "full_suffix": {
+      "appends": 5,
+      "batch": 2,
+      "calls_per_layer": 28,
+      "tokens_per_row": 16384
+    },
+    "greedy_prefix_calls": [
+      1,
+      1,
+      1
+    ],
+    "irregular": {
+      "appends": 8,
+      "batch": 3,
+      "calls_per_layer": 11,
+      "tokens_per_row": 2179
+    },
+    "packed": {
+      "appends": 1,
+      "batch": 4,
+      "calls_per_layer": 64,
+      "tokens_per_row": 16384
+    },
+    "probe_prefix": {
+      "appends": 4,
+      "batch": 1,
+      "calls_per_layer": 12,
+      "tokens_per_row": 16352
+    },
+    "regrouped": {
+      "appends": 4,
+      "batch": 1,
+      "calls_per_layer": 12,
+      "tokens_per_row": 16384
+    },
+    "short_suffix": {
+      "appends": 2,
+      "batch": 2,
+      "calls_per_layer": 7,
+      "tokens_per_row": 4096
+    }
+  },
+  "kv_heads": 2,
+  "last_reachable_gap": 28636,
+  "layers": 28,
+  "max_hidden_distance": 28644,
+  "max_previous_ids": 28645,
+  "query_heads": 10,
+  "scope": "geometry_only",
+  "screen": "S35",
+  "source_sha256": "ac1dc6bf320011a02d72f5b65872c47fa7658376cb8c9282a06e3b4126f43e26",
+  "spans": {
+    "131072": {
+      "development_net_ceiling_per_language": 4,
+      "development_two_hit_gate_impossible": false,
+      "earliest_input_for_any_suffix_logit": 102171,
+      "mixed_depth_bins": [
+        2
+      ],
+      "unreachable_depth_bins": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "16384": {
+      "development_net_ceiling_per_language": 20,
+      "development_two_hit_gate_impossible": false,
+      "earliest_input_for_any_suffix_logit": 0,
+      "mixed_depth_bins": [],
+      "unreachable_depth_bins": []
+    },
+    "262144": {
+      "development_net_ceiling_per_language": 2,
+      "development_two_hit_gate_impossible": false,
+      "earliest_input_for_any_suffix_logit": 233243,
+      "mixed_depth_bins": [
+        1
+      ],
+      "unreachable_depth_bins": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "524288": {
+      "development_net_ceiling_per_language": 0,
+      "development_two_hit_gate_impossible": true,
+      "earliest_input_for_any_suffix_logit": 495387,
+      "mixed_depth_bins": [
+        0
+      ],
+      "unreachable_depth_bins": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "65536": {
+      "development_net_ceiling_per_language": 8,
+      "development_two_hit_gate_impossible": false,
+      "earliest_input_for_any_suffix_logit": 36635,
+      "mixed_depth_bins": [
+        4
+      ],
+      "unreachable_depth_bins": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  },
+  "tile": 128,
+  "whole_binding_reachable_through_gap": 28625,
+  "window": 1024
+}

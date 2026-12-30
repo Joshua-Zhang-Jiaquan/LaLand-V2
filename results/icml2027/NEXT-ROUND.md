@@ -54,3 +54,18 @@ export PYTHONPATH="$PWD/experiments/icml2027"
 python -B -S -m calendar_review.remaining | cmp - results/icml2027/qualification/remaining-dec30.json
 python -B -S -m unittest discover -s "$PYTHONPATH/calendar_review/tests" -q
 ```
+
+## How closely can we match training cost?
+
+This rehearsal uses the [24 measured timing histories](qualification/clocks-dec30-30.json) available at 30 completed screens. We priced a hypothetical four-arm continuation to 2,048 updates using the [registered timing rule](../../experiments/icml2027/nomination/README.md). The [simulation](qualification/clock-fit-dec30-30.json) uses timing fields alone. The remaining eight screens can change the roster and threshold.
+
+| Example arm | Projected cumulative H100-hours at 2,048 | First regular save at or above target | Time left before 2% ceiling | Pause steps if restart adds 30 s |
+|---|---:|---:|---:|---:|
+| S27 | 8.0564 | 1,536 | 51.0 s | Regular save fits |
+| S28 | 8.0979 | 1,536 | 31.0 s | Regular save fits by 1.0 s |
+| S30 | 7.6269 | 1,664 | 5.6 s | 1,612–1,648 |
+| S35 | 19.3003 | 640 | 7.0 s | 623–635 |
+
+The nominal 6.0772 to 6.1988 H100-hour interval spans 54.7 wall seconds on eight cards. Estimated additional training costs total 31.22 H100-hours, excluding queues, serving measurements and retries. The first real checkpoint at or above the eventual target must fit the interval. Preserve the optimizer at each crossing. Check the [live clock](../../experiments/icml2027/crossing_review/README.md) before issuing any pause. A missed crossing cannot be replaced by choosing a later checkpoint.
+
+Two independent builds from the scheduler and trainer evidence produced the same estimates. To reproduce the [public timing calculation](../../experiments/icml2027/clock_fit/README.md) use runs 27, 28, 30 and 35 with anchor SHA-256 `ad255bd077748f07c8c23b626a37d68dd11d009c410b356fe4531ad0ff74eb97`.
