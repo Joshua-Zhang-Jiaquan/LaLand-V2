@@ -1,0 +1,37 @@
+\paragraph{Which parts of the prefix help ordinary prediction?}
+We crossed two interventions on the original lexical checkpoint.
+We kept the 16K encoding and absolute positions fixed. The recent
+state uses writes from the final 4K span, removes exact pages only
+when they contributed to that sum, and adjusts the count accordingly.
+The recent search admits only pages from the same span. With the
+full search, a recent state still permits distant exact reads. The
+last row of Table~\ref{tab:readspan} separately encodes the shorter input.
+
+\begin{table}[!ht]
+\caption{Causal prediction on identical suffixes from 256 documents.
+Gain is full minus intervened loss in nats per token. Intervals are
+pointwise 95\% paired document intervals. Counts give documents
+with better, worse or tied loss relative to the full read.}
+\label{tab:readspan}
+\centering
+\footnotesize
+\begin{tabular}{lrrr}
+\toprule
+Read & Loss & Gain [95\% interval] & Better/worse/tied \\
+\midrule
+Full & 7.07434 & --- & --- \\
+Recent state & 7.07100 & 0.00335 [0.00217, 0.00463] & 174/82/0 \\
+Recent search & 7.06334 & 0.01100 [0.00123, 0.02032] & 140/94/22 \\
+Both recent & 7.06142 & 0.01292 [0.00295, 0.02226] & 151/105/0 \\
+Separate 4K & 7.06262 & 0.01172 [0.00189, 0.02103] & 155/101/0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Shortening the additive read improved mean loss while leaving the
+selected pair fixed. Shortening the page search changed
+920 of 2,048 blocks, removing
+1,191 distant page slots. Adding the two separate gains
+overstates their combined effect by 0.00143 [0.00102, 0.00187] nats per token.
+This panel cannot determine whether losing access to distant bindings
+is acceptable for a retrieval task.

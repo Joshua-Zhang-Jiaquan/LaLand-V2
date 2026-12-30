@@ -1,0 +1,35 @@
+\paragraph{Fallback after a declined joint lookup.}
+When the joint rule declines, a local fallback mixes in IDs on the
+lexical pair if a unique longest match to the visible page has at
+least four distinct adjacent pairs and its next four IDs agree
+with the fixed pointer. A stricter fallback additionally requires
+each matching bigram bucket to occur on only one historical page.
+We recombined the recorded outcomes on the existing development
+prompts (Table~\ref{tab:decline}).
+
+\begin{table}[!ht]
+\caption{Exact recovery under fallback rules. The five binding columns
+each use 40 cases. Shift moves the source within its page. Latest
+requests the new value. Other requests an unrelated key.
+The linked column uses 512 questions.}
+\label{tab:decline}
+\centering
+\footnotesize
+\begin{tabular}{lrrrrrr}
+\toprule
+Rule & Intact & Removed & Shift & Latest & Other & Linked \\
+\midrule
+Lexical & 4 & 0 & 0 & 4 & 2 & 235 \\
+Joint & 4 & 0 & 0 & 31 & 2 & 301 \\
+Local fallback & 40 & 0 & 40 & 31 & 40 & 303 \\
+Singleton fallback & 39 & 0 & 38 & 31 & 33 & 301 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Relative to the joint rule, the singleton condition improved intact
+minus removed recovery by 87.5 [77.5, 97.5] percentage points. All 512
+linked exact indicators were unchanged. Linked loss changed by
+0.0038 [-0.0025, 0.0121] nats per token. The large single-key gain uses previously
+examined layouts. The table does not establish an improvement on
+new documents or an acceptable cost on ordinary language.

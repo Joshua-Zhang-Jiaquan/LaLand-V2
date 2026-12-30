@@ -1,0 +1,11 @@
+\paragraph{Sharing the two update maps.}
+We compared the local two-update model with an independently trained
+variant at the same exposure. Giving each update its own weights added
+282,080 parameters. The resulting model had a 16K text
+loss of 7.0671 compared with 7.0249 for the shared model.
+The untied minus shared differences were 0.0421 [0.0346, 0.0496] nats per text
+token and 0.0598 [0.0226, 0.0983] nats per linked answer token. Exact linked
+recovery changed from 242 to 232
+of 512, a difference of -1.95 [-3.32, -0.39] percentage points. These
+pointwise 95\% intervals cover paired document variation at a single
+training seed. Parameter counts and initialization can both differ.

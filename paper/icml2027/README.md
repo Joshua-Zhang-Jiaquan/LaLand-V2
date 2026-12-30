@@ -2,7 +2,7 @@
 
 [Compiled working draft](main.pdf) · [Prior work and claim limits](PRIOR_WORK.md) · [Figure generator](figure.py)
 
-The draft has not been submitted. The review footer comes from the official template. The manuscript reports development and synthetic measurements, plus a separate training-only comparison of two rules for accepting copies. The paired development results cover routing, the frozen reader, a protected-search H100 replay, six state comparisons, an eight-cell stack, decoder and state comparison and five frozen prefix interventions at one training seed. Synthetic H100 operator checks cover lengths up to 65,536 positions, without training a long-context model. Confirmation remains outside this draft. Human verification and a final anonymity review are pending. No submission or release is authorized by this directory.
+The draft has not been submitted. The review footer comes from the official template. The manuscript reports development and synthetic measurements, plus a separate training-only comparison of two rules for accepting copies. The paired development results cover routing, the frozen reader, a protected-search H100 replay, tied and untied state updates, an eight-cell architecture comparison, prefix interventions, fallback after declined lookups and the separate effects of recent state and recent page search. The screens use one training seed. Synthetic H100 operator checks cover lengths up to 65,536 positions, without training a long-context model. Confirmation remains outside this draft. Human verification and a final anonymity review are pending. No submission or release is authorized by this directory.
 
 ## Build and review
 
@@ -55,8 +55,9 @@ Run the standard-library checks from this directory.
     python frequency_records.py --render
     python language_records.py --render
     python joint_records.py --render
+    python read_records.py --render
     python loop_records.py --render
-    python -m unittest -q test_decoder_records test_stack_records test_copy_records test_operator_records test_shared_records test_value_records test_placement_records test_lookup_records test_frequency_records test_precision_records test_language_records test_joint_records test_loop_records test_inventory
+    python -m unittest -q test_decoder_records test_stack_records test_copy_records test_operator_records test_shared_records test_value_records test_placement_records test_lookup_records test_frequency_records test_precision_records test_language_records test_joint_records test_loop_records test_read_records test_inventory
     python verify.py
 
 The independent graph checks require NumPy. The [operator verifier](../../experiments/icml2027/long_probe/README.md) checks the registered source identity, full safety schema, thresholds and timing arithmetic. Run these commands from this directory.
@@ -75,7 +76,7 @@ Run this check from this directory after integration with the published aggregat
 
     python verify.py --phase-a ../../results/icml2027/phase-a
 
-The checker reads 11 pilot aggregates, one synthetic order probe and 91 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 22 tables and 97 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
+The checker reads 11 pilot aggregates, one synthetic order probe and 95 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 24 tables and 106 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
 
 | Evidence | Aggregate files | Scope |
 |---|---|---|
@@ -97,6 +98,8 @@ The checker reads 11 pilot aggregates, one synthetic order probe and 91 addition
 | Single shared pair | shared-generation.json, shared-transitions.json and copy-calibration-generation.json | Recompute the four-cell interaction from matched outcomes. Compare binary correctness and likelihood with separate search. |
 | Joint decision | joint-generation.json, joint-text.json and joint-direct.json | Check the exact and first-ID margins, matched answer loss, direct decisions and the cost of declining a proposal. |
 | Phrase postings | phrase.json and phrase-natural.json | Check whether an intervention preserving direct synthetic replies also finds evidence in ordinary documents. |
+| Tied and untied model | s21-local-s42.json, s33-untied-s42.json and paired.json | Rebuild the paired text and answer effects. Check only the 33–21 contrast and metadata in the growing table. |
+| Read interventions | read-horizon.json and direct-match-generation.json | Verify routing changes, document gains, answer counts and fallbacks on development cases. |
 | Local loop at inference | s21-loop-generation.json and s21-loop-transitions.json | Separate projection and tied updates, check turnover in correctness and verify paired loss changes. |
 | Selective copying | signature_dev/generation.json and shared generation records | Count generated answers and proposal accuracy separately. |
 | Prefix frequency | prefix_counts/evidence.json and guarded_counts/evidence.json | Distinguish the fitted shuffle from the fixed inverse exponent. Keep the majority of higher-loss rows visible. |
