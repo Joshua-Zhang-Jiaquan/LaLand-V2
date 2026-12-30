@@ -561,3 +561,7 @@ The [1B calendar sensitivity](../../experiments/icml2027/calendar_review/OUTER.m
 ## 2026-12-30 03:21 UTC
 
 [An independent prefix scan](../../experiments/icml2027/direct_match/SYNTHETIC.md) agreed with the lexical fallback on all 252 generated decisions. Requiring singleton counts blocked 14 stale copies and 56 correct copies. Both policies accepted all 14 examples with an absent near key. Reversing replacement age held the counts and observed pair fixed while reversing correctness. The synthetic test supplied the proposals. It cannot establish accuracy of a trained model.
+
+## 2026-12-30 03:27 UTC
+
+The [generated training comparison](../../experiments/icml2027/row_replay/README.md) repeated all eight settings twice. Keeping serial rows and dropping inner checkpoints preserved the measured update and reduced counted matrix work by 14.29–16.18%. Pairing rows left every route and score unchanged but changed gradients in every condition. BF16 global relative L2 discrepancies reached 0.002094. Twenty CPU tests passed. The small models omit the learned copy head. No H100 speed, memory or quality claim follows.
