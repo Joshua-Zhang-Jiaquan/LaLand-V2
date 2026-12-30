@@ -687,3 +687,9 @@ Both [S13](screens/s13-gated-unadjusted-s42.json) and [S35](screens/s35-window-s
 [Count adjustment](screens/MEMORY-GATES.md) reduced additive 16K loss by 0.3182 nats/token. With both gates the reduction was 0.0288 and its interval included zero. No gated variant recovered a linked answer. The [window control](screens/AR-CONTROLS.md#sliding-window-control) led ordinary loss by 0.5791 over S30 but took 5.056 billed H100-hours and recovered no linked answers. A trace audit found 69.3 times as many fused attention calls as dense S34. The timing comparison remains conditional on this implementation.
 
 After terminal reconciliation S18 and S19 each received one eight-card reservation at priority 4. S15 and S16 started, bringing the shared group to 16 running and 16 queued. The next comparisons cover the retained background and the three remaining single-pass controls.
+
+## December 30 at 06:54 UTC
+
+The paired [S21 text diagnostic](screens/S21-LOOP.md#ordinary-text) is complete at 4,096 and 16,384 positions. On the 16K panel, two minus one changed loss by −0.00000031 nats/token [−0.00003165, +0.00003056]. Every domain interval included zero. Projection alone remains a useful control. The earlier generation comparison had no exact-answer changes between projection, one and two iterations. Two reviews reproduced all 310 text estimates and intervals. CPU interruptions delayed the shorter run, which resumed at verified batch boundaries.
+
+The separate S17 read-horizon answer study started on development prompts. These diagnostics leave the ranking, active screens and all held-out work unchanged.

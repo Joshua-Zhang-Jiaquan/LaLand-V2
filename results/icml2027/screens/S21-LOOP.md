@@ -2,7 +2,7 @@
 
 **No change in answer correctness was detected from either update on this frozen checkpoint.** With just the projected state, one update or two updates, S21 recovered 242/512 linked answers, 6/40 intact single keys and 0/40 after removal. We checked the correctness of each presentation. Neither the first-ID flag nor the exact-answer flag changed on any of the 592 presentations across those three conditions. This does not imply identical logits or identical wrong answers.
 
-The primary outcome is **two minus one in ordinary 16K causal NLL**. That measurement remains open. The answer comparison cannot settle the role of iterative computation in language modeling or in training.
+At 16K, the second update changed ordinary text loss by **−0.00000031 nats/token**. Its paired 95% interval ran from −0.00003165 to +0.00003056. The primary result leaves the direction unresolved. This test changes inference on one trained model. Training with fewer updates remains a separate question.
 
 [Registered design](../../../experiments/icml2027/loop_effect/DESIGN.md) · [Frozen checkpoint](s21-local-s42.json) · [Full generation results](s21-loop-generation.json) · [Paired correctness changes](s21-loop-transitions.json) · [Reproduction](../../../experiments/icml2027/loop_effect/README.md)
 
@@ -33,7 +33,30 @@ Lower is better. Projection minus bypass also reduced intact single-key loss by 
 
 The projection accounts for the observed linked loss reduction. Its input includes the learned prefix plan and the retrieved-value summary. This intervention cannot tell which input matters more. The truncated variants were never trained separately. A small marginal effect at inference does not establish that the learned cell was unnecessary during training. Keep the registered recurrent, persistent, latent and single-pass comparisons intact.
 
+## Ordinary text
+
+The [text record](s21-loop-text.json) covers 256 documents, 64 each in English, Chinese, mathematics and QA. Both lengths use the same 65,536 scored suffix tokens. Loss is in nats/token. Each interval uses 10,000 paired draws within domains.
+
+| Plan | 4K loss | 16K loss | 4K minus 16K | 16K first-slot loss |
+|---|---:|---:|---:|---:|
+| Bypass | 7.01750164 | 7.02605995 | −0.00855831 | 6.45175 |
+| Projection | 7.01545648 | 7.02488324 | −0.00942676 | 6.46338 |
+| One | 7.01546894 | 7.02488550 | −0.00941656 | 6.46333 |
+| Two | 7.01543721 | 7.02488518 | −0.00944798 | 6.46336 |
+
+| Paired change | 4K loss with 95% interval | 16K loss with 95% interval |
+|---|---:|---:|
+| Two minus one | −0.00003173 [−0.00006423, +0.00000072] | −0.00000031 [−0.00003165, +0.00003056] |
+| Two minus projection | −0.00001928 [−0.00005250, +0.00001475] | +0.00000194 [−0.00003044, +0.00003501] |
+| Two minus bypass | −0.00206443 [−0.00322154, −0.00104821] | −0.00117477 [−0.00256159, +0.00005973] |
+| One minus projection | +0.00001245 [−0.00002231, +0.00004531] | +0.00000226 [−0.00002526, +0.00003064] |
+| Projection minus bypass | −0.00204516 [−0.00320341, −0.00102576] | −0.00117671 [−0.00256256, +0.00005731] |
+
+All four domain intervals for the primary contrast included zero. The change in 4K minus 16K loss for two versus one was −0.00003142 [−0.00007508, +0.00001165]. At 16K, adding the projection raised loss on the first slot of each block by 0.01163 [0.00720, 0.01607]. The average input RMS at 16K was 1.31595 for the bypass plan. The RMS of the successive changes was 0.43000 for projection, 0.00224 for one and 0.00222 for two. These measurements support keeping projection alone as an explicit control when testing a new loop.
+
 ## Checks
+
+Both completed text packets contain all 128 registered two-document batches per length. The shorter run resumed from a verified progress digest after CPU interruptions. Two separate reviews agreed byte for byte and each reproduced 310 estimates and intervals from the scored rows. The [public text validator](../../../experiments/icml2027/loop_results/text.py) accepts SHA-256 `08fd4f6249562f3f82fc5302e40490dd96af3c7c7f3c2af974d6bd139027aaa7`. The ten aggregate tests passed.
 
 Both fresh reviews agreed byte for byte. A second calculation using direct document indexing reproduced 432 estimates and intervals in each review. The comparison resampled 10,000 times within the original language and task strata. The [public validator](../../../experiments/icml2027/loop_results/generation.py) recomputes cell differences, verifies the document and token accounting, and checks the gains and losses against each arm's margins. Seven generated or mutation tests passed. The transition counts were reconstructed twice from the authenticated generation packet. Only aggregate evidence is published.
 
