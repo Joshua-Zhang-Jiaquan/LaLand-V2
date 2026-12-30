@@ -2,6 +2,8 @@
 
 [Plan](../NEXT-ROUND.md) · [Seed-42 baseline table](../LATEST.md) · [Shortlist calculation](../qualification/shortlist-38.json) · [Admission record](admission.json)
 
+**December 30 at 11:33 UTC.** All eight [independent scores](../DAY-2026-12-30.md#independent-scoring-at-matched-cost) passed review. S37 led in text prediction. S27 led in net exact recovery at matched cost. The registered comparison selected S30 and S37 for development review. Proceed to controlled reader profiling. Confirmation remains sealed.
+
 **December 30 at 09:25 UTC.** All four models now have a first checkpoint in the registered cost interval. The [comparison at equal positions](#six-common-checkpoints-through-update-1152) still favors S37 for prediction and shorter context for all four readers. The decision requires a separate matched evaluation.
 
 ## First checkpoints at matched trainer cost

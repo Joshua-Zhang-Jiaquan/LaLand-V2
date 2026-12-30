@@ -48,3 +48,36 @@ Before admitting the three pairs, run evidence.confirmation_window with all six 
 The internal review reuses evaluation.decision for seed/document bootstrap, 10,000 draws, joint seed wins, 0.5% NLL and five-point recovery gains, language-specific floors and evidence strictly beyond 262,144 positions. Require positive lower bounds on intact context against all three counterfactuals. Inspect all paired serving times against 1.30× and target prefill exponent at most 1.2. Three training seeds give weak information about run-to-run variation. Confirmation is 60B positions at seeds 42–44 and requires separate review before a 20B-position 1B pair at seed 45. Any further stage requires separate funding.
 
 The [external comparison](COMPARISON.md) has its own reference, statistics and cost gates. No result here establishes superiority over Qwen or supports a submission decision.
+
+## Operator commands
+
+Keep the batch, ticket, reviewer pins, logs and previews outside Git under private permissions. Use the package imports from the exact training commit, including when the reporting scripts come from a later checkout. The scripts do not edit the training snapshot. With the paths set as above, set `OPS` to the absolute path of the checkout containing these scripts.
+
+Prepare a private JSON object with the following fields.
+
+| Field | Source |
+|---|---|
+| commit, release | Reviewed training commit and SHA-256 of its files.sha256 |
+| packet, packet_pin | Reviewed development replay and its independently verified canonical digest |
+| operation | Original approved scoring operation |
+| layouts, extensions | Ordered layout digests and selected pairs per cycle. Start with a single empty list of pairs. |
+| jobs | One to four objects with arm, steps, minutes and optional repair |
+
+~~~bash
+umask 077
+python "$OPS/scripts/icml2027-iterative-operation.py" --private "$PRIVATE" prepare "$REQUEST" > "$BATCH"
+~~~
+
+Read the complete proposal, independently verify the ticket digest and inspect the release, recipe, next attempt and costs. Supply that digest as REVIEW. Use one ID from configs per operation. Running the next command stages the approved ticket exclusively if absent, reads the live scheduler and prints a preview. It never creates a job. The operations owner can append `--dispatch` once for the same reviewed worker after checking the preview.
+
+~~~bash
+python "$OPS/scripts/icml2027-iterative-operation.py" --private "$PRIVATE" worker \
+  --pilot "$PILOT" --review "$REVIEW" --id "$ID" "$BATCH"
+~~~
+
+Reconcile the ledger after exit. Review the observations before starting any continuation. The read-only exporter checks the active endpoint and all prior allocations for each named arm. It expects unrepaired Round A models at the same step in cycle one. The profile covers only updates 21 to 120. The maximum gradient spans the entire observed training trace. Trainer time includes the student run and the cost of executing any teacher. Scientific time adds that teacher's original preparation cost. The scheduler column counts the actual student allocations.
+
+~~~bash
+python "$OPS/scripts/icml2027-iterative-review.py" --private "$PRIVATE" \
+  --commit "$COMMIT" --steps 120 A0 A2 A3 A4
+~~~

@@ -4,13 +4,13 @@ This offline review targets [Qwen3.5-9B-Base at 68c46c4](https://huggingface.co/
 
 ## Reference audit
 
-The [public file inventory](https://huggingface.co/api/models/Qwen/Qwen3.5-9B-Base/revision/68c46c4b3498877f3ef123c856ecfde50c39f404?blobs=true) lists four weight shards. The index declares 775 tensors and 19,306,216,416 tensor bytes. During development we checked the public configuration, tokenizer, tokenizer settings and index against the Git blob or LFS identifiers. The tokenizer file matches the [audited BPE](../reference_audit/README.md). Full weights and runtime behavior remain unverified.
+The [public file inventory](https://huggingface.co/api/models/Qwen/Qwen3.5-9B-Base/revision/68c46c4b3498877f3ef123c856ecfde50c39f404?blobs=true) lists four weight shards. The index declares 775 tensors and 19,306,216,416 tensor bytes. During development we checked the public configuration, tokenizer, tokenizer settings and index against the Git blob or LFS identifiers. The tokenizer file matches the [audited BPE](../reference_audit/README.md). On December 30, all four downloaded shards matched their independently pinned sizes and SHA-256 digests. A separate safetensors readback checked all 775 names, shard assignments, shapes, dtypes and tensor byte counts. The files contain 9,653,100,528 BF16 elements and 3,840 FP32 elements. The [verification record](../../../results/icml2027/qualification/qwen9b-snapshot.json) covers checkpoint and tokenizer integrity. With Transformers 5.3.0 the CPU rotary layer returned finite results at every position, and one-position calls matched the last position of each 8,192-position chunk within 1e-6. The maximum squared norm error was below 4e-7 in both modes. Full-model logits, cache parity and benchmark results remain open.
 
 From the repository root, verify a separately staged, immutable local snapshot before scoring.
 
 ```sh
 export PYTHONPATH="$PWD/experiments/icml2027:$PWD/experiments/hl-block200:$PWD"
-python -c 'from iterative.comparison import verify_snapshot; import sys; print(verify_snapshot(sys.argv[1]))' "$REF"
+OMP_NUM_THREADS=1 HF_HUB_OFFLINE=1 python scripts/icml2027-qwen9b-audit.py "$REF"
 ```
 
 Use the original text configuration through 262,144 positions, including output. At 524,288 use a separate instance with `text_config.rope_parameters = rope(524288)` and the runtime cap set to 524,288. The [Qwen extension guidance](https://huggingface.co/Qwen/Qwen3.5-9B#processing-ultra-long-texts) recommends static YaRN factor 2 at this length. Preserve the snapshot unchanged. Verify the effective runtime settings, finite logits and cached versus recomputed decoding on independent synthetic probes at both limits. Keep two independently reviewed receipts. A configuration alone proves no extension quality.

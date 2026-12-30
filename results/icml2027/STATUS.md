@@ -787,3 +787,7 @@ The separate [offline cost witness](../../experiments/icml2027/cost_witness/READ
 ## 2026-12-30 · Four terminal receipts and iterative reader v1
 
 The [daily review](DAY-2026-12-30.md) compares the verified automatic endpoints. All models favored the shorter prefix. The [next experiment](../../experiments/icml2027/iterative/README.md) holds the archive and retrieval budget fixed while changing the read query. The independent scoring allocation uses the original development protocol and release.
+
+## 2026-12-30 11:33 UTC
+
+All eight [independent scores](DAY-2026-12-30.md#independent-scoring-at-matched-cost) passed review. S37 led in text prediction. S27 led in net exact recovery at matched cost. The registered comparison selected S30 and S37 for development review. Proceed to controlled reader profiling. Confirmation remains sealed. The repeat evaluation cost 5.6956 H100-hours.
