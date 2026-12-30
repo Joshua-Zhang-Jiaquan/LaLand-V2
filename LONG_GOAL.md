@@ -26,6 +26,7 @@
 ## Evidence behind the current choices
 
 * [Sharing two historical pages](results/icml2027/screens/SHARED.md) and copying raw IDs raised linked recovery from 235/512 to 363/512 at 16K. The ordinary-text cost and reliance on regular formats motivated [selective copying](results/icml2027/screens/SIGNATURE.md). A separate [conservative rule](results/icml2027/screens/CALIBRATION.md) accepted zero of 16,384 linked proposals on a second training packet. Retire that rule.
+* [Direct joint execution](results/icml2027/screens/JOINT.md#execution-and-limits) matched recorded decisions on all 752 queries. At 16K, the rule recovered 301/512 linked answers with a much smaller ordinary-text cost than copying on every query. Of the 66 gains over the lexical reader, 64 came from the same indirect lookup format. Net single-key recovery stayed at 4/40. Check unfamiliar layouts before treating this as a general solution.
 * [Phrase postings](results/icml2027/screens/PHRASE-NATURAL.md) retained all 720 direct evidence pages in a synthetic interference test. Their effect on ordinary text was uncertain, and coverage of the next four IDs fell at both lengths. Keep the original postings.
 * [One versus two trained state updates](results/icml2027/screens/STATE.md) showed lower causal loss with two at the same number of positions, with no clear linked-answer gain at the endpoint. Evaluate the cost of the extra computation separately. These findings do not demonstrate long-distance transfer or an advantage over the external reference.
 
@@ -34,6 +35,8 @@
 A full run follows 16,384 → 65,536 → 131,072 → 262,144 → 524,288 positions with the alignment update specified in [the schedule](PLAN.md#data-objective-and-gates). Require a finite hardware profile, reproducible restart, at least 14 of 20 correct regions and two net exact recoveries per language, and no more than 2% short-language regression. The 131K check is required before further advancement. Keep the earlier standalone 524K test stopped.
 
 The primary matched-cost thresholds are a 0.5% relative improvement in causal loss and a five-percentage-point increase in net exact recovery. Require positive lower paired 95% bounds, at least two jointly positive seeds, 70% region recall, 20% net exact in each language and positive independent far-distance evidence. Keep the [uncertainty limits](experiments/icml2027/confirmation/README.md) explicit. With three pairs the secondary exact sign-flip tests cannot reach 0.05. Report all registered outcomes including those that miss a target.
+
+Use the [independent training record](experiments/icml2027/benchmark_review/LINEAGE.md) for each benchmark roster. For 524K serving, the full-cache 1B controls require 144 GiB of persistent BF16 K/V for eight requests. A [four-device alternative](experiments/icml2027/replica_serving/README.md) passed small CPU checks. Report it separately if measured on hardware. Keep the one-device primary comparison intact.
 
 Measure first-token latency, generation time and energy, memory and cost per correct answer at batch sizes 1 and 8. Require serving time at most 1.30 times the efficient control. Target a prefill scaling exponent at most 1.2. Report actual index work and archive storage. A single reused pair can still require extra posting probes.
 

@@ -75,7 +75,7 @@ Run this check from this directory after integration with the published aggregat
 
     python verify.py --phase-a ../../results/icml2027/phase-a
 
-The checker reads 11 pilot aggregates, one synthetic order probe and 90 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 22 tables and 97 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
+The checker reads 11 pilot aggregates, one synthetic order probe and 91 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 22 tables and 97 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
 
 | Evidence | Aggregate files | Scope |
 |---|---|---|
@@ -95,7 +95,7 @@ The checker reads 11 pilot aggregates, one synthetic order probe and 90 addition
 | Stack, decoder and cell | factorial-full.json, S27–S30, eight additional trajectories | Complete 2 × 2 × 2 exploratory screen and the change in 4K versus 16K benefit |
 | Second address reader | selector-generation.json, selector-text.json, copy-calibration-training.json, copy-calibration-ordering.json, copy-support.json and signature-gate.json | Frozen two-reader generation, collateral language loss and training-only copy decisions |
 | Single shared pair | shared-generation.json, shared-transitions.json and copy-calibration-generation.json | Recompute the four-cell interaction from matched outcomes. Compare binary correctness and likelihood with separate search. |
-| Joint decision | joint-generation.json and joint-text.json | Check the exact and first-ID margins, matched answer loss and the cost of declining a proposal. |
+| Joint decision | joint-generation.json, joint-text.json and joint-direct.json | Check the exact and first-ID margins, matched answer loss, direct decisions and the cost of declining a proposal. |
 | Phrase postings | phrase.json and phrase-natural.json | Check whether an intervention preserving direct synthetic replies also finds evidence in ordinary documents. |
 | Local loop at inference | s21-loop-generation.json and s21-loop-transitions.json | Separate projection and tied updates, check turnover in correctness and verify paired loss changes. |
 | Selective copying | signature_dev/generation.json and shared generation records | Count generated answers and proposal accuracy separately. |

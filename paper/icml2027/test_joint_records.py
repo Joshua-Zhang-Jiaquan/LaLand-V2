@@ -17,6 +17,20 @@ class TestJoint(unittest.TestCase):
     def test_render(self):
         j.verify()
 
+    def test_wrong_direct_decision_or_work(self):
+        for field, value in (("max_first_nll_error", 1e-6), ("bank_preparations", 1504),
+                             ("pointer_extra_lookups", 0), ("mismatched_queries", 2)):
+            d = self.fresh()
+            d["joint-direct.json"]["execution"]["overall"][field] = value
+            with self.assertRaises(ValueError):
+                j.render(d)
+
+    def test_unequal_direct_correctness(self):
+        d = self.fresh()
+        d["joint-direct.json"]["execution"]["linked"]["first"] -= 1
+        with self.assertRaises(ValueError):
+            j.render(d)
+
     def test_reject_unsupported_transfer(self):
         d = self.fresh()
         d["phrase-natural.json"]["results"]["decision"]["replay_justified"] = True

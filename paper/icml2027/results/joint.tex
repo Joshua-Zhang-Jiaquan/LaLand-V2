@@ -3,8 +3,13 @@ We also used the fixed lookup to choose which two pages to read.
 On acceptance the joint rule uses the protected pair and mixes
 in the ID reader. On rejection it restores the lexical pair
 and uses only the neural prediction. This exploratory comparison
-recombines recorded outcomes on the same development documents.
-Table~\ref{tab:joint} shows why the choice of pages matters.
+recombines recorded outcomes on the same development documents
+(Table~\ref{tab:joint}). Direct CPU generation in BF16 on all
+752 prompts (512 linked and 240 single-key presentations)
+reproduced the page choices, correctness indicators and both measured
+losses exactly. Each prompt needed one bank and an extra pointer
+lookup. This check cannot establish a latency gain or identical
+incorrect completions.
 
 \begin{table}[!ht]
 \caption{Joint decision on the lexical checkpoint. Exact and first-ID
@@ -27,7 +32,7 @@ Joint & 301 & 388 & 1.907 & 7.0627 & 7.0743 \\
 \end{tabular}
 \end{table}
 
-The joint rule accepted 144 queries. Relative to the lexical
+The joint rule accepted 144 linked queries. Relative to the lexical
 checkpoint it gained 66 exact answers and lost none, a change
 of 12.89 points [10.55, 15.43].
 Of these gains, 64 involved indirect lookups and 2 involved

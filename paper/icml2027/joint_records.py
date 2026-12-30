@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
 SCREENS = REPO / "results/icml2027/screens"
 SOURCES = {
+    "joint-direct.json": "5d8f9713d3bad3cc319067a1029b84377fdf1847895f9143e655e3aea86921d1",
     "phrase-natural.json": "67274caa87f44aa7c33afa6636108585552612b5991b69e7f3ce6c5b70bf6b55",
     "joint-generation.json": "f1172c2b0ac746eb3e0d4e246f05d945c7ce29ca8d037739af6a54406b9a97c4",
     "joint-text.json": "8c7af900d50d264003734efeff2410e919c7e561848bad4fdfbaec0d6d8b914b",
@@ -34,7 +35,9 @@ def need(ok, label):
 def load():
     sys.path.insert(0, str(REPO / "experiments/icml2027"))
     try:
-        from route_results import report
+        from route_results import report, release
+
+        release.load()
         from phrase_results import report as phrases, natural as transfer
 
         need(report.review(), "joint criteria changed")
@@ -62,6 +65,23 @@ def render(d):
             and doc["development_component_passed"] is True,
             "scope or status changed",
         )
+    execution = d["joint-direct.json"]["execution"]
+    run = execution["overall"]
+    expected = g["results"]["totals"]
+    need(
+        execution["passed"] is True
+        and run["queries"] == sum(x["queries"] for x in expected.values()) == 752
+        and run["mismatched_queries"] == 0
+        and run["max_causal_nll_error"] == run["max_first_nll_error"] == 0
+        and run["bank_preparations"] == run["index_queries"] == run["queries"]
+        and run["pointer_extra_lookups"] == run["queries"]
+        and all(
+            execution[k][v] == x["joint_" + v]
+            for k, x in expected.items()
+            for v in ("first", "exact")
+        ),
+        "direct execution changed",
+    )
     linked = g["results"]["linked"]
     tasks = {k: r["counts"] for k, r in linked["tasks"].items()}
     net = g["results"]["single"]["net"]["counts"]
@@ -120,8 +140,13 @@ We also used the fixed lookup to choose which two pages to read.
 On acceptance the joint rule uses the protected pair and mixes
 in the ID reader. On rejection it restores the lexical pair
 and uses only the neural prediction. This exploratory comparison
-recombines recorded outcomes on the same development documents.
-Table~\ref{{tab:joint}} shows why the choice of pages matters.
+recombines recorded outcomes on the same development documents
+(Table~\ref{{tab:joint}}). Direct CPU generation in BF16 on all
+{run['queries']} prompts ({execution['linked']['queries']} linked and {execution['single']['queries']} single-key presentations)
+reproduced the page choices, correctness indicators and both measured
+losses exactly. Each prompt needed one bank and an extra pointer
+lookup. This check cannot establish a latency gain or identical
+incorrect completions.
 
 \begin{{table}}[!ht]
 \caption{{Joint decision on the lexical checkpoint. Exact and first-ID
@@ -141,7 +166,7 @@ Rule & Exact & First & Answer & 4K & 16K \\
 \end{{tabular}}
 \end{{table}}
 
-The joint rule accepted {gain['accepted']} queries. Relative to the lexical
+The joint rule accepted {gain['accepted']} linked queries. Relative to the lexical
 checkpoint it gained {gain['wins']} exact answers and lost none, a change
 of {100*gain['estimate']:.2f} points [{100*gain['ci95'][0]:.2f}, {100*gain['ci95'][1]:.2f}].
 Of these gains, {task['related']} involved indirect lookups and {task['update']} involved
