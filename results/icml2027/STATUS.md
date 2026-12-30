@@ -647,3 +647,9 @@ The [dense single-pass control S34](screens/s34-dense-s42.json) completed 512 up
 The synchronized profile measured 424,391 positions/s, 98.67% GPU busy and 71.93 GiB per device (90.31%). S34 cost 1.773 scheduler H100-hours. Both exports, both paired recomputations and both private nomination previews agreed. The [25 verified endpoints](LATEST.md) cost 49.90 H100-hours in total. S34 passed profile qualification. Thirteen results remain before nomination.
 
 S10 and S11 were running and S35 was queued after S34 exited. The 16 running cards, eight queued cards and eight other commitments filled the shared cap. A CPU replay stopped after unit 96 of 128 and retained its verified progress file. No GPU training was interrupted by that stop.
+
+## December 30 at 06:08 UTC
+
+The [S10 write gate](screens/s10-write-s42.json) lowered 16K causal loss from 7.4289 for S08 to 7.4041. The [paired difference](screens/README.md) was −0.0248 nats per token [−0.0435, −0.0061]. Both recovered 0/512 linked answers and zero net single keys. S10's own 16K loss remained 0.0882 above its 4K loss. The 411,781 positions/s profile measured 98.38% GPU busy and 71.96 GiB per card (90.35%). This single-seed comparison supports a small text improvement under this recipe only.
+
+The scheduler briefly returned an unresolved commitment while S10 exited. We waited for a verified terminal receipt before admitting S12. The following snapshot showed S11 and S35 training, S12 queued and eight shared commitments. Two exports, paired replays and nomination previews matched. [26 of 38](LATEST.md) screens are verified at 51.88 scheduler H100-hours. All 20 profiles beyond the objective stage passed, with 12 results outstanding.

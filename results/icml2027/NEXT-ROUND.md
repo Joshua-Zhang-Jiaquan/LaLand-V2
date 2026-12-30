@@ -1,5 +1,7 @@
 # Next training round
 
+**December 30 at 06:08 UTC.** [S10](screens/s10-write-s42.json) is the 26th verified endpoint. It improved 16K text loss over S08 without adding an exact linked answer. S11 and S35 were running. S12 was queued. S13 and S15 are next as slots open. All 20 available post-objective profiles qualify for consideration. Keep all four finalist slots open until the remaining 12 results are resolved.
+
 **December 30 at 06:02 UTC.** [S34](screens/s34-dense-s42.json) became the 25th verified screen. It scored 6.6297 on 16K text and recovered zero linked answers. The [S24 diagnostic](screens/STATE.md#does-aligning-the-sampling-seed-help-the-persistent-latent-model) finished. S10 and S11 were training and S35 was queued. S12 and S13 are next in the admission order. The schedule below remains the original full-round estimate.
 
 **December 30 at 05:10 UTC.** Scheduler access returned and [S33](screens/s33-untied-s42.json) completed successfully. That brings the count to [24 verified endpoints out of 38](LATEST.md). The S10 write gate, S34 dense control and S24 seed evaluation were each queued at priority 4 for eight H100s. Another project in the shared group held eight, filling the 32-card commitment limit. S11 is next when an eight-card slot opens. See the [dated log](STATUS.md) for subsequent receipts.
