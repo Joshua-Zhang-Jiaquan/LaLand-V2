@@ -84,3 +84,7 @@ The [two-volume update](../../../experiments/icml2027/transfer_storage/README.md
 ## Full rows at 16K and 65K
 
 The [row retention study](../../../experiments/icml2027/row_retention/README.md) replicated 24 generated settings twice. Retaining CE and layer activations within each segment saved 15.88% of counted matrix work for the masked recipe and 16.16% for the causal recipe relative to cast reuse. At 65,536 positions the sampled peaks rose from 21.99 to 45.07 GiB and from 21.89 to 46.85 GiB respectively. These CPU shape traces support testing a speed versus memory tradeoff on hardware after the evidence gates. They establish neither training throughput nor 524K feasibility.
+
+## First publication within the cost window
+
+The [continuation clock review](../../../experiments/icml2027/crossing_review/README.md) reconstructed 18 matched screen histories twice. The median ordinary update was 1.262 seconds for the 14 masked recipes and 1.450 for the four autoregressive recipes. The median extra time at regular evaluations was 17.978 and 3.593 seconds respectively. Forecast evaluation, publication and restart costs explicitly, and use the first actual checkpoint crossing for comparison.
