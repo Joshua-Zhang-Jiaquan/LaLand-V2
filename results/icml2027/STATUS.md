@@ -573,3 +573,15 @@ The [generated training comparison](../../experiments/icml2027/row_replay/README
 ## 2026-12-30 03:41 UTC
 
 [Two prefix-only audits](../../experiments/icml2027/direct_blocks/README.md) reproduced the 4,096 S17 text decisions. The singleton condition permitted 10 additional copy blocks at 4K and five at 16K. Accounting for which documents include more than one decision, both rule comparisons together require 219 matched two-row replays. We added resumable checks for the independent repetition. The inventory establishes panel-specific bounds and leaves the paired loss estimates open.
+
+## 2026-12-30 04:06 UTC
+
+[Selective replay](../../experiments/icml2027/selective_replay/README.md) reproduced the 20 generated settings in fresh processes. All 32 small BF16 updates agreed exactly with native execution. At 1B shape, retaining both layers and vocabulary projections reduced counted work by 15.88% for masked training and 16.16% for causal training. Sampled tensor peaks increased to 40.85 and 42.99 GiB on a fresh 4K segment. The [complete-row design](../../experiments/icml2027/row_retention/DESIGN.md) now accounts for previously committed state and pages. There is no measured H100 speedup.
+
+## 2026-12-30 04:13 UTC
+
+[Two historical posting IDs](../../experiments/icml2027/posting_check/README.md) resolved 45 false vetoes in 132 generated challenges. The check recognized 86 of 89 exact singleton runs and rejected all 43 true repetitions. Overflow still cost three valid matches. The occupancy calculation for longer histories assumes uniform independent draws and conditions on a usable source. The standalone 524K evaluation remains on hold.
+
+## 2026-12-30 04:23 UTC
+
+Scheduler access remains unavailable. There are [23 verified endpoints](LATEST.md), one additional local S33 endpoint awaiting scheduler reconciliation and fourteen outstanding screens. No new GPU work was submitted. The [S17 horizon audit](../../experiments/icml2027/horizon_results/README.md) and the S21 ordinary-text study resumed after a shared CPU memory spike. The first unsealed fallback text pass was stopped before producing an aggregate. Two complete [batch-sealed runs](../../experiments/icml2027/direct_blocks/README.md) must agree before the conditional model execution check. The 38-arm roster and locked data boundaries remain unchanged.
