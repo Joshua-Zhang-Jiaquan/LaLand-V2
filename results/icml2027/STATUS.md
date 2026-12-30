@@ -505,3 +505,7 @@ Three concurrent CPU workers received SIGTERM without a reported Python error. W
 [The anonymous working draft](../../paper/icml2027/main.pdf) now includes the joint decision in Table 17 and the failure to recover both pages under two-hop interference. Two clean builds matched. All 127 paper tests passed, with 21 tables, 93 rows and 16 citations checked. These are exploratory observations. No submission has been made.
 
 [Read horizons](../../experiments/icml2027/read_horizon/README.md) passed 32 CPU tests and matched the input materials for 128 paired batches. [Natural phrase support](../../experiments/icml2027/phrase_transfer/README.md) passed 50 CPU tests. A CPU attempt received SIGTERM after reporting 80 of 128 batches without an aggregate. A fresh run started with fewer simultaneous jobs. The six synthetic checks for the [direct generation verifier](../../experiments/icml2027/route_results/direct.py) passed. The measured generation packet is still open.
+
+## 2026-12-30 01:40 UTC
+
+[The ordinary-text retrieval comparison](screens/PHRASE-NATURAL.md) failed its advancement rule. The phrase layout recovered four extra eligible continuations on net out of 2,048 at 16K, or +0.195 percentage points [−0.293, +0.830]. Overall four-ID coverage declined by one at 16K and two at 4K. No correct four-ID proposal passed the frozen gate. Two fresh processes agreed on the full report. No model replay or training change follows from this posting study. A separate S17 CPU evaluation of the original additive and sparse read horizons began.

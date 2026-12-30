@@ -43,3 +43,5 @@ Neither lexical layout recovered both pages for any indirect query. The common p
 Each arm gets the same 8 MiB of indexes and a separate 2 MiB archive. The phrase layout added about 29% more direct updates. Seven fewer probe slots do not establish a speed improvement. Temporary buffers and audit work are outside these logical counts. No accelerator was used.
 
 The two runs produced identical [public records](phrase.json), including a digest of every prediction and posting sequence. SHA-256 `bb6fbaa13d726512b250dd55aa90aa4737762c501d999b6bf480165a86ac604e`. Both matched the prior short results by condition, source offset and query shift. The independent reverse scan verified every ordered direct slot. The original guarded bridge is a shared dependency. All 38 implementation tests and seven public verification tests passed. No training configuration or evaluation split changed.
+
+The [separate natural-text follow-up](PHRASE-NATURAL.md) missed both criteria for a model replay. The original lexical layout stays in place.
