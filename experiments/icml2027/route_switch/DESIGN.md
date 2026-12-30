@@ -1,0 +1,19 @@
+# Decide on the page pair before preparing the neural bank
+
+## Why test this now
+
+[The shared S17 study](../../../results/icml2027/screens/SHARED.md) found that always using protected pages and the ID reader improved linked recovery, but raised ordinary language loss. Switching off ID mixing alone left 0.0092 nats per token of excess loss at 16K. The linked results of the [training-only signature lookup](../signature_dev/README.md) are already known. This is exploratory reuse of development data, including the same 32 linked documents. We chose to test a joint switch after observing those results. The ordinary-text replays of the existing lookup experiment have been started separately. Neither the rule nor the inputs can be changed to rescue a failure here.
+
+## One decision
+
+Use the frozen S17 step-512 checkpoint and the frozen lookup signature table. Compute the protected proposal and its signature from the clean prefix only. When the lookup accepts, use the protected page pair and its unaltered half-strength ID reader. When it declines, use the original lexical pair and neural distribution without any extra ID mixture. The decision must precede preparation of the query K/V bank. Keep the four diffusion passes and reveal order fixed. Never pass the target, split, task, annotation, proposed-answer correctness or neural outputs to the switch. Preserve all decision inputs and training pins from the [lookup experiment](../signature_dev/DESIGN.md). No additional thresholds or fitting.
+
+The original S17 commit path is independent of the query pages. For the clean-prefix protocol, switch between the two authenticated recorded outcomes for each query. Check that the native first pair is available from the same search or count a second search. Retain the work of finding the protected proposal, reading its IDs and evaluating the gate even when it declines. Report logical work separately from observed outcomes. Verify one-bank execution independently before suggesting any speed or storage improvement.
+
+## Comparisons and decision
+
+The primary estimand is the change in exact recovery versus the original **lexical neural** reference over 512 linked questions. Include first-token accuracy, causal answer loss, wins and losses, accept counts, outcomes per language and task, and comparisons against always using the protected mixture and against keeping protected pages with only the lookup gate. For the 40 single-key cases report the same six aligned presentations and original minus removed exact. Report net by language. Keep clean earlier prefixes fixed.
+
+Score the same 256 documents and their last 256 tokens in each of the two contexts. Include the 224 inactive positions per document. If all eight decisions on a document agree, reuse the corresponding authenticated full loss. If decisions differ, require exact per-block sums or a separate frozen replay of those blocks. Never use a random fraction of a whole-document effect to stand in for a particular block. With incomplete identification do not declare success.
+
+Reproduce paired point estimates and percentile intervals using 10,000 document draws at seed 20261229, with the existing eight language and task strata for linked questions, two for single keys and four for text. Preserve pairing across routes, repetitions and lengths. Independently recompute the primary contrast from per-document differences. Require a strictly positive lower 95% endpoint for linked exact, no reduction in mean net original single-key recovery and at most +0.001 nats of mean added ordinary loss at **each** length, all relative to lexical neural. Report both language and sampling risk even on success. A pass would justify an independent follow-up only. It cannot change any screen, admission gate, held-out policy or published training release.
