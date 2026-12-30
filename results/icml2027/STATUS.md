@@ -823,3 +823,7 @@ Rescoring the cycle-two F1 checkpoint on the same CPU BF16 platform as Qwen yiel
 ## 2026-12-30 15:47 UTC
 
 The direct alternate-volume profile exited with code 127, no startup record and zero billed runtime. The approved training project and the notebook have different storage mounts. A bounded checkpoint transfer now uses their common private staging directory and verifies the file content at the destination. Fresh and restarted synthetic transfers passed, including a checksum rejection. The next job is a single real hardware qualification. No training checkpoint from a completed run was relocated.
+
+## 2026-12-30 16:08 UTC
+
+[Initial third-cycle intervention](cycle-three/README.md) found that removing alignment reduced 40/40 exact answers to zero, while disabling feedback left all 40 intact. Two other endpoints failed transfer. Their scheduler hours are included and their scores are excluded. Four simultaneous synthetic transfers passed with a fixed-size reusable file per worker. The separately scored [Qwen3.5-4B-Base diagnostic](cycle-two/qwen4b-base-development.json) yielded 0.5411 bits per byte on the same 16 shared development continuations.

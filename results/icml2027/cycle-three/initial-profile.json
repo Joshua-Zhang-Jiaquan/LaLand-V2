@@ -1,0 +1,87 @@
+{
+  "commit": "58a4834418fed9d48ab04ff6ffe3eea122ccee880f416cf6f118367c34c7a44e",
+  "models": {
+    "F2": {
+      "by_language": {
+        "chinese": {
+          "exact": 20,
+          "net": 20,
+          "region_hit": 20,
+          "removed": 0
+        },
+        "english": {
+          "exact": 20,
+          "net": 20,
+          "region_hit": 20,
+          "removed": 0
+        }
+      },
+      "full": 6.94500411263967,
+      "linked_exact": 210,
+      "linked_queries": 512,
+      "matrix_flops_per_position": 1349752326.859375,
+      "max_grad_norm": 10.980712890625,
+      "parameters": 200693283,
+      "peak_board_gib": 72.60052490234375,
+      "positions_per_second": 345432.56391378585,
+      "positive_coordinates": 4177920,
+      "replay_max_abs": 1.4661054592579603e-09,
+      "replay_max_metric_difference": 0.0,
+      "restarts": {},
+      "retrieval": {
+        "candidate_hit": 40,
+        "causal": 6.94500411263967,
+        "documents": 236,
+        "exact": 40,
+        "exact_given_hit": 1.0,
+        "first": 40,
+        "first_token_nll": 0.05654209614731372,
+        "hit": 40,
+        "languages": {
+          "chinese": {
+            "candidate_hit": 20,
+            "exact": 20,
+            "exact_given_hit": 1.0,
+            "first": 20,
+            "hit": 20,
+            "mean_nll": 0.08343758760020137,
+            "net": 20,
+            "region_hit": 20,
+            "removed": 0,
+            "shortlist_hit": 20
+          },
+          "english": {
+            "candidate_hit": 20,
+            "exact": 20,
+            "exact_given_hit": 1.0,
+            "first": 20,
+            "hit": 20,
+            "mean_nll": 0.02964660469442606,
+            "net": 20,
+            "region_hit": 20,
+            "removed": 0,
+            "shortlist_hit": 20
+          }
+        },
+        "net": 40,
+        "probes": 40,
+        "protocol": "cycle-three-causal-prefix-v1",
+        "region_hit": 40,
+        "removed": 0,
+        "short_minus_full_nll": -0.005607978267184954,
+        "shortlist_hit": 40
+      },
+      "scheduler_hours": 0.8,
+      "scientific_hours": 0.6206773276047575,
+      "short": 6.939396134372485,
+      "teacher_parameters": 0,
+      "trainer_hours": 0.6206773276047575
+    }
+  },
+  "positions": 62914560,
+  "seed": 42,
+  "source": "a43623f99238c0cb5015d18baa59120e2b293bc606c1c2f6810e5b84c00ab5d5",
+  "split": "development",
+  "steps": 120,
+  "width": 16384
+}

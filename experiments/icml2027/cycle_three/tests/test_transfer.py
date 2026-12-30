@@ -10,7 +10,8 @@ from cycle_three import transfer as t
 
 def test_corruption(tmp_path):
     pipe = tmp_path / "data"
-    pipe.write_bytes(b"Swrong")
+    t.allocate(tmp_path / "slot")
+    t.frame(pipe, b"Swrong")
     with pytest.raises(ValueError, match="stream checksum"):
         t.receive(pipe, tmp_path / "target")
     assert pipe.exists()
@@ -21,11 +22,16 @@ def test_frames(tmp_path, monkeypatch):
     src = tmp_path / "source"
     dst = tmp_path / "dest"
     pipe = tmp_path / "data"
+    t.allocate(tmp_path / "slot")
+    inode = (tmp_path / "slot").stat().st_ino
     src.write_bytes(bytes(range(212)))
     with ThreadPoolExecutor(1) as ex:
         future = ex.submit(t.receive, pipe, dst)
         assert t.send(pipe, src) == future.result() == t.sha(src)
     assert dst.read_bytes() == src.read_bytes() and not pipe.exists()
+    assert (tmp_path / "slot").stat().st_ino == inode and (
+        tmp_path / "slot"
+    ).stat().st_size == t.SLOT
 
 
 def test_roundtrip(tmp_path):

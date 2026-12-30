@@ -19,8 +19,9 @@ import tarfile
 import tempfile
 import time
 
-BLOCK = 16 * 1024 * 1024
-VERSION = "iterative-v3r2"
+SLOT = 8 * 1024 * 1024
+BLOCK = SLOT - 5
+VERSION = "iterative-v3r3"
 LOGS = {"worker.log", "gpu.csv", "monitor.log", "exit"}
 
 
@@ -52,15 +53,34 @@ def wait(file, exists=True, timeout=600):
         time.sleep(0.02)
 
 
+def allocate(slot):
+    check(not slot.is_symlink(), "redirected buffer")
+    with slot.open("xb") as f:
+        f.write(bytes(SLOT))
+        f.flush()
+        os.fsync(f.fileno())
+    check(slot.stat().st_size == SLOT, "incomplete allocation")
+
+
+def frame(pipe, body):
+    slot = pipe.parent / "slot"
+    check(len(body) <= SLOT - 4 and slot.stat().st_size == SLOT, "frame overflow")
+    with slot.open("r+b") as f:
+        f.write(len(body).to_bytes(4, "big") + body)
+        f.flush()
+        os.fsync(f.fileno())
+    slot.rename(pipe)
+
+
 def send(pipe, file):
     dig = hashlib.sha256()
     with file.open("rb") as stream:
         while chunk := stream.read(BLOCK):
             wait(pipe, False)
-            publish(pipe, b"D" + chunk)
+            frame(pipe, b"D" + chunk)
             dig.update(chunk)
     wait(pipe, False)
-    publish(pipe, b"S" + dig.hexdigest().encode())
+    frame(pipe, b"S" + dig.hexdigest().encode())
     wait(pipe, False)
     return dig.hexdigest()
 
@@ -70,18 +90,22 @@ def receive(pipe, file):
     with file.open("xb") as stream:
         while True:
             wait(pipe)
-            part = pipe.read_bytes()
+            with pipe.open("rb") as f:
+                size = int.from_bytes(f.read(4), "big")
+                check(1 <= size <= SLOT - 4, "invalid frame size")
+                part = f.read(size)
+                check(len(part) == size, "truncated frame")
             if part.startswith(b"S"):
                 check(part[1:] == dig.hexdigest().encode(), "stream checksum")
                 stream.flush()
                 os.fsync(stream.fileno())
                 check(sha(file) == dig.hexdigest(), "destination checksum")
-                pipe.unlink()
+                pipe.rename(pipe.parent / "slot")
                 return dig.hexdigest()
             check(part.startswith(b"D") and 1 < len(part) <= BLOCK + 1, "invalid frame")
             stream.write(part[1:])
             dig.update(part[1:])
-            pipe.unlink()
+            pipe.rename(pipe.parent / "slot")
 
 
 def location(work, pilot):
@@ -105,6 +129,7 @@ def stage(work, private, pilot, pin):
     root = location(work, pilot)
     root.mkdir(mode=0o700, parents=True, exist_ok=False)
     check(root.resolve() == root and root.stat().st_mode & 0o077 == 0, "private staging")
+    allocate(root / "slot")
     code = private / "release" / m["commit"]
     runner = code / "experiments/icml2027/cycle_three/transfer.py"
     check(sha(runner) == sha(Path(__file__)), "runner changed")
@@ -260,6 +285,8 @@ def store(work, pilot):
             (target / name).replace(work / name)
         publish(work / "transferred.json", json.dumps(hashes, sort_keys=True).encode())
         publish(root / "stored", pin.encode())
+        (root / "slot").unlink()
+        (root / "inputs.tgz").unlink()
         check(items["status"] == 0, "training failed")
         print(rid, cursor["step"], "verified and stored", flush=True)
 
