@@ -1,0 +1,1 @@
+"""Synthetic paired screen fixtures."""
