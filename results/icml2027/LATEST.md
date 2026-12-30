@@ -2,22 +2,22 @@
 
 [Next training round](NEXT-ROUND.md) · [Experiment protocol](../../PLAN.md) · [Dated updates](STATUS.md) · [Paper draft](../../paper/icml2027/main.pdf)
 
-**36 of 38 screens have verified endpoints.** The [six objective runs](objective/README.md) chose the training loss. The table includes the other 30 completed variants. Each used eight H100s, seed 42, 512 updates and 268,435,456 positions. Their combined scheduler bill including the six objective runs was 74.32 H100-hours. Pilot, additional evaluation, active and queued jobs are excluded.
+**37 of 38 screens have verified endpoints.** The [six objective runs](objective/README.md) chose the training loss. The table includes the other 31 completed variants. Each used eight H100s, seed 42, 512 updates and 268,435,456 positions. Their combined scheduler bill including the six objective runs was 76.16 H100-hours. Pilot, additional evaluation, active and queued jobs are excluded.
 
 ## Which results lead at equal positions?
 
 | Measurement | Best observed development value |
 |---|---|
-| Lowest causal 16K NLL | [S35](screens/s35-window-s42.json) (6.0480) |
+| Lowest causal 16K NLL | [S37](screens/s37-sparse-s42.json) (6.0106) |
 | Most exact linked answers | [S22](screens/s22-persistent-s42.json) (245/512) |
 | Highest net single-key recovery | [S27](screens/s27-flat-s42.json), [S28](screens/s28-flat-loop-s42.json) (11/40) |
-| Highest measured training rate | [S34](screens/s34-dense-s42.json) (424,391 positions/s) |
+| Highest measured training rate | [S37](screens/s37-sparse-s42.json) (469,385 positions/s) |
 
 These leaders use one training seed. The [nomination rule](../../experiments/icml2027/nomination/README.md) uses a complete roster, qualified profiles and separate classes for single-pass and repeated state updates. A positive 4K minus 16K NLL means the longer prefix helped on the same suffix. Single-key net subtracts exact recoveries after removing evidence. The two languages each have 20 trials.
 
-Only 2 of 30 variants had lower loss at 16K than at 4K. This counts the direction of the change on the same last 256 tokens of each document. Small differences can arise from sampling variation. Longer prefixes and retrieval accuracy measure different capabilities.
+Only 2 of 31 variants had lower loss at 16K than at 4K. This counts the direction of the change on the same last 256 tokens of each document. Small differences can arise from sampling variation. Longer prefixes and retrieval accuracy measure different capabilities.
 
-On the eight-board telemetry for updates 21–120, **26 of 30** variants averaged above 90% on both GPU busy time and board memory. Across the entire recorded jobs, including startup, validation and saves, **0 of 30** met both targets. Busy time counts running kernels. See the [matrix throughput and memory table](screens/README.md) for the cost of each design.
+On the eight-board telemetry for updates 21–120, **27 of 31** variants averaged above 90% on both GPU busy time and board memory. Across the entire recorded jobs, including startup, validation and saves, **0 of 31** met both targets. Busy time counts running kernels. See the [matrix throughput and memory table](screens/README.md) for the cost of each design.
 
 ## Published 16K screens
 
@@ -53,8 +53,9 @@ On the eight-board telemetry for updates 21–120, **26 of 30** variants average
 | [s34 dense](screens/s34-dense-s42.json) | 6.6297 | -0.046570 | 0 | 0 / 0 | 424,391 | 1.773 |
 | [s35 window](screens/s35-window-s42.json) | 6.0480 | +0.000014 | 0 | 0 / 0 | 129,725 | 5.056 |
 | [s36 linear](screens/s36-linear-s42.json) | 6.7754 | -0.031071 | 0 | 0 / 0 | 404,951 | 1.916 |
+| [s37 sparse](screens/s37-sparse-s42.json) | 6.0106 | -0.006928 | 0 | 0 / 0 | 469,385 | 1.840 |
 
-No completed endpoint is listed yet for screens 37, 38.
+No completed endpoint is listed yet for screens 38.
 
 ## Interpreting the evidence
 

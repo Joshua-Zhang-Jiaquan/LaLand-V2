@@ -2,7 +2,7 @@
 
 The [frozen S17 reader comparison](SHARED.md) tests one shared page pair. Its 363/512 outcome uses a post hoc ID reader and has no role in the training leaderboard.
 
-30 verified component and control runs after the six [objective runs](../objective/README.md). Each consumed 268,435,456 positions at seed 42. Combined scheduling cost for the rows below was 64.033 H100-hours. These comparisons hold positions fixed. Training time, teacher cost, supervision and decoding can differ. All screens are exploratory. No confirmation or benchmark cases enter this table.
+31 verified component and control runs after the six [objective runs](../objective/README.md). Each consumed 268,435,456 positions at seed 42. Combined scheduling cost for the rows below was 65.873 H100-hours. These comparisons hold positions fixed. Training time, teacher cost, supervision and decoding can differ. All screens are exploratory. No confirmation or benchmark cases enter this table.
 
 The [first state comparison](STATE.md) tracks equal exposure and the initial clock crossing. The [routing interventions](CONDITIONAL.md) reuse three frozen readers. S23 and S24 alone use the [teacher placement adapter](../../../experiments/icml2027/ops/LATENT.md). Every screen has a fixed source, data and checkpoint identity. The comparisons share the seed and data order. Modules initialized after an architectural change can draw different initial weights.
 
@@ -42,6 +42,7 @@ The text panel scores identical 256-token suffixes in 256 documents across four 
 | [34-dense](s34-dense-s42.json) | 6.5831 | 6.6297 | -0.0466 | 2.5528 | 6.6934 | 0 |
 | [35-window](s35-window-s42.json) | 6.0480 | 6.0480 | +0.0000 | 2.3289 | 6.5347 | 0 |
 | [36-linear](s36-linear-s42.json) | 6.7443 | 6.7754 | -0.0311 | 2.6089 | 6.8481 | 0 |
+| [37-sparse](s37-sparse-s42.json) | 6.0037 | 6.0106 | -0.0069 | 2.3145 | 6.4109 | 0 |
 
 ## Retrieval and generation
 
@@ -79,6 +80,7 @@ The first column of counts requires all evidence pages for a question. Each of t
 | 34 | — | 0 | 0 | 0 | 0 | — / — | 0 / 0 |
 | 35 | — | 0 | 0 | 0 | 0 | — / — | 0 / 0 |
 | 36 | — | 0 | 0 | 0 | 0 | — / — | 0 / 0 |
+| 37 | 2 | 0 | 0 | 0 | 0 | 1 / 0 | 0 / 0 |
 
 ## Paired changes
 
@@ -104,6 +106,7 @@ The left slot minus the right slot measures each contrast. Lower NLL and higher 
 | 17-34 | +0.4447 [+0.3325, +0.5462] | -3.6712 [-3.9380, -3.3942] | +45.8984 [+43.7451, +47.8516] |
 | 17-35 | +1.0264 [+0.9336, +1.1076] | -3.5125 [-3.7806, -3.2282] | +45.8984 [+43.7451, +47.8516] |
 | 17-36 | +0.2990 [+0.1930, +0.3972] | -3.8259 [-4.0692, -3.5806] | +45.8984 [+43.7451, +47.8516] |
+| 17-37 | +1.0638 [+0.9770, +1.1408] | -3.3887 [-3.6497, -3.1109] | +45.8984 [+43.7451, +47.8516] |
 | 18-08 | +0.0264 [+0.0053, +0.0479] | -0.0273 [-0.0786, +0.0208] | +0.0000 [+0.0000, +0.0000] |
 | 19-08 | +0.0799 [+0.0523, +0.1108] | +0.0358 [-0.0155, +0.0861] | +0.0000 [+0.0000, +0.0000] |
 | 20-08 | -0.2366 [-0.2834, -0.1932] | -0.0467 [-0.1059, +0.0086] | +0.0000 [+0.0000, +0.0000] |
@@ -111,6 +114,7 @@ The left slot minus the right slot measures each contrast. Lower NLL and higher 
 | 21-34 | +0.3953 [+0.2866, +0.4935] | -3.7359 [-4.0073, -3.4519] | +47.2656 [+44.9219, +49.2188] |
 | 21-35 | +0.9769 [+0.8877, +1.0554] | -3.5773 [-3.8506, -3.2872] | +47.2656 [+44.9219, +49.2188] |
 | 21-36 | +0.2496 [+0.1473, +0.3432] | -3.8907 [-4.1393, -3.6403] | +47.2656 [+44.9219, +49.2188] |
+| 21-37 | +1.0143 [+0.9307, +1.0897] | -3.4535 [-3.7205, -3.1695] | +47.2656 [+44.9219, +49.2188] |
 | 22-21 | +0.0114 [+0.0039, +0.0188] | +0.0174 [-0.0166, +0.0511] | +0.5859 [+0.0000, +1.3672] |
 | 23-21 | +0.0322 [+0.0230, +0.0409] | +0.0203 [-0.0129, +0.0539] | -0.7812 [-1.7578, +0.1953] |
 | 24-22 | +0.0017 [-0.0054, +0.0086] | +0.0221 [-0.0089, +0.0517] | -3.1250 [-4.4922, -1.7578] |
@@ -166,3 +170,4 @@ Rates cover 100 synchronized updates after 20 warmups. The matrix estimate appli
 | 34 | 199.68 | 424,391 | 98.67% | 71.93 | 90.31% | 192.9 | — | 1.773 |
 | 35 | 199.68 | 129,725 | 89.76% | 71.21 | 89.41% | 26.2 | — | 5.056 |
 | 36 | 199.68 | 404,951 | 98.50% | 72.23 | 90.69% | 65.8 | — | 1.916 |
+| 37 | 199.68 | 469,385 | 97.99% | 71.92 | 90.30% | 74.9 | — | 1.840 |

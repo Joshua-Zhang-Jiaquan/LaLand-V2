@@ -76,3 +76,15 @@ A separate [tile grouping prototype](../../../experiments/icml2027/window_groups
 | S36 minus S34 | +0.1457 [+0.1088, +0.1782] | +0.0155 [+0.0005, +0.0305] | +0.1547 [+0.0900, +0.2309] | 0 |
 
 S30 processed 11.75% fewer positions per second than S36 and consumed 0.389 additional scheduler H100-hours. Both lexical models improved 16K text loss and recovery relative to S36. Neither showed a clear improvement in how much the extra prefix helped ordinary text. The comparisons combine architecture and retrieval differences at one seed. The [paired record](ar-control-36.json) reproduced twice with SHA-256 `34b6e61ef3dcd73f6437ca196757967a94126aeb5debda229bc3b5309495d66d`.
+
+## S37 sparse control
+
+[S37](s37-sparse-s42.json) had the lowest 16K text loss and the highest synchronized training rate among the first 31 components. It used 199.68M parameters and processed 469,385 positions per second. Linked loss was 6.4109 nats, with 0/512 correct linked answers and no net single-key recoveries in either language. The scheduler charged 1.840 H100-hours.
+
+| Difference at 268,435,456 positions | 16K causal loss | 4K minus 16K | Linked causal loss | Correct linked answers |
+|---|---:|---:|---:|---:|
+| S29 minus S37 | +0.6718 [+0.5955, +0.7406] | −0.0184 [−0.0294, −0.0074] | −3.3076 [−3.5749, −3.0238] | +221 |
+| S30 minus S37 | +0.6165 [+0.5440, +0.6805] | −0.0285 [−0.0401, −0.0166] | −3.3188 [−3.5796, −3.0419] | +219 |
+| S37 minus S34 | −0.6190 [−0.6682, −0.5756] | +0.0396 [+0.0278, +0.0527] | −0.2825 [−0.3311, −0.2322] | 0 |
+
+S37 improved on S34 in both 16K loss and the context contrast. Its own 16K loss remained 0.0069 nats higher than 4K on identical suffixes. S30 had a 23.86% lower training rate and recovered more linked answers. These differences are descriptive at one seed. The [paired record](ar-control-37.json) reproduced twice with SHA-256 `1fb1f5680fab842b216b4dcec08297979a688b6f7e47058fe358e07d9a046c6f`.
