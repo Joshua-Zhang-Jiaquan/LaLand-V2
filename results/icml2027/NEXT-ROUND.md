@@ -69,3 +69,7 @@ This rehearsal uses the [24 measured timing histories](qualification/clocks-dec3
 The nominal 6.0772 to 6.1988 H100-hour interval spans 54.7 wall seconds on eight cards. Estimated additional training costs total 31.22 H100-hours, excluding queues, serving measurements and retries. The first real checkpoint at or above the eventual target must fit the interval. Preserve the optimizer at each crossing. Check the [live clock](../../experiments/icml2027/crossing_review/README.md) before issuing any pause. A missed crossing cannot be replaced by choosing a later checkpoint.
 
 Two independent builds from the scheduler and trainer evidence produced the same estimates. To reproduce the [public timing calculation](../../experiments/icml2027/clock_fit/README.md) use runs 27, 28, 30 and 35 with anchor SHA-256 `ad255bd077748f07c8c23b626a37d68dd11d009c410b356fe4531ad0ff74eb97`.
+
+## Can both models reach 524K at a common training cost?
+
+This is a later decision, after comparing the continuations. Before registering a 10B run, [check the proposed target against six projected clocks](../../experiments/icml2027/confirmation_window/README.md). The six runs need a common window within the 524K stage for the planned transfer review. At the 34-screen cutoff only S28 with S27 would have a window under the deliberately simplified assumption of unchanged 16K rates and no overhead. Rates at other lengths and actual restart costs remain unknown. The calculation has no role in selecting a finalist.

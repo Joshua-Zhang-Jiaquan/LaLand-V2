@@ -1,0 +1,71 @@
+{
+  "bands": [
+    0,
+    0.5,
+    1
+  ],
+  "final_stage_starts_after": 8926258176,
+  "pairs": {
+    "s28-s27": {
+      "common_524k_decision_time_exists": true,
+      "illustrative_six_run_hours": 322.3805827238616,
+      "lower_exclusive": 48.45403072333701,
+      "passes_scenario": true,
+      "speed_ratio": 1.0207787070373313,
+      "upper_inclusive": 53.17761606803295
+    },
+    "s28-s35": {
+      "common_524k_decision_time_exists": false,
+      "illustrative_six_run_hours": 676.7539345595708,
+      "lower_exclusive": 152.90864732674757,
+      "passes_scenario": false,
+      "speed_ratio": 3.155746695250719,
+      "upper_inclusive": 54.28257817325427
+    },
+    "s30-s27": {
+      "common_524k_decision_time_exists": false,
+      "illustrative_six_run_hours": 346.0710797795012,
+      "lower_exclusive": 55.50294715788389,
+      "passes_scenario": false,
+      "speed_ratio": 1.1692778864999271,
+      "upper_inclusive": 53.17761606803295
+    },
+    "s30-s35": {
+      "common_524k_decision_time_exists": false,
+      "illustrative_six_run_hours": 700.4444316152103,
+      "lower_exclusive": 152.90864732674757,
+      "passes_scenario": false,
+      "speed_ratio": 2.7549644686755657,
+      "upper_inclusive": 62.17941052513412
+    }
+  },
+  "projection_only": true,
+  "rates_width": 16384,
+  "repeated_input_seeds": true,
+  "runs": {
+    "s27": {
+      "after": 47.46771302074681,
+      "through": 53.17761606803295
+    },
+    "s28": {
+      "after": 48.45403072333701,
+      "through": 54.28257817325427
+    },
+    "s30": {
+      "after": 55.50294715788389,
+      "through": 62.17941052513412
+    },
+    "s35": {
+      "after": 152.90864732674757,
+      "through": 171.302066679936
+    }
+  },
+  "speed_ratio_must_be_less_than": 1.1202902496016713,
+  "throughput": {
+    "s27": 417886.7701363701,
+    "s28": 409380.37525217247,
+    "s30": 357388.7567370805,
+    "s35": 129725.35972810323
+  },
+  "zero_overhead": true
+}
