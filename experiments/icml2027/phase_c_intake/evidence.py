@@ -1,6 +1,7 @@
 """Build a single-use continuation descriptor from a closed history."""
 
 import shlex
+from pathlib import Path
 
 from data import check
 from evaluation.long_context import digest, is_hash
@@ -11,7 +12,49 @@ from ops import controller as ops
 from training import config
 from . import review as r
 
-VERSION = "phase-c-intake-v1"
+VERSION = "phase-c-intake-v2"
+PRELUDE = Path(__file__).with_name("prelude.py")
+
+# Execute only the verified bytes. Workers need no checkout or editable launcher path.
+BOOT = (
+    "import hashlib,json,pathlib,sys;"
+    "p=pathlib.Path(sys.argv[1])/'manifest.json';"
+    "p.is_file() and p.resolve()==p or sys.exit('invalid manifest');"
+    "raw=p.read_bytes();"
+    "hashlib.sha256(raw).hexdigest()==sys.argv[4] or sys.exit('changed manifest');"
+    "code=json.loads(raw)['prelude'].encode();"
+    "hashlib.sha256(code).hexdigest()==sys.argv[5] or sys.exit('changed prelude');"
+    "ns={};exec(compile(code,'<phase-c-prelude>','exec'),ns);ns['start'](raw,sys.argv[1:])"
+)
+
+
+def launcher(releases):
+    files = {**releases, "long-dev": config.LONG_DEV}
+    return dict(
+        source=ops.digest(r.file(PRELUDE)),
+        wheel=ops.TOKENIZERS,
+        wheel_sha256=ops.TOKENIZER_WHEEL,
+        packages=sorted(files),
+        inventory=digest(files),
+    )
+
+
+def guarded_command(argv):
+    """Wrap only the admitted finalist worker. Replay from the original operation and manifest."""
+    shell, worker, work, private, pilot, pin = argv
+    path = r.file(Path(work) / "manifest.json")
+    m = r.load(path)
+    op = r.pinned(Path(private) / "locks/phase-c", m["phase_c"]["operation"])
+    source = op["launcher"]["source"]
+    original = Path(private) / "release" / op["commit"] / "experiments/icml2027/ops/worker.sh"
+    check(
+        shell == "bash"
+        and worker == str(original)
+        and ops.digest(path) == pin
+        and r.sha(m["prelude"].encode()) == source,
+        "unapproved continuation launcher",
+    )
+    return shlex.join(["python", "-I", "-B", "-S", "-c", BOOT, work, private, pilot, pin, source])
 
 
 def release(private, screen):
@@ -91,6 +134,11 @@ def retained(folder, releases, trace, screen, recipe):
         )
         if step == 512:
             check(digest(meta) == screen["receipt"], "screen checkpoint changed")
+            check(
+                ops.digest(r.file(folder / "execution-16384.json"))
+                == meta["replays"]["0"]["execution_sha256"],
+                "execution record changed",
+            )
             base = meta
         check(
             meta["annotations"] == base["annotations"] and meta["replays"] == base["replays"],
@@ -107,7 +155,10 @@ def retained(folder, releases, trace, screen, recipe):
 
 def request(template, private, pilot, work, spec, screen):
     worker = private / "release" / screen["commit"] / "experiments/icml2027/ops/worker.sh"
-    cmd = shlex.join(
+    join = (
+        guarded_command if spec["phase"] == "finalist" and spec["kind"] == "train" else shlex.join
+    )
+    cmd = join(
         [
             "bash",
             str(worker),
@@ -140,6 +191,7 @@ def ledger(
     prefix,
     retained,
     pins,
+    launch,
 ):
     """Advance through every scheduler receipt and its corresponding trainer exit."""
     base = private / "ledger" / name
@@ -202,6 +254,7 @@ def ledger(
                 and approved["ledger"] == digest(history)
                 and approved["template"] == digest(template)
                 and approved["spec"] == digest(spec)
+                and approved["launcher"] == launch
                 and approved["retained"] == {k: v for k, v in retained.items() if int(k) <= prior}
                 and set(approved["protect"]) <= set(pins),
                 "unreviewed continuation or lost pin",
@@ -287,6 +340,7 @@ def build(private, pilot, template, approval, shortlist, name, *, terminal=False
     pins = r.load(path) if path.exists() or path.is_symlink() else []
     protect = monitor.retention(step, pins)
     protect = sorted(set(protect) | set(map(int, kept)))
+    launch = launcher(releases)
     ledger_sha = ledger(
         private,
         pilot,
@@ -301,6 +355,7 @@ def build(private, pilot, template, approval, shortlist, name, *, terminal=False
         prefix,
         kept,
         pins,
+        launch,
     )
     if terminal:
         release(private, screen)
@@ -338,6 +393,7 @@ def build(private, pilot, template, approval, shortlist, name, *, terminal=False
         match=match,
         prior_pins=digest(pins),
         protect=protect,
+        launcher=launch,
         reserve_gpu_hours=spec["minutes"] * 8 / 60,
     )
     return op, admission, spec, screen

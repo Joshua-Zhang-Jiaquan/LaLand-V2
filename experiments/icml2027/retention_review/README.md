@@ -39,7 +39,7 @@ python -m retention_review.forecast | cmp - results/icml2027/qualification/reten
 
 The verifier reads private development checkpoints on CPU using a memory map. It checks embedded metadata, shapes and dtypes of weights and AdamW moments, step counters, parameter groups, rates, the fixed training recipe and published payload hashes. It does not update parameters, evaluate examples, measure GPU throughput or grant permission to launch. It does not scan every moment value for finiteness.
 
-From this release at the repository root, use the original private ledger and results directory and the exact report list recorded in the aggregate.
+For the original byte-level result use commit `6157ec6` with the private ledger and results directory and the report list recorded in the aggregate. The current intake also binds the worker preflight, so a replay on the newer code has a different verifier hash.
 
 ```bash
 export PYTHONPATH="$PWD/experiments/icml2027:$PWD/experiments/hl-block200:$PWD"
@@ -66,3 +66,18 @@ Each maximum ranges over the original eligible topology classes under the stated
 ```bash
 python -m retention_review.balance | cmp - results/icml2027/qualification/balance-23.json
 ```
+
+## Worker startup rehearsal
+
+The [startup check](entry.py) repeated the read-only checks that can run before finalist nomination, using the 17 step-512 checkpoints from the earlier optimizer audit. Both runs verified all 17 payloads, their latest pointers and sidecars, the execution receipts, the two original release trees and 112 data-release receipts. Two recipes also verified the teacher. The observed trainer and cost logs must form a complete 512-update timeline with the final trainer clock in the sidecar and remain unchanged throughout each check. These log hashes describe the current files. A future launch binds raw logs to an independently reviewed operation.
+
+[Aggregate](../../../results/icml2027/qualification/restart-17.json) · [Launch preflight](../phase_c_intake/README.md#check-the-cursor-again-after-queueing)
+
+Run with the environment above, canonical private roots and the unchanged step-512 folders. Two separate processes produced SHA-256 `42f54f0b8d30283b4160a5c8733e53e188283cd6bd29219820b69d629eb063f9`.
+
+```sh
+python -m retention_review.entry --private "$PRIVATE" --pilot "$PILOT" \
+  | cmp - results/icml2027/qualification/restart-17.json
+```
+
+No live attempt, operation approval or retention pins were created. The rehearsal checks the current cursor and has no application to folders already extended beyond step 512. It does not authorize a continuation. The independent approval, retention and queued-attempt checks are exercised separately on synthetic inputs with an inert worker.

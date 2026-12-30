@@ -44,6 +44,7 @@ def history(z, arm, pauses=(), scale=1):
     step = pauses[-1] if pauses else 512
     folder = z.private / "results" / arm["id"]
     folder.mkdir(parents=True, exist_ok=True)
+    (folder / "execution-16384.json").write_text(json.dumps(arm["id"]))
     rows, events = fakes.logs(stop=step, pauses=z.screen_pauses + pauses)
     for row in rows:
         row.update(seconds=2.0)
@@ -86,7 +87,7 @@ def fake_q(z, op, data):
     return dict(job_id=j)
 
 
-def setup(p, mp, screen_pauses=(), *, latent=False):
+def setup(p, mp, screen_pauses=(), *, latent=False, shell=None):
     z = SimpleNamespace(
         private=p / "private",
         pilot=p / "pilot",
@@ -147,7 +148,7 @@ def setup(p, mp, screen_pauses=(), *, latent=False):
     for name in ["experiments/icml2027/training/train.py", "experiments/icml2027/ops/worker.sh"]:
         f = z.source / name
         f.parent.mkdir(parents=True)
-        f.write_bytes(b"# synthetic, never executed")
+        f.write_bytes(shell if shell and f.name == "worker.sh" else b"# synthetic, never executed")
         lines.append(f"{ops.digest(f)}  {name}\n")
     (z.source / "files.sha256").write_text("".join(lines))
     z.release = ops.digest(z.source / "files.sha256")
@@ -176,7 +177,9 @@ def setup(p, mp, screen_pauses=(), *, latent=False):
         worker.mkdir(parents=True)
         paths = [worker / "latent_train.py", worker / "worker.sh"]
         for path in paths:
-            path.write_bytes(b"# synthetic latent worker")
+            path.write_bytes(
+                shell if shell and path.name == "worker.sh" else b"# synthetic latent worker"
+            )
         manifest = origin / "files.sha256"
         manifest.write_text(
             "".join(f"{ops.digest(path)}  {path.relative_to(origin)}\n" for path in paths)

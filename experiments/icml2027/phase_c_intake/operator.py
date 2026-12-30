@@ -1,6 +1,7 @@
 """Hold the shared dispatcher lease through a dry check or one approved CreateJob."""
 
 import fcntl
+from types import SimpleNamespace
 from confirmation_training.binding import bind
 from data import check
 from dispatch_guard import admission as guard
@@ -166,7 +167,9 @@ def execute(
             def write(path, value, *args):
                 check(dispatch and path.parent == work, "unexpected controller write")
                 if path.name == "manifest.json":
-                    value = dict(value, phase_c=binding)
+                    source = r.file(evidence.PRELUDE).read_bytes()
+                    check(r.sha(source) == op["launcher"]["source"], "changed launch prelude")
+                    value = dict(value, phase_c=binding, prelude=source.decode())
                 if path.name == "request.json":
                     check(
                         value == evidence.request(template, private, pilot, work, spec, screen)
@@ -178,7 +181,14 @@ def execute(
                     )
                 ops.save(path, value, True)
 
-            submit = bind(ops.submit, freeze=frozen, account=account, eligible=admit, save=write)
+            submit = bind(
+                ops.submit,
+                freeze=frozen,
+                account=account,
+                eligible=admit,
+                save=write,
+                shlex=SimpleNamespace(join=evidence.guarded_command),
+            )
             try:
                 outcome = submit(private, pilot, template, spec, op["commit"], True)
             except _Dry:

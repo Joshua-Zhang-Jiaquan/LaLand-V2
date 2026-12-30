@@ -32,6 +32,19 @@ Only append **`--dispatch`** to the second command after explicit approval for t
 
 The lease covers cooperating controllers. A scheduler omission of a never-observed job or a concurrent direct submission remains possible. The worker stays byte-for-byte frozen. Preserve exclusive control of the shared files while the attempt is queued and running.
 
+## Check the cursor again after queueing
+
+A reviewed step 512 can sit in the scheduler queue. During that interval a missing or empty `latest.json` would let the original trainer choose its fresh-run path. A stale nonempty pointer could instead select an earlier step. Either could rewrite training history before comparison. We identified this possibility by code review. No finalist launch or data loss was observed.
+
+Version 2 of the intake uses a [read-only preflight](prelude.py) at worker entry for every finalist training request. The command pins both the attempt manifest and the preflight source. An isolated Python interpreter reads and checks those bytes before running the preflight. This requires no working checkout on the node. Screen and evaluation commands retain their published form.
+
+1. Match the approved operation, active roster, template, release files and previous scheduler ledger. Check the original worker before starting it.
+2. Recheck the tokenizer wheel, the Nex and long-development release receipts and any teacher payload or annotation file. The frozen trainer remains responsible for its actual data reads.
+3. Match the exact, nonempty latest pointer to the reviewed step and sidecar. Hash the current payload again. Check the execution profile, both raw histories, status, protected steps, prior payload presence and sidecar digests, pause markers and file locations. The complete intake checks all retained payloads individually.
+4. Only then invoke the original shell with its original arguments. It takes the existing worker lock. The preflight cannot prevent a competing writer changing the files after inspection. Maintain exclusive custody between inspection and restore and throughout the attempt.
+
+A refusal happens before the trainer exit handler runs. Preserve the failed attempt, obtain its terminal scheduler receipt and charge it. A missing trainer exit here cannot authorize a retry. Apply the failed-attempt review before taking further action. Operations prepared for the earlier intake need fresh review under version 2. Keep that version fixed for the cohort.
+
 ## Pauses and matched cost
 
 Use [the nomination monitor](../nomination/monitor.py) with the reviewed shortlist and the active training log to watch the projected crossing. An operator can request a normal clean pause if the grid is projected to miss the window. The monitor is an estimate. No intake command creates or clears a pause. Reconcile the scheduler exit, preserve the checkpoint, review the pause and clear the per-run marker only when ready to resume. A stale marker could trigger another update and immediately pause the worker again.
