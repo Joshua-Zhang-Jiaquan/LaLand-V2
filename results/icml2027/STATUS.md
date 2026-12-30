@@ -619,3 +619,7 @@ Two private reconstructions of the nomination preview matched. All 18 available 
 ## December 30 at 05:28 UTC
 
 Two full CPU sweeps of the [memory and recomputation comparison](../../experiments/icml2027/row_retention/README.md) agreed in all 24 settings. The arithmetic savings at 1B shape carried through 65,536 positions and cost roughly 23–25 GiB more sampled tensor memory. The new 131K boundary adds a second activation checkpointing decision. No training implementation has changed. The S10, S34 and S24 evaluation requests remained queued at this check.
+
+## December 30 at 05:30 UTC
+
+A synthetic [duplicate admission test](../../experiments/icml2027/dispatch_guard/README.md#duplicate-experiment-names) exposed a competing attempt that counted against GPU capacity but lacked a local ledger entry. The guarded admission now checks live experiment names before creating a new attempt. The 82 guard, intake and handoff tests plus 133 controller and downstream operations tests passed. At 05:29, shared commitments remained at 32, with 24 queued for this project and eight running in the other project. No conflicting live duplicate was observed.

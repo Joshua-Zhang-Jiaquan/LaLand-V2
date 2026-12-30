@@ -24,3 +24,9 @@ The [tests](tests/test_commitments.py) exercise the live filter, a missing peer,
 A synthetic regression reproduced an accounting failure with a terminal record for an eight-card job, a listing showing that job restarting and 24 other live cards. The old merge could let the terminal cache overwrite the active entry. The guarded path now queries that job directly and blocks admission even when it has just finished. Refresh the inventory under the same lease and reconcile conflicting receipts before retrying. The controller never replaces a ledger's completion receipt in this check. A fresh observation also cannot lower an active count within the same snapshot. Pagination must return the declared number of unique active jobs and a stable total. A scheduling change after the snapshot still requires coordination between writers.
 
 For all shortlisted continuations and restarts use the [Phase C intake](../phase_c_intake/README.md). Calling `ops --restart --submit` directly skips the finalist approvals.
+
+## Duplicate experiment names
+
+An active listing can contain an eight-card job missing from the local ledger. The frozen controller counts those cards but its duplicate check sees only ledger and pilot records. In a [generated example](tests/test_names.py), the unguarded admission of another attempt succeeds with 24 cards still available. The guarded admission checks the current live names as well. It rejects a competing `laland-v2-ic27-<experiment>-<attempt>` even if the number differs, including a restarted job recovered by direct lookup. A similar name belonging to a different experiment remains eligible. A missing or failed inventory cannot be reused.
+
+The guard acts inside the existing single controller process and lease. It leaves worker code and old releases intact. A separate writer could still submit after the observation. This was a synthetic failure during review. No live duplicate was observed or requested.

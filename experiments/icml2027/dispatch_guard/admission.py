@@ -127,20 +127,45 @@ def installed(private, *, persist=True):
     original, active, query = ops.list_mine, ops.ACTIVE, ops.q
     require(not getattr(original, "_guarded", False), "nested scheduler guard")
 
+    original_eligible = ops.eligible
+    inventory = None
+
     def list_mine(req, active_only=True):
+        nonlocal inventory
+        if active_only:
+            inventory = None
         jobs = original(req, active_only=active_only)
         if active_only:
             reconcile_commitments(private, jobs, persist=persist)
-            return _Inventory(jobs)
+            inventory = _Inventory(jobs)
+            return inventory
         return jobs
+
+    def eligible(snapshot, spec):
+        # The controller's 'states' contains only jobs that have a local
+        # ledger entry or a pilot receipt. Check the live names as well.
+        original_eligible(snapshot, spec)
+        require(inventory is not None, "missing guarded live inventory")
+        stem = "laland-v2-ic27-" + spec["id"]
+        for job in inventory.values():
+            if not committed(job):
+                continue
+            name = job["name"]
+            suffix = name.removeprefix(stem + "-")
+            require(
+                name != stem and not (suffix != name and suffix.isdecimal()),
+                "active scheduler job for the same experiment, reconcile before dispatch",
+            )
 
     list_mine._guarded = True
     try:
         ops.ACTIVE = ACTIVE
         ops.q = _checked_query(query)
         ops.list_mine = list_mine
+        ops.eligible = eligible
         yield
     finally:
+        ops.eligible = original_eligible
         ops.list_mine, ops.ACTIVE, ops.q = original, active, query
 
 
