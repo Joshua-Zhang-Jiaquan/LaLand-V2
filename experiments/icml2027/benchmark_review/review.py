@@ -175,7 +175,18 @@ def _score(*, reader, registry, intent, panel, slots, seeds, roles, plans, recei
 
 
 def review(
-    intent, *, registered, upstream, handoff, panel, locked, registry, evidence, expected, reader
+    intent,
+    *,
+    registered,
+    upstream,
+    handoff,
+    panel,
+    locked,
+    registry,
+    checkpoints,
+    evidence,
+    expected,
+    reader,
 ):
     """Verify a complete frozen panel before invoking the custodian's lazy reader.
 
@@ -195,6 +206,7 @@ def review(
             panel=panel,
             locked=locked,
             registry=registry,
+            checkpoints=checkpoints,
         )
         roles = ("candidate", *sorted(intent["controls"]), "qwen")
         receipts = _check_evidence(

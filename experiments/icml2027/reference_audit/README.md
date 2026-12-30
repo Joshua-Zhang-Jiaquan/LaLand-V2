@@ -17,7 +17,7 @@ The [public Hub revision](https://huggingface.co/api/models/Qwen/Qwen3.5-35B-A3B
 
 [The additional preflight](native.py) checks that the reference is the base track at this revision. It requires separate tokenizer receipts, the same rendered prompt and target digests, the same sampling counts and valid output ranges. The measured lengths may differ. Check the entire prompt plus its reserved continuation in each tokenizer. Never pass Nex IDs directly to the Qwen decoder. If comparing language loss on shared text, retain the original byte boundaries and report total nats per common byte alongside tokenizer-specific metrics. Ordinary per-token perplexity depends on segmentation.
 
-Call `reference_audit.native.preflight_native` with the existing [preflight arguments](../benchmark_review/preflight.py), plus `reference_dir` for the verified local snapshot and `nex_tokenizer` for the pinned candidate tokenizer. It invokes the original registry, model, training-review and sampling checks and compares the local file digest with the trusted snapshot. It neither opens cases nor starts scoring. The named function is an explicit entry point. Existing research releases do not import it.
+Call `reference_audit.native.preflight_native` with the existing [preflight arguments](../benchmark_review/preflight.py), including the independent `checkpoints` digest, plus `reference_dir` for the verified local snapshot and `nex_tokenizer` for the pinned candidate tokenizer. It invokes the original registry, model, training-review and sampling checks and compares the local file digest with the trusted snapshot. It neither opens cases nor starts scoring. The named function is an explicit entry point. Existing research releases do not import it.
 
 ## Reproduce offline
 

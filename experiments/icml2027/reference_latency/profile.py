@@ -7,7 +7,7 @@ from pathlib import Path
 
 import torch
 
-from benchmark_adapters import reference as adapter
+from benchmark_adapters import execution, reference as adapter
 from benchmark_adapters.protocol import verify_release
 from evaluation.serving import _quantiles
 from laland import hl_reference as base
@@ -79,7 +79,7 @@ class Invocation:
         self.hook = None
 
     def clock(self):
-        return adapter._clock(self.devices)
+        return execution.clock(self.devices)
 
     def generate(self, **kwargs):
         check(
@@ -179,7 +179,8 @@ def summarize(pred, records):
         )
     elapsed = sum(t["seconds"] for t in timings)
     return dict(
-        method="first-greedy-id-v1",
+        method="first-greedy-id-v2",
+        timing_scope=pred["timing_scope"],
         decoder=DECODER,
         fixture=pred["fixture"],
         device=pred["device"],
@@ -216,6 +217,7 @@ def _profile(
     stream,
     batch,
     fixture,
+    tokenizer_bytes=None,
 ):
     spec = verify_release(variant, prepared, registry=registry, trusted_sha256=trusted_sha256)
     check(
@@ -247,6 +249,7 @@ def _profile(
         stream=stream,
         batch=batch,
         fixture=fixture,
+        tokenizer_bytes=tokenizer_bytes,
     )
     return summarize(pred, driver.records)
 
@@ -281,6 +284,7 @@ def native_profile(
     panel,
     locked,
     registry,
+    checkpoints,
     variant_index,
     encoder,
     stream,
@@ -298,6 +302,7 @@ def native_profile(
         handoff=handoff,
         panel=panel,
         locked=locked,
+        checkpoints=checkpoints,
         registry=registry,
     )
     check(
@@ -314,4 +319,5 @@ def native_profile(
         stream=stream,
         batch=batch,
         fixture=False,
+        tokenizer_bytes=(Path(reference_dir) / "tokenizer.json").read_bytes(),
     )

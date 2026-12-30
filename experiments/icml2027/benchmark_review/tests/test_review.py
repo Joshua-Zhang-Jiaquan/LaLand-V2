@@ -8,6 +8,7 @@ import numpy as np
 import pytest
 
 from benchmark_adapters.render import LONG, canonical, digest as sha256
+from benchmark_review.preflight import checkpoint_pin
 from benchmark_review.paired import summarize
 from benchmark_review.review import review
 from .synthetic import CANARY, make, reader, repin
@@ -106,9 +107,15 @@ def rejected_unopened(args):
     assert seen == []
 
 
+def approve_fixture(args):
+    """Simulate an independent roster approval for structural checks only."""
+    panel = args["panel"]
+    args["checkpoints"] = checkpoint_pin(args["intent"], panel["training_review"], panel["models"])
+
+
 def test_untrusted_digests_and_missing_end_cells_never_open_readers():
     original, _ = make(stage="confirmation")
-    for key in ("registered", "locked", "expected"):
+    for key in ("registered", "checkpoints", "locked", "expected"):
         args = deepcopy(original)
         args[key] = "f" * 64
         rejected_unopened(args)
@@ -139,6 +146,7 @@ def test_untrusted_digests_and_missing_end_cells_never_open_readers():
         args["intent"]["basis"] = "gpu_hours"
         edit(args)
         repin(args)
+        approve_fixture(args)
         rejected_unopened(args)
 
 
@@ -189,6 +197,7 @@ def test_matched_cost_validates_all_seeds_and_tolerance():
     args, store = make(stage="confirmation", caps=(2048,))
     args["intent"]["basis"] = "gpu_hours"
     repin(args)
+    approve_fixture(args)
     result = replay(args, store)
     assert result["basis"] == "gpu_hours"
     assert result["by_language"][0]["sample_sizes"] == [
@@ -196,6 +205,7 @@ def test_matched_cost_validates_all_seeds_and_tolerance():
     ]
     args["panel"]["models"]["44"]["hybrid"]["training"]["hours"] = 102.01
     repin(args)
+    approve_fixture(args)
     rejected_unopened(args)
 
 
@@ -218,4 +228,38 @@ def test_post_track_has_one_recipe_for_all_internal_roles_and_seeds():
     for role in ("candidate", "hybrid"):
         args["panel"]["models"]["44"][role]["post_training"]["tokens"] += 1
     repin(args)
+    approve_fixture(args)
     rejected_unopened(args)
+
+
+@pytest.mark.parametrize(
+    "change",
+    ("checkpoint", "cost_trace", "hour", "executed_flops", "training_review", "basis", "post"),
+)
+def test_relocking_panel_cannot_replace_the_training_roster(change):
+    from benchmark_review.preflight import preflight
+
+    args, _ = make(stage="confirmation", track="post" if change == "post" else "base", caps=(1024,))
+    role = args["panel"]["models"]["44"]["hybrid"]
+    training = role["training"]
+    if change == "checkpoint":
+        training["checkpoint"] = role["checkpoint"] = "c" * 64
+    elif change == "cost_trace":
+        training["cost_trace"] = "d" * 64
+    elif change == "hour":
+        training["hours"] += 0.001
+    elif change == "executed_flops":
+        training["executed_flops"] *= 1.00001
+    elif change == "training_review":
+        args["panel"]["training_review"] = "b" * 64
+    elif change == "basis":
+        args["intent"]["basis"] = "gpu_hours"
+    else:
+        role["checkpoint"] = "e" * 64
+    repin(args)
+    rejected_unopened(args)
+    # Prove each substitution is structurally admissible if the out-of-band
+    # review is replaced too. No private stream or scoring is needed.
+    approve_fixture(args)
+    seeds, _, _ = preflight(**{k: v for k, v in args.items() if k not in ("evidence", "expected")})
+    assert tuple(seeds) == (42, 43, 44)

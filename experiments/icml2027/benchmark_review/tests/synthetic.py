@@ -225,6 +225,7 @@ def make(
         panel=panel,
         locked=locked,
         registry=registry,
+        checkpoints=p.checkpoint_pin(intent, panel["training_review"], models),
         evidence=evidence,
         expected=digest(evidence),
     )

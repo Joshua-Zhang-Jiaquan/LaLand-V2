@@ -83,6 +83,7 @@ def test_release(batch, mode):
     assert result["charged_passes"] == 2 and result["paired_batch_gpu_seconds"] is None
     assert result["scheduled_slots_per_pass"] == (9 if mode == "immediate" else 27)
     assert not result["eligible_for_serving_gate"]
+    assert result["timing_scope"] == p.execution.SCOPE
     assert set(result["groups"]) == ({"1", "8"} if batch == 8 else {"1"})
     assert result["groups"]["1"]["batches"] == (9 if batch == 1 else 1)
     assert result["groups"]["1"]["first_id_seconds"]["p50"] > 0
@@ -134,6 +135,7 @@ def test_no_preflight_no_stream(monkeypatch):
     ref, kw = pair()
 
     def stop(*args, **kwargs):
+        assert kwargs["checkpoints"] == "approved-roster"
         raise ValueError("no snapshot approval")
 
     monkeypatch.setattr(native, "preflight_native", stop)
@@ -149,6 +151,7 @@ def test_no_preflight_no_stream(monkeypatch):
             panel={},
             locked=None,
             registry=kw["registry"],
+            checkpoints="approved-roster",
             variant_index=0,
             encoder=kw["encoder"],
             stream=kw["stream"],
@@ -192,7 +195,7 @@ def test_stopping_check_observes_one_new_id():
 def test_time_consistency(monkeypatch):
     ref, kw = pair()
     times = iter((0, 1, 2, 3, 5, 4))
-    monkeypatch.setattr(p.adapter, "_clock", lambda devices: next(times))
+    monkeypatch.setattr(p.execution, "clock", lambda devices: next(times))
     with pytest.raises(ValueError, match="invalid first-token time"):
         p.fixture_profile(ref, **kw)
 
@@ -202,8 +205,62 @@ def test_accounting(monkeypatch):
     # For each batch these are the outer start, clean interval,
     # observed start, host ID, observed end and outer end.
     times = iter((0, 1, 2, 3, 3.5, 5, 7, 10, 11, 12, 13, 13.125, 15, 17))
-    monkeypatch.setattr(p.adapter, "_clock", lambda devices: next(times))
+    monkeypatch.setattr(p.execution, "clock", lambda devices: next(times))
     result = p.fixture_profile(ref, **kw)
     assert result["groups"]["1"]["first_id_seconds"] == {"p50": 0.125, "p95": 0.125}
     assert result["groups"]["8"]["first_id_seconds"] == {"p50": 0.5, "p95": 0.5}
     assert result["paired_batch_wall_seconds"] == 14
+
+
+def test_native_passes_snapshot_tokenizer_to_verified_adapter(tmp_path, monkeypatch):
+    from reference_audit import native
+
+    ref, kw = pair()
+    verified = []
+    (tmp_path / "tokenizer.json").write_bytes(b"local-reviewed-tokenizer")
+    snapshot = dict(
+        model=p.snapshot.MODEL,
+        revision=p.snapshot.REVISION,
+        checkpoint=p.snapshot.load()["projected_snapshot_sha256"],
+    )
+
+    def approve(intent, **args):
+        assert args["checkpoints"] == "separate-roster"
+        assert args["reference_dir"] == tmp_path
+        verified.append(True)
+        return (45,), [kw["variant"]], []
+
+    def check_tokenizer(driver, **args):
+        assert verified == [True] and args["fixture"] is False
+        assert args["tokenizer_bytes"] == b"local-reviewed-tokenizer"
+        raise ValueError("before tokenization")
+
+    monkeypatch.setattr(native, "preflight_native", approve)
+    monkeypatch.setattr(p.adapter, "predict_reference", check_tokenizer)
+    from dataclasses import replace
+
+    kw["encoder"] = replace(
+        kw["encoder"], tokenizer_sha256=p.snapshot.REFERENCE, text_vocab=p.snapshot.ASSIGNED
+    )
+    with pytest.raises(ValueError, match="before tokenization"):
+        p.native_profile(
+            ref,
+            intent={"reference": {"snapshot": snapshot}},
+            reference_dir=tmp_path,
+            nex_tokenizer=None,
+            registered=None,
+            upstream=None,
+            handoff=None,
+            panel={
+                "registry": kw["trusted_sha256"],
+                "exports": [{p.snapshot.REFERENCE: kw["prepared"]}],
+            },
+            locked=None,
+            registry=kw["registry"],
+            checkpoints="separate-roster",
+            variant_index=0,
+            encoder=kw["encoder"],
+            stream=kw["stream"],
+            batch=1,
+        )
+    assert not ref.model.calls and kw["stream"].tell() == 0

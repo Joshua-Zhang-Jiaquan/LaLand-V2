@@ -23,17 +23,7 @@ def analysis_id():
     return digest(dict(files=files, ledger=SOURCE_SHA256, upstream=long.analysis_id()))
 
 
-def checkpoint_pin(intent, training_review, models):
-    """Use independently approved training and reference receipts to derive this pin."""
-    return digest(
-        dict(
-            upstream=intent["upstream"],
-            basis=intent["basis"],
-            track=intent["track"],
-            review=training_review,
-            models=models,
-        )
-    )
+checkpoint_pin = long.checkpoint_pin
 
 
 def source_pin(intent, manifest):

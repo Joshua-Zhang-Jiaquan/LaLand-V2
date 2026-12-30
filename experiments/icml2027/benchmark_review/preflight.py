@@ -13,7 +13,7 @@ from confirmation import contract
 from evaluation import benchmark, decision
 from evaluation.long_context import digest, is_hash
 
-VERSION = "paired-long-review-v1"
+VERSION = "paired-long-review-v2"
 
 
 def analysis_id():
@@ -25,6 +25,19 @@ def analysis_id():
     for module in (verify, benchmark):
         files[module.__name__] = sha256(Path(module.__file__).read_bytes())
     return digest(dict(files=files, upstream=contract.analysis_id()))
+
+
+def checkpoint_pin(intent, training_review, models):
+    """Use independently approved training and reference receipts to derive this pin."""
+    return digest(
+        dict(
+            upstream=intent["upstream"],
+            basis=intent["basis"],
+            track=intent["track"],
+            review=training_review,
+            models=models,
+        )
+    )
 
 
 def verify_intent(intent, *, registered, upstream, handoff):
@@ -178,7 +191,7 @@ def _models(intent, upstream, seeds, models):
                 )
 
 
-def preflight(intent, *, registered, upstream, handoff, panel, locked, registry):
+def preflight(intent, *, registered, upstream, handoff, panel, locked, registry, checkpoints):
     """Verify all releases before opening even the first request, target or prediction."""
     seeds, variants = verify_intent(
         intent, registered=registered, upstream=upstream, handoff=handoff
@@ -187,11 +200,12 @@ def preflight(intent, *, registered, upstream, handoff, panel, locked, registry)
         digest(panel) == locked
         and panel["intent"] == registered
         and is_hash(panel["training_review"])
+        and checkpoints == checkpoint_pin(intent, panel["training_review"], panel["models"])
         and type(registry) is bytes
         and sha256(registry) == panel["registry"]
         and len(panel["sampling"]) == len(panel["exports"]) == len(variants)
         and all(is_hash(x) for x in panel["sampling"]),
-        "changed or incomplete panel lock",
+        "changed or incomplete panel or checkpoint lock",
     )
     models = panel["models"]
     _models(intent, upstream, seeds, models)

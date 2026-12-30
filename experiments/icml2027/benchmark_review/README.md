@@ -4,11 +4,12 @@ The [benchmark adapters](../benchmark_adapters/README.md) check one export at a 
 
 ## Custody and replay
 
-Three independent commitments are required. Keep them outside the packet. Independently approve each transition and retain dated evidence of selection, checkpoint lineage, data exclusion, release authorization and scorer provenance. A digest establishes integrity relative to an existing record. It cannot authenticate a reviewer, time of approval, private source mapping or permission to read a panel.
+Four independent commitments are required for the `paired-long-review-v2` protocol. Keep them outside the packet. Independently approve each transition and retain dated evidence of selection, checkpoint lineage, data exclusion, release authorization and scorer provenance. A digest establishes integrity relative to an existing record. It cannot authenticate a reviewer, time of approval, private source mapping or permission to read a panel.
 
 1. Before case access, freeze the benchmark intent with `registered = digest(intent)`. Use `evaluation.long_context.digest` on inert JSON throughout, except for byte digests of registry, prompt, key and official scorer artifacts. Call `preflight.verify_intent` using the upstream case-free comparison proposal and the handoff. Omit the four fields in `confirmation.contract.PRIVATE_PINS` from the upstream proposal. Supply the development `confirmation.selection.score` result for confirmation or the independent transfer decision for transfer. Both must match the registered pair and earlier commitments.
-2. After independent authorization, the custodian prepares the private exports and a separate registry with state `locked`. Freeze the entire panel with `locked = digest(panel)` before scoring. Check the selected checkpoints against the authenticated training review, including the cost crossing or terminal receipt for each seed. Bind the digest of that review as `training_review`. Call `preflight.preflight` to check all model and export metadata. No case reader is accepted by either preflight routine.
-3. After measurement, an independent scorer verifies every cell using `benchmark_adapters.compare.grade_cell`. Store its canonical digest and the independent official scorer byte digest if applicable. Commit the complete score inventory with `expected = digest(evidence)`. The replay call checks all three commitments, the source pins, both tokenizer receipts, every required cell and the complete rectangular grid before invoking any reader.
+2. Follow the [training lineage review](LINEAGE.md) before preparing the panel. Record `checkpoints = preflight.checkpoint_pin(intent, training_review, models)` using the independently approved training histories, the reference and each model receipt. This is the [same commitment used by short benchmarks](../short_review/README.md). The predeclared basis, base or post track and upstream proposal must agree. Keep this digest separate from the exports and scoring records. Recomputing it from the submitted panel would allow a changed checkpoint to approve itself.
+3. After independent authorization, the custodian prepares the private exports and a separate registry with state `locked`. Freeze the entire panel with `locked = digest(panel)` before scoring. Check the selected checkpoints against the authenticated training review, including the cost crossing or terminal receipt for each seed. Bind the digest of that review as `training_review`. Call `preflight.preflight` to check all model and export metadata. No case reader is accepted by either preflight routine.
+4. After measurement, an independent scorer verifies every cell using `benchmark_adapters.compare.grade_cell`. Store its canonical digest and the independent official scorer byte digest if applicable. Commit the complete score inventory with `expected = digest(evidence)`. The replay call checks all four commitments, the source pins, both tokenizer receipts, every required cell and the complete rectangular grid before invoking any reader.
 
 The public source ledger provides version metadata only. Neither this package nor any test unlocks a registry, fetches task data, loads a model, executes benchmark scripts or dispatches work. The trusted custodian supplies a local, lazy context manager. It must keep requests, keys and predictions closed until invoked. Never import a reader selected by an untrusted packet. Keep all inputs, intermediate scores, errors and custody records private.
 
@@ -18,7 +19,7 @@ from benchmark_review.review import review
 aggregate = review(
     intent, registered=registered, upstream=upstream, handoff=handoff,
     panel=panel, locked=locked, registry=registry_bytes,
-    evidence=evidence, expected=expected, reader=open_cell,
+    checkpoints=checkpoints, evidence=evidence, expected=expected, reader=open_cell,
 )
 ```
 

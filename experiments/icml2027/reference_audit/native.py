@@ -83,7 +83,17 @@ def check_native_panel(intent, panel):
 
 
 def preflight_native(
-    intent, *, reference_dir, nex_tokenizer, registered, upstream, handoff, panel, locked, registry
+    intent,
+    *,
+    reference_dir,
+    nex_tokenizer,
+    registered,
+    upstream,
+    handoff,
+    panel,
+    locked,
+    registry,
+    checkpoints,
 ):
     """Add native-only checks to the original locked long-panel preflight."""
     from . import snapshot
@@ -100,6 +110,7 @@ def preflight_native(
         panel=panel,
         locked=locked,
         registry=registry,
+        checkpoints=checkpoints,
     )
     check(
         snapshot.verified_base(reference_dir) == intent["reference"]["snapshot"],

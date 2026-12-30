@@ -537,3 +537,11 @@ All three CPU diagnostic processes were paused after verified records when share
 ## 2026-12-30 02:23 UTC
 
 [The flat causal replay](../../experiments/icml2027/ar_effect/README.md) is implemented. All 45 CPU tests passed on generated inputs. The two trained configurations and sidecars matched the recorded step-512 S29 and S30 identities. Two code paths produced the same five source digests. The ordinary analysis will require four complete packets with matching documents and suffixes. The answer analysis is independent. There are no trained-model findings from this intervention yet.
+
+## 2026-12-30 02:38 UTC
+
+The [long benchmark review](../../experiments/icml2027/benchmark_review/README.md) now requires an independent checkpoint roster. A valid-looking training digest inside a recommitted panel had been sufficient for that part of the long review. The [shared derivation](../../experiments/icml2027/benchmark_review/LINEAGE.md) checks the nominated pair at both the terminal position and first approved cost crossing across all registered seeds. It replays the supplied stage histories before any benchmark request. Separate authentication of weights, first-crossing chronology, extra-control histories and custody remains necessary. Obtain fresh analysis IDs before registration.
+
+The wider test run also found that the [Qwen timing probe](../../experiments/icml2027/reference_latency/README.md) still used a retired timer and lacked the native reference tokenizer bytes. The repaired probe uses the common synchronized clock and supplies the local snapshot tokenizer to the verified adapter. The miniature CPU generation receipt was identical across all 36 requests. The combined benchmark, reference and confirmation suites passed 263 tests, including seven cases where a freshly committed panel attempted to substitute training metadata or checkpoints. All data in these tests were synthetic. No reference score, device timing, checkpoint nomination or benchmark access is implied.
+
+[The separate replica study](../../experiments/icml2027/replica_serving/DESIGN.md) targets the 144 GiB full-cache control payload at batch eight. The initial split assigns two rows to each of four devices. The 36 GiB per-device payload excludes workspace, weights and other state. The primary one-GPU serving requirement stays in force.

@@ -185,6 +185,7 @@ def test_preflight_refuses_wrong_inputs_before_external_review(tmp_path):
         handoff=None,
         panel=dict(exports=[pair()]),
         locked=None,
+        checkpoints=None,
         registry=None,
     )
     with pytest.raises(ValueError, match="different Nex"):
@@ -199,7 +200,7 @@ def test_offline_preflight_composes_existing_checks(monkeypatch):
     holder = intent()
 
     def review(a, **kw):
-        assert a == holder and kw["locked"] == "expected"
+        assert a == holder and kw["locked"] == "expected" and kw["checkpoints"] == "independent"
         requests.append("original")
         return "locked-fixture"
 
@@ -220,6 +221,7 @@ def test_offline_preflight_composes_existing_checks(monkeypatch):
         handoff=None,
         panel=dict(exports=[pair()]),
         locked="expected",
+        checkpoints="independent",
         registry=None,
     )
     assert preflight_native(holder, **args) == "locked-fixture"
