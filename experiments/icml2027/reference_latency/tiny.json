@@ -1,0 +1,72 @@
+{
+  "checks": [
+    {
+      "batch": 1,
+      "dtype": "torch.float32",
+      "limit": 1,
+      "steps": 1,
+      "width": 5
+    },
+    {
+      "batch": 1,
+      "dtype": "torch.float32",
+      "limit": 6,
+      "steps": 6,
+      "width": 17
+    },
+    {
+      "batch": 8,
+      "dtype": "torch.float32",
+      "limit": 1,
+      "steps": 1,
+      "width": 5
+    },
+    {
+      "batch": 8,
+      "dtype": "torch.float32",
+      "limit": 6,
+      "steps": 6,
+      "width": 17
+    },
+    {
+      "batch": 1,
+      "dtype": "torch.bfloat16",
+      "limit": 1,
+      "steps": 1,
+      "width": 5
+    },
+    {
+      "batch": 1,
+      "dtype": "torch.bfloat16",
+      "limit": 6,
+      "steps": 6,
+      "width": 17
+    },
+    {
+      "batch": 8,
+      "dtype": "torch.bfloat16",
+      "limit": 1,
+      "steps": 1,
+      "width": 5
+    },
+    {
+      "batch": 8,
+      "dtype": "torch.bfloat16",
+      "limit": 6,
+      "steps": 6,
+      "width": 17
+    }
+  ],
+  "comparisons": 8,
+  "device": "cpu",
+  "fixture": true,
+  "hardware_qualified": false,
+  "model": "Qwen3_5MoeForConditionalGeneration",
+  "observed_and_both_controls_equal": true,
+  "parameters": 38672,
+  "physical_rows": 80,
+  "requests": 36,
+  "software": "5.3.0",
+  "text_ids": 64,
+  "torch": "2.8.0a0+5228986c39.nv25.06"
+}

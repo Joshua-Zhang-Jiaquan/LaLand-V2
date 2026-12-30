@@ -1,0 +1,1 @@
+"""Synthetic blind inputs only."""
