@@ -1,5 +1,7 @@
 # Next training round
 
+**December 30 at 06:18 UTC.** [S11](screens/s11-gated-s42.json) brings the total to 27 verified screens. The combined gate recovered some of the loss from forgetting alone. Its text score did not clearly separate it from writing alone. S12 and S35 are running, S13 is queued, and S15 then S16 are next. The [continuation checks](../../experiments/icml2027/phase_c_intake/README.md) passed their CPU rehearsal. No shortlist has been approved.
+
 **December 30 at 06:08 UTC.** [S10](screens/s10-write-s42.json) is the 26th verified endpoint. It improved 16K text loss over S08 without adding an exact linked answer. S11 and S35 were running. S12 was queued. S13 and S15 are next as slots open. All 20 available post-objective profiles qualify for consideration. Keep all four finalist slots open until the remaining 12 results are resolved.
 
 **December 30 at 06:02 UTC.** [S34](screens/s34-dense-s42.json) became the 25th verified screen. It scored 6.6297 on 16K text and recovered zero linked answers. The [S24 diagnostic](screens/STATE.md#does-aligning-the-sampling-seed-help-the-persistent-latent-model) finished. S10 and S11 were training and S35 was queued. S12 and S13 are next in the admission order. The schedule below remains the original full-round estimate.
