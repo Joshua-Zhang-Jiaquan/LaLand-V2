@@ -54,3 +54,14 @@ The two review runs measure repeatability of the calculation over the same score
 ### Generation evidence
 
 [The reported answer comparison](../../../results/icml2027/screens/S21-LOOP.md) includes a separate transition check because equal margins can hide offsetting gains and losses. After both reviews above agree, run `python -m loop_results.generation` for the public consistency check. With the original private packet, run `python -m loop_results.generation --packet "$PRIVATE/generation"` and compare the printed aggregate with [the published transitions](../../../results/icml2027/screens/s21-loop-transitions.json).
+
+### Text evidence
+
+Run the text review twice in clean processes to separate absolute paths and retain the review digest as `T_REVIEW`. Reproduce the underlying intervals from the sealed packets as above. The [release check](../loop_results/text.py) compares both review files byte for byte, checks the registered workers and validates the 310 estimates, group sizes, contrasts and interval structure. It accepts only the summary fields. Review the output privately before publication.
+
+```sh
+python -m loop_results.text --pair "$PRIVATE/language.json" "$PRIVATE/repeat.json" \
+    --sha256 "$T_REVIEW" > "$PRIVATE/checked-text.json"
+```
+
+Once an aggregate is public, `python -m loop_results.text --sha256 "$T_REVIEW"` checks its integrity and reports the direction of the primary contrast. The public aggregate alone cannot reproduce the underlying document resampling.
