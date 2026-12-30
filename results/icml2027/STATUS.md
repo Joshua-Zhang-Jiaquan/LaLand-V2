@@ -811,3 +811,11 @@ The [eight profiles](iterative/README.md) finished cleanly. The scheduler charge
 ## 2026-12-30 15:24 UTC
 
 [Cycle two](cycle-two/README.md#decision-after-512-updates) completed all eight screens. Each second read lost two net answers and increased language loss. Diffusion lost five answers against its deterministic control. Cumulative scheduler use reached 203.80 H100-hours. No 2,048-step extension selected in this cycle. The next development design targets address selection in the retrieved pair. The first Qwen3.5-4B shared-text diagnostic establishes a substantial remaining language gap.
+
+## 2026-12-30 15:36 UTC
+
+The first third-cycle worker wave encountered a shared write quota. Three workers failed while staging the tokenizer. The fourth stopped advancing during the second checkpoint write. The lead stopped that allocation, reconciled the four terminal scheduler receipts, and retained the incomplete temporary file separately with verified byte identity. No affected model is eligible for review. The failure cost 0.92 H100-hours, bringing total charges to 204.72.
+
+A private alternate volume passed a write and readback test. All 111 pilot and campaign accounting records matched after copying closed ledger metadata. The original submission root is on hold and the new one uses the same dispatch lock. Prior completed checkpoints remain in place. The recovery release uses fresh identifiers and the same scientific configurations and cases. Start with one hardware profile before concurrent work.
+
+Rescoring the cycle-two F1 checkpoint on the same CPU BF16 platform as Qwen yielded 2.343445 bits per byte, compared with the GPU measurement of 2.343526 on the identical 16 development continuations.
