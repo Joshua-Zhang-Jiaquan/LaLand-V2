@@ -117,3 +117,7 @@ Both [replays](../../../experiments/icml2027/query_replay/README.md) used the tr
 We ranked the legal pages at each read by the same embedding similarity on CPU. Even exhaustive search missed all 40 evidence pages in the top two on the first read in each model. Using the next query on the original pool put the evidence in the top two for 27 S37 and 28 S38 prompts. With an unrelated key, only one next-read hit remained in each model.
 
 The native search missed 23 of those high-ranking pages per model. **S37 lost 22 at the bucket lookup and one at the posting cap. S38 lost 21 at lookup and two at the cap.** The hybrid also found one lower-ranked page missed by the exhaustive pair. Later reranking alone cannot promote pages absent from the candidates. See the [reproduced counts and controls](../../../experiments/icml2027/query_coverage/README.md#what-the-trained-lookups-missed).
+
+## More angular probes under one posting cap
+
+[Probing the eight combinations of three weak bits](../../../experiments/icml2027/query_multiprobe/README.md#step-512-results) in each of four tables raised next-query hits from 4 to 11 for S37 and 6 to 11 for S38, out of 40. Each revised method lost three prior hits. The maximum number of posting slots remained 64 while bucket probes rose from four to 32. No policy retrieved the intended page on the earlier query. The [next development comparison](../../../experiments/icml2027/boundary_read/DESIGN.md) separates access to the visible key from the effect of the read on answer generation.

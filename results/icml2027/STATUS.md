@@ -765,3 +765,7 @@ The four priority-4 continuations remained queued with zero running. They have n
 The [budget sensitivity calculation](../../experiments/icml2027/finalist_budget/README.md) reproduced all four possible pairings. At unchanged 16K profile rates, six 10B runs project to 305–346 trainer H100-hours before added costs. Amortizing the 2,048 forecasts gives 382–451. Assuming final evaluation overhead grows linearly with length and ordinary training prices stay fixed, no pair has a shared 524K cost window in that scenario. The data do not yet establish long-width training or evaluation prices. Retain the 2% tolerance. Check feasibility before any confirmation registration.
 
 One local text replay process exited by signal 15 after unit 78 of 128. Its progress digest was verified before resuming. This CPU calculation is outside the finalist decision.
+
+## December 30 at 08:32 UTC
+
+Each [64-slot lookup](../../experiments/icml2027/query_multiprobe/README.md#step-512-results) reproduced twice. Reading more angular buckets improved later hits on both models while increasing actual index traffic. No policy resolved the first-read timing issue. The [last-token intervention](../../experiments/icml2027/boundary_read/DESIGN.md) is a separate CPU-only development diagnostic. The four training jobs remained queued. Scheduler events indicated insufficient node capacity, principally CPU requests. Each job uses the same priority, project, group and node configuration as its successful screen.
