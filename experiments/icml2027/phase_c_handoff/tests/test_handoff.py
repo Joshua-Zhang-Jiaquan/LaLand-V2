@@ -375,3 +375,18 @@ def test_new_attempt_invalidates_score_readiness(arm, status):
         operator.settled_cohort(snapshot, op)
     snapshot["states"][arm + "/002"]["status"] = "job_succeeded"
     operator.settled_cohort(snapshot, op)
+
+
+def test_handoff_keeps_peer_from_first_inventory(tmp_path, monkeypatch):
+    from phase_c_intake.tests.test_reservation import omitted_then_replaced
+
+    z = fakes.setup(tmp_path, monkeypatch)
+    op = operator.execute(**z.arguments)["operation"]
+    pin = fakes.publish(z, op)
+    query, pages = omitted_then_replaced(z)
+    monkeypatch.setattr(ops, "q", query)
+    with pytest.raises(ValueError, match="commitment limit"):
+        operator.execute(**z.arguments, operation=pin, dispatch_job=True)
+    assert not pages
+    assert "CreateJob" not in z.calls
+    assert not (z.locks / "score-active.json").exists()

@@ -7,7 +7,7 @@ from analysis_dev import screens
 from campaign import matrix
 from data import check
 from evaluation.long_context import digest, is_hash
-from finalist_dev import bridge, records, reports
+from finalist_dev import bridge, development, records, reports
 from nomination import clock, linear, monitor, register
 from ops import controller as ops
 from training import audit, config
@@ -49,6 +49,50 @@ def source():
     )
 
 
+def _ranking_row(screen, recipe, preview):
+    """Replay each completed screen, including arms outside the proposed shortlist."""
+    name = recipe["id"]
+    record = load(register.PUBLIC / "screens" / (name + ".json"))
+    check(
+        digest(record) == screen["aggregate"]
+        and digest(record["recipe"]) == digest(recipe)
+        and record["checkpoint"] == screen["checkpoint"]
+        and record["source"] == screen["source"]
+        and record["receipt"]["commit"] == screen["commit"]
+        and record["receipt"]["release"] == screen["release"]
+        and record["status"] == "complete"
+        and record["step"] == record["intervals"][-1]["last"] == 512
+        and len(record["profiles"]) == 1,
+        "changed nomination report",
+    )
+    profile = record["profiles"][0]
+    qualify = reports._qualification
+    if name == linear.NAME:
+        check("mass_audit" not in profile["cost"], "unexpected S16 subtraction audit")
+        qualify = linear._qualification
+    arch = recipe["architecture"]
+    score = development.scores(
+        record["intervals"][-1]["development"],
+        family=arch.get("family"),
+        decoder=arch["decoder"],
+        training=True,
+    )
+    check(
+        digest(score) == digest(screen["score"])
+        and digest({k: profile[k] for k in ("profile", "replay", "cost")}) == screen["profile"]
+        and screen["rounds"] == arch.get("rounds", 1)
+        and screen["qualified"] is qualify(profile, recipe),
+        "changed nomination score or qualification",
+    )
+    # Recreate the original domain order before summing. JSON key sorting can change rounding.
+    row = register.result(dict(screen, score=score), record)
+    check(
+        row.keys() <= preview.keys() and digest(row) == digest({k: preview[k] for k in row}),
+        "changed nomination ranking inputs",
+    )
+    return row
+
+
 def campaign(proposal, approval, shortlist, name, releases):
     check(
         digest(proposal) == approval
@@ -81,36 +125,44 @@ def campaign(proposal, approval, shortlist, name, releases):
         and report["workload"] == lock["serving_workload"],
         "incomplete or changed development register",
     )
-    paths, chosen = register.order(report["results"])
-    register.readiness(report["waiting"], paths)
     items = {r["name"]: r for r in report["results"]}
+    check(
+        len(items) == len(report["results"]) and items.keys() <= expected.keys(),
+        "duplicate or unknown nomination result",
+    )
     eligible = {k: roster[k] for k in items}
     other = {k: v for k, v in roster.items() if k not in items}
     check(
-        items.keys() <= expected.keys()
-        and digest(eligible) == report["screen_commitments"]
+        digest(eligible) == report["screen_commitments"]
         and digest(other) == report["other_commitments"]
         and {k: v["status"] for k, v in other.items()} == report["other"]
-        and all(v["status"] in ("failed", "held") for k, v in other.items() if k not in legacy)
-        and chosen == lock["finalists"]
-        and paths == report["language_order"],
+        and all(
+            v["status"] in ("failed", "held")
+            and not (register.PUBLIC / "screens" / (k + ".json")).exists()
+            for k, v in other.items()
+            if k not in legacy
+        ),
         "changed ranking or screen commitments",
     )
+    ranking = []
     for k, s in eligible.items():
         label, arch, spec = expected[k]
         recipe = config.Recipe(**spec["config"]).fixed()
-        item = items[k]
         check(
             (s["commit"], s["release"]) == screens.screen_origin(label, arch)
             and s["source"] == screens.TRAINERS[recipe["model"]]
             and s["recipe"] == digest(recipe)
             and s["variant"] == reports.variant(recipe)
-            and s["order"] == report["order"]
-            and item["rounds"] == s["rounds"]
-            and item["checkpoint"] == s["checkpoint"]
-            and item["qualified"] is s["qualified"],
+            and s["order"] == report["order"],
             "changed campaign arm",
         )
+        ranking.append(_ranking_row(s, recipe, items[k]))
+    paths, chosen = register.order(ranking)
+    register.readiness(report["waiting"], paths)
+    check(
+        chosen == lock["finalists"] and paths == report["language_order"],
+        "changed ranking or screen commitments",
+    )
     forecast = clock.target({k: items[k]["rate_estimates"] for k in chosen})
     rebuilt = bridge.shortlist(
         eligible,

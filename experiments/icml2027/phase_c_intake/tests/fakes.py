@@ -133,6 +133,13 @@ def setup(p, mp, screen_pauses=(), *, latent=False, shell=None):
     wheel.write_bytes(b"fake")
     mp.setattr(ops, "TOKENIZER_WHEEL", ops.digest(wheel))
     mp.setattr(ops, "q", lambda op, d: fake_q(z, op, d))
+    mp.setattr(register, "PUBLIC", p / "public")
+
+    def synthetic_inputs(private, name, screen, step):
+        path = private / "screen/reports" / (name + ".json")
+        return {str(path.relative_to(private)): ops.digest(path)}
+
+    mp.setattr(evidence, "preservation", synthetic_inputs)
     mp.setattr(config, "releases", lambda path: z.files)
     mp.setattr(config, "INVENTORY", reports.INVENTORY)
 
@@ -200,10 +207,21 @@ def setup(p, mp, screen_pauses=(), *, latent=False, shell=None):
             hours=1.25,
         )
         save(path.with_suffix(".json"), teacher)
-        save(
-            z.private / "ledger" / path.parent.name / "001" / "spec.json",
-            dict(phase="screen", id=path.parent.name),
+        key = path.parent.name
+        work = z.private / "ledger" / key / "001"
+        teacher_spec = dict(phase="screen", id=key, minutes=75)
+        save(work / "spec.json", teacher_spec)
+        source = dict(
+            name=key + "/001",
+            phase="screen",
+            spec=ops.digest(work / "spec.json"),
+            commit=screens.LATENT_ORIGIN,
         )
+        save(work / "manifest.json", source)
+        req = evidence.request(z.template, z.private, z.pilot, work, teacher_spec, source)
+        save(work / "request.json", req)
+        save(work / "receipt.json", dict(job_id="teacher"))
+        close(work, "teacher", ms=562500)
     for label in ("17-lexical", "23-latent" if latent else "21-local"):
         commit, release = screens.screen_origin(label, catalog[label])
         arm = matrix.experiment(label, catalog[label], screens.SUBJECT)
@@ -235,6 +253,7 @@ def setup(p, mp, screen_pauses=(), *, latent=False, shell=None):
             spec=payload["spec"], commit=payload["commit"], scheduler_gpu_hours=6.0, attempts=count
         )
         save(z.private / "screen/reports" / (name + ".json"), record)
+        save(register.PUBLIC / "screens" / (name + ".json"), record)
         screen = reports.snapshot(
             record,
             meta,

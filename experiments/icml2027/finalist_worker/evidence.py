@@ -12,7 +12,30 @@ def _name(index):
     return f"measurement-{index:03d}.json"
 
 
-def _distribution(workers):
+def _nonnegative(x):
+    return type(x) in (int, float) and math.isfinite(x) and x >= 0
+
+
+def _document(row, decoder, family):
+    """Validate both live causal contexts before any domain mean can conceal bad rows."""
+    required = {"nll", "first", "accuracy", "first_accuracy"}
+    if decoder == "diffusion":
+        required.add("masked")
+    if family is None:
+        required.add("background")
+    for length in ("short", "long"):
+        scores = row.get(length)
+        check(
+            type(scores) is dict
+            and required <= scores.keys() <= required | {"background"}
+            and all(_nonnegative(v) for v in scores.values())
+            and scores["accuracy"] <= 1
+            and scores["first_accuracy"] <= 1,
+            "invalid per-document development score",
+        )
+
+
+def _distribution(workers, item):
     check(len(workers) == c.WORLD, "missing rank")
     common = None
     examples = []
@@ -26,6 +49,8 @@ def _distribution(workers):
             and part["panel"] == c.PANEL
             and part["tokenizer"] == c.TOKENIZER
             and part["span"] == 16384
+            and part["decoder"] == item["decoder"]
+            and part.get("family") == item["family"]
             and part["retrieve"] is True
             and not part["constructed"]
             and not part.get("oracle")
@@ -43,16 +68,34 @@ def _distribution(workers):
         check(hw == common, "mixed hardware")
         for r in part["rows"]:
             check(
-                (r["id"] // 2) % c.WORLD == rank and is_hash(r["source"]) and is_hash(r["suffix"]),
+                type(r["id"]) is int
+                and (r["id"] // 2) % c.WORLD == rank
+                and type(r["tokens"]) is int
+                and type(r["bytes"]) is int
+                and r["bytes"] > 0
+                and is_hash(r["source"])
+                and is_hash(r["suffix"]),
                 "changed document rank or commitment",
             )
+            _document(r, item["decoder"], item["family"])
             examples.append(["suffix", r["domain"], r["id"], r["source"], r["suffix"], r["bytes"]])
         for r in part["trials"]:
             j = r["id"]
             p = 128 * int((0.5 + j % 10) / 10 * (16384 // 128 - 3))
             check(
-                j % c.WORLD == rank and is_hash(r["source"]) and r["gap"] == 16384 - 52 - p,
+                type(j) is int
+                and j % c.WORLD == rank
+                and is_hash(r["source"])
+                and r["gap"] == 16384 - 52 - p,
                 "changed trial rank, gap or commitment",
+            )
+            check(
+                _nonnegative(r.get("nll"))
+                and all(
+                    type(r.get(k)) is int and r[k] in (0, 1)
+                    for k in ("exact", "removed", "latest", "unrelated", "stale", "first")
+                ),
+                "invalid per-trial development score",
             )
             examples.append(["binding", r["domain"], j, r["source"], r["gap"]])
     return common, digest(sorted(examples))
@@ -69,7 +112,7 @@ def summarize(plan, index, record):
         and record["profile_seconds"] < record["seconds"],
         "invalid worker accounting",
     )
-    hardware, cases = _distribution(record["workers"])
+    hardware, cases = _distribution(record["workers"], item)
     check(
         all(r["identity"] == record["identity"] for r in record["workers"]),
         "inconsistent rank loads",

@@ -66,3 +66,9 @@ The tests use a concurrent eight-rank mock, a tiny CPU model for the frozen chec
 ### Scheduler handoff
 
 Place the verified plan in the controller's private locks directory under the measurement ID, as `locks/ID/plan.json`. The admission specification uses kind `score`, phase `evaluate`, ID `score-finalists` or a distinct suffix, and `finalist_plan` equal to the file SHA-256. Set `language` and `oracle` to false. The worker unconditionally performs the full authorized development rescore. Keep the other score flags off. Pass one ordered list of unique `results/ARM/step-NNNNNN.pt` references from the plan. The trainer must be closed and the 2,048-step payload must be present for each arm. The worker and scheduler charge all eight accelerators even when one is timing generation.
+
+## Validate individual outcomes before averaging
+
+The [evidence reader](evidence.py) checks both context lengths on each development document before aggregating. It rejects missing metrics, negative or nonfinite losses, accuracies outside the unit interval and nonbinary trial outcomes even when invalid observations cancel out in a mean. Research models include a background measurement. Causal controls need no masked loss. A diffusion decoder does.
+
+The [handoff](../phase_c_handoff/README.md) uses the reviewed score release for every member of a cohort. Rebuild the plan if the worker changes before admission. Do not splice two worker revisions into one score packet.

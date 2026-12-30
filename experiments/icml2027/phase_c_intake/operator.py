@@ -7,12 +7,15 @@ from data import check
 from dispatch_guard import admission as guard
 from evaluation.long_context import digest
 from ops import controller as ops
-from . import evidence, review as r
+from . import evidence, reservation, review as r
 
 
 def account(private, template, pilot):
     # Status reconciliation belongs to dispatch_guard. A missing historical receipt
     # blocks both modes rather than synthesizing an attempt while inspecting one.
+    entries = reservation.catalog(private, template, pilot)
+    inventory = None
+
     def receipt(work, req):
         return r.load(work / "receipt.json")["job_id"]
 
@@ -20,7 +23,9 @@ def account(private, template, pilot):
         check(path.name == "closed.json", "unexpected ledger mutation")
 
     def listed(req):
+        nonlocal inventory
         jobs = ops.list_mine(req)
+        inventory = jobs
         check(
             all(j["status"] in guard.ACTIVE + guard.TERMINAL for j in jobs.values()),
             "unknown peer status",
@@ -30,12 +35,6 @@ def account(private, template, pilot):
             "missing commitment size",
         )
         return jobs
-
-    def billing(j):
-        if j["status"] in guard.TERMINAL:
-            amount = j.get("running_time_ms")
-            check(type(amount) in (int, str) and str(amount).isdigit(), "missing terminal charge")
-        return ops.hours(j)
 
     def known(j):
         if guard.committed(j):
@@ -49,10 +48,10 @@ def account(private, template, pilot):
         recover_receipt=receipt,
         list_mine=listed,
         committed=known,
-        hours=billing,
+        hours=reservation.charge,
     )(private, template, pilot)
     check(all(v["hours"] >= 0 for v in snapshot["states"].values()), "invalid billing")
-    return snapshot
+    return reservation.reconcile(snapshot, entries, inventory)
 
 
 class _Dry(Exception):
@@ -167,7 +166,7 @@ def execute(
             def write(path, value, *args):
                 check(dispatch and path.parent == work, "unexpected controller write")
                 if path.name == "manifest.json":
-                    source = r.file(evidence.PRELUDE).read_bytes()
+                    source = evidence.preflight()
                     check(r.sha(source) == op["launcher"]["source"], "changed launch prelude")
                     value = dict(value, phase_c=binding, prelude=source.decode())
                 if path.name == "request.json":
@@ -181,6 +180,9 @@ def execute(
                     )
                 ops.save(path, value, True)
 
+            if dispatch:
+                # Retain visible peers across release and input checks under this lease.
+                ops.eligible(account(private, template, pilot), spec)
             submit = bind(
                 ops.submit,
                 freeze=frozen,

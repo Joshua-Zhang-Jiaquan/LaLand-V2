@@ -97,7 +97,7 @@ def test_frozen_worker_arguments_and_request_replay(tmp_path, monkeypatch, pause
     z = queued(tmp_path, monkeypatch, paused=paused, latent=latent)
     argv = shlex.split(z.command)
     assert argv[:5] == ["python", "-I", "-B", "-S", "-c"]
-    assert len(argv[5]) < 1024 and argv[-1] == ops.digest(evidence.PRELUDE)
+    assert len(argv[5]) < 1024 and argv[-1] == evidence.r.sha(evidence.preflight())
     monkeypatch.setattr(evidence, "PRELUDE", tmp_path / "unavailable")
     replay = evidence.request(
         z.template, z.private, z.pilot, z.work, ops.read(z.work / "spec.json"), ops.read(z.op)
@@ -204,3 +204,39 @@ def test_preview_checks_execution_record_before_reservation(tmp_path, monkeypatc
     with pytest.raises(ValueError, match="execution record"):
         fakes.preview(z)
     assert "CreateJob" not in z.calls
+
+
+def test_recheck_original_evidence_in_queue(tmp_path, monkeypatch):
+    z = queued(tmp_path, monkeypatch)
+    op = ops.read(z.op)
+    path = z.private / next(iter(op["preserved"]))
+    saved = path.read_bytes()
+    path.write_bytes(saved + b" ")
+    assert "prior reporting input" in launch(z, reject=True)
+    path.unlink()
+    launch(z, reject=True)
+    path.write_bytes(saved)
+    launch(z)
+
+
+def test_check_older_matched_payload(tmp_path):
+    from phase_c_intake import prelude, queued as worker
+
+    path = tmp_path / "results/example/step-000768.pt"
+    path.parent.mkdir(parents=True)
+    path.write_bytes(b"model and optimizer")
+    dev = tmp_path / "previous"
+    dev.write_bytes(b"committed")
+    side = dict(sha256=prelude.sha(path))
+    fakes.save(path.with_suffix(".json"), side)
+    op = dict(
+        step=800,
+        name="example",
+        preserved={"previous": prelude.sha(dev)},
+        match=dict(published=dict(step=768)),
+        retained={"768": prelude.digest(side)},
+    )
+    worker.verify_preserved(tmp_path, op, vars(prelude))
+    path.write_bytes(b"partial")
+    with pytest.raises(SystemExit, match="matched payload"):
+        worker.verify_preserved(tmp_path, op, vars(prelude))

@@ -157,6 +157,9 @@ def dispatch(private, pilot, op, template):
         ops.save(path, value, True)
 
     with guard.installed(private, persist=True):
+        initial = capacity(private, template, pilot)
+        ops.eligible(initial, spec)
+        settled_cohort(initial, op)
         # bind copies globals, so take this snapshot after installing the identity check.
         submit = bind(ops.submit, freeze=frozen, account=capacity, eligible=eligible, save=save)
         allocation = submit(private, pilot, template, spec, op["commit"], False)

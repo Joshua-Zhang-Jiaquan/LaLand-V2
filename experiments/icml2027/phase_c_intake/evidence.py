@@ -11,8 +11,9 @@ from nomination import monitor
 from ops import controller as ops
 from training import config
 from . import review as r
+from .preserve import prefix as preserved_prefix, preservation
 
-VERSION = "phase-c-intake-v2"
+VERSION = "phase-c-intake-v3"
 PRELUDE = Path(__file__).with_name("prelude.py")
 
 # Execute only the verified bytes. Workers need no checkout or editable launcher path.
@@ -24,14 +25,19 @@ BOOT = (
     "hashlib.sha256(raw).hexdigest()==sys.argv[4] or sys.exit('changed manifest');"
     "code=json.loads(raw)['prelude'].encode();"
     "hashlib.sha256(code).hexdigest()==sys.argv[5] or sys.exit('changed prelude');"
-    "ns={};exec(compile(code,'<phase-c-prelude>','exec'),ns);ns['start'](raw,sys.argv[1:])"
+    "ns={};exec(compile(code,'<phase-c-prelude>','exec'),ns);ns['start_verified'](raw,sys.argv[1:],ns)"
 )
+
+
+def preflight():
+    adapter = Path(__file__).with_name("queued.py")
+    return r.file(PRELUDE).read_bytes() + b"\n" + r.file(adapter).read_bytes()
 
 
 def launcher(releases):
     files = {**releases, "long-dev": config.LONG_DEV}
     return dict(
-        source=ops.digest(r.file(PRELUDE)),
+        source=r.sha(preflight()),
         wheel=ops.TOKENIZERS,
         wheel_sha256=ops.TOKENIZER_WHEEL,
         packages=sorted(files),
@@ -190,6 +196,7 @@ def ledger(
     spec_sha,
     prefix,
     retained,
+    preserved,
     pins,
     launch,
 ):
@@ -256,6 +263,7 @@ def ledger(
                 and approved["spec"] == digest(spec)
                 and approved["launcher"] == launch
                 and approved["retained"] == {k: v for k, v in retained.items() if int(k) <= prior}
+                and approved["preserved"] == preserved_prefix(preserved, prior, len(history))
                 and set(approved["protect"]) <= set(pins),
                 "unreviewed continuation or lost pin",
             )
@@ -336,6 +344,7 @@ def build(private, pilot, template, approval, shortlist, name, *, terminal=False
         "no clean restart boundary",
     )
     kept = retained(folder, releases, trace, screen, config.Recipe(**spec["config"]))
+    preserved = preservation(private, name, screen, step)
     path = folder / "pins.json"
     pins = r.load(path) if path.exists() or path.is_symlink() else []
     protect = monitor.retention(step, pins)
@@ -354,6 +363,7 @@ def build(private, pilot, template, approval, shortlist, name, *, terminal=False
         spec_sha,
         prefix,
         kept,
+        preserved,
         pins,
         launch,
     )
@@ -374,6 +384,7 @@ def build(private, pilot, template, approval, shortlist, name, *, terminal=False
             ledger=ledger_sha,
             match=match,
             retained=kept,
+            preserved=preserved,
             checkpoints=names,
             pins=[r.load((private / n).with_suffix(".json"))["sha256"] for n in names],
         )
@@ -389,6 +400,7 @@ def build(private, pilot, template, approval, shortlist, name, *, terminal=False
         attempt=f"{len(prefix)+1:03d}",
         step=step,
         retained=kept,
+        preserved=preserved,
         ledger=ledger_sha,
         match=match,
         prior_pins=digest(pins),

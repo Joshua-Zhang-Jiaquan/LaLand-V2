@@ -26,8 +26,8 @@ export MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
 
 1. Reconcile every shortlisted arm, including each exit and any pause. For each eligible arm,
    independently record the `evidence_sha256` returned by the intake's terminal command and
-   `evaluation.long_context.digest(ops.report.research(private, name))` for the 2,048-step
-   aggregate. The reviewed intake must include every retained sidecar digest in
+   `evaluation.long_context.digest(nomination.linear.research(private, name))` for the 2,048-step
+   aggregate. Use the same adapter for 512-step verification and use `nomination.linear.snapshot` for the original screen. This dispatches S16 without a subtraction audit and reuses the original readers elsewhere. The reviewed intake must include every retained sidecar digest in
    `evidence.retained`. Earlier receipts lacking that field fail closed. Never overwrite the
    original 512-step reports.
 2. Sort completed arms by ID. Concatenate each arm's `evidence.checkpoints` relative to
@@ -97,7 +97,7 @@ operation object** at `$PRIVATE/locks/phase-c/$OPERATION.json`. Both commands ru
 the dispatch lease and make zero scheduler calls. They cannot certify available capacity.
 
 Only after explicit approval for that one operation, append **`--dispatch`** to the second
-command. That path reconciles peers including restarts, checks the 32-card ceiling and evaluation
+command. That path checks the [inventory](../phase_c_intake/reservation.py) before and after preparing the request. It reconciles peers including restarts, checks the 32-card ceiling and evaluation
 and overall hour budgets, then binds approval to the request and ledger. It reserves the exclusive
 marker `locks/phase-c/score-active.json` before creating the first attempt. Any earlier finalist
 score spec, marker, existing output or uncertain dispatch blocks another attempt. Preserve all
