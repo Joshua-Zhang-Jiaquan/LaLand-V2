@@ -37,3 +37,9 @@ cmp "$PRIVATE/checked-a.json" "$PRIVATE/by-document.json"
 ```
 
 The added check reconstructs the selected answer margins separately for each of 32 linked documents and 40 six-view trials. A positive error on one document cannot cancel a negative error on another. It verifies both correctness flags independently, including the parity of flip counts, and rebuilds the work sums and loss discrepancy maxima. The reviewed bytes must be unchanged. All runs reuse the same measured queries. The saved first flag scores the initial first-slot prediction and the exact flag scores the short target after four reveals. They need not be nested. The packets cannot establish identity of incorrect strings or complete logits.
+
+## Reproduce the published direct comparison
+
+Run `python -S -m route_results.release` with `experiments/icml2027` on `PYTHONPATH`. The [release check](release.py) requires separately recorded digests of the completed packet, the full reviewed aggregate and the smaller public [direct evidence](../../../results/icml2027/screens/joint-direct.json). It restores the original parent fields and checks that the combination reproduces the full reviewed SHA-256. The execution decision is independent of the earlier development criterion. It accounts separately for the extra denoiser calls used to score known answer prefixes.
+
+For the private reproduction, compare all three review files and their logged digests. Call `direct.export(path_a, path_b, release.COMPLETE)` with two absolute review paths and pass its result to `release.check`. The private review files and packets stay outside version control.

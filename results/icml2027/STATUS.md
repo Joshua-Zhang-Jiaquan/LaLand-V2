@@ -549,3 +549,7 @@ The wider test run also found that the [Qwen timing probe](../../experiments/icm
 ## 2026-12-30 02:47 UTC
 
 [The preallocated reader and replica accounting](../../experiments/icml2027/replica_serving/README.md) passed 81 CPU tests. Two clean runs yielded identical [aggregate receipts](../../experiments/icml2027/replica_serving/evidence.json). Across 12 synthetic cells at 512 positions, all 13,824 generated IDs agreed with the native reader, the separate metered replay and the unsplit batch. Two tiny BF16 controls also matched their native sparse and hybrid states after 16,384 positions of prefill. These are numerical checks on small generated models. They do not establish long-range recovery or device performance. The supplemental runner cannot approve the primary serving gate.
+
+## 2026-12-30 02:54 UTC
+
+[The frozen S17 joint reader](screens/JOINT.md#execution-and-limits) reproduced all 752 direct development decisions with zero discrepancies in the two recorded losses or correctness flags. Each query prepared one bank. All three aggregate checks agreed, including a separate verification of the margins in each of 72 units. All 75 routing and result tests passed. The 301/512 linked result includes 64 gains on one familiar indirect lookup format. Net single-key recovery remains 4/40. These observations establish replay agreement on the original sample. They cannot establish transfer, speed or a new training outcome.
