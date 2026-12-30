@@ -1,6 +1,6 @@
 # Next training round
 
-**December 30 at 07:03 UTC.** [S15 and S16](screens/READERS.md) completed. Lexical S17 recovered 235 more linked answers than recent-only S15, with 0.0354 higher ordinary 16K loss. S18 and S19 are running. S20 and S36 are queued. S37 and S38 are next. The [timing rehearsal](#how-closely-can-we-match-training-cost) remains provisional. See the [dated log](STATUS.md) for intermediate results.
+**December 30 at 07:19 UTC.** [34 of 38 screens](LATEST.md) have verified endpoints. S18 and S19 have higher causal text loss at 16K than S08 at matched positions. All three recovered zero complete linked answers. S20, S36, S37 and S38 were queued on four eight-H100 workers at priority 4. The four commitments fill the 32-card limit. The shortlist stays open. See the [dated log](STATUS.md) for intermediate results.
 
 **December 30 at 05:10 UTC.** Scheduler access returned and [S33](screens/s33-untied-s42.json) completed successfully. That brings the count to [24 verified endpoints out of 38](LATEST.md). The S10 write gate, S34 dense control and S24 seed evaluation were each queued at priority 4 for eight H100s. Another project in the shared group held eight, filling the 32-card commitment limit. S11 is next when an eight-card slot opens. See the [dated log](STATUS.md) for subsequent receipts.
 
