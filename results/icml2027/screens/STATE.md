@@ -148,3 +148,19 @@ The [price records](state-clocks.json) distinguish post-update from exit costs. 
 Training four tied updates in [S32 instead of two in S21](trajectory-32-21.json) increased 16K causal NLL by 0.02291 [0.01493, 0.03046]. All four domains worsened. Linked exact changed from 242 to 240 of 512. Single-key net fell from six to four of 40. The two models had comparable qualification rates of 410,460 and 410,106 positions/s.
 
 A separate [eight-update extrapolation](extrapolate-r8.json) kept S21's trained weights frozen. The 16K NLL improvement was 0.0000205 [−0.0000185, +0.0000608] across 256 documents. Net exact stayed at six of 40 and intact answer NLL increased by 0.00160 [0.00094, 0.00230]. The [observer](../../../experiments/icml2027/context_dev/README.md) passed its mutation check and charged 0.165 H100-hours inside a 0.196 H100-hour scheduler allocation. This was an inference change only. The two-update local cell remains the reference at this stage.
+
+## Does aligning the sampling seed help the persistent latent model?
+
+We replayed [S24](s24-latent-persistent-s42.json) on eight H100s using the [two prefill conditions](../../../experiments/icml2027/seed_dev/README.md). The historical condition encoded the prefix using seed 42. The aligned condition used each query's prediction seed for its prefix too. Both conditions used the same prediction seeds. The original results reproduced exactly. All 672 paired routes agreed. The latent state changed on all 512 linked queries, with maximum absolute difference 0.09873.
+
+| Development measure | Historical | Aligned | Aligned minus historical [95% interval] |
+|---|---:|---:|---:|
+| Linked exact | 229/512 | 229/512 | 0 [0, 0] |
+| Intact single-key exact | 6/40 | 6/40 | 0 [0, 0] |
+| Linked causal loss per answer token | 2.996884 | 2.996902 | +0.000018 [−0.000178, +0.000197] |
+| Linked first-token loss | 2.718384 | 2.718815 | +0.000431 [+0.000086, +0.000740] |
+| Single-key first-token loss | 4.056410 | 4.056404 | −0.000006 [−0.000862, +0.000854] |
+
+The [aggregate](s24-seed.json) uses nats and pointwise intervals from 10,000 paired document resamples. First-token loss rose slightly on linked answers, with no gain in exact recovery. The results give no reason to change the screen ranking. They address a specific inference choice on one checkpoint. They do not measure variation across training seeds or general language loss.
+
+The worker committed 13,636,608 clean positions during evaluation and used 0.1889 scheduler H100-hours. The [exporter](../../../experiments/icml2027/seed_results/README.md) reconstructed the same public file twice from one successful allocation.

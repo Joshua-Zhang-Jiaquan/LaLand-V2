@@ -633,3 +633,9 @@ The frozen reporting check required subtraction telemetry for S16 even though th
 ## December 30 at 05:42 UTC
 
 The [read-only timing check](../../experiments/icml2027/crossing_review/README.md) reconciled 18 cost histories twice and passed 20 generated and public readback tests. The [S24 receipt and aggregate checks](../../experiments/icml2027/seed_results/README.md) matched the observer in the training release and passed 20 producer and auditor tests. The S24 evaluation and S10 and S34 training were queued in the 05:41 scheduler check. No continuation target was set.
+
+## December 30 at 05:56 UTC
+
+The [S24 development evaluation](screens/STATE.md#does-aligning-the-sampling-seed-help-the-persistent-latent-model) succeeded. Aligning the prefix and query seeds changed the linked latent states but left exact recovery at 229/512 linked and 6/40 single-key. Linked first-token loss rose by 0.000431 nats. We retained the historical screen scores. Two exports agreed byte for byte and the eight public aggregate tests passed.
+
+At 05:55 S10 and S34 were training. With S24 closed, we admitted S11 at priority 4. The next scheduler read showed 16 running and eight queued H100s for this project plus eight shared commitments. No new training seed was used.

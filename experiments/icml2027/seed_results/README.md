@@ -24,3 +24,15 @@ The observer ID from the frozen allocation release and the integration checkout 
 ```sh
 python -B -S -m unittest discover -s seed_results/tests -q
 ```
+
+## Published evaluation
+
+See the [development results](../../../results/icml2027/screens/STATE.md#does-aligning-the-sampling-seed-help-the-persistent-latent-model). Verify the [aggregate](../../../results/icml2027/screens/s24-seed.json) against the completion digest recorded at worker exit. Run from the repository root with the project Python paths.
+
+```sh
+python -B -S -m seed_results.export \
+  --complete 00f3f66124711e27c81363b2ee0a8b27a38b965e5d1bf3627fc87d36be9a91cb \
+  --verify results/icml2027/screens/s24-seed.json
+```
+
+The two private exports and the public readback agreed. File SHA-256 was `f76d4b9e6d550a8c4c46b7e3f1a510dd832f26bb59095ccb16a12a551fc0378b`.
