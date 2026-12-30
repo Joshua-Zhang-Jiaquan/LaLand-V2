@@ -827,3 +827,7 @@ The direct alternate-volume profile exited with code 127, no startup record and 
 ## 2026-12-30 16:08 UTC
 
 [Initial third-cycle intervention](cycle-three/README.md) found that removing alignment reduced 40/40 exact answers to zero, while disabling feedback left all 40 intact. Two other endpoints failed transfer. Their scheduler hours are included and their scores are excluded. Four simultaneous synthetic transfers passed with a fixed-size reusable file per worker. The separately scored [Qwen3.5-4B-Base diagnostic](cycle-two/qwen4b-base-development.json) yielded 0.5411 bits per byte on the same 16 shared development continuations.
+
+## 2026-12-30 16:31 UTC
+
+All eight [replacement profiles](cycle-three/README.md#matched-hardware-profiles) passed checkpoint transfer and replay verification. The six aligned models scored 40/40 against 1/40 and 0/40 for the two unaligned baselines. Single reads already achieved that ceiling. The secondary latest-entry diagnostic remains well below the ceiling. Continue to 512 updates under the same seed and layout.

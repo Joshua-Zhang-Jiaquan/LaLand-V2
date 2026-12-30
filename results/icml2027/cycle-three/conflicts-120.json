@@ -1,0 +1,248 @@
+{
+  "development": {
+    "F1": {
+      "exact": 40,
+      "first": 40,
+      "hit": 40,
+      "latest": 24,
+      "removed": 0,
+      "short_minus_full_nll": -0.005763442839606725,
+      "unrelated": 40
+    },
+    "F2": {
+      "exact": 40,
+      "first": 40,
+      "hit": 40,
+      "latest": 26,
+      "removed": 0,
+      "short_minus_full_nll": -0.005187585697335351,
+      "unrelated": 40
+    },
+    "FB": {
+      "exact": 1,
+      "first": 8,
+      "hit": 40,
+      "latest": 0,
+      "removed": 0,
+      "short_minus_full_nll": -0.002161333116434072,
+      "unrelated": 0
+    },
+    "FF": {
+      "exact": 40,
+      "first": 40,
+      "hit": 40,
+      "latest": 29,
+      "removed": 0,
+      "short_minus_full_nll": -0.00466913085872811,
+      "unrelated": 40
+    },
+    "H1": {
+      "exact": 40,
+      "first": 40,
+      "hit": 40,
+      "latest": 26,
+      "removed": 0,
+      "short_minus_full_nll": 0.0001406932281229345,
+      "unrelated": 40
+    },
+    "H2": {
+      "exact": 40,
+      "first": 40,
+      "hit": 40,
+      "latest": 22,
+      "removed": 0,
+      "short_minus_full_nll": 0.007440872616687244,
+      "unrelated": 40
+    },
+    "HB": {
+      "exact": 0,
+      "first": 4,
+      "hit": 40,
+      "latest": 0,
+      "removed": 0,
+      "short_minus_full_nll": -0.0017145750886307098,
+      "unrelated": 0
+    },
+    "HF": {
+      "exact": 40,
+      "first": 40,
+      "hit": 40,
+      "latest": 26,
+      "removed": 0,
+      "short_minus_full_nll": -0.003876116316196665,
+      "unrelated": 40
+    }
+  },
+  "exploratory_latest": {
+    "F2-F1": {
+      "by_seed": [
+        0.050000000000000044
+      ],
+      "candidate": {
+        "ci95": [
+          0.5,
+          0.8
+        ],
+        "estimate": 0.65
+      },
+      "ci95": [
+        -0.125,
+        0.22499999999999998
+      ],
+      "control": {
+        "ci95": [
+          0.44999999999999996,
+          0.75
+        ],
+        "estimate": 0.6
+      },
+      "documents": 40,
+      "draws": 10000,
+      "estimate": 0.050000000000000044,
+      "positive_seeds": 1,
+      "strata": 2
+    },
+    "F2-FB": {
+      "by_seed": [
+        0.65
+      ],
+      "candidate": {
+        "ci95": [
+          0.5,
+          0.8
+        ],
+        "estimate": 0.65
+      },
+      "ci95": [
+        0.5,
+        0.8
+      ],
+      "control": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "estimate": 0.0
+      },
+      "documents": 40,
+      "draws": 10000,
+      "estimate": 0.65,
+      "positive_seeds": 1,
+      "strata": 2
+    },
+    "F2-FF": {
+      "by_seed": [
+        -0.07499999999999996
+      ],
+      "candidate": {
+        "ci95": [
+          0.5,
+          0.8
+        ],
+        "estimate": 0.65
+      },
+      "ci95": [
+        -0.19999999999999996,
+        0.025000000000000022
+      ],
+      "control": {
+        "ci95": [
+          0.575,
+          0.8500000000000001
+        ],
+        "estimate": 0.725
+      },
+      "documents": 40,
+      "draws": 10000,
+      "estimate": -0.07499999999999996,
+      "positive_seeds": 0,
+      "strata": 2
+    },
+    "H2-H1": {
+      "by_seed": [
+        -0.09999999999999998
+      ],
+      "candidate": {
+        "ci95": [
+          0.4,
+          0.7
+        ],
+        "estimate": 0.55
+      },
+      "ci95": [
+        -0.29999999999999993,
+        0.09999999999999998
+      ],
+      "control": {
+        "ci95": [
+          0.5,
+          0.8
+        ],
+        "estimate": 0.65
+      },
+      "documents": 40,
+      "draws": 10000,
+      "estimate": -0.09999999999999998,
+      "positive_seeds": 0,
+      "strata": 2
+    },
+    "H2-HB": {
+      "by_seed": [
+        0.55
+      ],
+      "candidate": {
+        "ci95": [
+          0.4,
+          0.7
+        ],
+        "estimate": 0.55
+      },
+      "ci95": [
+        0.4,
+        0.7
+      ],
+      "control": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "estimate": 0.0
+      },
+      "documents": 40,
+      "draws": 10000,
+      "estimate": 0.55,
+      "positive_seeds": 1,
+      "strata": 2
+    },
+    "H2-HF": {
+      "by_seed": [
+        -0.09999999999999987
+      ],
+      "candidate": {
+        "ci95": [
+          0.4,
+          0.7
+        ],
+        "estimate": 0.55
+      },
+      "ci95": [
+        -0.25,
+        0.050000000000000044
+      ],
+      "control": {
+        "ci95": [
+          0.5,
+          0.8
+        ],
+        "estimate": 0.6499999999999999
+      },
+      "documents": 40,
+      "draws": 10000,
+      "estimate": -0.09999999999999987,
+      "positive_seeds": 0,
+      "strata": 2
+    }
+  },
+  "seed": 42,
+  "steps": 120
+}
