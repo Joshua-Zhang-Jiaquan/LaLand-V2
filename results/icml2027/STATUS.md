@@ -679,3 +679,11 @@ The [unadjusted additive model](screens/s12-add-unadjusted-s42.json) reached 7.7
 S12 measured 420,482 positions/s, 99.06% GPU busy, 72.35 GiB per card and 1.904 H100-hours. Both exports, paired analyses and nomination previews matched. [28 verified screens](LATEST.md) cost 55.74 H100-hours and all 22 post-objective profiles so far qualify. Ten results remain.
 
 The other project finished and S12 exited successfully. S15 and S16 each entered the queue at priority 4 after an eight-card opening was verified. At 06:31 S13 and S35 were running with those two jobs queued, totaling 32 commitments.
+
+## December 30 at 06:49 UTC
+
+Both [S13](screens/s13-gated-unadjusted-s42.json) and [S35](screens/s35-window-s42.json) completed. Two independent reports, two paired reconstructions and two previews agreed. The 24 component and control screens all passed eligibility review. Six prior objective screens bring the total to 30 of 38, at 62.74 billed H100-hours. A fresh rehearsal replayed the full 24-run ranking and all eight retained evidence checks each for S12, S13 and S35. No finalist was selected.
+
+[Count adjustment](screens/MEMORY-GATES.md) reduced additive 16K loss by 0.3182 nats/token. With both gates the reduction was 0.0288 and its interval included zero. No gated variant recovered a linked answer. The [window control](screens/AR-CONTROLS.md#sliding-window-control) led ordinary loss by 0.5791 over S30 but took 5.056 billed H100-hours and recovered no linked answers. A trace audit found 69.3 times as many fused attention calls as dense S34. The timing comparison remains conditional on this implementation.
+
+After terminal reconciliation S18 and S19 each received one eight-card reservation at priority 4. S15 and S16 started, bringing the shared group to 16 running and 16 queued. The next comparisons cover the retained background and the three remaining single-pass controls.

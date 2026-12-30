@@ -1,0 +1,209 @@
+{
+  "dense": {
+    "arm": "s34-dense-s42",
+    "attention": {
+      "backend": "cuDNN",
+      "counted_pairs_per_head": 134225920,
+      "dtype": "bfloat16",
+      "head_width": 64,
+      "keep_layers": 12,
+      "keys_per_tile": 16384,
+      "kv_heads": 2,
+      "layers": 28,
+      "mask": "upper_left",
+      "phases": {
+        "backward": {
+          "calls": 224,
+          "matrix_flops": 769705115648000,
+          "rectangle_flops": 1539316278886400
+        },
+        "backward_grad_enabled": {
+          "calls": 128,
+          "matrix_flops": 175932597862400,
+          "rectangle_flops": 351843720888320
+        },
+        "forward": {
+          "calls": 224,
+          "matrix_flops": 307882046259200,
+          "rectangle_flops": 615726511554560
+        }
+      },
+      "query_heads": 10,
+      "query_tile": 16384,
+      "tiles_per_call": 1,
+      "total": {
+        "calls": 576,
+        "matrix_flops": 1253519759769600,
+        "rectangle_flops": 2506886511329280
+      },
+      "visible_pairs_per_head": 134225920,
+      "window": null
+    },
+    "execution_sha256": "dbaa96384d39ffc57b5644d6d276fc6b47f86f515180b2675bebad0827b06685",
+    "measured_positions_per_second": 424391.1748932201,
+    "phases": {
+      "backward": {
+        "calls": 61512,
+        "fused_attention_rectangle_flops": 1539316278886400,
+        "fused_causal_savings_estimate": 769611163238400,
+        "matrix_flops": 1155335489024000,
+        "nonlinear_calls": 1360536234468,
+        "scalar_flops_estimate": 6903263852324
+      },
+      "backward_grad_enabled": {
+        "calls": 11456,
+        "fused_attention_rectangle_flops": 351843720888320,
+        "fused_causal_savings_estimate": 175911123025920,
+        "matrix_flops": 250387291289600,
+        "nonlinear_calls": 750021744598,
+        "scalar_flops_estimate": 2938325008788
+      },
+      "clip": {
+        "calls": 96,
+        "nonlinear_calls": 1384,
+        "scalar_flops_estimate": 4792213856
+      },
+      "forward": {
+        "calls": 26336,
+        "fused_attention_rectangle_flops": 615726511554560,
+        "fused_causal_savings_estimate": 307844465295360,
+        "matrix_flops": 500697232947200,
+        "nonlinear_calls": 1360545017054,
+        "scalar_flops_estimate": 5295463481652
+      },
+      "inputs": {
+        "calls": 512
+      },
+      "optimizer": {
+        "calls": 16,
+        "nonlinear_calls": 1597404160,
+        "scalar_flops_estimate": 20765962240
+      }
+    },
+    "report_sha256": "b618636ea4df94aa8b2a4b90666a9bebd2e9322bea170e8bd3319fbc4f0eb9b1",
+    "total": {
+      "calls": 99928,
+      "fused_attention_rectangle_flops": 2506886511329280,
+      "fused_causal_savings_estimate": 1253366751559680,
+      "matrix_flops": 1906420013260800,
+      "nonlinear_calls": 3472700401664,
+      "scalar_flops_estimate": 15162610518860,
+      "unmodeled_float_outputs": 0
+    }
+  },
+  "profile": {
+    "first": 21,
+    "last": 120,
+    "measured": 100,
+    "warmup": 20
+  },
+  "sample": {
+    "batch": 32,
+    "positions": 524288,
+    "step": 2,
+    "version": "icml2027-execution-v2",
+    "width": 16384,
+    "world": 8
+  },
+  "schema": "control-attention-account-v1",
+  "sources_sha256": "3c4f21e2be3608961a660335e46bd64f77a9dee93d1c3412c446d748b6d6b475",
+  "window": {
+    "arm": "s35-window-s42",
+    "attention": {
+      "backend": "cuDNN",
+      "counted_pairs_per_head": 18857984,
+      "dtype": "bfloat16",
+      "head_width": 64,
+      "keep_layers": 6,
+      "keys_per_tile": 1151,
+      "kv_heads": 2,
+      "layers": 28,
+      "mask": "rectangle",
+      "phases": {
+        "backward": {
+          "calls": 14336,
+          "matrix_flops": 108139223449600,
+          "rectangle_flops": 108139223449600
+        },
+        "backward_grad_enabled": {
+          "calls": 11264,
+          "matrix_flops": 33986613084160,
+          "rectangle_flops": 33986613084160
+        },
+        "forward": {
+          "calls": 14336,
+          "matrix_flops": 43255689379840,
+          "rectangle_flops": 43255689379840
+        }
+      },
+      "query_heads": 10,
+      "query_tile": 128,
+      "tiles_per_call": 2,
+      "total": {
+        "calls": 39936,
+        "matrix_flops": 185381525913600,
+        "rectangle_flops": 185381525913600
+      },
+      "visible_pairs_per_head": 16253440,
+      "window": 1024
+    },
+    "execution_sha256": "c502410e9adddef95f27b3e1005551d2a648ad8f358857cf6c0bb5d59319c964",
+    "measured_positions_per_second": 129725.35972810323,
+    "phases": {
+      "backward": {
+        "calls": 546152,
+        "fused_attention_rectangle_flops": 108139223449600,
+        "matrix_flops": 493769596825600,
+        "nonlinear_calls": 326839527908,
+        "scalar_flops_estimate": 4575813105444,
+        "unmodeled_float_outputs": 3992748032
+      },
+      "backward_grad_enabled": {
+        "calls": 537304,
+        "fused_attention_rectangle_flops": 33986613084160,
+        "matrix_flops": 117299886274560,
+        "nonlinear_calls": 181954951126,
+        "scalar_flops_estimate": 680032223636
+      },
+      "clip": {
+        "calls": 96,
+        "nonlinear_calls": 1384,
+        "scalar_flops_estimate": 4792213856
+      },
+      "forward": {
+        "calls": 694616,
+        "fused_attention_rectangle_flops": 43255689379840,
+        "matrix_flops": 236070876067840,
+        "nonlinear_calls": 326848310494,
+        "scalar_flops_estimate": 1160676655412
+      },
+      "inputs": {
+        "calls": 512
+      },
+      "optimizer": {
+        "calls": 16,
+        "nonlinear_calls": 1597404160,
+        "scalar_flops_estimate": 20765962240
+      }
+    },
+    "report_sha256": "57c654b49fa4d6555252583ed0d720dee5472b0a4cbebbba8643b45e18bbc652",
+    "total": {
+      "calls": 1778696,
+      "fused_attention_rectangle_flops": 185381525913600,
+      "fused_causal_savings_estimate": 0,
+      "matrix_flops": 847140359168000,
+      "nonlinear_calls": 837240195072,
+      "scalar_flops_estimate": 6442080160588,
+      "unmodeled_float_outputs": 3992748032
+    }
+  },
+  "window_over_dense": {
+    "attention": {
+      "calls": 69.33333333333333,
+      "matrix_flops": 0.147888794308016,
+      "rectangle_flops": 0.0739489103618421
+    },
+    "matrix_flops": 0.4443618684630911,
+    "measured_positions_per_second": 0.30567402764853224
+  }
+}

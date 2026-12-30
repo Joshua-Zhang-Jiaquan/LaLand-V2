@@ -2,13 +2,13 @@
 
 [Experiment protocol](../../PLAN.md) · [Dated updates](STATUS.md) · [Paper draft](../../paper/icml2027/main.pdf)
 
-**28 of 38 screens have verified endpoints.** The [six objective runs](objective/README.md) chose the training loss. The table includes the other 22 completed variants. Each used eight H100s, seed 42, 512 updates and 268,435,456 positions. Their combined scheduler bill including the six objective runs was 55.74 H100-hours. Pilot, additional evaluation, active and queued jobs are excluded.
+**30 of 38 screens have verified endpoints.** The [six objective runs](objective/README.md) chose the training loss. The table includes the other 24 completed variants. Each used eight H100s, seed 42, 512 updates and 268,435,456 positions. Their combined scheduler bill including the six objective runs was 62.74 H100-hours. Pilot, additional evaluation, active and queued jobs are excluded.
 
 ## Which results lead at equal positions?
 
 | Measurement | Best observed development value |
 |---|---|
-| Lowest causal 16K NLL | [S30](screens/s30-flat-ar-loop-s42.json) (6.6271) |
+| Lowest causal 16K NLL | [S35](screens/s35-window-s42.json) (6.0480) |
 | Most exact linked answers | [S22](screens/s22-persistent-s42.json) (245/512) |
 | Highest net single-key recovery | [S27](screens/s27-flat-s42.json), [S28](screens/s28-flat-loop-s42.json) (11/40) |
 
@@ -24,6 +24,7 @@ These leaders use one training seed. The [nomination rule](../../experiments/icm
 | [s10 write](screens/s10-write-s42.json) | 7.4041 | -0.0882 | 0 | 0 / 0 | 411,781 | 1.978 |
 | [s11 gated](screens/s11-gated-s42.json) | 7.4167 | -0.0857 | 0 | 0 / 0 | 414,081 | 1.964 |
 | [s12 add-unadjusted](screens/s12-add-unadjusted-s42.json) | 7.7472 | -0.0647 | 0 | 0 / 0 | 420,482 | 1.904 |
+| [s13 gated-unadjusted](screens/s13-gated-unadjusted-s42.json) | 7.4455 | -0.0796 | 0 | 0 / 0 | 414,940 | 1.940 |
 | [s14 index](screens/s14-index-s42.json) | 7.2916 | -0.1185 | 0 | 0 / 0 | 418,157 | 1.947 |
 | [s17 lexical](screens/s17-lexical-s42.json) | 7.0744 | -0.0117 | 235 | 1 / 3 | 421,739 | 1.938 |
 | [s21 local](screens/s21-local-s42.json) | 7.0249 | -0.0095 | 242 | 2 / 4 | 410,460 | 1.991 |
@@ -40,8 +41,9 @@ These leaders use one training seed. The [nomination rule](../../experiments/icm
 | [s32 four](screens/s32-four-s42.json) | 7.0478 | -0.0103 | 240 | 1 / 3 | 410,106 | 1.980 |
 | [s33 untied](screens/s33-untied-s42.json) | 7.0671 | -0.0100 | 232 | 1 / 4 | 411,347 | 1.967 |
 | [s34 dense](screens/s34-dense-s42.json) | 6.6297 | -0.0466 | 0 | 0 / 0 | 424,391 | 1.773 |
+| [s35 window](screens/s35-window-s42.json) | 6.0480 | +0.0000 | 0 | 0 / 0 | 129,725 | 5.056 |
 
-No completed endpoint is listed yet for screens 13, 15, 16, 18, 19, 20, 35, 36, 37, 38.
+No completed endpoint is listed yet for screens 15, 16, 18, 19, 20, 36, 37, 38.
 
 ## Interpreting the evidence
 
