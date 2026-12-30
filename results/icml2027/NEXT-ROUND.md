@@ -1,12 +1,14 @@
 # Next training round
 
-**Decision on December 30 at 04:48 UTC.** Complete the 200M comparison at 16,384 positions. Select up to four continuations only after every screen has a verified result or an independently reviewed exception. Keep development diagnostics separate from selection. No new allocation is confirmed in this snapshot. The scheduler session needs renewal.
+**December 30 at 05:10 UTC.** Scheduler access returned and [S33](screens/s33-untied-s42.json) completed successfully. That brings the count to [24 verified endpoints out of 38](LATEST.md). The S10 write gate, S34 dense control and S24 seed evaluation were each queued at priority 4 for eight H100s. Another project in the shared group held eight, filling the 32-card commitment limit. S11 is next when an eight-card slot opens. See the [dated log](STATUS.md) for subsequent receipts.
+
+**Original decision on December 30 at 04:48 UTC.** Complete the 200M comparison at 16,384 positions. Select up to four continuations only after every screen has a verified result or an independently reviewed exception. Keep development diagnostics separate from selection. The scheduler session was unavailable at the time of that planning snapshot.
 
 [Full research plan](../../PLAN.md) · [Current results](LATEST.md) · [Frozen recipes](objective/components.json) · [Offline work split](qualification/remaining-dec30.json) · [Scheduler checks](../../experiments/icml2027/dispatch_guard/README.md)
 
 ## What to run
 
-There are **23 verified results out of 38**. S33 has a local step-512 endpoint. Reconcile its scheduler receipt and cost before counting it or considering a retry. The other 14 models below have 199.64M to 200.02M parameters. Each uses seed 42, 512 updates and 32 rows per global update. That is 268,435,456 training positions per arm and **3,758,096,384** across the round.
+At 04:48 there were 23 verified results and a local step-512 endpoint for S33. Its reconciliation leaves the workload below unchanged. The other 14 models below have 199.64M to 200.02M parameters. Each uses seed 42, 512 updates and 32 rows per global update. That is 268,435,456 training positions per arm and **3,758,096,384** across the round.
 
 | Screens | Comparison | What the result would tell us |
 |---|---|---|

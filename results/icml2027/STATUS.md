@@ -601,3 +601,11 @@ The [next round](NEXT-ROUND.md) has 14 locally checked training configurations a
 ## 2026-12-30 04:59 UTC
 
 All 128 [S17 horizon batches](screens/READ-HORIZON.md) finished. Two independent reviews of the packet matched. Restricting additive writes while retaining full exact search improved suffix loss by 0.003346 nats/token. Restricting lexical search alone improved it by 0.011005 and removed 1,191 distant page slots. Check distant bindings before proposing a change. Keep all 38 screen recipes fixed.
+
+## December 30 at 05:13 UTC
+
+Scheduler access returned. The [untied S33 endpoint](screens/s33-untied-s42.json) has a successful receipt covering 1.967 H100-hours. Two fresh exports agreed byte for byte. Two independent builds of the [paired table](screens/README.md) agreed and preserved all earlier rows. There are [24 verified endpoints out of 38](LATEST.md) with 48.12 H100-hours billed to those screens.
+
+S33 trained at 411,347 positions/s with 98.50% GPU busy time and 72.14 GiB per card (90.58% of board memory). Its matrix estimate was 61.1 TFLOP/s per card. Busy time alone cannot establish peak arithmetic throughput. Compared with S21, untied weights raised text NLL by 0.0421 [0.0346, 0.0496] and reduced linked recovery by 1.95 percentage points [−3.32, −0.39], or ten fewer of 512. These are pointwise 95% paired development intervals at seed 42. Keep the registered selection rule.
+
+The [next round](NEXT-ROUND.md) began with three priority-4 requests for eight H100s each. At 05:12 UTC, S10 and S34 training and the separate S24 seed evaluation were queued, with eight other shared commitments. This fills the 32-H100 limit. No S33 retry was submitted. The CPU text replays resumed from verified units after a precautionary stop during host memory pressure. No confirmation cases were opened.
