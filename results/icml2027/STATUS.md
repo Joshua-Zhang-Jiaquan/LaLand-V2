@@ -615,3 +615,7 @@ The [next round](NEXT-ROUND.md) began with three priority-4 requests for eight H
 The S33 update added a report link inside a Python file covered by the 98-file Phase D dependency check. Restored the frozen file and moved the link into the [publication script](../../scripts/icml2027-screens.py). The public table still matches byte for byte. The 98 dependency digests, six Phase D parent tests and 51 development analysis tests passed. No training source or job changed.
 
 Two private reconstructions of the nomination preview matched. All 18 available component and control profiles qualified at this stage. Fourteen screens remain, all single-pass. Keep the roster open and retain teacher preparation charges for S23 and S24. The [binding horizon reader](../../experiments/icml2027/binding_horizon/README.md) passed 22 synthetic tests and confirmed input compatibility across 752 queries. No new accuracy result is inferred from that check.
+
+## December 30 at 05:28 UTC
+
+Two full CPU sweeps of the [memory and recomputation comparison](../../experiments/icml2027/row_retention/README.md) agreed in all 24 settings. The arithmetic savings at 1B shape carried through 65,536 positions and cost roughly 23–25 GiB more sampled tensor memory. The new 131K boundary adds a second activation checkpointing decision. No training implementation has changed. The S10, S34 and S24 evaluation requests remained queued at this check.

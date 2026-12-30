@@ -80,3 +80,7 @@ The [selective replay comparison](../../../experiments/icml2027/selective_replay
 ## December 30 storage review
 
 The [two-volume update](../../../experiments/icml2027/transfer_storage/README.md#december-30-capacity-update) at 04:39 UTC found 708.09 GiB free on the research volume. The larger four-finalist scenario leaves a margin of 97.36 GiB through confirmation, including temporary files. The 1B pair would still need separate storage under both scenarios. The [recomputed balance](storage-dec30.json) gives no guarantee of access on the training worker.
+
+## Full rows at 16K and 65K
+
+The [row retention study](../../../experiments/icml2027/row_retention/README.md) replicated 24 generated settings twice. Retaining CE and layer activations within each segment saved 15.88% of counted matrix work for the masked recipe and 16.16% for the causal recipe relative to cast reuse. At 65,536 positions the sampled peaks rose from 21.99 to 45.07 GiB and from 21.89 to 46.85 GiB respectively. These CPU shape traces support testing a speed versus memory tradeoff on hardware after the evidence gates. They establish neither training throughput nor 524K feasibility.
