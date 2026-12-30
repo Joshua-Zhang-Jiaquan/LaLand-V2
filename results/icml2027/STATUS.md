@@ -753,3 +753,7 @@ The [trained query timing replay](screens/AR-CONTROLS.md#how-much-does-the-timin
 ## December 30 at 08:19 UTC
 
 The [four development jobs](finalists/README.md) entered the queue with 32 H100s committed, zero running and 112 H100-hours reserved. The public and private nomination calculations agreed exactly. A PyTorch import cycle stopped the first local S37 preview before admission. Preloading the controls module resolved it. All four workers retain the original release. The [figure and CSV](../../experiments/icml2027/finalist_figure/README.md) give the step-512 starting points, excluding any later training.
+
+## December 30 at 08:23 UTC
+
+Two [independent runs per model](../../experiments/icml2027/query_coverage/README.md#what-the-trained-lookups-missed) reproduced the previous development replays and decomposed failures by retrieval stage. On the next query, exhaustive scoring selected the evidence in 27/40 S37 and 28/40 S38 prompts, compared with 4/40 and 6/40 under the trained readers' original index. The high-ranking pages missed by the index were usually absent from all four matching buckets. The [prospective comparison](../../experiments/icml2027/query_multiprobe/DESIGN.md) holds the posting budget at 64. The continuation recipes and selection rules are unchanged.

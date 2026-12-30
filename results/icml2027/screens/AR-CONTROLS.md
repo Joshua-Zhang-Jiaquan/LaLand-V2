@@ -111,3 +111,9 @@ On 40 intact bilingual development probes, changing the last eight key IDs never
 | [S38 hybrid](route-control-38.json) | 1 → 6 | 0 → 6 | 2/20 | 4/20 | 34/40 |
 
 Both [replays](../../../experiments/icml2027/query_replay/README.md) used the trained embeddings and the original index at 16K. Each first-read count matched the corresponding GPU aggregate by language. With the next query every evidence page that entered the candidate list survived the top-two cutoff. The [follow-up protocol](../../../experiments/icml2027/query_coverage/DESIGN.md) compares complete and indexed search to locate the remaining misses. These CPU lookups supply no answer scores and do not affect the finalist ordering.
+
+## Does the index find high-scoring pages?
+
+We ranked the legal pages at each read by the same embedding similarity on CPU. Even exhaustive search missed all 40 evidence pages in the top two on the first read in each model. Using the next query on the original pool put the evidence in the top two for 27 S37 and 28 S38 prompts. With an unrelated key, only one next-read hit remained in each model.
+
+The native search missed 23 of those high-ranking pages per model. **S37 lost 22 at the bucket lookup and one at the posting cap. S38 lost 21 at lookup and two at the cap.** The hybrid also found one lower-ranked page missed by the exhaustive pair. Later reranking alone cannot promote pages absent from the candidates. See the [reproduced counts and controls](../../../experiments/icml2027/query_coverage/README.md#what-the-trained-lookups-missed).
