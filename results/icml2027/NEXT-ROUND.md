@@ -2,6 +2,8 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
+**December 30 at 13:30 UTC.** [Cycle one closed at 512 updates](iterative/README.md#cycle-one-decision). The local mixer gave the lowest loss at 6.54815, with zero net English and six net Chinese answers. A3 recovered the most at 10/40. No model met the bilingual floor, and no repair improved both loss and net recovery over A4. Hold all extensions, confirmation and transfer.
+
 **December 30 at 12:47 UTC.** [All nine Round A screens](iterative/README.md#round-a-at-512-updates) completed at seed 42. A4 had the lowest NLL, but its advantage over projection-only A1 was 0.08%. A3 recovered the most answers. Feedback removal left every exact count unchanged. Do not promote. Test individual repairs against A4 on the same cycle-one monitor.
 
 **December 30 at 11:51 UTC.** The [hardware profiles](iterative/README.md) cleared all eight readers for the 512-update screen. A5 remains conditional on A4 improving over A2 in both loss and net recovery.

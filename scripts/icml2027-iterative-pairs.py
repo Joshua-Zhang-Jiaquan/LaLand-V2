@@ -1,4 +1,4 @@
-"""Summarize fixed comparisons within the original seed-42 Round A monitor."""
+"""Summarize fixed comparisons within the original seed-42 development monitor."""
 
 import argparse
 import json
@@ -86,11 +86,21 @@ def contrast(a, b):
     )
 
 
-def compare(private):
+REPAIRS = (
+    ("A4-slots", "A4", "slot attention"),
+    ("A4-span", "A4", "contiguous copy bias"),
+    ("A4-split", "A4", "separate memory gates"),
+    ("A4-local", "A4", "local mixer"),
+)
+
+
+def compare(private, repairs=False):
+    pairs = REPAIRS if repairs else PAIRS
     rows = {}
     costs = {}
-    for arm in sorted({x for pair in PAIRS for x in pair[:2]}):
-        recipe = Recipe(**design(arm, 512))
+    for arm in sorted({x for pair in pairs for x in pair[:2]}):
+        base, _, repair = arm.partition("-")
+        recipe = Recipe(**design(base, 512, repair or None))
         rows[arm] = endpoint(private / "results" / recipe.id, recipe)
         costs[arm] = bill(recipe, private, rows[arm]["hours"])
     return dict(
@@ -99,16 +109,16 @@ def compare(private):
         seed=42,
         split="development",
         width=16384,
-        a5_screen=improves(rows["A4"], rows["A2"]),
+        **({} if repairs else dict(a5_screen=improves(rows["A4"], rows["A2"]))),
         contrasts=[
             dict(
                 candidate=a,
                 control=b,
                 comparison=name,
                 scientific_cost_ratio=costs[a] / costs[b],
-                **contrast(rows[a], rows[b])
+                **contrast(rows[a], rows[b]),
             )
-            for a, b, name in PAIRS
+            for a, b, name in pairs
         ],
     )
 
@@ -116,5 +126,8 @@ def compare(private):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--private", type=Path, required=True)
+    parser.add_argument("--repairs", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(compare(args.private), indent=2, sort_keys=True, allow_nan=False))
+    print(
+        json.dumps(compare(args.private, args.repairs), indent=2, sort_keys=True, allow_nan=False)
+    )

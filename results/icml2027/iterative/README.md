@@ -2,6 +2,41 @@
 
 [Design and controls](../../../experiments/icml2027/iterative/README.md) · [Historical finalist scores](../DAY-2026-12-30.md#independent-scoring-at-matched-cost) · [Development ledger](../STATUS.md)
 
+## Cycle one decision
+
+**Hold promotion at 512 updates.** The best loss and the best recovery came from different models. No model reached four net recoveries in each language. Disabling query feedback left the number of exact answers unchanged for each model in each language. Disabling the copy pointer or memory eliminated every exact answer. These observations cover 13 treatments on the same 40 development prompts at one seed. They cannot establish a feedback advantage or estimate run-to-run uncertainty.
+
+[Round A comparison](#round-a-at-512-updates) · [Replication check](#how-well-did-a0-reproduce-s30) · [Hardware and archive measurements](#hardware-qualification-at-120-updates)
+
+## Round B repairs at 512 updates
+
+Each run changed one part of A4, starting from scratch. All four retrieved the correct page in all 40 cases. The 256-token local causal mixer gave the lowest 16K loss. Its 0.43% gain over A4 improved 155 of 256 suffixes but added zero net answers. At update 120 it had a small overall advantage at 16K over 4K. That advantage disappeared at 512. Separate gates reduced the gap between the two context lengths while worsening both absolute losses. The span bias added one net answer at a cost of 1.11% higher NLL.
+
+| Change from A4 | 4K NLL | 16K NLL | 16K minus 4K | Linked / 512 | Net EN / 20 | Net ZH / 20 | Trainer hours | Scheduler hours |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| None | 6.54639 | 6.57657 | +0.03017 | 215 | 1 | 5 | 2.4473 | 2.5733 |
+| Slot attention | 6.57828 | 6.60302 | +0.02474 | 220 | 0 | 5 | 2.4455 | 2.6000 |
+| Span copy bias | 6.60410 | 6.64962 | +0.04551 | 218 | 0 | 7 | 2.4471 | 2.5600 |
+| Separate gates | 6.58626 | 6.60672 | +0.02046 | 218 | 0 | 5 | 2.4523 | 2.5689 |
+| Local mixer | 6.52708 | 6.54815 | +0.02107 | 215 | 0 | 6 | 2.4591 | 2.5444 |
+
+[Profiles](round-b-120.json) · [Endpoints](round-b-512.json) · [Paired comparisons](round-b-pairs.json) · [Interventions](round-b-interventions.json)
+
+A4 with the local mixer had 0.51% lower NLL and two more net answers than projection-only A1, with a 1.92% higher trainer bill. This comparison changes both the writer and reader. It was observed at equal positions without a registered cost crossing. It cannot isolate the effect of feedback. A further cycle would need a fresh layout, a matched local writer in both controls, and a reproducible training trajectory before interpreting small differences. No 2,048-update extension, confirmation pair or scale transfer was selected.
+
+All four hardware profiles passed the original numerical tolerances. Each reported zero differences in replayed loss and gradient norm. The local mixer's maximum sampled state difference was 1.64 × 10⁻¹¹, and the other three recorded zero. All 40 live CPU exact indicators per model agreed with the GPU monitor. With feedback disabled, the four repairs changed a total of six four-token predictions without changing any language's exact count. The forced-page condition produced 3, 7, 0 and 4 exact answers for slots, span, separate gates and local mixing, respectively. This oracle removes the second historical page.
+
+The four repair trials cost 10.27333 scheduler H100-hours including qualification. Across all 13 models, 26 allocations consumed 33.92 H100-hours. With the earlier campaign and independent scoring included, the cumulative charge was 183.64. No LaLand-V2 workers remained queued, running or restarting at reconciliation. All cases and saved weights remain private.
+
+To reproduce the endpoint comparison, use the [pinned training imports](../../../experiments/icml2027/iterative/README.md#operator-commands) and the following commands. Omit `--repairs` from the second command to reproduce Round A. The intervention script accepts `--arm A4 --repair slots`, with span, split and local as the other repair choices.
+
+~~~bash
+python "$OPS/scripts/icml2027-iterative-review.py" --private "$PRIVATE" --commit "$COMMIT" \
+  --steps 512 A4 A4-slots A4-span A4-split A4-local
+python "$OPS/scripts/icml2027-iterative-pairs.py" --private "$PRIVATE" --repairs
+python "$OPS/scripts/icml2027-iterative-replication.py" --private "$PRIVATE" --step 512
+~~~
+
 ## Round A at 512 updates
 
 ![A4 has the lowest loss, A3 has the most recoveries and no arm leads both measures](round-a.png)
@@ -65,7 +100,7 @@ The new A0 and historical S30 training objectives matched exactly through the fi
 
 The 0.04024-nat replication gap exceeded the 0.03555-nat A4 advantage over A2. It gives a sense of how much two trajectories can differ under these conditions. It cannot estimate seed variance or replace a paired interval. Use the contemporaneous controls for comparisons. An exact replay of a single update does not establish identical training trajectories.
 
-### Decision for cycle one
+### Decision after Round A
 
 Do not extend a model or freeze a confirmation pair on these results. A4's lower loss than A3 came with fewer exact answers. Its gain over A1 fell short of the 0.5% loss requirement. No arm reached four net recoveries per language. A4 had the same exact count with or without feedback. Keep confirmation, transfer, held-out benchmarks and paper claims on hold.
 

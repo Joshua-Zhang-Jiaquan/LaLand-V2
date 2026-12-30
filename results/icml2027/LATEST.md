@@ -1,5 +1,9 @@
 # LaLand-V2 development results
 
+[Current iterative reader results and promotion decision](iterative/README.md) · [Historical finalist comparison](finalists/README.md)
+
+## Original screen registry
+
 [Next training round](NEXT-ROUND.md) · [Experiment protocol](../../PLAN.md) · [Dated updates](STATUS.md) · [Paper draft](../../paper/icml2027/main.pdf)
 
 **38 of 38 screens have verified endpoints.** The [six objective runs](objective/README.md) chose the training loss. The table includes the other 32 completed variants. Each used eight H100s, seed 42, 512 updates and 268,435,456 positions. Their combined scheduler bill including the six objective runs was 78.80 H100-hours. Pilot, additional evaluation, active and queued jobs are excluded.

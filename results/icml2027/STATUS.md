@@ -799,3 +799,7 @@ The [eight profiles](iterative/README.md) finished cleanly. The scheduler charge
 ## 2026-12-30 12:47 UTC
 
 [All nine Round A screens](iterative/README.md#round-a-at-512-updates) completed at seed 42. A4 had the lowest NLL, but its advantage over projection-only A1 was 0.08%. A3 recovered the most answers. Feedback removal left every exact count unchanged. Do not promote. Test individual repairs against A4 on the same cycle-one monitor. The scheduler charged 23.64667 H100-hours for the nine screens. A transient disagreement between the scheduler list and a terminal read blocked the first ledger refresh. A second read resolved it before any new admission. With eight other GPUs committed, three eight-GPU repair profiles entered the queue.
+
+## 2026-12-30 13:30 UTC
+
+[Cycle one closed at 512 updates](iterative/README.md#cycle-one-decision). The local mixer gave the lowest loss at 6.54815, with zero net English and six net Chinese answers. A3 recovered the most at 10/40. No model met the bilingual floor, and no repair improved both loss and net recovery over A4. Hold all extensions, confirmation and transfer. All 26 development allocations closed successfully. They cost 33.92 H100-hours. The full ledger charged 183.64 hours with zero LaLand commitments. Eight GPUs from another group still counted toward the shared limit.

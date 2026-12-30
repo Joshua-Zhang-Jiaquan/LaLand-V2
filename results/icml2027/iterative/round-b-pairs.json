@@ -1,0 +1,193 @@
+{
+  "basis": "equal_positions",
+  "contrasts": [
+    {
+      "candidate": "A4-slots",
+      "comparison": "slot attention",
+      "control": "A4",
+      "domain_losses": {
+        "chinese": {
+          "candidate": 7.93086800724268,
+          "control": 7.97906256467104,
+          "higher": 11,
+          "lower": 53
+        },
+        "english": {
+          "candidate": 6.762088514864445,
+          "control": 6.717727817595005,
+          "higher": 61,
+          "lower": 3
+        },
+        "math": {
+          "candidate": 6.057899355888367,
+          "control": 6.001459553837776,
+          "higher": 56,
+          "lower": 8
+        },
+        "qa": {
+          "candidate": 5.661237210035324,
+          "control": 5.608011078089476,
+          "higher": 53,
+          "lower": 11
+        }
+      },
+      "net_answers": {
+        "chinese": {
+          "better": 1,
+          "change": 0,
+          "worse": 1
+        },
+        "english": {
+          "better": 0,
+          "change": -1,
+          "worse": 1
+        }
+      },
+      "net_gain_points": -2.5,
+      "relative_loss_gain": -0.004023075486874417,
+      "scientific_cost_ratio": 0.999254391597191
+    },
+    {
+      "candidate": "A4-span",
+      "comparison": "contiguous copy bias",
+      "control": "A4",
+      "domain_losses": {
+        "chinese": {
+          "candidate": 7.965019643306732,
+          "control": 7.97906256467104,
+          "higher": 24,
+          "lower": 40
+        },
+        "english": {
+          "candidate": 6.802186951041222,
+          "control": 6.717727817595005,
+          "higher": 58,
+          "lower": 6
+        },
+        "math": {
+          "candidate": 6.105061039328575,
+          "control": 6.001459553837776,
+          "higher": 61,
+          "lower": 3
+        },
+        "qa": {
+          "candidate": 5.726198628544807,
+          "control": 5.608011078089476,
+          "higher": 53,
+          "lower": 11
+        }
+      },
+      "net_answers": {
+        "chinese": {
+          "better": 2,
+          "change": 2,
+          "worse": 0
+        },
+        "english": {
+          "better": 0,
+          "change": -1,
+          "worse": 1
+        }
+      },
+      "net_gain_points": 2.5,
+      "relative_loss_gain": -0.01110782136124877,
+      "scientific_cost_ratio": 0.9999089345328245
+    },
+    {
+      "candidate": "A4-split",
+      "comparison": "separate memory gates",
+      "control": "A4",
+      "domain_losses": {
+        "chinese": {
+          "candidate": 7.9690399542450905,
+          "control": 7.97906256467104,
+          "higher": 27,
+          "lower": 37
+        },
+        "english": {
+          "candidate": 6.774046875536442,
+          "control": 6.717727817595005,
+          "higher": 56,
+          "lower": 8
+        },
+        "math": {
+          "candidate": 6.027775190770626,
+          "control": 6.001459553837776,
+          "higher": 42,
+          "lower": 22
+        },
+        "qa": {
+          "candidate": 5.656026680022478,
+          "control": 5.608011078089476,
+          "higher": 51,
+          "lower": 13
+        }
+      },
+      "net_answers": {
+        "chinese": {
+          "better": 2,
+          "change": 0,
+          "worse": 2
+        },
+        "english": {
+          "better": 0,
+          "change": -1,
+          "worse": 1
+        }
+      },
+      "net_gain_points": -2.5,
+      "relative_loss_gain": -0.00458551241152283,
+      "scientific_cost_ratio": 1.002028629605847
+    },
+    {
+      "candidate": "A4-local",
+      "comparison": "local mixer",
+      "control": "A4",
+      "domain_losses": {
+        "chinese": {
+          "candidate": 7.905073367059231,
+          "control": 7.97906256467104,
+          "higher": 11,
+          "lower": 53
+        },
+        "english": {
+          "candidate": 6.704893797636032,
+          "control": 6.717727817595005,
+          "higher": 26,
+          "lower": 38
+        },
+        "math": {
+          "candidate": 5.975733082741499,
+          "control": 6.001459553837776,
+          "higher": 28,
+          "lower": 36
+        },
+        "qa": {
+          "candidate": 5.606895979493856,
+          "control": 5.608011078089476,
+          "higher": 36,
+          "lower": 28
+        }
+      },
+      "net_answers": {
+        "chinese": {
+          "better": 2,
+          "change": 1,
+          "worse": 1
+        },
+        "english": {
+          "better": 0,
+          "change": -1,
+          "worse": 1
+        }
+      },
+      "net_gain_points": 0.0,
+      "relative_loss_gain": 0.004320826407118505,
+      "scientific_cost_ratio": 1.004800060716017
+    }
+  ],
+  "positions": 268435456,
+  "seed": 42,
+  "split": "development",
+  "width": 16384
+}
