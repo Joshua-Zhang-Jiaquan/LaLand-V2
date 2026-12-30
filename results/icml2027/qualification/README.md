@@ -88,3 +88,27 @@ The [row retention study](../../../experiments/icml2027/row_retention/README.md)
 ## First publication within the cost window
 
 The [continuation clock review](../../../experiments/icml2027/crossing_review/README.md) reconstructed 18 matched screen histories twice. The median ordinary update was 1.262 seconds for the 14 masked recipes and 1.450 for the four autoregressive recipes. The median extra time at regular evaluations was 17.978 and 3.593 seconds respectively. Forecast evaluation, publication and restart costs explicitly, and use the first actual checkpoint crossing for comparison.
+
+## Eight-H100 metered restart on December 30
+
+[The second hardware check](synthetic-restart-v2.json) passed on eight NVIDIA H100 80GB HBM3 devices at commit `be50244`. The immutable archive contained 960 files. The [version 2 workload](../../../experiments/icml2027/confirmation_qualify/README.md) restored the first update and checked the second update with and without the matrix-work observer. Two offline reads reproduced the same aggregate and passed the controller's hardware check.
+
+| Evidence | Observed |
+|---|---:|
+| Distinct local gradient inputs | 8 |
+| Verified placement and mask cases | 144 |
+| Counter generator words | 18,432 |
+| Largest absolute normal conversion error | 6.61 × 10⁻⁷ |
+| Fraction of allowed observer tolerance used | 7.27 × 10⁻⁷ |
+| Matrix FLOPs on sampled update | 304,507,097,088 |
+| Matrix FLOPs over six retained updates | 1,827,111,702,528 |
+| Worker elapsed and peak reserved memory per device | 14.54 s and 1.59 GiB |
+| Scheduler elapsed and bill for all eight devices | 41 s and 0.0911 H100-hours |
+
+The model used 57,665 parameters, generated data and 16K sequences. The longer shapes exercised indexing and randomness only. PyTorch warned that the kernel cache directory could not be created. The check completed with caching disabled. This evidence supports the distributed restart and work counter for the tested release. It supplies no full-size rate, accuracy, long-context qualification or training approval. The [release tests](../../../experiments/icml2027/confirmation_ops/README.md) ran separately on CPU in a clean archive. The main group passed 3,761 tests and the five isolated test modules passed all 27.
+
+| Reproduction pin | SHA-256 |
+|---|---|
+| Deployment manifest | `a8a741f7381d59ad127cfb7aff7e5ef55322e6d70cc4910f8a71f6607e9ebc32` |
+| Worker completion file | `b8977ea2c8f4c89722c9eb5573336c7709a9984bd8307ba8c4fa3b0f1ab6d5bd` |
+| Published aggregate | `723f88fb117cf5eab0d05304eb693c29b8f881832d0258f27ecca6b601d1ade5` |

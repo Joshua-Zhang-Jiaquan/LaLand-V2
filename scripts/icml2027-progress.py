@@ -92,6 +92,10 @@ def collect(root):
                 name=name,
                 link=f"screens/{name}.json",
                 nll=v["causal"],
+                profile_busy=r["profiles"][0]["telemetry"]["mean_util_pct"],
+                profile_memory=100 * r["profiles"][0]["telemetry"]["mean_memory_fraction"],
+                busy=r["receipt"]["telemetry"]["mean_util_pct"],
+                memory=100 * r["receipt"]["telemetry"]["mean_memory_fraction"],
                 short=v["metrics"]["short"]["nll"],
                 correct=round(q),
                 net=nets,
@@ -125,10 +129,21 @@ def render(root):
             + ")"
         )
 
+    benefit = lambda r: r["short"] - r["nll"]
+    improved = sum(benefit(r) > 0 for r in rows)
+    target = sum(r["busy"] > 90 and r["memory"] > 90 for r in rows)
+    steady = sum(r["profile_busy"] > 90 and r["profile_memory"] > 90 for r in rows)
+    for row in rows:
+        check(
+            all(math.isfinite(row[k]) and row[k] > 0 for k in ("nll", "short", "rate"))
+            and all(0 <= row[k] <= 100 for k in ("busy", "memory", "profile_busy", "profile_memory")),
+            "invalid throughput, loss or GPU statistics",
+        )
+
     show = [
         "# LaLand-V2 development results",
         "",
-        "[Experiment protocol](../../PLAN.md) · [Dated updates](STATUS.md) · [Paper draft](../../paper/icml2027/main.pdf)",
+        "[Next training round](NEXT-ROUND.md) · [Experiment protocol](../../PLAN.md) · [Dated updates](STATUS.md) · [Paper draft](../../paper/icml2027/main.pdf)",
         "",
         f"**{complete} of 38 screens have verified endpoints.** The [six objective runs](objective/README.md) chose the training loss. The table includes the other {len(rows)} completed variants. Each used eight H100s, seed 42, 512 updates and 268,435,456 positions. Their combined scheduler bill including the six objective runs was {bill:.2f} H100-hours. Pilot, additional evaluation, active and queued jobs are excluded.",
         "",
@@ -143,8 +158,15 @@ def render(root):
         "| Highest net single-key recovery | "
         + top(lambda r: -net(r), lambda v: f"{-v}/40")
         + " |",
+        "| Highest measured training rate | "
+        + top(lambda r: -r["rate"], lambda v: f"{-v:,.0f} positions/s")
+        + " |",
         "",
         "These leaders use one training seed. The [nomination rule](../../experiments/icml2027/nomination/README.md) uses a complete roster, qualified profiles and separate classes for single-pass and repeated state updates. A positive 4K minus 16K NLL means the longer prefix helped on the same suffix. Single-key net subtracts exact recoveries after removing evidence. The two languages each have 20 trials.",
+        "",
+        f"Only {improved} of {len(rows)} variants had lower loss at 16K than at 4K. This counts the direction of the change on the same last 256 tokens of each document. Small differences can arise from sampling variation. Longer prefixes and retrieval accuracy measure different capabilities.",
+        "",
+        f"On the eight-board telemetry for updates 21–120, **{steady} of {len(rows)}** variants averaged above 90% on both GPU busy time and board memory. Across the entire recorded jobs, including startup, validation and saves, **{target} of {len(rows)}** met both targets. Busy time counts running kernels. See the [matrix throughput and memory table](screens/README.md) for the cost of each design.",
         "",
         "## Published 16K screens",
         "",
@@ -154,7 +176,7 @@ def render(root):
     for r in rows:
         name = r["name"].removesuffix("-s42").replace("-", " ", 1)
         show.append(
-            f"| [{name}]({r['link']}) | {r['nll']:.4f} | {r['short']-r['nll']:+.4f} | {r['correct']} | {r['net'][0]} / {r['net'][1]} | {r['rate']:,.0f} | {r['bill']:.3f} |"
+            f"| [{name}]({r['link']}) | {r['nll']:.4f} | {benefit(r):+.6f} | {r['correct']} | {r['net'][0]} / {r['net'][1]} | {r['rate']:,.0f} | {r['bill']:.3f} |"
         )
     if slots:
         show.extend(
