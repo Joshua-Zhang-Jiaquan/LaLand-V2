@@ -831,3 +831,7 @@ The direct alternate-volume profile exited with code 127, no startup record and 
 ## 2026-12-30 16:31 UTC
 
 All eight [replacement profiles](cycle-three/README.md#matched-hardware-profiles) passed checkpoint transfer and replay verification. The six aligned models scored 40/40 against 1/40 and 0/40 for the two unaligned baselines. Single reads already achieved that ceiling. The secondary latest-entry diagnostic remains well below the ceiling. Continue to 512 updates under the same seed and layout.
+
+## 2026-12-30 17:36 UTC
+
+All [eight screens](cycle-three/README.md#eight-screens-at-512-updates) passed review after one failed transfer was charged and the affected continuation rerun. The 512-step aligned readers recovered 40/40 answers each versus 9/40 in both unaligned controls. FF led on 16K loss and the shared 4K development sample. The campaign had used 235.1889 H100-hours before dispatching the four approved 2,048-step extensions. The single- and two-read pairs test the effect of feedback within each architecture.

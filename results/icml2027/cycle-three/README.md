@@ -36,3 +36,30 @@ The first FF continuation reported trainer exit zero. Its output stream stopped 
 The [recovery controller](../../../scripts/icml2027-cycle-three-recovery.py) permits a single repeat of the identical screen from this verified boundary. It requires the terminal failure, unchanged input inventory and a new reviewed ticket and receipt. The default launcher still rejects failed predecessors. The repeat must complete all original checks before its results are eligible. Both allocations count toward the scheduler bill.
 
 The [additional text diagnostic](../../../scripts/icml2027-cycle-three-context.py) replays the 236 development suffixes on CPU. It shuffles only the first 12,288 tokens in 128-token groups. Feedback and alignment interventions reuse the same committed prefix and change only suffix prediction. Disabling the pointer scores the same hidden states without the copy distribution. The constructed retrieval trials supply the separate evidence removal control. Natural text has no span annotations for that intervention.
+
+## Eight screens at 512 updates
+
+The FF repeat passed the original transfer checks and the accounting review. The eight configurations each saw 268,435,456 training positions at seed 42. The 4K and 16K columns score identical suffixes within each model. Linked results are a separate, overlapping diagnostic. The throughput column is the initial hardware profile. Trainer hours include development scoring. Scheduler hours include startup, checkpoint delivery, and failed attempts.
+
+| Arm | 4K NLL | 16K NLL | First / 40 | Net EN / 20 | Net ZH / 20 | Linked / 512 | Positions/s | Trainer hours |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| FB | 6.47509 | 6.51189 | 16 | 4 | 5 | 221 | 349,276 | 2.4473 |
+| F1 | 6.38442 | 6.38939 | 40 | 20 | 20 | 216 | 351,969 | 2.4546 |
+| F2 | 6.44125 | 6.44325 | 40 | 20 | 20 | 219 | 347,246 | 2.4642 |
+| FF | 6.38046 | 6.38790 | 40 | 20 | 20 | 218 | 348,307 | 2.4601 |
+| HB | 7.04881 | 7.06182 | 9 | 3 | 6 | 220 | 356,256 | 2.1612 |
+| H1 | 6.79377 | 6.80171 | 40 | 20 | 20 | 218 | 359,718 | 2.1587 |
+| H2 | 6.89568 | 6.90403 | 40 | 20 | 20 | 209 | 353,322 | 2.1861 |
+| HF | 6.90836 | 6.91478 | 40 | 20 | 20 | 211 | 354,707 | 2.1881 |
+
+**Alignment worked on repeated spans.** At equal positions with trainer costs within 2%, F2 improved loss over FB by 1.054% (paired 95% interval 0.646% to 1.498%). H2 improved over HB by 2.234% (1.848% to 2.666%). Each gained 31 net answers on 40 probes. The latest-entry check was harder. Aligned models resolved 28 to 31 conflicting entries per 40. The unaligned pair got 2 and 6. No model lowered NLL with 16K relative to 4K.
+
+**A second evolving read did not improve either single reader.** F2 increased loss by 0.843% versus F1. H2 increased loss by 1.504% versus H1. All four already recovered every primary answer. The fixed-query FF had the lowest loss by 0.00149 nats over F1. Direct fixed-versus-evolving contrasts point in opposite directions across the two architectures. H/L models used fewer trainer hours at 512 steps, so across-architecture comparisons at equal positions are descriptive.
+
+The two-hour saves all exceeded the specified 2% overshoot. They cannot establish matched-cost success even when the two models have similar bills. The charge for this cohort through step 512 was 27.2956 H100-hours, including the failed FF delivery. The campaign total was 235.1889 before the extensions.
+
+**Extension decision.** Continue F1, F2, H1 and H2 from the verified boundaries to 2,048 updates. This preserves one- versus two-read comparisons within both architectures and isolation of H/L at each depth. The four-arm limit excludes fixed-query and unaligned extensions. Repeat the cost, context and causal checks before any promotion decision. No confirmation or external cases were used.
+
+[Verified screens](arms-512.json) · [Paired intervals](contrasts-512.json) · [Two-hour saves](hour-2-512.json) · [Conflicting entries](conflicts-512.json)
+
+On the [shared 16-document CPU comparison](shared-text-512.json), FF scored 2.23225 bits per byte. F1 scored 2.25601 and H1 scored 2.37155. Even FF used 3.95 times as many bits per byte as [Qwen3.5-4B](../cycle-two/qwen4b-development.json) on this small 4K development sample. Model sizes and training budgets differ. This is an early gap measurement.
