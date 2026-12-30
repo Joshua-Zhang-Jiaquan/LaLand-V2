@@ -1,5 +1,7 @@
 # Next training round
 
+**December 30 at 06:02 UTC.** [S34](screens/s34-dense-s42.json) became the 25th verified screen. It scored 6.6297 on 16K text and recovered zero linked answers. The [S24 diagnostic](screens/STATE.md#does-aligning-the-sampling-seed-help-the-persistent-latent-model) finished. S10 and S11 were training and S35 was queued. S12 and S13 are next in the admission order. The schedule below remains the original full-round estimate.
+
 **December 30 at 05:10 UTC.** Scheduler access returned and [S33](screens/s33-untied-s42.json) completed successfully. That brings the count to [24 verified endpoints out of 38](LATEST.md). The S10 write gate, S34 dense control and S24 seed evaluation were each queued at priority 4 for eight H100s. Another project in the shared group held eight, filling the 32-card commitment limit. S11 is next when an eight-card slot opens. See the [dated log](STATUS.md) for subsequent receipts.
 
 **Original decision on December 30 at 04:48 UTC.** Complete the 200M comparison at 16,384 positions. Select up to four continuations only after every screen has a verified result or an independently reviewed exception. Keep development diagnostics separate from selection. The scheduler session was unavailable at the time of that planning snapshot.

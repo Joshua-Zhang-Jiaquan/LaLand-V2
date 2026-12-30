@@ -639,3 +639,11 @@ The [read-only timing check](../../experiments/icml2027/crossing_review/README.m
 The [S24 development evaluation](screens/STATE.md#does-aligning-the-sampling-seed-help-the-persistent-latent-model) succeeded. Aligning the prefix and query seeds changed the linked latent states but left exact recovery at 229/512 linked and 6/40 single-key. Linked first-token loss rose by 0.000431 nats. We retained the historical screen scores. Two exports agreed byte for byte and the eight public aggregate tests passed.
 
 At 05:55 S10 and S34 were training. With S24 closed, we admitted S11 at priority 4. The next scheduler read showed 16 running and eight queued H100s for this project plus eight shared commitments. No new training seed was used.
+
+## December 30 at 06:02 UTC
+
+The [dense single-pass control S34](screens/s34-dense-s42.json) completed 512 updates. Its 16K causal loss was 6.6297, near the current S30 point estimate of 6.6271. S34's loss rose by 0.0466 nats per token from 4K to 16K on identical suffixes. It recovered 0/512 linked answers and had zero net single-key recovery in both languages. The [paired comparison](screens/README.md) shows that S21 improved linked exact recovery by 47.27 percentage points but had 0.3953 higher text loss than S34. These are different recipes at equal exposure and one seed.
+
+The synchronized profile measured 424,391 positions/s, 98.67% GPU busy and 71.93 GiB per device (90.31%). S34 cost 1.773 scheduler H100-hours. Both exports, both paired recomputations and both private nomination previews agreed. The [25 verified endpoints](LATEST.md) cost 49.90 H100-hours in total. S34 passed profile qualification. Thirteen results remain before nomination.
+
+S10 and S11 were running and S35 was queued after S34 exited. The 16 running cards, eight queued cards and eight other commitments filled the shared cap. A CPU replay stopped after unit 96 of 128 and retained its verified progress file. No GPU training was interrupted by that stop.

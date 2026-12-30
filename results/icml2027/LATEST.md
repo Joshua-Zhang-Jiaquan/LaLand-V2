@@ -2,7 +2,7 @@
 
 [Experiment protocol](../../PLAN.md) · [Dated updates](STATUS.md) · [Paper draft](../../paper/icml2027/main.pdf)
 
-**24 of 38 screens have verified endpoints.** The [six objective runs](objective/README.md) chose the training loss. The table includes the other 18 completed variants. Each used eight H100s, seed 42, 512 updates and 268,435,456 positions. Their combined scheduler bill including the six objective runs was 48.12 H100-hours. Pilot, additional evaluation, active and queued jobs are excluded.
+**25 of 38 screens have verified endpoints.** The [six objective runs](objective/README.md) chose the training loss. The table includes the other 19 completed variants. Each used eight H100s, seed 42, 512 updates and 268,435,456 positions. Their combined scheduler bill including the six objective runs was 49.90 H100-hours. Pilot, additional evaluation, active and queued jobs are excluded.
 
 ## Which results lead at equal positions?
 
@@ -36,8 +36,9 @@ These leaders use one training seed. The [nomination rule](../../experiments/icm
 | [s31 one](screens/s31-one-s42.json) | 7.0639 | -0.0130 | 243 | 3 / 4 | 417,800 | 1.944 |
 | [s32 four](screens/s32-four-s42.json) | 7.0478 | -0.0103 | 240 | 1 / 3 | 410,106 | 1.980 |
 | [s33 untied](screens/s33-untied-s42.json) | 7.0671 | -0.0100 | 232 | 1 / 4 | 411,347 | 1.967 |
+| [s34 dense](screens/s34-dense-s42.json) | 6.6297 | -0.0466 | 0 | 0 / 0 | 424,391 | 1.773 |
 
-No completed endpoint is listed yet for screens 10, 11, 12, 13, 15, 16, 18, 19, 20, 34, 35, 36, 37, 38.
+No completed endpoint is listed yet for screens 10, 11, 12, 13, 15, 16, 18, 19, 20, 35, 36, 37, 38.
 
 ## Interpreting the evidence
 
