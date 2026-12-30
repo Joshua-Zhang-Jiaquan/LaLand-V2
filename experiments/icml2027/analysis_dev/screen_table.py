@@ -100,9 +100,6 @@ def render(root):
     lines = [
         "# Matched 16K development screens",
         "",
-        "The [frozen S17 reader comparison](SHARED.md) tests one shared page pair. Its 363/512 "
-        "outcome uses a post hoc ID reader and has no role in the training leaderboard.",
-        "",
         f"{len(language)} verified component and control runs after the six [objective runs](../objective/README.md). "
         f"Each consumed 268,435,456 positions at seed 42. Combined scheduling cost for the rows below was {total:.3f} H100-hours. "
         "These comparisons hold positions fixed. Training time, teacher cost, supervision and decoding can differ. "

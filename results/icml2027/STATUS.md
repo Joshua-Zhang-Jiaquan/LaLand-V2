@@ -609,3 +609,9 @@ Scheduler access returned. The [untied S33 endpoint](screens/s33-untied-s42.json
 S33 trained at 411,347 positions/s with 98.50% GPU busy time and 72.14 GiB per card (90.58% of board memory). Its matrix estimate was 61.1 TFLOP/s per card. Busy time alone cannot establish peak arithmetic throughput. Compared with S21, untied weights raised text NLL by 0.0421 [0.0346, 0.0496] and reduced linked recovery by 1.95 percentage points [−3.32, −0.39], or ten fewer of 512. These are pointwise 95% paired development intervals at seed 42. Keep the registered selection rule.
 
 The [next round](NEXT-ROUND.md) began with three priority-4 requests for eight H100s each. At 05:12 UTC, S10 and S34 training and the separate S24 seed evaluation were queued, with eight other shared commitments. This fills the 32-H100 limit. No S33 retry was submitted. The CPU text replays resumed from verified units after a precautionary stop during host memory pressure. No confirmation cases were opened.
+
+## December 30 at 05:24 UTC
+
+The S33 update added a report link inside a Python file covered by the 98-file Phase D dependency check. Restored the frozen file and moved the link into the [publication script](../../scripts/icml2027-screens.py). The public table still matches byte for byte. The 98 dependency digests, six Phase D parent tests and 51 development analysis tests passed. No training source or job changed.
+
+Two private reconstructions of the nomination preview matched. All 18 available component and control profiles qualified at this stage. Fourteen screens remain, all single-pass. Keep the roster open and retain teacher preparation charges for S23 and S24. The [binding horizon reader](../../experiments/icml2027/binding_horizon/README.md) passed 22 synthetic tests and confirmed input compatibility across 752 queries. No new accuracy result is inferred from that check.
