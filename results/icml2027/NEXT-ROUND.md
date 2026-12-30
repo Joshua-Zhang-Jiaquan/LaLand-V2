@@ -1,6 +1,6 @@
 # Next training round
 
-**December 30 at 06:49 UTC.** [S35](screens/AR-CONTROLS.md#sliding-window-control) now leads ordinary text at 6.0480, with zero exact linked answers and virtually no gain from 4K to 16K. S30 trained 2.75 times as fast and recovered 219 answers. The [gate experiment](screens/MEMORY-GATES.md) shows a stronger effect of count adjustment for additive memory than for joint gating. S15 and S16 are running, with S18 and S19 queued. S20 and S36 are next when slots open. See the [dated log](STATUS.md) for intermediate results.
+**December 30 at 07:03 UTC.** [S15 and S16](screens/READERS.md) completed. Lexical S17 recovered 235 more linked answers than recent-only S15, with 0.0354 higher ordinary 16K loss. S18 and S19 are running. S20 and S36 are queued. S37 and S38 are next. The [timing rehearsal](#how-closely-can-we-match-training-cost) remains provisional. See the [dated log](STATUS.md) for intermediate results.
 
 **December 30 at 05:10 UTC.** Scheduler access returned and [S33](screens/s33-untied-s42.json) completed successfully. That brings the count to [24 verified endpoints out of 38](LATEST.md). The S10 write gate, S34 dense control and S24 seed evaluation were each queued at priority 4 for eight H100s. Another project in the shared group held eight, filling the 32-card commitment limit. S11 is next when an eight-card slot opens. See the [dated log](STATUS.md) for subsequent receipts.
 

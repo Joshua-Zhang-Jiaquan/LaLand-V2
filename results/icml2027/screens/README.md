@@ -2,7 +2,7 @@
 
 The [frozen S17 reader comparison](SHARED.md) tests one shared page pair. Its 363/512 outcome uses a post hoc ID reader and has no role in the training leaderboard.
 
-24 verified component and control runs after the six [objective runs](../objective/README.md). Each consumed 268,435,456 positions at seed 42. Combined scheduling cost for the rows below was 52.451 H100-hours. These comparisons hold positions fixed. Training time, teacher cost, supervision and decoding can differ. All screens are exploratory. No confirmation or benchmark cases enter this table.
+26 verified component and control runs after the six [objective runs](../objective/README.md). Each consumed 268,435,456 positions at seed 42. Combined scheduling cost for the rows below was 56.287 H100-hours. These comparisons hold positions fixed. Training time, teacher cost, supervision and decoding can differ. All screens are exploratory. No confirmation or benchmark cases enter this table.
 
 The [first state comparison](STATE.md) tracks equal exposure and the initial clock crossing. The [routing interventions](CONDITIONAL.md) reuse three frozen readers. S23 and S24 alone use the [teacher placement adapter](../../../experiments/icml2027/ops/LATENT.md). Every screen has a fixed source, data and checkpoint identity. The comparisons share the seed and data order. Modules initialized after an architectural change can draw different initial weights.
 
@@ -20,6 +20,8 @@ The text panel scores identical 256-token suffixes in 256 documents across four 
 | [12-add-unadjusted](s12-add-unadjusted-s42.json) | 7.6825 | 7.7472 | -0.0647 | 2.9831 | 7.5855 | 0 |
 | [13-gated-unadjusted](s13-gated-unadjusted-s42.json) | 7.3659 | 7.4455 | -0.0796 | 2.8670 | 6.8906 | 0 |
 | [14-index](s14-index-s42.json) | 7.1731 | 7.2916 | -0.1185 | 2.8077 | 6.7480 | 0 |
+| [15-recent](s15-recent-s42.json) | 7.0355 | 7.0390 | -0.0035 | 2.7104 | 6.8280 | 0 |
+| [16-linear](s16-linear-s42.json) | 7.4690 | 7.4701 | -0.0011 | 2.8765 | 6.9172 | 0 |
 | [17-lexical](s17-lexical-s42.json) | 7.0627 | 7.0744 | -0.0117 | 2.7241 | 3.0222 | 235 |
 | [21-local](s21-local-s42.json) | 7.0155 | 7.0249 | -0.0095 | 2.7050 | 2.9575 | 242 |
 | [22-persistent](s22-persistent-s42.json) | 7.0258 | 7.0363 | -0.0106 | 2.7094 | 2.9748 | 245 |
@@ -51,6 +53,8 @@ The first column of counts requires all evidence pages for a question. Each of t
 | 12 | 0 | 0 | 0 | 0 | 0 | 2 / 2 | 0 / 0 |
 | 13 | 4 | 0 | 0 | 0 | 0 | 0 / 2 | 0 / 0 |
 | 14 | 5 | 0 | 0 | 0 | 0 | 0 / 2 | 0 / 0 |
+| 15 | 0 | 0 | 0 | 0 | 0 | 0 / 0 | 0 / 0 |
+| 16 | 0 | 0 | 0 | 0 | 0 | 0 / 0 | 0 / 0 |
 | 17 | 359 | 122 | 113 | 0 | 0 | 20 / 20 | 1 / 3 |
 | 21 | 359 | 123 | 119 | 0 | 0 | 20 / 20 | 2 / 4 |
 | 22 | 359 | 124 | 121 | 0 | 0 | 20 / 20 | 4 / 5 |
@@ -84,8 +88,11 @@ The left slot minus the right slot measures each contrast. Lower NLL and higher 
 | 13-11 | +0.0288 [-0.0013, +0.0543] | +0.0489 [+0.0059, +0.0945] | +0.0000 [+0.0000, +0.0000] |
 | 13-12 | -0.3017 [-0.3568, -0.2523] | -0.6949 [-0.7336, -0.6565] | +0.0000 [+0.0000, +0.0000] |
 | 14-08 | -0.1373 [-0.1653, -0.1094] | -0.1434 [-0.1935, -0.0942] | +0.0000 [+0.0000, +0.0000] |
+| 15-08 | -0.3900 [-0.4362, -0.3459] | -0.0635 [-0.1022, -0.0238] | +0.0000 [+0.0000, +0.0000] |
+| 16-07 | -0.1067 [-0.1232, -0.0918] | -0.2540 [-0.3435, -0.1371] | +0.0000 [+0.0000, +0.0000] |
 | 17-08 | -0.3545 [-0.3986, -0.3116] | -3.8692 [-4.1318, -3.6030] | +45.8984 [+43.7451, +47.8516] |
 | 17-14 | -0.2172 [-0.2624, -0.1761] | -3.7258 [-3.9976, -3.4520] | +45.8984 [+43.7451, +47.8516] |
+| 17-15 | +0.0354 [+0.0066, +0.0648] | -3.8058 [-4.0787, -3.5251] | +45.8984 [+43.7451, +47.8516] |
 | 17-34 | +0.4447 [+0.3325, +0.5462] | -3.6712 [-3.9380, -3.3942] | +45.8984 [+43.7451, +47.8516] |
 | 17-35 | +1.0264 [+0.9336, +1.1076] | -3.5125 [-3.7806, -3.2282] | +45.8984 [+43.7451, +47.8516] |
 | 21-17 | -0.0495 [-0.0587, -0.0400] | -0.0648 [-0.0857, -0.0440] | +1.3672 [+0.5859, +2.1484] |
@@ -124,6 +131,8 @@ Rates cover 100 synchronized updates after 20 warmups. The matrix estimate appli
 | 12 | 199.69 | 420,482 | 99.06% | 72.35 | 90.84% | 62.0 | 0 | 1.904 |
 | 13 | 200.02 | 414,940 | 98.58% | 71.87 | 90.24% | 61.4 | 0 | 1.940 |
 | 14 | 199.69 | 418,157 | 99.13% | 72.35 | 90.84% | 61.7 | 0 | 1.947 |
+| 15 | 199.69 | 420,940 | 99.31% | 72.35 | 90.84% | 62.1 | 0 | 1.918 |
+| 16 | 199.64 | 421,905 | 99.20% | 71.45 | 89.70% | 62.2 | — | 1.918 |
 | 17 | 199.69 | 421,739 | 99.36% | 72.35 | 90.84% | 62.2 | 0 | 1.938 |
 | 21 | 200.20 | 410,460 | 98.37% | 72.14 | 90.57% | 61.0 | 0 | 1.991 |
 | 22 | 200.30 | 411,112 | 98.27% | 72.11 | 90.53% | 61.1 | 0 | 2.000 |

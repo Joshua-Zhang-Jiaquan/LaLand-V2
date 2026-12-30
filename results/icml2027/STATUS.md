@@ -697,3 +697,11 @@ The separate S17 read-horizon answer study started on development prompts. These
 ## December 30 at 06:57 UTC
 
 A [timing rehearsal](NEXT-ROUND.md#how-closely-can-we-match-training-cost) identified tight margins on the first regular saves for two plausible finalists. No continuation was authorized. The [window audit](screens/AR-CONTROLS.md#where-s35-can-use-history) bounds S35's structural reach and rules out passing the 524K recovery gate with this geometry. Twenty-six CPU tests covered the audit, the separate tile grouping prototype and timing calculations. No long-context or held-out evaluation was run.
+
+## December 30 at 07:03 UTC
+
+S15 and S16 completed and their independently generated reports matched byte for byte. All 26 component screens passed the preliminary eligibility checks. Two previews agreed that six screens remain. Together with the six objective runs, the 32 verified endpoints cost 66.58 H100-hours. The ranking rehearsal and eight input preservation checks per new run passed.
+
+[Historical search](screens/READERS.md) gave 235 extra linked answers and four additional net single-key recoveries. Lexical S17 raised ordinary 16K loss relative to recent-only S15 by 0.0354 [0.0066, 0.0648]. Throughput was within 0.2%. Neither S15 nor S16 selected a target region on this panel. The remaining memory controls test how to avoid counting the same evidence twice.
+
+S20 and S36 each received one eight-card reservation at priority 4 after the earlier workers closed. S18 and S19 were running at the last inventory. Together they commit 32 H100s. The separate 524K test remains stopped.

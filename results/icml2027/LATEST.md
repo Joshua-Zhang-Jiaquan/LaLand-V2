@@ -2,7 +2,7 @@
 
 [Experiment protocol](../../PLAN.md) · [Dated updates](STATUS.md) · [Paper draft](../../paper/icml2027/main.pdf)
 
-**30 of 38 screens have verified endpoints.** The [six objective runs](objective/README.md) chose the training loss. The table includes the other 24 completed variants. Each used eight H100s, seed 42, 512 updates and 268,435,456 positions. Their combined scheduler bill including the six objective runs was 62.74 H100-hours. Pilot, additional evaluation, active and queued jobs are excluded.
+**32 of 38 screens have verified endpoints.** The [six objective runs](objective/README.md) chose the training loss. The table includes the other 26 completed variants. Each used eight H100s, seed 42, 512 updates and 268,435,456 positions. Their combined scheduler bill including the six objective runs was 66.58 H100-hours. Pilot, additional evaluation, active and queued jobs are excluded.
 
 ## Which results lead at equal positions?
 
@@ -26,6 +26,8 @@ These leaders use one training seed. The [nomination rule](../../experiments/icm
 | [s12 add-unadjusted](screens/s12-add-unadjusted-s42.json) | 7.7472 | -0.0647 | 0 | 0 / 0 | 420,482 | 1.904 |
 | [s13 gated-unadjusted](screens/s13-gated-unadjusted-s42.json) | 7.4455 | -0.0796 | 0 | 0 / 0 | 414,940 | 1.940 |
 | [s14 index](screens/s14-index-s42.json) | 7.2916 | -0.1185 | 0 | 0 / 0 | 418,157 | 1.947 |
+| [s15 recent](screens/s15-recent-s42.json) | 7.0390 | -0.0035 | 0 | 0 / 0 | 420,940 | 1.918 |
+| [s16 linear](screens/s16-linear-s42.json) | 7.4701 | -0.0011 | 0 | 0 / 0 | 421,905 | 1.918 |
 | [s17 lexical](screens/s17-lexical-s42.json) | 7.0744 | -0.0117 | 235 | 1 / 3 | 421,739 | 1.938 |
 | [s21 local](screens/s21-local-s42.json) | 7.0249 | -0.0095 | 242 | 2 / 4 | 410,460 | 1.991 |
 | [s22 persistent](screens/s22-persistent-s42.json) | 7.0363 | -0.0106 | 245 | 4 / 5 | 411,112 | 2.000 |
@@ -43,7 +45,7 @@ These leaders use one training seed. The [nomination rule](../../experiments/icm
 | [s34 dense](screens/s34-dense-s42.json) | 6.6297 | -0.0466 | 0 | 0 / 0 | 424,391 | 1.773 |
 | [s35 window](screens/s35-window-s42.json) | 6.0480 | +0.0000 | 0 | 0 / 0 | 129,725 | 5.056 |
 
-No completed endpoint is listed yet for screens 15, 16, 18, 19, 20, 36, 37, 38.
+No completed endpoint is listed yet for screens 18, 19, 20, 36, 37, 38.
 
 ## Interpreting the evidence
 
