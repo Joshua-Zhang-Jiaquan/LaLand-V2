@@ -39,8 +39,42 @@ The [training-fitted gate](CALIBRATION.md) accepted **zero of 752 blocks**. Its 
 
 Nine of 752 native observations exceeded the original 0.00001-nat guard. The largest native mass-bound excess was 0.00004054 nats. All reconstruction and bound checks passed the [documented 0.001-nat tolerance](../../../experiments/icml2027/shared_dev/README.md#numerical-audit). The native neural scores reproduced all 752 original scores. The paired aggregate and gate review each matched byte for byte across two independent replays. An independent direct-index calculation reconstructed all 495 published paired intervals in the generation comparison twice.
 
-**Decision.** Retain the experiment as a diagnostic. The ordinary-text cost of the shared reader is pending. The earlier two-search reader raised natural text loss. Neither the additional reader nor its gate changes screen eligibility, the 38-arm roster or the training plan. Confirmation and test remain sealed.
+The ordinary-text comparison below measures the cost of using the same pages for both outputs.
 
 ## Selective copying
 
 The [paired signature comparison](../../../experiments/icml2027/signature_dev/README.md#generated-answers) used both rules calibrated after the earlier affine experiment. The frozen lookup reached 276/512 linked answers on the protected pair, between neural alone at 210 and always mixing at 363. Affine activation remained zero. The largest gain over the neural arm came on related-key questions.
+
+## Ordinary text
+
+[Paired measurements](shared-text.json) · [Frozen affine gate](copy-calibration-text.json) · [Independent replay](../../../experiments/icml2027/shared_results/README.md#ordinary-text)
+
+On ordinary prose, **the shared protected reader worsened causal loss at both lengths**. Most of the 16K penalty arose from changing which pages the neural model saw. Suppressing ID copying alone left that penalty in place. This is a development diagnostic at one checkpoint with clean earlier prefixes.
+
+| Mean causal NLL in nats per token | 4,096 | 16,384 |
+|---|---:|---:|
+| Lexical neural | 7.062619 | 7.074343 |
+| Lexical with ID mixture | 7.067958 | 7.078472 |
+| Protected neural | 7.070218 | 7.083553 |
+| Protected with ID mixture | 7.078211 | 7.089987 |
+
+The two contexts predict the same final 256 tokens from each of 256 documents, 64 per domain. Each column scores 65,536 tokens. The uncertainty below uses 10,000 paired whole-document draws within domains. The intervals are marginal and exclude training-seed variation. A positive change means a higher loss.
+
+| Paired change with 95% interval | 4,096 | 16,384 |
+|---|---:|---:|
+| Protected neural − lexical neural | +0.007599 [0.002044, 0.012843] | +0.009210 [0.003754, 0.014455] |
+| Add IDs on lexical pages | +0.005339 [0.000560, 0.009710] | +0.004129 [−0.002109, 0.009618] |
+| Add IDs on protected pages | +0.007993 [0.003446, 0.012123] | +0.006434 [0.000366, 0.011728] |
+| Difference of ID effects, protected − lexical | +0.002654 [0.001301, 0.004156] | +0.002305 [0.001014, 0.003736] |
+| Protected with IDs − lexical neural | +0.015592 [0.008914, 0.021967] | +0.015644 [0.007910, 0.022984] |
+| Protected with IDs − earlier two-search mixture | +0.007756 [0.002248, 0.012978] | +0.009444 [0.004120, 0.014625] |
+
+The last row reuses the same documents, scored positions and ID reader as the [two-search result](SELECTOR.md). At 16K, the protected mixture increased loss relative to lexical neural by 0.003424 in English, 0.021995 in Chinese, 0.016932 in math and 0.020227 in QA. The difference in the overall penalty between short and long contexts was −0.000052 [−0.005912, 0.006129]. Adding context also hurt the original lexical model, whose 16K loss exceeded 4K by 0.011724 [0.002078, 0.021300].
+
+The affine gate accepted **0 of 2,048 blocks per length**. It reproduced protected neural loss exactly. Each 32-token block allows four slots of ID mixing. In the remaining 28 slots, switching the neural pages alone changed loss by +0.004612 [−0.001812, 0.010483] at 4K and +0.006718 [0.000470, 0.012231] at 16K. The overlapping development samples do not establish how a gate will behave elsewhere.
+
+The companion page changed on 316 of 2,048 blocks at 4K and 373 at 16K. Each arm prepared 2,048 banks at each length, with no extra pointer lookup. The protected index also accessed 95,156 and 102,292 bridge postings and made 34,433 and 35,241 frequency reads. These counters measure added work without establishing latency.
+
+Both 128-batch packets completed. Interrupted passes resumed from independently checked progress digests under shared host memory pressure. Two fresh analyses gave byte-identical paired and gate records. Two direct-index replays each reproduced all 183 paired estimates and intervals. The independent inactive-slot check agreed on all 1,792 audited tokens per length in the summed comparison.
+
+**Decision.** Keep the lexical model as the development reference. Declining ID mixing on the protected route cannot recover the entire ordinary-text penalty. Test whether declining both changes together preserves language quality. The 38-arm roster, promotion rules and held-out seals remain unchanged.

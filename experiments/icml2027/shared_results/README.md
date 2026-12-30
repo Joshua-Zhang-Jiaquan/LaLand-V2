@@ -30,3 +30,20 @@ cmp "$PRIVATE_NEW/joint.json" results/icml2027/screens/shared-transitions.json
 ```
 
 The second calculation directly resamples documents by index. It reproduces 10,000 paired draws using seed 20261229. The earlier calculation used counts of document multiplicities. Eight linked panels and six repeated key conditions each have three outcomes. Three more panels report net recovery. Per outcome we compare four cells, six contrasts and one historical contrast, yielding 495 estimates and their percentile intervals. Task, domain and first-question subsets retain the corresponding draws from the full panel. NLL uses token totals within every draw. This verifies arithmetic on the same cases and scores. It adds no independent seed or generalization test.
+
+## Ordinary text
+
+[Development decision](../../../results/icml2027/screens/SHARED.md#ordinary-text) · [Measurement protocol](../shared_dev/README.md)
+
+Run the public checks from the repository root. No model or private examples are required. The final command additionally requires the three authorized, completed development packets.
+
+```bash
+export PYTHONPATH="$PWD/experiments/icml2027:$PWD/experiments/hl-block200:$PWD"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=""
+python -S -m shared_results.text_release
+python -m pytest -q --import-mode=importlib -p no:cacheprovider experiments/icml2027/shared_results/tests
+python -m shared_results.text_recheck --native "$TEXT_NATIVE" \
+    --protected "$TEXT_PROTECTED" --earlier "$SEPARATE_TEXT"
+```
+
+[The public verifier](text_release.py) checks the two route receipts, pairing with the earlier lexical measurement, signed contrasts, changes by domain, locked calibration, support and activation accounting. [The private calculation](text_recheck.py) resamples whole documents directly. Each of two lengths has seven four-cell panels with six contrasts each. The length difference adds another panel. The two ID additions and the earlier-reader comparison contribute two sets of five and one length difference apiece. This gives 150 + 33 = 183 estimates with paired intervals. The observed zero affine activations leave no ambiguity in its losses.

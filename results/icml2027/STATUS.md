@@ -467,3 +467,7 @@ The precision appendix now derives its values from four pinned CPU records. The 
 ## 2026-12-30 00:33 UTC
 
 [Blind prediction capture](../../experiments/icml2027/claim_capture/README.md) now joins the memory interventions and serving outputs to the existing claim review. All 138 capture and audit checks passed. The synthetic transfer rehearsal checked 4,000 memory tuples and 20 serving cells, including a full re-read before grading. It rejected an exchanged model roster and a changed distribution with the same top prediction. Private storage for the full first-token vectors requires about 1.985 GB per distinct paired checkpoint. No confirmation data, reference weights or accelerator runs were used. The real experiment still requires independent custody and the original training and evaluation gates.
+
+## 2026-12-30 00:37 UTC
+
+[Ordinary language cost of sharing S17 pages](screens/SHARED.md#ordinary-text) is now measured. Both development packets finished at 128/128. At 16K the protected page change cost 0.009210 nats per token and ID mixing on those pages added 0.006434. Their combined cost was 0.015644 [0.007910, 0.022984]. The corresponding 4K cost was 0.015592 [0.008914, 0.021967]. The frozen affine gate never mixed in either text panel. This left the cost of the page change intact. Two analyses matched byte for byte and two independent resampling calculations reconstructed 183 paired estimates and intervals each. All 22 public checks passed. The three S21 intervention packets remain in progress. No screen rank or training configuration changed.
