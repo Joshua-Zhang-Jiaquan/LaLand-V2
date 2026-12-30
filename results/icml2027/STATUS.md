@@ -589,3 +589,7 @@ Scheduler access remains unavailable. There are [23 verified endpoints](LATEST.m
 ## 2026-12-30 04:40 UTC
 
 Two [new storage probes](../../experiments/icml2027/transfer_storage/README.md#december-30-capacity-update) verified local file publication, integrity and locks. Recheck capacity ahead of confirmation and transfer. The [S17 precision](../../experiments/icml2027/frequency_results/README.md) and [S30 depth](../../experiments/icml2027/ar_results/README.md) aggregate auditors passed 24 synthetic tests. Model measurements for those comparisons remain pending.
+
+## 2026-12-30 04:43 UTC
+
+The [complete-phrase check](../../experiments/icml2027/phrase_guard/README.md) certified all 720 crowded direct keys with the source supplied. When the lexical lookup had to select the source it returned none of those 720 pages. The longer-match rule accepted 32 stale addresses per history and all 720 unsupported missing-rival proposals at the short length. Both full generated runs agreed and all 50 tests passed. Preserve the existing reader. The results distinguish the ability to certify a particular phrase from the ability to find the current answer.
