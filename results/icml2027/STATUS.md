@@ -597,3 +597,7 @@ The [complete-phrase check](../../experiments/icml2027/phrase_guard/README.md) c
 ## 2026-12-30 04:48 UTC
 
 The [next round](NEXT-ROUND.md) has 14 locally checked training configurations and one separate S24 evaluation. Training accounts for 3,758,096,384 positions. S33 awaits reconciliation. The [time-limit scenarios](qualification/remaining-dec30.json) assume one attempt per pending job with no queue delay. The 16K S21 text pass finished shortly after this review. Its 4K partner still needs completion and both lengths require paired analysis.
+
+## 2026-12-30 04:59 UTC
+
+All 128 [S17 horizon batches](screens/READ-HORIZON.md) finished. Two independent reviews of the packet matched. Restricting additive writes while retaining full exact search improved suffix loss by 0.003346 nats/token. Restricting lexical search alone improved it by 0.011005 and removed 1,191 distant page slots. Check distant bindings before proposing a change. Keep all 38 screen recipes fixed.

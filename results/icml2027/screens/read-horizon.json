@@ -1,0 +1,1469 @@
+{
+  "checks": {
+    "documents": 256,
+    "matched_page_pairs": 4096,
+    "max_inactive_error": 0.0,
+    "max_total_error": 0.0,
+    "ordered_blocks": 2048,
+    "parent_cost": 0.011724004193638393,
+    "tokens_per_arm": 65536,
+    "unchanged_pairs": 1128
+  },
+  "receipt": "48978b92e831da5e253765d740045d5a682ea3414f6230f542f5dba87e277b0e",
+  "results": {
+    "crosscheck": {
+      "decomposition": true,
+      "primary": true
+    },
+    "domains": {
+      "chinese": {
+        "blocks": 512,
+        "cells": {
+          "FF": {
+            "ci95": [
+              8.117356520418616,
+              8.48853431011994
+            ],
+            "estimate": 8.310269746605627,
+            "valid_draws": 10000
+          },
+          "FR": {
+            "ci95": [
+              8.091577466242416,
+              8.457774356243316
+            ],
+            "estimate": 8.281749758571095,
+            "valid_draws": 10000
+          },
+          "RF": {
+            "ci95": [
+              8.113343459365387,
+              8.484796755899243
+            ],
+            "estimate": 8.306247384989547,
+            "valid_draws": 10000
+          },
+          "RR": {
+            "ci95": [
+              8.089670252624638,
+              8.454947368400099
+            ],
+            "estimate": 8.278922292818606,
+            "valid_draws": 10000
+          },
+          "S": {
+            "ci95": [
+              8.091852883144929,
+              8.458475989394719
+            ],
+            "estimate": 8.28150852388353,
+            "valid_draws": 10000
+          }
+        },
+        "conditional": {
+          "affected": {
+            "blocks": 241,
+            "contrasts": {
+              "FF_minus_FR": {
+                "ci95": [
+                  0.01418277683995863,
+                  0.11217396984637551
+                ],
+                "estimate": 0.0605901820484657,
+                "losses": 25,
+                "ties": 0,
+                "valid_draws": 10000,
+                "wins": 39
+              },
+              "RF_minus_RR": {
+                "ci95": [
+                  0.01171145888401899,
+                  0.10941775460900964
+                ],
+                "estimate": 0.05805164809759969,
+                "losses": 26,
+                "ties": 0,
+                "valid_draws": 10000,
+                "wins": 38
+              },
+              "interaction": {
+                "ci95": [
+                  0.0014907291126400142,
+                  0.0036867634520777975
+                ],
+                "estimate": 0.002538533950866011,
+                "losses": 20,
+                "ties": 0,
+                "valid_draws": 10000,
+                "wins": 44
+              },
+              "lexical": {
+                "ci95": [
+                  0.012947668227760254,
+                  0.11089575960112202
+                ],
+                "estimate": 0.05932091507303269,
+                "losses": 25,
+                "ties": 0,
+                "valid_draws": 10000,
+                "wins": 39
+              }
+            },
+            "documents": 64,
+            "tokens": 7712
+          },
+          "unaffected": {
+            "blocks": 271,
+            "contrasts": {
+              "FF_minus_FR": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0,
+                "losses": 0,
+                "ties": 63,
+                "valid_draws": 10000,
+                "wins": 0
+              },
+              "RF_minus_RR": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0,
+                "losses": 0,
+                "ties": 63,
+                "valid_draws": 10000,
+                "wins": 0
+              },
+              "interaction": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0,
+                "losses": 0,
+                "ties": 63,
+                "valid_draws": 10000,
+                "wins": 0
+              },
+              "lexical": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0,
+                "losses": 0,
+                "ties": 63,
+                "valid_draws": 10000,
+                "wins": 0
+              }
+            },
+            "documents": 63,
+            "tokens": 8672
+          }
+        },
+        "contrasts": {
+          "FF_minus_FR": {
+            "ci95": [
+              0.00689834297345442,
+              0.05122117460077789
+            ],
+            "estimate": 0.028519988034531707,
+            "losses": 25,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 39
+          },
+          "FF_minus_RF": {
+            "ci95": [
+              0.0018257236757563077,
+              0.007089414496840618
+            ],
+            "estimate": 0.004022361616080161,
+            "losses": 13,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 51
+          },
+          "FF_minus_RR": {
+            "ci95": [
+              0.009277193395155337,
+              0.054831909264976254
+            ],
+            "estimate": 0.03134745378702064,
+            "losses": 23,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 41
+          },
+          "FF_minus_S": {
+            "ci95": [
+              0.007061096131383238,
+              0.05075394126715762
+            ],
+            "estimate": 0.028761222722096136,
+            "losses": 24,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 40
+          },
+          "FR_minus_RR": {
+            "ci95": [
+              0.0006099412552430294,
+              0.005989924434834392
+            ],
+            "estimate": 0.0028274657524889335,
+            "losses": 20,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 44
+          },
+          "RF_minus_RR": {
+            "ci95": [
+              0.005649953655483842,
+              0.04997763775099884
+            ],
+            "estimate": 0.02732509217094048,
+            "losses": 26,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 38
+          },
+          "RR_minus_S": {
+            "ci95": [
+              -0.007897785525346989,
+              0.0029586752198156306
+            ],
+            "estimate": -0.0025862310649245046,
+            "losses": 37,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 27
+          },
+          "interaction": {
+            "ci95": [
+              0.0006856296362457215,
+              0.0017520486246212384
+            ],
+            "estimate": 0.0011948958635912277,
+            "losses": 20,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 44
+          },
+          "lexical": {
+            "ci95": [
+              0.006309940396567982,
+              0.05054936959049882
+            ],
+            "estimate": 0.027922540102736093,
+            "losses": 25,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 39
+          },
+          "linear": {
+            "ci95": [
+              0.001244273853080813,
+              0.0065342367241100876
+            ],
+            "estimate": 0.0034249136842845473,
+            "losses": 13,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 51
+          }
+        },
+        "counts": {
+          "both_slots_changed_blocks": 149,
+          "both_slots_far_blocks": 67,
+          "changed_blocks": 241,
+          "changed_documents": 64,
+          "changed_slots": 390,
+          "changed_without_far_blocks": 0,
+          "far_blocks": 241,
+          "far_blocks_by_search": {
+            "FF": 241,
+            "FR": 0,
+            "RF": 241,
+            "RR": 0
+          },
+          "far_documents": 64,
+          "far_slots": 308,
+          "lost_far_slots": 308
+        },
+        "documents": 64,
+        "tokens": 16384
+      },
+      "english": {
+        "blocks": 512,
+        "cells": {
+          "FF": {
+            "ci95": [
+              7.0553243730068065,
+              7.422741096389837
+            ],
+            "estimate": 7.2428575866433675,
+            "valid_draws": 10000
+          },
+          "FR": {
+            "ci95": [
+              7.059880767919094,
+              7.432328419270926
+            ],
+            "estimate": 7.2504268649208825,
+            "valid_draws": 10000
+          },
+          "RF": {
+            "ci95": [
+              7.052546143326071,
+              7.420539838610239
+            ],
+            "estimate": 7.2406309489451814,
+            "valid_draws": 10000
+          },
+          "RR": {
+            "ci95": [
+              7.057899586653184,
+              7.43060912169949
+            ],
+            "estimate": 7.248581257357728,
+            "valid_draws": 10000
+          },
+          "S": {
+            "ci95": [
+              7.055025770649445,
+              7.427448267595719
+            ],
+            "estimate": 7.245444848376792,
+            "valid_draws": 10000
+          }
+        },
+        "conditional": {
+          "affected": {
+            "blocks": 248,
+            "contrasts": {
+              "FF_minus_FR": {
+                "ci95": [
+                  -0.06097716423245649,
+                  0.02573061212815398
+                ],
+                "estimate": -0.01562689708906316,
+                "losses": 25,
+                "ties": 0,
+                "valid_draws": 10000,
+                "wins": 33
+              },
+              "RF_minus_RR": {
+                "ci95": [
+                  -0.06206192723230651,
+                  0.024676203845130227
+                ],
+                "estimate": -0.01641353994848267,
+                "losses": 25,
+                "ties": 0,
+                "valid_draws": 10000,
+                "wins": 33
+              },
+              "interaction": {
+                "ci95": [
+                  -0.00039563608111698226,
+                  0.0021113421366538037
+                ],
+                "estimate": 0.0007866428594195074,
+                "losses": 25,
+                "ties": 0,
+                "valid_draws": 10000,
+                "wins": 33
+              },
+              "lexical": {
+                "ci95": [
+                  -0.061457570051478685,
+                  0.025117338394035297
+                ],
+                "estimate": -0.016020218518772913,
+                "losses": 25,
+                "ties": 0,
+                "valid_draws": 10000,
+                "wins": 33
+              }
+            },
+            "documents": 58,
+            "tokens": 7936
+          },
+          "unaffected": {
+            "blocks": 264,
+            "contrasts": {
+              "FF_minus_FR": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0,
+                "losses": 0,
+                "ties": 59,
+                "valid_draws": 10000,
+                "wins": 0
+              },
+              "RF_minus_RR": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0,
+                "losses": 0,
+                "ties": 59,
+                "valid_draws": 10000,
+                "wins": 0
+              },
+              "interaction": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0,
+                "losses": 0,
+                "ties": 59,
+                "valid_draws": 10000,
+                "wins": 0
+              },
+              "lexical": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0,
+                "losses": 0,
+                "ties": 59,
+                "valid_draws": 10000,
+                "wins": 0
+              }
+            },
+            "documents": 59,
+            "tokens": 8448
+          }
+        },
+        "contrasts": {
+          "FF_minus_FR": {
+            "ci95": [
+              -0.030735753884255243,
+              0.011786634807867813
+            ],
+            "estimate": -0.007569278277514968,
+            "losses": 25,
+            "ties": 6,
+            "valid_draws": 10000,
+            "wins": 33
+          },
+          "FF_minus_RF": {
+            "ci95": [
+              0.0009039074913744117,
+              0.0036131785323959774
+            ],
+            "estimate": 0.002226637698186096,
+            "losses": 22,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 42
+          },
+          "FF_minus_RR": {
+            "ci95": [
+              -0.029072337065917962,
+              0.013566762535810994
+            ],
+            "estimate": -0.005723670714360196,
+            "losses": 27,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 37
+          },
+          "FF_minus_S": {
+            "ci95": [
+              -0.025695336224453056,
+              0.016635270257938824
+            ],
+            "estimate": -0.002587261733424384,
+            "losses": 24,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 40
+          },
+          "FR_minus_RR": {
+            "ci95": [
+              0.0005182506407436449,
+              0.003179932453895162
+            ],
+            "estimate": 0.001845607563154772,
+            "losses": 25,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 39
+          },
+          "RF_minus_RR": {
+            "ci95": [
+              -0.03126161054806289,
+              0.011384527761947531
+            ],
+            "estimate": -0.007950308412546292,
+            "losses": 25,
+            "ties": 6,
+            "valid_draws": 10000,
+            "wins": 33
+          },
+          "RR_minus_S": {
+            "ci95": [
+              0.0009956199404768996,
+              0.005266098980246168
+            ],
+            "estimate": 0.003136408980935812,
+            "losses": 23,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 41
+          },
+          "interaction": {
+            "ci95": [
+              -0.0001950700985617004,
+              0.000990958843976841
+            ],
+            "estimate": 0.0003810301350313239,
+            "losses": 25,
+            "ties": 6,
+            "valid_draws": 10000,
+            "wins": 33
+          },
+          "lexical": {
+            "ci95": [
+              -0.03106802271504421,
+              0.011556910332546976
+            ],
+            "estimate": -0.00775979334503063,
+            "losses": 25,
+            "ties": 6,
+            "valid_draws": 10000,
+            "wins": 33
+          },
+          "linear": {
+            "ci95": [
+              0.0007430754371853254,
+              0.003356746529971133
+            ],
+            "estimate": 0.002036122630670434,
+            "losses": 22,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 42
+          }
+        },
+        "counts": {
+          "both_slots_changed_blocks": 162,
+          "both_slots_far_blocks": 81,
+          "changed_blocks": 248,
+          "changed_documents": 58,
+          "changed_slots": 410,
+          "changed_without_far_blocks": 0,
+          "far_blocks": 248,
+          "far_blocks_by_search": {
+            "FF": 248,
+            "FR": 0,
+            "RF": 248,
+            "RR": 0
+          },
+          "far_documents": 58,
+          "far_slots": 329,
+          "lost_far_slots": 329
+        },
+        "documents": 64,
+        "tokens": 16384
+      },
+      "math": {
+        "blocks": 512,
+        "cells": {
+          "FF": {
+            "ci95": [
+              6.413521593683799,
+              6.789805946016349
+            ],
+            "estimate": 6.605923456962046,
+            "valid_draws": 10000
+          },
+          "FR": {
+            "ci95": [
+              6.39628096952365,
+              6.776625660239915
+            ],
+            "estimate": 6.590538196527632,
+            "valid_draws": 10000
+          },
+          "RF": {
+            "ci95": [
+              6.41269599802381,
+              6.78731650467962
+            ],
+            "estimate": 6.604335466039629,
+            "valid_draws": 10000
+          },
+          "RR": {
+            "ci95": [
+              6.397935781938213,
+              6.7759408952038935
+            ],
+            "estimate": 6.5907719157403335,
+            "valid_draws": 10000
+          },
+          "S": {
+            "ci95": [
+              6.391981582160588,
+              6.771211120004227
+            ],
+            "estimate": 6.585950489752577,
+            "valid_draws": 10000
+          }
+        },
+        "conditional": {
+          "affected": {
+            "blocks": 206,
+            "contrasts": {
+              "FF_minus_FR": {
+                "ci95": [
+                  0.001325716983896262,
+                  0.07750845199712884
+                ],
+                "estimate": 0.03823909389524205,
+                "losses": 24,
+                "ties": 0,
+                "valid_draws": 10000,
+                "wins": 34
+              },
+              "RF_minus_RR": {
+                "ci95": [
+                  -0.0029156928423200055,
+                  0.0722395756696559
+                ],
+                "estimate": 0.033711348316695505,
+                "losses": 24,
+                "ties": 0,
+                "valid_draws": 10000,
+                "wins": 34
+              },
+              "interaction": {
+                "ci95": [
+                  0.0022699939034317995,
+                  0.0070803989535459634
+                ],
+                "estimate": 0.004527745578546547,
+                "losses": 24,
+                "ties": 0,
+                "valid_draws": 10000,
+                "wins": 34
+              },
+              "lexical": {
+                "ci95": [
+                  -0.000896373019306249,
+                  0.0747702259645376
+                ],
+                "estimate": 0.03597522110596878,
+                "losses": 23,
+                "ties": 0,
+                "valid_draws": 10000,
+                "wins": 35
+              }
+            },
+            "documents": 58,
+            "tokens": 6592
+          },
+          "unaffected": {
+            "blocks": 306,
+            "contrasts": {
+              "FF_minus_FR": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0,
+                "losses": 0,
+                "ties": 61,
+                "valid_draws": 10000,
+                "wins": 0
+              },
+              "RF_minus_RR": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0,
+                "losses": 0,
+                "ties": 61,
+                "valid_draws": 10000,
+                "wins": 0
+              },
+              "interaction": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0,
+                "losses": 0,
+                "ties": 61,
+                "valid_draws": 10000,
+                "wins": 0
+              },
+              "lexical": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0,
+                "losses": 0,
+                "ties": 61,
+                "valid_draws": 10000,
+                "wins": 0
+              }
+            },
+            "documents": 61,
+            "tokens": 9792
+          }
+        },
+        "contrasts": {
+          "FF_minus_FR": {
+            "ci95": [
+              0.0005319975010934286,
+              0.03143232448965136
+            ],
+            "estimate": 0.015385260434413794,
+            "losses": 24,
+            "ties": 6,
+            "valid_draws": 10000,
+            "wins": 34
+          },
+          "FF_minus_RF": {
+            "ci95": [
+              -0.0006358688613545382,
+              0.003718527189357701
+            ],
+            "estimate": 0.0015879909224167932,
+            "losses": 24,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 40
+          },
+          "FF_minus_RR": {
+            "ci95": [
+              0.000300374137077597,
+              0.031006074046126722
+            ],
+            "estimate": 0.01515154122171225,
+            "losses": 27,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 37
+          },
+          "FF_minus_S": {
+            "ci95": [
+              0.004731144306242641,
+              0.036530391532141944
+            ],
+            "estimate": 0.01997296720946906,
+            "losses": 24,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 40
+          },
+          "FR_minus_RR": {
+            "ci95": [
+              -0.0025327358231152174,
+              0.001865720608839183
+            ],
+            "estimate": -0.00023371921270154417,
+            "losses": 26,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 38
+          },
+          "RF_minus_RR": {
+            "ci95": [
+              -0.0011515615639837045,
+              0.029137037087457424
+            ],
+            "estimate": 0.013563550299295457,
+            "losses": 24,
+            "ties": 6,
+            "valid_draws": 10000,
+            "wins": 34
+          },
+          "RR_minus_S": {
+            "ci95": [
+              0.0018736109377641696,
+              0.007837769668185501
+            ],
+            "estimate": 0.004821425987756811,
+            "losses": 16,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 48
+          },
+          "interaction": {
+            "ci95": [
+              0.0009045812883414328,
+              0.002844292768895684
+            ],
+            "estimate": 0.0018217101351183373,
+            "losses": 24,
+            "ties": 6,
+            "valid_draws": 10000,
+            "wins": 34
+          },
+          "lexical": {
+            "ci95": [
+              -0.00031805133867237586,
+              0.03029306748831004
+            ],
+            "estimate": 0.014474405366854626,
+            "losses": 23,
+            "ties": 6,
+            "valid_draws": 10000,
+            "wins": 35
+          },
+          "linear": {
+            "ci95": [
+              -0.0015384448877739487,
+              0.002746146558638428
+            ],
+            "estimate": 0.0006771358548576245,
+            "losses": 25,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 39
+          }
+        },
+        "counts": {
+          "both_slots_changed_blocks": 143,
+          "both_slots_far_blocks": 61,
+          "changed_blocks": 206,
+          "changed_documents": 58,
+          "changed_slots": 349,
+          "changed_without_far_blocks": 0,
+          "far_blocks": 206,
+          "far_blocks_by_search": {
+            "FF": 206,
+            "FR": 0,
+            "RF": 206,
+            "RR": 0
+          },
+          "far_documents": 58,
+          "far_slots": 267,
+          "lost_far_slots": 267
+        },
+        "documents": 64,
+        "tokens": 16384
+      },
+      "qa": {
+        "blocks": 512,
+        "cells": {
+          "FF": {
+            "ci95": [
+              5.745750954218783,
+              6.508186055851547
+            ],
+            "estimate": 6.1383203485384,
+            "valid_draws": 10000
+          },
+          "FR": {
+            "ci95": [
+              5.738660210830313,
+              6.501793029142573
+            ],
+            "estimate": 6.1306381138711,
+            "valid_draws": 10000
+          },
+          "RF": {
+            "ci95": [
+              5.7414278177478995,
+              6.500810358200397
+            ],
+            "estimate": 6.132771863456583,
+            "valid_draws": 10000
+          },
+          "RR": {
+            "ci95": [
+              5.735930127664323,
+              6.497408149109833
+            ],
+            "estimate": 6.127419798860501,
+            "valid_draws": 10000
+          },
+          "S": {
+            "ci95": [
+              5.743811499040748,
+              6.50900798171242
+            ],
+            "estimate": 6.137571259961987,
+            "valid_draws": 10000
+          }
+        },
+        "conditional": {
+          "affected": {
+            "blocks": 225,
+            "contrasts": {
+              "FF_minus_FR": {
+                "ci95": [
+                  -0.022855664980653227,
+                  0.056668878137489234
+                ],
+                "estimate": 0.0174813517762555,
+                "losses": 20,
+                "ties": 0,
+                "valid_draws": 10000,
+                "wins": 34
+              },
+              "RF_minus_RR": {
+                "ci95": [
+                  -0.02874875022801204,
+                  0.05198649636656175
+                ],
+                "estimate": 0.012178920325305726,
+                "losses": 20,
+                "ties": 0,
+                "valid_draws": 10000,
+                "wins": 34
+              },
+              "interaction": {
+                "ci95": [
+                  0.0028921830186481924,
+                  0.007814435024436028
+                ],
+                "estimate": 0.005302431450949775,
+                "losses": 19,
+                "ties": 0,
+                "valid_draws": 10000,
+                "wins": 35
+              },
+              "lexical": {
+                "ci95": [
+                  -0.025756182997930133,
+                  0.054189819683170104
+                ],
+                "estimate": 0.014830136050780615,
+                "losses": 20,
+                "ties": 0,
+                "valid_draws": 10000,
+                "wins": 34
+              }
+            },
+            "documents": 54,
+            "tokens": 7200
+          },
+          "unaffected": {
+            "blocks": 287,
+            "contrasts": {
+              "FF_minus_FR": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0,
+                "losses": 0,
+                "ties": 63,
+                "valid_draws": 10000,
+                "wins": 0
+              },
+              "RF_minus_RR": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0,
+                "losses": 0,
+                "ties": 63,
+                "valid_draws": 10000,
+                "wins": 0
+              },
+              "interaction": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0,
+                "losses": 0,
+                "ties": 63,
+                "valid_draws": 10000,
+                "wins": 0
+              },
+              "lexical": {
+                "ci95": [
+                  0.0,
+                  0.0
+                ],
+                "estimate": 0.0,
+                "losses": 0,
+                "ties": 63,
+                "valid_draws": 10000,
+                "wins": 0
+              }
+            },
+            "documents": 63,
+            "tokens": 9184
+          }
+        },
+        "contrasts": {
+          "FF_minus_FR": {
+            "ci95": [
+              -0.010137283620497328,
+              0.024437359185139933
+            ],
+            "estimate": 0.007682234667299781,
+            "losses": 20,
+            "ties": 10,
+            "valid_draws": 10000,
+            "wins": 34
+          },
+          "FF_minus_RF": {
+            "ci95": [
+              0.0023868157828474067,
+              0.00886725712171028
+            ],
+            "estimate": 0.005548485081817489,
+            "losses": 23,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 41
+          },
+          "FF_minus_RR": {
+            "ci95": [
+              -0.006661671943584224,
+              0.027573231960195697
+            ],
+            "estimate": 0.010900549677899107,
+            "losses": 28,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 36
+          },
+          "FF_minus_S": {
+            "ci95": [
+              -0.016696802218029914,
+              0.017458362095931077
+            ],
+            "estimate": 0.0007490885764127597,
+            "losses": 29,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 35
+          },
+          "FR_minus_RR": {
+            "ci95": [
+              0.0005903626906729187,
+              0.005962673009707941
+            ],
+            "estimate": 0.0032183150105993263,
+            "losses": 27,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 37
+          },
+          "RF_minus_RR": {
+            "ci95": [
+              -0.012865801451880543,
+              0.022495759575031114
+            ],
+            "estimate": 0.005352064596081618,
+            "losses": 20,
+            "ties": 10,
+            "valid_draws": 10000,
+            "wins": 34
+          },
+          "RR_minus_S": {
+            "ci95": [
+              -0.014139872896157613,
+              -0.006219481691732662
+            ],
+            "estimate": -0.010151461101486348,
+            "losses": 45,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 19
+          },
+          "interaction": {
+            "ci95": [
+              0.0011933710458833958,
+              0.003550542299126391
+            ],
+            "estimate": 0.0023301700712181628,
+            "losses": 19,
+            "ties": 10,
+            "valid_draws": 10000,
+            "wins": 35
+          },
+          "lexical": {
+            "ci95": [
+              -0.01146096705160744,
+              0.02342642729527142
+            ],
+            "estimate": 0.0065171496316907,
+            "losses": 20,
+            "ties": 10,
+            "valid_draws": 10000,
+            "wins": 34
+          },
+          "linear": {
+            "ci95": [
+              0.0015191820210020523,
+              0.007349077970320649
+            ],
+            "estimate": 0.004383400046208408,
+            "losses": 24,
+            "ties": 0,
+            "valid_draws": 10000,
+            "wins": 40
+          }
+        },
+        "counts": {
+          "both_slots_changed_blocks": 131,
+          "both_slots_far_blocks": 62,
+          "changed_blocks": 225,
+          "changed_documents": 54,
+          "changed_slots": 356,
+          "changed_without_far_blocks": 0,
+          "far_blocks": 225,
+          "far_blocks_by_search": {
+            "FF": 225,
+            "FR": 0,
+            "RF": 225,
+            "RR": 0
+          },
+          "far_documents": 54,
+          "far_slots": 287,
+          "lost_far_slots": 287
+        },
+        "documents": 64,
+        "tokens": 16384
+      }
+    },
+    "draws": 10000,
+    "overall": {
+      "blocks": 2048,
+      "cells": {
+        "FF": {
+          "ci95": [
+            6.94798754181802,
+            7.198207652824817
+          ],
+          "estimate": 7.07434278468736,
+          "valid_draws": 10000
+        },
+        "FR": {
+          "ci95": [
+            6.9375868826025,
+            7.186639167673593
+          ],
+          "estimate": 7.0633382334726775,
+          "valid_draws": 10000
+        },
+        "RF": {
+          "ci95": [
+            6.94497239736304,
+            7.194975968922018
+          ],
+          "estimate": 7.070996415857735,
+          "valid_draws": 10000
+        },
+        "RR": {
+          "ci95": [
+            6.936092340353116,
+            7.184303587256136
+          ],
+          "estimate": 7.061423816194292,
+          "valid_draws": 10000
+        },
+        "S": {
+          "ci95": [
+            6.936807519025069,
+            7.1862225372168265
+          ],
+          "estimate": 7.062618780493722,
+          "valid_draws": 10000
+        }
+      },
+      "conditional": {
+        "affected": {
+          "blocks": 920,
+          "contrasts": {
+            "FF_minus_FR": {
+              "ci95": [
+                0.0027234166942935985,
+                0.04593988802473212
+              ],
+              "estimate": 0.024497087921380348,
+              "losses": 94,
+              "ties": 0,
+              "valid_draws": 10000,
+              "wins": 140
+            },
+            "RF_minus_RR": {
+              "ci95": [
+                -0.00040659048140070713,
+                0.04267074868003345
+              ],
+              "estimate": 0.02130943925079444,
+              "losses": 95,
+              "ties": 0,
+              "valid_draws": 10000,
+              "wins": 139
+            },
+            "interaction": {
+              "ci95": [
+                0.0022995217868728773,
+                0.004140086891329571
+              ],
+              "estimate": 0.003187648670585907,
+              "losses": 88,
+              "ties": 0,
+              "valid_draws": 10000,
+              "wins": 146
+            },
+            "lexical": {
+              "ci95": [
+                0.001130635803935662,
+                0.044280707784112396
+              ],
+              "estimate": 0.022903263586087394,
+              "losses": 93,
+              "ties": 0,
+              "valid_draws": 10000,
+              "wins": 141
+            }
+          },
+          "documents": 234,
+          "tokens": 29440
+        },
+        "unaffected": {
+          "blocks": 1128,
+          "contrasts": {
+            "FF_minus_FR": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "losses": 0,
+              "ties": 246,
+              "valid_draws": 10000,
+              "wins": 0
+            },
+            "RF_minus_RR": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "losses": 0,
+              "ties": 246,
+              "valid_draws": 10000,
+              "wins": 0
+            },
+            "interaction": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "losses": 0,
+              "ties": 246,
+              "valid_draws": 10000,
+              "wins": 0
+            },
+            "lexical": {
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "estimate": 0.0,
+              "losses": 0,
+              "ties": 246,
+              "valid_draws": 10000,
+              "wins": 0
+            }
+          },
+          "documents": 246,
+          "tokens": 36096
+        }
+      },
+      "contrasts": {
+        "FF_minus_FR": {
+          "ci95": [
+            0.0012275744526959898,
+            0.020322291080651665
+          ],
+          "estimate": 0.011004551214682579,
+          "losses": 94,
+          "ties": 22,
+          "valid_draws": 10000,
+          "wins": 140
+        },
+        "FF_minus_RF": {
+          "ci95": [
+            0.0021719528653193266,
+            0.004634460393776862
+          ],
+          "estimate": 0.003346368829625135,
+          "losses": 82,
+          "ties": 0,
+          "valid_draws": 10000,
+          "wins": 174
+        },
+        "FF_minus_RR": {
+          "ci95": [
+            0.0029482402931080287,
+            0.022257946355580305
+          ],
+          "estimate": 0.01291896849306795,
+          "losses": 105,
+          "ties": 0,
+          "valid_draws": 10000,
+          "wins": 151
+        },
+        "FF_minus_S": {
+          "ci95": [
+            0.0018879126688261748,
+            0.021032753559279624
+          ],
+          "estimate": 0.011724004193638393,
+          "losses": 101,
+          "ties": 0,
+          "valid_draws": 10000,
+          "wins": 155
+        },
+        "FR_minus_RR": {
+          "ci95": [
+            0.0008051403338413365,
+            0.0031111439840515232
+          ],
+          "estimate": 0.001914417278385372,
+          "losses": 98,
+          "ties": 0,
+          "valid_draws": 10000,
+          "wins": 158
+        },
+        "RF_minus_RR": {
+          "ci95": [
+            -0.00018335948659569046,
+            0.018882689705083062
+          ],
+          "estimate": 0.009572599663442816,
+          "losses": 95,
+          "ties": 22,
+          "valid_draws": 10000,
+          "wins": 139
+        },
+        "RR_minus_S": {
+          "ci95": [
+            -0.003094070128918247,
+            0.0007470959873899107
+          ],
+          "estimate": -0.0011949642994295573,
+          "losses": 121,
+          "ties": 0,
+          "valid_draws": 10000,
+          "wins": 135
+        },
+        "interaction": {
+          "ci95": [
+            0.0010196525263381773,
+            0.0018700896208656559
+          ],
+          "estimate": 0.001431951551239763,
+          "losses": 88,
+          "ties": 22,
+          "valid_draws": 10000,
+          "wins": 146
+        },
+        "lexical": {
+          "ci95": [
+            0.0005122290529129715,
+            0.019588501778423504
+          ],
+          "estimate": 0.010288575439062697,
+          "losses": 93,
+          "ties": 22,
+          "valid_draws": 10000,
+          "wins": 141
+        },
+        "linear": {
+          "ci95": [
+            0.0015158130257759694,
+            0.003853539812848794
+          ],
+          "estimate": 0.0026303930540052534,
+          "losses": 84,
+          "ties": 0,
+          "valid_draws": 10000,
+          "wins": 172
+        }
+      },
+      "counts": {
+        "both_slots_changed_blocks": 585,
+        "both_slots_far_blocks": 271,
+        "changed_blocks": 920,
+        "changed_documents": 234,
+        "changed_slots": 1505,
+        "changed_without_far_blocks": 0,
+        "far_blocks": 920,
+        "far_blocks_by_search": {
+          "FF": 920,
+          "FR": 0,
+          "RF": 920,
+          "RR": 0
+        },
+        "far_documents": 234,
+        "far_slots": 1191,
+        "lost_far_slots": 1191
+      },
+      "documents": 256,
+      "tokens": 65536
+    },
+    "primary": "FF_minus_RF",
+    "seed": 20261230,
+    "units": "nats per token"
+  },
+  "source": {
+    "batches": 128,
+    "checkpoint": "769601fffb49208a3fa4a42daceaa5499c9aa0ab5702a7f804d745e5827f8572",
+    "data": "214f5ce73b76a915f2a27026cdfb9a7b8d6ad7ffa026a03a56e34c53d0095dd2",
+    "device": "cpu",
+    "documents": 256,
+    "domains": [
+      "english",
+      "chinese",
+      "math",
+      "qa"
+    ],
+    "draws": 10000,
+    "eligible_for_nomination": false,
+    "exploratory": true,
+    "kind": "text",
+    "max_sum_error": 1e-07,
+    "numpy": "1.26.4",
+    "ordered_arms": [
+      "FF",
+      "RF",
+      "FR",
+      "RR"
+    ],
+    "parent": "d9b07037862e7c6b33dcd5b1bb736e517ecfde2d0a2459623318645ad26cd8f0",
+    "parent_receipt": "eed0a8f6ff8198cd3c8e3d350c183bd84d31417146a199c155b7bb87c08f0964",
+    "parent_source": "87a3e0fea7620916c8a7823ba52391c6e2e5bfd44ae593cb666b48e5b1aa8c82",
+    "precision": "bf16",
+    "protocol": "s17-crossed-read-v1",
+    "scheduled_training": false,
+    "seed": 20261230,
+    "sidecar": "c70d19785136c799ee87f608d0b98428bf0a36fcfbf579353b1e3c43ef5bdaa1",
+    "source": "961659e8b72d89bd6e4c5558a81ef64f834d40ce7daf1058f08938eb10336969",
+    "spec": "72ec05368de98adaa305cb7ce55400792575a2bc51c179ea76869e9883ff8a35",
+    "split": "development",
+    "start_page": 768,
+    "suffix_tokens": 256,
+    "torch": "2.8.0a0+5228986c39.nv25.06"
+  }
+}
