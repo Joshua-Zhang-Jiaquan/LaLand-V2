@@ -100,3 +100,14 @@ S37 improved on S34 in both 16K loss and the context contrast. Its own 16K loss 
 | S38 minus S34 | −0.6026 [−0.6490, −0.5612] | +0.0418 [+0.0298, +0.0550] | −0.2583 [−0.2930, −0.2259] | 0 |
 
 The hybrid read reduced text loss relative to the dense control. It remained 0.0047 nats worse at 16K than at 4K. S30 trained 15.07% faster and recovered 219 more linked answers. The [paired record](ar-control-38.json) reproduced twice with SHA-256 `0fbde19b6f09838dcaa3af7b16fca601a5b4386277f90d7fe605d4e889528b28`. The sparse and hybrid point estimates differ by 0.0164 nats on ordinary text. This table supplies no paired interval for that comparison.
+
+## How much does the timing of the query explain?
+
+On 40 intact bilingual development probes, changing the last eight key IDs never changed the first route. It changed the next ordered pair on **36 of 40** queries for each model. After the key became visible, neither model selected the evidence on most probes.
+
+| Step-512 router | Candidate hits, first → next | Top two, first → next | Next English | Next Chinese | Next misses |
+|---|---:|---:|---:|---:|---:|
+| [S37 sparse](route-control-37.json) | 1 → 4 | 0 → 4 | 0/20 | 4/20 | 36/40 |
+| [S38 hybrid](route-control-38.json) | 1 → 6 | 0 → 6 | 2/20 | 4/20 | 34/40 |
+
+Both [replays](../../../experiments/icml2027/query_replay/README.md) used the trained embeddings and the original index at 16K. Each first-read count matched the corresponding GPU aggregate by language. With the next query every evidence page that entered the candidate list survived the top-two cutoff. The [follow-up protocol](../../../experiments/icml2027/query_coverage/DESIGN.md) compares complete and indexed search to locate the remaining misses. These CPU lookups supply no answer scores and do not affect the finalist ordering.

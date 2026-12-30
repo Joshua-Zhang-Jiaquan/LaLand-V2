@@ -745,3 +745,7 @@ The [S37 sparse control](screens/s37-sparse-s42.json) finished at 268,435,456 po
 ## December 30 at 08:06 UTC
 
 The [hybrid S38](screens/s38-hybrid-s42.json) finished at 6.0271 nats on ordinary 16K text, 0/512 linked answers and zero net recoveries in each language. The 38 screens used 78.798 billed H100-hours. Every original report was reconciled, and both independent 32-component previews produced the same ranking. The new [public audit](qualification/shortlist-38.json) reproduced all 32 qualifications, the picks and the [clock interval](qualification/clock-fit-dec30-38.json) twice. Both clocks and reports bind to the seed-42 screen endpoints. The [continuation plan](NEXT-ROUND.md) calls for S37, S27, S30 and S28 at a common 16K span. The scheduler showed zero commitments in the shared group after S38 closed. No private proposal or new training allocation had been authorized at this cutoff.
+
+## December 30 at 08:14 UTC
+
+The [trained query timing replay](screens/AR-CONTROLS.md#how-much-does-the-timing-of-the-query-explain) finished twice on both controls. The first route missed all 40 exact evidence pages in each model. The next route selected four in S37 and six in S38, leaving 36 and 34 misses, respectively. All next-read evidence candidates survived the final ranking. The new [coverage study](../../experiments/icml2027/query_coverage/DESIGN.md) will distinguish missed hash collisions from the page representation and posting limits. This diagnostic changes neither model nor selection.

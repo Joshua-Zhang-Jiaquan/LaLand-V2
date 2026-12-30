@@ -65,3 +65,12 @@ first hits, signed CPU minus GPU differences and a match flag across all
 eight language and metric combinations. Report any discrepancy. Equal
 aggregate counts cannot establish per-case identity. A page hit alone
 does not measure attention, correct generation or recall at longer spans.
+
+## Step-512 development result
+
+Two independent processes per checkpoint gave byte-identical aggregates. All first-read counts matched their GPU references in each language, and all 80 placeholder pairs per checkpoint agreed. The [results](../../../results/icml2027/screens/AR-CONTROLS.md#how-much-does-the-timing-of-the-query-explain) show four additional selected evidence pages for S37 and six for S38, with zero losses. The earlier first candidate hit disappeared in each model. At the next read, neither model lost an evidence page between candidates and the final two.
+
+| Control | Public report SHA-256 | CPU aggregate SHA-256 |
+|---|---|---|
+| [S37](../../../results/icml2027/screens/route-control-37.json) | `eebdfce1e8c2a02211559205df500b44f9cafa0b1c604384a30b008567856a78` | `c433e98847380d378f3f9306e49b424c41dafa02c76935444a179e7271205356` |
+| [S38](../../../results/icml2027/screens/route-control-38.json) | `f6dbea25eda96665daf241c3af9228a9fa6c5111662e33b7e408bbfc12a47aac` | `b5d63431d0a823139603b64db357ed444dec6b91bcf5558e39701138d172db44` |
