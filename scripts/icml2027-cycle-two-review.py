@@ -42,6 +42,13 @@ def restart(out, step):
     )
 
 
+def allocation_verified(work, closed):
+    return (
+        closed["status"] == "job_succeeded"
+        and (work / "exit").read_text().split()[0] == "0"
+    )
+
+
 def charge(private, recipe, commit):
     ledger = private / "ledger" / recipe.id
     attempts = sorted(ledger.glob("*/request.json"))
@@ -71,9 +78,8 @@ def charge(private, recipe, commit):
             and spec["config"] == cfg
             and Recipe(**cfg).fixed() == recipe.fixed()
             and closed["job_id"] == read(work / "receipt.json")["job_id"]
-            and closed["status"] == "job_succeeded"
-            and int(closed["running_time_ms"]) > 0
-            and (work / "exit").read_text().split()[0] == "0",
+            and allocation_verified(work, closed)
+            and int(closed["running_time_ms"]) > 0,
             "unreconciled allocation",
         )
         elapsed += int(closed["running_time_ms"])

@@ -550,6 +550,10 @@ def phase_inventory(private, spec):
         require(spec["config"]["seed"] in allowed, "unregistered seed")
 
 
+def restart_boundary(last, run, spec):
+    return read(last / "closed.json")["status"] == "job_succeeded"
+
+
 def submit(private, pilot, template, s, commit, restart):
     rid = validate_spec(s)
     require((pilot.parent / "hl-next16/hold").exists(), "standalone hold missing")
@@ -577,7 +581,7 @@ def submit(private, pilot, template, s, commit, restart):
             "training resume identity",
         )
         require(
-            read(last / "closed.json")["status"] == "job_succeeded"
+            restart_boundary(last, run, s)
             and (run / "status").read_text().strip() in ("paused at checkpoint", "complete"),
             "no clean restart boundary",
         )

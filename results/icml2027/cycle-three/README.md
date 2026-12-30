@@ -28,3 +28,11 @@ F2 and H2 improved NLL by 2.38% and 2.25% against FB and HB, respectively. Both 
 [Profiles and bills](arms-120.json) · [Matched differences](contrasts-120.json) · [Conflicting entries](conflicts-120.json)
 
 Intervals use 10,000 paired resamples with equal domain or language weighting. They capture variation across development examples at a single seed. The maximum possible recall on this fixed set does not imply a population accuracy of 100%.
+
+## Interrupted delivery at 512 updates
+
+The first FF continuation reported trainer exit zero. Its output stream stopped after 282 complete frames of the last checkpoint. The scheduler closed it as failed after 1,580 seconds, costing 3.5111 H100-hours. The partial directory stays private and contributes no measurements. All files from the previous 120-step allocation still match their original hashes.
+
+The [recovery controller](../../../scripts/icml2027-cycle-three-recovery.py) permits a single repeat of the identical screen from this verified boundary. It requires the terminal failure, unchanged input inventory and a new reviewed ticket and receipt. The default launcher still rejects failed predecessors. The repeat must complete all original checks before its results are eligible. Both allocations count toward the scheduler bill.
+
+The [additional text diagnostic](../../../scripts/icml2027-cycle-three-context.py) replays the 236 development suffixes on CPU. It shuffles only the first 12,288 tokens in 128-token groups. Feedback and alignment interventions reuse the same committed prefix and change only suffix prediction. Disabling the pointer scores the same hidden states without the copy distribution. The constructed retrieval trials supply the separate evidence removal control. Natural text has no span annotations for that intervention.
