@@ -835,3 +835,7 @@ All eight [replacement profiles](cycle-three/README.md#matched-hardware-profiles
 ## 2026-12-30 17:36 UTC
 
 All [eight screens](cycle-three/README.md#eight-screens-at-512-updates) passed review after one failed transfer was charged and the affected continuation rerun. The 512-step aligned readers recovered 40/40 answers each versus 9/40 in both unaligned controls. FF led on 16K loss and the shared 4K development sample. The campaign had used 235.1889 H100-hours before dispatching the four approved 2,048-step extensions. The single- and two-read pairs test the effect of feedback within each architecture.
+
+## 2026-12-30 17:48 UTC
+
+[Four 512-step replays](cycle-three/README.md#interventions-at-512-updates) agree on the source of the binding gain. The F2 natural-text intervention shows a 2.57% alignment effect and only a 0.00308% feedback effect. A stale alias in the shared staging directory interrupted the inbound F2 restart stream. The source was verified again, and a fresh buffer continued the remaining frames. The original worker verified the complete digest before starting the extension. Its scheduler bill includes time spent waiting.

@@ -63,3 +63,19 @@ The two-hour saves all exceeded the specified 2% overshoot. They cannot establis
 [Verified screens](arms-512.json) · [Paired intervals](contrasts-512.json) · [Two-hour saves](hour-2-512.json) · [Conflicting entries](conflicts-512.json)
 
 On the [shared 16-document CPU comparison](shared-text-512.json), FF scored 2.23225 bits per byte. F1 scored 2.25601 and H1 scored 2.37155. Even FF used 3.95 times as many bits per byte as [Qwen3.5-4B](../cycle-two/qwen4b-development.json) on this small 4K development sample. Model sizes and training budgets differ. This is an early gap measurement.
+
+## Interventions at 512 updates
+
+On [greedy CPU replay](interventions-512.json), all four extended arms matched every development exact-match decision from their 512-step GPU evaluations. Disabling alignment, the copy distribution or memory separately eliminated all 40 correct answers in every arm. Forcing the evidence pages and disabling feedback each left all answers unchanged. The test has little power to detect further improvement because single readers are already perfect on the primary probes.
+
+For [F2 natural text](context-F2-512.json), the following entries are the relative NLL reduction from using the intact 16K reader instead of each intervention. Each pair scores the same 256 tokens per document on CPU in BF16. Intervals come from 10,000 paired document draws across 236 development documents at one seed.
+
+| Comparison | NLL reduction | 95% interval |
+|---|---:|---:|
+| 4K | −0.0316% | −0.3186% to 0.2205% |
+| Shuffled distant text | −0.0055% | −0.1154% to 0.1150% |
+| Disabled feedback | 0.00308% | 0.00003% to 0.00625% |
+| Disabled alignment | 2.5744% | 2.1715% to 3.0361% |
+| Disabled copying | 8.7650% | 7.6864% to 9.9364% |
+
+The tiny feedback effect is far below the target size even at the upper bound. A frozen-weight intervention answers a different question from training two independent architectures. Neither test establishes that intact distant context improves natural-text prediction.
