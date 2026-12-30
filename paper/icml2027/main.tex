@@ -32,11 +32,12 @@ a lexical index with a pointer recovered 235 of 512 answers, all on
 span and update tasks. A second search located complete evidence for
 119 additional indirect queries. In a paired H100 replay the reader
 solved none of them, and exact answers fell to 209. At equal training exposure
-and parameter count, a second application of a state cell
+and parameter count, training with two state updates instead of one
 reduced causal text loss by 0.55\% at 16K. Exact answers changed
 from 243 to 242. Both models had higher loss at 16K than at 4K.
-Moving the planning layers into the decoder lowered text loss and
-reduced linked recovery across four development comparisons at one training seed.
+At fixed weights, omitting the second update at inference had
+no clear effect on text loss and changed no answer's correctness.
+These comparisons use one training seed and development data.
 \end{abstract}
 
 \section{Introduction}
@@ -223,13 +224,14 @@ a router only through end-to-end generation would hide the first
 effect. Evaluating a decoder only through forced loss would hide the
 second.
 
-The linear-only intervention changes which tokens use each path and how
-the remaining history is normalized. It can reveal a damaging read
-configuration in an existing network. A claim about which architecture
-to train requires matched, independently trained controls. The same
-qualification applies to removing the plan. We cannot attribute the
-later checkpoint's behavior to the weighting change because the original
-weighting has no matched late checkpoint here.
+The linear-only intervention changes both the tokens assigned to each
+path and the normalization of the remaining history. A separate training
+comparison shows that count adjustment matters more for additive memory
+than for the jointly gated variant (Table~\ref{tab:gates}). A local
+window achieves lower suffix loss than either lexical autoregressive
+reader but recovers no linked answers (Table~\ref{tab:window}). At the
+longest proposed distance, the window stack has no path from the
+evidence to the answer.
 
 \label{sec:proposed}
 The one- and two-update comparison controls parameter count.
@@ -244,12 +246,11 @@ raising answer NLL relative to separate retrieval
 \section{Conclusion}
 In a frozen lexical reader, changing the companion page improved
 evidence coverage and answer likelihood while reducing exact
-generation. A second application of a shared state cell improved
-causal text prediction on the same training stream. The gain was
-similar at both context lengths, and exact recovery was nearly
-unchanged at equal exposure. Whether the updates improve distant
-recall at matched cost remains open across seeds, context lengths
-and model sizes.
+generation. Training with a second state update improved text loss
+at equal exposure. Removing that update from a trained model had
+little effect on the same suffixes (Table~\ref{tab:loop-text}).
+The comparison leaves open whether recurrence helps optimization
+and whether it improves distant recall at matched cost.
 
 \section*{AI Disclosure Statement}
 Generative AI coding assistants proposed experiments, drafted and tested

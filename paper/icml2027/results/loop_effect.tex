@@ -40,5 +40,48 @@ relative to the first by \(+0.000062\;[-0.000111,0.000228]\).
 Neither update flipped a first-ID or exact-answer correctness
 flag on any of the 592 presentations, including 40 with the key
 removed. No variant solved a removed key. Wrong answers could
-still differ. These interventions leave the effects of training
-with fewer updates unresolved.
+still differ.
+
+\paragraph{Marginal effect on ordinary text.}
+Table~\ref{tab:loop-text} uses the same 256 suffix tokens per
+document at both lengths. We scored 65,536 tokens across
+256 development documents, 64 each in English, Chinese,
+mathematics and QA. We formed paired 95\% percentile intervals from
+10,000 resamples of documents within domains.
+
+\begin{table}[!ht]
+\caption{At each length all four plans share weights and retrieved pages.
+Causal loss is in nats per token. First is mean loss on the eight
+block-initial tokens per document at 16K. The last column gives the
+root mean square (RMS) of the 16K bypass plan, then of each change
+in decoder input from the previous row. We average block RMS values
+over blocks and documents.}
+\label{tab:loop-text}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+State & 4K loss & 16K loss & 4K minus 16K & First & RMS \\
+\midrule
+Bypass & 7.017501639 & 7.026059952 & \(-0.00855831\) & 6.45175 & 1.31595 \\
+Projection & 7.015456482 & 7.024883240 & \(-0.00942676\) & 6.46338 & 0.43000 \\
+One update & 7.015468935 & 7.024885496 & \(-0.00941656\) & 6.46333 & 0.00224 \\
+Two updates & 7.015437206 & 7.024885184 & \(-0.00944798\) & 6.46336 & 0.00222 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The registered primary contrast, two updates minus one at 16K,
+was \(-0.00000031\;[-0.00003165,+0.00003056]\) nats per token. Its direction remains
+unresolved overall and in each domain. The corresponding change in
+4K minus 16K loss was \(-0.00003142\;[-0.00007508,+0.00001165]\).
+Restoring the projection raised first-slot loss at 16K by
+\(+0.01163\;[+0.00720,+0.01607]\). RMS measures the size of a change and cannot
+establish its value for prediction.
+
+Section~\ref{sec:reuse} compares separately trained depths at equal
+exposure and finds lower 16K loss after training with two updates.
+The primary comparison here adds one inference update to a frozen
+model trained with two. It cannot explain the training gain or
+measure how that gain varies across training seeds.

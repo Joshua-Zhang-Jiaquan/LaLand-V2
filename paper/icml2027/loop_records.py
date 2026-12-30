@@ -1,8 +1,6 @@
 """Rebuild the local state intervention from paired, case-free evidence."""
 
 from argparse import ArgumentParser
-from hashlib import sha256
-import json
 import math
 from pathlib import Path
 import sys
@@ -10,11 +8,14 @@ import sys
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
 SCREENS = REPO / "results/icml2027/screens"
+TEXT = "s21-loop-text.json"
 SOURCES = {
     "s21-loop-generation.json": "e9f426744cc0a466a01408dd92713496dd8caf6f7fa6e7a057cc9f711993fb7b",
     "s21-loop-transitions.json": "34536bec68c17ef591aafb1bd31a9a37529e3df1534d5b3d342af1553304e135",
+    TEXT: "08fd4f6249562f3f82fc5302e40490dd96af3c7c7f3c2af974d6bd139027aaa7",
 }
 ARMS = {"bypass": "Bypass", "project": "Projection", "one": "One update", "two": "Two updates"}
+RMS = {"bypass": "plan_rms", "project": "project_rms", "one": "first_rms", "two": "second_rms"}
 TEX = ROOT / "results/loop_effect.tex"
 
 
@@ -23,19 +24,23 @@ def need(ok):
         raise ValueError("inconsistent loop intervention")
 
 
-def load():
+def validators():
     sys.path.insert(0, str(REPO / "experiments/icml2027"))
     try:
-        from loop_results import generation
+        from loop_results import generation, text
 
-        generation.published()
+        return generation, text
     finally:
         sys.path.pop(0)
-    data = {}
-    for name, pin in SOURCES.items():
-        raw = (SCREENS / name).read_bytes()
-        need(sha256(raw).hexdigest() == pin)
-        data[name] = json.loads(raw)
+
+
+def load():
+    generation, text = validators()
+    generation.published()
+    data = {
+        name: generation.read(SCREENS / name, pin) for name, pin in SOURCES.items() if name != TEXT
+    }
+    data[TEXT] = text.published(SOURCES[TEXT])
     return data
 
 
@@ -62,6 +67,81 @@ def counts(cell, arm):
     c = [cell[k]["arms"][arm]["estimate"] * n for k in ("first", "exact")]
     need(all(x == round(x) and 0 <= x <= n for x in c))
     return tuple(map(int, c))
+
+
+def interval(record, digits=8):
+    x = record["estimate"]
+    lo, hi = record["ci95"]
+    return rf"\({x:+.{digits}f}\;[{lo:+.{digits}f},{hi:+.{digits}f}]\)"
+
+
+def render_text(report):
+    _, text = validators()
+    need(text.verify(report) == "unresolved")
+    r = report["results"]
+    short, full = (r["lengths"][n]["overall"] for n in ("4096", "16384"))
+    diff = r["short_minus_full"]["overall"]
+    primary = full["loss"]["contrasts"]["two_minus_one"]
+    first = full["first"]["contrasts"]["project_minus_bypass"]
+    domains = r["lengths"]["16384"]["domains"]
+    for cell in (full, *domains.values(), diff):
+        lo, hi = cell["loss"]["contrasts"]["two_minus_one"]["ci95"]
+        need(lo < 0 < hi)
+    need(first["ci95"][0] > 0 and first["estimate"] > 0)
+    lines = []
+    for arm, label in ARMS.items():
+        short_loss, full_loss, shift = (
+            cell["loss"]["arms"][arm]["estimate"] for cell in (short, full, diff)
+        )
+        first_loss = full["first"]["arms"][arm]["estimate"]
+        size = full["rms"][RMS[arm]]["estimate"]
+        lines.append(
+            rf"{label} & {short_loss:.9f} & {full_loss:.9f} & \({shift:+.8f}\)"
+            rf" & {first_loss:.5f} & {size:.5f} \\"
+        )
+    rows = "\n".join(lines)
+    return rf"""
+\paragraph{{Marginal effect on ordinary text.}}
+Table~\ref{{tab:loop-text}} uses the same 256 suffix tokens per
+document at both lengths. We scored {full['tokens']:,} tokens across
+{full['documents']} development documents, 64 each in English, Chinese,
+mathematics and QA. We formed paired 95\% percentile intervals from
+{r['draws']:,} resamples of documents within domains.
+
+\begin{{table}}[!ht]
+\caption{{At each length all four plans share weights and retrieved pages.
+Causal loss is in nats per token. First is mean loss on the eight
+block-initial tokens per document at 16K. The last column gives the
+root mean square (RMS) of the 16K bypass plan, then of each change
+in decoder input from the previous row. We average block RMS values
+over blocks and documents.}}
+\label{{tab:loop-text}}
+\centering
+\footnotesize
+\setlength{{\tabcolsep}}{{4pt}}
+\begin{{tabular}}{{lrrrrr}}
+\toprule
+State & 4K loss & 16K loss & 4K minus 16K & First & RMS \\
+\midrule
+{rows}
+\bottomrule
+\end{{tabular}}
+\end{{table}}
+
+The registered primary contrast, two updates minus one at 16K,
+was {interval(primary)} nats per token. Its direction remains
+unresolved overall and in each domain. The corresponding change in
+4K minus 16K loss was {interval(diff['loss']['contrasts']['two_minus_one'])}.
+Restoring the projection raised first-slot loss at 16K by
+{interval(first, 5)}. RMS measures the size of a change and cannot
+establish its value for prediction.
+
+Section~\ref{{sec:reuse}} compares separately trained depths at equal
+exposure and finds lower 16K loss after training with two updates.
+The primary comparison here adds one inference update to a frozen
+model trained with two. It cannot explain the training gain or
+measure how that gain varies across training seeds.
+"""
 
 
 def render(d):
@@ -98,7 +178,7 @@ def render(d):
             rf"{text} & {first} & {exact} & {loss:.6f} & {initial} & {solved} & {key:.6f} \\"
         )
     rows = "\n".join(lines)
-    return rf"""\paragraph{{Truncating the trained loop.}}
+    answers = rf"""\paragraph{{Truncating the trained loop.}}
 We took the two-update local model from Table~\ref{{tab:state}}
 at step 512 and held its weights fixed. In a CPU BF16 replay we
 formed the prefix plan and retrieved pages once at each boundary.
@@ -137,9 +217,9 @@ relative to the first by {contrast(linked,'two_minus_one')}.
 Neither update flipped a first-ID or exact-answer correctness
 flag on any of the {total} presentations, including 40 with the key
 removed. No variant solved a removed key. Wrong answers could
-still differ. These interventions leave the effects of training
-with fewer updates unresolved.
+still differ.
 """
+    return answers + render_text(d[TEXT])
 
 
 def verify():

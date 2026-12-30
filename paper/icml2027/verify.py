@@ -197,9 +197,11 @@ def verify(source):
               ("stack", "flat_rows", "stack_detail")) and r"\input{results/safety}" in appendix,
           "Missing eight-cell or safety results")
     abstract = " ".join(main.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0].split())
-    check("Moving the planning layers into the decoder lowered text loss and reduced linked "
-          "recovery across four development comparisons at one training seed." in abstract,
-          "Recheck factorial abstract")
+    check("training with two state updates instead of one" in abstract and
+          "At fixed weights, omitting the second update at inference had no clear effect "
+          "on text loss and changed no answer's correctness." in abstract and
+          "These comparisons use one training seed and development data." in abstract,
+          "Recheck the distinction between matched training and fixed-weight inference")
     from copy_records import verify as verify_copy, SOURCES as COPY_INPUTS
     copy_detail = verify_copy(source.parent)
     check(appendix.count(r"\input{results/copy_detail}") == 1, "Missing address comparison")
@@ -238,10 +240,16 @@ def verify(source):
     from loop_records import verify as verify_loop, SOURCES as LOOP_INPUTS
     verify_loop()
     check(appendix.count(r"\input{results/loop_effect}") == 1, "Missing fixed state intervention")
+    from gate_records import verify as verify_gates, NEW as GATE_INPUTS
+    from window_records import verify as verify_window, SOURCES as WINDOW_INPUTS
+    verify_gates()
+    verify_window()
+    for artifact in ("gates", "window"):
+        check(appendix.count(r"\input{results/" + artifact + "}") == 1, "Missing control evidence")
     manuscript = expand(main)
     table_count, data_rows = inventory(manuscript)
-    check(table_count == len(tables)+18 and
-          data_rows == n+57+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES),
+    check(table_count == len(tables)+21 and
+          data_rows == n+72+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES),
           "Table inventory differs from verified row counts")
     bib = (ROOT / "references.bib").read_text()
     entries = re.findall(r"@\w+\{([\w-]+),", bib)
@@ -254,7 +262,7 @@ def verify(source):
     check(r"\usepackage{icml2027}" in main and r"\icmlauthor{Anonymous Authors}" in main,
           "Review style")
     check("github.com/" not in manuscript + bib, "Repository link in paper")
-    total_inputs = 1 + len(READ_INPUTS) + len(LOOP_INPUTS) + len(JOINT_INPUTS) + len(LANGUAGE_INPUTS) + len(PRECISION_INPUTS) + len(CPU_INPUTS) + len(VALUE_INPUTS) + len(PLACEMENT_INPUTS) + len(FREQUENCY_INPUTS) + len(LOOKUP_INPUTS) + len(PINNED | STACK_INPUTS | set(COPY_INPUTS) | set(SHARED_INPUTS) | {"screens/" + k for k in SOURCES | EXTRA if k != INITIAL})
+    total_inputs = 1 + len(GATE_INPUTS) + len(WINDOW_INPUTS) + len(READ_INPUTS) + len(LOOP_INPUTS) + len(JOINT_INPUTS) + len(LANGUAGE_INPUTS) + len(PRECISION_INPUTS) + len(CPU_INPUTS) + len(VALUE_INPUTS) + len(PLACEMENT_INPUTS) + len(FREQUENCY_INPUTS) + len(LOOKUP_INPUTS) + len(PINNED | STACK_INPUTS | set(COPY_INPUTS) | set(SHARED_INPUTS) | {"screens/" + k for k in SOURCES | EXTRA if k != INITIAL})
     check("initial fully masked slot-zero argmax" in " ".join(results.split())
           and "Initial counts correct" in routing,
           "Incorrect initial top-1 description")

@@ -1,0 +1,55 @@
+\paragraph{Learned gates and count adjustment.}
+For \(n_e\) exact and \(n_b\) background positions, count adjustment
+scales the background mass by
+\(\min(1,n_e/\max(1,n_b))\). The forget and write gates weight the
+previous state and new contributions, respectively.
+Removing the count adjustment increased 16K text loss most for
+additive memory. With both gates enabled, the interval for this
+change included zero. Our training plan specified the difference
+between these changes. We also examined the forget and write gates
+separately after seeing the results. Their interaction measures
+the effect of enabling write gating with forgetting minus the
+effect without forgetting, holding adjustment fixed.
+
+\begin{table}[!ht]
+\caption{Changes in causal loss in nats per token. Lower is better.
+All models trained for 512 updates at seed 42 (268,435,456 positions).
+Brackets give pointwise 95\% intervals from 10,000 paired document
+bootstrap draws within strata. The last row compares retrieval rules
+in a separate pair of runs.}
+\label{tab:gates}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+Change & 16K text & Linked answers \\
+\midrule
+Remove adjustment, additive & \(+0.3182\;[+0.2705,+0.3682]\) & \(+0.6940\;[+0.6493,+0.7389]\) \\
+Remove adjustment, both gates & \(+0.0288\;[-0.0013,+0.0543]\) & \(+0.0489\;[+0.0059,+0.0945]\) \\
+Second change minus first & \(-0.2894\;[-0.3555,-0.2323]\) & \(-0.6452\;[-0.7065,-0.5842]\) \\
+Add both gates, adjusted & \(-0.0123\;[-0.0308,+0.0067]\) & \(-0.0497\;[-0.0888,-0.0141]\) \\
+Add both gates, unadjusted & \(-0.3017\;[-0.3568,-0.2523]\) & \(-0.6949\;[-0.7336,-0.6565]\) \\
+Forget $\times$ write, adjusted & \(-0.1729\;[-0.2140,-0.1338]\) & \(-0.0851\;[-0.1491,-0.0229]\) \\
+Lexical minus recent & \(+0.0354\;[+0.0066,+0.0648]\) & \(-3.8058\;[-4.0787,-3.5251]\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first six rows of Table~\ref{tab:gates} use exhaustive search
+with evidence supervision and correct the linear state for surviving
+writes. None of these six models recovered a complete linked answer
+in 512 queries. For the change in 4K minus 16K loss, the planned
+interaction was \(-0.0056\;[-0.0552,+0.0534]\) nats per token. The interval spans
+zero, leaving the contribution of additional context unresolved.
+
+\paragraph{Lexical and recent retrieval.}
+The lexical reader with a pointer from Table~\ref{tab:screen} selects
+two older pages alongside the latest page. Its control uses the three
+most recent pages. Both use adjusted additive memory and no router
+supervision. The lexical model recovered 235 of 512 linked answers and
+the recent model recovered none, a change of \(+45.90\;[+43.75,+47.85]\) percentage points.
+The lexical model had higher 16K text loss. Its change in 4K minus 16K
+loss relative to the control was \(-0.0082\;[-0.0181,+0.0019]\) nats per token.
+The intervals describe document variation at one training seed.
+The runs match on exposure and can differ in compute.
