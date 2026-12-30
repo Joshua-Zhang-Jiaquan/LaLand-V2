@@ -1,0 +1,536 @@
+{
+  "estimates_unit": "H100_hours",
+  "matched_cost": false,
+  "median_wall_seconds": {
+    "ar": {
+      "count": 9,
+      "evaluation": 4.923891608603351,
+      "final": 29.664770006202065,
+      "ordinary": 1.4493289599195296,
+      "save": 7.776553491130511
+    },
+    "diffusion": {
+      "count": 23,
+      "evaluation": 17.858320991974384,
+      "final": 32.260084624402246,
+      "ordinary": 1.2559680962003827,
+      "save": 7.548239185474815
+    }
+  },
+  "rows": [
+    {
+      "checkpoint": "fbc5bac6611e3b00dd5323cc95c83f73325b515c0235abdc0d71371b0b4877cd",
+      "costs_sha256": "16faa4878023ae9deecca0e19aefb37fe40566a59175758c265b64598516067d",
+      "decoder": "diffusion",
+      "estimates": {
+        "evaluation": 0.036710941289654964,
+        "final": 0.06618279006953043,
+        "ordinary": 0.002776210517105193,
+        "save": 0.01705437504996854
+      },
+      "exit_hours": 1.911351509373635,
+      "name": "s07-evidence-s42",
+      "report": "f66efc6194001bdd5aec0f7a2053379678fa9ef63d0bae388d48cba870cf8061",
+      "teacher_hours": 0.0,
+      "training_sha256": "268c3bc15b66975f43333d3f4b07f68c43dd194d0d8ab4589054cd6d4a040a6b"
+    },
+    {
+      "checkpoint": "cebd6a8a2bf28c7158cdb9381a4ab035b90610a942022fc27e194241ade11ad3",
+      "costs_sha256": "f88d6e16f75a2826d3084fc3e126e41212cc8fc7ba113a6860738f057eae4065",
+      "decoder": "diffusion",
+      "estimates": {
+        "evaluation": 0.038457471677619426,
+        "final": 0.06953630610420869,
+        "ordinary": 0.00278235303341523,
+        "save": 0.016482171919714128
+      },
+      "exit_hours": 1.900082012379749,
+      "name": "s08-pointer-s42",
+      "report": "f036ddf7fa162c9a57b253e18b5cdce2ba04c0dff00e1b12d5806d10d9c6f08a",
+      "teacher_hours": 0.0,
+      "training_sha256": "78ed2d8096de12edd68cadb4ea225b074644b23ad811287f3a79fb63dc11cda2"
+    },
+    {
+      "checkpoint": "02d00a72d9006d2246606500836b2cef55633b581831560ced2a84dcb4cf66ff",
+      "costs_sha256": "8d382f00bab2ef117275883337fa2fda751603bceca7f1f3cc772a5551f1073b",
+      "decoder": "diffusion",
+      "estimates": {
+        "evaluation": 0.03800324111840575,
+        "final": 0.06903233544176646,
+        "ordinary": 0.0027910402137786283,
+        "save": 0.01672506421959652
+      },
+      "exit_hours": 1.904219917991302,
+      "name": "s09-forget-s42",
+      "report": "0a63450f9f60248c8f0a21e5d648513fd2098502c36f394e43af73f48bed4358",
+      "teacher_hours": 0.0,
+      "training_sha256": "af08dca3529b5c5617c9745a2674e6f47ebefe2b686996ba02d4dfe9777f9cbb"
+    },
+    {
+      "checkpoint": "7d2589bb538c4064acb114b5b7e63164d108f0030f2148df7d7e0d6e9dd4f774",
+      "costs_sha256": "a6a97855c5d4adbc3f6c43f44a6cb6bc1528162d1af02d10d747c0e0632f4cbf",
+      "decoder": "diffusion",
+      "estimates": {
+        "evaluation": 0.040174946854304894,
+        "final": 0.07154238057426265,
+        "ordinary": 0.0027989077112741123,
+        "save": 0.016745619502746334
+      },
+      "exit_hours": 1.9287921612233752,
+      "name": "s10-write-s42",
+      "report": "b0e69e8fc207add6ba031538006759dfcdabc532836052a80760859c663a9251",
+      "teacher_hours": 0.0,
+      "training_sha256": "d3b6b6b80fc17a50bfcb84f76d6e4105afbe2934b303e911330c2779b48752e1"
+    },
+    {
+      "checkpoint": "4a5d080c454ef7c1982141559a330e62bbe7375843f79bd3bb5e1757fa76636c",
+      "costs_sha256": "21c7e57549c893fd025bfac84df23c31620793efbe6b0d208cd89fc60d1080d0",
+      "decoder": "diffusion",
+      "estimates": {
+        "evaluation": 0.03968515775994308,
+        "final": 0.07178664449602379,
+        "ordinary": 0.0028015410651762718,
+        "save": 0.016485585938725178
+      },
+      "exit_hours": 1.9167225234727892,
+      "name": "s11-gated-s42",
+      "report": "187ab7358c290d68d9f710f5b0ccea8ed1a6539a711c344f06df9dfc937df143",
+      "teacher_hours": 0.0,
+      "training_sha256": "d1905950afe6efdb561fc79627652e77a7bb86dea5281060399e5b847e2eebe8"
+    },
+    {
+      "checkpoint": "3cbecefc5177b414a553fefa66dcbbda6ea72782014d241a7e6b963961f440dc",
+      "costs_sha256": "0c18b37ca6ec245e8a830c41da103180f8ed9b6c8df27f1f7d9f9fd1ee2eaf9b",
+      "decoder": "diffusion",
+      "estimates": {
+        "evaluation": 0.03813737062737349,
+        "final": 0.06562750749703916,
+        "ordinary": 0.002760403216299112,
+        "save": 0.015949537855469487
+      },
+      "exit_hours": 1.8696603921511108,
+      "name": "s12-add-unadjusted-s42",
+      "report": "dc0ee0cfb26ebc18a26d884114100f3b042706d855c15bccd6b89b22730a2aec",
+      "teacher_hours": 0.0,
+      "training_sha256": "923b0e2656d57059f2350e4edd4adf59024ed46bb49307416af0f3f7408a4f89"
+    },
+    {
+      "checkpoint": "44d4918c694107bb7ec8f87d28c1e9a22f86eb63b7c2c4177e5d3feeafa31ce2",
+      "costs_sha256": "dcbf7c15ec0652d6c467f5131f6939efd072dc12d1dd82d4a85662e674886009",
+      "decoder": "diffusion",
+      "estimates": {
+        "evaluation": 0.03833923900396474,
+        "final": 0.06771497244222291,
+        "ordinary": 0.0027973845249248397,
+        "save": 0.016846765917208573
+      },
+      "exit_hours": 1.8981705605383548,
+      "name": "s13-gated-unadjusted-s42",
+      "report": "b4016f95422d13a02afe9d33d45788a178ebbf33bb7780b2cd681a2d36eefb2b",
+      "teacher_hours": 0.0,
+      "training_sha256": "2f749d7d707c922e8638649ac179fe766a2b54bd09ca7f80dd67164290e40b01"
+    },
+    {
+      "checkpoint": "35e5c1d7a59c388cd77a925fcc3c6aa5f830c81f39a85afe3176d6e3462ee3bb",
+      "costs_sha256": "5210f8a13aafcc45aed4e902912ee656edb0d3a41a4b9cae20c6e74ac5845e85",
+      "decoder": "diffusion",
+      "estimates": {
+        "evaluation": 0.03963520625994227,
+        "final": 0.07241653907578433,
+        "ordinary": 0.0027740797333212774,
+        "save": 0.01658101926712935
+      },
+      "exit_hours": 1.8998645736732416,
+      "name": "s14-index-s42",
+      "report": "7551d9a2e2e194aee1989bda6aa433d576d15461390719ebe0a84442bc25d88b",
+      "teacher_hours": 0.0,
+      "training_sha256": "d8c58e4e13d225e7000a83174e21051cb3c16fb7ad95cc1055527dd183fb8448"
+    },
+    {
+      "checkpoint": "df43e372eceaf00ccf5b11519d30c644a74f40888d06ffdbba13c12ae57104fc",
+      "costs_sha256": "d991f4f37cd5f15ccb875bb99510b50e0ca51a4c39266c618942beac6b0224da",
+      "decoder": "diffusion",
+      "estimates": {
+        "evaluation": 0.038942367025754376,
+        "final": 0.06951549928635359,
+        "ordinary": 0.0027580355645882015,
+        "save": 0.01652937412055
+      },
+      "exit_hours": 1.878411428284728,
+      "name": "s15-recent-s42",
+      "report": "55c9170d28c4308e089b973758d21503399c26f2feff07012cb7cd69572bf51c",
+      "teacher_hours": 0.0,
+      "training_sha256": "08dde268872b41ac11bd8fa4151f5bdaec569c4b126fb743b108508603894035"
+    },
+    {
+      "checkpoint": "9b945d47c40294586c5dd341f28dbfd3681cbda4f381e819515d9b6d274a5c68",
+      "costs_sha256": "965249176d9eddf1af8f7d11843a42e1bc5b1d1a209966cefe3ca4ad967a19b1",
+      "decoder": "diffusion",
+      "estimates": {
+        "evaluation": 0.03753228071352671,
+        "final": 0.06780485022399152,
+        "ordinary": 0.0027598863157133335,
+        "save": 0.016200809762295765
+      },
+      "exit_hours": 1.8715761224366725,
+      "name": "s16-linear-s42",
+      "report": "8e7bf0d220ed2b5b9e1f9e4f2600cd420b8528d6ee6e664dff05b4fecc3254f2",
+      "teacher_hours": 0.0,
+      "training_sha256": "e42272bef8198e7d240dfa433d9487caa9e14a6372439c5a175a1914b4db964d"
+    },
+    {
+      "checkpoint": "769601fffb49208a3fa4a42daceaa5499c9aa0ab5702a7f804d745e5827f8572",
+      "costs_sha256": "88b2dade97518f5dc0a67ffeadfa6b968e7f78386d5b81ffd01c32dec406c882",
+      "decoder": "diffusion",
+      "estimates": {
+        "evaluation": 0.038775325591365484,
+        "final": 0.06994711325400405,
+        "ordinary": 0.0027587599762611825,
+        "save": 0.01675085124870135
+      },
+      "exit_hours": 1.8916990429183675,
+      "name": "s17-lexical-s42",
+      "report": "47abf0adbe3e8f09c32605c2e57e11a2bc843d2150b3bb2882118d9495a31f85",
+      "teacher_hours": 0.0,
+      "training_sha256": "fa2954334c818d18a7daa9821e5bda72ef9b76a6102251c3f96bebbad9078ce9"
+    },
+    {
+      "checkpoint": "663ddd15a7d059b4f9e29143c0c16c3231b9a92210c162756b947e9344cd292e",
+      "costs_sha256": "fda45248fcbe2fe6ccdf2f2cb5574b7c6c87fcd318a18252f6c6aa7e3b7ce4ec",
+      "decoder": "diffusion",
+      "estimates": {
+        "evaluation": 0.04043911679647877,
+        "final": 0.06969453266925285,
+        "ordinary": 0.0027664475142954448,
+        "save": 0.016488833201842357
+      },
+      "exit_hours": 1.885866463093294,
+      "name": "s18-subtraction-s42",
+      "report": "4ec034bbfbd027600701175ca1ce5846db9a83c033f1098c4c44a67b257a676c",
+      "teacher_hours": 0.0,
+      "training_sha256": "0cc112544b027857cad6e56dc00328057b1691222180eb82bb5d3559b44552ee"
+    },
+    {
+      "checkpoint": "cef61922854c0f3fcbddfd1e80091c40b6187027e875bb0b1f11980ef46faebc",
+      "costs_sha256": "3e0b23559799884149c9cce8f15789d95a4dbd2a2e766742cd637f788c6f2514",
+      "decoder": "diffusion",
+      "estimates": {
+        "evaluation": 0.04008954186406416,
+        "final": 0.07215917353828782,
+        "ordinary": 0.0027622721075182266,
+        "save": 0.016700314937366456
+      },
+      "exit_hours": 1.8936950044768552,
+      "name": "s19-uncorrected-s42",
+      "report": "d2a3391795b5e4b69a2456ae171ebb40ceb246fab4fe9420a811a0c3f1105da9",
+      "teacher_hours": 0.0,
+      "training_sha256": "dd32c038912f0c81917517898ae8173f1a4bbae1f7e89e41cfa61a18c34c950a"
+    },
+    {
+      "checkpoint": "2ebfd8a934ea66936ed72226fcb354766badb21439674d52faf49a87681ff311",
+      "costs_sha256": "33dd9bb3cf853de7aff4a9ecf970b8ec045d001e6da97714b38f9760496a3bb3",
+      "decoder": "diffusion",
+      "estimates": {
+        "evaluation": 0.039573132347108575,
+        "final": 0.06880147155374283,
+        "ordinary": 0.0028436636469431065,
+        "save": 0.0167738648566107
+      },
+      "exit_hours": 1.9429755957776473,
+      "name": "s20-resident-s42",
+      "report": "865ed87bb6b00435f63592aab292260c743bcc5cdaf7e4c35472c41432c3a8b9",
+      "teacher_hours": 0.0,
+      "training_sha256": "642d106dfe0e4ee02b9412bb49c0521f989e3fbf6dbdc158f3de13a70349a7d1"
+    },
+    {
+      "checkpoint": "41b6c70afca09808fa41629e0757094414f9860b2ddaff057bb9dc9f690cc486",
+      "costs_sha256": "529387ef1ff1f1b654faaf42742d346e07a6d357f2ec5b1f73da00109868f65f",
+      "decoder": "diffusion",
+      "estimates": {
+        "evaluation": 0.04000882422137575,
+        "final": 0.07253884089075857,
+        "ordinary": 0.0028176119095750796,
+        "save": 0.019052184017168017
+      },
+      "exit_hours": 1.942934150306715,
+      "name": "s21-local-s42",
+      "report": "fd66bcdabe340f12996b75b377bc8a81b109dd2b0b663c077e64c69a8fd1a31a",
+      "teacher_hours": 0.0,
+      "training_sha256": "54667ce95eb2a1e6a27ff7dcb291286cc8cff79076090cdce5fbed2cd1c1a550"
+    },
+    {
+      "checkpoint": "08370b436949ed4f56ac3a51e9c15f174a0d37646e74e64108a40ac60beec3bd",
+      "costs_sha256": "d3632dff2cff23a7ce2057ec5540e1d6c4f62575dba47c35c6c1ba9fc8638e0c",
+      "decoder": "diffusion",
+      "estimates": {
+        "evaluation": 0.04068176984269595,
+        "final": 0.07374629932559196,
+        "ordinary": 0.0028243675972852156,
+        "save": 0.017482973130212964
+      },
+      "exit_hours": 1.9565654094186093,
+      "name": "s22-persistent-s42",
+      "report": "9c62128c182221482cb8f0e7dd38141234c780601c27c15bdea09063bb2c37a5",
+      "teacher_hours": 0.0,
+      "training_sha256": "65f4ed54966ecb6520e36199c36f96df2e7caa0b0f29790f7420f9e85f262a7e"
+    },
+    {
+      "checkpoint": "74762008b6797a566c85782daf3a4de76b9be380174eca84d4f409aacf1fb019",
+      "costs_sha256": "1a0935b72a9f917bd63ad65aafa724472d6713115ac9ebf05cf551f2c5d55bc9",
+      "decoder": "diffusion",
+      "estimates": {
+        "evaluation": 0.040091973904313294,
+        "final": 0.0732459959739612,
+        "ordinary": 0.0033298718391193693,
+        "save": 0.01721486396466687
+      },
+      "exit_hours": 2.2343332680128514,
+      "name": "s23-latent-s42",
+      "report": "1fed013f159e57458219c95dfd6a94d485e4586733862c732c05d5d50df8b874",
+      "teacher_hours": 0.47737834280563723,
+      "training_sha256": "707f0a086debc52a5eed9586144e569fbdccc0838cd788bc5e1b11db6a76e5b2"
+    },
+    {
+      "checkpoint": "dc51085107a477aafb2b013db4aab4dd1779af6026f9a9fae35cd156ca9ad90c",
+      "costs_sha256": "2e1dc1e5f8269765f8dfaea79cc458d0ed268e3974198540560454ccb6c96d80",
+      "decoder": "diffusion",
+      "estimates": {
+        "evaluation": 0.041365360973609766,
+        "final": 0.07545491859316833,
+        "ordinary": 0.003329547115912046,
+        "save": 0.017559281293716644
+      },
+      "exit_hours": 2.245273242162334,
+      "name": "s24-latent-persistent-s42",
+      "report": "185f906d5666451d3c112cbca3a2c5760faf1715193598ebd460ec2d9fce6d07",
+      "teacher_hours": 0.47737834280563723,
+      "training_sha256": "5db03d9f2bd942728733d71e31afb0169982695033138fb9fe79ea9e31c3f641"
+    },
+    {
+      "checkpoint": "e28f124da626bdabd30e006f50f6d1992284f1ee555b171ce4fd3e59b9eecc05",
+      "costs_sha256": "293f14d2f5f9fe563c84e84790ff7ae286bfae11bf356b876801e86754ba82c6",
+      "decoder": "ar",
+      "estimates": {
+        "evaluation": 0.01094198135245189,
+        "final": 0.06263779714496603,
+        "ordinary": 0.00316253086758983,
+        "save": 0.018486598285122058
+      },
+      "exit_hours": 2.0141907769276037,
+      "name": "s25-hl-ar-s42",
+      "report": "c134291477891dfa27e82035cab9ee12e032b744a2b0321b6d7a2ea1275d971b",
+      "teacher_hours": 0.0,
+      "training_sha256": "5b566248712280e4c2a456aab9f208000586c4721dbf43f5912bc5df42d60917"
+    },
+    {
+      "checkpoint": "92170e5e703d1edab4f6bf1e0838d941164c27cc0a0a9665436325969d367f3a",
+      "costs_sha256": "c4d3d131f97829a4240fa80f11f2c9f8a64b7e8ee17807b5244829c84df2da1a",
+      "decoder": "ar",
+      "estimates": {
+        "evaluation": 0.010983058253510147,
+        "final": 0.06592171112489348,
+        "ordinary": 0.0032207310220433993,
+        "save": 0.01770198108110982
+      },
+      "exit_hours": 2.0733252726505613,
+      "name": "s26-hl-ar-loop-s42",
+      "report": "a2c9a305280786ef813f51fbb3f2fc62086711c66700102b5b32f7b5cfb62f64",
+      "teacher_hours": 0.0,
+      "training_sha256": "c7c996fad71241c9f97bfc9275c9e1373b2b0de0821efd5bd3631f4453971d66"
+    },
+    {
+      "checkpoint": "4385e6389f7fc91deadfddcc674c177554914865acc650c31e6fd16db95b3cf3",
+      "costs_sha256": "65340a37b945874b7ef2668a2c72ee43f582e252670a09a94b5304862cbe0eb1",
+      "decoder": "diffusion",
+      "estimates": {
+        "evaluation": 0.09980576961404741,
+        "final": 0.15361082282434713,
+        "ordinary": 0.0027857175448702254,
+        "save": 0.022921256886588193
+      },
+      "exit_hours": 2.273883197231011,
+      "name": "s27-flat-s42",
+      "report": "62ec69484afd8536552e19f95c6f1799f07ce2c029ed26b94160ecbd75995148",
+      "teacher_hours": 0.0,
+      "training_sha256": "4c1f737af4d689d45061718d0f3446c03cd47eea787a8001662241eed8bc1446"
+    },
+    {
+      "checkpoint": "b91c8f3fdad18925212ee24ce8df239d843d3aafbfa494d99c847ca78274b581",
+      "costs_sha256": "356314628bb22da66812ffc390f446236e7a82a177479a676c065c61dc0704a2",
+      "decoder": "diffusion",
+      "estimates": {
+        "evaluation": 0.09904771740134388,
+        "final": 0.1524709828653269,
+        "ordinary": 0.002833857103768378,
+        "save": 0.01688238689468957
+      },
+      "exit_hours": 2.317372435927391,
+      "name": "s28-flat-loop-s42",
+      "report": "663dda4924e08d747e80d01754f746d233ae9b73539163f28770d7a1d1ea3a25",
+      "teacher_hours": 0.0,
+      "training_sha256": "7d6c4d75ed6f0127ebf0640cca22fbf40d583b672f136de5a68500c8d4f47bca"
+    },
+    {
+      "checkpoint": "f35cde8b735cdb4f5ef6f4c569ad16198ff8d8a2ca7e3a20aed1efb613db51cd",
+      "costs_sha256": "8c0df559adcc1b56204f89b1d4c4d4eae404e1aa2a463ab12fae3e78e5050da5",
+      "decoder": "ar",
+      "estimates": {
+        "evaluation": 0.0050283954251143514,
+        "final": 0.1304181585471248,
+        "ordinary": 0.0032239220374160604,
+        "save": 0.017846547652863642
+      },
+      "exit_hours": 2.269476630729106,
+      "name": "s29-flat-ar-s42",
+      "report": "bfb9e89840bf59b53287ab25b50f0920b3e02ff6ef8ae90e6496878ccbea4ced",
+      "teacher_hours": 0.0,
+      "training_sha256": "11d16ef000bd704157734c491fac04b4680295f9178c6d7f58a3c3d0d476213d"
+    },
+    {
+      "checkpoint": "8f069328a0853a093d5a13997ab2c8e38029059b8a60909d9658c35f3b5cf815",
+      "costs_sha256": "3cc9085178e8cf8adeb906475fd6fb7b75b9dc5012600567da12782db82a9334",
+      "decoder": "ar",
+      "estimates": {
+        "evaluation": 0.004982640596313592,
+        "final": 0.13034003307835929,
+        "ordinary": 0.003251044156236782,
+        "save": 0.017281229980290025
+      },
+      "exit_hours": 2.2580696942864193,
+      "name": "s30-flat-ar-loop-s42",
+      "report": "d7b6b3a6b476cf4bc8a70cb19f5a27cf2fd93028bc1ce72afae9abcf7e419236",
+      "teacher_hours": 0.0,
+      "training_sha256": "ed68cf2e023626754e5d619940fe27f09694708f3fb7b27480c23354a869961c"
+    },
+    {
+      "checkpoint": "d8ea9647b18d74983390d93342b040f298d7bdedef9f024048627c4fbe1c6327",
+      "costs_sha256": "299795c2741583a5e5f8603777b4fc6a64b70cbf5ca80e2b84e9d9518b2b066e",
+      "decoder": "diffusion",
+      "estimates": {
+        "evaluation": 0.03966106207523912,
+        "final": 0.0716890769431161,
+        "ordinary": 0.002780525916152521,
+        "save": 0.017526745059423976
+      },
+      "exit_hours": 1.9078750051061313,
+      "name": "s31-one-s42",
+      "report": "7d6046993ef66e6a10608f25dc627474a277fcfacd27dabe9c0a2b3079b15e88",
+      "teacher_hours": 0.0,
+      "training_sha256": "87ba62dd7e1859fe2803f45c98d90bf26d60e6fd76a2d9b6b9fe475f394adb42"
+    },
+    {
+      "checkpoint": "ebc98f722f3921cd0c6c05391b08cedb7a128a416cdffe4e50945e8b2f1ceb53",
+      "costs_sha256": "8c80f92e1a56275fa45047f1a58f3c5e8ac92cd55fc6d3a0437fcb81159eefb5",
+      "decoder": "diffusion",
+      "estimates": {
+        "evaluation": 0.0403276647197911,
+        "final": 0.07328773062883143,
+        "ordinary": 0.002832474795480544,
+        "save": 0.017527858759794013
+      },
+      "exit_hours": 1.9388304744557374,
+      "name": "s32-four-s42",
+      "report": "ad55e62f4ceb8b9d515ac40fb697f950dc5663a69c5ff86070fbd66b7be3ad20",
+      "teacher_hours": 0.0,
+      "training_sha256": "c5fb4898c96a5511346a36c4d0b0339bac13c6114e33dc4b99d2697310a38b1b"
+    },
+    {
+      "checkpoint": "613ee5623767c97e069cf82c50e4b2263f80dca1e1d60b13a12f32c6cfe91c75",
+      "costs_sha256": "76993f8b932ebcc93ab8dd9287988ed1de59cac376785a5b76278894d3d52807",
+      "decoder": "diffusion",
+      "estimates": {
+        "evaluation": 0.03989470674552864,
+        "final": 0.07194005718247753,
+        "ordinary": 0.002817708179354561,
+        "save": 0.017406671127925488
+      },
+      "exit_hours": 1.925604312343316,
+      "name": "s33-untied-s42",
+      "report": "bc833ee665187588eda6499ff9536c03fbdfd4358db03a4daeef3c452368af75",
+      "teacher_hours": 0.0,
+      "training_sha256": "6a8216d2153c37404a1a0f56244fa6d780693bf8b2991bf6fca40765fff3f495"
+    },
+    {
+      "checkpoint": "45d307042efb88a6723cbb96be2f85b1fbcd76ab9e9806df71ec4747d5bdc4d6",
+      "costs_sha256": "68fbca3374101a352da812f107714d1571facfafe3def48d2a95b0521ee28bb9",
+      "decoder": "ar",
+      "estimates": {
+        "evaluation": 0.007805407473610526,
+        "final": 0.038690833714273065,
+        "ordinary": 0.002747952996028813,
+        "save": 0.016568672462470013
+      },
+      "exit_hours": 1.7231027511445185,
+      "name": "s34-dense-s42",
+      "report": "b618636ea4df94aa8b2a4b90666a9bebd2e9322bea170e8bd3319fbc4f0eb9b1",
+      "teacher_hours": 0.0,
+      "training_sha256": "258e32b8343aea4415ae955e1ccb61ef96e0dba8cb16522a6e3e591c33ad0649"
+    },
+    {
+      "checkpoint": "ffc5888cfd94a49279706c450bdf293581325f074e94c94b40778783e29ebfd6",
+      "costs_sha256": "6460a213dfdbc39168fb64362dc883e5a2c3735a89ac5a89362aaea131a44f8b",
+      "decoder": "ar",
+      "estimates": {
+        "evaluation": 0.014064805967112348,
+        "final": 0.05536325904644135,
+        "ordinary": 0.009054166823625587,
+        "save": 0.015719598121941014
+      },
+      "exit_hours": 5.0101143701002,
+      "name": "s35-window-s42",
+      "report": "57c654b49fa4d6555252583ed0d720dee5472b0a4cbebbba8643b45e18bbc652",
+      "teacher_hours": 0.0,
+      "training_sha256": "2fa70c30652356d5f46d0e1674dfff2b458e24b22c33ad302ad22a8ac4a97fb0"
+    },
+    {
+      "checkpoint": "81fdda6e85f4877738cc750a4fc1e7119c5dd59b0e822a4480a090642a84cb15",
+      "costs_sha256": "6af4d61bd4f89dbc9e58e3eccbe215e7f20b702552be7085049d61fe84c7af8a",
+      "decoder": "ar",
+      "estimates": {
+        "evaluation": 0.00954359825079637,
+        "final": 0.06070476775988931,
+        "ordinary": 0.0028782009664509722,
+        "save": 0.017567823365744473
+      },
+      "exit_hours": 1.867217155935036,
+      "name": "s36-linear-s42",
+      "report": "ad4c3bc9fbb8d11b5d474b5bed24127a7c5f80edef00934bbfe3e5d92df2d9c3",
+      "teacher_hours": 0.0,
+      "training_sha256": "9f9a909a5448512425ed0ae7c7262dbd8a87333c037527e11c27f55bb7af08a8"
+    },
+    {
+      "checkpoint": "bb6ad767df5ee2a9a61b92debdae1d973a485a86be23133bf8cbdddb36cc3edc",
+      "costs_sha256": "128332113c923f610a4d69bdf558177e1571a374cffb24504d67ce85c013b54f",
+      "decoder": "ar",
+      "estimates": {
+        "evaluation": 0.013451089123264093,
+        "final": 0.10283420113277542,
+        "ordinary": 0.0024756055780581487,
+        "save": 0.017091121952980903
+      },
+      "exit_hours": 1.7915016032977857,
+      "name": "s37-sparse-s42",
+      "report": "eebdfce1e8c2a02211559205df500b44f9cafa0b1c604384a30b008567856a78",
+      "teacher_hours": 0.0,
+      "training_sha256": "8a15ef944524d927d9473e6a7ecddc9bb8b023fb3a358168f0ee0a29bbb85870"
+    },
+    {
+      "checkpoint": "2c5b82767af20cc8132d48dea768c57019e3f9c9d600edb1a23e2f56e76122ca",
+      "costs_sha256": "a71123a47de931638f92528e48e587612d62f483bc3cbcee999636b8ec6361f8",
+      "decoder": "ar",
+      "estimates": {
+        "evaluation": 0.021843354558158223,
+        "final": 0.15392363321450042,
+        "ordinary": 0.00374242544174197,
+        "save": 0.016040089552601167
+      },
+      "exit_hours": 2.6056536973578233,
+      "name": "s38-hybrid-s42",
+      "report": "f6dbea25eda96665daf241c3af9228a9fa6c5111662e33b7e408bbfc12a47aac",
+      "teacher_hours": 0.0,
+      "training_sha256": "9525a3bd1aa73143103869308bd66e88844d35f138316539ab3c1c4399a8b6a3"
+    }
+  ],
+  "scope": "development_step_512",
+  "selection_ready": false
+}

@@ -1,6 +1,36 @@
 # Next training round
 
-**December 30 at 08:00 UTC.** We have 37 of 38 verified endpoints. S37 leads the completed arms on ordinary 16K text at 6.0106 nats per token and 469,385 training positions per second. Its linked-answer score is 0/512. The [independent development comparisons](screens/AR-CONTROLS.md) reinforce the need to track both outcomes. The current ordering would extend S37 and S27 as single-pass candidates and S30 and S28 as repeated-state candidates. S38 can still change that order. No shortlist or clock has been approved. See the [dated log](STATUS.md) for intermediate results.
+**December 30 at 08:06 UTC.** All [38 endpoints](LATEST.md) are verified. The [public ordering and timing review](qualification/shortlist-38.json) reproduces S37, S27, S30 and S28. The remaining prelaunch checks bind the original payloads, releases, training clocks and admission ledger. No continuation has been submitted at this cutoff. See the [dated log](STATUS.md) for intermediate results.
+
+## Four 200M continuations at 16,384 positions
+
+The lowest-loss model and the best retrieval model differ in both classes. Continue both choices in each class. These are development measurements from step 512 at seed 42.
+
+| Model and reason to continue | 16K loss in nats ↓ | Net single key /40 ↑ | Linked exact /512 ↑ | Positions/s ↑ |
+|---|---:|---:|---:|---:|
+| [S37 single-pass sparse](screens/s37-sparse-s42.json), language | 6.0106 | 0 | 0 | 469,385 |
+| [S27 single-pass lexical](screens/s27-flat-s42.json), retrieval | 6.9757 | 11 | 217 | 417,887 |
+| [S30 two updates, autoregressive](screens/s30-flat-ar-loop-s42.json), language | 6.6271 | 6 | 219 | 357,389 |
+| [S28 two updates, masked](screens/s28-flat-loop-s42.json), retrieval | 6.9672 | 11 | 221 | 409,380 |
+
+Each continuation preserves the original architecture, data order, optimizer state and schedule. Add 1,536 updates at 524,288 positions per update, or 805,306,368 positions each. The four together add **3,221,225,472 positions**. At step 2,048 each model will have seen 1,073,741,824 positions. Use priority 4 and up to four eight-H100 workers, counting all earlier commitments. The measured steady-state profiles are training rates. They exclude validation, serialization, restarts and queue time.
+
+The [timing fit](qualification/clock-fit-dec30-38.json) uses the [32 screen clocks](qualification/clocks-dec30-38.json). The comparison window is **4.837803 to 4.934559 cumulative trainer H100-hours per arm**. The nominal forecast adds 21.17 trainer H100-hours across the four continuations, excluding restart overhead, subsequent scoring and scheduler overhead. The interval spans just 43.54 seconds of eight-card wall time. Recheck the [live forecast](../../experiments/icml2027/crossing_review/README.md) frequently.
+
+| Model | Projected cost at step 2,048 | First regular crossing | Margin to upper limit | Estimated pause steps with 30 s restart |
+|---|---:|---:|---:|---:|
+| S27 | 8.0564 | 1,280 | −86.5 s | 1,189–1,222 |
+| S28 | 8.0979 | 1,280 | −107.1 s | 1,174–1,207 |
+| S30 | 7.6269 | 1,280 | +28.5 s | 1,251–1,279 |
+| S37 | 6.0328 | 1,664 | +15.0 s | 1,617–1,655 |
+
+The margin column assumes no additional startup time. The last column is a sensitivity check. Take the **first actual published checkpoint** at or above the lower bound. If a regular save is projected to overshoot, request a clean pause in the window and preserve the optimizer. Verify the exit and all retained saves before resuming. Missing the window requires recording the failure. Never shift the target or choose a later payload.
+
+Rescore the matched and final checkpoints on 256 natural development suffixes and 40 bilingual probes. Measure the same 16K requests at batches one and eight. Require the [independent measurement](../../experiments/icml2027/phase_c_handoff/README.md) to reconcile the final loss within one millionth of a nat and every answer count exactly. Select one model per class by matched-cost loss, then net exact, then measured request time. Report equal-position performance and linked answers separately. S27 versus S28 tests the repeated state change with the same masked decoder. S37 versus S30 also changes the reader and cannot isolate that effect.
+
+All four have slightly higher text loss at 16K than 4K on common suffixes. Neither text loss nor the current probes establish a gain beyond 262,144 positions. The 10B confirmation runs require a reviewed selection and a separate approval. Development results alone never unlock held-out data.
+
+## Screen history
 
 **December 30 at 05:10 UTC.** Scheduler access returned and [S33](screens/s33-untied-s42.json) completed successfully. That brings the count to [24 verified endpoints out of 38](LATEST.md). The S10 write gate, S34 dense control and S24 seed evaluation were each queued at priority 4 for eight H100s. Another project in the shared group held eight, filling the 32-card commitment limit. S11 is next when an eight-card slot opens. See the [dated log](STATUS.md) for subsequent receipts.
 
@@ -8,7 +38,7 @@
 
 [Full research plan](../../PLAN.md) · [Current results](LATEST.md) · [Frozen recipes](objective/components.json) · [Offline work split](qualification/remaining-dec30.json) · [Scheduler checks](../../experiments/icml2027/dispatch_guard/README.md)
 
-## What to run
+## Earlier 14-arm screen plan
 
 At 04:48 there were 23 verified results and a local step-512 endpoint for S33. Its reconciliation leaves the workload below unchanged. The other 14 models below have 199.64M to 200.02M parameters. Each uses seed 42, 512 updates and 32 rows per global update. That is 268,435,456 training positions per arm and **3,758,096,384** across the round.
 
@@ -43,7 +73,7 @@ The [allocation calculation](../../experiments/icml2027/calendar_review/remainin
 
 1. Verify source, matched exposure, numerical safety, checkpoint restart and synchronized profiles. Report both board memory and compute utilization, together with throughput and billed time. Keep the original screen recipes fixed. No supplementary CPU experiment changes them.
 2. In each of the single-pass and repeated-state classes, take the lowest eligible causal loss and then the best remaining net single-key result under the [published tiebreaks](../../experiments/icml2027/nomination/README.md). Preserve the optimizer and continue each finalist from step 512 to 2,048. Rank the models again at equal cost, and report equal-position results alongside.
-3. S35 currently has the lowest 16K loss at 6.0480, with zero linked answers. Compare its cost and text quality against the faster lexical readers. S22 leads the linked panel with 245 of 512. S27 and S28 lead net single-key recovery with 11 of 40. These are different questions. No winner is locked.
+3. S37 has the lowest 16K loss at 6.0106, with zero linked answers. Compare its cost and text quality against the lexical readers. S22 leads the linked panel with 245 of 512. S27 and S28 lead net single-key recovery with 11 of 40. These are different questions. No winner is locked.
 4. Only after the pair is locked, compare three fresh 200M pairs at seeds 42–44. Each run has 10B positions across 16K, 65K, 131K, 262K and 524K. Require every [advancement gate](../../LONG_GOAL.md#advancement-and-claim-rules), including evidence farther than 262,144 positions for the long-range claim. Keep confirmation cases sealed until their approved use. The separate 524K diagnostic remains stopped.
 5. The seed-45 transfer at about 1B parameters requires positive 200M evidence and separate rate, restart and [storage checks](qualification/storage-dec30.json). The hierarchy and token diffusion remain removable. The loop must justify its measured cost.
 
@@ -55,9 +85,9 @@ python -B -S -m calendar_review.remaining | cmp - results/icml2027/qualification
 python -B -S -m unittest discover -s "$PYTHONPATH/calendar_review/tests" -q
 ```
 
-## How closely can we match training cost?
+## Earlier timing rehearsal with 30 screens
 
-This rehearsal uses the [24 measured timing histories](qualification/clocks-dec30-30.json) available at 30 completed screens. We priced a hypothetical four-arm continuation to 2,048 updates using the [registered timing rule](../../experiments/icml2027/nomination/README.md). The [simulation](qualification/clock-fit-dec30-30.json) uses timing fields alone. The remaining eight screens can change the roster and threshold.
+This rehearsal uses the [24 measured timing histories](qualification/clocks-dec30-30.json) available at 30 completed screens. We priced a hypothetical four-arm continuation to 2,048 updates using the [registered timing rule](../../experiments/icml2027/nomination/README.md). The [simulation](qualification/clock-fit-dec30-30.json) uses timing fields alone. The full roster has since changed both the candidates and the threshold.
 
 | Example arm | Projected cumulative H100-hours at 2,048 | First regular save at or above target | Time left before 2% ceiling | Pause steps if restart adds 30 s |
 |---|---:|---:|---:|---:|

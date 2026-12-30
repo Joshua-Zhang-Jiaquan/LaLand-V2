@@ -88,3 +88,15 @@ S30 processed 11.75% fewer positions per second than S36 and consumed 0.389 addi
 | S37 minus S34 | −0.6190 [−0.6682, −0.5756] | +0.0396 [+0.0278, +0.0527] | −0.2825 [−0.3311, −0.2322] | 0 |
 
 S37 improved on S34 in both 16K loss and the context contrast. Its own 16K loss remained 0.0069 nats higher than 4K on identical suffixes. S30 had a 23.86% lower training rate and recovered more linked answers. These differences are descriptive at one seed. The [paired record](ar-control-37.json) reproduced twice with SHA-256 `1fb1f5680fab842b216b4dcec08297979a688b6f7e47058fe358e07d9a046c6f`.
+
+## S38 hybrid control
+
+[S38](s38-hybrid-s42.json) reached 6.0271 nats on 16K text and 6.4351 nats on linked answers. It recovered 0/512 linked answers and zero net single-key answers in English and Chinese. Its synchronized profile measured 310,590 positions per second and the scheduler charged 2.636 H100-hours. The hybrid subtracts selected writes. The screen trainer did not measure the subtraction audit for this control, so its numerical stability on that test remains unknown.
+
+| Difference at 268,435,456 positions | 16K causal loss | 4K minus 16K | Linked causal loss | Correct linked answers |
+|---|---:|---:|---:|---:|
+| S29 minus S38 | +0.6553 [+0.5811, +0.7239] | −0.0206 [−0.0315, −0.0096] | −3.3318 [−3.6087, −3.0415] | +221 |
+| S30 minus S38 | +0.6000 [+0.5295, +0.6646] | −0.0307 [−0.0419, −0.0193] | −3.3430 [−3.6109, −3.0639] | +219 |
+| S38 minus S34 | −0.6026 [−0.6490, −0.5612] | +0.0418 [+0.0298, +0.0550] | −0.2583 [−0.2930, −0.2259] | 0 |
+
+The hybrid read reduced text loss relative to the dense control. It remained 0.0047 nats worse at 16K than at 4K. S30 trained 15.07% faster and recovered 219 more linked answers. The [paired record](ar-control-38.json) reproduced twice with SHA-256 `0fbde19b6f09838dcaa3af7b16fca601a5b4386277f90d7fe605d4e889528b28`. The sparse and hybrid point estimates differ by 0.0164 nats on ordinary text. This table supplies no paired interval for that comparison.

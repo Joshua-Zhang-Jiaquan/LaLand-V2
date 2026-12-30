@@ -36,3 +36,17 @@ The CLI emits sorted compact JSON with one final newline. Verification requires 
 * A component covers seed 42, step 512 and 268,435,456 positions. The qualification reproduces the eight replay checks, steps 21 through 120, peak board fraction strictly below 0.968 and the registered subtraction audit. S16 has no subtraction field. `rate` is measured global training positions per second. Scheduled and trainer exit hours are separate reported H100-hours. Teacher preparation enters the two latent arms' timing estimates once each. It adds no duplicate scheduler charge.
 * `language_order` sorts the eligible looped and single-pass arms separately by rising equal-domain causal NLL, falling English plus Chinese net single-key recoveries, rising linked causal NLL, falling throughput and then identifier. Each `development_picks` list starts with the language leader, followed by the best net recovery among remaining eligible arms using the same tie breakers. These descriptive lists never grant finalist status.
 * Each compressed timing row must agree with the report hash, checkpoint, decoder, training exit, teacher and component constraints. The tool checks both log hash fields and recomputes per-decoder medians. It cannot recover the underlying clock increments from those hashes. When all 32 reports and timing rows exist, it reproduces the registered timing estimate and grid projections. Supplying the fit checks every field including the sensitivity scenarios. The actual first published crossing and the 2% bound still require the independent continuation audit.
+
+## Closed 38-screen inventory
+
+The [complete arithmetic review](../../../results/icml2027/qualification/shortlist-38.json) reproduces six objective checks, 32 component qualifications and both classes of [development picks](../../../results/icml2027/NEXT-ROUND.md). The [timing fit](../../../results/icml2027/qualification/clock-fit-dec30-38.json) predicts two regular grid crossings inside the common interval without restart cost. The actual crossing must be verified for each model.
+
+From `experiments/icml2027` run the following against the committed files.
+
+~~~sh
+Q=../../results/icml2027/qualification
+python -B -S -m shortlist_audit --complete \
+  --clocks "$Q/clocks-dec30-38.json" --sha256 7a761c9ad364d156e17ad50a6ce9cae14424d76805cdbbe7371cef451973e889 \
+  --fit "$Q/clock-fit-dec30-38.json" --fit-sha256 d8f23b76f5379612f1bc44c0e4d954791510848b557e77a242b49baa5aa07a72 \
+  --verify "$Q/shortlist-38.json" --expected 71cc1f231d98094945d467541d7bb9d3cf5c4c1c8cb4babcbce93eb458c236c0
+~~~

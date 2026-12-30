@@ -2675,6 +2675,151 @@
         }
       }
     },
+    "17-38": {
+      "language": {
+        "change_in_context_benefit": {
+          "ci95": [
+            -0.01651669724378735,
+            0.002922479691915212
+          ],
+          "domains": {
+            "chinese": -0.02305453270673752,
+            "english": 0.008235208690166473,
+            "math": -0.01230834424495697,
+            "qa": -0.0009021833539009094
+          },
+          "estimate": -0.007007462903857231
+        },
+        "long_nll": {
+          "ci95": [
+            0.9625049448339269,
+            1.124963578907773
+          ],
+          "domains": {
+            "chinese": 0.3337620571255684,
+            "english": 1.2002165466547012,
+            "math": 1.4114737808704376,
+            "qa": 1.2438933998346329
+          },
+          "estimate": 1.047336446121335
+        },
+        "short_nll": {
+          "ci95": [
+            0.9550258338218555,
+            1.1185734452446923
+          ],
+          "domains": {
+            "chinese": 0.31070752441883087,
+            "english": 1.2084517553448677,
+            "math": 1.3991654366254807,
+            "qa": 1.242991216480732
+          },
+          "estimate": 1.0403289832174778
+        }
+      },
+      "linked": {
+        "learned_causal_nll": {
+          "ci95": [
+            -3.6825322381460754,
+            -3.128938260610785
+          ],
+          "estimate": -3.412870755459202,
+          "unit": "tokens"
+        },
+        "learned_exact": {
+          "ci95": [
+            0.43745117187500004,
+            0.478515625
+          ],
+          "estimate": 0.458984375,
+          "unit": "answers"
+        },
+        "learned_first_nll": {
+          "ci95": [
+            -4.223824820663594,
+            -3.561243617268338
+          ],
+          "estimate": -3.8948520369631296,
+          "unit": "answers"
+        },
+        "page_recall": {
+          "ci95": [
+            0.7526041666666666,
+            0.8125
+          ],
+          "estimate": 0.78515625,
+          "unit": "pages"
+        }
+      },
+      "single_key": {
+        "exact": {
+          "ci95": [
+            0.025,
+            0.2
+          ],
+          "domains": {
+            "chinese": 0.15,
+            "english": 0.05
+          },
+          "estimate": 0.1
+        },
+        "hit": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "domains": {
+            "chinese": 1.0,
+            "english": 1.0
+          },
+          "estimate": 1.0
+        },
+        "latest": {
+          "ci95": [
+            0.025,
+            0.2
+          ],
+          "domains": {
+            "chinese": 0.15,
+            "english": 0.05
+          },
+          "estimate": 0.1
+        },
+        "net": {
+          "ci95": [
+            0.025,
+            0.2
+          ],
+          "domains": {
+            "chinese": 0.15,
+            "english": 0.05
+          },
+          "estimate": 0.1
+        },
+        "region_hit": {
+          "ci95": [
+            0.925,
+            1.0
+          ],
+          "domains": {
+            "chinese": 0.95,
+            "english": 1.0
+          },
+          "estimate": 0.975
+        },
+        "unrelated": {
+          "ci95": [
+            0.0,
+            0.075
+          ],
+          "domains": {
+            "chinese": 0.05,
+            "english": 0.0
+          },
+          "estimate": 0.025
+        }
+      }
+    },
     "18-08": {
       "language": {
         "change_in_context_benefit": {
@@ -3729,6 +3874,151 @@
           "domains": {
             "chinese": 1.0,
             "english": 0.95
+          },
+          "estimate": 0.975
+        },
+        "unrelated": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "domains": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "estimate": 0.0
+        }
+      }
+    },
+    "21-38": {
+      "language": {
+        "change_in_context_benefit": {
+          "ci95": [
+            -0.014414138463325798,
+            0.0054265306331217275
+          ],
+          "domains": {
+            "chinese": -0.025883987545967102,
+            "english": 0.015746280550956726,
+            "math": -0.0037411972880363464,
+            "qa": -0.0051119327545166016
+          },
+          "estimate": -0.004747709259390831
+        },
+        "long_nll": {
+          "ci95": [
+            0.9153630046406761,
+            1.0732296220725401
+          ],
+          "domains": {
+            "chinese": 0.2874158173799515,
+            "english": 1.1750169917941093,
+            "math": 1.3729122541844845,
+            "qa": 1.1561853177845478
+          },
+          "estimate": 0.9978825952857733
+        },
+        "short_nll": {
+          "ci95": [
+            0.9111872987588867,
+            1.0689481109147891
+          ],
+          "domains": {
+            "chinese": 0.2615318298339844,
+            "english": 1.190763272345066,
+            "math": 1.3691710568964481,
+            "qa": 1.1510733850300312
+          },
+          "estimate": 0.9931348860263824
+        }
+      },
+      "linked": {
+        "learned_causal_nll": {
+          "ci95": [
+            -3.7536875805396983,
+            -3.187210501493091
+          ],
+          "estimate": -3.477634592093583,
+          "unit": "tokens"
+        },
+        "learned_exact": {
+          "ci95": [
+            0.44921875,
+            0.4921875
+          ],
+          "estimate": 0.47265625,
+          "unit": "answers"
+        },
+        "learned_first_nll": {
+          "ci95": [
+            -4.267784289020642,
+            -3.611114815992323
+          ],
+          "estimate": -3.942358251081714,
+          "unit": "answers"
+        },
+        "page_recall": {
+          "ci95": [
+            0.7526041666666666,
+            0.8125
+          ],
+          "estimate": 0.78515625,
+          "unit": "pages"
+        }
+      },
+      "single_key": {
+        "exact": {
+          "ci95": [
+            0.05,
+            0.275
+          ],
+          "domains": {
+            "chinese": 0.2,
+            "english": 0.1
+          },
+          "estimate": 0.15
+        },
+        "hit": {
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "domains": {
+            "chinese": 1.0,
+            "english": 1.0
+          },
+          "estimate": 1.0
+        },
+        "latest": {
+          "ci95": [
+            0.025,
+            0.2
+          ],
+          "domains": {
+            "chinese": 0.15,
+            "english": 0.05
+          },
+          "estimate": 0.1
+        },
+        "net": {
+          "ci95": [
+            0.05,
+            0.275
+          ],
+          "domains": {
+            "chinese": 0.2,
+            "english": 0.1
+          },
+          "estimate": 0.15
+        },
+        "region_hit": {
+          "ci95": [
+            0.925,
+            1.0
+          ],
+          "domains": {
+            "chinese": 0.95,
+            "english": 1.0
           },
           "estimate": 0.975
         },
@@ -6788,6 +7078,20 @@
         "screen": "2c98e65cd02fa7174fc21e00255d01bc30a4d43f99651aaffca6d3c1df68abf1"
       },
       "report": "eebdfce1e8c2a02211559205df500b44f9cafa0b1c604384a30b008567856a78",
+      "screen": "2c98e65cd02fa7174fc21e00255d01bc30a4d43f99651aaffca6d3c1df68abf1",
+      "source": "1c52153591857888b0c87a7e86747c52c2a87a501678bf6bb96c92affdbec0f9",
+      "step": 512
+    },
+    "38": {
+      "arm": "s38-hybrid-s42",
+      "checkpoint": "2c5b82767af20cc8132d48dea768c57019e3f9c9d600edb1a23e2f56e76122ca",
+      "data": {
+        "part-00129": "5538bdf4b2f9c67a06e788daee9c76e9c350e297dca41058a56fa943d09f3171",
+        "part-00257": "41920f76bceeb087fade518cd5e2677acea5db774b2a7e3a34dcc025005e00f1",
+        "part-00385": "59dc7b3bfc015a23bf1884f5f8eb2b92777afc498e564e000bb655a4e8e4e7b3",
+        "screen": "2c98e65cd02fa7174fc21e00255d01bc30a4d43f99651aaffca6d3c1df68abf1"
+      },
+      "report": "f6dbea25eda96665daf241c3af9228a9fa6c5111662e33b7e408bbfc12a47aac",
       "screen": "2c98e65cd02fa7174fc21e00255d01bc30a4d43f99651aaffca6d3c1df68abf1",
       "source": "1c52153591857888b0c87a7e86747c52c2a87a501678bf6bb96c92affdbec0f9",
       "step": 512
