@@ -37,7 +37,17 @@ An external authority must review both streams and commit a complete version-1 l
 - Encoders maps each verified tokenizer digest to the six measured fields in protocol.ENCODER_FIELDS. All models receive the same rendered bytes. Recheck each tokenizer independently.
 - HumanEval+ additionally binds the digest of a separately audited isolated runner. This package never executes generated code.
 
-The independent model worker consumes only the request stream through evaluation.benchmark.predict_export after authorization. The grader separately receives the immutable prediction record and both private streams. protocol.private_credits checks the complete item inventory and recomputes literal-label decisions from all scores. For generated answers it provides only a strict normalized exact-match diagnostic, folding Unicode compatibility forms and whitespace. It gives no partial credit, symbolic equivalence or summary overlap. Official metrics require the original pinned task configuration, complete scorer environment, reviewed receipt and evaluation.benchmark.import_scores. Keep internal diagnostics and official metrics separate.
+The independent model worker consumes only the request stream through execution.predict_candidate after authorization. The grader separately receives the immutable prediction record and both private streams. protocol.private_credits checks the complete item inventory and recomputes literal-label decisions from all scores. For generated answers it provides only a strict normalized exact-match diagnostic, folding Unicode compatibility forms and whitespace. It gives no partial credit, symbolic equivalence or summary overlap. Official metrics require the original pinned task configuration, complete scorer environment, reviewed receipt and compare.grade_cell. Keep internal diagnostics and official metrics separate.
+
+## Timing and receipt boundaries
+
+For model execution, supply the locked variant, prepared record, registry and independent digest, verified encoder, its exact `tokenizer_bytes`, prompt-only stream and requested batch limit. Use `execution.predict_candidate` with the reviewed model and track identity, or `reference.predict_reference` with the authenticated reference and snapshot. Both rebuild the tokenizer after checking its bytes. Use a CPU fixture only for synthetic tests. Live internal inference runs on one H100 with BF16 autocast. The reference may span several H100s on the same worker.
+
+Both workers synchronize before the first input transfer and after the last result has become a CPU answer. Their common clock includes scoring or generation, output transfer, choice selection and decoding. Tokenization, grouping, envelope construction and scoring against reference answers are outside it. Internal generation records first-block latency. The reference supplies no first-token timing. Each live receipt must attest the scope `encoded-host-rows-through-decoded-host-answers-v1` and the participating device count.
+
+Use `compare.grade_cell` for both official and internal scores. Each request must match its prediction. A choice must equal the earliest minimum among finite nonnegative losses. A generated answer must consume the budget or stop at EOS. Zero content tokens require empty output. A consistent receipt digest can still cover a malformed worker result, so these checks precede acceptance of external credits, including isolated code results. They cannot establish the correctness of a scorer or sandbox.
+
+Only the graded cell supplies a comparable cost. For example, two batches lasting 0.5 and 1 second on three devices consume 4.5 GPU-seconds. Three full-credit answers therefore cost 1.5 GPU-seconds each. A previously frozen receipt reader is used only to verify the external receipt and recover its official metrics. Its one-device timing is unsuitable for reporting and is discarded.
 
 ## Reproduction
 
@@ -49,7 +59,7 @@ The examples include a fabricated full-capacity sequence and synthetic labels. N
 
 ## Model and comparison identities
 
-Use the same authorization process for a candidate, the strongest predeclared efficient comparator and an external reference. The candidate and trained internal controls use evaluation.benchmark.predict_export. Available internal comparator roles are dense, window, linear, sparse, hybrid and single_pass. The internal role names are labels for independently verified training receipts. Check the actual family and decoder against those receipts before locking them.
+Use the same authorization process for a candidate, the strongest predeclared efficient comparator and an external reference. The candidate and trained internal controls use execution.predict_candidate. Available internal comparator roles are dense, window, linear, sparse, hybrid and single_pass. The internal role names are labels for independently verified training receipts. Check the actual family and decoder against those receipts before locking them.
 
 The external reference uses the [text-only reference protocol](../../../HL.md#locked-comparison) with the same prompt bytes as the candidate. Its tokenizer, vocabulary, EOS and capacity must be separately verified. The release protocol additionally supplies references and reference_tokenizer_sha256.
 

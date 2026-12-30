@@ -105,35 +105,47 @@ def _normalized(value):
     return " ".join(unicodedata.normalize("NFKC", value).split())
 
 
-def _credit(row, target, result, pin):
-    name = pin["id"]
-    check(name != CODE, "HumanEval+ requires the independent isolated runner")
-    if name in CHOICE:
-        labels, scores = row["choices"], result["nll"]
+def _validate_prediction(row, result, pin):
+    """Check the worker's decision or stop record independently of targets and credits."""
+    check(
+        result is not None
+        and result.get("id") == row["id"]
+        and result.get("request") == _request_digest(row),
+        "prediction mismatch",
+    )
+    if pin["id"] in CHOICE:
+        labels, scores = row["choices"], result.get("nll")
         check(
             type(scores) is list
-            and len(scores) == len(labels)
+            and len(scores) == len(labels) >= 2
             and all(type(x) in (int, float) and math.isfinite(x) and x >= 0 for x in scores),
             "invalid conditional NLL",
         )
         winner = min(range(len(labels)), key=scores.__getitem__)
         check(
-            type(result["choice"]) is int
+            type(result.get("choice")) is int
             and result["choice"] == winner
-            and result["text"] == labels[winner],
+            and result.get("text") == labels[winner],
             "inconsistent choice decision",
         )
-        gold = target["answer_index"]
-        check(type(gold) is int and 0 <= gold < len(labels), "invalid answer index")
-        return int(winner == gold)
+        return
     check(
-        type(result["text"]) is str
-        and type(result["tokens"]) is int
-        and type(result["eos"]) is bool
+        type(result.get("text")) is str
+        and type(result.get("tokens")) is int
+        and type(result.get("eos")) is bool
         and 0 <= result["tokens"] <= pin["limit"]
-        and (result["tokens"] < pin["limit"]) == result["eos"],
+        and (result["tokens"] < pin["limit"]) == result["eos"]
+        and (result["tokens"] or not result["text"]),
         "invalid generation stop",
     )
+
+
+def _credit(row, target, result, pin):
+    check(pin["id"] != CODE, "HumanEval+ requires the independent isolated runner")
+    if pin["id"] in CHOICE:
+        gold = target["answer_index"]
+        check(type(gold) is int and 0 <= gold < len(row["choices"]), "invalid answer index")
+        return int(result["choice"] == gold)
     answers = target["references"]
     check(type(answers) is list and answers and all(map(text, answers)), "missing target")
     # A deliberately strict internal smoke metric. It has no task-specific alias inference,
@@ -196,7 +208,7 @@ def private_credits(prediction, *, spec, requests, targets):
     credits = []
     for row, target in _records(requests, targets, spec):
         item = results.pop(row["id"], None)
-        check(item is not None and item["request"] == _request_digest(row), "prediction mismatch")
+        _validate_prediction(row, item, spec)
         credits.append(
             {
                 "id": row["id"],

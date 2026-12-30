@@ -2,6 +2,10 @@
 
 `evaluation.benchmark` accepts an authorized binary JSONL stream after protocol lock. It performs no network access, discovers no datasets and starts no jobs. Test fixtures contain only synthetic labels and prompts.
 
+## Which interface to use
+
+The original predictor and receipt parser below are frozen dependencies of earlier development replays. Their single-device timing scope excludes input transfer and answer decoding. The receipt parser alone assumes one accelerator and cannot recheck decisions without request bytes. Use the [current execution and grading interface](../benchmark_adapters/README.md#timing-and-receipt-boundaries) for all comparisons, including reference scores.
+
 ## Inputs
 
 The registry is pinned by SHA-256. Each suite in `suites` has an `id`, HTTPS dataset and scorer repository references with full immutable revisions, a scorer entrypoint, split, prediction mode, count and SHA-256 commitments for the rendered template, export and scorer. A suite can also provide an `exports` list whose entries inherit its defaults. Select exactly one export by its digest. Incomplete or ambiguous entries are ineligible.

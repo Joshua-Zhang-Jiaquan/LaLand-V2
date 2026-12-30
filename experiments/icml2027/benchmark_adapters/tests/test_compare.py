@@ -129,9 +129,7 @@ def test_post_training_requires_common_recipe_distinct_bases():
         c._models(plan)
 
 
-def test_independent_scorer_and_environment():
-    kwargs, raw, targets = invocation("babilong")
-    pred = predict_reference(ToyReference(), **kwargs)
+def official_packet(pred):
     p = pred["pin"]
     packet = dict(
         prediction_sha256=c.evidence_digest(pred),
@@ -148,6 +146,21 @@ def test_independent_scorer_and_environment():
         "targets_sha256",
     ):
         packet[key] = p["protocol"][key]
+    if p["mode"] == "isolated_code":
+        packet["runner"] = dict(
+            image_sha256=p["runner_sha256"],
+            network=False,
+            read_only=True,
+            non_root=True,
+            isolated=True,
+        )
+    return packet
+
+
+def test_independent_scorer_and_environment():
+    kwargs, raw, targets = invocation("babilong")
+    pred = predict_reference(ToyReference(), **kwargs)
+    packet = official_packet(pred)
 
     def grade(raw_score):
         return c.grade_cell(
@@ -164,6 +177,62 @@ def test_independent_scorer_and_environment():
     assert out["full_credit"] == 0 and out["kind"] == "external"
     with pytest.raises(ValueError, match="environment or keys"):
         grade(canonical(dict(packet, scorer_environment_sha256="e" * 64)))
+
+
+@pytest.mark.parametrize("suite", ["arc_easy", "babilong", "humaneval_plus"])
+def test_fresh_official_receipt_cannot_bypass_worker_checks(suite):
+    kwargs, raw, targets = invocation(suite)
+    original = predict_reference(ToyReference(), **kwargs)
+    spec = original["pin"]
+
+    def grade(patch, *, external=True):
+        pred = deepcopy(original)
+        pred["predictions"][0].update(patch)
+        options = {k: kwargs[k] for k in ("registry", "trusted_sha256", "variant", "prepared")}
+        if external:
+            # Recompute both commitments after the worker error, ruling out a stale digest.
+            data = canonical(official_packet(pred))
+            options.update(official_bytes=data, official_sha256=digest(data))
+        return c.grade_cell(pred, requests=BytesIO(raw), targets=BytesIO(targets), **options)
+
+    if spec["mode"] == "choice":
+        # A tie goes to the first label even when another has an identical score.
+        valid = dict(choice=0, text=" A", nll=[0, 0, 2, 3])
+        broken = [
+            dict(valid, choice=1, text=" B"),
+            dict(valid, nll=[1, 0, 2, 3]),
+            dict(valid, choice=False),
+            dict(valid, text=" B"),
+            dict(valid, nll=[0, 1]),
+            dict(valid, nll=[False, 0, 2, 3]),
+            dict(valid, nll=[-1, 0, 2, 3]),
+        ]
+    else:
+        limit = spec["limit"]
+        valid = dict(tokens=limit, eos=False)
+        broken = [
+            dict(tokens=limit + 1, eos=False),
+            dict(tokens=limit, eos=True),
+            dict(tokens=limit - 1, eos=False),
+            dict(tokens=-1),
+            dict(tokens=0, eos=True, text="invalid"),
+            dict(tokens=True),
+            dict(eos=1),
+            dict(text=None),
+        ]
+        if spec["mode"] != "isolated_code":
+            # A NaN cannot be serialized into a canonical official receipt.
+            with pytest.raises(ValueError, match="generation stop"):
+                grade(dict(tokens=float("nan")), external=False)
+    assert grade(valid)["mean_credit"] == 0.5
+    for patch in [*broken, dict(request="0" * 64)]:
+        with pytest.raises(
+            ValueError, match="choice decision|conditional NLL|generation stop|prediction mismatch"
+        ):
+            grade(patch)
+        if spec["mode"] != "isolated_code":
+            with pytest.raises(ValueError):
+                grade(patch, external=False)
 
 
 def test_multidevice_accounting_is_per_real_request():

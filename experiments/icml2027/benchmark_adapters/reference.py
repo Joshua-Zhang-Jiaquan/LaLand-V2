@@ -5,12 +5,11 @@ does not download or load anything, nor does it execute a benchmark scorer.
 """
 
 import re
-import time
 
 import torch
 
 from benchmarks.verify import check
-from evaluation import benchmark
+from .execution import run_batches, verified_encoder
 from .render import fingerprint
 from .protocol import verify_release
 
@@ -110,13 +109,6 @@ def _decode(ref, rows, tok, limit, eos):
     return result, len(rows) * max(map(len, raw))
 
 
-def _clock(devices):
-    for dev in devices:
-        if dev.type == "cuda":
-            torch.cuda.synchronize(dev)
-    return time.perf_counter()
-
-
 @torch.inference_mode()
 def predict_reference(
     ref,
@@ -130,6 +122,7 @@ def predict_reference(
     stream,
     batch,
     fixture=False,
+    tokenizer_bytes=None,
 ):
     """Evaluate a separately verified local Qwen reference or a CPU-only synthetic double.
 
@@ -168,38 +161,17 @@ def predict_reference(
         names = {torch.cuda.get_device_name(d) for d in devices}
         check(len(names) == 1 and "H100" in next(iter(names)), "unmatched accelerator types")
         device = names.pop()
-    predictions, timings = [], []
-    for rows in benchmark._batches(stream, spec, encoder.tokenizer, batch):
-        for r in rows:
-            reserve = max(map(len, r["options"]), default=spec["limit"])
-            check(
-                len(r["prompt"]) + reserve <= encoder.context
-                and all(
-                    0 <= i < encoder.text_vocab for s in [r["prompt"], *r["options"]] for i in s
-                ),
-                "reference input exceeds capacity",
-            )
-        start = _clock(devices)
+
+    encoder = verified_encoder(encoder, fixture, tokenizer_bytes)
+
+    def run(rows, _elapsed):
+        # Reference.generate returns the entire answer. Its TTFT is unknown.
         if spec["mode"] == "choice":
-            results, billed = choices(ref, rows), None
-        else:
-            results, billed = _decode(ref, rows, encoder.tokenizer, spec["limit"], encoder.eos)
-        elapsed = _clock(devices) - start
-        # The existing reference decoder returns only the final batch. Do not infer TTFT.
-        timings.append(
-            dict(
-                seconds=elapsed,
-                batch=len(rows),
-                prompt=len(rows[0]["prompt"]),
-                scheduled_slots=billed,
-                ttft=None,
-            )
-        )
-        predictions.extend(
-            dict(id=r["id"], request=r["request"], **out)
-            for r, out in zip(rows, results, strict=True)
-        )
-    check(len(predictions) == spec["count"], "incomplete reference predictions")
+            return choices(ref, rows), None, None
+        results, billed = _decode(ref, rows, encoder.tokenizer, spec["limit"], encoder.eos)
+        return results, billed, None
+
+    result = run_batches(stream, spec, encoder, batch, devices, run)
     return dict(
         **snapshot,
         track=track,
@@ -211,7 +183,5 @@ def predict_reference(
         batch=batch,
         eos=encoder.eos,
         device=device,
-        gpus=0 if fixture else len(devices),
-        predictions=sorted(predictions, key=lambda line: line["id"]),
-        timings=timings,
+        **result,
     )

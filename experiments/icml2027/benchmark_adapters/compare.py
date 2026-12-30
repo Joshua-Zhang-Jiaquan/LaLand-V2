@@ -10,12 +10,13 @@ import math
 import numpy as np
 
 from benchmarks.verify import check
-from evaluation.benchmark import import_scores
+from evaluation.benchmark import import_scores as _legacy_receipt
 from evaluation.decision import training_match
 from evaluation.long_context import digest as evidence_digest
 
-from .protocol import _read, _records, _request_digest, private_credits, verify_release
+from .protocol import _read, _records, _validate_prediction, private_credits, verify_release
 from .reference import reference_pin
+from .execution import SCOPE
 from .render import fingerprint
 
 FAMILIES = ("dense", "window", "linear", "sparse", "hybrid", "single_pass")
@@ -26,7 +27,8 @@ def _external(prediction, requests, targets, raw, trusted):
     spec = prediction["pin"]
     # The base importer verifies item coverage, runner isolation for code,
     # prediction identity, source revision and the primary scorer digest.
-    summary = import_scores(prediction, raw, receipt_sha256=trusted)
+    # Retain only the scorer metrics. The frozen importer assumes a single device.
+    official = _legacy_receipt(prediction, raw, receipt_sha256=trusted)["official"]
     packet = _read(raw)
     p = spec["protocol"]
     for k in (
@@ -40,17 +42,14 @@ def _external(prediction, requests, targets, raw, trusted):
     points = {item["id"]: item["credit"] for item in packet["items"]}
     results = []
     for req, key in _records(requests, targets, spec):
-        row = by_id.get(req["id"])
-        check(
-            row and row["request"] == _request_digest(req) and req["id"] in points,
-            "unmatched official grade",
-        )
+        _validate_prediction(req, by_id.get(req["id"]), spec)
+        check(req["id"] in points, "unmatched official grade")
         results.append(dict(id=req["id"], cluster=key["cluster"], credit=points[req["id"]]))
     return {
         "kind": "external",
         "metric": "normalized_credit",
         "items": results,
-        "official": summary["official"],
+        "official": official,
     }
 
 
@@ -61,6 +60,7 @@ def _time_summary(prediction, correct, enc):
     gpus = prediction.get("gpus", 0 if fixture else 1)
     check(
         type(gpus) is int
+        and 0 <= gpus <= 32
         and (gpus == 0 if fixture else gpus > 0 and "H100" in prediction["device"]),
         "invalid hardware count",
     )
@@ -86,6 +86,7 @@ def _time_summary(prediction, correct, enc):
     check(len(measured) == n and math.isfinite(elapsed), "incomplete timing coverage")
     # All requests in an unpadded batch experience its entire completion latency.
     median, tail = np.quantile(measured, [0.50, 0.95])
+    check(math.isfinite(elapsed * gpus), "nonfinite device time")
     return dict(
         count=n,
         gpus=gpus,
@@ -117,9 +118,24 @@ def grade_cell(
         and prediction["registry"] == trusted_sha256
         and prediction["track"] == protocol["track"]
         and prediction["tokenizer"] == prepared["tokenizer_sha256"]
+        and type(prediction["eos"]) is int
         and prediction["eos"] == prepared["eos"]
         and fingerprint(prediction["checkpoint"]),
         "unmatched execution contract",
+    )
+    # Earlier CPU fixtures have no timing scope. Real costs require the common clock.
+    cpu = prediction["device"] == "cpu"
+    check(
+        prediction.get("fixture", cpu) is cpu
+        and (
+            cpu
+            or (
+                prediction.get("timing_scope") == SCOPE
+                and "gpus" in prediction
+                and prediction.get("fixture") is False
+            )
+        ),
+        "unmatched timing scope",
     )
     check((official_bytes is None) == (official_sha256 is None), "missing scorer commitment")
     if official_bytes is None:
