@@ -1,6 +1,6 @@
 # LaLand-V2 development results
 
-[Third cycle](cycle-three/README.md) · [Second cycle](cycle-two/README.md) · [First cycle](iterative/README.md) · [Historical finalist comparison](finalists/README.md)
+[Fourth cycle](cycle-four/README.md) · [Third cycle](cycle-three/README.md) · [Second cycle](cycle-two/README.md) · [First cycle](iterative/README.md) · [Historical finalist comparison](finalists/README.md)
 
 ## Original screen registry
 

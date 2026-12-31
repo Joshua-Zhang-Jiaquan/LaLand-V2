@@ -879,3 +879,7 @@ All four workers passed 65K qualification. During the continuation all four [sch
 ## 2026-12-31 10:16 UTC
 
 The four [fixed-read state recipes](../../experiments/icml2027/state_loop/README.md#training-and-scoring-integration) passed the private teacher and panel checks. The new development panel covers 232 causal suffixes and 40 retrieval controls. The 22 model and trainer tests and 143 recovery, ledger and gate checks passed on CPU. No student GPU results are available.
+
+## 2026-12-31 10:26 UTC
+
+All four [65K recovery jobs](cycle-four/README.md#december-31--65k-recovery-queued) were queued at priority 4 with 32 H100s committed. Each request binds the original release and its verified update 9,728 checkpoint. The maximum additional reservation is 256 H100-hours. No new updates are credited at submission.

@@ -90,3 +90,11 @@ Both configurations recovered all 40 repeated spans. Disabling memory, the point
 ### Continuing a verified recovery
 
 The [continuation supervisor](../../../scripts/icml2027-cycle-four-continue.py) requires a complete wave of four fifth-attempt receipts bound to the reviewed recovery ticket. It defaults to monitoring. Advancement requires an explicit registered endpoint and successful development checks at each intervening boundary. It keeps the original resource shape, counts the mixed-project ledger under the existing dispatch lock and verifies membership and positive project and member balances before each new submission. No jobs are created by the offline tests or by module import.
+
+## December 31 · 65K recovery queued
+
+At 10:26:40 UTC the scheduler owner verified that F1, F2, H1 and H2 were queued on the authorized alternative project. Each fifth attempt requests one eight-card H100 SXM 80 GB node at priority 4. Together the four requests commit all 32 research GPUs. The scheduler owner retains sole responsibility for dispatch and monitoring.
+
+The publication check independently matched four distinct creation receipts to the requests, the frozen worker source, the archived update 9,728 cursors and the mirrored manifests. Commitments immediately before each submission were 0, 8, 16 and 24 cards. The seed, optimizer schedule and 10B-position target per model are unchanged. The next endpoint is update 10,882 at 6,778,774,528 training positions per model.
+
+The four eight-hour limits reserve up to 256 H100-hours. This raises the screening total charged or reserved from 422.7489 to 678.7489 of 900 H100-hours. Campaign charges and reservations together reach 776.9489 of 7,500 H100-hours. Queueing contributes zero optimizer hours. The round remains at 132.2453 verified hours toward the 500-hour floor. Restart replay and the 65K development gate are pending.
