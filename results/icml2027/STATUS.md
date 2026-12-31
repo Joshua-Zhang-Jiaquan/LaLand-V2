@@ -871,3 +871,7 @@ The [16K stage](cycle-four/README.md#first-stage-complete) closed at 4,631,290,8
 ## 2026-12-31 09:38 UTC
 
 All four workers passed 65K qualification. During the continuation all four [scheduler allocations stopped simultaneously](cycle-four/README.md#65k-qualification-and-interruption). The shared checkpoint at update 9,728 passed payload and optimizer audits. Four private backup sets were verified. The ledger has 520.9489 billed campaign H100-hours and zero live commitments. The 500-hour minimum for this round remains unmet. Hold GPU resubmission pending clarification of the stop.
+
+## 2026-12-31 10:10 UTC
+
+[Job-level evidence](cycle-four/README.md#budget-diagnosis-and-recovery-check) confirms four budget terminations. The alternative-project preview passed with zero committed research cards. No jobs were submitted. The [F2 intervention](cycle-four/README.md#what-did-the-second-correction-do) found little change in causal NLL when the second correction was removed. Copy alignment remained essential for the repeated-span panel.

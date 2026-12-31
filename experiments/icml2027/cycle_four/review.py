@@ -1,5 +1,6 @@
 """Private, seed-fixed development tickets and evidence checks."""
 
+import hashlib
 import json
 import math
 
@@ -48,9 +49,112 @@ def verify_parent(private):
     return results
 
 
+RECOVERY = "e4467e43a4960eb6cf7d988c314d1ed2507dbea0232e86558faf8a2861845c10"
+
+
+def recovered_history(out, cursor, expected):
+    """Authenticate the saved prefix and separate the interrupted updates."""
+    first, step = 8954, 9728
+    raw = (out / "training.jsonl").read_bytes().splitlines(keepends=True)
+    require(
+        cursor["step"] == step
+        and len(raw) >= step + 2
+        and hashlib.sha256(b"".join(raw[:step])).hexdigest() == expected["prefix"]
+        and any(
+            sha(p) == expected["tail"]
+            for p in out.glob("replayed-*.jsonl")
+            if p.is_file() and not p.is_symlink()
+        ),
+        "recovery history mismatch",
+    )
+    restoration = read(out / "restart-9728.json")
+    require(
+        restoration["checkpoint"] == cursor
+        and restoration["world"] == 8
+        and restoration["bucket_cap_mb"] == 64
+        and restoration["credited_positions"]
+        == restoration["discarded_positions"]
+        == sum(replay.TOKENS[i] - replay.TOKENS[i - 1] for i in (9729, 9730))
+        and [r["step"] for r in restoration["updates"]] == [9729, 9730]
+        and all(
+            len(r["checks"]) == 8
+            and all(
+                entry["values"] > 0
+                and 0 <= entry["max_abs"] < math.inf
+                and set(entry["loss_differences"])
+                == {"denoise", "answers", "router", "state_loss", "objective", "grad"}
+                and all(0 <= v < math.inf for v in entry["loss_differences"].values())
+                for entry in r["checks"]
+            )
+            for r in restoration["updates"]
+        ),
+        "missing recovery replay",
+    )
+    rows = [json.loads(line) for line in raw[:step]]
+    retained = counted_hours(rows)
+    qualified = counted_hours(rows[:first])
+    require(
+        retained == expected["retained_update_hours"]
+        and qualified == expected["completed_attempt_update_hours"],
+        "inconsistent interrupted update time",
+    )
+    return retained - qualified
+
+
+def interruption(private, pilot, rid, work, remote):
+    """Only the four archived cost stops can precede the pinned recovery."""
+    archive = private / "interruptions" / "iterative-v4-9728" / rid
+    out = shared(pilot) / "results" / rid
+    ticket = read(private / "locks" / VERSION / (RECOVERY + ".json"))
+    following = work.parent / "005"
+    cursor = read(archive / "latest.json")
+    audit_record = read(archive / "verification.json")["audit"]
+    closed = read(work / "closed.json")
+    require(
+        work.name == "004"
+        and not (remote / "exit").exists()
+        and digest(ticket)
+        == RECOVERY
+        == read(following / "manifest.json")["iterative_review"]
+        and ticket["attempts"][rid] == "005"
+        and ticket["cursors"][rid] == digest(cursor)
+        and ticket["recovery"][rid]
+        == digest(
+            [
+                closed,
+                cursor,
+                {
+                    key: audit_record[key]
+                    for key in (
+                        "logged",
+                        "discarded_updates",
+                        "discarded_positions",
+                        "discarded_update_hours",
+                        "retained_update_hours",
+                        "completed_attempt_update_hours",
+                        "prefix",
+                        "tail",
+                    )
+                },
+                read(work / "manifest.json"),
+            ]
+        )
+        and closed == read(archive / "closed.json")
+        and closed["status"] == "job_stopped"
+        and read(following / "request.json")["project_id"] != ops.PROJECT
+        and hashlib.sha256(
+            read(following / "request.json")["project_id"].encode()
+        ).hexdigest()
+        == ticket["billing"],
+        "unverified interruption",
+    )
+    return recovered_history(out, cursor, audit_record)
+
+
 def charges(private, pilot, cfg, commit):
     rid = cfg.id
     elapsed = 0
+    excluded = 0.0
     history = sorted((private / "ledger" / rid).glob("*/request.json"))
     require(history, "no allocations")
     for i, path in enumerate(history, 1):
@@ -78,13 +182,16 @@ def charges(private, pilot, cfg, commit):
             and spec["phase"] == m["phase"] == phase(spec["config"]["steps"])
             and Recipe(**spec["config"]).fixed() == cfg.fixed()
             and closed["job_id"] == read(work / "receipt.json")["job_id"]
-            and closed["status"] == "job_succeeded"
-            and int(closed["running_time_ms"]) > 0
-            and (remote / "exit").read_text().split()[0] == "0",
+            and int(closed["running_time_ms"]) > 0,
             "unreconciled allocation",
         )
+        if closed["status"] == "job_succeeded":
+            require((remote / "exit").read_text().split()[0] == "0", "unclean exit")
+        else:
+            require(i == 4 and len(history) >= 5, "unreconciled allocation")
+            excluded = interruption(private, pilot, rid, work, remote)
         elapsed += int(closed["running_time_ms"])
-    return elapsed * 8 / 3600000
+    return elapsed * 8 / 3600000, excluded
 
 
 def inspect(private, pilot, arm, commit):
@@ -98,7 +205,7 @@ def inspect(private, pilot, arm, commit):
     step = latest["step"]
     run = audit.metadata(out)
     cfg = Recipe(**design(arm, run["requested"]))
-    hours = charges(private, pilot, cfg, commit)
+    hours, excluded = charges(private, pilot, cfg, commit)
     meta = audit.receipt(out, step)
     status = (out / "status").read_text().strip()
     require(
@@ -117,8 +224,7 @@ def inspect(private, pilot, arm, commit):
         and meta["world"] == run["world"] == 8
         and 0 < meta["hours"] <= hours
         # AR and lexical retrieval freeze time.weight and router.{q,k}.weight.
-        and run["params"] == 200_693_283
-        and run["trainable"] == 200_526_883,
+        and run["params"] == 200_693_283 and run["trainable"] == 200_526_883,
         "unverified endpoint",
     )
     with (out / "training.jsonl").open() as stream:
@@ -132,14 +238,17 @@ def inspect(private, pilot, arm, commit):
     if boundary <= config.ENDS[0]:
         require(layout.cases(dev) == layout.commitment(pilot), "panel mismatch")
         layout.summary(dev)
-    require(math.isfinite(dev["causal"]) and dev["causal"] > 0, "invalid development score")
+    require(
+        math.isfinite(dev["causal"]) and dev["causal"] > 0, "invalid development score"
+    )
     passed = status == "complete" and not meta.get("blocked")
     if step in config.ENDS:
         passed = passed and dev.get("promotion") is True
     return dict(
         step=step,
         positions=meta["tokens"],
-        update_hours=updates,
+        update_hours=updates - excluded,
+        interrupted_update_hours=excluded,
         trainer_hours=meta["hours"],
         scheduler_hours=hours,
         passed=passed,
@@ -209,7 +318,9 @@ def prepare(private, pilot, commit, arms, steps, minutes):
             out = private / "results" / rid
             ticket["profiles"][rid] = digest(train.profile(out))
             ticket["cursors"][rid] = digest(read(out / "latest.json"))
-            ticket["scores"][rid] = digest(read(out / f"dev-{replay.last_milestone(cursor)}.json"))
+            ticket["scores"][rid] = digest(
+                read(out / f"dev-{replay.last_milestone(cursor)}.json")
+            )
             if cursor >= 8834:
                 ticket["canonical"][rid] = digest(read(out / "canonical-8834.json"))
         else:

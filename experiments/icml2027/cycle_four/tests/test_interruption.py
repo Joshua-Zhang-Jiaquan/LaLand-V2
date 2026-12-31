@@ -73,3 +73,67 @@ def test_ambiguous_history_held(tmp_path, monkeypatch, change):
     path.write_text("".join(rows))
     with pytest.raises(ValueError):
         history(tmp_path)
+
+
+def test_scientific_credit_excludes_only_interrupted_work(tmp_path):
+    from cycle_four.review import recovered_history
+    from cycle_four import campaign as c
+
+    rows = []
+    for i, (stage, width, batch) in enumerate(c.config.STEPS[:9732], 1):
+        rows.append(
+            json.dumps(
+                dict(
+                    step=i,
+                    width=width,
+                    batch=batch,
+                    stage=stage,
+                    tokens=replay.TOKENS[i],
+                    seconds=1.0,
+                    throughput=width * batch,
+                    objective=1.0,
+                    grad=1.0,
+                    peak_board_fraction=0.8,
+                )
+            )
+            + "\n"
+        )
+    path = tmp_path / "training.jsonl"
+    path.write_text("".join(rows))
+    saved = history(tmp_path)
+    reconcile(tmp_path, 9728)
+    with path.open("a") as f:
+        f.writelines(rows[9728:9730])
+    cursor = dict(step=9728)
+    entry = dict(
+        values=1,
+        max_abs=0.0,
+        loss_differences=dict.fromkeys(
+            ("denoise", "answers", "router", "state_loss", "objective", "grad"), 0.0
+        ),
+    )
+    replay_record = dict(
+        checkpoint=cursor,
+        world=8,
+        bucket_cap_mb=64,
+        credited_positions=2097152,
+        discarded_positions=2097152,
+        updates=[dict(step=i, checks=[entry] * 8) for i in (9729, 9730)],
+    )
+    result = tmp_path / "restart-9728.json"
+    result.write_text(json.dumps(replay_record))
+    assert recovered_history(tmp_path, cursor, saved) == pytest.approx(
+        (9728 - 8954) * 8 / 3600
+    )
+    for key in (
+        "tail",
+        "prefix",
+        "retained_update_hours",
+        "completed_attempt_update_hours",
+    ):
+        with pytest.raises(ValueError):
+            recovered_history(tmp_path, cursor, {**saved, key: 0})
+    replay_record["updates"][0]["checks"].pop()
+    result.write_text(json.dumps(replay_record))
+    with pytest.raises(ValueError):
+        recovered_history(tmp_path, cursor, saved)
