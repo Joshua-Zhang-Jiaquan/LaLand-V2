@@ -4,6 +4,8 @@
 
 [Registration](DESIGN.md) · [Complete report](f2-f1-8954.json) · [Original cohort](../source_65/DESIGN.md) · [Packed development comparison](../suffix_cache/README.md)
 
+[The late checkpoint and paired changes](../suffix_trajectory/README.md) now cover the same 110 histories at update 10,882.
+
 ## What changed?
 
 A frozen neural reader supplied P on the same 28,160 targets. An external token index looked up the last four visible IDs, reranked up to four occurrences by exact agreement through sixteen IDs and pooled tied successors. The posterior weighted P against a fixed equal blend of P and the sparse distribution whenever a match existed. The comparison changes only the index horizon. The donor control exchanges the older 49,152 positions within domain, preserves the most recent 16,384 and leaves neural likelihoods untouched. A given neural input therefore stays intact even under a donor cache.

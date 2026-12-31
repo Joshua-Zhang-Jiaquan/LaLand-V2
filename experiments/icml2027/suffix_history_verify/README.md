@@ -1,6 +1,6 @@
 # Independent check of the 65K training diagnostic
 
-This replay covers only the [registered experiment](../suffix_history/DESIGN.md) at update 8,954. It authenticates the proposed summary and calls the existing read-only material loader for the original 110 training histories and recorded neural scores. The verifier never loads model weights or admits another training step.
+This replay covers only the [registered experiment](../suffix_history/DESIGN.md) at updates 8,954 and 10,882. Each step has its own hard-coded report, source and window commitments. It authenticates the proposed summary and calls the existing read-only material loader for the original 110 training histories and recorded neural scores. The verifier never loads model weights or admits another training step.
 
 ## Checks
 
@@ -14,7 +14,7 @@ The output includes descriptive pair counts in positive, negative and tied order
 
 ## Reproduction
 
-From the repository root, use the original offline CPU environment. Supply the private experiment roots, the step-8,954 archive directory with its adjacent JSON report, and the pinned summary.
+From the repository root, use the original offline CPU environment. Supply the private experiment roots, the archive directory for each step with its adjacent JSON report, and the corresponding pinned summary.
 
 ```sh
 export PYTHONPATH="$PWD/experiments/icml2027:$PWD/experiments/hl-block200:$PWD:${PYTHONPATH:-}"
@@ -22,7 +22,9 @@ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_TH
 export CUDA_VISIBLE_DEVICES="" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 python -B -m unittest discover -s experiments/icml2027/suffix_history_verify/tests
 python -B -m historical_reader suffix_history_verify --root "$ROUND_FOUR" --pilot "$PILOT" \
-  --folder "$SOURCE_65" --summary "$HISTORY_SUMMARY"
+  --step 8954 --folder "$SOURCE_65" --summary experiments/icml2027/suffix_history/f2-f1-8954.json
+python -B -m historical_reader suffix_history_verify --root "$ROUND_FOUR" --pilot "$PILOT" \
+  --step 10882 --folder "$SOURCE_65_LAST" --summary experiments/icml2027/suffix_history/f2-f1-10882.json
 ```
 
 This check is conditional on the archived neural likelihoods and reused training histories. It does not establish benchmark generalization, free-generation performance or a deployment cost.
