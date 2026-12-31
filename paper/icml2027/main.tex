@@ -238,14 +238,14 @@ Sharing one page pair preserves the exact-answer gains while
 raising answer NLL relative to separate retrieval
 (Appendix~\ref{app:shared}).
 
-A second query can also reread the same memory without repeating
-the learned state transition (Appendix~\ref{app:cycle-four}).
-At the end of 65K training, the flat two-query reader lowered
-16K loss by 0.01803 nats relative to its single-query control.
-The additional benefit from extending 4K to 16K remained uncertain.
-Swapping distant writes affected predictions through linear memory,
-yet the full reader showed no clear gain from extending to 131K
-before training at that length (Appendix~\ref{app:reach}).
+A second query can reread memory without repeating the learned
+state transition (Appendix~\ref{app:cycle-four}). After 131K
+training, the flat two-query model led its single-query control
+by 0.01439 nats on ordinary 16K text. Its extra gain from
+extending 4K to 16K remained uncertain. On continuous records,
+replacing distant text affected predictions through the linear
+state, yet the full reader showed no clear gain from extending
+65K to 131K (Appendices~\ref{app:reach} and~\ref{app:long-training}).
 
 \section{Conclusion}
 Training with a second state update improved text loss at equal

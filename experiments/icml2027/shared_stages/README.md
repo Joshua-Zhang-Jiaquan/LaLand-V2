@@ -4,6 +4,12 @@
 
 **Qwen3.5-4B had lower loss on all 16 texts.** F2 reduced the gap on 14 texts between steps 9,728 and 11,394. The mean reduction was 0.04767 bits per target byte [0.03044, 0.08072]. The evidence is limited to these repeatedly scored 4K development windows. Training continued for additional positions as the training width increased.
 
+## All four readers through 131K training
+
+On the [same 16 texts](evidence/all-11394.json), native losses in bits per UTF-8 target byte were 1.30413 for F1, 1.30816 for F2, 1.34800 for H1, 1.38314 for H2 and 0.56448 for Qwen3.5-4B. Every reader trailed Qwen on every text. F1 minus F2 was −0.00403 [−0.02069, 0.00732], so this small panel does not resolve the order of the flat readers. H1 minus H2 was −0.03514 [−0.06496, −0.01246].
+
+This panel fixes the original byte sequences at 4K. The [ordinary 16K comparison](../wide_language/README.md) scores 256 different evaluation units in nats per token. The F2 record and Qwen measurements below reproduced exactly when the three remaining readers were added.
+
 ## Step 11,394 after 7,852,516,352 training positions
 
 | Policy | F2 | F2 with pointer off | Qwen | F2 minus Qwen [paired 95% interval] |

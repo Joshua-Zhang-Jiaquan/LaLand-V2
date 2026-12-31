@@ -1,13 +1,13 @@
 # Closed optimizer work and campaign charges
 
-**429.7341 of 500 H100-hours** qualify from completed allocations. Another 98.5611 saved optimizer hours came from interrupted attempts and are excluded from that floor. Open attempts receive zero credit here. The floor by itself cannot establish effectiveness.
+**480.9067 of 500 H100-hours** qualify from completed allocations. Another 98.5611 saved optimizer hours came from interrupted attempts and are excluded from that floor. Open attempts receive zero credit here. The floor by itself cannot establish effectiveness.
 
 | Reader | Last eligible step | Credited hours | Excluded saved hours | Open through step | Reserved hours |
 |---|---:|---:|---:|---:|---:|
 | F1 | [11,514](../boundary_snapshot/evidence/F1-11514.json) | 127.6138 | 24.0397 | 11,650 | 36.9333 |
-| F2 | [11,394](../boundary_snapshot/evidence/F2-11394.json) | 110.1702 | 24.5054 | 11,514 | 40.0000 |
+| F2 | [11,514](../boundary_snapshot/evidence/F2-11514.json) | 129.1856 | 24.5054 | 11,650 | 37.3333 |
 | H1 | [11,394](../boundary_snapshot/evidence/H1-11394.json) | 110.9983 | 24.8888 | 11,514 | 40.0000 |
-| H2 | [11,002](../boundary_snapshot/evidence/H2-11002.json) | 80.9519 | 25.1271 | 11,394 | 52.2667 |
+| H2 | [11,394](../boundary_snapshot/evidence/H2-11394.json) | 113.1090 | 25.1271 | 11,514 | 40.0000 |
 
 These steps only include eligible time after closure. A reader can have a newer checkpoint in the [training inventory](../restart_audit/CONTINUATION.md).
 
@@ -17,13 +17,13 @@ These steps only include eligible time after closure. A reader can have a newer 
 |---|---:|---:|---:|---:|
 | diagnose | 44.6089 | 0.0000 | 500 | 455.3911 |
 | screen | 572.8267 | 0.0000 | 900 | 327.1733 |
-| finalist | 203.7467 | 169.2000 | 500 | 127.0533 |
+| finalist | 256.4622 | 154.2667 | 500 | 89.2711 |
 | confirmation | 0.0000 | 0.0000 | 2,400 | 2400.0000 |
 | transfer | 0.0000 | 0.0000 | 1,600 | 1600.0000 |
 | evaluate | 9.0178 | 0.0000 | 900 | 890.9822 |
 | reserve | 0.0000 | 0.0000 | 700 | 700.0000 |
-| **Campaign** | **830.2000** | **169.2000** | **7,500** | **6500.6000** |
+| **Campaign** | **882.9156** | **154.2667** | **7,500** | **6462.8178** |
 
 Charges include the [five closed diagnostics](../commitment_review/README.md) and time spent on evaluation and failed work. Open requests reserve their full duration. The aggregate room does not override a phase limit. The [evidence](evidence.json) records the attempt cutoffs for this snapshot.
 
-Private reconstruction arguments are `--cutoffs 8+ 7+ 7+ 6+`.
+Private reconstruction arguments are `--cutoffs 8+ 8+ 7+ 7+`.

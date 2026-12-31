@@ -1,6 +1,6 @@
 # The first 65K qualification
 
-[Matched development results through 131K qualification](SUMMARY.md) · [Current training record](../../../results/icml2027/cycle-four/README.md)
+[Matched development results by stage](SUMMARY.md) · [Current training record](../../../results/icml2027/cycle-four/README.md)
 
 The [step 8,954 replay](evidence/windows-8954.json) covers four separate 200.69M-parameter readers trained to 4,757,120,000 positions each. Each reader completed 120 updates at 65,536 tokens after the short-context stage. The [comparison](DESIGN.md) concerns development performance at one checkpoint and one training seed. The formal end-of-stage review is later.
 

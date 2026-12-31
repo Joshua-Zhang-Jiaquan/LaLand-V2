@@ -13,6 +13,14 @@ Each stage comparison stands alone.
 | 262,144 | 11,514 | 11,650 | 136 |
 | 524,288 | 11,770 | 11,778 | 8 |
 
+## What did the last 392 updates at 131K change?
+
+The [paired observations](evidence/step-11394.json) follow 822,083,584 more training positions after the initial profile. On 40 constructed histories, F2's gain from 4K to 131K rose by 0.00038 nats per target [−0.00381, 0.00465]. Exactly 20 histories improved and 20 regressed. F1's change was +0.00058. The paired difference was −0.00019 [−0.00309, 0.00286].
+
+F2 switched to the latest value on three revisions and lost it on one. H1 gained five and lost one. Both H2 and F1 had fewer changes. See the [earlier starting point](../fixed_131/README.md) for the comparison over all 512 updates.
+
+## Reproduction
+
 Run from the experiment directory with the same NumPy environment used for
 the window reports. The command writes only an aggregate JSON record to stdout.
 

@@ -4,6 +4,12 @@
 
 ## Latest development evidence
 
+**All four readers finished 131K training.** [F2 had the lowest ordinary 16K loss](cycle-four/README.md#december-31--all-four-readers-finish-131k-training) at 3.72807. H2 chose the latest revision most often, in 34 of 40 prompts. Every model had higher loss on full constructed 131K histories than on the final 4K. The [same-history comparison](../../experiments/icml2027/fixed_131/TABLES.md) found no clear improvement in F2's use of distant history over the 131K training stage.
+
+**Does the second query earn its cost?** F2 beat both observed F1 controls at the [primary 11,264 comparison](../../experiments/icml2027/wide_clock/TABLES.md). At the [131K stage endpoint](../../experiments/icml2027/terminal_cost/TABLES.md), F2's estimated ordinary advantage was 0.3594% [0.1709%, 0.5397%] at matched optimizer time. This remains below the required lower bound. [Qwen3.5-4B](../../experiments/icml2027/shared_stages/README.md) led every reader on all 16 shared texts.
+
+**First 262K flat profiles.** At 8.356B training positions, F2 scored [3.70007 against F1's 3.71614](cycle-four/README.md#december-31--flat-readers-at-the-first-262k-profile) on ordinary 16K text. The next [controlled measurement](../../experiments/icml2027/short_reader_262/DESIGN.md) asks how much neural context the sparse lookup actually needs.
+
 **Training at 262K.** F1 reached [8.356B positions](cycle-four/README.md#december-31--first-262k-profile). Its 262K training speed was within 0.1% of the 131K measurement, with 46.59% periodic activity and 8.44 GiB mean memory per card. Whether the larger context improves prediction remains open.
 
 **Decoding at 131K.** Preparing BF16 weights once and updating the projections one token at a time cut [one-thread CPU time](../../experiments/icml2027/aligned_time/README.md) by a paired median of 28.65%. Retaining the original attention dimensions removed the observed discrepancy on two generated prompts. The evaluation decoder and training configuration remain unchanged.

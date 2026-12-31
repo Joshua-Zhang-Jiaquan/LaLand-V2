@@ -313,3 +313,26 @@ The [profile throughput](../../../experiments/icml2027/width_activity/TABLES.md)
 The 262K activity measurements covered all 99 eligible updates. Two updates had gaps longer than three seconds. The endpoint overstated periodic activity by 39.18 percentage points. The board peak was 8.51 GiB per GPU. Both periodic activity and memory remain far below the utilization target.
 
 F1's ordinary language NLL was 3.71614 at 16K and 3.71723 at 4K. The 262K figure refers to training length. The next matched comparison needs the other three readers at the same number of positions.
+
+## December 31 · All four readers finish 131K training
+
+At 7,852,516,352 positions, all four readers passed the bilingual [training criteria](../../../experiments/icml2027/gate_margins/DECISIONS.md). On exact retrieval each reader answered 40 of 40 intact prompts and zero after removal. With an unrelated key changed, H2 missed one and the others recovered all 40. Revision accuracy and prediction loss favor different readers.
+
+| Reader | Ordinary 16K NLL | Constructed 131K NLL | 4K minus 131K NLL | Latest / stale | Shared 4K bits per target byte |
+|---|---:|---:|---:|---:|---:|
+| F1 | 3.74246 | 4.58931 | −0.02353 | 20 / 20 | 1.30413 |
+| F2 | 3.72807 | 4.56422 | −0.02241 | 26 / 14 | 1.30816 |
+| H1 | 3.88086 | 4.79632 | −0.04117 | 33 / 7 | 1.34800 |
+| H2 | 3.96754 | 4.87760 | −0.03986 | 34 / 6 | 1.38314 |
+
+The [long-window report](../../../experiments/icml2027/window_gain/SUMMARY.md) covers 40 constructed histories, 40 separate controlled retrievals and 256 ordinary development texts. All four readers had lower loss with the 4K crop of the constructed histories. At the same fixed 131K length, [F2's gain from longer input](../../../experiments/icml2027/fixed_131/TABLES.md) changed by +0.00025 during the entire 131K stage. The change beyond F1 was −0.00016 [−0.01166, 0.01134] in the joint band. The results do not establish a training benefit for distant context.
+
+**What did the second query buy?** At step 11,264, the registered [ordinary comparison](../../../experiments/icml2027/wide_clock/README.md) estimated 0.01646 nats lower loss for F2 at equal optimizer time. The estimate was positive even at both observed F1 controls. At the stage endpoint, [matching to the cheaper endpoint](../../../experiments/icml2027/terminal_cost/TABLES.md) estimated a 0.3594% reduction [0.1709%, 0.5397%]. The lower bound falls short of the 0.5% target. H2 trailed H1 by 2.285% at matched estimated cost. All four readers stayed behind [Qwen3.5-4B](../../../experiments/icml2027/shared_stages/README.md) at 0.56448 bits per target byte on all 16 shared 4K texts.
+
+## December 31 · Flat readers at the first 262K profile
+
+At 8,355,832,832 positions, F2 scored 3.70007 against 3.71614 for F1 on the [ordinary 16K panel](../../../experiments/icml2027/wide_language/TABLES.md). The reduction was 0.01607 nats [0.00920, 0.02288]. The extra advantage of increasing the evaluation length from 4K to 16K was +0.00016 [−0.00171, 0.00195]. This does not measure 262K language quality.
+
+F2 sustained [58,788 positions/s](../../../experiments/icml2027/width_activity/TABLES.md) across 100 measured updates on eight cards. Periodic device activity averaged 46.31% over all 99 eligible intervals, compared with 84.63% at their endpoints. Mean memory use was 8.44 GiB per card. These values leave considerable room for optimization. The training recipe stayed fixed to preserve the comparison.
+
+F2's first admission attempt encountered an API read failure during the preflight check. An independent query confirmed no new allocation or ledger entry. The reviewed continuation was submitted once. Its two replayed updates passed 16 rank checks with no scalar discrepancy and a maximum sampled difference of 4.66 × 10⁻¹⁰. H2 started its own 120-update 262K qualification. The [closed training account](../../../experiments/icml2027/stage_account/TABLES.md) at this point was 480.9067 eligible hours. This excludes open jobs and 98.5611 hours of saved work from interrupted allocations.

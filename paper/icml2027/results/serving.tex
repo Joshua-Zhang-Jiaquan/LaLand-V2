@@ -1,0 +1,63 @@
+\subsection{Decoder cost and numerical agreement}
+We replayed trained F2 (step 11,394, seed 42) on one CPU thread
+in BF16 at batch one. Timing used one generated 130,816-token
+prefix with repeated token IDs, two queries per block and 64
+forced decisions. Each timing study ran 20 requests. We excluded
+one warmup per path and retained four counterbalanced orders.
+
+\begin{table}[!ht]
+\caption{Generated CPU requests. First and Total are median
+within-order ratios of reference to modified process time through
+the first decision and the full request. Saved gives the number
+of vocabulary table casts avoided. Logits and IDs count changed logit
+vectors and greedy choices in separate forced checks
+(repeated prefix / no lexical hits, 64 each).}
+\label{tab:serving}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Change & Saved & First & Total & Logits & IDs \\
+\midrule
+Append, cache off & -- & 1.007 & 1.112 & 26/58 & 0/1 \\
+Append & 0 & 1.001 & 1.126 & 26/58 & 0/1 \\
+Prepare & 63 & 1.007 & 1.360 & 0/0 & 0/0 \\
+Append on replica & 0 & 1.003 & 1.183 & 26/58 & 0/1 \\
+Prepare + append & 63 & 1.015 & 1.608 & 26/58 & 0/1 \\
+Fixed on replica & 0 & 1.024 & 1.064 & 0/0 & 0/0 \\
+Prepare + fixed & 63 & 1.017 & 1.402 & 0/0 & 0/0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:serving} uses a full 32-slot decoder as reference.
+The first study disabled the autocast weight cache and did
+not count casts. Later timings include setup, prefill and
+synchronous release. The reference uses native autocast caching
+except in rows marked \emph{on replica}, where both paths use
+prepared weights. With full decoding, preparation reduced
+median CPU time from 14.877 to 10.929 seconds. It reduced
+weight conversions from 4,211,733,891 to 200,603,011 values and added
+382.96 MiB of tensor payload with the source resident.
+Peak memory was unmeasured. Preparation preserved the dense
+outputs and decisions within each decoder.
+
+Caching keys and values and appending one slot per decision
+reduced projected positions per layer
+from 2,048 to 64. The variable attention shape changed one
+greedy choice. Rows sharing a shape reuse the same numerical
+check. Restoring only the key or query dimension eliminated
+the flip but left 9 or 58 unequal logit vectors, respectively,
+on the no-hit input. In two runs, restoring both dimensions (\(32\times80\))
+matched all 128 vectors and choices while restoring the full
+attention matrix cost.
+
+A separate timing run restored both axes (fixed). On prepared
+weights, full to fixed time ratios ranged from 1.060
+to 1.078 across orders. All four paths matched the
+original dense traces on both forced inputs. With free generation
+on the same prefixes, the original and prepared fixed paths also
+matched all 64 choices per prefix. These generated inputs
+cannot establish general equivalence,
+language quality or accelerator speed.

@@ -2,6 +2,12 @@
 
 The [design](DESIGN.md) fixes the checkpoint grids, two clocks and estimands before any of these stages close. [Replay](run.py) reconstructs each four-reader development comparison on the corresponding grid and checks the [training log](clocks.py) through its last step. A missing save, a changed interval or a missing member of a pair blocks the calculation. A later stage can finish independently of an earlier report.
 
+## First stage endpoint at 131K
+
+F1 reached step 11,394 in 132.87 retained optimizer hours. F2 needed 1.36% more time. Interpolating F2 to F1's time yields [0.3594% lower ordinary 16K loss](TABLES.md) [0.1709%, 0.5397%]. Its estimated additional advantage for extending the scoring input from 4K to 16K was 0.00101 nats [−0.00106, 0.00288]. H2 had 2.285% higher loss than H1 at their common time.
+
+These estimates are interim. The main endpoint remains step 11,778. The [separate comparison](../wide_clock/README.md) fixes an earlier two-read checkpoint and interpolates the one-read control. Here we fix the cheaper stage endpoint and interpolate the more expensive reader. The two estimates address different budgets.
+
 For a completed stage, use the restricted training mount with the published [ordinary](../wide_language) and [boundary](../boundary_snapshot) receipts. Run from `experiments/icml2027`. Set `ROUND` to the private round-four root and `REVIEW` to your private output directory. The evaluator reads the archived update records, sidecars and development reports. It does not run a model or open the confirmation and test panels.
 
 ```sh

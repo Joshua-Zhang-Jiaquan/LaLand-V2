@@ -69,7 +69,11 @@ Run the standard-library checks from this directory.
     python window_records.py --render
     python cycle_four_records.py --render
     python reach_records.py --render
-    python -m unittest -q test_decoder_records test_stack_records test_copy_records test_operator_records test_shared_records test_value_records test_placement_records test_lookup_records test_frequency_records test_precision_records test_language_records test_joint_records test_loop_records test_read_records test_gate_records test_window_records test_correction_records test_coverage_records test_cycle_four_records test_reach_records test_inventory
+    python long_records.py --render
+    python index_records.py --render
+    python serving_records.py --render
+    python fixed_records.py --render
+    python -m unittest -q test_decoder_records test_stack_records test_copy_records test_operator_records test_shared_records test_value_records test_placement_records test_lookup_records test_frequency_records test_precision_records test_language_records test_joint_records test_loop_records test_read_records test_gate_records test_window_records test_correction_records test_coverage_records test_cycle_four_records test_reach_records test_long_records test_index_records test_serving_records test_fixed_records test_inventory
     python verify.py
 
 The independent graph checks require NumPy. The [operator verifier](../../experiments/icml2027/long_probe/README.md) checks the registered source identity, full safety schema, thresholds and timing arithmetic. Run these commands from this directory.
@@ -92,7 +96,13 @@ Run this check from this directory after integration with the published aggregat
 
 [Language quality and distant history](results/reach.tex) uses eight more records. It compares all four readers after 65K training, checks the optimizer-time estimate against both observed endpoints and distinguishes the overall cache improvement from the effect of its oldest entries. The 36 pairs at 131K come from later training packets. They describe the model before 131K training and cannot guide model selection. The native Qwen comparison uses a separate 16-text development panel.
 
-The checker reads 11 pilot aggregates, one synthetic order probe and 139 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 32 tables and 146 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
+[Training through 131K](results/long_training.tex) compares training exposure and observed optimizer time. Nine new records connect ordinary 16K language loss, the 131K development panel, a shared 4K comparison with Qwen3.5-4B and the paired source intervention. Read the estimates alongside the 65K results. Training time, examples and window length all change.
+
+[The same evaluation length across two stages](results/fixed.tex) checks both 131K evaluations against the same histories, preserving the distinction between absolute loss and improvement from longer input. Its 17 additional files include the study aggregate, eight decision summaries and the eight checkpoint receipts.
+
+[Exact matches at distance](results/guarded.tex) uses five records on the same training histories. The bound concerns cumulative regret against a specified shorter index. It cannot guarantee a gain on most sequences. [Serving cost](results/serving.tex) uses four separate CPU records. It distinguishes one-thread timings under fixed prompts from numerical checks and makes no extrapolation to H100s.
+
+The checker reads 11 pilot aggregates, one synthetic order probe and 174 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 36 tables and 165 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
 
 | Evidence | Aggregate files | Scope |
 |---|---|---|

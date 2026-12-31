@@ -2,6 +2,12 @@
 
 [Checkpoint comparisons](TABLES.md) · [Effect definitions](../wide_effect/README.md) · [Evidence checks](../wide_save/README.md)
 
+## First 262K profile at step 11,514
+
+F2 led F1 on ordinary 16K text by [0.01607 nats per target](TABLES.md) [0.00920, 0.02288]. At equal exposure the relative reduction was 0.432%. The change in the advantage since the end of 131K training was +0.00168 [−0.00175, 0.00533]. The additional advantage from 4K to 16K was +0.00016 [−0.00171, 0.00195]. The 262K width describes training. The ordinary texts end at 16K.
+
+At the 131K boundary H2 trailed H1 by 0.08668 nats [0.07441, 0.09945] on the same ordinary metric. Even the stronger H1 trailed F2 by 0.15280 [0.13169, 0.17299]. The [constructed histories](../window_gain/SUMMARY.md) show why the ordinary prediction ranking cannot stand in for answer revisions.
+
 ## At the end of 131K training
 
 F2 had lower 16K loss than F1 at all six checkpoints. At 7,852,516,352 training positions the two readers scored **3.72807 and 3.74246**, respectively. The difference was 0.01439 nats per target [0.00723, 0.02123]. Its point estimate was positive in all four domains, from 0.00315 in QA to 0.02487 in English. English and Chinese contributed most of the difference.

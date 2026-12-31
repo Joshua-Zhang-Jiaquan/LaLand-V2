@@ -8,6 +8,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PINS = {
     11136: "716244357671c4ff28aa495e4075ca7a21e19ef565d0052039d431960d7a21b4",
+    11264: "6be6b8dd5fb48d795bf8e93e00c368e5c1540dbf6c34a3bb3000bd811985250c",
 }
 CLOCKS = {"credited_hours": "Optimizer", "trainer_hours": "Trainer"}
 

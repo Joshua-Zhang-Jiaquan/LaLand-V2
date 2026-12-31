@@ -1,6 +1,6 @@
 # Training activity after warmup
 
-Activity records are pending for 262,144 (F2, H1, H2), 524,288 (F1, F2, H1, H2). Missing entries carry no assessment of progress or eligibility.
+Activity records are pending for 262,144 (H1, H2), 524,288 (F1, F2, H1, H2). Missing entries carry no assessment of progress or eligibility.
 
 ## Paired activity on eight H100s
 
@@ -19,6 +19,7 @@ Gap is endpoint minus periodic busy. Its 95% interval uses 4,000 circular bootst
 | [H1](evidence/H1-131072.json) | 131,072 | [11,002](../boundary_snapshot/evidence/H1-11002.json) | 99/99 | 1,775 | 90.23% | 45.29% | +44.94 [+44.24, +45.66] | -2.38 | -0.67 |
 | [H2](evidence/H2-131072.json) | 131,072 | [11,002](../boundary_snapshot/evidence/H2-11002.json) | 99/99 | 1,810 | 90.44% | 45.10% | +45.34 [+44.47, +46.04] | -2.66 | +0.31 |
 | [F1](evidence/F1-262144.json) | 262,144 | [11,514](../boundary_snapshot/evidence/F1-11514.json) | 99/99 | 3,480 | 85.78% | 46.59% | +39.18 [+38.29, +40.10] | -1.36 | -3.48 |
+| [F2](evidence/F2-262144.json) | 262,144 | [11,514](../boundary_snapshot/evidence/F2-11514.json) | 99/99 | 3,528 | 84.63% | 46.31% | +38.31 [+37.49, +39.05] | -2.19 | -0.28 |
 
 ## Throughput and sampled board use
 
@@ -35,5 +36,6 @@ Eight-card training rates use the 100 measured update durations. The rate ratio 
 | H1 | 131,072 | 58,386 | 0.806× | 8.31 [8.37] | 234.6 | 32.15 | 98/99 | 10.43% |
 | H2 | 131,072 | 57,314 | 0.796× | 8.34 [8.47] | 229.0 | 31.97 | 99/99 | 10.47% |
 | F1 | 262,144 | 59,591 | 0.801× | 8.44 [8.51] | 241.3 | 32.40 | 97/99 | 10.60% |
+| F2 | 262,144 | 58,788 | 0.788× | 8.44 [8.47] | 238.5 | 32.46 | 99/99 | 10.59% |
 
 For each observed update we multiply the sum of the eight boards’ mean sampled power by update duration and divide by physical positions. Polling can miss brief changes. Host and facility energy are excluded. These single-seed comparisons span different training stages. GPU busy alone cannot identify useful throughput or establish a speedup from context length. See the [sampling protocol](README.md).

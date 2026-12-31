@@ -1,0 +1,14 @@
+\paragraph{Matched 131K histories.}
+We scored the same 256 targets per history on 40 constructed
+development histories (20 per language). Let \(G\) be 4K minus
+131K loss in nats per target. Positive values favor 131K.
+For F2, \(G\) was \(-0.02266\) at step 10,882 and
+\(-0.02241\) at 11,394, a change of
+\(+0.00025\). The change for F2 minus the change for F1
+was \(-0.00016\) (simultaneous 95\% band
+\([-0.01166,+0.01134]\) over four flat-reader contrasts,
+10,000 paired history resamples within language).
+At fixed F2 weights from step 10,882, 65K minus 131K loss
+was \(-0.00099\).
+This exploratory interim comparison reuses one seed and
+cannot separate training width from additional exposure.

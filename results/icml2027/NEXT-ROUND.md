@@ -2,6 +2,10 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
+**December 31, 23:43 UTC.** Keep all four readers through their registered checks. Prioritize the F2 versus F1 analysis. Require evidence that the hierarchy improves the result per unit of training time before considering a further hierarchical trial. Exact answers with obvious lexical matches are insufficient evidence for the natural-language objective. Continue tracking stale revisions even at a perfect single-key score.
+
+The [registered shorter-reader experiment](../../experiments/icml2027/short_reader_262/DESIGN.md) will compare the full neural path with a 4K neural reader paired with a 262K sparse index. Preserve the exact same target tokens. Retain both the shortened and exchanged index controls before claiming value from evidence more than 131,072 positions away. Treat the work of building that index separately from the work of running the neural reader.
+
 **December 31, 22:51 UTC.** Retain the original decoder for language scoring. Use the [numerically matched candidate](../../experiments/icml2027/aligned_time/README.md) to measure the effect of shortening the neural prefix with the full sparse index. Check both generated requests against each corresponding full-block reference before measuring speed. Separately test whether [reducing the influence of older linear writes](../../experiments/icml2027/aged_linear/DESIGN.md) can retain the benefit of correct distant history.
 
 **December 31, 22:19 UTC.** Use the registered [primary training cost comparison](../../experiments/icml2027/wide_clock/DESIGN.md) after all four ordinary saves at 11,392. Retain the [simpler full-history control](../../experiments/icml2027/strict_compare/README.md) in any follow-up on lexical access. The split policy reduced mean harm but lost slightly to that control on mean NLL. Test gains on broader evidence before using them for a recipe decision.

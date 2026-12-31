@@ -919,3 +919,7 @@ The two flat readers [completed 131K training](cycle-four/README.md#december-31-
 ## 2026-12-31 23:20 UTC
 
 [F1 qualified at 262K](cycle-four/README.md#december-31--first-262k-profile) and started the continuation to step 11,650. Across eight cards the post-warmup rate was 59,591 positions/s. All four readers were active. The [fixed 131K analysis](../../experiments/icml2027/fixed_131/README.md) will compare the same histories at different training stages.
+
+## 2026-12-31 23:43 UTC
+
+[Four 131K endpoints](cycle-four/README.md#december-31--all-four-readers-finish-131k-training) and the [two flat 262K profiles](cycle-four/README.md#december-31--flat-readers-at-the-first-262k-profile) passed verification. All four readers were running at 262K. F2 led the ordinary metric, H2 had the most correct revisions at 131K, and Qwen3.5-4B led the shared 4K panel. The [working paper](../../paper/icml2027/README.md) includes the 131K comparisons.

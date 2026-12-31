@@ -1,0 +1,112 @@
+\subsection{Does training at 131K change the value of history?}
+\label{app:long-training}
+After 512 more updates on 131,072-position sequences, each
+reader had seen 7,852,516,352 positions. We kept the same
+four models and training seed. We compare ordinary prediction,
+controlled edits to packed histories and continuous records
+separately.
+
+\begin{table}[!ht]
+\centering
+\caption{Step 11,394. Mean NLL in nats for the last 256 targets.
+Text uses 256 ordinary 16K documents. Packed compares a full
+131K history with its final 4K on 40 constructed histories.
+Latest counts exact answers after a revision.}
+\label{tab:long-training}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrc}
+\toprule
+Reader & Text & Packed & 4K minus 131K [95\%] & Latest \\
+\midrule
+F1 & 3.74246 & 4.58931 & \(-0.02353\;[-0.03517,-0.01312]\) & 20/40 \\
+F2 & 3.72807 & 4.56422 & \(-0.02241\;[-0.03463,-0.01157]\) & 26/40 \\
+H1 & 3.88086 & 4.79632 & \(-0.04117\;[-0.05935,-0.02454]\) & 33/40 \\
+H2 & 3.96754 & 4.87760 & \(-0.03986\;[-0.05427,-0.02667]\) & 34/40 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Ordinary prediction.}
+In Table~\ref{tab:long-training}, F1 minus F2 loss on ordinary
+text was \(+0.01439\;[+0.00723,+0.02123]\).
+The additional gain from extending 4K to 16K was
+\(+0.00041\;[-0.00178,+0.00238]\) for F2 relative to F1.
+The relative 16K loss reduction was
+\(+0.385\%\;[+0.163,+0.606]\) with an approximate
+simultaneous 95\% band over six fixed observations during
+this stage. We used the maximum absolute centered deviation
+in bootstrap standard errors, resampling documents jointly
+across observations. The band omits training variation and earlier model search.
+
+\paragraph{Common training cost.}
+The second flat query changed retained optimizer time by
+\(+1.36\%\)
+at equal exposure. We fixed the cheaper endpoint within
+each clock.
+At 132.87 aggregate H100-hours of retained optimizer time,
+we interpolated F2's document losses
+between steps 11,264 and 11,392. The estimated relative
+reduction was \(+0.359\%\;[+0.171,+0.540]\).
+Using the two observed checkpoints gave
+\(+0.296\%\) and
+\(+0.372\%\), respectively.
+At 142.33 aggregate H100-hours of recorded trainer time,
+we interpolated F2's document losses
+between steps 11,264 and 11,392. The estimated relative
+reduction was \(+0.366\%\;[+0.174,+0.548]\).
+Using the two observed checkpoints gave
+\(+0.296\%\) and
+\(+0.372\%\), respectively.
+The intervals condition on the observed times and ignore
+interpolation error. These clocks measure training.
+On 16 shared texts the native F2 and
+Qwen3.5-4B losses were 1.30816
+and 0.56448 bits per UTF-8 target byte.
+
+\paragraph{History interventions.}
+All four readers recovered all 40 intact values and none
+after removal. With an unrelated key edited, F1, F2 and H1
+remained correct in all 40 cases and H2 in 39.
+The shortest original gap was
+6,988 positions. These recall counts cannot establish retrieval
+at the full window length. Table~\ref{tab:source-change}
+instead repeats the continuous-record comparison from
+Appendix~\ref{app:reach} before any of its scheduled packets
+entered training.
+
+\begin{table}[!ht]
+\centering
+\caption{F2 on 36 pairs of continuous training histories.
+Each row gives the effect at step 11,394 and its paired change
+since step 10,882 in nats per target. Positive estimates favor
+longer input, the original prefix, the original linear state or
+the second query, respectively.}
+\label{tab:source-change}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+Contrast & At 131K [95\%] & Change [95\%] \\
+\midrule
+Length & \(-0.00166\;[-0.00707,+0.00416]\) & \(+0.00068\;[-0.00051,+0.00187]\) \\
+Exchange & \(+0.00257\;[-0.00308,+0.00891]\) & \(+0.00059\;[-0.00096,+0.00214]\) \\
+Linear memory & \(+0.00369\;[+0.00121,+0.00622]\) & \(-0.00014\;[-0.00187,+0.00174]\) \\
+Second read & \(+0.00008\;[-0.00019,+0.00037]\) & \(+0.00015\;[-0.00023,+0.00056]\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Length compares 65K and 131K. Exchange replaces text more
+than 65,536 positions away. To isolate linear memory, we fixed
+the ordered sparse pages and disabled the copy pointer. Removing
+both linear paths as well eliminated every exchange effect on
+the target losses at both checkpoints. Second read disables
+the query correction at fixed weights on the intact 131K history.
+
+With the exception of the simultaneous band, intervals use
+the pointwise percentiles of 10,000 joint bootstrap draws
+within domain or language. We resampled the two directions
+of each exchange as one unit. The 33 math and three English
+pairs are training data with possible duplication. Repeated
+development observations cannot replace held-out tests.

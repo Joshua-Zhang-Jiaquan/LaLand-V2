@@ -246,6 +246,14 @@ def verify(source):
     from coverage_records import verify as verify_coverage, SOURCES as COVERAGE_INPUTS
     from cycle_four_records import verify as verify_four, SOURCES as FOUR_INPUTS
     from reach_records import verify as verify_reach, SOURCES as REACH_INPUTS
+    from long_records import verify as verify_long, SOURCES as LONG_INPUTS
+    from index_records import verify as verify_index, SOURCES as INDEX_INPUTS
+    from serving_records import verify as verify_serving, SOURCES as SERVING_STUDIES
+    from fixed_records import verify as verify_fixed, SOURCES as FIXED_INPUTS, BOUNDARIES
+    verify_fixed()
+    verify_long()
+    verify_index()
+    verify_serving()
     verify_four()
     verify_reach()
     previous = set().union(
@@ -255,17 +263,31 @@ def verify(source):
         PINNED, STACK_INPUTS, COPY_INPUTS, SHARED_INPUTS,
         {"screens/" + k for k in SOURCES | EXTRA if k != INITIAL},
     )
-    check(previous.isdisjoint(REACH_INPUTS), "Duplicate reach input")
+    additions = (
+        (REACH_INPUTS, 8), (LONG_INPUTS, 9), (INDEX_INPUTS, 5),
+        ({d + "/trained-11394.json" for d in SERVING_STUDIES}, 4),
+    )
+    for group, size in additions:
+        check(len(group) == size and previous.isdisjoint(group), "Duplicate or missing input")
+        previous.update(group)
+    fixed = set(FIXED_INPUTS) | set(BOUNDARIES)
+    check(len(fixed) == 19 and (fixed & previous) == {
+        "window_gain/evidence/windows-10882.json", "window_gain/evidence/windows-11394.json",
+    }, "Unexpected shared references in fixed-window analysis")
+    previous.update(fixed)
     verify_coverage()
     verify_correction()
     verify_gates()
     verify_window()
-    for artifact in ("gates", "window", "correction", "coverage", "cycle_four", "reach"):
+    for artifact in (
+        "gates", "window", "correction", "coverage", "cycle_four", "reach",
+        "long_training", "fixed", "guarded", "serving",
+    ):
         check(appendix.count(r"\input{results/" + artifact + "}") == 1, "Missing control evidence")
     manuscript = expand(main)
     table_count, data_rows = inventory(manuscript)
-    check(table_count == len(tables)+26 and
-          data_rows == n+97+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES),
+    check(table_count == len(tables)+30 and
+          data_rows == n+116+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES),
           "Table inventory differs from verified row counts")
     bib = (ROOT / "references.bib").read_text()
     entries = re.findall(r"@\w+\{([\w-]+),", bib)
@@ -278,7 +300,7 @@ def verify(source):
     check(r"\usepackage{icml2027}" in main and r"\icmlauthor{Anonymous Authors}" in main,
           "Review style")
     check("github.com/" not in manuscript + bib, "Repository link in paper")
-    total_inputs = 1 + len(previous) + len(REACH_INPUTS)
+    total_inputs = 1 + len(previous)
     check("initial fully masked slot-zero argmax" in " ".join(results.split())
           and "Initial counts correct" in routing,
           "Incorrect initial top-1 description")

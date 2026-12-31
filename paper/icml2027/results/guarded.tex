@@ -1,0 +1,58 @@
+\subsection{Does access to older exact matches help most histories?}
+\label{app:guarded}
+We kept F2's neural computation fixed at 65K after 131K
+training. We compared two exact continuation indices using
+the same 36 pairs as Table~\ref{tab:source-change}. The
+buffered predictor \(B\) keeps the last 65,792 positions and
+\(F\) uses all 131,072. Each index includes the scored suffix,
+appended only as its targets become visible. \(S\) uses a
+distant match only when it extends the best buffered match
+and exceeds four tokens. The indices share one ordered lookup.
+Each supplies the continuation posterior in
+Appendix~\ref{app:reach}.
+
+An equal mixture assigns half the sequence probability to
+\(B\) and half to \(F\) or \(S\). A guarded mixture instead
+assigns \(\beta=2^{-1/4}\) to \(B\) and divides the rest
+equally between \(F\) and \(S\). All predictions use weights
+updated from the previous targets. Since its cumulative
+probability is at least \(\beta\) times that of \(B\),
+the guarded mixture loses at most a quarter bit against
+\(B\) over any prefix of one continuation. Individual target
+losses can increase by more.
+
+\begin{table}[!ht]
+\centering
+\caption{The baseline is \(B\). Gain is the reduction in
+mean NLL. Worse counts histories with an increase among 72.
+Harm averages the positive part of the increase in per-history
+mean NLL across all 72. Units are nats per target.}
+\label{tab:guarded}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrr}
+\toprule
+Policy & Gain [95\%] & Worse & Harm \\
+\midrule
+Full & \(+0.00450\;[-0.00225,+0.01271]\) & 46 & 0.004588 \\
+Equal, full & \(+0.00765\;[+0.00154,+0.01541]\) & 46 & 0.001025 \\
+Equal, strict & \(+0.00467\;[+0.00036,+0.01050]\) & 24 & 0.000454 \\
+Guarded & \(+0.00756\;[+0.00191,+0.01482]\) & 44 & 0.000182 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Exchanging the distant text raised guarded loss by
+\(+0.00762\;[+0.00198,+0.01487]\). The three pairs with the largest
+gains account for 71.7\% of positive
+pair gains. Excluding them leaves a mean gain of
+0.00221 and the median across the
+original pairs is -0.00010.
+
+Keeping \(\beta\) fixed and allocating the remainder entirely
+to \(F\) lowered loss relative to splitting by
+\(0.0001901\;[0.0000007,0.0004068]\).
+Thus the mean gain over \(B\) does not demonstrate a benefit
+from the stricter alternative. These exploratory comparisons
+reuse training data and multiple related policies. Neither the
+intervals nor the loss bound imply an advantage on new text.
