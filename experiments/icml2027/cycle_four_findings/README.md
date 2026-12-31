@@ -41,7 +41,7 @@ The [frozen F2 comparison](../read_tradeoff/README.md) asks how much accuracy on
 - [End-to-end CPU timing](../reader_cost/README.md) on matched generated IDs reduced median prefill from 2.298 to 0.590 seconds when shortening the prefix and using a single query. The median paired CPU-time ratio over the entire request was only 1.081. Later decoding dominated the total. No H100 inference speedup has been measured.
 - The [pinned interval inventory](../boundary_snapshot/TABLES.md) compares update-end samples with the periodic GPU monitor. The [matrix work model](../width_work/README.md) predicts about 2.39 times as much work per 131K update as at 65K under the observed replay pattern. Verify the actual trace before using that forecast. No optimization was applied to these live workers.
 
-- [Request-local BF16 weights](../reader_cast/TABLES.md) reduced CPU time for 64 synthetic decisions on F2 by a factor of 2.35 versus uncached inference. A second process gave 2.31. First prediction time stayed similar. The 381 MiB of retained copies and a timed native-cache baseline both matter for deployment.
+- [Request-local BF16 weights](../reader_cast/TABLES.md) reduced CPU time for 64 synthetic decisions on F2 by a factor of 2.35 versus uncached inference. A second process gave 2.31. First prediction time stayed similar. A [six-triplet control](../cast_control/README.md) gave a 1.312× median paired speed ratio versus native autocast caching. The request cache held 381 MiB of BF16 copies.
 
 ## Context exposure and cost
 

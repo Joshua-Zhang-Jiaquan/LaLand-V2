@@ -106,3 +106,25 @@ At 13:14 UTC the scheduler owner reported all four readers running on 32 H100s. 
 On the same 256 development suffixes at update 10,240, F2 scored 3.81143 nats per token and F1 scored 3.82452 with 16K input. F2's advantage was 0.01309 [0.00584, 0.02036]. The extra improvement from 4K to 16K for F2 relative to F1 was 0.00043 [−0.00134, 0.00227]. The second interval includes zero. The 65K training width differs from the 16K input used for these scores.
 
 The [evidence overview](../../../experiments/icml2027/cycle_four_findings/README.md) separates trained-reader effects from lexical copying. A longer lookup cache helped on continuous training histories, while the packed development comparison remained inconclusive. The scheduled 65K gate and supplemental 131K check remain pending.
+
+## December 31 · The first three 65K decisions
+
+At 15:56 UTC, three readers had passed their 65K development boundary and supplemental 131K probe. Each finished the stage at 6,778,774,528 training positions. Checks on the saved weights, earlier reference panels and terminal receipts preceded each new request. H2 remained at 65K. It is excluded from this endpoint comparison until it reaches the same step.
+
+| Reader | Ordinary 16K NLL at step 10,882 | English region / net | Chinese region / net | Next allocation |
+|---|---:|---:|---:|---|
+| F1 | 3.80475 | 20 / +20 | 20 / +20 | 131K qualification |
+| F2 | 3.78672 | 20 / +20 | 20 / +20 | 131K qualification |
+| H1 | 3.94615 | 20 / +20 | 20 / +20 | 131K qualification |
+
+Both retrieval checks gave the same counts. Net subtracts exact matches after removing the target. The distances vary within each panel. The [decision margins](../../../experiments/icml2027/gate_margins/DECISIONS.md) establish eligibility to continue. They cannot establish that distant prose improves prediction.
+
+The [matched four-reader comparison](../../../experiments/icml2027/cycle_four_findings/EVIDENCE.md) and the [checkpoint inventory](../../../experiments/icml2027/restart_audit/CONTINUATION.md) use common development documents. In a later two-reader comparison at 10,880, F2 led F1 by 0.01749 nats per target [0.01054, 0.02453]. The extra advantage when going from 4K to 16K was 0.00093 [−0.00075, 0.00260]. That interval spans zero. The [continuous-prefix test](../../../experiments/icml2027/source_131/DESIGN.md) independently checks whether replacing only text farther than 65,536 positions hurts prediction. Its main endpoint is step 11,394.
+
+At the earlier 8,954 checkpoint, H2 answered 35 of 40 revised-key questions correctly, versus 24 for F2. The [chronology study](../../../experiments/icml2027/order_65/README.md) found that forcing the newer page first after cue selection did not meet the prespecified threshold. Use the two readers as separate controls for ordinary language loss and revision accuracy.
+
+### Capacity and credit
+
+The [closed-work ledger](../../../experiments/icml2027/stage_account/TABLES.md) counts 241.0930 eligible training H100-hours. It excludes 98.5611 saved optimizer hours from the interrupted attempts. The scheduler charged 3.1667 H100-hours for [five additional diagnostics](../../../experiments/icml2027/commitment_review/README.md) that led to a shared reservation overrun. All five were closed before the first 131K submission. F1, F2 and H1 each received their next 8-card request after the full accounting check showed 24 outstanding cards.
+
+The [131K cost scenarios](../../../experiments/icml2027/width_forecast/README.md) leave uncertainty about the remaining phase budget. Measure the full qualification before estimating sustained performance. A [separate CPU inference experiment](../../../experiments/icml2027/reader_cast/TABLES.md) found lower cost after the first prediction with request-local BF16 weights. This tells us nothing about H100 training speed.

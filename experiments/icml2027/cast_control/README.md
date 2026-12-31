@@ -8,6 +8,20 @@ is available. Each of six triplets measures all three policies on the same
 generated D input. The primary ratio is whole-request process CPU time
 under T divided by that under R. Values above one favor R.
 
+## Results
+
+[Six paired comparisons](TABLES.md) · [Timing archive](measurements.json)
+
+The request-local cache used **23.8% less process CPU time** than native autocast caching at the median of the six paired reductions. The median request took 14.651 seconds under native caching versus 11.149 seconds with request-local copies. The paired ratio was 1.312, ranging from 1.302 to 1.324 across the six triplets. The first prediction including prefill had a median ratio of 0.995. The following 63 decisions gave a median of 1.440. The optimization benefits repeated generation on this input. It offers little reason to prefer it for a single prediction.
+
+All 21 requests, including warmups, agreed with the reference signature and mean posterior loss. These are repeat ranges on one generated input and a trained model using one CPU thread. The earlier [conversion measurements](../reader_cast/TABLES.md) found 381.40 MiB of retained BF16 weights for R. This study does not measure peak memory or H100 performance.
+
+From the experiment directory, verify the released record with
+
+```sh
+python -BS -m cast_control.verify cast_control/measurements.json --sha256 5a2192876af85474d192490ce6c4b90fbf6c9e57ff0db9594804215b23e7c134 | cmp - cast_control/TABLES.md
+```
+
 ## Commands
 
 From the repository root, run the generated timing tests with no model

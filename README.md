@@ -2,9 +2,13 @@
 
 [**Current round**](results/icml2027/cycle-four/README.md) · [10B training schedule](experiments/icml2027/cycle_four/README.md)
 
-[**Current 200M results**](results/icml2027/cycle-three/README.md#four-extensions-at-2048-updates) · [H/L and diffusion controls](results/icml2027/cycle-two/README.md) · [Qwen3.5-4B comparison](experiments/icml2027/qwen4b/README.md)
+[**Round four results**](experiments/icml2027/cycle_four_findings/README.md) · [Stage decisions](experiments/icml2027/gate_margins/DECISIONS.md) · [Training credit and spend](experiments/icml2027/stage_account/TABLES.md) · [December 31 log](results/icml2027/DAY-2026-12-31.md)
 
-At 1.074B training positions the aligned single reader led on development text loss. Repeated reading gave no additional net recoveries. The 1B transfer remains on hold.
+The flat two-query reader leads on ordinary development text at step 10,496. The hierarchical reader handles more revised facts in a separate 65K diagnostic. We are measuring whether additional history actually helps language prediction at fixed cost.
+
+[**Cycle three 200M results**](results/icml2027/cycle-three/README.md#four-extensions-at-2048-updates) · [H/L and diffusion controls](results/icml2027/cycle-two/README.md) · [Qwen3.5-4B comparison](experiments/icml2027/qwen4b/README.md)
+
+In cycle three, at 1.074B training positions the aligned single reader led on development text loss. Repeated reading gave no additional net recoveries. The 1B transfer remains on hold.
 
 [**Iterative reader v1**](experiments/icml2027/iterative/README.md) · [Cycle one results](results/icml2027/iterative/README.md) · [Finalist measurements](results/icml2027/finalists/README.md) · [Earlier 9B protocol](experiments/icml2027/iterative/COMPARISON.md)
 

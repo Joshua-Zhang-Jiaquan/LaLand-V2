@@ -8,6 +8,8 @@ two warmups. Only the four clean requests enter the paired comparison.
 
 The new cache held 381.40 MiB of BF16 weight copies during emission. Native autocast caching removed most of the repeated denoiser conversions but still converted the sliced vocabulary table 64 times. The request cache converted that table once. This is one generated input, batch size one, one CPU thread and a single trained checkpoint at step 8,954. The timing baseline here had autocast caching disabled. These observations cannot establish a speedup over native caching, production serving, GPU training, or across different sequences.
 
+A [separate comparison](../cast_control/README.md) measures the same request against native autocast caching.
+
 The following check recalculates every ratio, verifies all per-decision operation totals and checks the source, reference and evidence fingerprints.
 
 ```sh
