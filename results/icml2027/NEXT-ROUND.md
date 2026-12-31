@@ -2,6 +2,8 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
+**December 31, 22:51 UTC.** Retain the original decoder for language scoring. Use the [numerically matched candidate](../../experiments/icml2027/aligned_time/README.md) to measure the effect of shortening the neural prefix with the full sparse index. Check both generated requests against each corresponding full-block reference before measuring speed. Separately test whether [reducing the influence of older linear writes](../../experiments/icml2027/aged_linear/DESIGN.md) can retain the benefit of correct distant history.
+
 **December 31, 22:19 UTC.** Use the registered [primary training cost comparison](../../experiments/icml2027/wide_clock/DESIGN.md) after all four ordinary saves at 11,392. Retain the [simpler full-history control](../../experiments/icml2027/strict_compare/README.md) in any follow-up on lexical access. The split policy reduced mean harm but lost slightly to that control on mean NLL. Test gains on broader evidence before using them for a recipe decision.
 
 **December 31, 21:51 UTC.** The [shorter neural path](../../experiments/icml2027/read_cost_131/README.md) retained its advantage with the 131K index after exposure to 131K training. The benefit of extending the index remains unresolved. Compare the [trained one-read and two-read models](../../experiments/icml2027/reader_transfer_131/DESIGN.md) on the two fixed checkpoints. Separately [measure incremental decoding](../../experiments/icml2027/incremental_time/DESIGN.md) using generated inputs. Preserve the current stage gates and keep both checks outside architecture selection.

@@ -1,0 +1,437 @@
+{
+  "checkpoint": "ba1eb7542e93fc1c733c9361c4ef60c10152446636797337b5f8be1c76b33115",
+  "design": "f3b30ce7381c32fcdc1c25518717259186156500db2214c8e04f606f375e79a8",
+  "device": "cpu",
+  "files": {
+    "architecture/decoder.py": "be86f20ad513726e20094953feec5a6499a01996c2dbec5a79f6aab44b64761f",
+    "attention_numerics/__init__.py": "f032eef40b16f656c36f13b282b090889d18b5f1f6b6a9a0ae59c3b9c93f7078",
+    "attention_numerics/run.py": "ccd8fe9cc962a75723e2e21c2519d6bae0dbcd4f15a80e5176651fc3adca6d6f",
+    "confirmation_training/binding.py": "059252014fc81967e9419d16dac4d5e3a86c30950ccdd6c6bc49101072677b5e",
+    "fixed_attention/__init__.py": "e15336f64c6b786a29907f4815d17a8d385270204020c4f2d59d822d0d1fc599",
+    "fixed_attention/trace.py": "f24c06273294a748adf302dac6d7ae73dac5a981d98f112e36e194380723604d",
+    "incremental_time/audit.py": "09465f88a9ae78d277323cc904f8de62bb7c53c6d03afd027b385f89ad660aaa",
+    "incremental_time/run.py": "c079ffc28d4a7074f8b2a86ba633eccd0441239c97fa1424a51d3d2c350bd605",
+    "read_incremental/__init__.py": "4ef2e93c153d5fb1de1c154620e0bdf8a743250a12bc0afd0a053db26c11e3db"
+  },
+  "inputs": {
+    "clean": "bd360fa79e4908f3d6fb9a33c9c16da10afcec94c7e0afa2849914c40d255414",
+    "repeat": "005b9a81009c731b934b0861159b6f7db84669973232cf6eb8e71dcb78fa7bbb"
+  },
+  "measurements": {
+    "clean": {
+      "both": {
+        "calls": {
+          "accepted": 64,
+          "block_kv_bytes": 0,
+          "block_kv_peak_bytes": 1132544,
+          "blocks": 2,
+          "body_positions_per_layer": 64,
+          "commits": 2,
+          "layers": 28,
+          "lexical_prefix": 130816,
+          "neural_prefix": 130816,
+          "pointer_positions": 2048,
+          "queries_per_block": 2,
+          "vocab_positions": 64
+        },
+        "candidate": "cc6ae20db526ad1e7b7a140196a430591cb05b0ac75a522e665867483860c194",
+        "first": {
+          "equal": 64
+        },
+        "intact": "cc6ae20db526ad1e7b7a140196a430591cb05b0ac75a522e665867483860c194",
+        "scores": {
+          "base_changes": 0,
+          "changed_decisions": 0,
+          "different_logits": 0,
+          "greedy_changes": 0,
+          "max_base_tv": 0,
+          "max_forced_base_delta": 0,
+          "max_forced_posterior_delta": 0,
+          "max_logit": 0,
+          "max_pointer_delta": 0,
+          "max_pointer_gate_delta": 0,
+          "max_posterior_tv": 0,
+          "max_probability_delta": 0,
+          "means": {
+            "incremental": {
+              "base": 11.588208039353882,
+              "posterior": 11.588208039353882
+            },
+            "native": {
+              "base": 11.588208039353882,
+              "posterior": 11.588208039353882
+            }
+          },
+          "pointer_support_changes": 0,
+          "targets": 64
+        }
+      },
+      "incremental": {
+        "calls": {
+          "accepted": 64,
+          "block_kv_bytes": 0,
+          "block_kv_peak_bytes": 1132544,
+          "blocks": 2,
+          "body_positions_per_layer": 64,
+          "commits": 2,
+          "layers": 28,
+          "lexical_prefix": 130816,
+          "neural_prefix": 130816,
+          "pointer_positions": 2048,
+          "queries_per_block": 2,
+          "vocab_positions": 64
+        },
+        "candidate": "3db88e76641abe3e8ebccff2cb21ffbdc46a7e8e229215b33175efcfc9818f42",
+        "first": {
+          "body.1.out.input": 3,
+          "body.19.out.input": 7,
+          "body.2.out.input": 30,
+          "body.3.out.input": 9,
+          "body.4.out.input": 8,
+          "body.9.out.input": 1,
+          "equal": 6
+        },
+        "intact": "cc6ae20db526ad1e7b7a140196a430591cb05b0ac75a522e665867483860c194",
+        "scores": {
+          "base_changes": 1,
+          "changed_decisions": 58,
+          "different_logits": 58,
+          "greedy_changes": 1,
+          "max_base_tv": 0.00830493869574307,
+          "max_forced_base_delta": 0.05805952600103126,
+          "max_forced_posterior_delta": 0.05805952600103126,
+          "max_logit": 0.125,
+          "max_pointer_delta": 0.00182422383736619,
+          "max_pointer_gate_delta": 0.004158699753903317,
+          "max_posterior_tv": 0.00830493869574307,
+          "max_probability_delta": 0.0021456508300954358,
+          "means": {
+            "incremental": {
+              "base": 11.58790560192183,
+              "posterior": 11.58790560192183
+            },
+            "native": {
+              "base": 11.588208039353882,
+              "posterior": 11.588208039353882
+            }
+          },
+          "pointer_support_changes": 0,
+          "targets": 64
+        }
+      },
+      "keys": {
+        "calls": {
+          "accepted": 64,
+          "block_kv_bytes": 0,
+          "block_kv_peak_bytes": 1132544,
+          "blocks": 2,
+          "body_positions_per_layer": 64,
+          "commits": 2,
+          "layers": 28,
+          "lexical_prefix": 130816,
+          "neural_prefix": 130816,
+          "pointer_positions": 2048,
+          "queries_per_block": 2,
+          "vocab_positions": 64
+        },
+        "candidate": "c79edf4dab6b1a6349e41f2716ce2cb98e575a5f859ee850cddcb559549747a7",
+        "first": {
+          "body.12.out.input": 1,
+          "body.13.out.input": 8,
+          "equal": 55
+        },
+        "intact": "cc6ae20db526ad1e7b7a140196a430591cb05b0ac75a522e665867483860c194",
+        "scores": {
+          "base_changes": 0,
+          "changed_decisions": 9,
+          "different_logits": 9,
+          "greedy_changes": 0,
+          "max_base_tv": 0.00968535583210791,
+          "max_forced_base_delta": 0.02818427009591673,
+          "max_forced_posterior_delta": 0.02818427009591673,
+          "max_logit": 0.125,
+          "max_pointer_delta": 0.0012308457580322008,
+          "max_pointer_gate_delta": 0.0007815155427786796,
+          "max_posterior_tv": 0.00968535583210791,
+          "max_probability_delta": 0.002325512181545482,
+          "means": {
+            "incremental": {
+              "base": 11.58922530471848,
+              "posterior": 11.58922530471848
+            },
+            "native": {
+              "base": 11.588208039353882,
+              "posterior": 11.588208039353882
+            }
+          },
+          "pointer_support_changes": 0,
+          "targets": 64
+        }
+      },
+      "queries": {
+        "calls": {
+          "accepted": 64,
+          "block_kv_bytes": 0,
+          "block_kv_peak_bytes": 1132544,
+          "blocks": 2,
+          "body_positions_per_layer": 64,
+          "commits": 2,
+          "layers": 28,
+          "lexical_prefix": 130816,
+          "neural_prefix": 130816,
+          "pointer_positions": 2048,
+          "queries_per_block": 2,
+          "vocab_positions": 64
+        },
+        "candidate": "5b208cc38e98b65747d44a97f0901d41796049f5a68c0a21228e2a3e1785c24b",
+        "first": {
+          "body.1.out.input": 3,
+          "body.19.out.input": 6,
+          "body.2.out.input": 30,
+          "body.20.out.input": 1,
+          "body.3.out.input": 9,
+          "body.4.out.input": 8,
+          "body.9.out.input": 1,
+          "equal": 6
+        },
+        "intact": "cc6ae20db526ad1e7b7a140196a430591cb05b0ac75a522e665867483860c194",
+        "scores": {
+          "base_changes": 0,
+          "changed_decisions": 58,
+          "different_logits": 58,
+          "greedy_changes": 0,
+          "max_base_tv": 0.008310789430478954,
+          "max_forced_base_delta": 0.05805952600103126,
+          "max_forced_posterior_delta": 0.05805952600103126,
+          "max_logit": 0.125,
+          "max_pointer_delta": 0.0012548754371071447,
+          "max_pointer_gate_delta": 0.004158699753903317,
+          "max_posterior_tv": 0.008310789430478954,
+          "max_probability_delta": 0.0028375718068127664,
+          "means": {
+            "incremental": {
+              "base": 11.587344747487073,
+              "posterior": 11.587344747487073
+            },
+            "native": {
+              "base": 11.588208039353882,
+              "posterior": 11.588208039353882
+            }
+          },
+          "pointer_support_changes": 0,
+          "targets": 64
+        }
+      }
+    },
+    "repeat": {
+      "both": {
+        "calls": {
+          "accepted": 64,
+          "block_kv_bytes": 0,
+          "block_kv_peak_bytes": 1132544,
+          "blocks": 2,
+          "body_positions_per_layer": 64,
+          "commits": 2,
+          "layers": 28,
+          "lexical_prefix": 130816,
+          "neural_prefix": 130816,
+          "pointer_positions": 2048,
+          "queries_per_block": 2,
+          "vocab_positions": 64
+        },
+        "candidate": "59723e35ee90c38274b16be46c042d8c55a03e1ee50c706559ab97891ab4cdad",
+        "first": {
+          "equal": 64
+        },
+        "intact": "59723e35ee90c38274b16be46c042d8c55a03e1ee50c706559ab97891ab4cdad",
+        "scores": {
+          "base_changes": 0,
+          "changed_decisions": 0,
+          "different_logits": 0,
+          "greedy_changes": 0,
+          "max_base_tv": 0,
+          "max_forced_base_delta": 0,
+          "max_forced_posterior_delta": 0,
+          "max_logit": 0,
+          "max_pointer_delta": 0,
+          "max_pointer_gate_delta": 0,
+          "max_posterior_tv": 0,
+          "max_probability_delta": 0,
+          "means": {
+            "incremental": {
+              "base": 11.793066119259128,
+              "posterior": 0.7039457384485118
+            },
+            "native": {
+              "base": 11.793066119259128,
+              "posterior": 0.7039457384485118
+            }
+          },
+          "pointer_support_changes": 0,
+          "targets": 64
+        }
+      },
+      "incremental": {
+        "calls": {
+          "accepted": 64,
+          "block_kv_bytes": 0,
+          "block_kv_peak_bytes": 1132544,
+          "blocks": 2,
+          "body_positions_per_layer": 64,
+          "commits": 2,
+          "layers": 28,
+          "lexical_prefix": 130816,
+          "neural_prefix": 130816,
+          "pointer_positions": 2048,
+          "queries_per_block": 2,
+          "vocab_positions": 64
+        },
+        "candidate": "d58173bb9f633d91f2c1a70732c7a8e9a443c6d510519a0fef7f58e899d76753",
+        "first": {
+          "body.10.out.input": 1,
+          "body.11.out.input": 3,
+          "body.12.out.input": 2,
+          "body.2.out.input": 1,
+          "body.25.out.input": 1,
+          "body.3.out.input": 21,
+          "equal": 35
+        },
+        "intact": "59723e35ee90c38274b16be46c042d8c55a03e1ee50c706559ab97891ab4cdad",
+        "scores": {
+          "base_changes": 0,
+          "changed_decisions": 26,
+          "different_logits": 26,
+          "greedy_changes": 0,
+          "max_base_tv": 0.009460482941251397,
+          "max_forced_base_delta": 0.03516623112900952,
+          "max_forced_posterior_delta": 4.0225326776166526e-06,
+          "max_logit": 0.125,
+          "max_pointer_delta": 0.003937973801726363,
+          "max_pointer_gate_delta": 0.0014535720022480214,
+          "max_posterior_tv": 0.004730241470625677,
+          "max_probability_delta": 0.0018089863021882174,
+          "means": {
+            "incremental": {
+              "base": 11.791419070659524,
+              "posterior": 0.703945799779004
+            },
+            "native": {
+              "base": 11.793066119259128,
+              "posterior": 0.7039457384485118
+            }
+          },
+          "pointer_support_changes": 0,
+          "targets": 64
+        }
+      },
+      "keys": {
+        "calls": {
+          "accepted": 64,
+          "block_kv_bytes": 0,
+          "block_kv_peak_bytes": 1132544,
+          "blocks": 2,
+          "body_positions_per_layer": 64,
+          "commits": 2,
+          "layers": 28,
+          "lexical_prefix": 130816,
+          "neural_prefix": 130816,
+          "pointer_positions": 2048,
+          "queries_per_block": 2,
+          "vocab_positions": 64
+        },
+        "candidate": "59723e35ee90c38274b16be46c042d8c55a03e1ee50c706559ab97891ab4cdad",
+        "first": {
+          "equal": 64
+        },
+        "intact": "59723e35ee90c38274b16be46c042d8c55a03e1ee50c706559ab97891ab4cdad",
+        "scores": {
+          "base_changes": 0,
+          "changed_decisions": 0,
+          "different_logits": 0,
+          "greedy_changes": 0,
+          "max_base_tv": 0,
+          "max_forced_base_delta": 0,
+          "max_forced_posterior_delta": 0,
+          "max_logit": 0,
+          "max_pointer_delta": 0,
+          "max_pointer_gate_delta": 0,
+          "max_posterior_tv": 0,
+          "max_probability_delta": 0,
+          "means": {
+            "incremental": {
+              "base": 11.793066119259128,
+              "posterior": 0.7039457384485118
+            },
+            "native": {
+              "base": 11.793066119259128,
+              "posterior": 0.7039457384485118
+            }
+          },
+          "pointer_support_changes": 0,
+          "targets": 64
+        }
+      },
+      "queries": {
+        "calls": {
+          "accepted": 64,
+          "block_kv_bytes": 0,
+          "block_kv_peak_bytes": 1132544,
+          "blocks": 2,
+          "body_positions_per_layer": 64,
+          "commits": 2,
+          "layers": 28,
+          "lexical_prefix": 130816,
+          "neural_prefix": 130816,
+          "pointer_positions": 2048,
+          "queries_per_block": 2,
+          "vocab_positions": 64
+        },
+        "candidate": "d58173bb9f633d91f2c1a70732c7a8e9a443c6d510519a0fef7f58e899d76753",
+        "first": {
+          "body.10.out.input": 1,
+          "body.11.out.input": 3,
+          "body.12.out.input": 2,
+          "body.2.out.input": 1,
+          "body.25.out.input": 1,
+          "body.3.out.input": 21,
+          "equal": 35
+        },
+        "intact": "59723e35ee90c38274b16be46c042d8c55a03e1ee50c706559ab97891ab4cdad",
+        "scores": {
+          "base_changes": 0,
+          "changed_decisions": 26,
+          "different_logits": 26,
+          "greedy_changes": 0,
+          "max_base_tv": 0.009460482941251397,
+          "max_forced_base_delta": 0.03516623112900952,
+          "max_forced_posterior_delta": 4.0225326776166526e-06,
+          "max_logit": 0.125,
+          "max_pointer_delta": 0.003937973801726363,
+          "max_pointer_gate_delta": 0.0014535720022480214,
+          "max_posterior_tv": 0.004730241470625677,
+          "max_probability_delta": 0.0018089863021882174,
+          "means": {
+            "incremental": {
+              "base": 11.791419070659524,
+              "posterior": 0.703945799779004
+            },
+            "native": {
+              "base": 11.793066119259128,
+              "posterior": 0.7039457384485118
+            }
+          },
+          "pointer_support_changes": 0,
+          "targets": 64
+        }
+      }
+    }
+  },
+  "parent": "e93ef081e1e82e503e6e2a5da8e2eb3ed38cb87ab39b5ad20b1e4ebc7e28884a",
+  "precision": "BF16",
+  "seed": 42,
+  "split": "generated",
+  "step": 11394,
+  "threads": 1,
+  "torch": "2.8.0a0+5228986c39.nv25.06",
+  "version": "decoder-shapes-v1"
+}

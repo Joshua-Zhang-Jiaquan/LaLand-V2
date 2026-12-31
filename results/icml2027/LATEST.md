@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**Decoding at 131K.** Preparing BF16 weights once and updating the projections one token at a time cut [one-thread CPU time](../../experiments/icml2027/aligned_time/README.md) by a paired median of 28.65%. Retaining the original attention dimensions removed the observed discrepancy on two generated prompts. The evaluation decoder and training configuration remain unchanged.
+
 **What earns its cost?** F2 leads F1 by [0.01215 nats at equal estimated training time](../../experiments/icml2027/wide_clock/TABLES.md) at the interim 131K checkpoint. That lead depends on interpolation. With the neural reader fixed, a [small budget for distant exact matches](../../experiments/icml2027/guard_risk/README.md) lowered average loss. Three pairs account for 71.7% of positive pair gains and 44 of 72 training histories regressed.
 
 **F2 after 131K training.** The [linear state carries information from beyond 65K](../../experiments/icml2027/source_131/README.md). On 72 later training histories the full reader scored 3.51977 nats per target at 131K and 3.51810 at 65K, with no clear difference. A [separate index comparison](../../experiments/icml2027/read_cost_131/README.md) favored 65K neural context with a 131K index. The extra gain from *extending the index itself* remained uncertain. These results are exploratory.

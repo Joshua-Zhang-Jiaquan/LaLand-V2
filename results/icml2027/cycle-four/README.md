@@ -278,3 +278,20 @@ Gains and harm use nats per target. Harm averages the positive part of the incre
 At 7,579,886,592 positions each, the ordinary 16K scores were 3.74873 for F1, 3.73137 for F2, 3.88915 for H1 and 3.97731 for H2. These are development observations on the same 256 documents. They bracket an earlier comparison in training time.
 
 At 7,311,451,136 positions, F2 used 1.13% more optimizer time than F1. The [interpolated lead](../../../experiments/icml2027/wide_clock/README.md) of 0.01215 nats fell between observed differences of +0.01423 and −0.00202. The evidence for an additional F2 benefit when extending input from 4K to 16K remains unresolved. H2 used 1.78% more time than H1 and had higher 16K loss than both observed controls. Its larger estimated 4K-to-16K gain did not close that deficit. Neither comparison measures use of the full training context.
+
+## December 31 · Faster inference with the same historical predictions
+
+On the training checkpoint at step 11,394, a fresh [prepared BF16 reader](../../../experiments/icml2027/prepared_incremental/README.md) reduced the median one-thread CPU request from 14.877 to 10.929 seconds with the original decoder. The prompt had 130,816 generated IDs. All 64 following decisions were forced after computing each greedy choice. Converting the tied table once at setup removed 64 explicit conversions. The replica added 382.96 MiB of tensor payload to the FP32 source. The native cache also takes memory.
+
+Changing the local attention shape saved more work but changed 58 of 64 logit vectors and one greedy decision on the input with no lexical matches. The [four shape controls](../../../experiments/icml2027/attention_numerics/TABLES.md) identified an implementation with no observed prediction differences across the two inputs. It restores the 32 query rows and 80 key columns inside attention while leaving all four body projections incremental. The two studies use independent timings, and the numerical trace measures no speed.
+
+The [new measurement](../../../experiments/icml2027/aligned_time/TABLES.md) timed all four paths again in one process. The two alternatives below preserve the full query and key axes in attention. All used both evidence queries and the same complete sparse index.
+
+| Reader | Median process CPU seconds, one request | Median elapsed seconds |
+| --- | ---: | ---: |
+| Native weight cache, historical decoder | 14.238 | 14.287 |
+| Native weight cache, incremental projections | 13.889 | 14.015 |
+| Prepared weights, historical decoder | 10.874 | 11.224 |
+| Prepared weights, incremental projections | 10.143 | 10.370 |
+
+Preparing the replica once provided the larger saving. On the prepared reader, the four original to incremental CPU ratios were 1.061, 1.060, 1.067 and 1.078. No trace differences appeared on either forced case. In two further runs both the first and last path above generated 64 tokens from the same prompts without forcing. All decisions agreed. The next question is how much the shorter [neural history](../../../experiments/icml2027/read_cost_131/README.md) saves under these same numerical checks. Continue using the original decoder for scoring.
