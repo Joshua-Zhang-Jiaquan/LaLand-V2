@@ -1,0 +1,346 @@
+[
+  {
+    "device": "cpu",
+    "identity": {
+      "arm": "F1",
+      "checkpoint": "b428d994f1a39e2dde2b2687330f26d3a244d02311ed81f1d5c793a348dfea10",
+      "cycle": 4,
+      "positions": 67108864,
+      "release": "a83bfd5fa60e089a9cf93d0e2c6e603ce17e65c9bc1799eefdde99615ed420cd",
+      "seed": 42,
+      "source": "2cf85a50c0eb0eb5c6977cd177d3eef297823326a5e128c2a089e736453c4b3f",
+      "step": 128
+    },
+    "precision": "prepared-bfloat16",
+    "replica_tensor_bytes": 401567110,
+    "results": [
+      {
+        "batch": 1,
+        "block_kv_bytes": 1132544,
+        "consistency": {
+          "agreement_count": 32,
+          "compared_slots": 32,
+          "mass_error": 1.1682510375976562e-05,
+          "max_abs": 0.016510009765625,
+          "max_slot_rms": 0.001865361351519823,
+          "max_total_variation": 0.0007205750443972647,
+          "same_carry_sample": true,
+          "same_pages": true,
+          "same_tokens": true
+        },
+        "incremental_seconds": [
+          2.405012983828783,
+          2.3693161830306053,
+          2.2725124564021826,
+          2.2430718280375004
+        ],
+        "length": 1024,
+        "median_ratio": 1.3076913586175614,
+        "native_seconds": [
+          3.117878371849656,
+          3.0399758759886026,
+          2.8987397216260433,
+          3.030103323981166
+        ],
+        "positions": 32,
+        "queries": 1,
+        "result_sha256": "75816352d0c38fdd0aa09188b6fb3b535c84d1617e05602f6b717137fa6cbe1b",
+        "status": "measured"
+      },
+      {
+        "batch": 8,
+        "block_kv_bytes": 9060352,
+        "consistency": {
+          "agreement_count": 256,
+          "compared_slots": 256,
+          "mass_error": 3.2782554626464844e-06,
+          "max_abs": 0.06186866760253906,
+          "max_slot_rms": 0.004068469628691673,
+          "max_total_variation": 0.0035547649022191763,
+          "same_carry_sample": true,
+          "same_pages": true,
+          "same_tokens": true
+        },
+        "incremental_seconds": [
+          3.3600819800049067,
+          3.7379858419299126,
+          3.165871273726225,
+          3.286043871194124
+        ],
+        "length": 1024,
+        "median_ratio": 3.13615328808684,
+        "native_seconds": [
+          10.672826452180743,
+          10.679087456315756,
+          10.170442989096045,
+          9.936658930033445
+        ],
+        "positions": 32,
+        "queries": 8,
+        "result_sha256": "940abd7c39925c24e8b26bd47c4dc71543d045ce4c44670837a545cf4401be24",
+        "status": "measured"
+      }
+    ],
+    "threads": 1,
+    "torch": "2.8.0a0+5228986c39.nv25.06",
+    "workload": "synthetic-greedy-decode-including-one-clean-commit"
+  },
+  {
+    "device": "cpu",
+    "identity": {
+      "arm": "F2",
+      "checkpoint": "d843427823af56dfc1094aff7f8f98f823c2e27c3af678abea6af8c7a7aa40d3",
+      "cycle": 4,
+      "positions": 67108864,
+      "release": "a83bfd5fa60e089a9cf93d0e2c6e603ce17e65c9bc1799eefdde99615ed420cd",
+      "seed": 42,
+      "source": "2cf85a50c0eb0eb5c6977cd177d3eef297823326a5e128c2a089e736453c4b3f",
+      "step": 128
+    },
+    "precision": "prepared-bfloat16",
+    "replica_tensor_bytes": 401567110,
+    "results": [
+      {
+        "batch": 1,
+        "block_kv_bytes": 1132544,
+        "consistency": {
+          "agreement_count": 32,
+          "compared_slots": 32,
+          "mass_error": 4.649162292480469e-06,
+          "max_abs": 0.03167915344238281,
+          "max_slot_rms": 0.002835442079231143,
+          "max_total_variation": 0.0005921737174503505,
+          "same_carry_sample": true,
+          "same_pages": true,
+          "same_tokens": true
+        },
+        "incremental_seconds": [
+          2.1767548508942127,
+          2.212133966386318,
+          2.2296250611543655,
+          2.178191501647234
+        ],
+        "length": 1024,
+        "median_ratio": 1.3479760965995917,
+        "native_seconds": [
+          2.940665941685438,
+          2.886022597551346,
+          2.9836711157113314,
+          2.977387845516205
+        ],
+        "positions": 32,
+        "queries": 1,
+        "result_sha256": "ccccd818eae1ecf72aac086637e66534ec83fdb4a10bb0e5f6e87a4a636cbaa9",
+        "status": "measured"
+      },
+      {
+        "batch": 8,
+        "block_kv_bytes": 9060352,
+        "consistency": {
+          "agreement_count": 256,
+          "compared_slots": 256,
+          "mass_error": 9.208917617797852e-06,
+          "max_abs": 0.03202247619628906,
+          "max_slot_rms": 0.00349646108224988,
+          "max_total_variation": 0.0009718967485241592,
+          "same_carry_sample": true,
+          "same_pages": true,
+          "same_tokens": true
+        },
+        "incremental_seconds": [
+          3.0496687069535255,
+          2.9947518594563007,
+          3.117393381893635,
+          3.0387656949460506
+        ],
+        "length": 1024,
+        "median_ratio": 3.4456413727213353,
+        "native_seconds": [
+          10.117741983383894,
+          9.715310050174594,
+          10.860819486901164,
+          10.929678287357092
+        ],
+        "positions": 32,
+        "queries": 8,
+        "result_sha256": "1416921291a0f2334e91bb1399b60e6a2412217c25bb02ded64edca1e615d6ec",
+        "status": "measured"
+      }
+    ],
+    "threads": 1,
+    "torch": "2.8.0a0+5228986c39.nv25.06",
+    "workload": "synthetic-greedy-decode-including-one-clean-commit"
+  },
+  {
+    "device": "cpu",
+    "identity": {
+      "arm": "H1",
+      "checkpoint": "948e5d2afa723083f85c6cbdd2126d6d67c6211a08cd92db52a13f20305f7575",
+      "cycle": 4,
+      "positions": 67108864,
+      "release": "a83bfd5fa60e089a9cf93d0e2c6e603ce17e65c9bc1799eefdde99615ed420cd",
+      "seed": 42,
+      "source": "2cf85a50c0eb0eb5c6977cd177d3eef297823326a5e128c2a089e736453c4b3f",
+      "step": 128
+    },
+    "precision": "prepared-bfloat16",
+    "replica_tensor_bytes": 401567110,
+    "results": [
+      {
+        "batch": 1,
+        "block_kv_bytes": 323584,
+        "consistency": {
+          "agreement_count": 32,
+          "compared_slots": 32,
+          "mass_error": 2.9802322387695312e-08,
+          "max_abs": 0.0,
+          "max_slot_rms": 0.0,
+          "max_total_variation": 0.0,
+          "same_carry_sample": true,
+          "same_pages": true,
+          "same_tokens": true
+        },
+        "incremental_seconds": [
+          1.0371234826743603,
+          1.0650278013199568,
+          1.0534399524331093,
+          1.0739149190485477
+        ],
+        "length": 1024,
+        "median_ratio": 1.196456954967215,
+        "native_seconds": [
+          1.2743338327854872,
+          1.260321645066142,
+          1.2404688503593206,
+          1.3516420405358076
+        ],
+        "positions": 32,
+        "queries": 1,
+        "result_sha256": "ae3585f0e23d4e5ecc5ba025662b7eadd14dc246a3375a77442038b8374850de",
+        "status": "measured"
+      },
+      {
+        "batch": 8,
+        "block_kv_bytes": 2588672,
+        "consistency": {
+          "agreement_count": 256,
+          "compared_slots": 256,
+          "mass_error": 1.1920928955078125e-06,
+          "max_abs": 0.06431198120117188,
+          "max_slot_rms": 0.002419431693851948,
+          "max_total_variation": 0.0014906394062563777,
+          "same_carry_sample": true,
+          "same_pages": true,
+          "same_tokens": true
+        },
+        "incremental_seconds": [
+          1.6577762234956026,
+          1.6732532605528831,
+          1.7740338388830423,
+          1.773604666814208
+        ],
+        "length": 1024,
+        "median_ratio": 2.1721352337478432,
+        "native_seconds": [
+          3.6723036747425795,
+          3.7242377046495676,
+          3.7628038451075554,
+          3.9243028461933136
+        ],
+        "positions": 32,
+        "queries": 8,
+        "result_sha256": "8af18753e3641153aab178a9638673c2618e1ccfa0d10c0bd932fa14b47d9db9",
+        "status": "measured"
+      }
+    ],
+    "threads": 1,
+    "torch": "2.8.0a0+5228986c39.nv25.06",
+    "workload": "synthetic-greedy-decode-including-one-clean-commit"
+  },
+  {
+    "device": "cpu",
+    "identity": {
+      "arm": "H2",
+      "checkpoint": "97692f590dcc38290a7d9592e769386e93fd8d05d360233468c4b941e81f1fa5",
+      "cycle": 4,
+      "positions": 67108864,
+      "release": "a83bfd5fa60e089a9cf93d0e2c6e603ce17e65c9bc1799eefdde99615ed420cd",
+      "seed": 42,
+      "source": "2cf85a50c0eb0eb5c6977cd177d3eef297823326a5e128c2a089e736453c4b3f",
+      "step": 128
+    },
+    "precision": "prepared-bfloat16",
+    "replica_tensor_bytes": 401567110,
+    "results": [
+      {
+        "batch": 1,
+        "block_kv_bytes": 323584,
+        "consistency": {
+          "agreement_count": 32,
+          "compared_slots": 32,
+          "mass_error": 5.811452865600586e-06,
+          "max_abs": 0.03200578689575195,
+          "max_slot_rms": 0.004870048724114895,
+          "max_total_variation": 0.0005563179729506373,
+          "same_carry_sample": true,
+          "same_pages": true,
+          "same_tokens": true
+        },
+        "incremental_seconds": [
+          1.2765633817762136,
+          1.0409578680992126,
+          1.0311817172914743,
+          1.021810045465827
+        ],
+        "length": 1024,
+        "median_ratio": 1.1851643927418332,
+        "native_seconds": [
+          1.6844472605735064,
+          1.2339401952922344,
+          1.2152378484606743,
+          1.221885858103633
+        ],
+        "positions": 32,
+        "queries": 1,
+        "result_sha256": "ec60b7e435163d1dc1948c8caab5f9c3280ec7405c50019e56f4483e8904ca28",
+        "status": "measured"
+      },
+      {
+        "batch": 8,
+        "block_kv_bytes": 2588672,
+        "consistency": {
+          "agreement_count": 256,
+          "compared_slots": 256,
+          "mass_error": 6.854534149169922e-07,
+          "max_abs": 0.06344985961914062,
+          "max_slot_rms": 0.00295098964124918,
+          "max_total_variation": 0.0008420891826972365,
+          "same_carry_sample": true,
+          "same_pages": true,
+          "same_tokens": true
+        },
+        "incremental_seconds": [
+          1.6303638964891434,
+          1.645027732476592,
+          1.6398385036736727,
+          1.6498302146792412
+        ],
+        "length": 1024,
+        "median_ratio": 1.9994759068612102,
+        "native_seconds": [
+          3.266124064102769,
+          3.2632668539881706,
+          3.301886832341552,
+          3.3627306167036295
+        ],
+        "positions": 32,
+        "queries": 8,
+        "result_sha256": "190bb0dd784d7591f6bc9017d12eeae435e894b33899939d60a05d7e3e201ae9",
+        "status": "measured"
+      }
+    ],
+    "threads": 1,
+    "torch": "2.8.0a0+5228986c39.nv25.06",
+    "workload": "synthetic-greedy-decode-including-one-clean-commit"
+  }
+]

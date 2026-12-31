@@ -18,3 +18,18 @@ All four 120-update segments closed successfully with 62,914,560 credited positi
 The host initially read a view that did not persist scheduler closures and incorrectly required every parameter to be trainable. The corrected verifier uses authenticated receipts and checks both the full count and the trainable subset. The worker release and checkpoint payloads remained unchanged. The campaign ledger closed this wave at 263.7956 H100-hours. Qualification contributed 1.6264 credited hours to this round.
 
 All four continuations started toward update 8,834. The eight ranks of each job replayed updates 121 and 122 within the registered tolerances. The largest sampled difference was 1.53 × 10⁻⁶. These replays were numerically close and differed at the bit level. Each worker discarded 1,048,576 replay positions and credited the corresponding real updates once. The [predictive state audit](../../../experiments/icml2027/state_loop/README.md) separates the question of a second query from the question of a second learned state transition. Neither a method decision nor a scale transfer is available from this qualification.
+
+## Update 2,048 · 1,073,741,824 positions per reader
+
+The [paired development report](context-2048.json) covers 236 identical 256-token suffixes. All four payload digests matched the training receipts. We reproduced the [training-time estimates](../../../experiments/icml2027/efficiency_v4/README.md) independently. The round had accumulated **27.0872 credited H100-hours** through this checkpoint. These measurements compare the same amount of training data. They do not close the 500-hour decision gate.
+
+| Reader | 4K NLL | 16K NLL | 16K bits per byte | Update H100-hours |
+|---|---:|---:|---:|---:|
+| F1 | 5.32312 | 5.32627 | 2.05905 | 6.79136 |
+| F2 | 5.25709 | 5.25757 | 2.03249 | 6.87397 |
+| H1 | 5.70178 | 5.70507 | 2.20549 | 6.67402 |
+| H2 | 5.86959 | 5.88397 | 2.27465 | 6.74788 |
+
+F2's 16K loss was 1.29% lower than F1's at 1.22% higher update time. The relative advantage was present at 4K too. The [paired difference](../../../experiments/icml2027/context_value/README.md) between those gains was 0.00266 nats per target [0.00080, 0.00461]. F2's own 16K loss was still 0.00048 higher than at 4K. H2's 16K loss was 0.17889 higher than H1's. The two-read overhead for H/L was 1.11%. Intervals resample documents within domains at one seed. No arm shows a reliable absolute reduction in text loss from the extra context here.
+
+Additional development checks cover [non-copyable distant arithmetic](../../../experiments/icml2027/distant_sums/README.md), [incremental decoding](../../../experiments/icml2027/incremental_ar/README.md), [one-index retrieval](../../../experiments/icml2027/one_index/README.md) and [common Qwen text](../../../experiments/icml2027/shared_text/README.md). Their CPU and synthetic checks are separate from the training measurements. Cross-model bits-per-byte comparisons require the same strings. No external benchmark has been opened.

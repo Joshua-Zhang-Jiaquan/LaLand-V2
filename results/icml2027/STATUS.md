@@ -855,3 +855,7 @@ The revised plan extends method development with one fixed seed. Each model targ
 ## 2026-12-31 01:21 UTC
 
 The four [16K qualifications](cycle-four/README.md) closed with 1.6264 credited and 2.8133 billed H100-hours. Host review now verifies the three frozen tensors separately and persists verified scheduler closures. All four resumed workers passed restart checks and are training toward update 8,834 on 32 H100s. The [daily report](DAY-2026-12-31.md) distinguishes the second memory query from the direct predictive-state comparison. No method decision is due.
+
+## 2026-12-31 02:19 UTC
+
+The [2,048-update measurements](cycle-four/README.md#update-2048--1073741824-positions-per-reader) total 27.0872 credited H100-hours at matched exposure. The flat second read had lower loss at both 4K and 16K. H2 had higher loss than H1. The extra 12K positions have yet to reduce absolute loss reliably. All four runs continue.

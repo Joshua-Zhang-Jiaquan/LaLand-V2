@@ -1,0 +1,89 @@
+{
+  "device": "cpu",
+  "precision": "bf16_autocast",
+  "torch": "2.8.0a0+5228986c39.nv25.06",
+  "seed": 83,
+  "architecture": "tiny",
+  "results": [
+    {
+      "arm": "F2",
+      "probes": [
+        {
+          "width": 16384,
+          "gap": 16204,
+          "carry_bytes": 7684352,
+          "relative_mass_error": 1.0684938650542616e-07,
+          "scaled_numerator_error": 8.363704717526129e-09
+        },
+        {
+          "width": 65536,
+          "gap": 65356,
+          "carry_bytes": 10897664,
+          "relative_mass_error": 1.4333391576436924e-07,
+          "scaled_numerator_error": 1.2162053295913174e-08
+        },
+        {
+          "width": 131072,
+          "gap": 130892,
+          "carry_bytes": 15354112,
+          "relative_mass_error": 1.9944448975283377e-07,
+          "scaled_numerator_error": 1.1552134510239508e-08
+        },
+        {
+          "width": 262144,
+          "gap": 261964,
+          "carry_bytes": 24267008,
+          "relative_mass_error": 2.87378134661949e-07,
+          "scaled_numerator_error": 1.5228630654192107e-08
+        },
+        {
+          "width": 524288,
+          "gap": 524108,
+          "carry_bytes": 42092800,
+          "relative_mass_error": 3.656061724499393e-07,
+          "scaled_numerator_error": 2.5104007396617837e-08
+        }
+      ]
+    },
+    {
+      "arm": "H2",
+      "probes": [
+        {
+          "width": 16384,
+          "gap": 16204,
+          "carry_bytes": 7686656,
+          "relative_mass_error": 8.759984144366867e-08,
+          "scaled_numerator_error": 2.3543244788424573e-08
+        },
+        {
+          "width": 65536,
+          "gap": 65356,
+          "carry_bytes": 10899968,
+          "relative_mass_error": 2.2013482562136876e-07,
+          "scaled_numerator_error": 3.105403394411698e-08
+        },
+        {
+          "width": 131072,
+          "gap": 130892,
+          "carry_bytes": 15356416,
+          "relative_mass_error": 1.8577219865639398e-07,
+          "scaled_numerator_error": 4.2370394975461434e-08
+        },
+        {
+          "width": 262144,
+          "gap": 261964,
+          "carry_bytes": 24269312,
+          "relative_mass_error": 2.005552288761099e-07,
+          "scaled_numerator_error": 7.920179602725645e-08
+        },
+        {
+          "width": 524288,
+          "gap": 524108,
+          "carry_bytes": 42095104,
+          "relative_mass_error": 5.903379323590887e-07,
+          "scaled_numerator_error": 8.480269518164815e-08
+        }
+      ]
+    }
+  ]
+}
