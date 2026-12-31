@@ -32,12 +32,13 @@ ACTIVE = (
 TERMINAL = ("job_stopped", "job_succeeded", "job_failed", "job_abnormal")
 PHASE_HOURS = {
     "diagnose": 500,
-    "screen": 900,
-    "finalist": 500,
+    "screen": 350,
+    "finalist": 150,
     "confirmation": 2400,
     "transfer": 1600,
     "evaluate": 900,
-    "reserve": 700,
+    "reserve": 200,
+    "development4": 1400,
 }
 REPO = Path(__file__).resolve().parents[3]
 
@@ -395,6 +396,9 @@ def validate_spec(s):
         s["phase"] in PHASE_HOURS and type(s["minutes"]) is int and 15 <= s["minutes"] <= 2880,
         "runtime or phase",
     )
+    if s["phase"] == "development4":
+        from cycle_four.campaign import validate
+        return validate(s)
     if s["kind"] == "qualify":
         require(
             set(s) == {"kind", "phase", "id", "minutes", "source"}
@@ -535,6 +539,7 @@ def phase_inventory(private, spec):
     """Count distinct scientific runs, including failed runs and queued commitments."""
     limits = {"screen": 38, "finalist": 4, "confirmation": 6, "transfer": 2}
     phase = spec["phase"]
+    require(phase != "development4", "dedicated cycle four review required")
     if phase not in limits:
         return
     seen = set()

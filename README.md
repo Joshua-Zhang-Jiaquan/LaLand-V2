@@ -1,5 +1,7 @@
 # LaLand-V2
 
+[**Current round**](results/icml2027/cycle-four/README.md) · [10B training schedule](experiments/icml2027/cycle_four/README.md)
+
 [**Current 200M results**](results/icml2027/cycle-three/README.md#four-extensions-at-2048-updates) · [H/L and diffusion controls](results/icml2027/cycle-two/README.md) · [Qwen3.5-4B comparison](experiments/icml2027/qwen4b/README.md)
 
 At 1.074B training positions the aligned single reader led on development text loss. Repeated reading gave no additional net recoveries. The 1B transfer remains on hold.

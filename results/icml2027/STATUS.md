@@ -847,3 +847,7 @@ The four [2,048-update endpoints](cycle-three/README.md#four-extensions-at-2048-
 ## 2026-12-30 21:52 UTC
 
 All [final CPU interventions](cycle-three/README.md#final-intervention-results) completed on the unsealed development panel. The flat and H/L readers both benefited from alignment. Neither showed reliable evidence for feedback at step 2,048. The reconciled scheduler ledger still shows 260.9822 H100-hours and zero commitments.
+
+## 2026-12-31 · Round four registration
+
+The revised plan extends method development with one fixed seed. Each model targets a complete 10B-position staged curriculum. The round requires at least 500 hours of credited optimizer work before a scientific decision. The [schedule and controls](../../experiments/icml2027/cycle_four/README.md) preserve the 32-H100 cap and the overall budget. The scheduler ledger had charged 260.9822 H100-hours before this round.
