@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="916" viewBox="0 0 1280 916" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Shorter neural context and one fewer query</title>
+<desc id="desc">At fixed F2 weights and lexical history, compare one query at 16K with two at 65K. The overall interval spans zero on continuous training histories. Packed development loss fell mainly with shorter context. Both orders give the same total. All four query intervals span zero.</desc>
+<rect width="1280" height="916" fill="white"/>
+<text x="32" y="33" font-size="18" font-weight="700" text-anchor="start" fill="#214968">FROZEN F2  ·  STEP 8,954  ·  SEED 42</text>
+<text x="1248" y="33" font-size="19" font-weight="400" text-anchor="end" fill="#42596B">Fixed 65,536-token lexical index  ·  Native reader with copying</text>
+<text x="32" y="80" font-size="36" font-weight="700" text-anchor="start" fill="#132D40">Shorter neural context and one fewer query</text>
+<text x="32" y="114" font-size="21" font-weight="400" text-anchor="start" fill="#42596B">From two queries at 65K to one at 16K. Negative values mean lower loss after the change, in nats per target.</text>
+<line x1="32.000" x2="1248.000" y1="133" y2="133" stroke="#D3DEE4" stroke-width="1"/>
+<text x="32" y="165" font-size="21" font-weight="700" text-anchor="start" fill="#132D40">Neural inference</text>
+<text x="32" y="193" font-size="18" font-weight="400" text-anchor="start" fill="#42596B">Paired 95% intervals</text>
+<text x="32" y="221" font-size="18" font-weight="400" text-anchor="start" fill="#42596B">Full → reduced loss</text>
+<text x="517" y="165" font-size="22" font-weight="700" text-anchor="middle" fill="#132D40">Continuous training histories</text>
+<text x="517" y="193" font-size="18" font-weight="400" text-anchor="middle" fill="#42596B">110 records  ·  55 pairs  ·  28,160 targets</text>
+<text x="517" y="221" font-size="20" font-weight="600" text-anchor="middle" fill="#214968">3.27968  →  3.27881</text>
+<text x="1028" y="165" font-size="22" font-weight="700" text-anchor="middle" fill="#132D40">Reused packed development</text>
+<text x="1028" y="193" font-size="18" font-weight="400" text-anchor="middle" fill="#42596B">40 rows  ·  20 pairs  ·  10,240 targets</text>
+<text x="1028" y="221" font-size="20" font-weight="600" text-anchor="middle" fill="#214968">4.77533  →  4.75666</text>
+<line x1="32.000" x2="1248.000" y1="237" y2="237" stroke="#D3DEE4" stroke-width="1"/>
+<rect x="18" y="331" width="1244" height="44" rx="5" fill="#ECF2F5"/>
+<text x="32" y="361" font-size="23" font-weight="700" text-anchor="start" fill="#214968">A</text>
+<text x="68" y="361" font-size="22" font-weight="700" text-anchor="start" fill="#132D40">Shorten the context first</text>
+<rect x="18" y="553" width="1244" height="44" rx="5" fill="#ECF2F5"/>
+<text x="32" y="583" font-size="23" font-weight="700" text-anchor="start" fill="#214968">B</text>
+<text x="68" y="583" font-size="22" font-weight="700" text-anchor="start" fill="#132D40">Drop the second query first</text>
+<text x="32" y="283" font-size="22" font-weight="700" text-anchor="start" fill="#214968">Overall change</text>
+<text x="32" y="308" font-size="18" font-weight="400" text-anchor="start" fill="#42596B">Both changes together</text>
+<text x="322.000" y="262" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.03</text>
+<line x1="322.000" x2="322.000" y1="268" y2="292" stroke="#D3DEE4" stroke-width="1"/>
+<text x="433.429" y="262" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.02</text>
+<line x1="433.429" x2="433.429" y1="268" y2="292" stroke="#D3DEE4" stroke-width="1"/>
+<text x="544.857" y="262" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.01</text>
+<line x1="544.857" x2="544.857" y1="268" y2="292" stroke="#D3DEE4" stroke-width="1"/>
+<text x="656.286" y="262" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">0</text>
+<line x1="656.286" x2="656.286" y1="268" y2="292" stroke="#42596B" stroke-width="2"/>
+<text x="712.000" y="262" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">+0.005</text>
+<line x1="712.000" x2="712.000" y1="268" y2="292" stroke="#D3DEE4" stroke-width="1"/>
+<g id="train_regret">
+<title>train · 65_two_65 to 16_one_65 · −0.000868 [−0.004556, +0.002865]</title>
+<line x1="605.524" x2="688.211" y1="280" y2="280" stroke="#214968" stroke-width="3"/>
+<line x1="605.524" x2="605.524" y1="273" y2="287" stroke="#214968" stroke-width="2"/>
+<line x1="688.211" x2="688.211" y1="273" y2="287" stroke="#214968" stroke-width="2"/>
+<circle cx="646.613" cy="280" r="6.5" fill="#214968"/>
+<text x="517" y="310" font-size="20" text-anchor="middle" fill="#132D40"><tspan font-weight="700" fill="#214968">−0.000868</tspan> [−0.004556, +0.002865]</text>
+</g>
+<text x="833.000" y="262" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.03</text>
+<line x1="833.000" x2="833.000" y1="268" y2="292" stroke="#D3DEE4" stroke-width="1"/>
+<text x="944.429" y="262" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.02</text>
+<line x1="944.429" x2="944.429" y1="268" y2="292" stroke="#D3DEE4" stroke-width="1"/>
+<text x="1055.857" y="262" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.01</text>
+<line x1="1055.857" x2="1055.857" y1="268" y2="292" stroke="#D3DEE4" stroke-width="1"/>
+<text x="1167.286" y="262" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">0</text>
+<line x1="1167.286" x2="1167.286" y1="268" y2="292" stroke="#42596B" stroke-width="2"/>
+<text x="1223.000" y="262" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">+0.005</text>
+<line x1="1223.000" x2="1223.000" y1="268" y2="292" stroke="#D3DEE4" stroke-width="1"/>
+<g id="packed_regret">
+<title>packed · 65_two_65 to 16_one_65 · −0.018671 [−0.028175, −0.010175]</title>
+<line x1="853.331" x2="1053.907" y1="280" y2="280" stroke="#214968" stroke-width="3"/>
+<line x1="853.331" x2="853.331" y1="273" y2="287" stroke="#214968" stroke-width="2"/>
+<line x1="1053.907" x2="1053.907" y1="273" y2="287" stroke="#214968" stroke-width="2"/>
+<circle cx="959.240" cy="280" r="6.5" fill="#214968"/>
+<text x="1028" y="310" font-size="20" text-anchor="middle" fill="#132D40"><tspan font-weight="700" fill="#214968">−0.018671</tspan> [−0.028175, −0.010175]</text>
+</g>
+<text x="32" y="421" font-size="22" font-weight="700" text-anchor="start" fill="#006F61">Shorten to 16K</text>
+<text x="32" y="446" font-size="18" font-weight="400" text-anchor="start" fill="#42596B">Keep both queries</text>
+<text x="322.000" y="400" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.03</text>
+<line x1="322.000" x2="322.000" y1="406" y2="430" stroke="#D3DEE4" stroke-width="1"/>
+<text x="433.429" y="400" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.02</text>
+<line x1="433.429" x2="433.429" y1="406" y2="430" stroke="#D3DEE4" stroke-width="1"/>
+<text x="544.857" y="400" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.01</text>
+<line x1="544.857" x2="544.857" y1="406" y2="430" stroke="#D3DEE4" stroke-width="1"/>
+<text x="656.286" y="400" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">0</text>
+<line x1="656.286" x2="656.286" y1="406" y2="430" stroke="#42596B" stroke-width="2"/>
+<text x="712.000" y="400" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">+0.005</text>
+<line x1="712.000" x2="712.000" y1="406" y2="430" stroke="#D3DEE4" stroke-width="1"/>
+<g id="train_context_two_65">
+<title>train · 65_two_65 to 16_two_65 · −0.000850 [−0.004528, +0.002872]</title>
+<line x1="605.833" x2="688.284" y1="418" y2="418" stroke="#006F61" stroke-width="3"/>
+<line x1="605.833" x2="605.833" y1="411" y2="425" stroke="#006F61" stroke-width="2"/>
+<line x1="688.284" x2="688.284" y1="411" y2="425" stroke="#006F61" stroke-width="2"/>
+<circle cx="646.814" cy="418" r="6.5" fill="#006F61"/>
+<text x="517" y="448" font-size="20" text-anchor="middle" fill="#132D40"><tspan font-weight="700" fill="#006F61">−0.000850</tspan> [−0.004528, +0.002872]</text>
+</g>
+<text x="833.000" y="400" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.03</text>
+<line x1="833.000" x2="833.000" y1="406" y2="430" stroke="#D3DEE4" stroke-width="1"/>
+<text x="944.429" y="400" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.02</text>
+<line x1="944.429" x2="944.429" y1="406" y2="430" stroke="#D3DEE4" stroke-width="1"/>
+<text x="1055.857" y="400" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.01</text>
+<line x1="1055.857" x2="1055.857" y1="406" y2="430" stroke="#D3DEE4" stroke-width="1"/>
+<text x="1167.286" y="400" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">0</text>
+<line x1="1167.286" x2="1167.286" y1="406" y2="430" stroke="#42596B" stroke-width="2"/>
+<text x="1223.000" y="400" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">+0.005</text>
+<line x1="1223.000" x2="1223.000" y1="406" y2="430" stroke="#D3DEE4" stroke-width="1"/>
+<g id="packed_context_two_65">
+<title>packed · 65_two_65 to 16_two_65 · −0.018395 [−0.027707, −0.010059]</title>
+<line x1="858.548" x2="1055.205" y1="418" y2="418" stroke="#006F61" stroke-width="3"/>
+<line x1="858.548" x2="858.548" y1="411" y2="425" stroke="#006F61" stroke-width="2"/>
+<line x1="1055.205" x2="1055.205" y1="411" y2="425" stroke="#006F61" stroke-width="2"/>
+<circle cx="962.312" cy="418" r="6.5" fill="#006F61"/>
+<text x="1028" y="448" font-size="20" text-anchor="middle" fill="#132D40"><tspan font-weight="700" fill="#006F61">−0.018395</tspan> [−0.027707, −0.010059]</text>
+</g>
+<line x1="32.000" x2="1248.000" y1="460" y2="460" stroke="#D3DEE4" stroke-width="1"/>
+<text x="32" y="505" font-size="22" font-weight="700" text-anchor="start" fill="#AC4913">Drop query 2</text>
+<text x="32" y="530" font-size="18" font-weight="400" text-anchor="start" fill="#42596B">At 16K  ·  Finer scale</text>
+<text x="322.000" y="484" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.0008</text>
+<line x1="322.000" x2="322.000" y1="490" y2="514" stroke="#D3DEE4" stroke-width="1"/>
+<text x="452.000" y="484" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.0004</text>
+<line x1="452.000" x2="452.000" y1="490" y2="514" stroke="#D3DEE4" stroke-width="1"/>
+<text x="582.000" y="484" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">0</text>
+<line x1="582.000" x2="582.000" y1="490" y2="514" stroke="#42596B" stroke-width="2"/>
+<text x="712.000" y="484" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">+0.0004</text>
+<line x1="712.000" x2="712.000" y1="490" y2="514" stroke="#D3DEE4" stroke-width="1"/>
+<g id="train_second_16_65">
+<title>train · 16_two_65 to 16_one_65 · −0.000018 [−0.000220, +0.000189]</title>
+<line x1="510.536" x2="643.348" y1="502" y2="502" stroke="#AC4913" stroke-width="3"/>
+<line x1="510.536" x2="510.536" y1="495" y2="509" stroke="#AC4913" stroke-width="2"/>
+<line x1="643.348" x2="643.348" y1="495" y2="509" stroke="#AC4913" stroke-width="2"/>
+<circle cx="576.139" cy="502" r="6.5" fill="#AC4913"/>
+<text x="517" y="532" font-size="20" text-anchor="middle" fill="#132D40"><tspan font-weight="700" fill="#AC4913">−0.000018</tspan> [−0.000220, +0.000189]</text>
+</g>
+<text x="833.000" y="484" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.0008</text>
+<line x1="833.000" x2="833.000" y1="490" y2="514" stroke="#D3DEE4" stroke-width="1"/>
+<text x="963.000" y="484" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.0004</text>
+<line x1="963.000" x2="963.000" y1="490" y2="514" stroke="#D3DEE4" stroke-width="1"/>
+<text x="1093.000" y="484" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">0</text>
+<line x1="1093.000" x2="1093.000" y1="490" y2="514" stroke="#42596B" stroke-width="2"/>
+<text x="1223.000" y="484" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">+0.0004</text>
+<line x1="1223.000" x2="1223.000" y1="490" y2="514" stroke="#D3DEE4" stroke-width="1"/>
+<g id="packed_second_16_65">
+<title>packed · 16_two_65 to 16_one_65 · −0.000276 [−0.000747, +0.000207]</title>
+<line x1="850.116" x2="1160.122" y1="502" y2="502" stroke="#AC4913" stroke-width="3"/>
+<line x1="850.116" x2="850.116" y1="495" y2="509" stroke="#AC4913" stroke-width="2"/>
+<line x1="1160.122" x2="1160.122" y1="495" y2="509" stroke="#AC4913" stroke-width="2"/>
+<circle cx="1003.415" cy="502" r="6.5" fill="#AC4913"/>
+<text x="1028" y="532" font-size="20" text-anchor="middle" fill="#132D40"><tspan font-weight="700" fill="#AC4913">−0.000276</tspan> [−0.000747, +0.000207]</text>
+</g>
+<text x="32" y="643" font-size="22" font-weight="700" text-anchor="start" fill="#AC4913">Drop query 2</text>
+<text x="32" y="668" font-size="18" font-weight="400" text-anchor="start" fill="#42596B">At 65K  ·  Finer scale</text>
+<text x="322.000" y="622" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.0008</text>
+<line x1="322.000" x2="322.000" y1="628" y2="652" stroke="#D3DEE4" stroke-width="1"/>
+<text x="452.000" y="622" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.0004</text>
+<line x1="452.000" x2="452.000" y1="628" y2="652" stroke="#D3DEE4" stroke-width="1"/>
+<text x="582.000" y="622" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">0</text>
+<line x1="582.000" x2="582.000" y1="628" y2="652" stroke="#42596B" stroke-width="2"/>
+<text x="712.000" y="622" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">+0.0004</text>
+<line x1="712.000" x2="712.000" y1="628" y2="652" stroke="#D3DEE4" stroke-width="1"/>
+<g id="train_second_65_65">
+<title>train · 65_two_65 to 65_one_65 · +0.000079 [−0.000115, +0.000274]</title>
+<line x1="544.754" x2="671.098" y1="640" y2="640" stroke="#AC4913" stroke-width="3"/>
+<line x1="544.754" x2="544.754" y1="633" y2="647" stroke="#AC4913" stroke-width="2"/>
+<line x1="671.098" x2="671.098" y1="633" y2="647" stroke="#AC4913" stroke-width="2"/>
+<circle cx="607.715" cy="640" r="6.5" fill="#AC4913"/>
+<text x="517" y="670" font-size="20" text-anchor="middle" fill="#132D40"><tspan font-weight="700" fill="#AC4913">+0.000079</tspan> [−0.000115, +0.000274]</text>
+</g>
+<text x="833.000" y="622" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.0008</text>
+<line x1="833.000" x2="833.000" y1="628" y2="652" stroke="#D3DEE4" stroke-width="1"/>
+<text x="963.000" y="622" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.0004</text>
+<line x1="963.000" x2="963.000" y1="628" y2="652" stroke="#D3DEE4" stroke-width="1"/>
+<text x="1093.000" y="622" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">0</text>
+<line x1="1093.000" x2="1093.000" y1="628" y2="652" stroke="#42596B" stroke-width="2"/>
+<text x="1223.000" y="622" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">+0.0004</text>
+<line x1="1223.000" x2="1223.000" y1="628" y2="652" stroke="#D3DEE4" stroke-width="1"/>
+<g id="packed_second_65_65">
+<title>packed · 65_two_65 to 65_one_65 · −0.000353 [−0.000712, +0.000015]</title>
+<line x1="861.477" x2="1097.891" y1="640" y2="640" stroke="#AC4913" stroke-width="3"/>
+<line x1="861.477" x2="861.477" y1="633" y2="647" stroke="#AC4913" stroke-width="2"/>
+<line x1="1097.891" x2="1097.891" y1="633" y2="647" stroke="#AC4913" stroke-width="2"/>
+<circle cx="978.332" cy="640" r="6.5" fill="#AC4913"/>
+<text x="1028" y="670" font-size="20" text-anchor="middle" fill="#132D40"><tspan font-weight="700" fill="#AC4913">−0.000353</tspan> [−0.000712, +0.000015]</text>
+</g>
+<line x1="32.000" x2="1248.000" y1="682" y2="682" stroke="#D3DEE4" stroke-width="1"/>
+<text x="32" y="727" font-size="22" font-weight="700" text-anchor="start" fill="#006F61">Shorten to 16K</text>
+<text x="32" y="752" font-size="18" font-weight="400" text-anchor="start" fill="#42596B">Keep one query</text>
+<text x="322.000" y="706" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.03</text>
+<line x1="322.000" x2="322.000" y1="712" y2="736" stroke="#D3DEE4" stroke-width="1"/>
+<text x="433.429" y="706" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.02</text>
+<line x1="433.429" x2="433.429" y1="712" y2="736" stroke="#D3DEE4" stroke-width="1"/>
+<text x="544.857" y="706" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.01</text>
+<line x1="544.857" x2="544.857" y1="712" y2="736" stroke="#D3DEE4" stroke-width="1"/>
+<text x="656.286" y="706" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">0</text>
+<line x1="656.286" x2="656.286" y1="712" y2="736" stroke="#42596B" stroke-width="2"/>
+<text x="712.000" y="706" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">+0.005</text>
+<line x1="712.000" x2="712.000" y1="712" y2="736" stroke="#D3DEE4" stroke-width="1"/>
+<g id="train_context_one_65">
+<title>train · 65_one_65 to 16_one_65 · −0.000947 [−0.004589, +0.002736]</title>
+<line x1="605.151" x2="686.770" y1="724" y2="724" stroke="#006F61" stroke-width="3"/>
+<line x1="605.151" x2="605.151" y1="717" y2="731" stroke="#006F61" stroke-width="2"/>
+<line x1="686.770" x2="686.770" y1="717" y2="731" stroke="#006F61" stroke-width="2"/>
+<circle cx="645.731" cy="724" r="6.5" fill="#006F61"/>
+<text x="517" y="754" font-size="20" text-anchor="middle" fill="#132D40"><tspan font-weight="700" fill="#006F61">−0.000947</tspan> [−0.004589, +0.002736]</text>
+</g>
+<text x="833.000" y="706" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.03</text>
+<line x1="833.000" x2="833.000" y1="712" y2="736" stroke="#D3DEE4" stroke-width="1"/>
+<text x="944.429" y="706" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.02</text>
+<line x1="944.429" x2="944.429" y1="712" y2="736" stroke="#D3DEE4" stroke-width="1"/>
+<text x="1055.857" y="706" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">−0.01</text>
+<line x1="1055.857" x2="1055.857" y1="712" y2="736" stroke="#D3DEE4" stroke-width="1"/>
+<text x="1167.286" y="706" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">0</text>
+<line x1="1167.286" x2="1167.286" y1="712" y2="736" stroke="#42596B" stroke-width="2"/>
+<text x="1223.000" y="706" font-size="16" font-weight="400" text-anchor="middle" fill="#42596B">+0.005</text>
+<line x1="1223.000" x2="1223.000" y1="712" y2="736" stroke="#D3DEE4" stroke-width="1"/>
+<g id="packed_context_one_65">
+<title>packed · 65_one_65 to 16_one_65 · −0.018318 [−0.027907, −0.009883]</title>
+<line x1="856.325" x2="1057.157" y1="724" y2="724" stroke="#006F61" stroke-width="3"/>
+<line x1="856.325" x2="856.325" y1="717" y2="731" stroke="#006F61" stroke-width="2"/>
+<line x1="1057.157" x2="1057.157" y1="717" y2="731" stroke="#006F61" stroke-width="2"/>
+<circle cx="963.172" cy="724" r="6.5" fill="#006F61"/>
+<text x="1028" y="754" font-size="20" text-anchor="middle" fill="#132D40"><tspan font-weight="700" fill="#006F61">−0.018318</tspan> [−0.027907, −0.009883]</text>
+</g>
+<line x1="32.000" x2="1248.000" y1="776" y2="776" stroke="#42596B" stroke-width="1.5"/>
+<text x="32" y="809" font-size="21" font-weight="700" text-anchor="start" fill="#132D40">Shorter neural context accounts for most of the loss reduction on packed development text.</text>
+<text x="32" y="840" font-size="19" font-weight="400" text-anchor="start" fill="#42596B">The overall training interval and all four query intervals span zero. Equivalent performance remains untested.</text>
+<text x="32" y="870" font-size="19" font-weight="400" text-anchor="start" fill="#42596B">Both orders reuse the same four conditions. Component means add before rounding. Intervals are paired separately.</text>
+<text x="32" y="898" font-size="19" font-weight="400" text-anchor="start" fill="#42596B">Intervals use 10,000 paired draws within domain. Input and query counts alone cannot establish a speedup.</text>
+</svg>

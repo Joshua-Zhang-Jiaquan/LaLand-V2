@@ -1,0 +1,16 @@
+# Greedy continuation with two sparse sources
+
+Registered before synthetic measurement on the cycle-four source at `0c86e26`. This is a CPU implementation and numerical test. No checkpoint, training or evaluation corpus, scheduler operation or external benchmark is part of this test.
+
+Use the [F2 aligned head](../cycle_three/alignment.py) with the [fixed lexical rule](../suffix_cache/DESIGN.md) and [joint comparison](../shared_overlay/DESIGN.md). P combines the original full vocabulary distribution with the trained pointer over two pages of sixteen slots. Accumulate all valid occurrences of each ID, including zero. When available, R pools duplicate successors of the longest matches among the four latest postings, extending exact four-ID keys through sixteen matching IDs. The fixed expert Q is half P and half R on hits and P otherwise. Compare P, Q, their static midpoint and the online posterior. Only the posterior is the primary decoder.
+
+Select from the smallest-ID vocabulary maximum, all valid source IDs and all winning lexical successors. A token outside that set has only a common positive multiple of its vocabulary probability, so it cannot win. Resolve exact score ties by smallest ID. Require a single vocabulary projection per predicted ID and vocabulary-size-independent temporary scoring storage beyond its logits. The bounded history index and the neural reader's own state are separate costs. Sum the full vocabulary denominator, without truncation to this shortlist.
+
+Use only visible IDs, including a partial input block if present. Prepare one F2 read per block. Commit completed blocks in order. Reset expert odds to equal weights before the first scored ID and every 256 scored IDs thereafter. Keep lexical history across those resets, with a 4,096-ID default rolling horizon. Never reset the odds just because a 32-slot neural block ends. Score before accepting the teacher ID or the selected free-running ID. Feed the same accepted ID to neural memory, the lexical index and the odds update. Require model-emitted raw vocabulary logits and aligned pointer terms. Do not accept input losses.
+
+## Checks and reporting
+
+* Compare greedy IDs and accepted-token scores with an independent dense FP64 distribution on deterministic generated inputs. Include duplicate and invalid addresses, ties, no-match abstention, first and last slots, rotating history, zero weights and extreme finite logits or odds. Require identical IDs away from numerical ties, deterministic exact ties and agreement to 1e-10 nats on moderate cases.
+* Compare 256 teacher-forced positions against the registered suffix engine. Exercise crossing a posterior reset, prefix mutation and free-run replay as teacher inputs. Check the full episode predictive-product identity.
+* Separately compare a generated tiny F2 against its native pointer-combined scores, using the same precision and prefix. Check free-run block commits and partial prompts. Record numerical differences from native FP32, including any greedy disagreement. This path computes normalized mixtures in FP64 and does not assume bit-exact FP32 or vectorized development parity.
+* Use a single CPU thread. Report any incomplete checks. No timing, trained quality, long-context generalization or GPU-efficiency claim follows from this exercise.

@@ -42,6 +42,8 @@ MODULES = {
     "match_scope.mechanism",
     "read_tradeoff.run",
     "read_tradeoff.packed",
+    "decoder_checks.run",
+    "reader_cost",
     "gate_margins",
     "shared_overlay.capture",
     "shared_overlay.run",

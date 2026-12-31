@@ -1,0 +1,55 @@
+{
+  "arm": "F2",
+  "checkpoint": "293740bfc08dccd0254400bf936047872f4c88b0e16afaa88397505fc578bef9",
+  "code": "29d9ff55ed8f2ac38375c8724513d11e7947f371e56204ce99d8677e47ae8168",
+  "frozen": {
+    "decoder_checks/DESIGN.md": "482baa8e8872bea7044fe1e87d5d2725d6d45a3279c08a5d7dd19b31c4cbecc1",
+    "dual_greedy/__init__.py": "2dc1e0c04272dc2d06bae488abf280dec0cb2fa32b93af46472f39834db213dd",
+    "dual_greedy/f2.py": "af9e0f3270b2992028818ae7dfbd71bfaddceca63db9c5fee3b03256b080cdd3",
+    "dual_greedy/tests/test_greedy.py": "409ac01ff0483b8f6f8d32ba96197fc5ecbd51020115b58b775ffce9f2d2e018"
+  },
+  "numpy": "1.26.4",
+  "passed": true,
+  "precision": "cpu-bf16",
+  "profile": "265930be031514f44965585f6d3216d227d5397de3d0b21a4828a59b27101d98",
+  "results": [
+    {
+      "compared_rules": 40,
+      "forced_match": true,
+      "generated": 6,
+      "lexical_active": 10,
+      "max_candidates": 34,
+      "max_dense_nats": 1.7763568394002505e-15,
+      "max_native_nats": 7.667479655053093e-05,
+      "max_prior_error": 1.7763568394002505e-15,
+      "native_base_disagreements": 0,
+      "passed": true,
+      "prefix": 4124,
+      "replay_equal": true,
+      "sparse_disagreements": 0,
+      "steps": 10,
+      "teacher_forced": 4
+    },
+    {
+      "compared_rules": 40,
+      "forced_match": true,
+      "generated": 6,
+      "lexical_active": 10,
+      "max_candidates": 33,
+      "max_dense_nats": 1.7763568394002505e-15,
+      "max_native_nats": 0.00010416242274647117,
+      "max_prior_error": 1.7763568394002505e-15,
+      "native_base_disagreements": 0,
+      "passed": true,
+      "prefix": 65308,
+      "replay_equal": true,
+      "sparse_disagreements": 0,
+      "steps": 10,
+      "teacher_forced": 4
+    }
+  ],
+  "seed": 42,
+  "split": "synthetic",
+  "step": 8954,
+  "torch": "2.8.0a0+5228986c39.nv25.06"
+}

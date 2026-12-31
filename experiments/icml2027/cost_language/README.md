@@ -12,11 +12,19 @@ The actual observed F1 comparisons give +0.012848 [0.005118, 0.020299] at the ea
 
 For H1 minus H2 the optimizer-time estimate is −0.068616 [−0.078059, −0.059225]. H2 loses at both observed endpoints. The flat and hierarchical variants have different architectures. These within-family contrasts do not identify why the effect differs.
 
+## Repeat at step 10,240
+
+The same trained F2 uses 73.878 optimizer H100-hours, 1.10% above F1 at the same positions. At equal optimizer time its estimated 16K advantage is **0.011987** [0.004530, 0.019453] nats per target. Using trainer time gives 0.012916 [0.005684, 0.020190]. The second observed F1 endpoint at 10,368 gives 0.007640 [−0.003570, 0.018697] against the fixed 10,240 F2. The interval spans zero, so neither clock meets the two-endpoint criterion. The optimizer-time change in the 16K versus 4K benefit remains uncertain at 0.000439 [−0.001306, 0.002235].
+
+The estimated H1 minus H2 difference at equal optimizer time is −0.086774 [−0.098714, −0.075246]. Both observed H1 endpoints favor H1. These are development estimates for the same seed and data order across all readers.
+
+The [10,240 record](evidence/step-10240.json) was reproduced twice. A wording change to the output of the upstream clock check changed its code digest. Two fresh 9,600 reads agreed with every earlier field except that digest. Both tables now use the same verified implementation.
+
 ## Scope and reproduction
 
 The reader trains on 65K inputs. This analysis scores the same 256 ordinary development documents, 64 per domain, at 4K and 16K. The intervals condition on seed 42, these clocks and the interpolation model. The clock ends at the recorded update in each trajectory. Additional validation, queueing, inference and other expenses may change end-to-end costs.
 
-The [step 9,600 aggregate](evidence/step-9600.json) was reconstructed twice from the cumulative training logs and frozen development observations. Step 10,240 repeats the analysis and step 10,752 is the primary endpoint. A missing bracket stays missing. No checkpoint is selected using an interpolation.
+The [step 9,600 aggregate](evidence/step-9600.json) was reconstructed twice from the cumulative training logs and frozen development observations. Step 10,752 is the primary endpoint. A missing bracket stays missing. No checkpoint is selected using an interpolation.
 
 Run from `experiments/icml2027` with one CPU thread. The first command uses only the published aggregates. The second requires the original read-only development and timing store, including the following checkpoint.
 

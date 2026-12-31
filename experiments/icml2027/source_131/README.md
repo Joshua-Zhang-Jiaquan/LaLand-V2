@@ -50,3 +50,23 @@ python -B -m source_131.trajectory --root "$ROUND_FOUR" --pilot "$PILOT" \
 Both native effects must have strictly positive paired lower bounds for sample-level evidence of useful extra context. At 10,882 the 131K input exceeds the training length, so this is an extrapolation diagnostic. Step 11,394 is the primary endpoint. The per-domain means use three English pairs and 33 math pairs, with both directions retained together. The overall estimate weights each parent equally. The sample does not represent Chinese or QA.
 
 The live and off entries retain and remove the direct pointer, respectively. Linear contribution uses the pointer-off donated-minus-original contrast at identical short-view page addresses, subtracting the corresponding contrast with both linear paths removed. Exact equality of all captured decoder input values and all zero-control losses is necessary for that interpretation. Region counts may overlap when a block reads two regions. Subgroups describe the sample and do not enter the primary decision. A gain on blocks without a full previous match still allows shorter copying, topic information and other indirect cues.
+
+## Preparing the F2 report when other workers finish later
+
+Use the [projection command](project.py) after independently verifying the
+payload digest and full gate chain at that endpoint. It rebuilds the F2
+entry with the same registered reader as the four-way window report and
+replays all earlier F2 gates. A failure ends the command. No run can be
+promoted by this path. The digest for the projected file differs from that
+of a complete four-way report. Retain the projection across replays.
+
+```sh
+python -B -m source_131.project --root "$ROUND_FOUR" --step "$STEP" \
+  --checkpoint "$F2_PAYLOAD_SHA256" --chain "$F2_GATE_CHAIN" > "$PROFILE"
+sha256sum "$PROFILE"
+```
+
+When all four entries are available, require equality of
+`source_131.project.subset(complete)` and the saved projection before
+combining the records. This check covers F2 only. A four-model contrast
+still requires complete matched inputs.

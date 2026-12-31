@@ -10,7 +10,7 @@
 
 | Question | Result | Implication |
 |---|---|---|
-| Which reader predicts best so far? | In the [ordinary 16K comparison](../restart_audit/CONTINUATION.md), F2 leads F1 by 0.01554 nats at update 10,624. Their paired 95% interval is [0.00792, 0.02299]. | Keep F1 as the matched control. The trained gap and a fixed-weight intervention answer different questions. |
+| Which reader predicts best so far? | In the [ordinary 16K comparison](../restart_audit/CONTINUATION.md), F2 leads F1 by 0.01811 nats at update 10,752. Their paired 95% interval is [0.01070, 0.02533]. | Keep F1 as the matched control. The trained gap and a fixed-weight intervention answer different questions. |
 | What does the second read add at inference? | On [110 training-stream histories](../read_paths/RESULTS.md) at update 8,954, adding the entire second correction to frozen F2 reduced NLL by 0.000134 at 65K [−0.000094, +0.000359]. | A within-model gain is unresolved. The [direct state-transition study](../state_loop/README.md) addresses a different question. |
 | What has the largest observed language effect? | [Sparse continuation lookup](../suffix_transfer/README.md) improved F2 by 0.40283 nats on 236 ordinary development documents. F1 improved by 0.40378. [Repeated spans](../suffix_repeats/README.md) account for much of the effect. | Use an exact cache with a fixed copy weight as a strong baseline for both. No evidence here favors a more complex sequential weight update over that control. |
 | Does a longer cache help? | At fixed neural input, going from a 4K to 16K cache improved F2 by 0.07473 nats [0.04984, 0.10334]. On [a separate 40-row packed panel](../suffix_cache/README.md), going from 16K to 65K gained 0.00287 [−0.00289, +0.01157]. | Preserve both shorter controls. Avoid comparing effect sizes as a learning curve because the panels and checkpoints differ. |
@@ -25,6 +25,14 @@
 Applying the same causal index to both models reduced the gap by **0.14694 bits per byte** [0.07818, 0.24005] at step 9,728. This is 18.6% of the original gap on the [16 reused 4K texts](../shared_overlay/README.md). Qwen3.5-4B still leads on all 16. Most of the improvement comes from the lookup itself. Online weighting slightly underperformed the fixed rule for F2.
 
 The [frozen F2 comparison](../read_tradeoff/README.md) asks how much accuracy one could lose by limiting the neural prefix to 16K and using only one read alongside a 65K index. Its interval on continuous training histories permits small gains or losses. On [40 packed development continuations](../read_tradeoff/PACKED.md), the shorter reader lowered loss by 0.01867 nats [0.01017, 0.02818]. Most of this difference came from shortening the neural history. It needs evaluation on independent intact records and a hardware comparison including index costs.
+
+## What the compute controls show
+
+- At [equal interpolated optimizer cost](../cost_language/README.md), F2 improves on F1 by 0.01199 nats at step 10,240. The later observed endpoint still has an interval spanning zero. H2 trails H1 at both observed endpoints. Both readers in each pair were trained separately.
+- The [fixed-weight comparison](../trade_figure/README.md) separates window length and the second query. With equal lexical history, most of the packed-panel change comes from shortening the neural prefix. The second-query effect remains small and uncertain at both lengths.
+- The [trained decoder check](../decoder_checks/README.md) compares decisions at generated prefixes of 4,124 and 65,308 IDs. The decoder agreed with all 20 native greedy IDs and all 80 dense-reference decisions. Numerical tolerances differ from the earlier sparse scorer. This exercise does not measure generation quality.
+- [End-to-end CPU timing](../reader_cost/README.md) on matched generated IDs reduced median prefill from 2.298 to 0.590 seconds when shortening the prefix and using a single query. The median paired CPU-time ratio over the entire request was only 1.081. Later decoding dominated the total. No H100 inference speedup has been measured.
+- The [pinned interval inventory](../boundary_snapshot/TABLES.md) compares update-end samples with the periodic GPU monitor. The [matrix work model](../width_work/README.md) predicts about 2.39 times as much work per 131K update as at 65K under the observed replay pattern. Verify the actual trace before using that forecast. No optimization was applied to these live workers.
 
 ## Context exposure and cost
 
