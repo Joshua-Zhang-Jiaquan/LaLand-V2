@@ -35,6 +35,7 @@ def setup(tmp_path):
     save(b / "transfer.json", dict(resume=resume))
     (b / "incoming/exit").write_text("0 100")
     for w, status in [(a, "job_succeeded"), (b, "job_failed")]:
+        save(w / "request.json", {})  # Scheduler attempts are indexed by request.
         save(w / "receipt.json", dict(job_id=w.name))
         save(w / "manifest.json", dict(commit="frozen"))
         save(w / "closed.json", dict(job_id=w.name, status=status, running_time_ms=99))

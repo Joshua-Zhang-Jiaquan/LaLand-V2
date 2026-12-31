@@ -116,7 +116,9 @@ def inspect(private, pilot, arm, commit):
         == sha(private / "release" / commit / "files.sha256")
         and meta["world"] == run["world"] == 8
         and 0 < meta["hours"] <= hours
-        and run["params"] == run["trainable"],
+        # AR and lexical retrieval freeze time.weight and router.{q,k}.weight.
+        and run["params"] == 200_693_283
+        and run["trainable"] == 200_526_883,
         "unverified endpoint",
     )
     with (out / "training.jsonl").open() as stream:
