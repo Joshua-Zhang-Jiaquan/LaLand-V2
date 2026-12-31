@@ -1,0 +1,26 @@
+# Comparing one and two reads at a common training budget
+
+The [design](DESIGN.md) fixes the checkpoint grids, two clocks and estimands before any of these stages close. [Replay](run.py) reconstructs each four-reader development comparison on the corresponding grid and checks the [training log](clocks.py) through its last step. A missing save, a changed interval or a missing member of a pair blocks the calculation. A later stage can finish independently of an earlier report.
+
+For a completed stage, use the restricted training mount with the published [ordinary](../wide_language) and [boundary](../boundary_snapshot) receipts. Run from `experiments/icml2027`. Set `ROUND` to the private round-four root and `REVIEW` to your private output directory. The evaluator reads the archived update records, sidecars and development reports. It does not run a model or open the confirmation and test panels.
+
+```sh
+export PYTHONPATH="$PWD:$PWD/../hl-block200:$PWD/../.."
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=''
+python -B -m pytest -q --import-mode=importlib -p no:cacheprovider terminal_cost/tests terminal_effect/tests
+python -B -m terminal_cost.run --root "$ROUND" --step 11394 > "$REVIEW/interim-131.json"
+```
+
+Repeat at 11,650 and 11,778 only after those four-reader grids are complete. Check two independent reconstructions before archiving any results.
+
+## Reading the estimates
+
+[Paired resampling](../terminal_effect/__init__.py) uses the same parent draws across both families and windows. The `same` field is the observed endpoint comparison at equal training exposure. Each clock fixes the cheaper endpoint and brackets the other trajectory at that cost. The `before` and `after` fields are observed comparisons. The `interpolated` field estimates the comparison at equal cost. It is absent without overlap. Positive gains favor two reads. The relative effect divides the paired difference by the one-read mean in each bootstrap draw.
+
+Only synchronized optimizer seconds from the retained training prefix count toward `credited_hours`. Eight H100s contribute to each update. The recorded cumulative `trainer_hours` can also include overhead and work lost at an interruption. We never add superseded log rows. Neither clock represents inference or total cluster billing.
+
+A model can improve ordinary language and still fail at long-range use. These 4K and 16K measurements cannot by themselves qualify any model. Treat uncertainty in interpolated effects separately from their paired sampling intervals, especially on the sparse final grid.
+
+## Checking the public summaries
+
+Place only the completed JSON receipts in a single directory with names such as `step-11394.json`. Keep the reviewer's mapping from each filename to its SHA-256 separate. Call `terminal_cost.table.report(pins, directory)` to verify the chronological prefix or `terminal_cost.table.render(pins, directory)` for the checked Markdown report. The [renderer](table.py) reconstructs the means and interpolation from published effects. Independent private replay is still needed to authenticate optimizer timing and the correlations between checkpoints used by the bootstrap.

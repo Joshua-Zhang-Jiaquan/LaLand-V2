@@ -903,3 +903,7 @@ The four 131K training profiles closed at step 11,002 and all four continuations
 ## 2026-12-31 20:19 UTC
 
 The [two-source training study](../../experiments/icml2027/source_262/README.md) and [shared-cost comparison](../../experiments/icml2027/terminal_cost/DESIGN.md) have fixed inputs or rules. Only two continuous sources have the required reach. Actual scoring depends on the original training decisions. The [daily record](DAY-2026-12-31.md) includes the sparse gain concentration and predictive-state CPU tests.
+
+## 2026-12-31 20:48 UTC
+
+[F1 finished 131K training](cycle-four/README.md#december-31--first-131k-completion). Its eight-card qualification for 262K was queued. The three other 131K continuations were active. [Two CPU replays](../../experiments/icml2027/state_device/README.md#generated-distributed-restart) checked the new predictive-state adapter on four tiny students after an explicit checkpoint reload. The active four readers retain the original trainer.

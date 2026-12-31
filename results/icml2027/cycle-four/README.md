@@ -193,3 +193,11 @@ At equal positions F2's advantage over F1 was 0.01736 nats per target. The relat
 At the end of 65K training an [inference comparison](../../../experiments/icml2027/read_tradeoff/README.md) held both the learned F2 parameters and the external 65K index fixed. One query with 16K neural input gave 3.15282 nats per target. Two queries with 65K input gave 3.15586. The paired difference was −0.00304 [−0.00658, +0.00062]. These are training histories. The result leaves both the ranking and the cost on H100 open. It also addresses a different question from training F1 and F2 separately.
 
 In the separate [131K sparse history comparison](../../../experiments/icml2027/guard_replay/README.md), the 65K neural predictor retained an average gain over buffered history with a quarter-bit limit on cumulative harm. At the same budget the full-only alternative performed better than the split by 0.000183 nats per target. The later comparison is fixed at step 11,394. Training eligibility remains unchanged.
+
+## December 31 · First 131K completion
+
+F1 completed step 11,394 at **7,852,516,352 training positions**. Its ordinary 16K development loss fell from 3.79369 at 11,002 to 3.74246 at 11,394. The same targets with 4K input scored 3.74273 at the endpoint. The near tie requires a paired analysis. A change in a single reader over training cannot identify an effect of the second query.
+
+[The checkpoint receipt](../../../experiments/icml2027/boundary_snapshot/evidence/F1-11394.json) matched two reconstructions. Its [training decision](../../../experiments/icml2027/gate_margins/DECISIONS.md) includes 20 of 20 region hits and 20 net recoveries in each of English and Chinese. The minimum gap was 6,988 positions. This gate permits the next width check. It does not show retrieval at the maximum length.
+
+The last 392 updates averaged 59,963 positions/s across eight H100s. End-of-update samples averaged 88.42% busy. The periodic monitor recorded **46.11% busy and 8.14 GiB in use per GPU**. End-of-update readings would substantially overstate activity. [Both restart and trace checks](../../../experiments/icml2027/width_trace/TABLES.md) passed their numerical tolerances.
