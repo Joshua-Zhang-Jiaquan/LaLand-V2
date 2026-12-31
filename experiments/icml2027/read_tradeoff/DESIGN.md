@@ -1,0 +1,15 @@
+# Can F2 trade the second read and a long neural prefix for an exact history?
+
+31 December 2026. Exploratory engineering question on a reused **training** panel, written after the [cache](../suffix_history/README.md) and [no-entry](../match_scope/README.md) analyses. No policy is fitted or chosen by these data. Preserve the four live runs and every promotion requirement.
+
+## Matched comparisons
+
+Reconstruct the previously locked [110 histories](../source_65/DESIGN.md) from the unmodified F2 [query-subset archive](../read_paths/DESIGN.md) at update 8,954. Repeat at 10,882 only after all its promotion and intervention checks. Use both native neural widths, 16,384 and 65,536, and both subsets 0 and 7. These are the minimal and full query paths of the same trained model. Keep the original copy head active. For every row, use the same 256 teacher-forced FP64 token losses throughout. Validate the ordinary baseline and subset results against their original independent replays.
+
+For each of four neural conditions compare the unmodified prediction against the fixed [causal posterior](../suffix_cache/DESIGN.md) with 16K and 65K token indexes. The rule, support and prior never depend on neural condition. The likelihood update uses each model's past targets only. A separately implemented visible-prefix scan and independent probability calculation must reproduce every posterior score. Use the same 65K IDs for the lexical component even when the neural path reads only 16K.
+
+Primary measure is **regret**, in nats per target, for one read of 16K plus a 65K index relative to two reads of 65K plus the same index. Positive values mean the reduced configuration lost language accuracy. Give the full 95% interval. No noninferiority margin has been justified. An interval overlapping zero cannot establish parity.
+
+Report two exact decompositions. First remove the second query at 16K, then compare 16K to 65K at two reads. Reverse that order by removing the second query at 65K and measuring the length effect at one read. Use the 65K index in both decompositions. Also report the 16K-to-65K lexical gain of the small configuration, its gain relative to the full model without an external index, and the isolated second-read effects and neural length effects without the index. Attribute the primary contrast across all, first and remaining target slots with the original 55 reciprocal pairs and realized domain mix. Use the same 10,000 paired draws and seed 42. Include all 12 means. Report domain means and 95% intervals. Keep both endpoints separate.
+
+Count input positions per window and reader calls per prediction. These are structural counts only. Both models process the same number of output slots with the same vocabulary, and lexical lookup still consumes 65K visible IDs. Do not convert the ratio into a latency or memory claim. A full end-to-end device comparison and held-out replication would be needed for adoption. There is no rotation, promotion, or additional scheduling from this comparison.

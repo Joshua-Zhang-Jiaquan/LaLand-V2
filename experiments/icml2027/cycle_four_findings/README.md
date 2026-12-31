@@ -4,11 +4,13 @@
 
 [65K history and fixed-rule comparison](../cache_history_figure/README.md) · [Training and restart records](../restart_audit/RECOVERY.md) · [Matched results and source fingerprints](EVIDENCE.md) · [Training-side release history](../../../results/icml2027/cycle-four/README.md)
 
+[Checkpoint inventory](../restart_audit/CONTINUATION.md) · [Targets without exact matches](../match_scope/README.md) · [One read over 16K with a 65K index](../read_tradeoff/README.md)
+
 ## Which result should guide the next experiment?
 
 | Question | Result | Implication |
 |---|---|---|
-| Which reader predicts best so far? | In the [ordinary 16K comparison](../restart_audit/RECOVERY.md), F2 beat F1 by 0.01309 nats at update 10,240. Their paired 95% interval was [0.00584, 0.02036]. | Carry F2 alongside the trained F1 control. Separate the learning trajectory from a fixed-weight intervention. |
+| Which reader predicts best so far? | In the [ordinary 16K comparison](../restart_audit/CONTINUATION.md), F2 leads F1 by 0.01554 nats at update 10,624. Their paired 95% interval is [0.00792, 0.02299]. | Keep F1 as the matched control. The trained gap and a fixed-weight intervention answer different questions. |
 | What does the second read add at inference? | On [110 training-stream histories](../read_paths/RESULTS.md) at update 8,954, adding the entire second correction to frozen F2 reduced NLL by 0.000134 at 65K [−0.000094, +0.000359]. | A within-model gain is unresolved. The [direct state-transition study](../state_loop/README.md) addresses a different question. |
 | What has the largest observed language effect? | [Sparse continuation lookup](../suffix_transfer/README.md) improved F2 by 0.40283 nats on 236 ordinary development documents. F1 improved by 0.40378. [Repeated spans](../suffix_repeats/README.md) account for much of the effect. | Use an exact cache with a fixed copy weight as a strong baseline for both. No evidence here favors a more complex sequential weight update over that control. |
 | Does a longer cache help? | At fixed neural input, going from a 4K to 16K cache improved F2 by 0.07473 nats [0.04984, 0.10334]. On [a separate 40-row packed panel](../suffix_cache/README.md), going from 16K to 65K gained 0.00287 [−0.00289, +0.01157]. | Preserve both shorter controls. Avoid comparing effect sizes as a learning curve because the panels and checkpoints differ. |
@@ -18,11 +20,19 @@
 
 ![Trained reader difference and within-reader intervention](../second_figure/second-8954.svg)
 
+## Does exact matching narrow the gap to Qwen?
+
+Applying the same causal index to both models reduced the gap by **0.14694 bits per byte** [0.07818, 0.24005] at step 9,728. This is 18.6% of the original gap on the [16 reused 4K texts](../shared_overlay/README.md). Qwen3.5-4B still leads on all 16. Most of the improvement comes from the lookup itself. Online weighting slightly underperformed the fixed rule for F2.
+
+The [frozen F2 comparison](../read_tradeoff/README.md) asks how much accuracy one could lose by limiting the neural prefix to 16K and using only one read alongside a 65K index. Its interval on continuous training histories permits small gains or losses. On [40 packed development continuations](../read_tradeoff/PACKED.md), the shorter reader lowered loss by 0.01867 nats [0.01017, 0.02818]. Most of this difference came from shortening the neural history. It needs evaluation on independent intact records and a hardware comparison including index costs.
+
 ## Context exposure and cost
 
-- [Exposure audit](../source_figure/README.md) • In the registered 524K stage, 68,056 of 805,306,368 ordinary targets have more than 262,144 preceding positions from the same source. No packed row uses a single 524K record. The [source inventory](../parent_lengths/README.md) shows why stream continuity and data supply both matter. These counts describe the schedule. Completion is tracked separately.
+- [Exposure audit](../source_figure/README.md) • In the registered 524K stage, 68,056 of 805,306,368 ordinary targets have more than 262,144 preceding positions from the same source. No packed row uses a single 524K record. The [source inventory](../parent_lengths/README.md) shows why stream continuity and data supply both matter. The [upper bound after repacking](../history_ceiling/README.md) is 0.83208% of ordinary targets even if every size-admitted record in the 540 groups is usable. QA contributes none. These counts describe the schedule and possible alternatives. Completion is tracked separately.
 - [Real training efficiency](../efficiency_v4/README.md) • At 65K the current workers spend far less of their sampled time active than at 16K. [Avoiding outer checkpoint replay](../outer_ddp/README.md) cut backward segment executions from 52 to 36 in a small two-rank CPU rehearsal. An [active clipping check](../outer_clip/README.md) matched explicit gradient sums and two resumed optimizer updates. Keep these changes out of the frozen workers until a separate hardware qualification.
 - [C++ continuation index](../suffix_native/README.md) • Storage for the measured fixed arrays is 1.75 MiB at 65K and 14 MiB at 524K. The CPU workload measures generated ID lookup and append. It excludes model activations, decoder, device transfers and the rest of end-to-end generation.
+
+The [combined mask and target-index changes](../joint_ddp/README.md) passed eight two-rank CPU comparisons. GPU performance remains unmeasured. Live readers use the original implementation. The [gate margin report](../gate_margins/README.md) separates the retrieval and ordinary language requirements.
 
 ## Evidence boundaries
 

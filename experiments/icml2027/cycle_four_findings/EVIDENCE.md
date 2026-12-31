@@ -1,24 +1,24 @@
-# Cycle four through step 9,856
+# Cycle four through step 10,240
 
 All four readers use seed 42. Each uses eight H100s. F is the flat reader. H separates the higher and lower states. The second read applies a residual correction. Every score below is a development or diagnostic result.
 
-Each reader completed **5,702,935,552 training positions**.
-The saved optimizer trajectory totals **247.10 H100-hours** across all four readers. The overlapping trainer clock totals 274.65 H100-hours. It also includes recorded work outside optimizer updates.
+Each reader completed **6,105,588,736 training positions**.
+The saved optimizer trajectory totals **296.00 H100-hours** across all four readers. The overlapping trainer clock totals 323.94 H100-hours. It also includes recorded work outside optimizer updates.
 
 At [recovery admission](../restart_audit/README.md), **132.2453 of 500 optimizer H100-hours** were verified from completed allocations. At step 9,728, 98.5611 additional saved optimizer hours came from the interrupted jobs. They are excluded from that admission credit. Another 12.7616 hours across 401 unsaved updates were discarded. The admission figure is a historical snapshot. Live job charges and reservations are accounted for separately.
 
 ## Language quality and the cost of the second read
 
-Each [development score](../window_gain/evidence/ordinary-9856.json) uses the same final 256 targets per document across two window sizes. The training window is 65,536. Ordinary development is capped at 16,384. Lower NLL is better.
+Each [development score](../window_gain/evidence/ordinary-10240.json) uses the same final 256 targets per document across two window sizes. The training window is 65,536. Ordinary development is capped at 16,384. Lower NLL is better.
 
 | Reader | 16K NLL | 4K minus 16K NLL [95%] | 65K positions/s | Busy | GiB/card |
 |---|---:|---:|---:|---:|---:|
-| F1 | 3.86865 | +0.00060 [−0.00828, +0.01102] | 74,848 | 48.94% | 8.07 |
-| F2 | 3.85256 | +0.00107 [−0.00764, +0.01153] | 74,779 | 48.21% | 8.12 |
-| H1 | 4.03333 | −0.00663 [−0.01598, +0.00441] | 72,902 | 47.80% | 8.15 |
-| H2 | 4.11655 | −0.00352 [−0.01286, +0.00790] | 70,556 | 46.13% | 8.19 |
+| F1 | 3.82452 | +0.00122 [−0.00716, +0.01132] | 74,965 | 47.39% | 8.08 |
+| F2 | 3.81143 | +0.00165 [−0.00678, +0.01179] | 74,622 | 48.25% | 8.12 |
+| H1 | 3.97998 | −0.00735 [−0.01616, +0.00307] | 72,828 | 47.34% | 8.16 |
+| H2 | 4.06352 | −0.00447 [−0.01367, +0.00669] | 70,438 | 46.18% | 8.20 |
 
-The [last 128 updates](../efficiency_v4/steady-9856.json) give synchronized training throughput per eight-card job. Busy time uses periodic samples within eligible updates. It cannot measure useful tensor throughput. Across the [cumulative training history](../efficiency_v4/through-9856.json), extra update time was +1.17% for F2 versus F1 and +1.03% for H2 versus H1. These are single runs. Inference cost requires a separate measurement.
+The [last 128 updates](../efficiency_v4/steady-10240.json) give synchronized training throughput per eight-card job. Busy time uses periodic samples within eligible updates. It cannot measure useful tensor throughput. Across the [cumulative training history](../efficiency_v4/through-10240.json), extra update time was +1.10% for F2 versus F1 and +1.43% for H2 versus H1. These are single runs. Inference cost requires a separate measurement.
 
 ### Change within the 65K training stage
 
@@ -33,6 +33,9 @@ The F2 edge is F1 minus F2 on identical 16K targets. The context interaction is 
 | [9,600](../window_gain/evidence/ordinary-9600.json) | 3.86820 | +0.01285 [+0.00512, +0.02030] | +0.00055 [−0.00120, +0.00232] | 214.48 |
 | [9,728](../window_gain/evidence/ordinary-9728.json) | 3.85942 | +0.01355 [+0.00621, +0.02110] | +0.00012 [−0.00190, +0.00206] | 230.81 |
 | [9,856](../window_gain/evidence/ordinary-9856.json) | 3.85256 | +0.01610 [+0.00729, +0.02517] | +0.00048 [−0.00154, +0.00254] | 247.10 |
+| [9,984](../window_gain/evidence/ordinary-9984.json) | 3.85339 | +0.01581 [+0.00723, +0.02431] | +0.00118 [−0.00084, +0.00327] | 263.39 |
+| [10,112](../window_gain/evidence/ordinary-10112.json) | 3.85972 | +0.01914 [+0.01044, +0.02803] | +0.00152 [−0.00033, +0.00337] | 279.70 |
+| [10,240](../window_gain/evidence/ordinary-10240.json) | 3.81143 | +0.01309 [+0.00584, +0.02036] | +0.00043 [−0.00134, +0.00227] | 296.00 |
 
 ## Distant history at step 8,954
 
@@ -82,4 +85,4 @@ Intervals use the resampling unit in each linked study. They describe variabilit
 
 ## Source integrity
 
-This page can be rebuilt with standard-library Python using `python -BS cycle_four_findings/render.py --through 9856` from `experiments/icml2027`. The companion [manifest](sources.json) binds all aggregate inputs. Private document scores stay off the branch.
+This page can be rebuilt with standard-library Python using `python -BS cycle_four_findings/render.py --through 10240` from `experiments/icml2027`. The companion [manifest](sources.json) binds all aggregate inputs. Private document scores stay off the branch.
