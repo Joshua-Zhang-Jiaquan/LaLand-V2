@@ -2,7 +2,13 @@
 
 [Fixed comparison](DESIGN.md) · [Online implementation](../strict_history/__init__.py) · [Training diagnostic before 131K](evidence/step-10882.json) · [Unfiltered comparison](../dual_history/README.md)
 
-At step 10,882 the stricter rule reduced the number of recipients made worse by distant access from **45 to 24 of 72**, relative to the buffered cache with the 65K neural reader. It also **lost 0.00325 nats per target on average** to the original two-length policy. Filtering discarded informative matches along with misleading ones. Retain the original policy as the reference. The primary measurement at 11,394 is pending.
+At step 10,882 the stricter rule reduced the number of recipients made worse by distant access from **45 to 24 of 72**, relative to the buffered cache with the 65K neural reader. It also **lost 0.00325 nats per target on average** to the original two-length policy. Filtering discarded informative matches along with misleading ones. Retain the original policy as the reference. The paired result follows.
+
+## After 131K training
+
+At the [primary endpoint](evidence/step-11394.json) filtering still traded mean loss for fewer regressions. On 65K neural context, the recipient count made worse relative to the buffered predictor fell from **46 to 24 of 72**. Clipped mean harm over all recipients fell by 0.000571 [0.000386, 0.000764] nats per target. Filtered predictions had **higher average NLL by 0.002981** [0.000502, 0.005966] than the unfiltered dynamic mixture.
+
+The filtered policy gained 0.004668 [0.000358, 0.010505] over the buffered predictor. Exchanging the earliest history cost 0.004679 [0.000329, 0.010547]. The comparison against static mixing was +0.000287 [−0.000225, +0.001035]. Neither the joint rule nor a separate claim for adaptive weighting passed. The 131K neural control also scored worse than the unfiltered mixture by 0.002995 [0.000502, 0.006002]. Two complete replays matched. The [bounded alternative](../guard_replay/README.md) reports a separate comparison at a fixed loss budget.
 
 ## Same neural probabilities and one index
 

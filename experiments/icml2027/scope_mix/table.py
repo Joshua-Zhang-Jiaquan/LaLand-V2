@@ -6,7 +6,10 @@ import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-PINS = {10882: "671f1e822796d2f03639c550eb5d980a5e8a869121022f9352e71e52e3736cfe"}
+PINS = {
+    10882: "671f1e822796d2f03639c550eb5d980a5e8a869121022f9352e71e52e3736cfe",
+    11394: "fc37542ce4ed4949e8f4fe0fc08e30d28bbd4aa85da396bfd555935aa5572bb7",
+}
 PRIMARY = (
     ("original_global_gain", "Global pointer minus mix"),
     ("original_restricted_gain", "Restricted pointer minus mix"),

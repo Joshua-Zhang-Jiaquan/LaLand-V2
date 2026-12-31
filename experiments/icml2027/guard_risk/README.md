@@ -25,6 +25,24 @@ Run generated cases from `experiments/icml2027`.
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 python -B -m unittest discover -s guard_risk/tests -v
 ```
 
+## After training at 131K
+
+**Three of the 36 reciprocal pairs contributed 71.7% of the guarded policy's positive gains.** Its average advantage over the buffered predictor was 0.007561 nats per target. The median pair had a loss increase of 0.000097. After removing the three largest signed gains, the mean over the remaining 33 pairs was still positive at 0.002211. The deletion calculation is descriptive. It does not give a confidence limit or an independently selected subset.
+
+The [complete result](evidence/step-11394.json) uses the same 72 later training histories with 256 forced targets per recipient. Three pairs are English and 33 are math. These results refer to the fixed 65K neural prediction. The [registered study](../guard_replay/README.md) reports pointwise intervals. The loss increases below are measured relative to the buffered cache. Average harm includes zeros for all recipients without an increase.
+
+| Prior on distant alternatives | Mean gain | Recipients worse | Increase above 0.0001 | Average harm | Worst increase | Top three share of positive gains |
+|---|---:|---:|---:|---:|---:|---:|
+| Half to full | +0.007649 | 46 | 40 | 0.001025 | 0.002705 | 68.2% |
+| Half to strict | +0.004668 | 24 | 21 | 0.000454 | 0.002587 | 85.6% |
+| Quarter-bit budget to full | +0.007751 | 46 | 39 | 0.000270 | 0.000676 | 70.2% |
+| Quarter-bit budget to strict | +0.004560 | 24 | 20 | 0.000123 | 0.000654 | 88.3% |
+| Quarter-bit budget split equally | +0.007561 | 44 | 37 | 0.000182 | 0.000652 | 71.7% |
+
+The unsplit full alternative had the highest average gain. The strict one had the lowest mean harm. Splitting the budget was intermediate on both measures. At a 131K neural width the guarded reader gained 0.007270 on average, 44 recipients still lost, and three pairs accounted for 70.3% of positive gains. These observations caution against an inference about typical prompts. Reproduction requires both authorized archives and the paired guarded report hash `006e9dfda36f00e354eedc3be1cd564df543845b1c6417790155aa995e2852cd`. The maximum sequence discrepancy across the two neural widths at 11,394 was below 3.1 × 10⁻¹⁴ nats.
+
+Two independent CPU replays reproduced the entire paired report including step 10,882. The [paired endpoint](evidence/step-11394.json) retains each recorded maximum discrepancy and all deletion results.
+
 ## Before exposure to 131K training
 
 At step 10,882, the **three strongest pairs contributed 71.65% of all positive paired gain** for the guarded rule at 65K neural width. Its median pair gained −0.000094 nats per target while the pooled mean gained +0.007957. Removing those three pairs still leaves a mean of +0.002335. The [authenticated report](evidence/step-10882.json) gives the same calculations for the 131K neural base.

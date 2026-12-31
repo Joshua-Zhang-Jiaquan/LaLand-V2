@@ -2,6 +2,8 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
+**December 31, 22:19 UTC.** Use the registered [primary training cost comparison](../../experiments/icml2027/wide_clock/DESIGN.md) after all four ordinary saves at 11,392. Retain the [simpler full-history control](../../experiments/icml2027/strict_compare/README.md) in any follow-up on lexical access. The split policy reduced mean harm but lost slightly to that control on mean NLL. Test gains on broader evidence before using them for a recipe decision.
+
 **December 31, 21:51 UTC.** The [shorter neural path](../../experiments/icml2027/read_cost_131/README.md) retained its advantage with the 131K index after exposure to 131K training. The benefit of extending the index remains unresolved. Compare the [trained one-read and two-read models](../../experiments/icml2027/reader_transfer_131/DESIGN.md) on the two fixed checkpoints. Separately [measure incremental decoding](../../experiments/icml2027/incremental_time/DESIGN.md) using generated inputs. Preserve the current stage gates and keep both checks outside architecture selection.
 
 **December 31, 21:20 UTC.** Continue the existing [four readers](cycle-four/README.md#december-31--h1-completes-131k-training). Measure [whether a shorter neural read can retain language quality](../../experiments/icml2027/read_cost_131/DESIGN.md) with the same sparse history. Preserve the negative interim result on [two continuous histories beyond 262K](../../experiments/icml2027/source_262/TABLES.md) and retest at the registered pre-exposure checkpoint.

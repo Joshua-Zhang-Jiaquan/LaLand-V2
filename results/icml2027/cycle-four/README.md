@@ -258,3 +258,23 @@ With both linear paths disabled in the fixed-page control, all decoder inputs an
 ![Loss and time changes for shorter neural history and one fewer query](../../../experiments/icml2027/read_cost_131/comparison.svg)
 
 [Full table](../../../experiments/icml2027/read_cost_131/TABLES.md). Language loss and CPU timing come from different inputs. Timing includes prefill and 64 forced decisions on generated IDs. Neither analysis measures H100 inference.
+
+## December 31 · Average gains hide small losses on most histories
+
+The [single exact-index comparison](../../../experiments/icml2027/cache_131/README.md) left the advantage of extra distance uncertain. We also tested a predictor that kept most of its initial probability on the buffered index. Each subsequent prediction updated the mixture using the tokens already observed. At the registered primary snapshot the [guarded mixture](../../../experiments/icml2027/guard_replay/README.md) had a positive mean gain over the buffered predictor and a positive exchange penalty. Splitting its small distant allowance between two matching rules did not help against the simpler equal-budget control.
+
+| 65K neural reader, exact index up to 131K | Mean gain over buffer | Histories worse out of 72 | Mean harm |
+|---|---:|---:|---:|
+| Half the probability initially on full history | +0.007649 | 46 | 0.001025 |
+| Half on strictly longer matches | +0.004668 | 24 | 0.000454 |
+| Quarter-bit budget on full history | +0.007751 | 46 | 0.000270 |
+| Quarter-bit budget on strictly longer matches | +0.004560 | 24 | 0.000123 |
+| Quarter-bit budget split equally | +0.007561 | 44 | 0.000182 |
+
+Gains and harm use nats per target. Harm averages the positive part of the increase in each history's mean NLL. The budget limits cumulative excess loss against the buffered predictor over a sequence. The [concentration report](../../../experiments/icml2027/guard_risk/README.md) finds that the largest three pairs account for 71.7% of positive pair gains under the split policy. All five comparisons reuse the same 33 math and three English pairs. This is evidence of a tradeoff on a training sample. It cannot qualify a recipe, an effective context length or a benchmark claim.
+
+## December 31 · Interim 131K training costs
+
+At 7,579,886,592 positions each, the ordinary 16K scores were 3.74873 for F1, 3.73137 for F2, 3.88915 for H1 and 3.97731 for H2. These are development observations on the same 256 documents. They bracket an earlier comparison in training time.
+
+At 7,311,451,136 positions, F2 used 1.13% more optimizer time than F1. The [interpolated lead](../../../experiments/icml2027/wide_clock/README.md) of 0.01215 nats fell between observed differences of +0.01423 and −0.00202. The evidence for an additional F2 benefit when extending input from 4K to 16K remains unresolved. H2 used 1.78% more time than H1 and had higher 16K loss than both observed controls. Its larger estimated 4K-to-16K gain did not close that deficit. Neither comparison measures use of the full training context.

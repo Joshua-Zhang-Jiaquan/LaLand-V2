@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**What earns its cost?** F2 leads F1 by [0.01215 nats at equal estimated training time](../../experiments/icml2027/wide_clock/TABLES.md) at the interim 131K checkpoint. That lead depends on interpolation. With the neural reader fixed, a [small budget for distant exact matches](../../experiments/icml2027/guard_risk/README.md) lowered average loss. Three pairs account for 71.7% of positive pair gains and 44 of 72 training histories regressed.
+
 **F2 after 131K training.** The [linear state carries information from beyond 65K](../../experiments/icml2027/source_131/README.md). On 72 later training histories the full reader scored 3.51977 nats per target at 131K and 3.51810 at 65K, with no clear difference. A [separate index comparison](../../experiments/icml2027/read_cost_131/README.md) favored 65K neural context with a 131K index. The extra gain from *extending the index itself* remained uncertain. These results are exploratory.
 
 **Flat readers after 131K training.** F2's ordinary development loss was [0.3845% below F1](cycle-four/README.md#december-31--flat-readers-after-131k-training) at step 11,394. All six matched estimates favored F2. None resolved the extra benefit of extending 4K to 16K. [Qwen3.5-4B still leads](../../experiments/icml2027/shared_stages/TRAJECTORY.md) on all 16 shared 4K texts.

@@ -1,0 +1,663 @@
+{
+  "arm": "F2",
+  "code": "41d72c9479c7ae4153495f92ffb158fbba87f9711d20519572b6c176905d903c",
+  "eligible_for_selection": false,
+  "parent": "006e9dfda36f00e354eedc3be1cd564df543845b1c6417790155aa995e2852cd",
+  "results": [
+    {
+      "cluster_counts": {
+        "en": 3,
+        "math": 33
+      },
+      "material_threshold": 0.0001,
+      "max_sequence_error_nats": {
+        "full_budget": 1.124100812432971e-14,
+        "guarded": 2.1530954102955135e-14,
+        "original": 2.0872192862952943e-14,
+        "over_full_budget": 2.2537527399890678e-14,
+        "strict": 2.1316282072803006e-14,
+        "strict_budget": 1.7763568394002505e-14
+      },
+      "pairs": 36,
+      "recipients": 72,
+      "scores": {
+        "neural131": {
+          "full_budget": {
+            "by_domain": {
+              "en": 0.01384094847215072,
+              "math": 0.007272147925384538
+            },
+            "material_harms": 38,
+            "max_positive_increase": 0.0006764226151165617,
+            "mean": 0.007819547970948386,
+            "mean_positive_increase": 0.0002659454328729003,
+            "mean_without_best": 0.005489892853209256,
+            "mean_without_top_three": 0.0024642115666390573,
+            "median": -0.00022023000382242808,
+            "negatives": 24,
+            "omit_pair": [
+              0.005489892853209256,
+              0.008061502496706341
+            ],
+            "positives": 10,
+            "recipients": 72,
+            "regressions": 45,
+            "ties": 2,
+            "top_one_share": 0.30853076601432616,
+            "top_three_share": 0.6911917704934804,
+            "total_nats": 144.12990820052065
+          },
+          "guarded": {
+            "by_domain": {
+              "en": 0.013420143173992463,
+              "math": 0.007112349420770298
+            },
+            "material_harms": 36,
+            "max_positive_increase": 0.0006445217749216339,
+            "mean": 0.007637998900205479,
+            "mean_positive_increase": 0.00017985538451193914,
+            "mean_without_best": 0.005306136948703871,
+            "mean_without_top_three": 0.002345349365079788,
+            "median": -9.499708685954495e-05,
+            "negatives": 23,
+            "omit_pair": [
+              0.005306136948703871,
+              0.007872163399114968
+            ],
+            "positives": 11,
+            "recipients": 72,
+            "regressions": 44,
+            "ties": 2,
+            "top_one_share": 0.31792390272572507,
+            "top_three_share": 0.7037585611086343,
+            "total_nats": 140.7835957285874
+          },
+          "original": {
+            "by_domain": {
+              "en": 0.014248274262778434,
+              "math": 0.007120757775305017
+            },
+            "material_harms": 38,
+            "max_positive_increase": 0.0027050755999042165,
+            "mean": 0.007714717482594468,
+            "mean_positive_increase": 0.00101073982297335,
+            "mean_without_best": 0.005254276697108211,
+            "mean_without_top_three": 0.0021066444466195846,
+            "median": -0.0008222819975415108,
+            "negatives": 24,
+            "omit_pair": [
+              0.005254276697108211,
+              0.008008352211297944
+            ],
+            "positives": 10,
+            "recipients": 72,
+            "regressions": 45,
+            "ties": 2,
+            "top_one_share": 0.3039207278861182,
+            "top_three_share": 0.6744048596185628,
+            "total_nats": 142.19767263918123
+          },
+          "over_full_budget": {
+            "by_domain": {
+              "en": -0.0004208052981582568,
+              "math": -0.00015979850461423923
+            },
+            "material_harms": 10,
+            "max_positive_increase": 0.0027076061558744887,
+            "mean": -0.00018154907074290736,
+            "mean_positive_increase": 0.0003181882297780508,
+            "mean_without_best": -0.00020242909787232421,
+            "mean_without_top_three": -0.00023234817027222357,
+            "median": 6.579847964695504e-05,
+            "negatives": 10,
+            "omit_pair": [
+              -0.00020242909787232421,
+              -0.0001264901362077552
+            ],
+            "positives": 24,
+            "recipients": 72,
+            "regressions": 14,
+            "ties": 2,
+            "top_one_share": 0.18372115762391023,
+            "top_three_share": 0.37855395852389423,
+            "total_nats": -3.3463124719332686
+          },
+          "strict": {
+            "by_domain": {
+              "en": 0.010226835154418827,
+              "math": 0.0039709490508863235
+            },
+            "material_harms": 21,
+            "max_positive_increase": 0.0025872464358080594,
+            "mean": 0.004492272892847366,
+            "mean_positive_increase": 0.00044888535180305587,
+            "mean_without_best": 0.002806560676081008,
+            "mean_without_top_three": 0.0002609550714833654,
+            "median": -2.0272358568137443e-13,
+            "negatives": 17,
+            "omit_pair": [
+              0.002806560676081008,
+              0.004673637897376188
+            ],
+            "positives": 8,
+            "recipients": 72,
+            "regressions": 24,
+            "ties": 11,
+            "top_one_share": 0.35724092732439355,
+            "top_three_share": 0.8614801119673472,
+            "total_nats": 82.80157396096264
+          },
+          "strict_budget": {
+            "by_domain": {
+              "en": 0.009617424704790819,
+              "math": 0.003919975130661129
+            },
+            "material_harms": 20,
+            "max_positive_increase": 0.0006538423478398748,
+            "mean": 0.004394762595171937,
+            "mean_positive_increase": 0.00012173946055876611,
+            "mean_without_best": 0.0027701623962358814,
+            "mean_without_top_three": 0.0004256577260001009,
+            "median": -6.4508098386017e-14,
+            "negatives": 17,
+            "omit_pair": [
+              0.0027701623962358814,
+              0.004534293657401049
+            ],
+            "positives": 8,
+            "recipients": 72,
+            "regressions": 24,
+            "ties": 11,
+            "top_one_share": 0.37685584510309855,
+            "top_three_share": 0.8869258930241823,
+            "total_nats": 81.00426415420914
+          }
+        },
+        "neural65": {
+          "full_budget": {
+            "by_domain": {
+              "en": 0.013759092340991805,
+              "math": 0.007628835024765729
+            },
+            "material_harms": 38,
+            "max_positive_increase": 0.0006764271889594367,
+            "mean": 0.008139689801117903,
+            "mean_positive_increase": 0.0002658340862209705,
+            "mean_without_best": 0.005804439956284306,
+            "mean_without_top_three": 0.002455061384336303,
+            "median": -0.00021667274203833898,
+            "negatives": 24,
+            "omit_pair": [
+              0.005804439956284306,
+              0.008390791206600898
+            ],
+            "positives": 10,
+            "recipients": 72,
+            "regressions": 45,
+            "ties": 2,
+            "top_one_share": 0.29844072430027496,
+            "top_three_share": 0.7040229154645824,
+            "total_nats": 150.03076241420518
+          },
+          "guarded": {
+            "by_domain": {
+              "en": 0.013337069413666634,
+              "math": 0.007467644335386416
+            },
+            "material_harms": 37,
+            "max_positive_increase": 0.0006431532068522311,
+            "mean": 0.007956763091909768,
+            "mean_positive_increase": 0.00017994152511540827,
+            "mean_without_best": 0.005619353751636676,
+            "mean_without_top_three": 0.002335077699597868,
+            "median": -9.44423152831396e-05,
+            "negatives": 23,
+            "omit_pair": [
+              0.005619353751636676,
+              0.008200062840438135
+            ],
+            "positives": 11,
+            "recipients": 72,
+            "regressions": 44,
+            "ties": 2,
+            "top_one_share": 0.30719093509245143,
+            "top_three_share": 0.716545107775802,
+            "total_nats": 146.65905731008084
+          },
+          "original": {
+            "by_domain": {
+              "en": 0.014166426145340241,
+              "math": 0.007477686910374949
+            },
+            "material_harms": 38,
+            "max_positive_increase": 0.002705099761007711,
+            "mean": 0.008035081846622057,
+            "mean_positive_increase": 0.0010098769790131722,
+            "mean_without_best": 0.005569051894880322,
+            "mean_without_top_three": 0.0020977395214344264,
+            "median": -0.0008202724962818021,
+            "negatives": 24,
+            "omit_pair": [
+              0.005569051894880322,
+              0.008337869687582782
+            ],
+            "positives": 10,
+            "recipients": 72,
+            "regressions": 45,
+            "ties": 2,
+            "top_one_share": 0.2946164630368724,
+            "top_three_share": 0.6871154368594432,
+            "total_nats": 148.10262859693776
+          },
+          "over_full_budget": {
+            "by_domain": {
+              "en": -0.00042202292732516927,
+              "math": -0.0001611906893793134
+            },
+            "material_harms": 10,
+            "max_positive_increase": 0.002707606157156219,
+            "mean": -0.00018292670920813471,
+            "mean_positive_increase": 0.00031797953117390637,
+            "mean_without_best": -0.00020264482129368625,
+            "mean_without_top_three": -0.00023245700233425992,
+            "median": 6.554671426881601e-05,
+            "negatives": 10,
+            "omit_pair": [
+              -0.00020264482129368625,
+              -0.0001285641103634096
+            ],
+            "positives": 24,
+            "recipients": 72,
+            "regressions": 14,
+            "ties": 2,
+            "top_one_share": 0.1727665684410675,
+            "top_three_share": 0.36982131774456123,
+            "total_nats": -3.371705104124339
+          },
+          "strict": {
+            "by_domain": {
+              "en": 0.010100108984235535,
+              "math": 0.004302127250216158
+            },
+            "material_harms": 21,
+            "max_positive_increase": 0.002587220017776655,
+            "mean": 0.004785292394717772,
+            "mean_positive_increase": 0.0004482738570287005,
+            "mean_without_best": 0.0027974966067221526,
+            "mean_without_top_three": 0.00025088458920588026,
+            "median": -1.2697788905731826e-13,
+            "negatives": 17,
+            "omit_pair": [
+              0.0027974966067221526,
+              0.004975029007613873
+            ],
+            "positives": 8,
+            "recipients": 72,
+            "regressions": 24,
+            "ties": 11,
+            "top_one_share": 0.3949663123460747,
+            "top_three_share": 0.8710687009662734,
+            "total_nats": 88.20250941943799
+          },
+          "strict_budget": {
+            "by_domain": {
+              "en": 0.009497166840964752,
+              "math": 0.004252696698595504
+            },
+            "material_harms": 20,
+            "max_positive_increase": 0.0006538372232759587,
+            "mean": 0.004689735877126274,
+            "mean_positive_increase": 0.0001216714224952566,
+            "mean_without_best": 0.002763107929249069,
+            "mean_without_top_three": 0.00041771970626086966,
+            "median": -4.0405274663914155e-14,
+            "negatives": 17,
+            "omit_pair": [
+              0.002763107929249069,
+              0.00483769467420317
+            ],
+            "positives": 8,
+            "recipients": 72,
+            "regressions": 24,
+            "ties": 11,
+            "top_one_share": 0.41649434971399385,
+            "top_three_share": 0.8953707775004566,
+            "total_nats": 86.44121168719148
+          }
+        }
+      },
+      "step": 10882,
+      "targets": 18432,
+      "tolerance": 1e-12
+    },
+    {
+      "cluster_counts": {
+        "en": 3,
+        "math": 33
+      },
+      "material_threshold": 0.0001,
+      "max_sequence_error_nats": {
+        "full_budget": 2.4868995751603507e-14,
+        "guarded": 2.220446049250313e-14,
+        "original": 2.9976021664879227e-14,
+        "over_full_budget": 2.5091040356528538e-14,
+        "strict": 1.4210854715202004e-14,
+        "strict_budget": 1.4210854715202004e-14
+      },
+      "pairs": 36,
+      "recipients": 72,
+      "scores": {
+        "neural131": {
+          "full_budget": {
+            "by_domain": {
+              "en": 0.01024401563734619,
+              "math": 0.007205184117376323
+            },
+            "material_harms": 39,
+            "max_positive_increase": 0.0006763897360485329,
+            "mean": 0.0074584200773738125,
+            "mean_positive_increase": 0.0002703904344773515,
+            "mean_without_best": 0.005309456281673457,
+            "mean_without_top_three": 0.002356891337372645,
+            "median": -0.0002267220902954811,
+            "negatives": 24,
+            "omit_pair": [
+              0.005309456281673457,
+              0.007690056012755808
+            ],
+            "positives": 10,
+            "recipients": 72,
+            "regressions": 46,
+            "ties": 2,
+            "top_one_share": 0.2986309265003975,
+            "top_three_share": 0.6889453469611561,
+            "total_nats": 137.4735988661541
+          },
+          "guarded": {
+            "by_domain": {
+              "en": 0.009830174151712513,
+              "math": 0.007037207761799986
+            },
+            "material_harms": 37,
+            "max_positive_increase": 0.0006552903775369284,
+            "mean": 0.007269954960959363,
+            "mean_positive_increase": 0.00018244628110912096,
+            "mean_without_best": 0.005118992158548363,
+            "mean_without_top_three": 0.0022284134893897287,
+            "median": -9.667496798165104e-05,
+            "negatives": 22,
+            "omit_pair": [
+              0.005118992158548363,
+              0.0074936156059580055
+            ],
+            "positives": 12,
+            "recipients": 72,
+            "regressions": 44,
+            "ties": 2,
+            "top_one_share": 0.308556114718447,
+            "top_three_share": 0.7033524724177121,
+            "total_nats": 133.99980984040297
+          },
+          "original": {
+            "by_domain": {
+              "en": 0.010651277851059744,
+              "math": 0.007055064832603611
+            },
+            "material_harms": 41,
+            "max_positive_increase": 0.002704901921385142,
+            "mean": 0.007354749250808289,
+            "mean_positive_increase": 0.0010271471925827641,
+            "mean_without_best": 0.005075047416313274,
+            "mean_without_top_three": 0.0020158057451849275,
+            "median": -0.0007919950144005664,
+            "negatives": 24,
+            "omit_pair": [
+              0.005075047416313274,
+              0.007638095772478816
+            ],
+            "positives": 10,
+            "recipients": 72,
+            "regressions": 46,
+            "ties": 2,
+            "top_one_share": 0.29387376050432373,
+            "top_three_share": 0.6685495532256048,
+            "total_nats": 135.5627381908984
+          },
+          "over_full_budget": {
+            "by_domain": {
+              "en": -0.0004138414856336794,
+              "math": -0.00016797635557633744
+            },
+            "material_harms": 10,
+            "max_positive_increase": 0.0027076058303892874,
+            "mean": -0.00018846511641444928,
+            "mean_positive_increase": 0.000330491093077262,
+            "mean_without_best": -0.0002139638019853066,
+            "mean_without_top_three": -0.0002446104747162192,
+            "median": 6.967817655990704e-05,
+            "negatives": 9,
+            "omit_pair": [
+              -0.0002139638019853066,
+              -0.00012666194152806737
+            ],
+            "positives": 25,
+            "recipients": 72,
+            "regressions": 13,
+            "ties": 2,
+            "top_one_share": 0.21891323628275675,
+            "top_three_share": 0.40033192541240264,
+            "total_nats": -3.4737890257511292
+          },
+          "strict": {
+            "by_domain": {
+              "en": 0.008194604506353688,
+              "math": 0.004010794596610947
+            },
+            "material_harms": 21,
+            "max_positive_increase": 0.002587174326636814,
+            "mean": 0.0043594454224228415,
+            "mean_positive_increase": 0.00045627998819986935,
+            "mean_without_best": 0.0026648373210387535,
+            "mean_without_top_three": 0.000323012806940505,
+            "median": -7.50094115332689e-14,
+            "negatives": 17,
+            "omit_pair": [
+              0.0026648373210387535,
+              0.004537014326237088
+            ],
+            "positives": 8,
+            "recipients": 72,
+            "regressions": 24,
+            "ties": 11,
+            "top_one_share": 0.367574118637839,
+            "top_three_share": 0.8444848694418602,
+            "total_nats": 80.35329802609782
+          },
+          "strict_budget": {
+            "by_domain": {
+              "en": 0.007598452922345125,
+              "math": 0.003946329517475986
+            },
+            "material_harms": 20,
+            "max_positive_increase": 0.0006538283600527727,
+            "mean": 0.004250673134548414,
+            "mean_positive_increase": 0.00012354014335941123,
+            "mean_without_best": 0.002616855279846085,
+            "mean_without_top_three": 0.00047541783598520435,
+            "median": -2.3868532528706976e-14,
+            "negatives": 17,
+            "omit_pair": [
+              0.002616855279846085,
+              0.004386087155219896
+            ],
+            "positives": 8,
+            "recipients": 72,
+            "regressions": 24,
+            "ties": 11,
+            "top_one_share": 0.3902483980374286,
+            "top_three_share": 0.8723943923293812,
+            "total_nats": 78.34840721599637
+          }
+        },
+        "neural65": {
+          "full_budget": {
+            "by_domain": {
+              "en": 0.010176348506488332,
+              "math": 0.0075305969412286
+            },
+            "material_harms": 39,
+            "max_positive_increase": 0.0006763627755547832,
+            "mean": 0.007751076238333577,
+            "mean_positive_increase": 0.000270043230327447,
+            "mean_without_best": 0.005616041428875317,
+            "mean_without_top_three": 0.002340682672495615,
+            "median": -0.00022963863508822528,
+            "negatives": 24,
+            "omit_pair": [
+              0.005616041428875317,
+              0.007991073708904695
+            ],
+            "positives": 10,
+            "recipients": 72,
+            "regressions": 46,
+            "ties": 2,
+            "top_one_share": 0.2870174738171003,
+            "top_three_share": 0.7022422420114277,
+            "total_nats": 142.8678372249645
+          },
+          "guarded": {
+            "by_domain": {
+              "en": 0.009761800533720695,
+              "math": 0.007360941268656168
+            },
+            "material_harms": 37,
+            "max_positive_increase": 0.0006517779471847858,
+            "mean": 0.007561012874078211,
+            "mean_positive_increase": 0.00018179985920729777,
+            "mean_without_best": 0.005433143571775295,
+            "mean_without_top_three": 0.0022106631580193457,
+            "median": -9.66383308708584e-05,
+            "negatives": 23,
+            "omit_pair": [
+              0.005433143571775295,
+              0.007793001397339145
+            ],
+            "positives": 11,
+            "recipients": 72,
+            "regressions": 44,
+            "ties": 2,
+            "top_one_share": 0.29508661545645554,
+            "top_three_share": 0.716686507204363,
+            "total_nats": 139.36458929500958
+          },
+          "original": {
+            "by_domain": {
+              "en": 0.010583660145183681,
+              "math": 0.007382597797144035
+            },
+            "material_harms": 40,
+            "max_positive_increase": 0.0027047595114773376,
+            "mean": 0.007649352992814005,
+            "mean_positive_increase": 0.0010253227215903027,
+            "mean_without_best": 0.005392637290851605,
+            "mean_without_top_three": 0.0020018143572785936,
+            "median": -0.0008033110526922628,
+            "negatives": 24,
+            "omit_pair": [
+              0.005392637290851605,
+              0.00794111640146822
+            ],
+            "positives": 10,
+            "recipients": 72,
+            "regressions": 46,
+            "ties": 2,
+            "top_one_share": 0.28212908314122825,
+            "top_three_share": 0.6816502994492452,
+            "total_nats": 140.99287436354774
+          },
+          "over_full_budget": {
+            "by_domain": {
+              "en": -0.00041454797276763714,
+              "math": -0.0001696556725724323
+            },
+            "material_harms": 10,
+            "max_positive_increase": 0.002707605772115523,
+            "mean": -0.00019006336425536602,
+            "mean_positive_increase": 0.00033057651507494457,
+            "mean_without_best": -0.00021456434917711654,
+            "mean_without_top_three": -0.00024504235276345143,
+            "median": 6.882110231860602e-05,
+            "negatives": 9,
+            "omit_pair": [
+              -0.00021456434917711654,
+              -0.00012834003945698226
+            ],
+            "positives": 25,
+            "recipients": 72,
+            "regressions": 13,
+            "ties": 2,
+            "top_one_share": 0.21069838373868713,
+            "top_three_share": 0.39272612475388397,
+            "total_nats": -3.5032479299549064
+          },
+          "strict": {
+            "by_domain": {
+              "en": 0.00807345759348707,
+              "math": 0.0043584065820078104
+            },
+            "material_harms": 21,
+            "max_positive_increase": 0.0025872058996478037,
+            "mean": 0.004667994166297748,
+            "mean_positive_increase": 0.0004542987213095672,
+            "mean_without_best": 0.0026376533319434803,
+            "mean_without_top_three": 0.0003117574161808751,
+            "median": -6.507560615634557e-14,
+            "negatives": 17,
+            "omit_pair": [
+              0.0026376533319434803,
+              0.004854379199551435
+            ],
+            "positives": 8,
+            "recipients": 72,
+            "regressions": 24,
+            "ties": 11,
+            "top_one_share": 0.4109310878420119,
+            "top_three_share": 0.8560474036837913,
+            "total_nats": 86.0404684732001
+          },
+          "strict_budget": {
+            "by_domain": {
+              "en": 0.007476656210712941,
+              "math": 0.004294898885943502
+            },
+            "material_harms": 20,
+            "max_positive_increase": 0.0006538344846329787,
+            "mean": 0.004560045329674288,
+            "mean_positive_increase": 0.00012308545937490144,
+            "mean_without_best": 0.0025905182691803794,
+            "mean_without_top_three": 0.0004650611891212828,
+            "median": -2.0707524437571616e-14,
+            "negatives": 17,
+            "omit_pair": [
+              0.0025905182691803794,
+              0.004704298643414799
+            ],
+            "positives": 8,
+            "recipients": 72,
+            "regressions": 24,
+            "ties": 11,
+            "top_one_share": 0.4360189358956678,
+            "top_three_share": 0.8828807406355902,
+            "total_nats": 84.05075551655648
+          }
+        }
+      },
+      "step": 11394,
+      "targets": 18432,
+      "tolerance": 1e-12
+    }
+  ],
+  "seed": 42,
+  "split": "training diagnostic",
+  "version": "history-concentration-v1"
+}

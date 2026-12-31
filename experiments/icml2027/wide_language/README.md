@@ -14,6 +14,8 @@ F2 had lower 16K loss than F1 at all six checkpoints. At 7,852,516,352 training 
 
 The [training records](../boundary_snapshot/TABLES.md) put F2 at 134.676 retained optimizer H100-hours compared with 132.866 for F1, a 1.36% overhead. These times include surviving updates from interrupted runs. The [research floor](../stage_account/TABLES.md) excludes those hours. Over the final 392 updates, the eight-card throughput was 58,420 versus 59,963 positions/s. Neither comparison estimates serving cost. Equal-cost interpolation waits for the [complete four-reader grid](../terminal_cost/README.md).
 
+With [all four models at 11,264](TABLES.md), F2 scored 3.73137 vs 3.74873 for F1. H2 scored 3.97731 vs 3.88915 for H1. H1 still trailed F2 by 0.15778 nats [0.13718, 0.17766]. The [interim cost comparison](../wide_clock/README.md) uses this later observation to bracket the two-read models' training time at step 11,136.
+
 ## Earlier observations
 
 At step 11,264, F2 scored 3.73137 and F1 scored 3.74873 on the same 256 ordinary suffixes. The relative reduction was **0.463% [0.279%, 0.644%]**. F2 gained +0.00063 [−0.00130, +0.00247] nats more than F1 when increasing the scoring window from 4K to 16K. The paired change in the absolute advantage since step 11,002 was −0.00217 [−0.00706, +0.00246]. The magnitude required for promotion remains uncertain. All four observations are pointwise.

@@ -4,6 +4,19 @@
 
 The 65K neural reader can use a 131K token index while limiting how much irrelevant history can cost it. At F2 update 10,882, a running mixture reduced average loss against either cache length on these 72 histories. Its largest loss increase against the buffered cache fell from 0.02872 to 0.00271 nats per target compared with using the full cache alone. **The benefit of adapting the length weights remains uncertain.** A fixed blend had a similar mean loss.
 
+## After 131K training
+
+The [primary comparison](evidence/step-11394.json) again favored the running mixture over either fixed cache length. **The fixed probability blend still explains the average performance within uncertainty.** On 65K neural context, 46 of 72 recipients lost relative to the buffered cache. The worst increase fell from 0.028218 nats per target for full history alone to 0.002705 for the running mixture. The mixture lost on 24 pairs and gained on ten, with two ties.
+
+| Reference loss minus running mixture, nats per target | 65K neural input [95% interval] | 131K neural input [95% interval] |
+|---|---:|---:|
+| Buffered cache | +0.007649 [+0.001538, +0.015406] | +0.007355 [+0.001528, +0.014752] |
+| Full cache | +0.003147 [+0.001845, +0.004557] | +0.003174 [+0.001866, +0.004593] |
+| Fixed blend | +0.000514 [−0.000411, +0.001563] | +0.000428 [−0.000392, +0.001295] |
+| Exchanged distant text | +0.008202 [+0.002073, +0.015982] | +0.007908 [+0.002063, +0.015342] |
+
+The change in the buffered comparison for 65K was −0.000386 [−0.001147, +0.000248]. The earlier and later results share a single history panel. Two complete calculations reproduced the entire paired record. The [more conservative prior](../guard_replay/README.md) changes the loss bound and measures harm separately.
+
 ## Before 131K training
 
 All gains are in nats per target on the same 18,432 labels. Each cell is the indicated reference loss minus the dynamic mixture loss. Only the exchange row replaces older text. Its reference is the same policy using a partner's distant history. The two columns hold the neural reader fixed at different widths.
@@ -18,7 +31,7 @@ All gains are in nats per target on the same 18,432 labels. Each cell is the ind
 
 Average gains hide uneven performance. With the shorter neural input, the dynamic policy improved on the buffered cache for 10 reciprocal pairs, worsened 24 and tied two. Across individual recipients 45 of 72 got worse. The full cache alone worsened 46. Averaged over **all** recipients with improvements clipped to zero, loss increases fell from 0.00447 to 0.00101. A few large gains can dominate this average. The largest improvement in this table comes from adding a cache of any length.
 
-These are 33 math and three English pairs reused from the [training-stream study](../cache_131/README.md). Its baseline findings motivated this analysis. All intervals resample intact pairs within language, with one trained seed. The first result fails the joint rule because the fixed blend comparison includes zero. The primary observation at 11,394 is pending. No method, checkpoint or training decision is selected here.
+These are 33 math and three English pairs reused from the [training-stream study](../cache_131/README.md). Its baseline findings motivated this analysis. All intervals resample intact pairs within language, with one trained seed. The first result fails the joint rule because the fixed blend comparison includes zero. The later comparison followed these checks. No method, checkpoint or training decision is selected here.
 
 ## How to implement it
 

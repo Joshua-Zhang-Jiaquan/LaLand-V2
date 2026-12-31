@@ -2,6 +2,22 @@
 
 [Registered analysis](DESIGN.md) · [Ordinary evidence](../wide_language/README.md) · [Earlier 65K analysis](../cost_language/DESIGN.md)
 
+## Interim comparison at step 11,136
+
+F2 used 114.07 optimizer H100-hours against F1's 112.80 at the same 7.31B positions. At matched optimizer time the [estimated F2 advantage](TABLES.md) was **0.01215 nats** [0.00508, 0.01920] on ordinary 16K text. The estimate uses 12.8% weight on the later F1 observation. At that actual observation F2 trailed by 0.00202 nats, with an interval spanning zero. The direction therefore depends on how we compare the intervening trajectory.
+
+H2 used 1.78% more optimizer time than H1 at equal positions. The estimated H2 loss at equal cost was 0.09077 nats higher. Although H2 gained more than H1 from extending the input to 16K, its absolute 16K loss was higher at both observed controls. The trainer clock gives the same qualitative conclusions for both pairs.
+
+These are interim estimates on 256 development documents. The primary comparison fixes step 11,264 and requires the later ordinary observations at 11,392. The [method](DESIGN.md) was registered before the complete observations became available.
+
+## Reproduction
+
+The public table verifies all input digests. It checks the brackets, clock weights, mean effects and four domain means against independently published ordinary scores. Recomputing the bootstrap intervals requires the private paired observations.
+
+~~~sh
+python -BS wide_clock/table.py | cmp - wide_clock/TABLES.md
+~~~
+
 From `experiments/icml2027`, use the same NumPy environment as the original
 development reports. The unit tests use generated inputs only.
 
