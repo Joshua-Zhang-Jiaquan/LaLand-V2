@@ -1,5 +1,7 @@
 # Second-query contributions
 
+[End of 65K training](ENDPOINT.md) · [Interpretation](RESULTS.md#end-of-65k-training) · [Paired verification](../read_paths_check/README.md)
+
 [Results for step 8,954](RESULTS.md) · [Numerical audit](../read_paths_check/README.md)
 
 The [protocol](DESIGN.md) decomposes the residual correction at fixed F2 weights. There are eight subsets. In each index bit 0 enables the second linear read, bit 1 the second sparse read and bit 2 the pointer correction. Index 0 gives the first-read result and index 7 the trained result. For each path, average the NLL reduction when enabling it under all six orders. The contributions sum to the measured second-read gain for each target. Removing a path from the trained result measures its contribution conditional on both others being enabled.

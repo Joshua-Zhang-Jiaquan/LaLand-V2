@@ -1,5 +1,7 @@
 # Fewer neural reads with the same 65K token index
 
+[Repeated measurement at 10,882](#end-of-65k-training) · [All endpoint estimates](train-10882.json)
+
 A single neural read over 16K plus a 65K lexical index is a useful candidate for a hardware trial. Its language loss was 3.27881 on the continuous training panel. The full two-read F2 over 65K with the same lexical index achieved 3.27968. **The paired interval allows either model to win.** There is no established equivalence margin or measured end-to-end speedup.
 
 [Prospective comparison](DESIGN.md) · [Training scores and audits](train-8954.json) · [Packed development results](PACKED.md) · [Development transfer plan](DEVELOPMENT.md) · [Query paths](../read_paths/RESULTS.md)
@@ -42,3 +44,18 @@ python -B -m historical_reader read_tradeoff.run \
   --step "$STEP" --expected "$SOURCE_SHA256" \
   --profile-pin "$WINDOWS_SHA256" --paths-pin "$PATHS_SHA256"
 ```
+
+## End of 65K training
+
+At step 10,882, [all 12 configurations](train-10882.json) were replayed on the same 110 histories before their scheduled use in training. All use the frozen F2 weights and the original copy head. Losses are mean nats per target on the same 28,160 labels.
+
+| Neural input and queries | No external index | 16K index | 65K index |
+|---|---:|---:|---:|
+| 16K, one | 3.47963 | 3.20952 | 3.15282 |
+| 16K, two | 3.47967 | 3.20954 | 3.15283 |
+| 65K, one | 3.48270 | 3.20450 | 3.15578 |
+| 65K, two | 3.48275 | 3.20457 | 3.15586 |
+
+Holding the 65K index fixed, one query at 16K minus two at 65K gives **−0.00304 [−0.00658, +0.00062]**. The difference is −0.04658 [−0.10305, −0.00617] at block starts and −0.00164 [−0.00490, +0.00165] elsewhere. The primary interval still includes zero. The shorter configuration benefits from extending the 16K index to 65K by +0.05670 [0.01174, 0.11517].
+
+The primary difference can be obtained by adding the second query at 16K and then extending the neural prefix. The two loss reductions are −0.000016 and −0.003027. In reverse order they are −0.002964 and −0.000078. The standalone effect of the extra query remains uncertain at both widths. A separate [CPU measurement](../reader_cost/README.md) at step 8,954 found a shorter prefill on a generated request. No end-to-end H100 comparison has been made for these paths. Both readers still process the 65K index.

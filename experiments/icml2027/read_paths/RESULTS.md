@@ -33,4 +33,14 @@ All 55 reciprocal pairs were retained. Intervals use 10,000 paired draws within 
 
 The private archive reproduced the report byte for byte. The [independent checker](../read_paths_check/README.md) reconstructed 126 effects and 32 subset losses to within 1.1 × 10⁻¹⁸ nats by splitting interactions instead of iterating the six orders. It also matched 18 earlier summaries to within 3.6 × 10⁻¹⁵. This validates the arithmetic on archived predictions. It does not rerun the model.
 
-Recreate the table with `python -BS read_paths/table.py` from the experiment root. The next eligible measurement is step 10,882 on the same fixed panel, subject to the original development checks.
+Recreate the table with `python -BS read_paths/table.py` from the experiment root. The [later table](ENDPOINT.md) uses the same fixed panel.
+
+## End of 65K training
+
+**The second query shows no clear benefit at 65K with the trained weights fixed.** At step 10,882 the estimated loss reduction from enabling all three second-query corrections was −0.0000525 nats per target [−0.0003167, +0.0002069]. Both the linear share at 65K and the extra linear share compared with 16K have intervals spanning zero. The [prespecified two-part criterion](DESIGN.md) fails at both checkpoints.
+
+The [paired table](ENDPOINT.md) separates levels from changes. The change in the linear share at 16K is +0.0002196 [+0.0000465, +0.0003845] over training. At 65K the change is −0.0000563 [−0.0002434, +0.0001202]. Their difference, −0.0002759 [−0.0005191, −0.0000370], describes this specific interaction among many diagnostics. It gives no evidence of a long-range benefit.
+
+In contrast, the separately trained F2 beats F1 by 0.01528 nats at 65K. [Targets with no matching suffix entry](../match_scope/mechanism-10882.json) account for 0.01229 of this gap. The gap can reflect changes to the first read or shared features during training. [A restricted linear-memory intervention](../source_far/README.md#step-10882) found sensitivity to distant content even with the copy path off. These results leave the value of another query at inference open.
+
+All 55 pairs and both prefix lengths passed replay. The maximum error against 32,768 independent dense probability scores was 0.00000189. The lower-precision FP32 scores showed a maximum difference of 0.000235, with 13 of 112,640 terms above 0.0002. The table uses FP64 throughout. The [independent endpoint audit](evidence/check-10882.json) and [direct paired audit](evidence/check-change-10882.json) reproduced 126 summaries per comparison. Rebuild both tables from the experiment directory with `python -BS read_paths/table.py --endpoint`.

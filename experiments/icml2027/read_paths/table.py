@@ -16,18 +16,28 @@ def effect(row):
     return f'{fmt(row["mean"])} [{fmt(lo)}, {fmt(hi)}]'
 
 
-def results():
-    path = HERE / "evidence/step-8954.json"
+END = "1db77ccfe9f8798c56855763a6e57b354df5a8776eff276c18fe495010c91ea7"
+CHANGE = "e7afaccdd39ca6926a7129aecce66ffc2489c9dd8032c7c7a41c92b1006bb4bc"
+
+
+def results(step=8954):
+    expected = {8954: EXPECTED, 10882: END}[step]
+    path = HERE / f"evidence/step-{step}.json"
     raw = path.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != EXPECTED:
+    if hashlib.sha256(raw).hexdigest() != expected:
         raise ValueError("unreviewed input")
     report = json.loads(raw)
     body = report["results"]
     if body["linear_length_criterion_met"] is not False or body["pairs"] != 55:
         raise ValueError("changed decision or population")
-    scores = body["attribution"]
+    return render(
+        body["attribution"], f"Step {step:,} on continuous training histories"
+    )
+
+
+def render(scores, title):
     out = [
-        "## Step 8,954 on continuous training histories",
+        "## " + title,
         "",
         "Each cell is a reduction in NLL in **millionths of a nat per target** "
         "with a paired 95% interval. Positive values favor enabling the component. "
@@ -56,5 +66,27 @@ def results():
     return "\n".join(out)
 
 
+def endpoint():
+    raw = (HERE / "evidence/change-10882.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != CHANGE:
+        raise ValueError("wrong paired change")
+    v = json.loads(raw)
+    if v["studies"] != [EXPECTED, END] or v["steps"] != [8954, 10882]:
+        raise ValueError("different checkpoints")
+    return "\n\n".join(
+        [
+            "# Contribution of the second query at the end of 65K training",
+            "[Interpretation](RESULTS.md) · [Earlier measurement](evidence/step-8954.json) · [Later measurement](evidence/step-10882.json) · [Paired change](evidence/change-10882.json)",
+            results(10882),
+            render(v["change"], "Step 10,882 minus step 8,954"),
+            "The second table subtracts the earlier intervention effect from the later effect before drawing paired intervals. Increasing the context from 16K to 65K is a separate comparison, shown in the right column.",
+        ]
+    )
+
+
 if __name__ == "__main__":
-    print(results())
+    import argparse
+
+    p = argparse.ArgumentParser(allow_abbrev=False)
+    p.add_argument("--endpoint", action="store_true")
+    print(endpoint() if p.parse_args().endpoint else results())

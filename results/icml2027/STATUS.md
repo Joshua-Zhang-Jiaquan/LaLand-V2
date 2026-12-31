@@ -895,3 +895,7 @@ All four readers completed the 65K gate and are training at 131K. The [day log](
 ## 2026-12-31 19:32 UTC
 
 The four 131K training profiles closed at step 11,002 and all four continuations were running. F2 leads on prediction and H2 on revised recall. All four [full-window losses](../../experiments/icml2027/window_gain/SUMMARY.md) remain worse than the same weights with a 4K crop of the constructed histories. The next [in-stage measurement](../../experiments/icml2027/within_width/README.md) requires all four 11,394 checkpoints. No new student was launched.
+
+## 2026-12-31 19:58 UTC
+
+[Ordinary text](cycle-four/README.md#december-31--ordinary-language-at-11264) favors F2 at step 11,264. The extra advantage from longer input is still uncertain. [Continuous histories](../../experiments/icml2027/source_far/README.md#step-10882) show sensitivity to distant tokens through the linear state after a boundary correction. The [guarded sparse predictor](../../experiments/icml2027/guard_replay/README.md) lowers average harm relative to the equal-prior baseline. A simpler matched-budget control remains competitive. The registered training decisions and data restrictions are unchanged.

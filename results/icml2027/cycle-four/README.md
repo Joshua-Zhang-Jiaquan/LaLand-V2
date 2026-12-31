@@ -185,3 +185,11 @@ The [hardware results](../../../experiments/icml2027/width_activity/TABLES.md) c
 | H2 | 57,314 | 8.34 | 45.10% | 90.44% |
 
 The [new student implementation](../../../experiments/icml2027/state_speed/README.md) matched two distributed CPU replays of each of P1, P2, D1 and D2. It leaves the running readers untouched. Profile it on hardware only after confirming enough [phase capacity](../../../experiments/icml2027/state_cost/TABLES.md). A reduction in counted operations on a small CPU example cannot serve as a measured H100 speedup.
+
+## December 31 · Ordinary language at 11,264
+
+At equal positions F2's advantage over F1 was 0.01736 nats per target. The relative change was 0.463% with a pointwise 95% interval from 0.279% to 0.644%. The [six-checkpoint analysis](../../../experiments/icml2027/wide_language/MARGIN.md) remains incomplete. The difference in benefits from extending the prefix from 4K to 16K still spans zero.
+
+At the end of 65K training an [inference comparison](../../../experiments/icml2027/read_tradeoff/README.md) held both the learned F2 parameters and the external 65K index fixed. One query with 16K neural input gave 3.15282 nats per target. Two queries with 65K input gave 3.15586. The paired difference was −0.00304 [−0.00658, +0.00062]. These are training histories. The result leaves both the ranking and the cost on H100 open. It also addresses a different question from training F1 and F2 separately.
+
+In the separate [131K sparse history comparison](../../../experiments/icml2027/guard_replay/README.md), the 65K neural predictor retained an average gain over buffered history with a quarter-bit limit on cumulative harm. At the same budget the full-only alternative performed better than the split by 0.000183 nats per target. The later comparison is fixed at step 11,394. Training eligibility remains unchanged.

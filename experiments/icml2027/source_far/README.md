@@ -1,5 +1,7 @@
 # F2 responds to the distant prefix through its linear state
 
+[Updated evidence at step 10,882](#step-10882) · [Paired change](evidence/change-10882.json) · [Independent check of 111 contrasts](evidence/check-change-10882.json)
+
 The **original isolation control failed**. An extra 256-token buffer, fixed after a small synthetic failure and before scoring this panel, resolved the discrepancy on every block. With the buffer and the copy head disabled, substituting the distant prefix increased loss by **0.00446 nats per token** [0.00200, 0.00692] with the additive memory path active. The increase was exactly zero when the linear state was disabled as well. The native 65K reader showed **no reliable advantage over 16K** on these continuations.
 
 [Original study](DESIGN.md) · [Boundary check](BOUNDARY.md) · [Feedback control](FEEDBACK.md) · [All results](evidence/step-8954.json) · [Influence checks](evidence/sensitivity-8954.json)
@@ -60,3 +62,24 @@ receipt=6fc3f3cbc431050cacea18232d230c71142e40212aca583e9fae6c35c21e3235
 python -B -m source_far.run "${args[@]}" --receipt "$receipt" --replay | cmp - source_far/evidence/step-8954.json
 python -B -m source_far.audit --private "$FAR" | cmp - source_far/evidence/sensitivity-8954.json
 ```
+
+## Step 10,882
+
+The [end-of-stage checkpoint](evidence/step-10882.json) responds to the identity of the distant prefix. The original unbuffered control again failed on one of 880 blocks. Its largest absolute difference was 0.09980 nats. Preserving an extra 256 tokens reduced both bank mismatches and loss mismatches to zero with the linear and pointer paths disabled. With the linear path restored, local addresses fixed and the pointer still off, exchanging the first 48,896 tokens raised loss by **0.00555 [0.00300, 0.00804]** nats per target.
+
+| Quantity in nats per target | Step 8,954 | Step 10,882 | Paired change [95%] |
+|---|---:|---:|---:|
+| Isolated distant identity with buffer | +0.00446 | +0.00555 | +0.00110 [−0.00061, +0.00294] |
+| Native 16K loss minus 65K loss | −0.00103 | −0.00308 | −0.00205 [−0.00411, −0.00026] |
+| Native penalty from exchanging the distant prefix with buffer | +0.00648 | +0.00553 | −0.00096 [−0.00341, +0.00153] |
+| Extra contribution of the second query at 65K versus 16K | +0.00021 | −0.00002 | −0.00023 [−0.00070, +0.00024] |
+
+The [paired changes](evidence/change-10882.json) suggest the longer native prefix grew somewhat less useful relative to the shorter one. At step 10,882 the native 16K minus 65K interval was [−0.02427, +0.01767]. The native exchange interval was [−0.01525, +0.02580]. The isolated response does not establish an overall advantage from longer context. It could depend on style or recurring source vocabulary. The [influence analysis](evidence/sensitivity-10882.json) found 40 positive and 15 negative pair effects for the isolated response. Removing one domain at a time leaves positive averages between 0.00353 and 0.00629. These are additional checks of a single training panel.
+
+The local computation resumed after a host memory interruption. The previously verified 29-pair prefix matched. The final 55-pair archive reproduced the aggregate exactly. An independent direct calculation verified 111 means and interval pairs per checkpoint and 111 changes. The change check subtracts aligned token losses before constructing effects and bootstrapping whole reciprocal pairs. The registered analyses use the same 28,160 targets, ordered pairs and 10,000 paired draws at each endpoint.
+
+~~~sh
+python -B -m source_far.audit --step 10882 --private "$LATER" \
+  | cmp - source_far/evidence/sensitivity-10882.json
+python -B -m source_far.audit --step 10882 --private "$LATER" --change-from "$EARLIER" | cmp - source_far/evidence/check-change-10882.json
+~~~

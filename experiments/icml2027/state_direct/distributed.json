@@ -1,0 +1,258 @@
+{
+  "D1": {
+    "arm": "D1",
+    "backend": "gloo",
+    "batch": 4,
+    "initial": "b06507406b2889c6ef33d06b852c5db8b68455b67c54c3186fdafeb06b426210",
+    "modes": {
+      "native": {
+        "reloads": 1,
+        "updates": [
+          "80234f3ab054f4fb41eb93e2361e4405946feb4da0841e2e9a3ee650066a229f",
+          "dc741ec985c02cbb2005c0411db34a20a3af9eb52df659d0ff2729ad51d2673f"
+        ]
+      },
+      "state_direct": {
+        "reloads": 2,
+        "updates": [
+          "80234f3ab054f4fb41eb93e2361e4405946feb4da0841e2e9a3ee650066a229f",
+          "dc741ec985c02cbb2005c0411db34a20a3af9eb52df659d0ff2729ad51d2673f"
+        ]
+      }
+    },
+    "precision": "CPU BF16 student, FP32 teacher",
+    "reference_sha256": "44bc6b9bf5f6ffc0f2dbe76cc52c677d6ed1d229fd547f31d6e564f382473c98",
+    "seed": 42,
+    "statistics": [
+      {
+        "answer_count": 11,
+        "answers": 4.334263888272372,
+        "background": 0.34547847509384155,
+        "batch": 4,
+        "denoise": 4.554176966349284,
+        "grad": 0.2246932089328766,
+        "lr": 4.6875e-06,
+        "objective": 4.553181751135623,
+        "packed": null,
+        "router": 0.0,
+        "state_loss": 1.0000438690185547,
+        "width": 256
+      },
+      {
+        "answer_count": 11,
+        "answers": 4.122013438831676,
+        "background": 0.4367407560348511,
+        "batch": 4,
+        "denoise": 4.113557038483797,
+        "grad": 7.1471357345581055,
+        "lr": 9.375e-06,
+        "objective": 4.123980273349518,
+        "packed": null,
+        "router": 0.0,
+        "state_loss": 1.0000414848327637,
+        "width": 288
+      }
+    ],
+    "synthetic": true,
+    "teacher": "489532e24c3fb7d8e6056a6a9ef074e89b16e3a621743c46d9f920fd8599440e",
+    "teacher_seed": 173,
+    "torch": "2.8.0a0+5228986c39.nv25.06",
+    "widths": [
+      256,
+      288
+    ],
+    "world": 2
+  },
+  "D2": {
+    "arm": "D2",
+    "backend": "gloo",
+    "batch": 4,
+    "initial": "b06507406b2889c6ef33d06b852c5db8b68455b67c54c3186fdafeb06b426210",
+    "modes": {
+      "native": {
+        "reloads": 1,
+        "updates": [
+          "9e03a7a0197dd750147906aa795bac56c0cf102394f1ea6f0579f5104c370744",
+          "1d4e566cc8ef94c681db5ba815a6f44ee572ecdeda0366f1cdb3cfc02d4a33c5"
+        ]
+      },
+      "state_direct": {
+        "reloads": 2,
+        "updates": [
+          "9e03a7a0197dd750147906aa795bac56c0cf102394f1ea6f0579f5104c370744",
+          "1d4e566cc8ef94c681db5ba815a6f44ee572ecdeda0366f1cdb3cfc02d4a33c5"
+        ]
+      }
+    },
+    "precision": "CPU BF16 student, FP32 teacher",
+    "reference_sha256": "44bc6b9bf5f6ffc0f2dbe76cc52c677d6ed1d229fd547f31d6e564f382473c98",
+    "seed": 42,
+    "statistics": [
+      {
+        "answer_count": 11,
+        "answers": 4.334556926380504,
+        "background": 0.3455231189727783,
+        "batch": 4,
+        "denoise": 4.553892135620117,
+        "grad": 0.22448252141475677,
+        "lr": 4.6875e-06,
+        "objective": 4.554230818206613,
+        "packed": null,
+        "router": 0.0,
+        "state_loss": 1.1305443048477173,
+        "width": 256
+      },
+      {
+        "answer_count": 11,
+        "answers": 4.122160478071733,
+        "background": 0.43673256039619446,
+        "batch": 4,
+        "denoise": 4.113110012478298,
+        "grad": 7.138172626495361,
+        "lr": 9.375e-06,
+        "objective": 4.124769796843481,
+        "packed": null,
+        "router": 0.0,
+        "state_loss": 1.1207261085510254,
+        "width": 288
+      }
+    ],
+    "synthetic": true,
+    "teacher": "489532e24c3fb7d8e6056a6a9ef074e89b16e3a621743c46d9f920fd8599440e",
+    "teacher_seed": 173,
+    "torch": "2.8.0a0+5228986c39.nv25.06",
+    "widths": [
+      256,
+      288
+    ],
+    "world": 2
+  },
+  "P1": {
+    "arm": "P1",
+    "backend": "gloo",
+    "batch": 4,
+    "initial": "b06507406b2889c6ef33d06b852c5db8b68455b67c54c3186fdafeb06b426210",
+    "modes": {
+      "native": {
+        "reloads": 1,
+        "updates": [
+          "7284c2ba6feabb9085d64b176b986dc917a3421bbcf0fe93775ce41b56eca2e8",
+          "6ac506cf161927f368916990fc6c5576633b0b606c58db96fdecfe992a5305a2"
+        ]
+      },
+      "state_direct": {
+        "reloads": 2,
+        "updates": [
+          "7284c2ba6feabb9085d64b176b986dc917a3421bbcf0fe93775ce41b56eca2e8",
+          "6ac506cf161927f368916990fc6c5576633b0b606c58db96fdecfe992a5305a2"
+        ]
+      }
+    },
+    "precision": "CPU BF16 student, FP32 teacher",
+    "reference_sha256": "44bc6b9bf5f6ffc0f2dbe76cc52c677d6ed1d229fd547f31d6e564f382473c98",
+    "seed": 42,
+    "statistics": [
+      {
+        "answer_count": 11,
+        "answers": 4.334282268177379,
+        "background": 0.3455119729042053,
+        "batch": 4,
+        "denoise": 4.554121017456055,
+        "grad": 0.2248554229736328,
+        "lr": 4.6875e-06,
+        "objective": 4.553128790313547,
+        "packed": null,
+        "router": 0.0,
+        "state_loss": 0.9999710321426392,
+        "width": 256
+      },
+      {
+        "answer_count": 11,
+        "answers": 4.122000260786577,
+        "background": 0.43673163652420044,
+        "batch": 4,
+        "denoise": 4.11339427806713,
+        "grad": 7.14959716796875,
+        "lr": 9.375e-06,
+        "objective": 4.123823566904372,
+        "packed": null,
+        "router": 0.0,
+        "state_loss": 0.9998989701271057,
+        "width": 288
+      }
+    ],
+    "synthetic": true,
+    "teacher": "489532e24c3fb7d8e6056a6a9ef074e89b16e3a621743c46d9f920fd8599440e",
+    "teacher_seed": 173,
+    "torch": "2.8.0a0+5228986c39.nv25.06",
+    "widths": [
+      256,
+      288
+    ],
+    "world": 2
+  },
+  "P2": {
+    "arm": "P2",
+    "backend": "gloo",
+    "batch": 4,
+    "initial": "b06507406b2889c6ef33d06b852c5db8b68455b67c54c3186fdafeb06b426210",
+    "modes": {
+      "native": {
+        "reloads": 1,
+        "updates": [
+          "394ef8597017e92d000c06800188b6127ad6a276de220a3330fd96c52c507f7e",
+          "f42ca8e9585a5ef7ab006c631fc415845abb63ba8155db918a2198f2c9a6ca81"
+        ]
+      },
+      "state_direct": {
+        "reloads": 2,
+        "updates": [
+          "394ef8597017e92d000c06800188b6127ad6a276de220a3330fd96c52c507f7e",
+          "f42ca8e9585a5ef7ab006c631fc415845abb63ba8155db918a2198f2c9a6ca81"
+        ]
+      }
+    },
+    "precision": "CPU BF16 student, FP32 teacher",
+    "reference_sha256": "44bc6b9bf5f6ffc0f2dbe76cc52c677d6ed1d229fd547f31d6e564f382473c98",
+    "seed": 42,
+    "statistics": [
+      {
+        "answer_count": 11,
+        "answers": 4.334288857199929,
+        "background": 0.3455122709274292,
+        "batch": 4,
+        "denoise": 4.554120381673177,
+        "grad": 0.22485977411270142,
+        "lr": 4.6875e-06,
+        "objective": 4.553128516963034,
+        "packed": null,
+        "router": 0.0,
+        "state_loss": 0.9999711513519287,
+        "width": 256
+      },
+      {
+        "answer_count": 11,
+        "answers": 4.122000260786577,
+        "background": 0.43674588203430176,
+        "batch": 4,
+        "denoise": 4.113406711154514,
+        "grad": 7.149701118469238,
+        "lr": 9.375e-06,
+        "objective": 4.123835420656685,
+        "packed": null,
+        "router": 0.0,
+        "state_loss": 0.9999032020568848,
+        "width": 288
+      }
+    ],
+    "synthetic": true,
+    "teacher": "489532e24c3fb7d8e6056a6a9ef074e89b16e3a621743c46d9f920fd8599440e",
+    "teacher_seed": 173,
+    "torch": "2.8.0a0+5228986c39.nv25.06",
+    "widths": [
+      256,
+      288
+    ],
+    "world": 2
+  }
+}

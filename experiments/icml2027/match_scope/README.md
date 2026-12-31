@@ -44,4 +44,15 @@ python -B -m historical_reader match_scope.mechanism \
   --profile-pin "$WINDOWS_SHA256" --paths-pin "$PATHS_SHA256"
 ```
 
-The 10,882 replay requires successful promotion and the authenticated interventions. No case-level archive accompanies this report.
+Both checkpoints passed the required review. The case-level archives remain private.
+
+## Repeated measurement at step 10,882
+
+The [same 110 histories](mechanism-10882.json) have 17,715 of 28,160 target slots where the four-ID lexical key has no known successor. The table gives contributions to the overall mean, keeping the other group at zero. Nats per target, with 95% paired intervals. Positive values favor F2 or enabling the second query.
+
+| 65K neural input | No entry | At least one entry | All targets |
+|---|---:|---:|---:|
+| Trained F2 versus trained F1 | +0.01229 [+0.00549, +0.01895] | +0.00299 [−0.00229, +0.00828] | +0.01528 [+0.00664, +0.02428] |
+| Second query within frozen F2 | −0.000074 [−0.000296, +0.000141] | +0.000022 [−0.000113, +0.000160] | −0.000052 [−0.000317, +0.000207] |
+
+The no-entry contribution is about 80% of the cross-model point estimate. A missing entry says only that the tested lexical rule abstained. Other matches and the internal pointer remain possible. The frozen-query contrast is much smaller and uncertain. This training-stream comparison cannot resolve which part of training produced the gap.

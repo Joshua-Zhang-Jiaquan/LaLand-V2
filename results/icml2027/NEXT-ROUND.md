@@ -6,6 +6,8 @@
 
 **After 131K qualification.** F2 leads on absolute loss while H2 handles more revisions. The [matched comparison](../../experiments/icml2027/window_gain/SUMMARY.md) finds a 131K loss penalty in all four models. First complete the current gated comparison. Reconcile the [student budget](../../experiments/icml2027/state_cost/README.md) before another training round. All six modeled scenarios leave less room than four simultaneous 262K student qualifications would require. Check staggered admission and measured end-to-end training rates separately. The [candidate optimization](../../experiments/icml2027/state_speed/README.md) has only been measured on CPU.
 
+**During 131K training.** Compare the [one-query path](../../experiments/icml2027/read_tradeoff/README.md) with two reads at a fixed index length before attributing the language gap to additional inference work. Retain the [equal-budget full alternative](../../experiments/icml2027/guard_replay/DESIGN.md) when testing the filtered index at step 11,394. Apply the original checkpoint and training rules independently. The [phase outlook](../../experiments/icml2027/stage_outlook/README.md) tracks both charges and temporary reservations. Every subsequent decision needs the actual close, observed rate and replay evidence.
+
 ## Can the second state update improve the prediction?
 
 1. Continue the registered [staged training](../../experiments/icml2027/cycle_four/README.md) only through verified width gates. At step 11,394 compare using 131K against 65K, then exchange text beyond 65,536 positions. Use the [training-stream comparison](../../experiments/icml2027/source_131/DESIGN.md) for diagnosis only. Keep the standalone long test off.
