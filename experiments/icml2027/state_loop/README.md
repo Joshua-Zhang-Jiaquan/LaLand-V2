@@ -30,3 +30,18 @@ Use identical strict-prefix suffixes to score causal NLL and bytes. Compare inta
 Run `python -m state_loop.preflight --teacher-root "$TEACHER_ROOT"` against the private training archive. The check verified the original checkpoint digest and receipt, then ran BF16 forward and backward on a synthetic 320-token row in each of the four full development models. Every trainable tensor received a finite gradient. The teacher remained frozen.
 
 With no arguments, the [same check](preflight.py) exercises synthetic BF16 training, backward and an AdamW update using the 58,851-parameter test configuration. P2 passed at widths 16,384, 65,536 and 262,144. D2 passed at 15,936, 131,072 and 524,288. This covers the final short batch shape as well as every regular context width. GPU capacity, throughput and long-context accuracy for the full models remain unmeasured.
+
+## Training and scoring integration
+
+The [student trainer](train.py) uses the 10B-position update schedule, checkpoint replay and width-specific qualification checks. It binds one teacher checkpoint to all four arms. The 16K development gate compares the student at update 8,834 with its own update 128. At 8,834 the same model also supplies the original-panel reference for later widths. The 65K and 262K gates retain the additional 131K check. The [worker entry point](worker.py) rejects any change in teacher, seed, arm, dynamics, stop or phase. No scheduler runs from this package.
+
+The [development panel](layout.py) draws positions 17,152 through 17,407, indexed from zero, from the same authenticated documents. Each 16,384-token window ends at the last scored position. The inventory excludes every 256-token match in the previous four target blocks, including matches across block boundaries. It also excludes repeated new targets, incomplete windows and special tokens without a byte length. Fresh suffixes from these documents remain development evidence.
+
+| Domain | Short | Special | Duplicate | Unused for balance | Scored |
+|---|---:|---:|---:|---:|---:|
+| English | 2 | 0 | 0 | 4 | 58 |
+| Chinese | 6 | 0 | 0 | 0 | 58 |
+| Mathematics | 6 | 0 | 0 | 0 | 58 |
+| QA | 1 | 2 | 3 | 0 | 58 |
+
+On December 31 the [offline check](check.py) regenerated the two panel commitments, verified the real teacher payload and tokenizer package, and accepted the four initial configurations. The balanced panel contains 232 documents and 59,392 scored tokens. The 40 repeated-span probes measure retention only. The comparison still needs a frozen GPU release, admission under the shared campaign limits, and on-device qualification before sustained training.

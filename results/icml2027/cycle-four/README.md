@@ -79,7 +79,7 @@ The [interruption audit](../../../scripts/icml2027-cycle-four-interruption.py) v
 
 Job-level events at 09:28:15 UTC identify the cause in all four cases. The scheduler terminated the jobs for insufficient funds. The member allocation was exhausted even though the project had a positive shared balance. The instance events alone had omitted this reason. The [read-only preview](../../../scripts/icml2027-cycle-four-recover.py) verified four closed receipts, archived optimizer states and the available headroom for four eight-card continuations to update 10,882. The maximum reservation would be 256 H100-hours. The preview created no requests. A billing change requires authorization.
 
-The [host review](../../../experiments/icml2027/cycle_four/review.py) keeps the full charge for the interrupted workers. For the 500-hour minimum it excludes the 98.5610 hours of saved updates from those workers as well as the discarded tails. A resumed allocation must preserve the verified prefix, archive the tail and replay two updates on eight ranks. The original training release remains unchanged.
+The [host review](../../../experiments/icml2027/cycle_four/review.py) keeps the full charge for the interrupted workers. For the 500-hour minimum it excludes the 98.5611 hours of saved updates from those workers as well as the discarded tails. A resumed allocation must preserve the verified prefix, archive the tail and replay two updates on eight ranks. The original training release remains unchanged.
 
 ### What did the second correction do?
 

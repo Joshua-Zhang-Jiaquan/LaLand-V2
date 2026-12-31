@@ -10,7 +10,8 @@ from training import config
 from .model import ARMS, make, preset
 
 
-def design(arm, steps=schedule.STOPS[-1]):
+def design(arm, steps=schedule.STOPS[-1], seed=schedule.SEED):
+    schedule.require(type(seed) is int and seed == 42, "fixed training seed")
     schedule.require(
         arm in ARMS and type(steps) is int and steps in schedule.STOPS,
         "unregistered arm or stop",
@@ -45,3 +46,50 @@ class Recipe(config.Recipe):
 
     def build(self):
         return make(self.arm)
+
+
+VERSION = "state-loop"
+ROSTER = ARMS
+
+
+def identity(model):
+    from pathlib import Path
+    from data import sha
+
+    here = Path(__file__).resolve().parent
+    return digest(
+        dict(
+            version=VERSION,
+            base=schedule.identity(model),
+            files={
+                p.name: sha(p)
+                for p in here.iterdir()
+                if p.suffix in (".py", ".sh") and p.is_file()
+            },
+        )
+    )
+
+
+def spec_for(config, minutes):
+    from campaign.matrix import TEACHER
+
+    cfg = Recipe(**config)
+    schedule.require(
+        type(minutes) is int and 15 <= minutes <= 2880 and cfg.teacher_sha256,
+        "missing teacher or invalid reservation",
+    )
+    return dict(
+        id=cfg.id,
+        kind="train",
+        phase=schedule.phase(cfg.steps),
+        config=config,
+        minutes=minutes,
+        teacher=TEACHER,
+    )
+
+
+def validate(spec):
+    schedule.require(
+        spec == spec_for(spec["config"], spec["minutes"]), "unexpected state job"
+    )
+    return spec["id"]
