@@ -1,5 +1,7 @@
 # The first 65K qualification
 
+[Matched development results through 131K qualification](SUMMARY.md) · [Current training record](../../../results/icml2027/cycle-four/README.md)
+
 The [step 8,954 replay](evidence/windows-8954.json) covers four separate 200.69M-parameter readers trained to 4,757,120,000 positions each. Each reader completed 120 updates at 65,536 tokens after the short-context stage. The [comparison](DESIGN.md) concerns development performance at one checkpoint and one training seed. The formal end-of-stage review is later.
 
 | Reader | Constructed 65K NLL | 4K minus 65K NLL [95% interval] | Ordinary 16K NLL | Injected exact / removed | Revised latest / stale |
@@ -49,3 +51,16 @@ python -B -m window_gain.progression --root "$ROOT" --step 9088 > ordinary.json
 cmp ordinary.json window_gain/evidence/ordinary-9088.json
 python -BS window_gain/midcheck.py
 ```
+
+## Initial 131K profile
+
+The [four-reader replay](evidence/windows-11002.json) at 7,030,432,768 positions gives F2 the lowest ordinary 16K loss. The primary measure asks a different question. On the same constructed suffixes F2 scores 4.55296 with 4K and 4.57575 with 131K. Its advantage from adding history is **−0.02279** [−0.03694, −0.01048] nats per target. Its extra benefit relative to F1 is +0.00131 [−0.00305, +0.00560]. The long input hurts even though this model predicts better than F1 on that input.
+
+All four readers correctly reproduce the 40 injected facts. After revision, H2 produces 35 latest and five stale answers. F2 produces 24 latest and 16 stale answers. These are recall diagnostics on a reused development panel. The paired [fixed-width comparison](../within_width/README.md) requires a second checkpoint at the same width.
+
+The [public verification](panel_table.py) binds the observations to published checkpoint receipts. It checks the ordinary and constructed target commitments across steps, the prefixes within each width, the per-domain loss identities and the language totals for the facts. The historical training records are required to repeat the bootstrap.
+
+~~~sh
+python -BS window_gain/panel_table.py | cmp - window_gain/SUMMARY.md
+python -B -m unittest window_gain.tests.test_summary
+~~~

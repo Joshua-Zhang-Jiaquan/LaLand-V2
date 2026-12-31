@@ -161,3 +161,27 @@ At update 11,136 the [two-query reader](../../../experiments/icml2027/wide_langu
 A [continuous 65K comparison](../../../experiments/icml2027/source_65/ENDPOINTS.md) using the same 110 training histories at updates 8,954 and 10,882 found that F2 retained a similar absolute advantage as training progressed. On the later checkpoint, exchanging everything before the last 4K hurt prediction by 0.03854 nats. Extending from 16K to 65K did not reliably lower loss. A wrong history can hurt even if keeping more correct history offers little improvement.
 
 The [two-length predictor](../../../experiments/icml2027/dual_history/README.md) tackles a related problem for a single external cache. The reader scores both lengths from the same lookup and can recover from misleading long matches as it observes more text. The loss bound is per episode. Mean gains at step 10,882 over a fixed blend remain uncertain. All measurements at step 11,394 remain pending for this snapshot.
+
+## December 31 · All four readers at step 11,002
+
+Each reader reached **7,030,432,768 training positions**. We verified the four full checkpoint payloads. The [paired window summaries](../../../experiments/icml2027/window_gain/SUMMARY.md) compare identical targets at two lengths on each frozen model. Each row reports mean loss in nats per target. The 16K column uses ordinary text. The 131K and 4K columns use the same 40 constructed histories and the same final 256 tokens per history.
+
+| Reader | Ordinary 16K | Constructed 131K | Constructed 4K minus 131K [95%] | Latest / stale out of 40 |
+|---|---:|---:|---|---:|
+| F1 | 3.79369 | 4.60544 | −0.02410 [−0.03624, −0.01299] | 19 / 20 |
+| F2 | 3.77416 | 4.57575 | −0.02279 [−0.03694, −0.01048] | 24 / 16 |
+| H1 | 3.93817 | 4.83026 | −0.04069 [−0.05958, −0.02299] | 29 / 11 |
+| H2 | 4.01997 | 4.89676 | −0.03804 [−0.05322, −0.02414] | 35 / 5 |
+
+**F2 has the lowest loss, yet all four readers pay a penalty for the full constructed context.** F2 has a 0.02969 [0.01194, 0.04840] advantage over F1 at 131K. The difference between their gains from adding the longer prefix is only +0.00131 [−0.00305, +0.00560]. On ordinary text H2 trails H1 by 0.08180 [0.06880, 0.09463]. H2 leads revised recall. F1 gave one response matching neither fact. Each reader recovers all 40 original facts and none after removal. The shortest gap is 6,988 positions. This result cannot establish retrieval at a distance of 131K.
+
+The [hardware results](../../../experiments/icml2027/width_activity/TABLES.md) cover 99 post-warmup updates per reader after excluding evaluation. Eight-card speeds are from 100 timed updates. The [restart checks](../../../experiments/icml2027/width_trace/TABLES.md) show zero scalar change and a largest sampled discrepancy of 1.86 × 10⁻⁹. All four continuations were admitted to step 11,394. The end-of-stage decision remains open.
+
+| Reader | Positions/s | Mean GiB per card | Periodic activity | Activity at update end |
+|---|---:|---:|---:|---:|
+| F1 | 59,543 | 8.23 | 46.92% | 90.32% |
+| F2 | 59,068 | 8.31 | 46.43% | 91.40% |
+| H1 | 58,386 | 8.31 | 45.29% | 90.23% |
+| H2 | 57,314 | 8.34 | 45.10% | 90.44% |
+
+The [new student implementation](../../../experiments/icml2027/state_speed/README.md) matched two distributed CPU replays of each of P1, P2, D1 and D2. It leaves the running readers untouched. Profile it on hardware only after confirming enough [phase capacity](../../../experiments/icml2027/state_cost/TABLES.md). A reduction in counted operations on a small CPU example cannot serve as a measured H100 speedup.

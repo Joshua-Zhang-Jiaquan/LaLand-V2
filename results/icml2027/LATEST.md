@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**First 131K profile.** At the same 7.0304B positions F2 leads F1 on ordinary 16K prediction by 0.01953 nats per target. All four readers score worse with all 131K positions than with 4K on [constructed development histories](../../experiments/icml2027/window_gain/SUMMARY.md). H2 picks the latest version of a fact in 35 of 40 cases. These results come from one training seed.
+
 See the [daily record](DAY-2026-12-31.md) and [round-four comparisons](cycle-four/README.md) for training beyond 65K. The original 38 screens below document how the current readers were selected. The [ordinary text results](../../experiments/icml2027/wide_language/TABLES.md) test prediction at matched training positions. The [strict-distance study](../../experiments/icml2027/source_131/README.md) asks what information the reader can use beyond 65K. Neither is a sealed test result.
 
 ## Original screen registry

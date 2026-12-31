@@ -1,0 +1,1289 @@
+{
+  "closed_qualification_hours": 41.04,
+  "eligible": 317.4971775776535,
+  "forecast": {
+    "alternative_rates": {},
+    "assumptions": {
+      "higher_overhead": {
+        "checkpoint": 1,
+        "extra": 0.15,
+        "full": 10,
+        "later": 1,
+        "replay": true,
+        "startup": 5,
+        "text": 2
+      },
+      "illustrative": {
+        "checkpoint": 0.5,
+        "extra": 0.05,
+        "full": 5,
+        "later": 1,
+        "replay": true,
+        "startup": 3,
+        "text": 1
+      },
+      "optimizer_only": {
+        "checkpoint": 0,
+        "extra": 0,
+        "full": 0,
+        "later": 1,
+        "replay": false,
+        "startup": 0,
+        "text": 0
+      },
+      "slower_later": {
+        "checkpoint": 0.5,
+        "extra": 0.05,
+        "full": 5,
+        "later": 1.25,
+        "replay": true,
+        "startup": 3,
+        "text": 1
+      },
+      "with_evaluations": {
+        "checkpoint": 0.5,
+        "extra": 0,
+        "full": 5,
+        "later": 1,
+        "replay": true,
+        "startup": 3,
+        "text": 1
+      },
+      "with_replay": {
+        "checkpoint": 0,
+        "extra": 0,
+        "full": 0,
+        "later": 1,
+        "replay": true,
+        "startup": 0,
+        "text": 0
+      }
+    },
+    "budget": {
+      "assumed_profile_hold": null,
+      "conditional_room": {
+        "finalist": 411.21999999999997,
+        "reserve": 700.0
+      },
+      "minimum_eligible": 500,
+      "phase_caps": {
+        "finalist": 500,
+        "reserve": 700
+      },
+      "program_cap": 7500,
+      "spent_before_131": {
+        "finalist": 47.74,
+        "reserve": 0.0
+      },
+      "supplied_closed_profile_charge": 41.04,
+      "verified_at_9728_admission": 132.24527091018018
+    },
+    "inputs": {
+      "admission": "ce42496225e9a2c1b2a1a26e9e36704928220954e0bcdc3bd1e5f925519b5f7b",
+      "interruption": "12bc80b4846758e57f16249c203b32dc8892f1e0f243ee16fa72cf07b4806a97",
+      "snapshots": {
+        "F1-10882.json": "12460fb7f06d0780ff9be8c14990ca9dff1f16ea3f83c2cb16fb2d36e8479d8c",
+        "F1-11002.json": "918b9b8d915c2da1ff319b1f77c5b262804d5633719c65d57981f27a7dfd0655",
+        "F1-8954.json": "3ced5f3b8cc570720f564833e19d736b094c000a224e263728a6b30082c68649",
+        "F2-10882.json": "e76c64c4dbc1832f64c345353fbf61b9f9f5174575906b614906b199862b2b01",
+        "F2-11002.json": "a98dfa8f2e71369d436c88c9bd6fd70b1253560f00f00ad7703271f7893bcbbd",
+        "F2-8954.json": "b4ec321af46dd5da1cc6058a2973361933edf348410702ea25f1c0bd6af12985",
+        "H1-10882.json": "e4bcc8a775165a6b3f64e6ae11e61b20caebe5484940f3b1af5c163a93857811",
+        "H1-11002.json": "dc46c9a1af9b7010931a6ebe211214451fc909a0c51d493c2d8740c646808d91",
+        "H1-8954.json": "451845d9accccf7a5a885eaaf4704b19946f6241475284ecefb2eb987f004675",
+        "H2-10882.json": "882f938e9cf2def7603f88e1720a031dcdc19c085b8936b8b0a6088ea94de92c",
+        "H2-11002.json": "52524d08cbbdfc6d20222f4e7d22ebb9b33214a8ae13d7cc381c689acd2e7792",
+        "H2-8954.json": "ffd7d83f4c6e3561082d23b77dc842b4359be725dbf47dfc75bb61a61b7aa0e6"
+      },
+      "width_work": "74bed1b51330220a50c49e0c718fdebd5f40ff0372b5e041f15261cf8cf44e85"
+    },
+    "observations": {
+      "basis": "131k_interval",
+      "eligible_upper_bound_at_11002": 317.49717757765353,
+      "held_10882": [],
+      "historical_excluded": 98.56107350927806,
+      "interval_131k": {
+        "F1": {
+          "cumulative_saved": 102.40002508681992,
+          "saved": 9.38897820584476,
+          "trainer_delta": 10.053548938492298
+        },
+        "F2": {
+          "cumulative_saved": 103.4046211005799,
+          "saved": 9.470830826071195,
+          "trainer_delta": 10.104004653229666
+        },
+        "H1": {
+          "cumulative_saved": 104.17460359190879,
+          "saved": 9.583708487784284,
+          "trainer_delta": 10.221504724294249
+        },
+        "H2": {
+          "cumulative_saved": 106.07900130762295,
+          "saved": 9.754063509775118,
+          "trainer_delta": 10.385920880109921
+        }
+      },
+      "missing_11002": [],
+      "rates_131k": {
+        "F1": 59563.51384277353,
+        "F2": 59048.73010653537,
+        "H1": 58353.24958455906,
+        "H2": 57334.10826912144
+      },
+      "rates_65k": {
+        "F1": 74348.57037792099,
+        "F2": 74530.61214026755,
+        "H1": 72463.82082694849,
+        "H2": 71971.84203190943
+      }
+    },
+    "reference_rates": {
+      "131072": {
+        "F1": 59563.51384277353,
+        "F2": 59048.73010653537,
+        "H1": 58353.24958455906,
+        "H2": 57334.10826912144
+      },
+      "262144": {
+        "F1": 59564.55164416485,
+        "F2": 59049.75851616092,
+        "H1": 58354.27127669944,
+        "H2": 57335.111703156996
+      },
+      "524288": {
+        "F1": 59565.07162585681,
+        "F2": 59050.27379218179,
+        "H1": 58354.78318705172,
+        "H2": 57335.61446543221
+      }
+    },
+    "scenarios": {
+      "higher_overhead": {
+        "barrier_hours": 20.360017137450626,
+        "conditional_end_eligible_ceiling": 768.2215157795199,
+        "equal_rate_minimum": {
+          "finalist": 55064.13337568274,
+          "reserve": 17732.016910569102
+        },
+        "hours_needed_before_calendar_close": null,
+        "model_conflicts": [
+          "duration_11778"
+        ],
+        "phase_margin": {
+          "finalist": 21.321255126487983,
+          "reserve": 449.75482198716594
+        },
+        "prior_eligible_needed": 49.275661798133626,
+        "projected_future_saved": 450.7243382018664,
+        "qualification_reference": {
+          "max_paid_for_finalist_budget": 62.361255126488004,
+          "modelled_paid_hours": 54.86413351992829,
+          "rate_for_probe": 30680.557037037033
+        },
+        "waves": {
+          "11394": {
+            "candidate_hours": 209.06666666666666,
+            "candidate_minutes": 392,
+            "limit_minutes": 770,
+            "minimum_minutes": 271,
+            "paid": 159.06553908455368,
+            "phase_hours_before": 411.21999999999997,
+            "rate_for_fixed_minutes": 43479.41509157509,
+            "runtime_margin_minutes": 87.96000267336416,
+            "saved": 124.77876469628616,
+            "worst_minutes": 304.03999732663584
+          },
+          "11514": {
+            "candidate_hours": 160.0,
+            "candidate_minutes": 300,
+            "limit_minutes": 472,
+            "minimum_minutes": 300,
+            "paid": 105.46001950495632,
+            "phase_hours_before": 252.1544609154463,
+            "rate_for_fixed_minutes": 36545.95764705882,
+            "runtime_margin_minutes": 98.62455544753644,
+            "saved": 76.3938279929308,
+            "worst_minutes": 201.37544455246356
+          },
+          "11650": {
+            "candidate_hours": 146.13333333333333,
+            "candidate_minutes": 274,
+            "limit_minutes": 274,
+            "minimum_minutes": 195,
+            "paid": 125.37318628400197,
+            "phase_hours_before": 146.69444141048996,
+            "rate_for_fixed_minutes": 48565.62526315789,
+            "runtime_margin_minutes": 34.8729225238381,
+            "saved": 86.57967172532157,
+            "worst_minutes": 239.1270774761619
+          },
+          "11770": {
+            "candidate_hours": 272.0,
+            "candidate_minutes": 510,
+            "limit_minutes": 1312,
+            "minimum_minutes": 510,
+            "paid": 206.65178822310955,
+            "phase_hours_before": 700.0,
+            "rate_for_fixed_minutes": 43032.469610389606,
+            "runtime_margin_minutes": 115.25215147059589,
+            "saved": 152.78631917561987,
+            "worst_minutes": 394.7478485294041
+          },
+          "11778": {
+            "candidate_hours": 39.46666666666667,
+            "candidate_minutes": 74,
+            "limit_minutes": 924,
+            "minimum_minutes": 41,
+            "paid": 43.593389789724526,
+            "phase_hours_before": 493.3482117768905,
+            "rate_for_fixed_minutes": 82414.3943859649,
+            "runtime_margin_minutes": -8.31066036237219,
+            "saved": 10.185754611707992,
+            "worst_minutes": 82.31066036237219
+          }
+        },
+        "widths": {
+          "131072": {
+            "harmonic_rate": 58562.92657922946,
+            "minimum_rate_given_peer": 51016.181458724306,
+            "minimum_rate_to_reserve_262": 35737.85049866396,
+            "paid": 159.06553908455368,
+            "phase": "finalist",
+            "saved": 124.77876469628616,
+            "slowest_rate": 57334.10826912144
+          },
+          "262144": {
+            "harmonic_rate": 58563.94926407755,
+            "minimum_rate_given_peer": 52693.10506314729,
+            "paid": 230.8332057889583,
+            "phase": "finalist",
+            "saved": 162.97349971825236,
+            "slowest_rate": 57335.111703156996
+          },
+          "524288": {
+            "harmonic_rate": 58564.4616717826,
+            "minimum_rate_given_peer": 17732.016910569102,
+            "paid": 250.24517801283406,
+            "phase": "reserve",
+            "saved": 162.97207378732787,
+            "slowest_rate": 57335.61446543221
+          }
+        }
+      },
+      "illustrative": {
+        "barrier_hours": 17.25464887351603,
+        "conditional_end_eligible_ceiling": 768.2215157795199,
+        "equal_rate_minimum": {
+          "finalist": 46873.35194057374,
+          "reserve": 15601.03551322751
+        },
+        "hours_needed_before_calendar_close": 19.1655434465078,
+        "model_conflicts": [],
+        "phase_margin": {
+          "finalist": 76.4964815679418,
+          "reserve": 492.985362699232
+        },
+        "prior_eligible_needed": 49.275661798133626,
+        "projected_future_saved": 450.7243382018664,
+        "qualification_reference": {
+          "max_paid_for_finalist_budget": 117.53648156794179,
+          "modelled_paid_hours": 46.511042083647425,
+          "rate_for_probe": 26691.02545454545
+        },
+        "waves": {
+          "11394": {
+            "candidate_hours": 209.06666666666666,
+            "candidate_minutes": 392,
+            "limit_minutes": 770,
+            "minimum_minutes": 271,
+            "paid": 139.38766261492506,
+            "phase_hours_before": 411.21999999999997,
+            "rate_for_fixed_minutes": 38295.01400441501,
+            "runtime_margin_minutes": 125.35745827231318,
+            "saved": 124.77876469628616,
+            "worst_minutes": 266.6425417276868
+          },
+          "11514": {
+            "candidate_hours": 160.0,
+            "candidate_minutes": 300,
+            "limit_minutes": 509,
+            "minimum_minutes": 300,
+            "paid": 90.62063670566324,
+            "phase_hours_before": 271.8323373850749,
+            "rate_for_fixed_minutes": 31879.648616462346,
+            "runtime_margin_minutes": 126.75539465027597,
+            "saved": 76.3938279929308,
+            "worst_minutes": 173.24460534972403
+          },
+          "11650": {
+            "candidate_hours": 152.53333333333333,
+            "candidate_minutes": 286,
+            "limit_minutes": 339,
+            "minimum_minutes": 195,
+            "paid": 104.71521911146985,
+            "phase_hours_before": 181.21170067941165,
+            "rate_for_fixed_minutes": 38560.9662984127,
+            "runtime_margin_minutes": 85.95454028694289,
+            "saved": 86.57967172532157,
+            "worst_minutes": 200.0454597130571
+          },
+          "11770": {
+            "candidate_hours": 272.0,
+            "candidate_minutes": 510,
+            "limit_minutes": 1312,
+            "minimum_minutes": 510,
+            "paid": 178.83982297221422,
+            "phase_hours_before": 700.0,
+            "rate_for_fixed_minutes": 37493.88127703398,
+            "runtime_margin_minutes": 168.01357328742324,
+            "saved": 152.78631917561987,
+            "worst_minutes": 341.98642671257676
+          },
+          "11778": {
+            "candidate_hours": 39.46666666666667,
+            "candidate_minutes": 74,
+            "limit_minutes": 976,
+            "minimum_minutes": 41,
+            "paid": 28.174814328553726,
+            "phase_hours_before": 521.1601770277857,
+            "rate_for_fixed_minutes": 31609.247536231884,
+            "runtime_margin_minutes": 20.640101092082965,
+            "saved": 10.185754611707992,
+            "worst_minutes": 53.359898907917035
+          }
+        },
+        "widths": {
+          "131072": {
+            "harmonic_rate": 58562.92657922946,
+            "minimum_rate_given_peer": 37040.75323121824,
+            "minimum_rate_to_reserve_262": 31678.24649209306,
+            "paid": 139.38766261492506,
+            "phase": "finalist",
+            "saved": 124.77876469628616,
+            "slowest_rate": 57334.10826912144
+          },
+          "262144": {
+            "harmonic_rate": 58563.94926407755,
+            "minimum_rate_given_peer": 40755.73221827867,
+            "paid": 195.3358558171331,
+            "phase": "finalist",
+            "saved": 162.97349971825236,
+            "slowest_rate": 57335.111703156996
+          },
+          "524288": {
+            "harmonic_rate": 58564.4616717826,
+            "minimum_rate_given_peer": 15601.03551322751,
+            "paid": 207.01463730076796,
+            "phase": "reserve",
+            "saved": 162.97207378732787,
+            "slowest_rate": 57335.61446543221
+          }
+        }
+      },
+      "optimizer_only": {
+        "barrier_hours": 14.387015972679318,
+        "conditional_end_eligible_ceiling": 768.2215157795199,
+        "equal_rate_minimum": {
+          "finalist": 40979.965479413564,
+          "reserve": 13634.816812698413
+        },
+        "hours_needed_before_calendar_close": 17.684985427465566,
+        "model_conflicts": [],
+        "phase_margin": {
+          "finalist": 123.46773558546145,
+          "reserve": 537.0279262126721
+        },
+        "prior_eligible_needed": 49.275661798133626,
+        "projected_future_saved": 450.7243382018664,
+        "qualification_reference": {
+          "max_paid_for_finalist_budget": 164.5077355854615,
+          "modelled_paid_hours": 38.19758102947536,
+          "rate_for_probe": 23301.68888888889
+        },
+        "waves": {
+          "11394": {
+            "candidate_hours": 209.06666666666666,
+            "candidate_minutes": 392,
+            "limit_minutes": 770,
+            "minimum_minutes": 271,
+            "paid": 124.77876469628616,
+            "phase_hours_before": 411.21999999999997,
+            "rate_for_fixed_minutes": 34952.53333333333,
+            "runtime_margin_minutes": 153.02544401050957,
+            "saved": 124.77876469628616,
+            "worst_minutes": 238.97455598949043
+          },
+          "11514": {
+            "candidate_hours": 160.0,
+            "candidate_minutes": 300,
+            "limit_minutes": 536,
+            "minimum_minutes": 300,
+            "paid": 76.3938279929308,
+            "phase_hours_before": 286.4412353037138,
+            "rate_for_fixed_minutes": 27962.02666666667,
+            "runtime_margin_minutes": 153.6916079726046,
+            "saved": 76.3938279929308,
+            "worst_minutes": 146.3083920273954
+          },
+          "11650": {
+            "candidate_hours": 152.53333333333333,
+            "candidate_minutes": 286,
+            "limit_minutes": 393,
+            "minimum_minutes": 195,
+            "paid": 86.57967172532157,
+            "phase_hours_before": 210.04740731078303,
+            "rate_for_fixed_minutes": 33241.57016317017,
+            "runtime_margin_minutes": 120.18382236895187,
+            "saved": 86.57967172532157,
+            "worst_minutes": 165.81617763104813
+          },
+          "11770": {
+            "candidate_hours": 272.0,
+            "candidate_minutes": 510,
+            "limit_minutes": 1312,
+            "minimum_minutes": 510,
+            "paid": 152.7863191756199,
+            "phase_hours_before": 700.0,
+            "rate_for_fixed_minutes": 32896.50196078431,
+            "runtime_margin_minutes": 217.3857818317265,
+            "saved": 152.78631917561987,
+            "worst_minutes": 292.6142181682735
+          },
+          "11778": {
+            "candidate_hours": 39.46666666666667,
+            "candidate_minutes": 74,
+            "limit_minutes": 1025,
+            "minimum_minutes": 41,
+            "paid": 10.185754611707992,
+            "phase_hours_before": 547.2136808243802,
+            "rate_for_fixed_minutes": 15114.60900900901,
+            "runtime_margin_minutes": 54.49238545544843,
+            "saved": 10.185754611707992,
+            "worst_minutes": 19.50761454455157
+          }
+        },
+        "widths": {
+          "131072": {
+            "harmonic_rate": 58562.92657922946,
+            "minimum_rate_given_peer": 29436.10333785976,
+            "minimum_rate_to_reserve_262": 29099.273795617853,
+            "paid": 124.77876469628616,
+            "phase": "finalist",
+            "saved": 124.77876469628616,
+            "slowest_rate": 57334.10826912144
+          },
+          "262144": {
+            "harmonic_rate": 58563.94926407755,
+            "minimum_rate_given_peer": 33320.52299931253,
+            "paid": 162.97349971825236,
+            "phase": "finalist",
+            "saved": 162.97349971825236,
+            "slowest_rate": 57335.111703156996
+          },
+          "524288": {
+            "harmonic_rate": 58564.4616717826,
+            "minimum_rate_given_peer": 13634.816812698413,
+            "paid": 162.97207378732787,
+            "phase": "reserve",
+            "saved": 162.97207378732787,
+            "slowest_rate": 57335.61446543221
+          }
+        }
+      },
+      "slower_later": {
+        "barrier_hours": 21.865875113969746,
+        "conditional_end_eligible_ceiling": 900.636682214455,
+        "equal_rate_minimum": {
+          "finalist": 46873.35194057374,
+          "reserve": 15601.03551322751
+        },
+        "hours_needed_before_calendar_close": null,
+        "model_conflicts": [
+          "duration_11770"
+        ],
+        "phase_margin": {
+          "finalist": 32.72918428032516,
+          "reserve": 392.2896292175501
+        },
+        "prior_eligible_needed": 0.0,
+        "projected_future_saved": 583.1395046368015,
+        "qualification_reference": {
+          "max_paid_for_finalist_budget": 73.76918428032525,
+          "modelled_paid_hours": 46.511042083647425,
+          "rate_for_probe": 26691.02545454545
+        },
+        "waves": {
+          "11394": {
+            "candidate_hours": 209.06666666666666,
+            "candidate_minutes": 392,
+            "limit_minutes": 770,
+            "minimum_minutes": 271,
+            "paid": 139.38766261492506,
+            "phase_hours_before": 411.21999999999997,
+            "rate_for_fixed_minutes": 38295.01400441501,
+            "runtime_margin_minutes": 125.35745827231318,
+            "saved": 124.77876469628616,
+            "worst_minutes": 266.6425417276868
+          },
+          "11514": {
+            "candidate_hours": 160.0,
+            "candidate_minutes": 300,
+            "limit_minutes": 509,
+            "minimum_minutes": 300,
+            "paid": 111.34246254874573,
+            "phase_hours_before": 271.8323373850749,
+            "rate_for_fixed_minutes": 31879.648616462346,
+            "runtime_margin_minutes": 87.06924331284503,
+            "saved": 95.4922849911635,
+            "worst_minutes": 212.93075668715497
+          },
+          "11650": {
+            "candidate_hours": 160.0,
+            "candidate_minutes": 300,
+            "limit_minutes": 300,
+            "minimum_minutes": 238,
+            "paid": 127.76069055600398,
+            "phase_hours_before": 160.48987483632914,
+            "rate_for_fixed_minutes": 36608.512308619655,
+            "runtime_margin_minutes": 55.81817535867859,
+            "saved": 108.22458965665197,
+            "worst_minutes": 244.1818246413214
+          },
+          "11770": {
+            "candidate_hours": 272.0,
+            "candidate_minutes": 510,
+            "limit_minutes": 1312,
+            "minimum_minutes": 510,
+            "paid": 272.08722339408473,
+            "phase_hours_before": 700.0,
+            "rate_for_fixed_minutes": 37493.88127703398,
+            "runtime_margin_minutes": -10.572541738401128,
+            "saved": 238.72862371190607,
+            "worst_minutes": 520.5725417384011
+          },
+          "11778": {
+            "candidate_hours": 48.0,
+            "candidate_minutes": 90,
+            "limit_minutes": 802,
+            "minimum_minutes": 53,
+            "paid": 35.6231473883652,
+            "phase_hours_before": 427.91277660591527,
+            "rate_for_fixed_minutes": 23452.022365591398,
+            "runtime_margin_minutes": 22.375157956379624,
+            "saved": 15.915241580793737,
+            "worst_minutes": 67.62484204362038
+          }
+        },
+        "widths": {
+          "131072": {
+            "harmonic_rate": 58562.92657922946,
+            "minimum_rate_given_peer": 46902.895871315435,
+            "minimum_rate_to_reserve_262": 31678.24649209306,
+            "paid": 139.38766261492506,
+            "phase": "finalist",
+            "saved": 124.77876469628616,
+            "slowest_rate": 57334.10826912144
+          },
+          "262144": {
+            "harmonic_rate": 46851.15941126204,
+            "minimum_rate_given_peer": 40755.73221827867,
+            "paid": 239.1031531047497,
+            "phase": "finalist",
+            "saved": 203.71687464781547,
+            "slowest_rate": 45868.0893625256
+          },
+          "524288": {
+            "harmonic_rate": 37481.255469940865,
+            "minimum_rate_given_peer": 15601.03551322751,
+            "paid": 307.7103707824499,
+            "phase": "reserve",
+            "saved": 254.64386529269981,
+            "slowest_rate": 36694.79325787662
+          }
+        }
+      },
+      "with_evaluations": {
+        "barrier_hours": 16.535298074882064,
+        "conditional_end_eligible_ceiling": 768.2215157795199,
+        "equal_rate_minimum": {
+          "finalist": 44674.64344356883,
+          "reserve": 14890.888804232804
+        },
+        "hours_needed_before_calendar_close": 18.70629417513452,
+        "model_conflicts": [],
+        "phase_margin": {
+          "finalist": 90.88409478866873,
+          "reserve": 501.1339663885984
+        },
+        "prior_eligible_needed": 49.275661798133626,
+        "projected_future_saved": 450.7243382018664,
+        "qualification_reference": {
+          "max_paid_for_finalist_budget": 131.92409478866875,
+          "modelled_paid_hours": 44.60116303217366,
+          "rate_for_probe": 25461.024281524926
+        },
+        "waves": {
+          "11394": {
+            "candidate_hours": 209.06666666666666,
+            "candidate_minutes": 392,
+            "limit_minutes": 770,
+            "minimum_minutes": 271,
+            "paid": 133.14872438011074,
+            "phase_hours_before": 411.21999999999997,
+            "rate_for_fixed_minutes": 36480.25995584989,
+            "runtime_margin_minutes": 137.3061860717877,
+            "saved": 124.77876469628616,
+            "worst_minutes": 254.6938139282123
+          },
+          "11514": {
+            "candidate_hours": 160.0,
+            "candidate_minutes": 300,
+            "limit_minutes": 521,
+            "minimum_minutes": 300,
+            "paid": 86.80094530601671,
+            "phase_hours_before": 278.0712756198892,
+            "rate_for_fixed_minutes": 30410.54038528897,
+            "runtime_margin_minutes": 134.07081425164577,
+            "saved": 76.3938279929308,
+            "worst_minutes": 165.92918574835423
+          },
+          "11650": {
+            "candidate_hours": 152.53333333333333,
+            "candidate_minutes": 286,
+            "limit_minutes": 358,
+            "minimum_minutes": 195,
+            "paid": 100.38623552520374,
+            "phase_hours_before": 191.27033031387248,
+            "rate_for_fixed_minutes": 36750.09219047619,
+            "runtime_margin_minutes": 94.24534916849527,
+            "saved": 86.57967172532157,
+            "worst_minutes": 191.75465083150473
+          },
+          "11770": {
+            "candidate_hours": 272.0,
+            "candidate_minutes": 510,
+            "limit_minutes": 1312,
+            "minimum_minutes": 510,
+            "paid": 171.20050701343325,
+            "phase_hours_before": 700.0,
+            "rate_for_fixed_minutes": 35766.052646755925,
+            "runtime_margin_minutes": 182.64428419583692,
+            "saved": 152.78631917561987,
+            "worst_minutes": 327.3557158041631
+          },
+          "11778": {
+            "candidate_hours": 39.46666666666667,
+            "candidate_minutes": 74,
+            "limit_minutes": 991,
+            "minimum_minutes": 41,
+            "paid": 27.665526597968324,
+            "phase_hours_before": 528.7994929865667,
+            "rate_for_fixed_minutes": 30393.507246376812,
+            "runtime_margin_minutes": 21.61548181931054,
+            "saved": 10.185754611707992,
+            "worst_minutes": 52.38451818068946
+          }
+        },
+        "widths": {
+          "131072": {
+            "harmonic_rate": 58562.92657922946,
+            "minimum_rate_given_peer": 33956.12481189802,
+            "minimum_rate_to_reserve_262": 30177.052992951318,
+            "paid": 133.14872438011074,
+            "phase": "finalist",
+            "saved": 124.77876469628616,
+            "slowest_rate": 57334.10826912144
+          },
+          "262144": {
+            "harmonic_rate": 58563.94926407755,
+            "minimum_rate_given_peer": 37918.34662056174,
+            "paid": 187.18718083122047,
+            "phase": "finalist",
+            "saved": 162.97349971825236,
+            "slowest_rate": 57335.111703156996
+          },
+          "524288": {
+            "harmonic_rate": 58564.4616717826,
+            "minimum_rate_given_peer": 14890.888804232804,
+            "paid": 198.86603361140158,
+            "phase": "reserve",
+            "saved": 162.97207378732787,
+            "slowest_rate": 57335.61446543221
+          }
+        }
+      },
+      "with_replay": {
+        "barrier_hours": 14.785298074882062,
+        "conditional_end_eligible_ceiling": 768.2215157795199,
+        "equal_rate_minimum": {
+          "finalist": 41632.74369059006,
+          "reserve": 14295.253252063492
+        },
+        "hours_needed_before_calendar_close": 17.83129417513452,
+        "model_conflicts": [],
+        "phase_margin": {
+          "finalist": 118.88409478866876,
+          "reserve": 529.1339663885983
+        },
+        "prior_eligible_needed": 49.275661798133626,
+        "projected_future_saved": 450.7243382018664,
+        "qualification_reference": {
+          "max_paid_for_finalist_budget": 159.92409478866875,
+          "modelled_paid_hours": 39.534496365506996,
+          "rate_for_probe": 24117.248
+        },
+        "waves": {
+          "11394": {
+            "candidate_hours": 209.06666666666666,
+            "candidate_minutes": 392,
+            "limit_minutes": 770,
+            "minimum_minutes": 271,
+            "paid": 125.41539104677742,
+            "phase_hours_before": 411.21999999999997,
+            "rate_for_fixed_minutes": 35130.86258503401,
+            "runtime_margin_minutes": 151.8061860717877,
+            "saved": 124.77876469628616,
+            "worst_minutes": 240.1938139282123
+          },
+          "11514": {
+            "candidate_hours": 160.0,
+            "candidate_minutes": 300,
+            "limit_minutes": 535,
+            "minimum_minutes": 300,
+            "paid": 79.06761197268338,
+            "phase_hours_before": 285.80460895322256,
+            "rate_for_fixed_minutes": 28940.6976,
+            "runtime_margin_minutes": 148.57081425164577,
+            "saved": 76.3938279929308,
+            "worst_minutes": 151.42918574835423
+          },
+          "11650": {
+            "candidate_hours": 152.53333333333333,
+            "candidate_minutes": 286,
+            "limit_minutes": 387,
+            "minimum_minutes": 195,
+            "paid": 87.85290219187041,
+            "phase_hours_before": 206.73699698053917,
+            "rate_for_fixed_minutes": 33730.41678321678,
+            "runtime_margin_minutes": 117.74534916849527,
+            "saved": 86.57967172532157,
+            "worst_minutes": 168.25465083150473
+          },
+          "11770": {
+            "candidate_hours": 272.0,
+            "candidate_minutes": 510,
+            "limit_minutes": 1312,
+            "minimum_minutes": 510,
+            "paid": 158.1338403467666,
+            "phase_hours_before": 700.0,
+            "rate_for_fixed_minutes": 34047.879529411766,
+            "runtime_margin_minutes": 207.14428419583692,
+            "saved": 152.78631917561987,
+            "worst_minutes": 302.8557158041631
+          },
+          "11778": {
+            "candidate_hours": 39.46666666666667,
+            "candidate_minutes": 74,
+            "limit_minutes": 1015,
+            "minimum_minutes": 41,
+            "paid": 12.73219326463499,
+            "phase_hours_before": 541.8661596532334,
+            "rate_for_fixed_minutes": 18893.26126126126,
+            "runtime_margin_minutes": 49.615481819310546,
+            "saved": 10.185754611707992,
+            "worst_minutes": 24.384518180689458
+          }
+        },
+        "widths": {
+          "131072": {
+            "harmonic_rate": 58562.92657922946,
+            "minimum_rate_given_peer": 30064.297158304184,
+            "minimum_rate_to_reserve_262": 29247.73947824856,
+            "paid": 125.41539104677742,
+            "phase": "finalist",
+            "saved": 124.77876469628616,
+            "slowest_rate": 57334.10826912144
+          },
+          "262144": {
+            "harmonic_rate": 58563.94926407755,
+            "minimum_rate_given_peer": 34203.52302389434,
+            "paid": 166.9205141645538,
+            "phase": "finalist",
+            "saved": 162.97349971825236,
+            "slowest_rate": 57335.111703156996
+          },
+          "524288": {
+            "harmonic_rate": 58564.4616717826,
+            "minimum_rate_given_peer": 14295.253252063494,
+            "paid": 170.86603361140158,
+            "phase": "reserve",
+            "saved": 162.97207378732787,
+            "slowest_rate": 57335.61446543221
+          }
+        }
+      }
+    },
+    "scope": "conditional after all four reach 11002, no admission or billing authority",
+    "version": "width-forecast-v1",
+    "waves": [
+      {
+        "first": 10883,
+        "full": [
+          131072
+        ],
+        "phase": "finalist",
+        "probe": true,
+        "saves": [
+          10883,
+          10884,
+          11002
+        ],
+        "stop": 11002,
+        "text": [],
+        "updates": 120,
+        "width": 131072
+      },
+      {
+        "first": 11003,
+        "full": [
+          131072
+        ],
+        "phase": "finalist",
+        "probe": false,
+        "saves": [
+          11008,
+          11136,
+          11264,
+          11392,
+          11394
+        ],
+        "stop": 11394,
+        "text": [
+          11008,
+          11136,
+          11264,
+          11392
+        ],
+        "updates": 392,
+        "width": 131072
+      },
+      {
+        "first": 11395,
+        "full": [
+          262144
+        ],
+        "phase": "finalist",
+        "probe": true,
+        "saves": [
+          11395,
+          11396,
+          11514
+        ],
+        "stop": 11514,
+        "text": [],
+        "updates": 120,
+        "width": 262144
+      },
+      {
+        "first": 11515,
+        "full": [
+          262144,
+          131072
+        ],
+        "phase": "finalist",
+        "probe": false,
+        "saves": [
+          11520,
+          11648,
+          11650
+        ],
+        "stop": 11650,
+        "text": [
+          11520,
+          11648
+        ],
+        "updates": 136,
+        "width": 262144
+      },
+      {
+        "first": 11651,
+        "full": [
+          524288
+        ],
+        "phase": "reserve",
+        "probe": true,
+        "saves": [
+          11651,
+          11652,
+          11770
+        ],
+        "stop": 11770,
+        "text": [],
+        "updates": 120,
+        "width": 524288
+      },
+      {
+        "first": 11771,
+        "full": [
+          524288
+        ],
+        "phase": "reserve",
+        "probe": false,
+        "saves": [
+          11776,
+          11778
+        ],
+        "stop": 11778,
+        "text": [
+          11776
+        ],
+        "updates": 8,
+        "width": 524288
+      }
+    ]
+  },
+  "initial_room": {
+    "finalist": 411.22,
+    "reserve": 700.0,
+    "screen": 327.1733333333333
+  },
+  "ledger": "729dcb9f88c90ffd9dfe4f49eff859314733bee0b68720c91fa3dee776f52ea8",
+  "student_scenarios": {
+    "higher_overhead": {
+      "current_meets_floor_if_realized": true,
+      "current_model_conflicts": [
+        "duration_11778"
+      ],
+      "current_projection": 768.2215157795199,
+      "staggered": {
+        "first_profile_reservation": 24.0,
+        "initial_profile_fits": false,
+        "last_profile_reservation": 40.0,
+        "rate_131_before_final_admission": null,
+        "room_at_524_entry": 381.6548219871659,
+        "simultaneous": 1
+      },
+      "students": {
+        "assumed_charge_per_update_hour": 1.0,
+        "floor_possible_by_capacity": true,
+        "maximum_round_rate": 177777.77777777778,
+        "minimum_rates": {
+          "finalist": 895291.7370264616,
+          "reserve": 21221.27724327377,
+          "screen": 184170.79707664307
+        },
+        "phase_available": {
+          "finalist": 21.321255126487983,
+          "reserve": 449.75482198716594,
+          "screen": 327.1733333333333
+        },
+        "potential_credit_ceiling": 798.2494104469872,
+        "workers": 4
+      },
+      "students_5pct": {
+        "assumed_charge_per_update_hour": 1.05,
+        "floor_possible_by_capacity": true,
+        "maximum_round_rate": 177777.77777777778,
+        "minimum_rates": {
+          "finalist": 940056.3238777849,
+          "reserve": 22282.34110543746,
+          "screen": 193379.33693047523
+        },
+        "phase_available": {
+          "finalist": 21.321255126487983,
+          "reserve": 449.75482198716594,
+          "screen": 327.1733333333333
+        },
+        "potential_credit_ceiling": 760.2375337590354,
+        "workers": 4
+      },
+      "synchronous": {
+        "first_profile_reservation": 96.0,
+        "initial_profile_fits": false,
+        "last_profile_reservation": 160.0,
+        "rate_131_before_final_admission": null,
+        "room_at_524_entry": 177.65482198716595,
+        "simultaneous": 4
+      }
+    },
+    "illustrative": {
+      "current_meets_floor_if_realized": true,
+      "current_model_conflicts": [],
+      "current_projection": 768.2215157795199,
+      "staggered": {
+        "first_profile_reservation": 24.0,
+        "initial_profile_fits": true,
+        "last_profile_reservation": 40.0,
+        "rate_131_before_final_admission": 262233.363163752,
+        "room_at_524_entry": 424.88536269923196,
+        "simultaneous": 1
+      },
+      "students": {
+        "assumed_charge_per_update_hour": 1.0,
+        "floor_possible_by_capacity": true,
+        "maximum_round_rate": 177777.77777777778,
+        "minimum_rates": {
+          "finalist": 249537.5361914358,
+          "reserve": 19360.355278361203,
+          "screen": 184170.79707664307
+        },
+        "phase_available": {
+          "finalist": 76.4964815679418,
+          "reserve": 492.985362699232,
+          "screen": 327.1733333333333
+        },
+        "potential_credit_ceiling": 896.655177600507,
+        "workers": 4
+      },
+      "students_5pct": {
+        "assumed_charge_per_update_hour": 1.05,
+        "floor_possible_by_capacity": true,
+        "maximum_round_rate": 177777.77777777778,
+        "minimum_rates": {
+          "finalist": 262014.4130010076,
+          "reserve": 20328.373042279265,
+          "screen": 193379.33693047523
+        },
+        "phase_available": {
+          "finalist": 76.4964815679418,
+          "reserve": 492.985362699232,
+          "screen": 327.1733333333333
+        },
+        "potential_credit_ceiling": 853.9573120004828,
+        "workers": 4
+      },
+      "synchronous": {
+        "first_profile_reservation": 96.0,
+        "initial_profile_fits": false,
+        "last_profile_reservation": 160.0,
+        "rate_131_before_final_admission": null,
+        "room_at_524_entry": 220.885362699232,
+        "simultaneous": 4
+      }
+    },
+    "optimizer_only": {
+      "current_meets_floor_if_realized": true,
+      "current_model_conflicts": [],
+      "current_projection": 768.2215157795199,
+      "staggered": {
+        "first_profile_reservation": 24.0,
+        "initial_profile_fits": true,
+        "last_profile_reservation": 40.0,
+        "rate_131_before_final_admission": 114485.19864264296,
+        "room_at_524_entry": 468.9279262126721,
+        "simultaneous": 1
+      },
+      "students": {
+        "assumed_charge_per_update_hour": 1.0,
+        "floor_possible_by_capacity": true,
+        "maximum_round_rate": 177777.77777777778,
+        "minimum_rates": {
+          "finalist": 154605.11563820654,
+          "reserve": 17772.57997772942,
+          "screen": 184170.79707664307
+        },
+        "phase_available": {
+          "finalist": 123.46773558546145,
+          "reserve": 537.0279262126721,
+          "screen": 327.1733333333333
+        },
+        "potential_credit_ceiling": 987.6689951314669,
+        "workers": 4
+      },
+      "students_5pct": {
+        "assumed_charge_per_update_hour": 1.05,
+        "floor_possible_by_capacity": true,
+        "maximum_round_rate": 177777.77777777778,
+        "minimum_rates": {
+          "finalist": 162335.3714201169,
+          "reserve": 18661.208976615893,
+          "screen": 193379.33693047523
+        },
+        "phase_available": {
+          "finalist": 123.46773558546145,
+          "reserve": 537.0279262126721,
+          "screen": 327.1733333333333
+        },
+        "potential_credit_ceiling": 940.6371382204446,
+        "workers": 4
+      },
+      "synchronous": {
+        "first_profile_reservation": 96.0,
+        "initial_profile_fits": true,
+        "last_profile_reservation": 160.0,
+        "rate_131_before_final_admission": null,
+        "room_at_524_entry": 264.9279262126721,
+        "simultaneous": 4
+      }
+    },
+    "slower_later": {
+      "current_meets_floor_if_realized": true,
+      "current_model_conflicts": [
+        "duration_11770"
+      ],
+      "current_projection": 900.6366822144549,
+      "staggered": {
+        "first_profile_reservation": 24.0,
+        "initial_profile_fits": true,
+        "last_profile_reservation": 40.0,
+        "rate_131_before_final_admission": null,
+        "room_at_524_entry": 324.1896292175501,
+        "simultaneous": 1
+      },
+      "students": {
+        "assumed_charge_per_update_hour": 1.0,
+        "floor_possible_by_capacity": true,
+        "maximum_round_rate": 177777.77777777778,
+        "minimum_rates": {
+          "finalist": 583233.097845729,
+          "reserve": 24329.9110096941,
+          "screen": 184170.79707664307
+        },
+        "phase_available": {
+          "finalist": 32.72918428032516,
+          "reserve": 392.2896292175501,
+          "screen": 327.1733333333333
+        },
+        "potential_credit_ceiling": 752.1921468312086,
+        "workers": 4
+      },
+      "students_5pct": {
+        "assumed_charge_per_update_hour": 1.05,
+        "floor_possible_by_capacity": true,
+        "maximum_round_rate": 177777.77777777778,
+        "minimum_rates": {
+          "finalist": 612394.7527380155,
+          "reserve": 25546.40656017881,
+          "screen": 193379.33693047523
+        },
+        "phase_available": {
+          "finalist": 32.72918428032516,
+          "reserve": 392.2896292175501,
+          "screen": 327.1733333333333
+        },
+        "potential_credit_ceiling": 716.3734731725796,
+        "workers": 4
+      },
+      "synchronous": {
+        "first_profile_reservation": 96.0,
+        "initial_profile_fits": false,
+        "last_profile_reservation": 160.0,
+        "rate_131_before_final_admission": null,
+        "room_at_524_entry": 120.1896292175501,
+        "simultaneous": 4
+      }
+    },
+    "with_evaluations": {
+      "current_meets_floor_if_realized": true,
+      "current_model_conflicts": [],
+      "current_projection": 768.2215157795199,
+      "staggered": {
+        "first_profile_reservation": 24.0,
+        "initial_profile_fits": true,
+        "last_profile_reservation": 40.0,
+        "rate_131_before_final_admission": 187940.1771087291,
+        "room_at_524_entry": 433.0339663885984,
+        "simultaneous": 1
+      },
+      "students": {
+        "assumed_charge_per_update_hour": 1.0,
+        "floor_possible_by_capacity": true,
+        "maximum_round_rate": 177777.77777777778,
+        "minimum_rates": {
+          "finalist": 210033.92928283563,
+          "reserve": 19045.549511780286,
+          "screen": 184170.79707664307
+        },
+        "phase_available": {
+          "finalist": 90.88409478866873,
+          "reserve": 501.1339663885984,
+          "screen": 327.1733333333333
+        },
+        "potential_credit_ceiling": 919.1913945106005,
+        "workers": 4
+      },
+      "students_5pct": {
+        "assumed_charge_per_update_hour": 1.05,
+        "floor_possible_by_capacity": true,
+        "maximum_round_rate": 177777.77777777778,
+        "minimum_rates": {
+          "finalist": 220535.62574697743,
+          "reserve": 19997.826987369303,
+          "screen": 193379.33693047523
+        },
+        "phase_available": {
+          "finalist": 90.88409478866873,
+          "reserve": 501.1339663885984,
+          "screen": 327.1733333333333
+        },
+        "potential_credit_ceiling": 875.4203757243814,
+        "workers": 4
+      },
+      "synchronous": {
+        "first_profile_reservation": 96.0,
+        "initial_profile_fits": false,
+        "last_profile_reservation": 160.0,
+        "rate_131_before_final_admission": null,
+        "room_at_524_entry": 229.03396638859843,
+        "simultaneous": 4
+      }
+    },
+    "with_replay": {
+      "current_meets_floor_if_realized": true,
+      "current_model_conflicts": [],
+      "current_projection": 768.2215157795199,
+      "staggered": {
+        "first_profile_reservation": 24.0,
+        "initial_profile_fits": true,
+        "last_profile_reservation": 40.0,
+        "rate_131_before_final_admission": 121145.92157834403,
+        "room_at_524_entry": 461.0339663885983,
+        "simultaneous": 1
+      },
+      "students": {
+        "assumed_charge_per_update_hour": 1.0,
+        "floor_possible_by_capacity": true,
+        "maximum_round_rate": 177777.77777777778,
+        "minimum_rates": {
+          "finalist": 160565.99978079819,
+          "reserve": 18037.722722716804,
+          "screen": 184170.79707664307
+        },
+        "phase_available": {
+          "finalist": 118.88409478866876,
+          "reserve": 529.1339663885983,
+          "screen": 327.1733333333333
+        },
+        "potential_credit_ceiling": 975.1913945106004,
+        "workers": 4
+      },
+      "students_5pct": {
+        "assumed_charge_per_update_hour": 1.05,
+        "floor_possible_by_capacity": true,
+        "maximum_round_rate": 177777.77777777778,
+        "minimum_rates": {
+          "finalist": 168594.2997698381,
+          "reserve": 18939.608858852644,
+          "screen": 193379.33693047523
+        },
+        "phase_available": {
+          "finalist": 118.88409478866876,
+          "reserve": 529.1339663885983,
+          "screen": 327.1733333333333
+        },
+        "potential_credit_ceiling": 928.7537090577147,
+        "workers": 4
+      },
+      "synchronous": {
+        "first_profile_reservation": 96.0,
+        "initial_profile_fits": true,
+        "last_profile_reservation": 160.0,
+        "rate_131_before_final_admission": null,
+        "room_at_524_entry": 257.0339663885983,
+        "simultaneous": 4
+      }
+    }
+  },
+  "through": 11002
+}

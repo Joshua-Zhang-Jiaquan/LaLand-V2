@@ -4,6 +4,8 @@
 
 **December 31.** [Round four](cycle-four/README.md) completed 65K training. At that point F2 led on ordinary language loss and H1 on recalled revisions. A second query and a second learned state update are different interventions. Keep seed 42 fixed. [Training credit](../../experiments/icml2027/stage_account/TABLES.md) counts completed allocations only.
 
+**After 131K qualification.** F2 leads on absolute loss while H2 handles more revisions. The [matched comparison](../../experiments/icml2027/window_gain/SUMMARY.md) finds a 131K loss penalty in all four models. First complete the current gated comparison. Reconcile the [student budget](../../experiments/icml2027/state_cost/README.md) before another training round. All six modeled scenarios leave less room than four simultaneous 262K student qualifications would require. Check staggered admission and measured end-to-end training rates separately. The [candidate optimization](../../experiments/icml2027/state_speed/README.md) has only been measured on CPU.
+
 ## Can the second state update improve the prediction?
 
 1. Continue the registered [staged training](../../experiments/icml2027/cycle_four/README.md) only through verified width gates. At step 11,394 compare using 131K against 65K, then exchange text beyond 65,536 positions. Use the [training-stream comparison](../../experiments/icml2027/source_131/DESIGN.md) for diagnosis only. Keep the standalone long test off.

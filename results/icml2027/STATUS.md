@@ -891,3 +891,7 @@ All four [65K workers resumed](cycle-four/README.md#december-31--65k-training-re
 ## 2026-12-31 18:40 UTC
 
 All four readers completed the 65K gate and are training at 131K. The [day log](DAY-2026-12-31.md) tracks verified checkpoints and costs. The [two-length study](../../experiments/icml2027/dual_history/README.md) limits how much distant matches can raise loss over one episode. The [updated comparison](../../experiments/icml2027/source_65/ENDPOINTS.md) separates improvement in language loss from the value of a longer neural history. Both diagnostics are on the training stream.
+
+## 2026-12-31 19:32 UTC
+
+The four 131K training profiles closed at step 11,002 and all four continuations were running. F2 leads on prediction and H2 on revised recall. All four [full-window losses](../../experiments/icml2027/window_gain/SUMMARY.md) remain worse than the same weights with a 4K crop of the constructed histories. The next [in-stage measurement](../../experiments/icml2027/within_width/README.md) requires all four 11,394 checkpoints. No new student was launched.
