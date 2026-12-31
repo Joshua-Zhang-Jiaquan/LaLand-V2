@@ -1,0 +1,1076 @@
+{
+  "activity": {
+    "16K": {
+      "active": 1085,
+      "age_over_16k": 0,
+      "age_over_4k": 253,
+      "age_sum": 3324833,
+      "candidates": 2212,
+      "correct": 678,
+      "distinct_successors": 1413,
+      "four_candidates": 238,
+      "matched_tokens": 7086,
+      "maximal_matches": 81,
+      "multiple_winners": 405,
+      "older_used": 0,
+      "ties_kept": 1860
+    },
+    "4K": {
+      "active": 969,
+      "age_over_16k": 0,
+      "age_over_4k": 0,
+      "age_sum": 933399,
+      "candidates": 1919,
+      "correct": 621,
+      "distinct_successors": 1243,
+      "four_candidates": 191,
+      "matched_tokens": 6466,
+      "maximal_matches": 81,
+      "multiple_winners": 354,
+      "older_used": 0,
+      "ties_kept": 1634
+    },
+    "65K": {
+      "active": 1219,
+      "age_over_16k": 340,
+      "age_over_4k": 593,
+      "age_sum": 16251714,
+      "candidates": 2624,
+      "correct": 740,
+      "distinct_successors": 1649,
+      "four_candidates": 309,
+      "matched_tokens": 7797,
+      "maximal_matches": 81,
+      "multiple_winners": 503,
+      "older_used": 217,
+      "ties_kept": 2191
+    },
+    "donation": {
+      "active": 1185,
+      "age_over_16k": 222,
+      "age_over_4k": 471,
+      "age_sum": 12013932,
+      "candidates": 2466,
+      "correct": 706,
+      "distinct_successors": 1587,
+      "four_candidates": 279,
+      "matched_tokens": 7540,
+      "maximal_matches": 81,
+      "multiple_winners": 453,
+      "older_used": 148,
+      "ties_kept": 2073
+    }
+  },
+  "arm": "F2",
+  "comparisons": {
+    "neural_16384": {
+      "beyond": false,
+      "fraction_with_correct_older_successor": 0.0087890625,
+      "iterative": false,
+      "primary": false,
+      "scores": {
+        "base": {
+          "by_domain": {
+            "chinese": 5.516384323981859,
+            "english": 4.2998052921970515
+          },
+          "ci95": [
+            4.774288518533392,
+            5.043608396595478
+          ],
+          "mean": 4.908094808089456,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "fixed_16": {
+          "by_domain": {
+            "chinese": 5.3600267310479675,
+            "english": 4.143750522108695
+          },
+          "ci95": [
+            4.594295887929436,
+            4.90612189791864
+          ],
+          "mean": 4.751888626578331,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "fixed_4": {
+          "by_domain": {
+            "chinese": 5.363042368363969,
+            "english": 4.149644790427862
+          },
+          "ci95": [
+            4.598485237531406,
+            4.909156706340654
+          ],
+          "mean": 4.756343579395915,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "fixed_65": {
+          "by_domain": {
+            "chinese": 5.355024908581716,
+            "english": 4.144887753030768
+          },
+          "ci95": [
+            4.590480676608357,
+            4.905993961079956
+          ],
+          "mean": 4.74995633080624,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "fixed_donation": {
+          "by_domain": {
+            "chinese": 0.0018570753795275226,
+            "english": 0.0035137921608127823
+          },
+          "ci95": [
+            -0.006759208122265627,
+            0.013196216391325153
+          ],
+          "mean": 0.0026854337701701517,
+          "negative": 9,
+          "positive": 10,
+          "tied": 1
+        },
+        "fixed_donor": {
+          "by_domain": {
+            "chinese": 5.356881983961243,
+            "english": 4.148401545191581
+          },
+          "ci95": [
+            4.595339122306135,
+            4.907221964336332
+          ],
+          "mean": 4.7526417645764125,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "fixed_gain": {
+          "by_domain": {
+            "chinese": 0.16135941540014415,
+            "english": 0.15491753916628287
+          },
+          "ci95": [
+            0.06625779737321198,
+            0.26987093340948753
+          ],
+          "mean": 0.1581384772832135,
+          "negative": 4,
+          "positive": 16,
+          "tied": 0
+        },
+        "fixed_length": {
+          "by_domain": {
+            "chinese": 0.005001822466251854,
+            "english": -0.0011372309220742682
+          },
+          "ci95": [
+            -0.003966255379856551,
+            0.010797719966218205
+          ],
+          "mean": 0.0019322957720887923,
+          "negative": 13,
+          "positive": 4,
+          "tied": 3
+        },
+        "fixed_past4": {
+          "by_domain": {
+            "chinese": 0.008017459782254427,
+            "english": 0.004757037397093048
+          },
+          "ci95": [
+            -0.006062767981812992,
+            0.02417063501299029
+          ],
+          "mean": 0.006387248589673736,
+          "negative": 14,
+          "positive": 3,
+          "tied": 3
+        },
+        "gain_elsewhere": {
+          "by_domain": {
+            "chinese": 0.15442705121549208,
+            "english": 0.1453708371482747
+          },
+          "ci95": [
+            0.06198329030179754,
+            0.2589926389590471
+          ],
+          "mean": 0.14989894418188338,
+          "negative": 2,
+          "positive": 18,
+          "tied": 0
+        },
+        "gain_older_correct": {
+          "by_domain": {
+            "chinese": 0.008563106084676878,
+            "english": 0.01151329226818801
+          },
+          "ci95": [
+            0.0007272260978666394,
+            0.02372868614791307
+          ],
+          "mean": 0.010038199176432444,
+          "negative": 1,
+          "positive": 13,
+          "tied": 6
+        },
+        "iteration_16": {
+          "by_domain": {
+            "chinese": 0.009536488204656864,
+            "english": 0.014135620185936356
+          },
+          "ci95": [
+            0.0013332081082798443,
+            0.025315245032153866
+          ],
+          "mean": 0.011836054195296607,
+          "negative": 8,
+          "positive": 12,
+          "tied": 0
+        },
+        "iteration_4": {
+          "by_domain": {
+            "chinese": 0.010334663804289808,
+            "english": 0.014303737552834586
+          },
+          "ci95": [
+            0.0017563087421220364,
+            0.02584019712476254
+          ],
+          "mean": 0.012319200678562195,
+          "negative": 8,
+          "positive": 12,
+          "tied": 0
+        },
+        "iteration_65": {
+          "by_domain": {
+            "chinese": 0.010193594002156399,
+            "english": 0.012515862698642239
+          },
+          "ci95": [
+            0.000495489204008048,
+            0.024950886457268
+          ],
+          "mean": 0.011354728350399319,
+          "negative": 10,
+          "positive": 10,
+          "tied": 0
+        },
+        "iteration_donor": {
+          "by_domain": {
+            "chinese": 0.009505045438001725,
+            "english": 0.01232730201036416
+          },
+          "ci95": [
+            0.0003178670665666189,
+            0.02438441303773433
+          ],
+          "mean": 0.010916173724182942,
+          "negative": 9,
+          "positive": 11,
+          "tied": 0
+        },
+        "iteration_extra": {
+          "by_domain": {
+            "chinese": 0.0006571057974995339,
+            "english": -0.0016197574872941177
+          },
+          "ci95": [
+            -0.0015815442705213803,
+            0.0009783855279885654
+          ],
+          "mean": -0.0004813258448972918,
+          "negative": 12,
+          "positive": 5,
+          "tied": 3
+        },
+        "length_elsewhere": {
+          "by_domain": {
+            "chinese": -0.0024674542623233826,
+            "english": -0.007058070301407514
+          },
+          "ci95": [
+            -0.007387062101500701,
+            -0.002732319485608754
+          ],
+          "mean": -0.004762762281865449,
+          "negative": 17,
+          "positive": 0,
+          "tied": 3
+        },
+        "length_older_correct": {
+          "by_domain": {
+            "chinese": 0.008254373339542327,
+            "english": 0.007017668528530939
+          },
+          "ci95": [
+            0.0005597121593981167,
+            0.018183563165530388
+          ],
+          "mean": 0.007636020934036635,
+          "negative": 4,
+          "positive": 10,
+          "tied": 6
+        },
+        "posterior_16": {
+          "by_domain": {
+            "chinese": 5.35918108575891,
+            "english": 4.142880761007712
+          },
+          "ci95": [
+            4.593217452559062,
+            4.905396317485264
+          ],
+          "mean": 4.751030923383311,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "posterior_4": {
+          "by_domain": {
+            "chinese": 5.362465683020803,
+            "english": 4.148868285873024
+          },
+          "ci95": [
+            4.597894123976725,
+            4.909109513820752
+          ],
+          "mean": 4.755666984446914,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "posterior_65": {
+          "by_domain": {
+            "chinese": 5.35339416668169,
+            "english": 4.142921162780589
+          },
+          "ci95": [
+            4.588163561727344,
+            4.904760377615681
+          ],
+          "mean": 4.74815766473114,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "posterior_donation": {
+          "by_domain": {
+            "chinese": 0.0015323247060056088,
+            "english": 0.0030530110881822293
+          },
+          "ci95": [
+            -0.006998193600714494,
+            0.012899304061919498
+          ],
+          "mean": 0.0022926678970939187,
+          "negative": 8,
+          "positive": 11,
+          "tied": 1
+        },
+        "posterior_donor": {
+          "by_domain": {
+            "chinese": 5.354926491387696,
+            "english": 4.145974173868771
+          },
+          "ci95": [
+            4.593332116560869,
+            4.904935523961367
+          ],
+          "mean": 4.750450332628235,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "posterior_gain": {
+          "by_domain": {
+            "chinese": 0.16299015730016894,
+            "english": 0.1568841294164627
+          },
+          "ci95": [
+            0.06937959729079837,
+            0.2706171973421292
+          ],
+          "mean": 0.15993714335831583,
+          "negative": 2,
+          "positive": 18,
+          "tied": 0
+        },
+        "posterior_length": {
+          "by_domain": {
+            "chinese": 0.005786919077218943,
+            "english": -4.0401772876577646e-05
+          },
+          "ci95": [
+            -0.0028939992807389,
+            0.011572856861905057
+          ],
+          "mean": 0.0028732586521711834,
+          "negative": 12,
+          "positive": 5,
+          "tied": 3
+        },
+        "posterior_past4": {
+          "by_domain": {
+            "chinese": 0.009071516339112448,
+            "english": 0.005947123092434915
+          },
+          "ci95": [
+            -0.00475753081197791,
+            0.025028175258147045
+          ],
+          "mean": 0.007509319715773682,
+          "negative": 14,
+          "positive": 3,
+          "tied": 3
+        },
+        "static_16": {
+          "by_domain": {
+            "chinese": 5.368717573963567,
+            "english": 4.157016381193649
+          },
+          "ci95": [
+            4.612711419798083,
+            4.911652218568855
+          ],
+          "mean": 4.762866977578607,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "static_4": {
+          "by_domain": {
+            "chinese": 5.372800346825092,
+            "english": 4.163172023425859
+          },
+          "ci95": [
+            4.617494874393641,
+            4.9156648686658615
+          ],
+          "mean": 4.767986185125475,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "static_65": {
+          "by_domain": {
+            "chinese": 5.3635877606838465,
+            "english": 4.155437025479232
+          },
+          "ci95": [
+            4.607852670640537,
+            4.910943363330455
+          ],
+          "mean": 4.759512393081538,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "static_donation": {
+          "by_domain": {
+            "chinese": 0.0008437761418509358,
+            "english": 0.0028644503999041547
+          },
+          "ci95": [
+            -0.0064247667294504785,
+            0.010998019865442231
+          ],
+          "mean": 0.001854113270877545,
+          "negative": 9,
+          "positive": 10,
+          "tied": 1
+        },
+        "static_donor": {
+          "by_domain": {
+            "chinese": 5.3644315368256965,
+            "english": 4.158301475879135
+          },
+          "ci95": [
+            4.610384284836005,
+            4.910940393697439
+          ],
+          "mean": 4.761366506352416,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "static_gain": {
+          "by_domain": {
+            "chinese": 0.15279656329801244,
+            "english": 0.14436826671782046
+          },
+          "ci95": [
+            0.06841748184705508,
+            0.24583893690710285
+          ],
+          "mean": 0.14858241500791647,
+          "negative": 2,
+          "positive": 18,
+          "tied": 0
+        },
+        "static_length": {
+          "by_domain": {
+            "chinese": 0.005129813279719409,
+            "english": 0.0015793557144175407
+          },
+          "ci95": [
+            -0.001591440581337658,
+            0.011000446731156946
+          ],
+          "mean": 0.003354584497068475,
+          "negative": 13,
+          "positive": 4,
+          "tied": 3
+        },
+        "static_past4": {
+          "by_domain": {
+            "chinese": 0.009212586141245864,
+            "english": 0.007734997946627273
+          },
+          "ci95": [
+            -0.002456910451182573,
+            0.02445988140461871
+          ],
+          "mean": 0.008473792043936569,
+          "negative": 13,
+          "positive": 4,
+          "tied": 3
+        }
+      },
+      "sign": {
+        "assignments": 1048576,
+        "extreme": 623408,
+        "two_sided": 0.5945281982421875
+      },
+      "targets_with_correct_older_successor": 90
+    },
+    "neural_65536": {
+      "beyond": false,
+      "fraction_with_correct_older_successor": 0.0087890625,
+      "iterative": false,
+      "primary": false,
+      "scores": {
+        "base": {
+          "by_domain": {
+            "chinese": 5.516520834829943,
+            "english": 4.305354045809571
+          },
+          "ci95": [
+            4.777753370841805,
+            5.046306382085911
+          ],
+          "mean": 4.910937440319756,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "fixed_16": {
+          "by_domain": {
+            "chinese": 5.3603012156481995,
+            "english": 4.14938924091494
+          },
+          "ci95": [
+            4.597794027704843,
+            4.908023566619887
+          ],
+          "mean": 4.754845228281569,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "fixed_4": {
+          "by_domain": {
+            "chinese": 5.36328053686459,
+            "english": 4.154995460106196
+          },
+          "ci95": [
+            4.601574985420149,
+            4.9114496681557
+          ],
+          "mean": 4.759137998485393,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "fixed_65": {
+          "by_domain": {
+            "chinese": 5.355319324832609,
+            "english": 4.150856583692536
+          },
+          "ci95": [
+            4.594171746003745,
+            4.908139049155463
+          ],
+          "mean": 4.753087954262574,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "fixed_donation": {
+          "by_domain": {
+            "chinese": 0.001922734852965498,
+            "english": 0.003132953362901978
+          },
+          "ci95": [
+            -0.006797585147618105,
+            0.012892843015054788
+          ],
+          "mean": 0.0025278441079337383,
+          "negative": 9,
+          "positive": 10,
+          "tied": 1
+        },
+        "fixed_donor": {
+          "by_domain": {
+            "chinese": 5.357242059685575,
+            "english": 4.153989537055438
+          },
+          "ci95": [
+            4.599194121551368,
+            4.9092779324675435
+          ],
+          "mean": 4.755615798370506,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "fixed_gain": {
+          "by_domain": {
+            "chinese": 0.16120150999733368,
+            "english": 0.15449746211703494
+          },
+          "ci95": [
+            0.0659552411708805,
+            0.2695129411706232
+          ],
+          "mean": 0.15784948605718432,
+          "negative": 4,
+          "positive": 16,
+          "tied": 0
+        },
+        "fixed_length": {
+          "by_domain": {
+            "chinese": 0.004981890815589648,
+            "english": -0.00146734277759733
+          },
+          "ci95": [
+            -0.003989862260815062,
+            0.010515287017893938
+          ],
+          "mean": 0.0017572740189961589,
+          "negative": 13,
+          "positive": 4,
+          "tied": 3
+        },
+        "fixed_past4": {
+          "by_domain": {
+            "chinese": 0.007961212031980944,
+            "english": 0.004138876413659774
+          },
+          "ci95": [
+            -0.006135065295542869,
+            0.0234837665237762
+          ],
+          "mean": 0.006050044222820359,
+          "negative": 14,
+          "positive": 3,
+          "tied": 3
+        },
+        "gain_elsewhere": {
+          "by_domain": {
+            "chinese": 0.15440763552220646,
+            "english": 0.14549375149613492
+          },
+          "ci95": [
+            0.062081644972046796,
+            0.2589878893334434
+          ],
+          "mean": 0.1499506935091707,
+          "negative": 3,
+          "positive": 17,
+          "tied": 0
+        },
+        "gain_older_correct": {
+          "by_domain": {
+            "chinese": 0.008448846720506529,
+            "english": 0.010982533616397382
+          },
+          "ci95": [
+            0.0007099101674564799,
+            0.02295574746159608
+          ],
+          "mean": 0.009715690168451956,
+          "negative": 1,
+          "positive": 13,
+          "tied": 6
+        },
+        "iteration_16": {
+          "by_domain": {
+            "chinese": 0.009531519810855846,
+            "english": 0.01419765835273007
+          },
+          "ci95": [
+            0.001362298403417744,
+            0.025384850509951935
+          ],
+          "mean": 0.011864589081792956,
+          "negative": 8,
+          "positive": 12,
+          "tied": 0
+        },
+        "iteration_4": {
+          "by_domain": {
+            "chinese": 0.010343914126442564,
+            "english": 0.0144318055952874
+          },
+          "ci95": [
+            0.0018197725217454902,
+            0.025958045581621944
+          ],
+          "mean": 0.012387859860864981,
+          "negative": 8,
+          "positive": 12,
+          "tied": 0
+        },
+        "iteration_65": {
+          "by_domain": {
+            "chinese": 0.010173949485642621,
+            "english": 0.012514326971319812
+          },
+          "ci95": [
+            0.00047114367051524417,
+            0.024956929950584357
+          ],
+          "mean": 0.011344138228481217,
+          "negative": 10,
+          "positive": 10,
+          "tied": 0
+        },
+        "iteration_donor": {
+          "by_domain": {
+            "chinese": 0.00948980054689249,
+            "english": 0.0123838857248262
+          },
+          "ci95": [
+            0.00032193679832630024,
+            0.024453871949222602
+          ],
+          "mean": 0.010936843135859343,
+          "negative": 9,
+          "positive": 11,
+          "tied": 0
+        },
+        "iteration_extra": {
+          "by_domain": {
+            "chinese": 0.0006424296747867743,
+            "english": -0.001683331381410256
+          },
+          "ci95": [
+            -0.0016199735007256734,
+            0.0009245645891625224
+          ],
+          "mean": -0.0005204508533117407,
+          "negative": 12,
+          "positive": 5,
+          "tied": 3
+        },
+        "length_elsewhere": {
+          "by_domain": {
+            "chinese": -0.0024764484691283937,
+            "english": -0.007035522374027001
+          },
+          "ci95": [
+            -0.007371372353431138,
+            -0.0027260327400534397
+          ],
+          "mean": -0.004755985421577698,
+          "negative": 17,
+          "positive": 0,
+          "tied": 3
+        },
+        "length_older_correct": {
+          "by_domain": {
+            "chinese": 0.008237451624416785,
+            "english": 0.006678321793078838
+          },
+          "ci95": [
+            0.0005365872122896532,
+            0.017836361970238787
+          ],
+          "mean": 0.007457886708747812,
+          "negative": 4,
+          "positive": 10,
+          "tied": 6
+        },
+        "posterior_16": {
+          "by_domain": {
+            "chinese": 5.359425355742518,
+            "english": 4.14852056011609
+          },
+          "ci95": [
+            4.597255178020101,
+            4.90695275156715
+          ],
+          "mean": 4.753972957929305,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "posterior_4": {
+          "by_domain": {
+            "chinese": 5.362668056400077,
+            "english": 4.154219400413459
+          },
+          "ci95": [
+            4.600449247433852,
+            4.910177935733741
+          ],
+          "mean": 4.758443728406769,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "posterior_65": {
+          "by_domain": {
+            "chinese": 5.353664352587231,
+            "english": 4.148877760697038
+          },
+          "ci95": [
+            4.5919745643993775,
+            4.906400070567283
+          ],
+          "mean": 4.751271056642136,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "posterior_donation": {
+          "by_domain": {
+            "chinese": 0.0015990375639358268,
+            "english": 0.002688812963224087
+          },
+          "ci95": [
+            -0.00702858862859686,
+            0.012637555839688787
+          ],
+          "mean": 0.0021439252635799574,
+          "negative": 8,
+          "positive": 11,
+          "tied": 1
+        },
+        "posterior_donor": {
+          "by_domain": {
+            "chinese": 5.355263390151167,
+            "english": 4.151566573660263
+          },
+          "ci95": [
+            4.596698657785663,
+            4.907351180350036
+          ],
+          "mean": 4.753414981905715,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "posterior_gain": {
+          "by_domain": {
+            "chinese": 0.16285648224271304,
+            "english": 0.1564762851125323
+          },
+          "ci95": [
+            0.06918916871256729,
+            0.2702638619988068
+          ],
+          "mean": 0.15966638367762265,
+          "negative": 3,
+          "positive": 17,
+          "tied": 0
+        },
+        "posterior_length": {
+          "by_domain": {
+            "chinese": 0.0057610031552883904,
+            "english": -0.0003572005809481611
+          },
+          "ci95": [
+            -0.002925091441942187,
+            0.01124067408553767
+          ],
+          "mean": 0.0027019012871701146,
+          "negative": 12,
+          "positive": 5,
+          "tied": 3
+        },
+        "posterior_past4": {
+          "by_domain": {
+            "chinese": 0.009003703812846688,
+            "english": 0.005341639716420749
+          },
+          "ci95": [
+            -0.004797415321884907,
+            0.024312553392770414
+          ],
+          "mean": 0.007172671764633718,
+          "negative": 14,
+          "positive": 3,
+          "tied": 3
+        },
+        "static_16": {
+          "by_domain": {
+            "chinese": 5.3689568755533745,
+            "english": 4.162718218468821
+          },
+          "ci95": [
+            4.615897588521292,
+            4.913803107064695
+          ],
+          "mean": 4.765837547011098,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "static_4": {
+          "by_domain": {
+            "chinese": 5.373011970526519,
+            "english": 4.168651206008747
+          },
+          "ci95": [
+            4.620792772900463,
+            4.917807609162628
+          ],
+          "mean": 4.770831588267634,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "static_65": {
+          "by_domain": {
+            "chinese": 5.363838302072873,
+            "english": 4.161392087668358
+          },
+          "ci95": [
+            4.611595642433039,
+            4.912898031146804
+          ],
+          "mean": 4.762615194870617,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "static_donation": {
+          "by_domain": {
+            "chinese": 0.0009148886251856978,
+            "english": 0.0025583717167304712
+          },
+          "ci95": [
+            -0.006412217494070685,
+            0.010752823341749627
+          ],
+          "mean": 0.0017366301709580846,
+          "negative": 10,
+          "positive": 9,
+          "tied": 1
+        },
+        "static_donor": {
+          "by_domain": {
+            "chinese": 5.364753190698059,
+            "english": 4.163950459385089
+          },
+          "ci95": [
+            4.61440647893911,
+            4.911859311700408
+          ],
+          "mean": 4.764351825041574,
+          "negative": 0,
+          "positive": 20,
+          "tied": 0
+        },
+        "static_gain": {
+          "by_domain": {
+            "chinese": 0.15268253275707036,
+            "english": 0.14396195814121243
+          },
+          "ci95": [
+            0.06820515934516559,
+            0.2454980979416518
+          ],
+          "mean": 0.14832224544914138,
+          "negative": 2,
+          "positive": 18,
+          "tied": 0
+        },
+        "static_length": {
+          "by_domain": {
+            "chinese": 0.005118573480501621,
+            "english": 0.0013261308004620955
+          },
+          "ci95": [
+            -0.0016068736680568453,
+            0.010776729508202087
+          ],
+          "mean": 0.003222352140481858,
+          "negative": 13,
+          "positive": 4,
+          "tied": 3
+        },
+        "static_past4": {
+          "by_domain": {
+            "chinese": 0.009173668453646637,
+            "english": 0.007259118340388347
+          },
+          "ci95": [
+            -0.0025114742263118986,
+            0.023907950504621567
+          ],
+          "mean": 0.008216393397017492,
+          "negative": 13,
+          "positive": 4,
+          "tied": 3
+        }
+      },
+      "sign": {
+        "assignments": 1048576,
+        "extreme": 686288,
+        "two_sided": 0.6544952392578125
+      },
+      "targets_with_correct_older_successor": 90
+    }
+  },
+  "controls": {
+    "distribution_changes": 195,
+    "independent_cache_traces": 160,
+    "independent_score_trajectories": 320,
+    "lookahead_checks": 16,
+    "max_abs_log_product_residual": 4.547473508864641e-13,
+    "max_abs_score_disagreement": 3.552713678800501e-15,
+    "ordered_winner_changes": 217
+  },
+  "crop": "5e6e47ba3a7d2dc0f0ce259c0db7a85e66eb216cb4a27a8b188e75fe4d8811fa",
+  "draws": 10000,
+  "implementation": {
+    "__init__.py": "bd955ceae8601cd58f5e44f808c4621507a802ee77581e6d67bf6e269fdfbfcf",
+    "analysis.py": "31f1f341c688f8d4317e5da14d78d65da44c671e5684beb3825dc40950649254",
+    "engine.py": "f8ca663a2770f7c7dd655339ccd35dd28cdcf343dacec55f52bfd99fc611c555",
+    "index.py": "97427656f56a8060c6edc73c964f3dcbaea15034cece4e2f04131d28394c5448",
+    "material.py": "29dc59cd565de33de9f54dc534c45401822c9451fd7b199c4465970fbab5c22e",
+    "oracle.py": "142a596377a9d99bc5ea6a5be000a081f0621d3dd13a1566403e6e076f75951f",
+    "run.py": "5f45bb7d18240a329e878c153460afaf39200325c6568395f66b858acf6893a6"
+  },
+  "model": "293740bfc08dccd0254400bf936047872f4c88b0e16afaa88397505fc578bef9",
+  "numpy": "1.26.4",
+  "pairs": 20,
+  "plan": "6e724f756c062d85f2bc6d31b13577af9822d5f6662e9337fb568d0d875675f5",
+  "prior": "neural_16384.posterior_length",
+  "seed": 42,
+  "split": "development",
+  "step": 8954,
+  "targets": 10240
+}

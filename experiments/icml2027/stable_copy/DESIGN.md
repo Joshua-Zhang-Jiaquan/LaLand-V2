@@ -1,0 +1,17 @@
+# Training-only numerical qualification of a two-level copy scorer
+
+**New implementation, 31 December 2026.** The [original late replication](../copy_late/README.md) stopped on one CPU vocabulary-normalization error. Its outcome and the 0.0002 criterion stand. This experiment asks whether a distinct implementation can calculate a normalized sparse pointer and vocabulary mixture reliably. This is a test of teacher-forced scoring. It does not alter training jobs, the trained reader or deployment. The [failure analysis](../copy_numerics/README.md) informed this choice, so the failure case alone cannot qualify the new implementation.
+
+## One implementation and two comparison paths
+
+- Take CPU BF16 logits, original page IDs, trained copy gate and pointer log weights once per prefix, reusing the native order and 32-slot tiles. At the vocabulary axis subtract the row maximum in FP32, sum exponentials in contiguous groups of 1,024 classes including the partial final group, then sum those partial masses in FP32. Subtract the resulting log normalizer from the centered logits. No temperature, truncation, probability floor or new parameters.
+- Score the observed target with the unchanged training head's mixture loss and this vocabulary normalization. Separately assemble the complete distribution with the original duplicate-aware combine code bound to the two-level log-softmax and renormalize with that same implementation. Neither path can condition on later targets.
+- Compare both with the [original FP64 reference](../copy_state/extract.py). Measure the original FP32 path in parallel on all the same inputs, including failures. Preserve every row. Test large common offsets, a partial final group, equal logits, repeated IDs, missing targets and sparse high-mass entries with generated fixtures. Check source IDs and selected pages before scoring.
+
+## Qualification
+
+Fix F2 at update 8,834 and the same 256 fitting rows and 128 training-packet transfer rows as before. Include both 16K and 4K crops for the latter, in the same order. Start from a new private store. Confirm byte equality with every previously saved FP64 record on the first 103 rows and reproduce the recorded stop on row 104. Do not call a fit until all 512 records and the source chain pass. Repeat the decision excluding the first 104 documents for evidence about unaffected data, without dropping any record from the fit.
+
+Require a maximum absolute error **at or below 0.00002 nats** against FP64, one tenth of the original tolerance, for both new paths and their mutual difference on every target. Fail on non-finites or negative NLL below −0.000001. Report all maximums and the number of original 0.0002 exceedances, separately for the prior prefix, the stopped document and the remaining inputs. Reproduce the private archive from receipts. Keep the original run failed regardless of outcome. No fallback based on results.
+
+On numerical success use the original Jensen fit, controls, loss differences and resampling without hyperparameter changes. Require positive paired lower bounds for both C minus D and A minus D on the 128-row 16K training-packet comparison, then independently check literal full-vocabulary scores, state resets, future edits and the two-level dense score with the same first three reference checks as the [earlier protocol](../copy_state/VERIFICATION.md). No development scoring under this protocol. Any transfer would require a separate recorded decision and a new prospective comparison. No claims about H100s or speed follow from this CPU test.

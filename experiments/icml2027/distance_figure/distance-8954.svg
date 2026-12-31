@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="780" viewBox="0 0 1220 780" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Longer context and sensitivity to distant text</title>
+<desc id="desc">Frozen F2, step 8,954. Circles show 16K minus 65K loss. The square shows the native buffered swap penalty. The diamond isolates the linear contribution to that penalty. The two populations are separate. The linear state responded to distant text. A 65K prediction advantage over 16K remains unproven.</desc>
+<rect width="1220" height="780" fill="white"/>
+<text x="32" y="35" fill="#115F89" font-size="18" font-weight="700" text-anchor="start">FROZEN F2  ·  STEP 8,954  ·  SEED 42</text>
+<text x="1187" y="35" fill="#42596B" font-size="19" font-weight="400" text-anchor="end">Exploratory  ·  Separate samples  ·  No model selection</text>
+<text x="32" y="81" fill="#142D40" font-size="34" font-weight="700" text-anchor="start">Longer context and sensitivity to distant text</text>
+<text x="32" y="116" fill="#42596B" font-size="21" font-weight="400" text-anchor="start">Length gain = 16K loss − 65K loss in nats per target. Positive values favor 65K.</text>
+<rect x="18" y="139" width="1184" height="44" rx="4" fill="#EBF2F6"/>
+<text x="32" y="169" fill="#115F89" font-size="23" font-weight="700" text-anchor="start">A</text>
+<text x="69" y="169" fill="#142D40" font-size="22" font-weight="700" text-anchor="start">Packed development rows</text>
+<text x="1187" y="168" fill="#42596B" font-size="19" font-weight="400" text-anchor="end">40 rows  ·  20 reciprocal pairs  ·  10,240 targets</text>
+<text x="32" y="213" fill="#42596B" font-size="18" font-weight="700" text-anchor="start">Length gain</text>
+<text x="917" y="213" fill="#42596B" font-size="18" font-weight="700" text-anchor="end">Mean</text>
+<text x="1187" y="213" fill="#42596B" font-size="18" font-weight="700" text-anchor="end">Paired 95% interval</text>
+<text x="340" y="213" fill="#42596B" font-size="17" font-weight="400" text-anchor="middle">−0.03</text>
+<text x="410" y="213" fill="#42596B" font-size="17" font-weight="400" text-anchor="middle">−0.02</text>
+<text x="480" y="213" fill="#42596B" font-size="17" font-weight="400" text-anchor="middle">−0.01</text>
+<text x="550" y="213" fill="#42596B" font-size="17" font-weight="400" text-anchor="middle">0</text>
+<text x="620" y="213" fill="#42596B" font-size="17" font-weight="400" text-anchor="middle">+0.01</text>
+<text x="690" y="213" fill="#42596B" font-size="17" font-weight="400" text-anchor="middle">+0.02</text>
+<text x="760" y="213" fill="#42596B" font-size="17" font-weight="400" text-anchor="middle">+0.03</text>
+<line x1="32.00" y1="225.00" x2="1187.00" y2="225.00" stroke="#D6E0E6" stroke-width="1"/>
+<line x1="340.00" y1="225.00" x2="340.00" y2="385.00" stroke="#D6E0E6" stroke-width="1"/>
+<line x1="410.00" y1="225.00" x2="410.00" y2="385.00" stroke="#D6E0E6" stroke-width="1"/>
+<line x1="480.00" y1="225.00" x2="480.00" y2="385.00" stroke="#D6E0E6" stroke-width="1"/>
+<line x1="550.00" y1="225.00" x2="550.00" y2="385.00" stroke="#42596B" stroke-width="2"/>
+<line x1="620.00" y1="225.00" x2="620.00" y2="385.00" stroke="#D6E0E6" stroke-width="1"/>
+<line x1="690.00" y1="225.00" x2="690.00" y2="385.00" stroke="#D6E0E6" stroke-width="1"/>
+<line x1="760.00" y1="225.00" x2="760.00" y2="385.00" stroke="#D6E0E6" stroke-width="1"/>
+<g id="length_native">
+<title>Native · −0.0210010 [−0.0318637, −0.0116586] nats per target</title>
+<text x="32" y="252" fill="#142D40" font-size="20" font-weight="600" text-anchor="start">Native</text>
+<line x1="326.95" y1="245.00" x2="468.39" y2="245.00" stroke="#115F89" stroke-width="3"/>
+<line x1="326.95" y1="238.00" x2="326.95" y2="252.00" stroke="#115F89" stroke-width="2"/>
+<line x1="468.39" y1="238.00" x2="468.39" y2="252.00" stroke="#115F89" stroke-width="2"/>
+<circle cx="402.99" cy="245" r="6.5" fill="#115F89"/>
+<text x="917" y="252" fill="#115F89" font-size="21" font-weight="700" text-anchor="end">−0.02100</text>
+<text x="1187" y="252" fill="#142D40" font-size="20" font-weight="400" text-anchor="end">[−0.03186, −0.01166]</text>
+</g>
+<g id="length_cued">
+<title>Fixed cue · −0.0028426 [−0.0083550, +0.0007687] nats per target</title>
+<text x="32" y="292" fill="#142D40" font-size="20" font-weight="600" text-anchor="start">Fixed cue</text>
+<line x1="491.52" y1="285.00" x2="555.38" y2="285.00" stroke="#115F89" stroke-width="3"/>
+<line x1="491.52" y1="278.00" x2="491.52" y2="292.00" stroke="#115F89" stroke-width="2"/>
+<line x1="555.38" y1="278.00" x2="555.38" y2="292.00" stroke="#115F89" stroke-width="2"/>
+<circle cx="530.10" cy="285" r="6.5" fill="#115F89"/>
+<text x="917" y="292" fill="#115F89" font-size="21" font-weight="700" text-anchor="end">−0.00284</text>
+<text x="1187" y="292" fill="#142D40" font-size="20" font-weight="400" text-anchor="end">[−0.00835, +0.00077]</text>
+</g>
+<g id="length_static">
+<title>Equal weights · −0.0040112 [−0.0093388, +0.0000247] nats per target</title>
+<text x="32" y="332" fill="#142D40" font-size="20" font-weight="600" text-anchor="start">Equal weights</text>
+<line x1="484.63" y1="325.00" x2="550.17" y2="325.00" stroke="#115F89" stroke-width="3"/>
+<line x1="484.63" y1="318.00" x2="484.63" y2="332.00" stroke="#115F89" stroke-width="2"/>
+<line x1="550.17" y1="318.00" x2="550.17" y2="332.00" stroke="#115F89" stroke-width="2"/>
+<circle cx="521.92" cy="325" r="6.5" fill="#115F89"/>
+<text x="917" y="332" fill="#115F89" font-size="21" font-weight="700" text-anchor="end">−0.00401</text>
+<text x="1187" y="332" fill="#142D40" font-size="20" font-weight="400" text-anchor="end">[−0.00934, +0.00002]</text>
+</g>
+<g id="length_reset">
+<title>32-token reset · −0.0031178 [−0.0087379, +0.0010401] nats per target</title>
+<text x="32" y="372" fill="#142D40" font-size="20" font-weight="600" text-anchor="start">32-token reset</text>
+<line x1="488.83" y1="365.00" x2="557.28" y2="365.00" stroke="#115F89" stroke-width="3"/>
+<line x1="488.83" y1="358.00" x2="488.83" y2="372.00" stroke="#115F89" stroke-width="2"/>
+<line x1="557.28" y1="358.00" x2="557.28" y2="372.00" stroke="#115F89" stroke-width="2"/>
+<circle cx="528.18" cy="365" r="6.5" fill="#115F89"/>
+<text x="917" y="372" fill="#115F89" font-size="21" font-weight="700" text-anchor="end">−0.00312</text>
+<text x="1187" y="372" fill="#142D40" font-size="20" font-weight="400" text-anchor="end">[−0.00874, +0.00104]</text>
+</g>
+<rect x="18" y="397" width="1184" height="44" rx="4" fill="#EBF2F6"/>
+<text x="32" y="427" fill="#115F89" font-size="23" font-weight="700" text-anchor="start">B</text>
+<text x="69" y="427" fill="#142D40" font-size="22" font-weight="700" text-anchor="start">Future training members before exposure</text>
+<text x="1187" y="426" fill="#42596B" font-size="19" font-weight="400" text-anchor="end">110 members  ·  55 reciprocal pairs  ·  28,160 targets</text>
+<line x1="340.00" y1="453.00" x2="340.00" y2="579.00" stroke="#D6E0E6" stroke-width="1"/>
+<line x1="410.00" y1="453.00" x2="410.00" y2="579.00" stroke="#D6E0E6" stroke-width="1"/>
+<line x1="480.00" y1="453.00" x2="480.00" y2="579.00" stroke="#D6E0E6" stroke-width="1"/>
+<line x1="550.00" y1="453.00" x2="550.00" y2="579.00" stroke="#42596B" stroke-width="2"/>
+<line x1="620.00" y1="453.00" x2="620.00" y2="579.00" stroke="#D6E0E6" stroke-width="1"/>
+<line x1="690.00" y1="453.00" x2="690.00" y2="579.00" stroke="#D6E0E6" stroke-width="1"/>
+<line x1="760.00" y1="453.00" x2="760.00" y2="579.00" stroke="#D6E0E6" stroke-width="1"/>
+<g id="native_gain">
+<title>Native length · −0.0010313 [−0.0218118, +0.0195299] nats per target</title>
+<text x="32" y="481" fill="#142D40" font-size="20" font-weight="600" text-anchor="start">Native length</text>
+<line x1="397.32" y1="474.00" x2="686.71" y2="474.00" stroke="#115F89" stroke-width="3"/>
+<line x1="397.32" y1="467.00" x2="397.32" y2="481.00" stroke="#115F89" stroke-width="2"/>
+<line x1="686.71" y1="467.00" x2="686.71" y2="481.00" stroke="#115F89" stroke-width="2"/>
+<circle cx="542.78" cy="474" r="6.5" fill="#115F89"/>
+<text x="917" y="481" fill="#115F89" font-size="21" font-weight="700" text-anchor="end">−0.00103</text>
+<text x="1187" y="481" fill="#142D40" font-size="20" font-weight="400" text-anchor="end">[−0.02181, +0.01953]</text>
+</g>
+<g id="buffered_native_identity">
+<title>Native swap penalty · +0.0064809 [−0.0140047, +0.0265909] nats per target</title>
+<text x="32" y="523" fill="#142D40" font-size="20" font-weight="600" text-anchor="start">Native swap penalty</text>
+<line x1="451.97" y1="516.00" x2="736.14" y2="516.00" stroke="#A24615" stroke-width="3"/>
+<line x1="451.97" y1="509.00" x2="451.97" y2="523.00" stroke="#A24615" stroke-width="2"/>
+<line x1="736.14" y1="509.00" x2="736.14" y2="523.00" stroke="#A24615" stroke-width="2"/>
+<rect x="589.37" y="510" width="12" height="12" fill="#A24615"/>
+<text x="917" y="523" fill="#A24615" font-size="21" font-weight="700" text-anchor="end">+0.00648</text>
+<text x="1187" y="523" fill="#142D40" font-size="20" font-weight="400" text-anchor="end">[−0.01400, +0.02659]</text>
+</g>
+<g id="buffered_isolated">
+<title>Isolated linear effect · +0.0044580 [+0.0019966, +0.0069218] nats per target</title>
+<text x="32" y="565" fill="#142D40" font-size="20" font-weight="600" text-anchor="start">Isolated linear effect</text>
+<line x1="563.98" y1="558.00" x2="598.45" y2="558.00" stroke="#006F60" stroke-width="3"/>
+<line x1="563.98" y1="551.00" x2="563.98" y2="565.00" stroke="#006F60" stroke-width="2"/>
+<line x1="598.45" y1="551.00" x2="598.45" y2="565.00" stroke="#006F60" stroke-width="2"/>
+<path d="M581.21 550l8 8 -8 8 -8 -8Z" fill="#006F60"/>
+<text x="917" y="565" fill="#006F60" font-size="21" font-weight="700" text-anchor="end">+0.00446</text>
+<text x="1187" y="565" fill="#142D40" font-size="20" font-weight="400" text-anchor="end">[+0.00200, +0.00692]</text>
+</g>
+<line x1="32.00" y1="589.00" x2="1187.00" y2="589.00" stroke="#42596B" stroke-width="1.5"/>
+<text x="32" y="621" fill="#42596B" font-size="20" font-weight="400" text-anchor="start">Buffered swap penalty = swapped loss − original loss at 65K. Positive values favor the original prefix.</text>
+<text x="32" y="654" fill="#42596B" font-size="19" font-weight="400" text-anchor="start">Linear effect = penalty with the linear read on − penalty with it off. Local addresses fixed, direct copying off.</text>
+<text x="32" y="687" fill="#42596B" font-size="19" font-weight="400" text-anchor="start">The unbuffered control failed in 1 of 880 blocks. Both swaps shown keep 256 extra tokens fixed. Failures fell to 0.</text>
+<line x1="32.00" y1="707.00" x2="1187.00" y2="707.00" stroke="#D6E0E6" stroke-width="1"/>
+<text x="32" y="739" fill="#142D40" font-size="20" font-weight="700" text-anchor="start">The linear state responded to distant text. A 65K prediction advantage over 16K remains unproven.</text>
+<text x="32" y="766" fill="#42596B" font-size="18" font-weight="400" text-anchor="start">Bars use 10,000 paired draws within domains. The equal-weight mixture was the primary contrast in A.</text>
+</svg>

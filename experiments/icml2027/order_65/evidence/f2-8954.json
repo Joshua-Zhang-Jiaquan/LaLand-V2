@@ -1,0 +1,612 @@
+{
+  "binding": {
+    "checkpoints": {
+      "F2": "293740bfc08dccd0254400bf936047872f4c88b0e16afaa88397505fc578bef9",
+      "H2": "fd311d7ffeee9512a4aa42547ba730122e396b2a495e4d96ee78932f2c965735"
+    },
+    "implementation": "1ff6024d49964f9b81fab3d362bf26ffdce64390ae1638c99905fa644f189501",
+    "inputs": "753f89c843a35647de8cf05cbe13a9650aa936484965aefaf282c04c6bbc2d16",
+    "numpy": "1.26.4",
+    "profile": "265930be031514f44965585f6d3216d227d5397de3d0b21a4828a59b27101d98",
+    "protocol": "paired-65k-priority-v1",
+    "reader": "b2a49a3f4379b0de8bbeb648bf46676fbdc40f0447b13680b31cc8742ffd5218",
+    "reference": "150f10c22be2da0e2fa3a0f25ad14487341a6ab7c8b9084673278722ac3eb704",
+    "seed": 42,
+    "step": 8954,
+    "torch": "2.8.0a0+5228986c39.nv25.06"
+  },
+  "conditions": 4,
+  "decision": null,
+  "draws": 10000,
+  "implementation": "51e722d3c670466f1a7d0557b9c0ed2ef7594e1d520b0d92ee88c503cd7bed76",
+  "reader": "F2",
+  "receipt": "3a42a21d554b3538ca2edf2831774e8498b12641e788f07d76f71cdc5d5e298e",
+  "rows": 40,
+  "scope": "F2-only interim",
+  "seed": 42,
+  "split": "development",
+  "statistics": {
+    "changes": {
+      "cued": {
+        "exact": 1,
+        "latest": 0,
+        "removed": 27,
+        "unrelated": 17
+      },
+      "cued_newer": {
+        "exact": 1,
+        "latest": 5,
+        "removed": 27,
+        "unrelated": 17
+      },
+      "native": {
+        "exact": 0,
+        "latest": 0,
+        "removed": 0,
+        "unrelated": 0
+      },
+      "newer": {
+        "exact": 0,
+        "latest": 5,
+        "removed": 0,
+        "unrelated": 0
+      },
+      "older": {
+        "exact": 0,
+        "latest": 35,
+        "removed": 0,
+        "unrelated": 0
+      }
+    },
+    "counts": {
+      "cued": {
+        "exact": 40,
+        "latest": 24,
+        "removed": 0,
+        "stale": 16,
+        "unrelated": 40
+      },
+      "cued_newer": {
+        "exact": 40,
+        "latest": 26,
+        "removed": 0,
+        "stale": 14,
+        "unrelated": 40
+      },
+      "native": {
+        "exact": 40,
+        "latest": 24,
+        "removed": 0,
+        "stale": 16,
+        "unrelated": 40
+      },
+      "newer": {
+        "exact": 40,
+        "latest": 26,
+        "removed": 0,
+        "stale": 14,
+        "unrelated": 40
+      },
+      "older": {
+        "exact": 40,
+        "latest": 12,
+        "removed": 0,
+        "stale": 28,
+        "unrelated": 40
+      }
+    },
+    "native_mismatches": {
+      "exact": 0,
+      "latest": 0,
+      "removed": 0,
+      "stale": 0,
+      "unrelated": 0
+    },
+    "paired": {
+      "cued_minus_native": {
+        "exact": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        },
+        "latest": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        },
+        "removed": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        },
+        "stale": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        },
+        "unrelated": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        }
+      },
+      "cued_newer_minus_cued": {
+        "exact": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        },
+        "latest": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.1
+          },
+          "ci95": [
+            0.0,
+            0.125
+          ],
+          "decreased": 0,
+          "increased": 2,
+          "mean": 0.05,
+          "tied": 38
+        },
+        "removed": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        },
+        "stale": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": -0.1
+          },
+          "ci95": [
+            -0.125,
+            0.0
+          ],
+          "decreased": 2,
+          "increased": 0,
+          "mean": -0.05,
+          "tied": 38
+        },
+        "unrelated": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        }
+      },
+      "cued_newer_minus_native": {
+        "exact": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        },
+        "latest": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.1
+          },
+          "ci95": [
+            0.0,
+            0.125
+          ],
+          "decreased": 0,
+          "increased": 2,
+          "mean": 0.05,
+          "tied": 38
+        },
+        "removed": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        },
+        "stale": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": -0.1
+          },
+          "ci95": [
+            -0.125,
+            0.0
+          ],
+          "decreased": 2,
+          "increased": 0,
+          "mean": -0.05,
+          "tied": 38
+        },
+        "unrelated": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        }
+      },
+      "cued_newer_minus_newer": {
+        "exact": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        },
+        "latest": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        },
+        "removed": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        },
+        "stale": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        },
+        "unrelated": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        }
+      },
+      "newer_minus_native": {
+        "exact": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        },
+        "latest": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.1
+          },
+          "ci95": [
+            0.0,
+            0.125
+          ],
+          "decreased": 0,
+          "increased": 2,
+          "mean": 0.05,
+          "tied": 38
+        },
+        "removed": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        },
+        "stale": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": -0.1
+          },
+          "ci95": [
+            -0.125,
+            0.0
+          ],
+          "decreased": 2,
+          "increased": 0,
+          "mean": -0.05,
+          "tied": 38
+        },
+        "unrelated": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        }
+      },
+      "newer_minus_older": {
+        "exact": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        },
+        "latest": {
+          "by_domain": {
+            "chinese": 0.25,
+            "english": 0.45
+          },
+          "ci95": [
+            0.2,
+            0.5
+          ],
+          "decreased": 0,
+          "increased": 14,
+          "mean": 0.35,
+          "tied": 26
+        },
+        "removed": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        },
+        "stale": {
+          "by_domain": {
+            "chinese": -0.25,
+            "english": -0.45
+          },
+          "ci95": [
+            -0.5,
+            -0.2
+          ],
+          "decreased": 14,
+          "increased": 0,
+          "mean": -0.35,
+          "tied": 26
+        },
+        "unrelated": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        }
+      },
+      "older_minus_native": {
+        "exact": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        },
+        "latest": {
+          "by_domain": {
+            "chinese": -0.25,
+            "english": -0.35
+          },
+          "ci95": [
+            -0.45,
+            -0.175
+          ],
+          "decreased": 12,
+          "increased": 0,
+          "mean": -0.3,
+          "tied": 28
+        },
+        "removed": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        },
+        "stale": {
+          "by_domain": {
+            "chinese": 0.25,
+            "english": 0.35
+          },
+          "ci95": [
+            0.175,
+            0.45
+          ],
+          "decreased": 0,
+          "increased": 12,
+          "mean": 0.3,
+          "tied": 28
+        },
+        "unrelated": {
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "decreased": 0,
+          "increased": 0,
+          "mean": 0.0,
+          "tied": 40
+        }
+      }
+    }
+  }
+}

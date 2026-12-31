@@ -1,0 +1,146 @@
+{
+  "backend": "gloo",
+  "initial": "2d1d12aa45c64602e54f41653e1ab0fd63a56a0249effadde5390585352fd5a9",
+  "paths": {
+    "both_bypass": {
+      "counts": {
+        "backward_entries": 52,
+        "ce_casts": 12,
+        "ce_forward": 202,
+        "ce_replay": 202,
+        "forward_entries": 52,
+        "groups": 28,
+        "nested_entries": 0,
+        "ordinary_entries": 52,
+        "rebuilt_segment_requests": 0,
+        "replayed_groups": 0
+      },
+      "replayed_steps": [
+        2,
+        3
+      ],
+      "three_updates": "469fdd4d6b783261980bfb0a83304312c4f0c70662eff3d9693586d0d48f2cfb"
+    },
+    "both_original": {
+      "counts": {
+        "backward_entries": 76,
+        "ce_casts": 12,
+        "ce_forward": 202,
+        "ce_replay": 298,
+        "forward_entries": 52
+      },
+      "replayed_steps": [
+        2,
+        3
+      ],
+      "three_updates": "469fdd4d6b783261980bfb0a83304312c4f0c70662eff3d9693586d0d48f2cfb"
+    },
+    "cast_bypass": {
+      "counts": {
+        "backward_entries": 52,
+        "ce_casts": 12,
+        "ce_forward": 202,
+        "ce_replay": 404,
+        "forward_entries": 52,
+        "groups": 28,
+        "nested_entries": 0,
+        "ordinary_entries": 52,
+        "rebuilt_segment_requests": 0,
+        "replayed_groups": 0
+      },
+      "replayed_steps": [
+        2,
+        3
+      ],
+      "three_updates": "469fdd4d6b783261980bfb0a83304312c4f0c70662eff3d9693586d0d48f2cfb"
+    },
+    "cast_original": {
+      "counts": {
+        "backward_entries": 76,
+        "ce_casts": 12,
+        "ce_forward": 202,
+        "ce_replay": 500,
+        "forward_entries": 52
+      },
+      "replayed_steps": [
+        2,
+        3
+      ],
+      "three_updates": "469fdd4d6b783261980bfb0a83304312c4f0c70662eff3d9693586d0d48f2cfb"
+    }
+  },
+  "ranks": 2,
+  "reader": "F2",
+  "source_sha256": "2783800cc9d447c7c37634bc91d72d69d1bbf2e710998a3963411f883df12204",
+  "torch": "2.8.0a0+5228986c39.nv25.06",
+  "updates": [
+    {
+      "clipped_norm": 0.9999997615814209,
+      "coefficient": 0.14741450548171997,
+      "first_local": [
+        "f64cee91575ced850d70d59de821e3c8918583a3df88b2f0dd0a3191cf68c22f",
+        "be99790cc50e1b791e833a7dae75902510ae16a8707b0d3b90b6158e13df4634"
+      ],
+      "local": "33eb631a7cae252f46c95f11b143244e237cef09576854390ec92e29c0b42598",
+      "norm": 6.783592224121094,
+      "post": {
+        "gradients": "6669fd26c2f0f988286d668b64e32ff6f8cae751260847cd732101a8a7bbf4b4",
+        "groups": "05386457ccb83e0474a155e7044202f85b47587b0a04e6ee172363bf06bd13a4",
+        "model": "609005392444eb9f8850efacc732148a4d502a5f4bbef42871d67b98705acc3d",
+        "moments": "4d5e2a46065bcebf772fc2af5cdf92c4ec12e8b9365b03198b0acd0ec9593628",
+        "parameter_tensors": 69,
+        "step": 1
+      },
+      "pre_clip": "02a064742d8eb944d400d18c2956a115f5592b2420220a2be692e480ea2072aa",
+      "step": 1,
+      "sum": "88c9d5c9728162dde42774d3dd81254ee8478d303ad7a88e352c2f2cf3733d61"
+    },
+    {
+      "clipped_norm": 0.9999998211860657,
+      "coefficient": 0.14781644940376282,
+      "first_local": [
+        "82c42252cac2747505badcbc119953e29c7be57233d7420588593e225cfaec57",
+        "1d2f2a26f7c98142cb5a2c6bb9c3150d58cf36fa696d2dc53534883306e79e2f"
+      ],
+      "local": "34976cdfb1ff6c67ad0c1852aa9fa5789e0cbffe9c5f792cf3602213d0981a9c",
+      "norm": 6.765146255493164,
+      "post": {
+        "gradients": "c7df8108714161767fc35dcae850bf56136dd906fee7b21a30397e5a7322ea63",
+        "groups": "a95cccaf73ea1276cfc58871da1d3128f35bd89784f196d22bdeb6cb35333ade",
+        "model": "883de5adc06ba906786b09a0a9f64dd0dd4270c80f76e8383d3c0b84c4dcd47e",
+        "moments": "c452b6ed5f2131ac4347621e3f9b00a844a58f5c450b9859f8c39f143f078f92",
+        "parameter_tensors": 69,
+        "step": 2
+      },
+      "pre_clip": "d09525649d4459bb44ed5ffe1c000c3fbb34bba86af97049377d7f413eec52fa",
+      "step": 2,
+      "sum": "2c95a291ef89c07dd7645cc401e1a36b503539be1ea581d6f61708bd569946a3"
+    },
+    {
+      "clipped_norm": 0.9999997615814209,
+      "coefficient": 0.1433536410331726,
+      "first_local": [
+        "b499868e0ab0fc922da2a75f19493c8ced3dbc7aa1c9159fcc9cebf5e5f0b694",
+        "cb793952092f6aae9f5ac59e7d15ceb1720ebcd31e8794e045b31b25bb4769f0"
+      ],
+      "local": "0985ac13fc9a3987a806bf76ff2de52c0a196861cde46e74ddb272ad76308add",
+      "norm": 6.975754737854004,
+      "post": {
+        "gradients": "d608ee12b65ecfb10b3d417688fbb1e0a1f4956ae1c772f36e4327d4fe8fb6e7",
+        "groups": "860830b60bced3b3be34ed0a36d9ebf4bf476cc670b22bf442ae471d24dc4604",
+        "model": "d7e19964c3d4bf56ce056fe132fa1027ff819536a3977d4ac844cf17566dfd2b",
+        "moments": "af3ddcc47d4aa2f3bb6c844a3398617edf3c60abab31d613627b6a493679662e",
+        "parameter_tensors": 69,
+        "step": 3
+      },
+      "pre_clip": "ee4b14fe0e7a6b9e03eea62b13ebd07136f827b3ff34d91236109abfe1195cfd",
+      "step": 3,
+      "sum": "bd8057bbf7c18e6a75ec2c14ebfc2fa7c449f6ed67b2c7a5fb639d26692bfe8f"
+    }
+  ],
+  "widths": [
+    256,
+    288,
+    256
+  ]
+}

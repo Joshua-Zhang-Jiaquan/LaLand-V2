@@ -1,0 +1,17 @@
+# Same-source language diagnostic after 65K qualification
+
+The [member inventory](../donor_65/coverage.json) shows that only two of the 40 constructed language tails have any prior text from their own source member more than 4K back. This study uses **different locations inside the same development packet** to separate a 16K versus 4K length comparison from the length of the enclosing training row. It is exploratory. It cannot test intact documents beyond 65K.
+
+## Inventory rule fixed before model scoring
+
+Use all 24 members with at least 16,640 positions in the registered, development-only long packet. Keep their original member boundaries. For each, take the last complete 16,384 positions of that member, and score its last 256 tokens with no cross-document text. Keep the 256-position buffer in the eligibility threshold. This choice was based on member counts and uses no target content or scores. Two examples are English and 22 Chinese. Group uncertainty by the original enclosing row. Verify the module’s source metadata and member ranges, full release and row token hashes. Reject duplicate selected continuations. Record how many suffixes coincide with already reported development language suffixes. These are reused development data, regardless of the count. No evaluation outside the existing development packet.
+
+Use F2 at step 8,954, after 120 updates of training at 65,536. As secondary controls score F1 at the same step and F2 at step 8,834 immediately before this stage. Freeze weights, the lexical picker and the [cued rule](../cued_gate/DESIGN.md). Each model sees identical 16K and cropped 4K inputs. Compare the long native reader to the same writer with local addresses, to a true 4K crop, and to a direct application of the fixed cued selector. Include pointer-disabled scores. The live cued result and its disabled-pointer result must reproduce the corresponding block-level interventions with the long writer. No tuning, sample cut or substitution.
+
+## Estimands
+
+Primary is **native 4K NLL minus native 16K NLL** for F2 at 8,954. A positive result favors the longer input. Report mean over the 24 members, languages separately, first versus later slots, and exact proportions with positive and negative gains. Secondary effects are the address intervention at fixed writer, long-vs-short difference after forcing local addresses, the cued result versus both native references, and their pointer-disabled counterparts. Compare F2 at 8,954 to F1 at 8,954 and F2 at 8,834 on paired losses and gains. Extra optimization steps confound comparisons across time.
+
+Use 10,000 paired cluster draws within each language at seed 42. Draw whole parent rows with replacement, preserving all selected members from each. Estimate the mean of the sampled members within each language and retain the original 2:22 language weights on every draw. Keep ties. Show the two English examples only as an aggregate. Do not interpret a two-example interval as a reliable precision estimate. Reconcile the decomposition on every target and verify selection with prefix-only scalar logic. Keep per-target scores, source indices and token commitments private except for combined hashes.
+
+This exercise measures conditional loss on naturally occurring continuations at a selected length. A score need not depend on every preceding token, even within one member. The panel is small, language-skewed and selected by source length. It cannot validate a 262K or 524K **effective** context claim or an improvement on an independent benchmark.

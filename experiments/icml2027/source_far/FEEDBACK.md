@@ -1,0 +1,11 @@
+# What does F2's second read change within a fixed model?
+
+**31 December 2026, before scoring the selected 65K histories.** The [main condition](DESIGN.md) asks how much a particular distant history matters with forced local addresses. This additional comparison asks whether F2's incremental query itself contributes. It is distinct from the independently trained [F1 versus F2 comparison](../source_65/DESIGN.md). Turning off a trained read may put the model outside its training distribution.
+
+Use the same 110 earlier-locked records, both eligible checkpoints and all block slots. Keep F2 weights and the clean prefix. In the same run score the 16K crop with native addresses, its 65K extension, and its matched 65K exchange of only the first 49,152 positions. For each, compare the original two-read calculation against a first-read-only intervention using the existing diagnostic. Require exact equivalence to the separate one-round argument on the first pair per domain and identical addresses between interventions. Never disable the trained feedback during writer prefill.
+
+- Primary mechanism contrast is the extra NLL benefit of the second read on the original 65K input relative to the fixed 16K crop. A positive value favors a length-specific effect. Also measure the second read on the donated 65K history and the difference in native prefix-identity benefit with and without it.
+- For each comparison report the direct pointer enabled and disabled. Preserve signed changes, first versus later slots and all four domain means. Check the algebraic equivalence of expressing each interaction as a change in context benefit and as a change in feedback benefit.
+- Keep the independent 16K-versus-65K native forward parity checks. Reuse the [registered](DESIGN.md) reciprocal-pair resampling and overlap strata. Do not drop any failed or unfavorable example. Include these secondary estimates at both endpoints in the trajectory without using them to select a policy.
+
+No direct second-read comparison on this panel establishes generalization to longer inputs or isolates the effect of training the cell. A positive absolute language gain in both windows without a positive length interaction supports a general correction on this sample.

@@ -58,6 +58,9 @@ class TestLinks(unittest.TestCase):
                 r = dict(
                     tokens=4,
                     changed=True,
+                    reduced=False,
+                    redirected=True,
+                    direct46=dict(a, copy_off=a),
                     lexical=dict(a, copy_off=a),
                     conditional=dict(b, copy_off=a),
                 )

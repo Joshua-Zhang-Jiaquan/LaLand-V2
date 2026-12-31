@@ -1,0 +1,52 @@
+# Continuous histories longer than 65K
+
+The [predeclared design](DESIGN.md) uses the same 256 target tokens under an ordinary 65K crop, an ordinary 131K crop and a 131K history in which the first 65,280 tokens come from another member. The last 65,792 tokens are unchanged, including a 256-token buffer for the local mixer. Every replaced token is at least **65,537** positions from every scored target. Ordered sparse reads, linear memory and the second query have separate controls.
+
+## How much evidence can these inputs support?
+
+The [metadata replay](roster.json) identified 91 eligible members in 89 of 4,608 plain training rows scheduled after the 131K stage. It excluded 17 candidates already represented by the 65K panel and two from parents reserved for longer history. The remaining 36 reciprocal pairs contain **66 math and 6 English** inputs. Chinese and QA are absent. These examples cannot support a balanced four-domain conclusion. The assignment is fixed before scoring.
+
+[Both input checks](inputs.json) verified all selected row hashes and unique crops and targets. In 576 scored prediction blocks, 564 complete continuations have no earlier 32-token match. The other 12 have their most recent match within the short crop. Four blocks have their most recent prior match for an eight-token cue plus the first eight targets in the exchanged region. For 537 blocks neither kind of match exists. These overlap counts describe opportunities for copying. They do not measure use of context, and shorter or implicit copying remains possible.
+
+These are **future training packets** used as development diagnostics at two earlier checkpoints. The panel has 18,432 target positions, with 36 pairs as the units for uncertainty. No confirmation or test split was opened.
+
+## Input verification
+
+Run from `experiments/icml2027` with access to the registered training store. These two commands use standard-library Python, open no checkpoints and publish only aggregate counts and digests.
+
+```sh
+python -BS -m source_131.roster --pilot "$PILOT" | cmp - source_131/roster.json
+python -BS -m source_131.inputs --pilot "$PILOT" | cmp - source_131/inputs.json
+```
+
+## Checkpoint procedure
+
+The reader is F2 only. Its own verified stage gates determine eligibility. Use the pinned [window report](../window_gain/DESIGN.md) at exactly 10,882, then at 11,394. The runner independently reconstructs F2's profile, training cursor and development receipts, and replays its gate chain from step 128. This includes the 131K promotion probe at 10,882. A held F2, a missing intermediate probe or a later model cannot be substituted. A different reader's result has no bearing on these F2 measurements. If only F2 has reached an endpoint, the same validation accepts the F2 projection of the report with the step, cap, seed, ticket, split and unmodified F2 entry. No other reader is imputed. The CPU scoring procedure never grants stage promotion.
+
+Use one CPU thread with BF16 autocast and a new restricted archive directory at each endpoint. The expected SHA-256 must be the independently recorded public profile digest. The training inventory and model store remain read-only. Never publish the raw archive or input identifiers.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export CUDA_VISIBLE_DEVICES=""
+python -B -m source_131.run --root "$ROUND_FOUR" --pilot "$PILOT" \
+  --step "$STEP" --profile "$PROFILE" --expected "$PROFILE_PIN" \
+  --private "$ARCHIVE" > "$AGGREGATE"
+```
+
+The command writes a cumulative SHA-256 receipt to standard error after each pair. Save the receipt outside the archive. To continue, append `--receipt "$LAST_PIN"` to the same command. To verify the full aggregate, add both `--receipt "$FINAL_PIN"` and `--replay`. A valid replay reproduces the aggregate byte for byte, with no model call. All 36 pairs must be present. The archive stores ordered page commitments, private per-position losses and control flags.
+
+The later analysis recomputes both summaries, verifies the extension of the chain and compares the ordered address digests for the short, original and donated inputs. A mismatch rules out a fixed-address interpretation of the across-checkpoint change. The signed change is later minus earlier throughout. A negative change in raw NLL means improved prediction. Positive changes in gain measures mean increased benefit.
+
+```sh
+python -B -m source_131.trajectory --root "$ROUND_FOUR" --pilot "$PILOT" \
+  --private "$EARLY_ARCHIVE" "$LATE_ARCHIVE" \
+  --profile "$EARLY_PROFILE" "$LATE_PROFILE" \
+  --report "$EARLY_REPORT" "$LATE_REPORT" \
+  --expected "$EARLY_REPORT_PIN" "$LATE_REPORT_PIN"
+```
+
+## Reading the output
+
+Both native effects must have strictly positive paired lower bounds for sample-level evidence of useful extra context. At 10,882 the 131K input exceeds the training length, so this is an extrapolation diagnostic. Step 11,394 is the primary endpoint. The per-domain means use three English pairs and 33 math pairs, with both directions retained together. The overall estimate weights each parent equally. The sample does not represent Chinese or QA.
+
+The live and off entries retain and remove the direct pointer, respectively. Linear contribution uses the pointer-off donated-minus-original contrast at identical short-view page addresses, subtracting the corresponding contrast with both linear paths removed. Exact equality of all captured decoder input values and all zero-control losses is necessary for that interpretation. Region counts may overlap when a block reads two regions. Subgroups describe the sample and do not enter the primary decision. A gain on blocks without a full previous match still allows shorter copying, topic information and other indirect cues.

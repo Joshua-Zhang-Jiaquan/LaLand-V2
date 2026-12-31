@@ -1,0 +1,699 @@
+{
+  "binding": {
+    "code": "eb3f6a6429d5b4e259c93b8888840a02d351b118d38edc7b16e3871bfbb043be",
+    "parent": {
+      "fingerprint": "acd0f45909f0579e18dee5c3a407356747140881ed48e7079cd575331f85dfe0",
+      "identity": {
+        "arm": "F1",
+        "checkpoint": "407baa8f60b023ec641e2612c36eb7bd5ad62b38394c391614da753e930aee53",
+        "cycle": 4,
+        "positions": 1073741824,
+        "release": "a83bfd5fa60e089a9cf93d0e2c6e603ce17e65c9bc1799eefdde99615ed420cd",
+        "seed": 42,
+        "source": "2cf85a50c0eb0eb5c6977cd177d3eef297823326a5e128c2a089e736453c4b3f",
+        "step": 2048
+      },
+      "policy": "lexical-46-16-v1",
+      "precision": "cpu-bf16",
+      "texts": "1095113ea939dfaf1c5447d24951eaf89c2c5bc457091ba0a589aa7a8238ffcb",
+      "version": "2.8.0a0+5228986c39.nv25.06"
+    },
+    "policies": [
+      "lexical-46-16-v1",
+      "adaptive-unigram-46-16-v1"
+    ]
+  },
+  "coverage": "c73f899ed0192cfb3f33dcb80af43e33aa40e7d3fe18437c2d4b88f69258d6fb",
+  "source_receipt": "ce25a59222538138c3b72db864e6f80543f9939205ecf95a3a15f48a8af58880",
+  "split": "development",
+  "tasks": {
+    "math": {
+      "all_pages": {
+        "adaptive": 114,
+        "adaptive_over_conditional": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "adaptive_over_native": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "conditional": 114,
+        "conditional_over_native": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "native": 114
+      },
+      "causal_nll": {
+        "adaptive": 2.0607415007721013,
+        "adaptive_over_conditional": {
+          "gain": 1.4295845773256108e-05,
+          "interval": [
+            0.0,
+            4.279510728244124e-05
+          ],
+          "losses": 0,
+          "wins": 1
+        },
+        "adaptive_over_native": {
+          "gain": 3.033837798347226e-05,
+          "interval": [
+            0.0,
+            9.081898064448915e-05
+          ],
+          "losses": 0,
+          "wins": 1
+        },
+        "conditional": 2.0607557966178747,
+        "conditional_over_native": {
+          "gain": 1.604253221021615e-05,
+          "interval": [
+            0.0,
+            4.802387336204792e-05
+          ],
+          "losses": 1,
+          "wins": 1
+        },
+        "native": 2.060771839150085
+      },
+      "changes_conditional_to_adaptive": 1,
+      "changes_native_to_adaptive": 1,
+      "changes_native_to_conditional": 2,
+      "documents": 8,
+      "exact": {
+        "adaptive": 0,
+        "adaptive_over_conditional": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "adaptive_over_native": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "conditional": 0,
+        "conditional_over_native": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "native": 0
+      },
+      "first": {
+        "adaptive": 79,
+        "adaptive_over_conditional": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "adaptive_over_native": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "conditional": 79,
+        "conditional_over_native": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "native": 79
+      },
+      "queries": 128,
+      "routing": {
+        "attempted": 9,
+        "bypassed": 119,
+        "failed": 8,
+        "redirected": 1,
+        "restored": 1
+      },
+      "tokens": 463
+    },
+    "related": {
+      "all_pages": {
+        "adaptive": 120,
+        "adaptive_over_conditional": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "adaptive_over_native": {
+          "gain": 0.9375,
+          "interval": [
+            0.890625,
+            0.984375
+          ],
+          "losses": 0,
+          "wins": 120
+        },
+        "conditional": 120,
+        "conditional_over_native": {
+          "gain": 0.9375,
+          "interval": [
+            0.890625,
+            0.984375
+          ],
+          "losses": 0,
+          "wins": 120
+        },
+        "native": 0
+      },
+      "causal_nll": {
+        "adaptive": 4.491118999198079,
+        "adaptive_over_conditional": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "adaptive_over_native": {
+          "gain": 3.440867206081748,
+          "interval": [
+            2.942056279629469,
+            4.041307723149657
+          ],
+          "losses": 1,
+          "wins": 120
+        },
+        "conditional": 4.491118999198079,
+        "conditional_over_native": {
+          "gain": 3.440867206081748,
+          "interval": [
+            2.942056279629469,
+            4.041307723149657
+          ],
+          "losses": 1,
+          "wins": 120
+        },
+        "native": 7.931986205279827
+      },
+      "changes_conditional_to_adaptive": 0,
+      "changes_native_to_adaptive": 121,
+      "changes_native_to_conditional": 121,
+      "copy_off_causal_nll": {
+        "adaptive": 8.041993711143732,
+        "adaptive_over_conditional": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "adaptive_over_native": {
+          "gain": -0.002322360873222351,
+          "interval": [
+            -0.007949482649564743,
+            0.0032747071236371994
+          ],
+          "losses": 68,
+          "wins": 53
+        },
+        "conditional": 8.041993711143732,
+        "conditional_over_native": {
+          "gain": -0.002322360873222351,
+          "interval": [
+            -0.007949482649564743,
+            0.0032747071236371994
+          ],
+          "losses": 68,
+          "wins": 53
+        },
+        "native": 8.03967135027051
+      },
+      "copy_off_exact": {
+        "adaptive": 0,
+        "adaptive_over_conditional": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "adaptive_over_native": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "conditional": 0,
+        "conditional_over_native": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "native": 0
+      },
+      "documents": 8,
+      "exact": {
+        "adaptive": 0,
+        "adaptive_over_conditional": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "adaptive_over_native": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "conditional": 0,
+        "conditional_over_native": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "native": 0
+      },
+      "first": {
+        "adaptive": 7,
+        "adaptive_over_conditional": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "adaptive_over_native": {
+          "gain": 0.0078125,
+          "interval": [
+            -0.015625,
+            0.03125
+          ],
+          "losses": 1,
+          "wins": 2
+        },
+        "conditional": 7,
+        "conditional_over_native": {
+          "gain": 0.0078125,
+          "interval": [
+            -0.015625,
+            0.03125
+          ],
+          "losses": 1,
+          "wins": 2
+        },
+        "native": 6
+      },
+      "queries": 128,
+      "routing": {
+        "attempted": 123,
+        "bypassed": 5,
+        "failed": 2,
+        "redirected": 121,
+        "restored": 0
+      },
+      "tokens": 512
+    },
+    "span": {
+      "all_pages": {
+        "adaptive": 124,
+        "adaptive_over_conditional": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "adaptive_over_native": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "conditional": 124,
+        "conditional_over_native": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "native": 124
+      },
+      "causal_nll": {
+        "adaptive": 0.25555669737745745,
+        "adaptive_over_conditional": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "adaptive_over_native": {
+          "gain": 0.0012477859854698181,
+          "interval": [
+            0.0,
+            0.0037433579564094543
+          ],
+          "losses": 0,
+          "wins": 1
+        },
+        "conditional": 0.25555669737745745,
+        "conditional_over_native": {
+          "gain": 0.0012477859854698181,
+          "interval": [
+            0.0,
+            0.0037433579564094543
+          ],
+          "losses": 0,
+          "wins": 1
+        },
+        "native": 0.25680448336292727
+      },
+      "changes_conditional_to_adaptive": 0,
+      "changes_native_to_adaptive": 1,
+      "changes_native_to_conditional": 1,
+      "documents": 8,
+      "exact": {
+        "adaptive": 124,
+        "adaptive_over_conditional": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "adaptive_over_native": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "conditional": 124,
+        "conditional_over_native": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "native": 124
+      },
+      "first": {
+        "adaptive": 124,
+        "adaptive_over_conditional": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "adaptive_over_native": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "conditional": 124,
+        "conditional_over_native": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "native": 124
+      },
+      "queries": 128,
+      "routing": {
+        "attempted": 4,
+        "bypassed": 124,
+        "failed": 3,
+        "redirected": 1,
+        "restored": 0
+      },
+      "tokens": 512
+    },
+    "update": {
+      "all_pages": {
+        "adaptive": 121,
+        "adaptive_over_conditional": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "adaptive_over_native": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "conditional": 121,
+        "conditional_over_native": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "native": 121
+      },
+      "causal_nll": {
+        "adaptive": 0.5285495103794347,
+        "adaptive_over_conditional": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "adaptive_over_native": {
+          "gain": -0.0009130574762821198,
+          "interval": [
+            -0.002006392925977707,
+            0.0
+          ],
+          "losses": 2,
+          "wins": 0
+        },
+        "conditional": 0.5285495103794347,
+        "conditional_over_native": {
+          "gain": -0.0009130574762821198,
+          "interval": [
+            -0.002006392925977707,
+            0.0
+          ],
+          "losses": 2,
+          "wins": 0
+        },
+        "native": 0.5276364529031525
+      },
+      "changes_conditional_to_adaptive": 0,
+      "changes_native_to_adaptive": 2,
+      "changes_native_to_conditional": 2,
+      "documents": 8,
+      "exact": {
+        "adaptive": 101,
+        "adaptive_over_conditional": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "adaptive_over_native": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "conditional": 101,
+        "conditional_over_native": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "native": 101
+      },
+      "first": {
+        "adaptive": 101,
+        "adaptive_over_conditional": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "adaptive_over_native": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "conditional": 101,
+        "conditional_over_native": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "native": 101
+      },
+      "queries": 128,
+      "routing": {
+        "attempted": 13,
+        "bypassed": 115,
+        "failed": 11,
+        "redirected": 2,
+        "restored": 0
+      },
+      "stale": {
+        "adaptive": 21,
+        "adaptive_over_conditional": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "adaptive_over_native": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "conditional": 21,
+        "conditional_over_native": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "native": 21
+      },
+      "tokens": 512
+    }
+  }
+}

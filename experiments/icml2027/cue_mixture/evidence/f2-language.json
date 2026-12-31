@@ -1,0 +1,120 @@
+{
+  "active_blocks": 12,
+  "active_documents": 12,
+  "binding": {
+    "code": "2e6eae274f62999f5989f98ba3080e5c0c60837140b5cd163e2d39a560820771",
+    "evidence": "c23e02ca9b5ca3dc9715672fd1a572f9f74bc6be89c5642c1bee02577ff8de81",
+    "identity": {
+      "arm": "F2",
+      "checkpoint": "7dd4373474ce3b02db1b99e88102add2fd51e812f45f2530863c5efa80fb28b5",
+      "cycle": 4,
+      "positions": 1073741824,
+      "release": "a83bfd5fa60e089a9cf93d0e2c6e603ce17e65c9bc1799eefdde99615ed420cd",
+      "seed": 42,
+      "source": "2cf85a50c0eb0eb5c6977cd177d3eef297823326a5e128c2a089e736453c4b3f",
+      "step": 2048
+    },
+    "panel": "455dda4029b34952ab08e18054c56c4d6c31255749b4ebe0930af63812ab2c50",
+    "precision": "cpu-bf16",
+    "registration": "8c8a47ad74b4774793579db94277efc160a8f7e95d2afef6a548078b6602a522",
+    "torch": "2.8.0a0+5228986c39.nv25.06",
+    "version": "cycled-address-intervention-v1"
+  },
+  "bound": 0.00013767489020655692,
+  "contrasts": {
+    "fixed_minus_actual": {
+      "active_delta": 0.007664110574599666,
+      "delta": 4.8712567211438555e-05,
+      "domains": {
+        "chinese": 3.781105920482995e-05,
+        "english": 4.493812359553778e-05,
+        "math": 0.00012904983132256794,
+        "qa": -1.6948745277181458e-05
+      },
+      "higher": 8,
+      "interval": [
+        -7.457085355211238e-05,
+        0.000181103121799347
+      ],
+      "lower": 4,
+      "unchanged": 224
+    },
+    "hard_minus_actual": {
+      "active_delta": 0.15246945272762483,
+      "delta": 0.0009690855046247341,
+      "domains": {
+        "chinese": 0.0014971553997168224,
+        "english": 0.0008604355665492052,
+        "math": 0.0015194181913225832,
+        "qa": -6.671390896741995e-07
+      },
+      "higher": 11,
+      "interval": [
+        0.0003155857668751474,
+        0.0017681803827576527
+      ],
+      "lower": 1,
+      "unchanged": 224
+    },
+    "posterior_minus_actual": {
+      "active_delta": 0.014985081327419417,
+      "delta": 9.52441609793607e-05,
+      "domains": {
+        "chinese": 0.00011038582626990659,
+        "english": 0.00015871085911462385,
+        "math": 0.00013643294868554714,
+        "qa": -2.4552990152634744e-05
+      },
+      "higher": 11,
+      "interval": [
+        2.7844828961429288e-05,
+        0.00016658745808908245
+      ],
+      "lower": 1,
+      "unchanged": 224
+    },
+    "posterior_minus_fixed": {
+      "active_delta": 0.007320970687336133,
+      "delta": 4.653159335171271e-05,
+      "domains": {
+        "chinese": 7.257476706507663e-05,
+        "english": 0.00011377273477915817,
+        "math": 7.383116438069333e-06,
+        "qa": -7.6042448754532865e-06
+      },
+      "higher": 6,
+      "interval": [
+        -6.647953747672593e-05,
+        0.00017782144110296323
+      ],
+      "lower": 6,
+      "unchanged": 224
+    },
+    "posterior_minus_hard": {
+      "active_delta": -0.13748437296938695,
+      "delta": -0.0008738413536189848,
+      "domains": {
+        "chinese": -0.001386769571227132,
+        "english": -0.0007017247298790608,
+        "math": -0.0013829852623067859,
+        "qa": -2.3885851062960546e-05
+      },
+      "higher": 1,
+      "interval": [
+        -0.0016167116530754109,
+        -0.00027300438451690706
+      ],
+      "lower": 11,
+      "unchanged": 224
+    }
+  },
+  "documents": 236,
+  "draws": 10000,
+  "implementation": "7be5d6b2c6762ba0ec4782dffe430afc70dffcc0a890014212d8b2e93a2899ee",
+  "maximum_block_residual": 3.0517578125e-05,
+  "maximum_regret": 0.6931452937424183,
+  "prior": "e8dc7bbe5352e2667e9da7a0554fc9e82f05447f12d0445406b255b643b02c02",
+  "receipt": "2aa1fd797b77683b035335aa75c403f005f2ea4467b31c92d991da2cced18358",
+  "split": "development",
+  "targets": 60416
+}

@@ -1,0 +1,94 @@
+{
+  "arm": "F1",
+  "docs": 3,
+  "eligible": false,
+  "environment": {
+    "autocast": "cpu-bf16",
+    "threads": 1,
+    "torch": "2.8.0a0+5228986c39.nv25.06"
+  },
+  "implementation": {
+    "DESIGN.md": "d60de939cefc1cc2146153c3d157c0810743bd48bc24630f44c2caf536e3a280",
+    "__init__.py": "642d40f2168df7ec2e723e4116b5e1b2c3bfa42b9cc1ad67c9e91a57505b2e02",
+    "audit.py": "5ec15fb1f00ac9d033355aab5a61a13247768d816fc845ac82ce4a259c8cbd3a"
+  },
+  "matched": 768,
+  "max_error": 0.00011861324310302734,
+  "min_gap": 0.0,
+  "near_tie": 11,
+  "observations": [
+    {
+      "candidate": {
+        "cumulative_new_output_bytes": 65365391,
+        "dispatches": 354,
+        "largest_new_tensor_elements": 524288,
+        "vocabulary_matrix_outputs": 0
+      },
+      "dtype": "torch.float32",
+      "entries": 32,
+      "logits": [
+        64,
+        248070
+      ],
+      "original": {
+        "cumulative_new_output_bytes": 192668172,
+        "dispatches": 86,
+        "largest_new_tensor_elements": 15876480,
+        "vocabulary_matrix_outputs": 3
+      }
+    },
+    {
+      "candidate": {
+        "cumulative_new_output_bytes": 65365391,
+        "dispatches": 354,
+        "largest_new_tensor_elements": 524288,
+        "vocabulary_matrix_outputs": 0
+      },
+      "dtype": "torch.float32",
+      "entries": 32,
+      "logits": [
+        64,
+        248070
+      ],
+      "original": {
+        "cumulative_new_output_bytes": 192668172,
+        "dispatches": 86,
+        "largest_new_tensor_elements": 15876480,
+        "vocabulary_matrix_outputs": 3
+      }
+    },
+    {
+      "candidate": {
+        "cumulative_new_output_bytes": 65365391,
+        "dispatches": 354,
+        "largest_new_tensor_elements": 524288,
+        "vocabulary_matrix_outputs": 0
+      },
+      "dtype": "torch.float32",
+      "entries": 32,
+      "logits": [
+        64,
+        248070
+      ],
+      "original": {
+        "cumulative_new_output_bytes": 192668172,
+        "dispatches": 86,
+        "largest_new_tensor_elements": 15876480,
+        "vocabulary_matrix_outputs": 3
+      }
+    }
+  ],
+  "reader": {
+    "arm": "F1",
+    "checkpoint": "d2a158e9d702777f7a130bf659872e045f55328cae9a3c329f06c4532bc8a915",
+    "cycle": 4,
+    "positions": 4631290880,
+    "release": "a83bfd5fa60e089a9cf93d0e2c6e603ce17e65c9bc1799eefdde99615ed420cd",
+    "seed": 42,
+    "source": "2cf85a50c0eb0eb5c6977cd177d3eef297823326a5e128c2a089e736453c4b3f",
+    "step": 8834
+  },
+  "split": "train",
+  "tokens": 768,
+  "training": "cdee71dfbf8469edc8a5ee9e9a685fe4eda68cfb595c61c50df2d571bb557e93"
+}

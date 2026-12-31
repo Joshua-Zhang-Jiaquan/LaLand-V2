@@ -1,0 +1,143 @@
+{
+  "binding": {
+    "code": "2e6eae274f62999f5989f98ba3080e5c0c60837140b5cd163e2d39a560820771",
+    "evidence": "c23e02ca9b5ca3dc9715672fd1a572f9f74bc6be89c5642c1bee02577ff8de81",
+    "identity": {
+      "arm": "F2",
+      "checkpoint": "7dd4373474ce3b02db1b99e88102add2fd51e812f45f2530863c5efa80fb28b5",
+      "cycle": 4,
+      "positions": 1073741824,
+      "release": "a83bfd5fa60e089a9cf93d0e2c6e603ce17e65c9bc1799eefdde99615ed420cd",
+      "seed": 42,
+      "source": "2cf85a50c0eb0eb5c6977cd177d3eef297823326a5e128c2a089e736453c4b3f",
+      "step": 2048
+    },
+    "panel": "455dda4029b34952ab08e18054c56c4d6c31255749b4ebe0930af63812ab2c50",
+    "precision": "cpu-bf16",
+    "registration": "8c8a47ad74b4774793579db94277efc160a8f7e95d2afef6a548078b6602a522",
+    "torch": "2.8.0a0+5228986c39.nv25.06",
+    "version": "cycled-address-intervention-v1"
+  },
+  "implementation": "740b7eecae91dd52ff8a0a3c4a4a9654c67d884f3103de20c0ef6199eb43ff91",
+  "source_receipt": "101c4e3e4684c7cbd7f5f28e251ed49af5f074b2179c186a409a4973c5efc1f5",
+  "split": "development",
+  "tasks": {
+    "math": {
+      "causal_nll": {
+        "absolute": 0.005850990699125418,
+        "cpu": 2.0597309108429283,
+        "delta": -0.000786776161605802,
+        "gpu": 2.060517687004534,
+        "max_absolute": 0.044064998626708984
+      },
+      "exact": {
+        "cpu": 0,
+        "disagreements": 0,
+        "gpu": 0
+      },
+      "first": {
+        "cpu": 79,
+        "disagreements": 0,
+        "gpu": 79
+      },
+      "first_nll": {
+        "absolute": 0.005912007065489888,
+        "cpu": 1.4206332371104509,
+        "delta": -0.0004023502115160227,
+        "gpu": 1.4210355873219669,
+        "max_absolute": 0.11748337745666504
+      },
+      "questions": 128,
+      "tokens": 463
+    },
+    "related": {
+      "causal_nll": {
+        "absolute": 0.006334515288472176,
+        "cpu": 7.8965968787670135,
+        "delta": 0.0008401554077863693,
+        "gpu": 7.895756723359227,
+        "max_absolute": 0.031762123107910156
+      },
+      "exact": {
+        "cpu": 0,
+        "disagreements": 0,
+        "gpu": 0
+      },
+      "first": {
+        "cpu": 6,
+        "disagreements": 0,
+        "gpu": 6
+      },
+      "first_nll": {
+        "absolute": 0.004465743899345398,
+        "cpu": 8.114920193329453,
+        "delta": 0.00024754926562309265,
+        "gpu": 8.11467264406383,
+        "max_absolute": 0.03237795829772949
+      },
+      "questions": 128,
+      "tokens": 512
+    },
+    "span": {
+      "causal_nll": {
+        "absolute": 0.0003309909977176062,
+        "cpu": 0.2535222643147037,
+        "delta": 2.7175264968093416e-05,
+        "gpu": 0.2534950890497356,
+        "max_absolute": 0.017126083374023438
+      },
+      "exact": {
+        "cpu": 124,
+        "disagreements": 0,
+        "gpu": 124
+      },
+      "first": {
+        "cpu": 124,
+        "disagreements": 0,
+        "gpu": 124
+      },
+      "first_nll": {
+        "absolute": 0.00030241876331871254,
+        "cpu": 0.33888303213032955,
+        "delta": -0.00019763454177024187,
+        "gpu": 0.3390806666720998,
+        "max_absolute": 0.02392292022705078
+      },
+      "questions": 128,
+      "tokens": 512
+    },
+    "update": {
+      "causal_nll": {
+        "absolute": 0.0005349117263904191,
+        "cpu": 0.522808524246102,
+        "delta": -6.357821894198423e-05,
+        "gpu": 0.522872102465044,
+        "max_absolute": 0.014423370361328125
+      },
+      "exact": {
+        "cpu": 100,
+        "disagreements": 0,
+        "gpu": 100
+      },
+      "first": {
+        "cpu": 100,
+        "disagreements": 0,
+        "gpu": 100
+      },
+      "first_nll": {
+        "absolute": 0.0012153044847309502,
+        "cpu": 0.9438353066368563,
+        "delta": 0.00032724526704441814,
+        "gpu": 0.9435080613698119,
+        "max_absolute": 0.03728485107421875
+      },
+      "questions": 128,
+      "stale": {
+        "cpu": 22,
+        "disagreements": 0,
+        "gpu": 22
+      },
+      "tokens": 512
+    }
+  }
+}

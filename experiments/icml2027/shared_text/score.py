@@ -80,22 +80,26 @@ def progress(n):
 
 
 @torch.inference_mode()
+def score_one(net, head, seq):
+    x = torch.tensor([seq], dtype=torch.long)
+    with Groups() as groups:
+        hidden = net(input_ids=x, use_cache=False).last_hidden_state[
+            0, -TARGET - 1 : -1
+        ]
+    check(
+        groups.calls == net.config.layer_types.count("full_attention"), "missing SDPA"
+    )
+    return project(hidden, head, x[0, -TARGET:])
+
+
+@torch.inference_mode()
 def score_reference(subset, folder, model):
     verify(subset)
     net, head, info = reference(folder, model)
     print("verified weights and output projection", file=sys.stderr, flush=True)
     rows = []
     for meta, seq in subset:
-        x = torch.tensor([seq], dtype=torch.long)
-        with Groups() as groups:
-            hidden = net(input_ids=x, use_cache=False).last_hidden_state[
-                0, -TARGET - 1 : -1
-            ]
-        check(
-            groups.calls == net.config.layer_types.count("full_attention"),
-            "missing SDPA",
-        )
-        rows.append((meta, project(hidden, head, x[0, -TARGET:])))
+        rows.append((meta, score_one(net, head, seq)))
         progress(len(rows))
     return dict(**info, backend="sdpa-per-kv-head", **report(rows))
 

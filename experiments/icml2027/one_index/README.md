@@ -61,3 +61,11 @@ Reuse the [registered development texts](../shared_text/README.md). Each reader 
 python -B -m one_index.text --pilot "$PILOT" --primary "$PRIMARY" --base "$BASE" \
   --checkpoint "$CHECKPOINT" --expected "$PAYLOAD_SHA256"
 ```
+
+### Review before scoring
+
+A second review separated the effect of using 46 direct postings from the effect of redirecting the second address. Score the provisional direct pair as a third condition, using only its observed prefixes. Compare native against provisional, provisional against final, and native against final. The native comparison remains primary. Binary outcomes are hit counts with gain expressed as a proportion. Record changes to ordered pairs, including reorderings. Training reports list changed sets and reorderings separately.
+
+The initial prototype also included unranked residual postings in diagnostic shortlist positions after the selected pair. The revision excludes every unselected residual posting. The verified direct ranking supplies the remaining positions. This leaves both selected IDs unchanged. Reproduce the earlier training counts exactly before interpreting the new results. The cost report distinguishes packed training lookup, write-only commit and read-only queries. The counters for exact candidate comparisons are separate from novelty, distinctness and boundary hash checks.
+
+The revised implementation [reproduced the same training counts](training_counts.json) byte for byte after excluding unverified residual postings from diagnostic shortlist tails. A [timing recheck](cpu_recheck.json) compares both on the same inputs. The original `prefill_16384` label refers to packed lookup and index update for all blocks. A clean context commit uses the same write-only function for both variants. Its timing differences illustrate shared-host variability. In the second run, a single query cost 0.384 ms versus 0.880 ms at batch one and 0.844 ms versus 1.384 ms at batch eight. The proposed route is slower on these CPU queries. The packed and write measurements do not establish a speedup.

@@ -1,0 +1,7 @@
+# Execution checks
+
+The operational comparison uses CPU BF16 in evaluation mode, seed 42 and a single PyTorch thread. Use the original eight update documents in the frozen English then Chinese order. Bind the three layouts in baseline, world 0, world 1 order. Each response stores the two prompts in intact, moved order. Keep layouts, labels, page coordinates and individual responses private.
+
+Check the independent lexical result on every emitted prefix. Recompute the neural read in canonical page order when the order differs. Before proceeding past the first baseline question of each model, compare both prompt branches to a direct, independent full prefill. The selected order and all greedy IDs must match. Also report the first-token total variation distance and require it below 0.01, allowing floating point accumulation order to change. Repeat for the last question of the last document in both relocated layouts. This is a numerical spot check on six prompts per model. On failure stop and diagnose before interpreting effects. Do not replace any ambiguous case or drop an unfavorable comparison.
+
+These six extra prefills and six four-token decodes are validation overhead. Count them separately from the planned 404,736 writer positions and 3,072 generated positions. The lexical implementation used for parity also adds validation-only overhead. The observed number of extra neural read preparations for canonical ordering is recorded separately. No hardware speed claims follow from these counts.

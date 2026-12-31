@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="642" viewBox="0 0 1240 642" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Reader loss on 16 shared 4K texts against Qwen3.5-4B</title>
+<desc id="desc">All four readers improved on average. Qwen had lower loss on each of the 16 texts at both steps. Circles show reader loss minus Qwen at step 9,728. Squares show change in the gap since step 8,834. Whiskers give paired 95% intervals in bits per byte. This comparison covers 4K texts only. Training budgets are uncontrolled.</desc>
+<rect width="1240" height="642" fill="white"/>
+<text x="32.00" y="36.00" font-size="18" fill="#005F88" font-weight="700" text-anchor="start">LANGUAGE MODELING  ·  DEVELOPMENT</text>
+<text x="1208.00" y="36.00" font-size="19" fill="#435A6B" font-weight="400" text-anchor="end">16 paired texts  ·  15,312 target bytes  ·  4 domains</text>
+<text x="32.00" y="85.00" font-size="36" fill="#172D40" font-weight="700" text-anchor="start">4K loss against Qwen3.5-4B</text>
+<text x="32.00" y="120.00" font-size="20" fill="#435A6B" font-weight="400" text-anchor="start">Bits per byte  ·  Lower is better  ·  Equal domain weights</text>
+<text x="1208.00" y="84.00" font-size="23" fill="#172D40" font-weight="700" text-anchor="end">Fixed Qwen reference    0.5645</text>
+<text x="1208.00" y="120.00" font-size="20" fill="#435A6B" font-weight="400" text-anchor="end">95% interval   [0.4510, 0.6817]</text>
+<line x1="32.00" y1="142.00" x2="1208.00" y2="142.00" stroke="#435A6B" stroke-width="1.5"/>
+<text x="32.00" y="181.00" font-size="25" fill="#435A6B" font-weight="700" text-anchor="start">A</text>
+<text x="67.00" y="181.00" font-size="25" fill="#172D40" font-weight="700" text-anchor="start">Reader loss</text>
+<text x="32.00" y="214.00" font-size="20" fill="#435A6B" font-weight="400" text-anchor="start">At each checkpoint</text>
+<text x="376.00" y="181.00" font-size="25" fill="#435A6B" font-weight="700" text-anchor="start">B</text>
+<text x="411.00" y="181.00" font-size="25" fill="#172D40" font-weight="700" text-anchor="start">Remaining gap</text>
+<text x="376.00" y="214.00" font-size="20" fill="#435A6B" font-weight="400" text-anchor="start">Reader − Qwen at step 9,728</text>
+<text x="824.00" y="181.00" font-size="25" fill="#435A6B" font-weight="700" text-anchor="start">C</text>
+<text x="859.00" y="181.00" font-size="25" fill="#172D40" font-weight="700" text-anchor="start">Change in gap</text>
+<text x="824.00" y="214.00" font-size="20" fill="#435A6B" font-weight="400" text-anchor="start">Step 9,728 − step 8,834</text>
+<line x1="348.00" y1="161.00" x2="348.00" y2="514.00" stroke="#D2DFE7" stroke-width="1"/>
+<line x1="795.00" y1="161.00" x2="795.00" y2="514.00" stroke="#D2DFE7" stroke-width="1"/>
+<line x1="32.00" y1="326.00" x2="1208.00" y2="326.00" stroke="#E7EDF0" stroke-width="1"/>
+<line x1="32.00" y1="389.00" x2="1208.00" y2="389.00" stroke="#E7EDF0" stroke-width="1"/>
+<line x1="32.00" y1="452.00" x2="1208.00" y2="452.00" stroke="#E7EDF0" stroke-width="1"/>
+<text x="32.00" y="251.00" font-size="18" fill="#435A6B" font-weight="700" text-anchor="start">Reader</text>
+<text x="211.00" y="251.00" font-size="18" fill="#435A6B" font-weight="700" text-anchor="end">8,834</text>
+<text x="318.00" y="251.00" font-size="18" fill="#435A6B" font-weight="700" text-anchor="end">9,728</text>
+<text x="764.00" y="251.00" font-size="18" fill="#435A6B" font-weight="700" text-anchor="end">Gap</text>
+<text x="1208.00" y="251.00" font-size="18" fill="#435A6B" font-weight="700" text-anchor="end">Change</text>
+<line x1="32.00" y1="264.00" x2="1208.00" y2="264.00" stroke="#D2DFE7" stroke-width="1"/>
+<text x="392.00" y="251.00" font-size="18" fill="#435A6B" font-weight="400" text-anchor="middle">0</text>
+<line x1="392.00" y1="264.00" x2="392.00" y2="514.00" stroke="#435A6B" stroke-width="2"/>
+<text x="512.00" y="251.00" font-size="18" fill="#435A6B" font-weight="400" text-anchor="middle">0.5</text>
+<line x1="512.00" y1="264.00" x2="512.00" y2="514.00" stroke="#D2DFE7" stroke-width="1"/>
+<text x="632.00" y="251.00" font-size="18" fill="#435A6B" font-weight="400" text-anchor="middle">1.0</text>
+<line x1="632.00" y1="264.00" x2="632.00" y2="514.00" stroke="#D2DFE7" stroke-width="1"/>
+<text x="874.00" y="251.00" font-size="18" fill="#435A6B" font-weight="400" text-anchor="middle">−0.08</text>
+<line x1="874.00" y1="264.00" x2="874.00" y2="514.00" stroke="#D2DFE7" stroke-width="1"/>
+<text x="978.00" y="251.00" font-size="18" fill="#435A6B" font-weight="400" text-anchor="middle">−0.04</text>
+<line x1="978.00" y1="264.00" x2="978.00" y2="514.00" stroke="#D2DFE7" stroke-width="1"/>
+<text x="1082.00" y="251.00" font-size="18" fill="#435A6B" font-weight="400" text-anchor="middle">0</text>
+<line x1="1082.00" y1="264.00" x2="1082.00" y2="514.00" stroke="#435A6B" stroke-width="2"/>
+<text x="32.00" y="302.00" font-size="22" fill="#172D40" font-weight="700" text-anchor="start">F1</text>
+<text x="211.00" y="302.00" font-size="21" fill="#172D40" font-weight="400" text-anchor="end">1.3897</text>
+<text x="318.00" y="302.00" font-size="21" fill="#172D40" font-weight="400" text-anchor="end">1.3530</text>
+<g id="F1-gap_9728">
+<title>+0.788569 [+0.662307, +0.959361]</title>
+<line x1="550.95" y1="294.00" x2="622.25" y2="294.00" stroke="#A94513" stroke-width="3"/>
+<line x1="550.95" y1="287.00" x2="550.95" y2="301.00" stroke="#A94513" stroke-width="2"/>
+<line x1="622.25" y1="287.00" x2="622.25" y2="301.00" stroke="#A94513" stroke-width="2"/>
+<circle cx="581.26" cy="294" r="7" fill="#A94513"/>
+<text x="764.00" y="301.00" font-size="20" fill="#A94513" font-weight="700" text-anchor="end">+0.7886</text>
+</g>
+<g id="F1-gap_change">
+<title>-0.036614 [-0.075598, -0.016075]</title>
+<line x1="885.45" y1="294.00" x2="1040.21" y2="294.00" stroke="#005F88" stroke-width="3"/>
+<line x1="885.45" y1="287.00" x2="885.45" y2="301.00" stroke="#005F88" stroke-width="2"/>
+<line x1="1040.21" y1="287.00" x2="1040.21" y2="301.00" stroke="#005F88" stroke-width="2"/>
+<rect x="980.80" y="288" width="12" height="12" fill="#005F88"/>
+<text x="1208.00" y="301.00" font-size="20" fill="#005F88" font-weight="700" text-anchor="end">−0.0366</text>
+</g>
+<text x="32.00" y="365.00" font-size="22" fill="#172D40" font-weight="700" text-anchor="start">F2</text>
+<text x="211.00" y="365.00" font-size="21" fill="#172D40" font-weight="400" text-anchor="end">1.3932</text>
+<text x="318.00" y="365.00" font-size="21" fill="#172D40" font-weight="400" text-anchor="end">1.3558</text>
+<g id="F2-gap_9728">
+<title>+0.791351 [+0.674852, +0.959700]</title>
+<line x1="553.96" y1="357.00" x2="622.33" y2="357.00" stroke="#A94513" stroke-width="3"/>
+<line x1="553.96" y1="350.00" x2="553.96" y2="364.00" stroke="#A94513" stroke-width="2"/>
+<line x1="622.33" y1="350.00" x2="622.33" y2="364.00" stroke="#A94513" stroke-width="2"/>
+<circle cx="581.92" cy="357" r="7" fill="#A94513"/>
+<text x="764.00" y="364.00" font-size="20" fill="#A94513" font-weight="700" text-anchor="end">+0.7914</text>
+</g>
+<g id="F2-gap_change">
+<title>-0.037352 [-0.073628, -0.007553]</title>
+<line x1="890.57" y1="357.00" x2="1062.36" y2="357.00" stroke="#005F88" stroke-width="3"/>
+<line x1="890.57" y1="350.00" x2="890.57" y2="364.00" stroke="#005F88" stroke-width="2"/>
+<line x1="1062.36" y1="350.00" x2="1062.36" y2="364.00" stroke="#005F88" stroke-width="2"/>
+<rect x="978.88" y="351" width="12" height="12" fill="#005F88"/>
+<text x="1208.00" y="364.00" font-size="20" fill="#005F88" font-weight="700" text-anchor="end">−0.0374</text>
+</g>
+<text x="32.00" y="428.00" font-size="22" fill="#172D40" font-weight="700" text-anchor="start">H1</text>
+<text x="211.00" y="428.00" font-size="21" fill="#172D40" font-weight="400" text-anchor="end">1.4526</text>
+<text x="318.00" y="428.00" font-size="21" fill="#172D40" font-weight="400" text-anchor="end">1.4123</text>
+<g id="H1-gap_9728">
+<title>+0.847781 [+0.731455, +1.001707]</title>
+<line x1="567.55" y1="420.00" x2="632.41" y2="420.00" stroke="#A94513" stroke-width="3"/>
+<line x1="567.55" y1="413.00" x2="567.55" y2="427.00" stroke="#A94513" stroke-width="2"/>
+<line x1="632.41" y1="413.00" x2="632.41" y2="427.00" stroke="#A94513" stroke-width="2"/>
+<circle cx="595.47" cy="420" r="7" fill="#A94513"/>
+<text x="764.00" y="427.00" font-size="20" fill="#A94513" font-weight="700" text-anchor="end">+0.8478</text>
+</g>
+<g id="H1-gap_change">
+<title>-0.040342 [-0.084219, -0.013597]</title>
+<line x1="863.03" y1="420.00" x2="1046.65" y2="420.00" stroke="#005F88" stroke-width="3"/>
+<line x1="863.03" y1="413.00" x2="863.03" y2="427.00" stroke="#005F88" stroke-width="2"/>
+<line x1="1046.65" y1="413.00" x2="1046.65" y2="427.00" stroke="#005F88" stroke-width="2"/>
+<rect x="971.11" y="414" width="12" height="12" fill="#005F88"/>
+<text x="1208.00" y="427.00" font-size="20" fill="#005F88" font-weight="700" text-anchor="end">−0.0403</text>
+</g>
+<text x="32.00" y="491.00" font-size="22" fill="#172D40" font-weight="700" text-anchor="start">H2</text>
+<text x="211.00" y="491.00" font-size="21" fill="#172D40" font-weight="400" text-anchor="end">1.4717</text>
+<text x="318.00" y="491.00" font-size="21" fill="#172D40" font-weight="400" text-anchor="end">1.4395</text>
+<g id="H2-gap_9728">
+<title>+0.875031 [+0.749403, +1.042556]</title>
+<line x1="571.86" y1="483.00" x2="642.21" y2="483.00" stroke="#A94513" stroke-width="3"/>
+<line x1="571.86" y1="476.00" x2="571.86" y2="490.00" stroke="#A94513" stroke-width="2"/>
+<line x1="642.21" y1="476.00" x2="642.21" y2="490.00" stroke="#A94513" stroke-width="2"/>
+<circle cx="602.01" cy="483" r="7" fill="#A94513"/>
+<text x="764.00" y="490.00" font-size="20" fill="#A94513" font-weight="700" text-anchor="end">+0.8750</text>
+</g>
+<g id="H2-gap_change">
+<title>-0.032201 [-0.070361, -0.009873]</title>
+<line x1="899.06" y1="483.00" x2="1056.33" y2="483.00" stroke="#005F88" stroke-width="3"/>
+<line x1="899.06" y1="476.00" x2="899.06" y2="490.00" stroke="#005F88" stroke-width="2"/>
+<line x1="1056.33" y1="476.00" x2="1056.33" y2="490.00" stroke="#005F88" stroke-width="2"/>
+<rect x="992.28" y="477" width="12" height="12" fill="#005F88"/>
+<text x="1208.00" y="490.00" font-size="20" fill="#005F88" font-weight="700" text-anchor="end">−0.0322</text>
+</g>
+<line x1="32.00" y1="514.00" x2="1208.00" y2="514.00" stroke="#435A6B" stroke-width="1.5"/>
+<text x="32.00" y="548.00" font-size="20" fill="#435A6B" font-weight="400" text-anchor="start">Whiskers show paired 95% intervals from 10,000 draws. The two plots use different scales.</text>
+<text x="32.00" y="585.00" font-size="20" fill="#172D40" font-weight="700" text-anchor="start">All four readers improved on average. Qwen had lower loss on each of the 16 texts at both steps.</text>
+<text x="32.00" y="617.00" font-size="20" fill="#435A6B" font-weight="400" text-anchor="start">This comparison covers 4K texts only. Training budgets are uncontrolled.</text>
+</svg>

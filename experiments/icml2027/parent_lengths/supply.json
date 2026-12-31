@@ -1,0 +1,229 @@
+{
+  "by_domain": {
+    "en": {
+      "sizes": {
+        "over_limit": 0,
+        "rows": 8572855,
+        "too_short": 7372798,
+        "within_limits": 1200057
+      },
+      "windows": {
+        "131072": {
+          "minimum_shortfall": 1652,
+          "ordinary": 122,
+          "other_ceiling": 48,
+          "raw": 170,
+          "slots": 1699,
+          "widest_first_ceiling": 47
+        },
+        "262144": {
+          "minimum_shortfall": 824,
+          "ordinary": 3,
+          "other_ceiling": 1,
+          "raw": 4,
+          "slots": 825,
+          "widest_first_ceiling": 1
+        },
+        "524288": {
+          "minimum_shortfall": 461,
+          "ordinary": 0,
+          "other_ceiling": 0,
+          "raw": 0,
+          "slots": 461,
+          "widest_first_ceiling": 0
+        },
+        "65536": {
+          "minimum_shortfall": 6524,
+          "ordinary": 636,
+          "other_ceiling": 275,
+          "raw": 911,
+          "slots": 6751,
+          "widest_first_ceiling": 227
+        }
+      }
+    },
+    "math": {
+      "sizes": {
+        "over_limit": 0,
+        "rows": 3188930,
+        "too_short": 2312978,
+        "within_limits": 875952
+      },
+      "windows": {
+        "131072": {
+          "minimum_shortfall": 788,
+          "ordinary": 1420,
+          "other_ceiling": 962,
+          "raw": 2382,
+          "slots": 1682,
+          "widest_first_ceiling": 894
+        },
+        "262144": {
+          "minimum_shortfall": 793,
+          "ordinary": 101,
+          "other_ceiling": 68,
+          "raw": 169,
+          "slots": 861,
+          "widest_first_ceiling": 68
+        },
+        "524288": {
+          "minimum_shortfall": 412,
+          "ordinary": 4,
+          "other_ceiling": 0,
+          "raw": 4,
+          "slots": 412,
+          "widest_first_ceiling": 0
+        },
+        "65536": {
+          "minimum_shortfall": 4823,
+          "ordinary": 4313,
+          "other_ceiling": 2910,
+          "raw": 7223,
+          "slots": 6771,
+          "widest_first_ceiling": 1948
+        }
+      }
+    },
+    "qa": {
+      "sizes": {
+        "over_limit": 0,
+        "rows": 2338911,
+        "too_short": 1735247,
+        "within_limits": 603664
+      },
+      "windows": {
+        "131072": {
+          "minimum_shortfall": 1338,
+          "ordinary": 0,
+          "other_ceiling": 0,
+          "raw": 0,
+          "slots": 1338,
+          "widest_first_ceiling": 0
+        },
+        "262144": {
+          "minimum_shortfall": 692,
+          "ordinary": 0,
+          "other_ceiling": 0,
+          "raw": 0,
+          "slots": 692,
+          "widest_first_ceiling": 0
+        },
+        "524288": {
+          "minimum_shortfall": 317,
+          "ordinary": 0,
+          "other_ceiling": 0,
+          "raw": 0,
+          "slots": 317,
+          "widest_first_ceiling": 0
+        },
+        "65536": {
+          "minimum_shortfall": 5346,
+          "ordinary": 458,
+          "other_ceiling": 168,
+          "raw": 626,
+          "slots": 5514,
+          "widest_first_ceiling": 168
+        }
+      }
+    },
+    "zh": {
+      "sizes": {
+        "over_limit": 1,
+        "rows": 7573016,
+        "too_short": 6331508,
+        "within_limits": 1241507
+      },
+      "windows": {
+        "131072": {
+          "minimum_shortfall": 1422,
+          "ordinary": 16,
+          "other_ceiling": 4,
+          "raw": 20,
+          "slots": 1425,
+          "widest_first_ceiling": 3
+        },
+        "262144": {
+          "minimum_shortfall": 693,
+          "ordinary": 4,
+          "other_ceiling": 1,
+          "raw": 5,
+          "slots": 694,
+          "widest_first_ceiling": 1
+        },
+        "524288": {
+          "minimum_shortfall": 346,
+          "ordinary": 0,
+          "other_ceiling": 0,
+          "raw": 0,
+          "slots": 346,
+          "widest_first_ceiling": 0
+        },
+        "65536": {
+          "minimum_shortfall": 5519,
+          "ordinary": 60,
+          "other_ceiling": 25,
+          "raw": 85,
+          "slots": 5540,
+          "widest_first_ceiling": 21
+        }
+      }
+    }
+  },
+  "code": "26428b05acc5cafd37c801be310c755ad3cdd0b581e1769f5c9555e051d0f7a1",
+  "groups": 540,
+  "inputs": {
+    "builder": "5c6e92f653f066e171d82a064f849928e2235f541d3763cf54d50a2ad036e3d3",
+    "index": "427bbdfdbc436f158eabdcffd3b57c464ed445067187e55d5919326d818aac30",
+    "prior": {
+      "SOURCE_BOUND.md": "348d819c54d0e697a3b11dc19976df232d086e96e4a9153db1c2efce15a484f8",
+      "__init__.py": "f267864ca1b257bf2dafc52cd0c49795b572c053b40624714b50af063da5802f",
+      "opportunities.json": "aafa27aadbe5ae9ed1736f363f6042d73a0081fa5d9067200c3559d71ba04ae2",
+      "placement.json": "528a5ef2eb8bfa60778a6abb96d7a5c8529789874aa672a2a9ddc89595623dc2"
+    },
+    "provenance": "5ccabaa6f8efa3f216b2c78db66f5e633677cebe13985f61ea915529aca96fc4"
+  },
+  "projected_columns": [
+    "length"
+  ],
+  "scope": "Size-only ceiling in training groups. Other rows may be excluded, duplicated or already assigned.",
+  "sizes": {
+    "over_limit": 1,
+    "rows": 21673712,
+    "too_short": 17752531,
+    "within_limits": 3921180
+  },
+  "windows": {
+    "131072": {
+      "minimum_shortfall": 5200,
+      "ordinary": 1558,
+      "other_ceiling": 1014,
+      "raw": 2572,
+      "slots": 6144,
+      "widest_first_ceiling": 944
+    },
+    "262144": {
+      "minimum_shortfall": 3002,
+      "ordinary": 108,
+      "other_ceiling": 70,
+      "raw": 178,
+      "slots": 3072,
+      "widest_first_ceiling": 70
+    },
+    "524288": {
+      "minimum_shortfall": 1536,
+      "ordinary": 4,
+      "other_ceiling": 0,
+      "raw": 4,
+      "slots": 1536,
+      "widest_first_ceiling": 0
+    },
+    "65536": {
+      "minimum_shortfall": 22212,
+      "ordinary": 5467,
+      "other_ceiling": 3378,
+      "raw": 8845,
+      "slots": 24576,
+      "widest_first_ceiling": 2364
+    }
+  }
+}

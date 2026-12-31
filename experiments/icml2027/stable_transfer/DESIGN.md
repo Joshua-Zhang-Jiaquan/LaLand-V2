@@ -1,0 +1,17 @@
+# Conditional transfer of a calibrated copy state to step 8,834
+
+**31 December 2026. Prospective secondary study.** This document fixes the development comparison before the [new training-only qualification](../stable_copy/DESIGN.md) is complete. It cannot authorize access by itself. Keep [the original failure](../copy_late/README.md) intact. The earlier [2,048 result](../copy_state/TRANSFER.md) motivates this measurement. Do not select a checkpoint, target subset or correction on this panel.
+
+## Entry requirements
+
+Require all 512 authenticated training observations, the tighter 0.00002 scoring bound at every position and the positive 16K lower bounds for static minus recurrent and original minus recurrent in the new training-only replay. Confirm a byte-identical receipt replay. Recompute the independent literal reference on all three registered training inputs. Require all eight model variants and both primary contrasts within 1e−8, normalization error below 1e−10 and the two-level arithmetic within 0.00002. Require successful prefix isolation at offsets 0 and 11. Record a separate decision and pin the training report and audit before touching any development input. A failure stops the study. Never modify the production scorer or require access to sealed data.
+
+## Fixed measurement
+
+Use F2 cycle four, seed 42, step 8,834, CPU BF16. All coefficients stay fixed. Use the same last 256 positions from each of the 236 registered development documents, 59 per domain, at 4K and 16K. Compare the original head A, intercept B, static model C, scalar recurrence D, D with the state clamped to zero, and the registered last-residual, past-gate and position controls. Use every document and the [unchanged state update](../copy_state/README.md). No additional fitting, target filtering, threshold search or generated texts.
+
+Primary is **C minus D at 16K** on every prediction slot. Also report A minus D, all registered controls, first versus later slots, 4K minus 16K and differences between the two lengths. A secondary comparison applies the original 2,048 training coefficients to these same late model outputs, without refitting. Report C minus D with these older coefficients and the change in D loss from old to current coefficients. This separates a reusable calibration from a late refit. Do not infer causality from the checkpoint contrast. Use 10,000 paired bootstrap samples of documents within domain at seed 42 for every contrast, weighting all domains equally.
+
+Use exact FP64 mixture losses conditional on the same BF16 outputs. Recheck both new FP32 paths against FP64 and each other within 0.00002 on every target. Report the old arithmetic's failures separately. Recompute all late variants using the full literal vocabulary and future mutations for the first document of each domain at both widths. Use the same three numerical thresholds as in the training check. Require mean absolute CPU to original GPU document discrepancy below 0.02 and maximum below 0.1 at each length. Keep individual rows private.
+
+A local recurrence benefit requires positive lower bounds for C minus D, A minus D and clamped minus D on the late 16K comparison. A gain in longer context requires independent evidence from the change between lengths and D's own comparison to cropping. Even a successful result is exploratory because this panel has been reused. A deployment or training recommendation requires generation and accelerator evidence separately.

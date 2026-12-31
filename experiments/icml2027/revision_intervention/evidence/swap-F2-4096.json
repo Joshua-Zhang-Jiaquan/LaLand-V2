@@ -1,0 +1,215 @@
+{
+  "binding": {
+    "code": "ac525aff002fb8fcf269ddb3387f258f4227700927f1c8620533780beb13ca64",
+    "identity": {
+      "arm": "F2",
+      "checkpoint": "be8b3355691963a3b4eaf95c9ffc2c53f9bf50a668362b43f35e4631ac6f064b",
+      "cycle": 4,
+      "positions": 2147483648,
+      "release": "a83bfd5fa60e089a9cf93d0e2c6e603ce17e65c9bc1799eefdde99615ed420cd",
+      "seed": 42,
+      "source": "2cf85a50c0eb0eb5c6977cd177d3eef297823326a5e128c2a089e736453c4b3f",
+      "step": 4096
+    },
+    "precision": "cpu-bf16",
+    "registration": "8c8a47ad74b4774793579db94277efc160a8f7e95d2afef6a548078b6602a522",
+    "source": "31cddb38d392378190ea4a8976702940a740d2fec3fd9887cca0e1285d585378",
+    "version": "linked-order-v1"
+  },
+  "draws": 10000,
+  "receipt": "9a69603accad7967ce2a6c2046aa4fe6b86eeaf01350733c6aa8498af65b0fbf",
+  "results": {
+    "dual_eligible": 111,
+    "earlier_changes": 93,
+    "earlier_minus_later": {
+      "latest_gain": {
+        "better": 0,
+        "equal": 30,
+        "gain": -0.765625,
+        "interval": [
+          -0.875,
+          -0.6484375
+        ],
+        "languages": {
+          "chinese": -0.859375,
+          "english": -0.671875
+        },
+        "worse": 98
+      },
+      "stale_reduction": {
+        "better": 0,
+        "equal": 30,
+        "gain": -0.765625,
+        "interval": [
+          -0.875,
+          -0.6484375
+        ],
+        "languages": {
+          "chinese": -0.859375,
+          "english": -0.671875
+        },
+        "worse": 98
+      }
+    },
+    "earlier_minus_native": {
+      "latest_gain": {
+        "better": 0,
+        "equal": 48,
+        "gain": -0.625,
+        "interval": [
+          -0.7421875,
+          -0.5078125
+        ],
+        "languages": {
+          "chinese": -0.671875,
+          "english": -0.578125
+        },
+        "worse": 80
+      },
+      "stale_reduction": {
+        "better": 0,
+        "equal": 48,
+        "gain": -0.625,
+        "interval": [
+          -0.7421875,
+          -0.5078125
+        ],
+        "languages": {
+          "chinese": -0.671875,
+          "english": -0.578125
+        },
+        "worse": 80
+      }
+    },
+    "eligible": 116,
+    "gpu": {
+      "languages": {
+        "chinese": {
+          "latest": 48,
+          "other": 3,
+          "stale": 13
+        },
+        "english": {
+          "latest": 49,
+          "other": 3,
+          "stale": 12
+        }
+      },
+      "total": {
+        "latest": 97,
+        "other": 6,
+        "stale": 25
+      }
+    },
+    "gpu_disagreements": 0,
+    "later_changes": 23,
+    "later_minus_native": {
+      "latest_gain": {
+        "better": 18,
+        "equal": 110,
+        "gain": 0.140625,
+        "interval": [
+          0.1171875,
+          0.1640625
+        ],
+        "languages": {
+          "chinese": 0.1875,
+          "english": 0.09375
+        },
+        "worse": 0
+      },
+      "stale_reduction": {
+        "better": 18,
+        "equal": 110,
+        "gain": 0.140625,
+        "interval": [
+          0.1171875,
+          0.1640625
+        ],
+        "languages": {
+          "chinese": 0.1875,
+          "english": 0.09375
+        },
+        "worse": 0
+      }
+    },
+    "observed": {
+      "earlier": {
+        "distinct_first": 128,
+        "dual_latest": 7,
+        "dual_stale": 104,
+        "first_latest": 17,
+        "first_stale": 105,
+        "languages": {
+          "chinese": {
+            "latest": 5,
+            "other": 3,
+            "stale": 56
+          },
+          "english": {
+            "latest": 12,
+            "other": 3,
+            "stale": 49
+          }
+        },
+        "mean_first_log_odds": -0.3124349005520344,
+        "total": {
+          "latest": 17,
+          "other": 6,
+          "stale": 105
+        }
+      },
+      "later": {
+        "distinct_first": 128,
+        "dual_latest": 105,
+        "dual_stale": 6,
+        "first_latest": 115,
+        "first_stale": 7,
+        "languages": {
+          "chinese": {
+            "latest": 60,
+            "other": 3,
+            "stale": 1
+          },
+          "english": {
+            "latest": 55,
+            "other": 3,
+            "stale": 6
+          }
+        },
+        "mean_first_log_odds": 1.6574953868985176,
+        "total": {
+          "latest": 115,
+          "other": 6,
+          "stale": 7
+        }
+      },
+      "native": {
+        "distinct_first": 128,
+        "dual_latest": 87,
+        "dual_stale": 24,
+        "first_latest": 97,
+        "first_stale": 25,
+        "languages": {
+          "chinese": {
+            "latest": 48,
+            "other": 3,
+            "stale": 13
+          },
+          "english": {
+            "latest": 49,
+            "other": 3,
+            "stale": 12
+          }
+        },
+        "mean_first_log_odds": 1.3051139488816261,
+        "total": {
+          "latest": 97,
+          "other": 6,
+          "stale": 25
+        }
+      }
+    }
+  },
+  "split": "development"
+}

@@ -1,0 +1,3008 @@
+{
+  "batch": 1,
+  "bootstrap_document_draws": 10000,
+  "correctness_sha256": "e4f09900b642849147fe5049825d8b12cc1be1c4019136f11a89f9b9316cccd2",
+  "costs": {
+    "read_256": {
+      "contiguous": {
+        "archive_chunks": [
+          3,
+          4,
+          4,
+          5,
+          4,
+          5,
+          5,
+          6
+        ],
+        "calls": 8,
+        "extra_per_positive_cutoff_query": {
+          "gate_address_checks": 124,
+          "gate_cached_id_slots": 2,
+          "gate_eight_checks": 0,
+          "gate_four_checks": 0,
+          "gate_pair_checks": 0,
+          "gate_queries": 1,
+          "gate_rank_slots": 62,
+          "gate_token_comparisons": 96
+        },
+        "logical_tensor_bytes": {
+          "cached_pair_rows_per_call": 128,
+          "gate_match_masks_per_call": 96,
+          "gathered_candidates_per_call": 3968,
+          "index_per_state": 6291456,
+          "largest_logical_id_archive": 65408,
+          "native_token_equality_per_call": 15872,
+          "prebuilt_indices": 50331648,
+          "ranking_per_call": 496
+        },
+        "meter": {
+          "adjacent_pair_checks": 111600,
+          "archive_gather_bytes": 145152,
+          "gate_address_checks": 992,
+          "gate_cached_id_slots": 16,
+          "gate_eight_checks": 0,
+          "gate_four_checks": 0,
+          "gate_pair_checks": 0,
+          "gate_queries": 8,
+          "gate_rank_slots": 496,
+          "gate_token_comparisons": 768,
+          "index_snapshot_bytes": 0,
+          "posting_probes": 496,
+          "posting_write_offers": 0,
+          "prior_posting_reads": 496,
+          "sorted_events": 0,
+          "token_comparisons": 126976
+        },
+        "native_per_query": {
+          "adjacent_pair_checks": 13950,
+          "archive_gather_bytes_per_chunk": 4032,
+          "posting_probes": 62,
+          "token_comparisons": 15872
+        },
+        "queries": 8
+      },
+      "cued": {
+        "archive_chunks": [
+          3,
+          4,
+          4,
+          5,
+          4,
+          5,
+          5,
+          6
+        ],
+        "calls": 8,
+        "extra_per_positive_cutoff_query": {
+          "gate_address_checks": 124,
+          "gate_cached_id_slots": 2,
+          "gate_eight_checks": 144,
+          "gate_four_checks": 312,
+          "gate_pair_checks": 420,
+          "gate_queries": 1,
+          "gate_rank_slots": 62,
+          "gate_token_comparisons": 480
+        },
+        "logical_tensor_bytes": {
+          "cached_pair_rows_per_call": 128,
+          "gate_match_masks_per_call": 1356,
+          "gathered_candidates_per_call": 3968,
+          "index_per_state": 6291456,
+          "largest_logical_id_archive": 65408,
+          "native_token_equality_per_call": 15872,
+          "prebuilt_indices": 50331648,
+          "ranking_per_call": 496
+        },
+        "meter": {
+          "adjacent_pair_checks": 111600,
+          "archive_gather_bytes": 145152,
+          "gate_address_checks": 992,
+          "gate_cached_id_slots": 16,
+          "gate_eight_checks": 1152,
+          "gate_four_checks": 2496,
+          "gate_pair_checks": 3360,
+          "gate_queries": 8,
+          "gate_rank_slots": 496,
+          "gate_token_comparisons": 3840,
+          "index_snapshot_bytes": 0,
+          "posting_probes": 496,
+          "posting_write_offers": 0,
+          "prior_posting_reads": 496,
+          "sorted_events": 0,
+          "token_comparisons": 126976
+        },
+        "native_per_query": {
+          "adjacent_pair_checks": 13950,
+          "archive_gather_bytes_per_chunk": 4032,
+          "posting_probes": 62,
+          "token_comparisons": 15872
+        },
+        "queries": 8
+      },
+      "lexical": {
+        "archive_chunks": [
+          3,
+          4,
+          4,
+          5,
+          4,
+          5,
+          5,
+          6
+        ],
+        "calls": 8,
+        "extra_per_positive_cutoff_query": {
+          "gate_address_checks": 0,
+          "gate_cached_id_slots": 0,
+          "gate_eight_checks": 0,
+          "gate_four_checks": 0,
+          "gate_pair_checks": 0,
+          "gate_queries": 0,
+          "gate_rank_slots": 0,
+          "gate_token_comparisons": 0
+        },
+        "logical_tensor_bytes": {
+          "cached_pair_rows_per_call": 0,
+          "gate_match_masks_per_call": 0,
+          "gathered_candidates_per_call": 3968,
+          "index_per_state": 6291456,
+          "largest_logical_id_archive": 65408,
+          "native_token_equality_per_call": 15872,
+          "prebuilt_indices": 50331648,
+          "ranking_per_call": 496
+        },
+        "meter": {
+          "adjacent_pair_checks": 111600,
+          "archive_gather_bytes": 145152,
+          "gate_address_checks": 0,
+          "gate_cached_id_slots": 0,
+          "gate_eight_checks": 0,
+          "gate_four_checks": 0,
+          "gate_pair_checks": 0,
+          "gate_queries": 0,
+          "gate_rank_slots": 0,
+          "gate_token_comparisons": 0,
+          "index_snapshot_bytes": 0,
+          "posting_probes": 496,
+          "posting_write_offers": 0,
+          "prior_posting_reads": 496,
+          "sorted_events": 0,
+          "token_comparisons": 126976
+        },
+        "native_per_query": {
+          "adjacent_pair_checks": 13950,
+          "archive_gather_bytes_per_chunk": 4032,
+          "posting_probes": 62,
+          "token_comparisons": 15872
+        },
+        "queries": 8
+      }
+    },
+    "train_chunk": {
+      "contiguous": {
+        "archive_chunks": [
+          1
+        ],
+        "calls": 1,
+        "extra_per_positive_cutoff_query": {
+          "gate_address_checks": 124,
+          "gate_cached_id_slots": 2,
+          "gate_eight_checks": 0,
+          "gate_four_checks": 0,
+          "gate_pair_checks": 0,
+          "gate_queries": 1,
+          "gate_rank_slots": 62,
+          "gate_token_comparisons": 96
+        },
+        "logical_tensor_bytes": {
+          "cached_pair_rows_per_call": 49152,
+          "gate_match_masks_per_call": 36864,
+          "gathered_candidates_per_call": 2031616,
+          "index_per_state": 6291456,
+          "largest_logical_id_archive": 65536,
+          "native_token_equality_per_call": 8126464,
+          "prebuilt_indices": 0,
+          "ranking_per_call": 253952
+        },
+        "meter": {
+          "adjacent_pair_checks": 7142400,
+          "archive_gather_bytes": 2064384,
+          "gate_address_checks": 47616,
+          "gate_cached_id_slots": 768,
+          "gate_eight_checks": 0,
+          "gate_four_checks": 0,
+          "gate_pair_checks": 0,
+          "gate_queries": 384,
+          "gate_rank_slots": 23808,
+          "gate_token_comparisons": 36864,
+          "index_snapshot_bytes": 6291456,
+          "posting_probes": 31744,
+          "posting_write_offers": 95232,
+          "prior_posting_reads": 0,
+          "sorted_events": 31744,
+          "token_comparisons": 8126464
+        },
+        "native_per_query": {
+          "adjacent_pair_checks": 13950,
+          "archive_gather_bytes_per_chunk": 4032,
+          "posting_probes": 62,
+          "token_comparisons": 15872
+        },
+        "queries": 512
+      },
+      "cued": {
+        "archive_chunks": [
+          1
+        ],
+        "calls": 1,
+        "extra_per_positive_cutoff_query": {
+          "gate_address_checks": 124,
+          "gate_cached_id_slots": 2,
+          "gate_eight_checks": 144,
+          "gate_four_checks": 312,
+          "gate_pair_checks": 420,
+          "gate_queries": 1,
+          "gate_rank_slots": 62,
+          "gate_token_comparisons": 480
+        },
+        "logical_tensor_bytes": {
+          "cached_pair_rows_per_call": 49152,
+          "gate_match_masks_per_call": 520704,
+          "gathered_candidates_per_call": 2031616,
+          "index_per_state": 6291456,
+          "largest_logical_id_archive": 65536,
+          "native_token_equality_per_call": 8126464,
+          "prebuilt_indices": 0,
+          "ranking_per_call": 253952
+        },
+        "meter": {
+          "adjacent_pair_checks": 7142400,
+          "archive_gather_bytes": 2064384,
+          "gate_address_checks": 47616,
+          "gate_cached_id_slots": 768,
+          "gate_eight_checks": 55296,
+          "gate_four_checks": 119808,
+          "gate_pair_checks": 161280,
+          "gate_queries": 384,
+          "gate_rank_slots": 23808,
+          "gate_token_comparisons": 184320,
+          "index_snapshot_bytes": 6291456,
+          "posting_probes": 31744,
+          "posting_write_offers": 95232,
+          "prior_posting_reads": 0,
+          "sorted_events": 31744,
+          "token_comparisons": 8126464
+        },
+        "native_per_query": {
+          "adjacent_pair_checks": 13950,
+          "archive_gather_bytes_per_chunk": 4032,
+          "posting_probes": 62,
+          "token_comparisons": 15872
+        },
+        "queries": 512
+      },
+      "lexical": {
+        "archive_chunks": [
+          1
+        ],
+        "calls": 1,
+        "extra_per_positive_cutoff_query": {
+          "gate_address_checks": 0,
+          "gate_cached_id_slots": 0,
+          "gate_eight_checks": 0,
+          "gate_four_checks": 0,
+          "gate_pair_checks": 0,
+          "gate_queries": 0,
+          "gate_rank_slots": 0,
+          "gate_token_comparisons": 0
+        },
+        "logical_tensor_bytes": {
+          "cached_pair_rows_per_call": 0,
+          "gate_match_masks_per_call": 0,
+          "gathered_candidates_per_call": 2031616,
+          "index_per_state": 6291456,
+          "largest_logical_id_archive": 65536,
+          "native_token_equality_per_call": 8126464,
+          "prebuilt_indices": 0,
+          "ranking_per_call": 253952
+        },
+        "meter": {
+          "adjacent_pair_checks": 7142400,
+          "archive_gather_bytes": 2064384,
+          "gate_address_checks": 0,
+          "gate_cached_id_slots": 0,
+          "gate_eight_checks": 0,
+          "gate_four_checks": 0,
+          "gate_pair_checks": 0,
+          "gate_queries": 0,
+          "gate_rank_slots": 0,
+          "gate_token_comparisons": 0,
+          "index_snapshot_bytes": 6291456,
+          "posting_probes": 31744,
+          "posting_write_offers": 95232,
+          "prior_posting_reads": 0,
+          "sorted_events": 31744,
+          "token_comparisons": 8126464
+        },
+        "native_per_query": {
+          "adjacent_pair_checks": 13950,
+          "archive_gather_bytes_per_chunk": 4032,
+          "posting_probes": 62,
+          "token_comparisons": 15872
+        },
+        "queries": 512
+      }
+    }
+  },
+  "documents": 8,
+  "estimates": {
+    "read_256": {
+      "process_ns": {
+        "latency_ns": {
+          "contiguous": {
+            "ci95": [
+              5763715.5,
+              5811805.0
+            ],
+            "estimate": 5786208.5
+          },
+          "cued": {
+            "ci95": [
+              6024564.5,
+              6066300.0
+            ],
+            "estimate": 6038038.0
+          },
+          "lexical": {
+            "ci95": [
+              4505827.0,
+              4527494.0
+            ],
+            "estimate": 4511492.25
+          }
+        },
+        "paired": {
+          "contiguous_vs_lexical": {
+            "delta_ns": {
+              "ci95": [
+                1268746.5,
+                1301428.75
+              ],
+              "estimate": 1280020.75
+            },
+            "ratio": {
+              "ci95": [
+                1.280723611733793,
+                1.2872493632654793
+              ],
+              "estimate": 1.2823853509031382
+            }
+          },
+          "cued_vs_contiguous": {
+            "delta_ns": {
+              "ci95": [
+                239942.0,
+                274723.5
+              ],
+              "estimate": 255399.0
+            },
+            "ratio": {
+              "ci95": [
+                1.0414513867087285,
+                1.0474250882319383
+              ],
+              "estimate": 1.0442263241590448
+            }
+          },
+          "cued_vs_lexical": {
+            "delta_ns": {
+              "ci95": [
+                1509767.0,
+                1540852.0
+              ],
+              "estimate": 1525044.0
+            },
+            "ratio": {
+              "ci95": [
+                1.3337682454530992,
+                1.341009076285966
+              ],
+              "estimate": 1.3375234486587555
+            }
+          }
+        }
+      },
+      "wall_ns": {
+        "latency_ns": {
+          "contiguous": {
+            "ci95": [
+              5765633.0,
+              5813594.0
+            ],
+            "estimate": 5788179.75
+          },
+          "cued": {
+            "ci95": [
+              6026476.5,
+              6068644.5
+            ],
+            "estimate": 6040063.5
+          },
+          "lexical": {
+            "ci95": [
+              4507509.0,
+              4529252.0
+            ],
+            "estimate": 4513308.75
+          }
+        },
+        "paired": {
+          "contiguous_vs_lexical": {
+            "delta_ns": {
+              "ci95": [
+                1269129.5,
+                1302143.0
+              ],
+              "estimate": 1282603.0
+            },
+            "ratio": {
+              "ci95": [
+                1.28063107331061,
+                1.2875944752057091
+              ],
+              "estimate": 1.2822480374275744
+            }
+          },
+          "cued_vs_contiguous": {
+            "delta_ns": {
+              "ci95": [
+                241443.5,
+                274784.0
+              ],
+              "estimate": 255571.0
+            },
+            "ratio": {
+              "ci95": [
+                1.0416611638479836,
+                1.0471825282237393
+              ],
+              "estimate": 1.044241122707259
+            }
+          },
+          "cued_vs_lexical": {
+            "delta_ns": {
+              "ci95": [
+                1511388.5,
+                1540618.75
+              ],
+              "estimate": 1525260.5
+            },
+            "ratio": {
+              "ci95": [
+                1.3339835219770293,
+                1.3409325001215637
+              ],
+              "estimate": 1.3374773245089746
+            }
+          }
+        }
+      }
+    },
+    "train_chunk": {
+      "process_ns": {
+        "latency_ns": {
+          "contiguous": {
+            "ci95": [
+              46117848.5,
+              46939839.0
+            ],
+            "estimate": 46427184.25
+          },
+          "cued": {
+            "ci95": [
+              46707373.5,
+              47666245.5
+            ],
+            "estimate": 47148702.5
+          },
+          "lexical": {
+            "ci95": [
+              43083386.0,
+              43858618.75
+            ],
+            "estimate": 43413479.0
+          }
+        },
+        "paired": {
+          "contiguous_vs_lexical": {
+            "delta_ns": {
+              "ci95": [
+                2664345.0,
+                3200269.5
+              ],
+              "estimate": 2825349.5
+            },
+            "ratio": {
+              "ci95": [
+                1.0607843745663477,
+                1.0741885756830634
+              ],
+              "estimate": 1.0655181830814957
+            }
+          },
+          "cued_vs_contiguous": {
+            "delta_ns": {
+              "ci95": [
+                151112.0,
+                1132507.0
+              ],
+              "estimate": 797305.75
+            },
+            "ratio": {
+              "ci95": [
+                1.0033329452350768,
+                1.0244038243203661
+              ],
+              "estimate": 1.0171660489955983
+            }
+          },
+          "cued_vs_lexical": {
+            "delta_ns": {
+              "ci95": [
+                3089574.0,
+                4179766.0
+              ],
+              "estimate": 3710952.0
+            },
+            "ratio": {
+              "ci95": [
+                1.0710231599002982,
+                1.0977763048739615
+              ],
+              "estimate": 1.085666197645768
+            }
+          }
+        }
+      },
+      "wall_ns": {
+        "latency_ns": {
+          "contiguous": {
+            "ci95": [
+              46123684.5,
+              46945677.0
+            ],
+            "estimate": 46433018.25
+          },
+          "cued": {
+            "ci95": [
+              46720498.5,
+              47672562.5
+            ],
+            "estimate": 47155112.0
+          },
+          "lexical": {
+            "ci95": [
+              43091749.5,
+              43865445.75
+            ],
+            "estimate": 43419979.25
+          }
+        },
+        "paired": {
+          "contiguous_vs_lexical": {
+            "delta_ns": {
+              "ci95": [
+                2663655.0,
+                3200141.5
+              ],
+              "estimate": 2831599.75
+            },
+            "ratio": {
+              "ci95": [
+                1.0606823371848342,
+                1.074166714686771
+              ],
+              "estimate": 1.0656509000974133
+            }
+          },
+          "cued_vs_contiguous": {
+            "delta_ns": {
+              "ci95": [
+                152371.0,
+                1133119.0
+              ],
+              "estimate": 797167.75
+            },
+            "ratio": {
+              "ci95": [
+                1.0033593753487673,
+                1.0244141795196464
+              ],
+              "estimate": 1.017160740730827
+            }
+          },
+          "cued_vs_lexical": {
+            "delta_ns": {
+              "ci95": [
+                3088432.5,
+                4187690.75
+              ],
+              "estimate": 3713956.25
+            },
+            "ratio": {
+              "ci95": [
+                1.0709837314742874,
+                1.0980440246462693
+              ],
+              "estimate": 1.085622906550289
+            }
+          }
+        }
+      }
+    }
+  },
+  "length": 16384,
+  "machine": "x86_64",
+  "observations": [
+    {
+      "proof": {
+        "different_pairs": {
+          "read_256": {
+            "contiguous_vs_lexical": 4,
+            "cued_vs_contiguous": 2,
+            "cued_vs_lexical": 2
+          },
+          "train_chunk": {
+            "contiguous_vs_lexical": 112,
+            "cued_vs_contiguous": 2,
+            "cued_vs_lexical": 110
+          }
+        },
+        "input_sha256": "8da478aeb5e3283a95fc923f91dc8036b0861f007589edad38cbd76b972fe7df",
+        "rank_sha256": {
+          "read_256": {
+            "contiguous": "7d72a663dc25ce7de5c3f611af01d5a14e3b26a9811dc4d6c6e8bf0cc6576e3d",
+            "cued": "73983fc1cdcc32d9eae31b05a7c2ca3874d7974a3871eb43a209eb3261b9d8db",
+            "lexical": "1a70fd4a64f195634dfc5ac56f0ae0fe09bafba4c8acb898d5662d0c24e3afe0"
+          },
+          "train_chunk": {
+            "contiguous": "ab13ab47f554e823fc62dd26534fb67ecc14c7b3a71afe77cfd4d9a159136210",
+            "cued": "f1fdb234186123b3d6c2532a09b3402bd427281a44eeddc696a4dc73ef1d6da8",
+            "lexical": "46718b25e155505b285529093e6d848d77187044eb89b249625af22bf9f06984"
+          }
+        },
+        "state_sha256": "8e5e95a0a5134fdce14108eb5ef86f27c35a4483e125bad50b1b024bd7f53db5"
+      },
+      "setup_wall_ns": 52736464,
+      "trials": {
+        "read_256": [
+          {
+            "order": [
+              "lexical",
+              "contiguous",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5884711,
+                "wall_ns": 5887204
+              },
+              "cued": {
+                "process_ns": 6156492,
+                "wall_ns": 6158492
+              },
+              "lexical": {
+                "process_ns": 4602546,
+                "wall_ns": 4606868
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "lexical",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5861909,
+                "wall_ns": 5864048
+              },
+              "cued": {
+                "process_ns": 6151859,
+                "wall_ns": 6154020
+              },
+              "lexical": {
+                "process_ns": 4557568,
+                "wall_ns": 4559045
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "cued",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5793124,
+                "wall_ns": 5795117
+              },
+              "cued": {
+                "process_ns": 6072965,
+                "wall_ns": 6074929
+              },
+              "lexical": {
+                "process_ns": 4542314,
+                "wall_ns": 4544074
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "cued",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5833605,
+                "wall_ns": 5848189
+              },
+              "cued": {
+                "process_ns": 6105127,
+                "wall_ns": 6107580
+              },
+              "lexical": {
+                "process_ns": 4533029,
+                "wall_ns": 4534709
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "lexical",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5872735,
+                "wall_ns": 5874667
+              },
+              "cued": {
+                "process_ns": 6071545,
+                "wall_ns": 6073417
+              },
+              "lexical": {
+                "process_ns": 4525130,
+                "wall_ns": 4526637
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "contiguous",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5774933,
+                "wall_ns": 5777027
+              },
+              "cued": {
+                "process_ns": 6086844,
+                "wall_ns": 6088533
+              },
+              "lexical": {
+                "process_ns": 4541476,
+                "wall_ns": 4543143
+              }
+            }
+          }
+        ],
+        "train_chunk": [
+          {
+            "order": [
+              "cued",
+              "contiguous",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 47940004,
+                "wall_ns": 47980257
+              },
+              "cued": {
+                "process_ns": 47402940,
+                "wall_ns": 47411284
+              },
+              "lexical": {
+                "process_ns": 42928178,
+                "wall_ns": 42933925
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "contiguous",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 47317463,
+                "wall_ns": 47322873
+              },
+              "cued": {
+                "process_ns": 47068083,
+                "wall_ns": 47073524
+              },
+              "lexical": {
+                "process_ns": 44912902,
+                "wall_ns": 44919215
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "lexical",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 46902449,
+                "wall_ns": 46907481
+              },
+              "cued": {
+                "process_ns": 46888963,
+                "wall_ns": 46894156
+              },
+              "lexical": {
+                "process_ns": 42822424,
+                "wall_ns": 42828965
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "lexical",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 45432712,
+                "wall_ns": 45437921
+              },
+              "cued": {
+                "process_ns": 47847262,
+                "wall_ns": 47853136
+              },
+              "lexical": {
+                "process_ns": 43223417,
+                "wall_ns": 43229832
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "cued",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 46581587,
+                "wall_ns": 46587753
+              },
+              "cued": {
+                "process_ns": 48671293,
+                "wall_ns": 48677160
+              },
+              "lexical": {
+                "process_ns": 43647904,
+                "wall_ns": 43654233
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "cued",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 46664835,
+                "wall_ns": 46670781
+              },
+              "cued": {
+                "process_ns": 47116926,
+                "wall_ns": 47123011
+              },
+              "lexical": {
+                "process_ns": 44290859,
+                "wall_ns": 44297580
+              }
+            }
+          }
+        ]
+      },
+      "workload_order": [
+        "train_chunk",
+        "read_256"
+      ]
+    },
+    {
+      "proof": {
+        "different_pairs": {
+          "read_256": {
+            "contiguous_vs_lexical": 4,
+            "cued_vs_contiguous": 2,
+            "cued_vs_lexical": 2
+          },
+          "train_chunk": {
+            "contiguous_vs_lexical": 119,
+            "cued_vs_contiguous": 2,
+            "cued_vs_lexical": 117
+          }
+        },
+        "input_sha256": "b03d2f51e666141fee97158dcf7afd150e972e41359bae14c174b052d78ddb04",
+        "rank_sha256": {
+          "read_256": {
+            "contiguous": "7d72a663dc25ce7de5c3f611af01d5a14e3b26a9811dc4d6c6e8bf0cc6576e3d",
+            "cued": "73983fc1cdcc32d9eae31b05a7c2ca3874d7974a3871eb43a209eb3261b9d8db",
+            "lexical": "1a70fd4a64f195634dfc5ac56f0ae0fe09bafba4c8acb898d5662d0c24e3afe0"
+          },
+          "train_chunk": {
+            "contiguous": "85006fe7f2fc9d08276a132af30df8b705f30baca91b1e5612154c527c46877a",
+            "cued": "b3d5cd072acb847166113952f7e87d4c13653b4aecc066e1ebcddf90a02ce230",
+            "lexical": "c131de8346fb0cd5d658493463445765d3147270337a2d9cdc4ce4afe00015fd"
+          }
+        },
+        "state_sha256": "2ef6533a775e34d113379a05678c599e2034ac82777c5347e92a14700258c6ae"
+      },
+      "setup_wall_ns": 32143416,
+      "trials": {
+        "read_256": [
+          {
+            "order": [
+              "contiguous",
+              "lexical",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5904831,
+                "wall_ns": 5910363
+              },
+              "cued": {
+                "process_ns": 6054480,
+                "wall_ns": 6056209
+              },
+              "lexical": {
+                "process_ns": 4534779,
+                "wall_ns": 4536411
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "cued",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5771036,
+                "wall_ns": 5772873
+              },
+              "cued": {
+                "process_ns": 6026658,
+                "wall_ns": 6028634
+              },
+              "lexical": {
+                "process_ns": 4514282,
+                "wall_ns": 4516192
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "lexical",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5810337,
+                "wall_ns": 5812115
+              },
+              "cued": {
+                "process_ns": 6047511,
+                "wall_ns": 6049892
+              },
+              "lexical": {
+                "process_ns": 4498355,
+                "wall_ns": 4500109
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "cued",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5836332,
+                "wall_ns": 5838313
+              },
+              "cued": {
+                "process_ns": 6081250,
+                "wall_ns": 6083111
+              },
+              "lexical": {
+                "process_ns": 4502088,
+                "wall_ns": 4503796
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "contiguous",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5813273,
+                "wall_ns": 5815073
+              },
+              "cued": {
+                "process_ns": 6034614,
+                "wall_ns": 6036357
+              },
+              "lexical": {
+                "process_ns": 4502281,
+                "wall_ns": 4503846
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "contiguous",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5753630,
+                "wall_ns": 5755886
+              },
+              "cued": {
+                "process_ns": 5986976,
+                "wall_ns": 5988827
+              },
+              "lexical": {
+                "process_ns": 4509373,
+                "wall_ns": 4511172
+              }
+            }
+          }
+        ],
+        "train_chunk": [
+          {
+            "order": [
+              "contiguous",
+              "cued",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 46348353,
+                "wall_ns": 46355492
+              },
+              "cued": {
+                "process_ns": 44738400,
+                "wall_ns": 44744164
+              },
+              "lexical": {
+                "process_ns": 42592271,
+                "wall_ns": 42598683
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "lexical",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 44531304,
+                "wall_ns": 44537412
+              },
+              "cued": {
+                "process_ns": 46474885,
+                "wall_ns": 46480505
+              },
+              "lexical": {
+                "process_ns": 41474618,
+                "wall_ns": 41479960
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "contiguous",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 45110188,
+                "wall_ns": 45115310
+              },
+              "cued": {
+                "process_ns": 44689802,
+                "wall_ns": 44696240
+              },
+              "lexical": {
+                "process_ns": 40896559,
+                "wall_ns": 40901788
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "contiguous",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 45855815,
+                "wall_ns": 45861400
+              },
+              "cued": {
+                "process_ns": 46939862,
+                "wall_ns": 46960492
+              },
+              "lexical": {
+                "process_ns": 43131224,
+                "wall_ns": 43137549
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "cued",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 45538707,
+                "wall_ns": 45544138
+              },
+              "cued": {
+                "process_ns": 49182369,
+                "wall_ns": 49189388
+              },
+              "lexical": {
+                "process_ns": 47474808,
+                "wall_ns": 47493452
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "lexical",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 45216376,
+                "wall_ns": 45221530
+              },
+              "cued": {
+                "process_ns": 47705601,
+                "wall_ns": 47711803
+              },
+              "lexical": {
+                "process_ns": 43349861,
+                "wall_ns": 43356079
+              }
+            }
+          }
+        ]
+      },
+      "workload_order": [
+        "read_256",
+        "train_chunk"
+      ]
+    },
+    {
+      "proof": {
+        "different_pairs": {
+          "read_256": {
+            "contiguous_vs_lexical": 4,
+            "cued_vs_contiguous": 2,
+            "cued_vs_lexical": 2
+          },
+          "train_chunk": {
+            "contiguous_vs_lexical": 135,
+            "cued_vs_contiguous": 2,
+            "cued_vs_lexical": 133
+          }
+        },
+        "input_sha256": "a34ab1b96e45d202d978ff40ff9f83e8e4bb1ef5ceb2ceded120d98dccf0a0a8",
+        "rank_sha256": {
+          "read_256": {
+            "contiguous": "7d72a663dc25ce7de5c3f611af01d5a14e3b26a9811dc4d6c6e8bf0cc6576e3d",
+            "cued": "73983fc1cdcc32d9eae31b05a7c2ca3874d7974a3871eb43a209eb3261b9d8db",
+            "lexical": "1a70fd4a64f195634dfc5ac56f0ae0fe09bafba4c8acb898d5662d0c24e3afe0"
+          },
+          "train_chunk": {
+            "contiguous": "6a338ab50cd4b624fbd1c705d470f84d6253a7944882890cfd3a9ff997b97c2a",
+            "cued": "7da55c4d0471f05139ca659cabae78edb5ce418ca6e5070a7bb251368bbc12f0",
+            "lexical": "c01758f4d27620339feb0b35d3943dff50af154f51d6580971a64937c8d6661a"
+          }
+        },
+        "state_sha256": "520ad7a2b2aae28dc7b818a5032cc7c5a99b8cfe63b27107b841cc0b17bced12"
+      },
+      "setup_wall_ns": 32014113,
+      "trials": {
+        "read_256": [
+          {
+            "order": [
+              "contiguous",
+              "lexical",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5864486,
+                "wall_ns": 5869060
+              },
+              "cued": {
+                "process_ns": 6076110,
+                "wall_ns": 6078027
+              },
+              "lexical": {
+                "process_ns": 4534467,
+                "wall_ns": 4536913
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "contiguous",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5823877,
+                "wall_ns": 5825819
+              },
+              "cued": {
+                "process_ns": 5992922,
+                "wall_ns": 5995124
+              },
+              "lexical": {
+                "process_ns": 4499632,
+                "wall_ns": 4501589
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "cued",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5733721,
+                "wall_ns": 5735497
+              },
+              "cued": {
+                "process_ns": 6019199,
+                "wall_ns": 6021426
+              },
+              "lexical": {
+                "process_ns": 4483712,
+                "wall_ns": 4485320
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "contiguous",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5786784,
+                "wall_ns": 5788838
+              },
+              "cued": {
+                "process_ns": 6028578,
+                "wall_ns": 6030300
+              },
+              "lexical": {
+                "process_ns": 4483353,
+                "wall_ns": 4485206
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "cued",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5758843,
+                "wall_ns": 5760992
+              },
+              "cued": {
+                "process_ns": 6065186,
+                "wall_ns": 6067067
+              },
+              "lexical": {
+                "process_ns": 4454557,
+                "wall_ns": 4455990
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "lexical",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5766689,
+                "wall_ns": 5768416
+              },
+              "cued": {
+                "process_ns": 6041449,
+                "wall_ns": 6043705
+              },
+              "lexical": {
+                "process_ns": 4471851,
+                "wall_ns": 4473505
+              }
+            }
+          }
+        ],
+        "train_chunk": [
+          {
+            "order": [
+              "lexical",
+              "contiguous",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 45434340,
+                "wall_ns": 45439849
+              },
+              "cued": {
+                "process_ns": 46116313,
+                "wall_ns": 46122331
+              },
+              "lexical": {
+                "process_ns": 43120448,
+                "wall_ns": 43130557
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "cued",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 46901261,
+                "wall_ns": 46907193
+              },
+              "cued": {
+                "process_ns": 47297786,
+                "wall_ns": 47318402
+              },
+              "lexical": {
+                "process_ns": 44337495,
+                "wall_ns": 44343973
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "contiguous",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 46139772,
+                "wall_ns": 46145389
+              },
+              "cued": {
+                "process_ns": 48492307,
+                "wall_ns": 48532008
+              },
+              "lexical": {
+                "process_ns": 43374848,
+                "wall_ns": 43381299
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "lexical",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 46606925,
+                "wall_ns": 46611863
+              },
+              "cued": {
+                "process_ns": 47991478,
+                "wall_ns": 47997190
+              },
+              "lexical": {
+                "process_ns": 42527362,
+                "wall_ns": 42534020
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "lexical",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 45531948,
+                "wall_ns": 45537677
+              },
+              "cued": {
+                "process_ns": 48486317,
+                "wall_ns": 48492284
+              },
+              "lexical": {
+                "process_ns": 43046324,
+                "wall_ns": 43052942
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "cued",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 46095925,
+                "wall_ns": 46101980
+              },
+              "cued": {
+                "process_ns": 46976386,
+                "wall_ns": 46982891
+              },
+              "lexical": {
+                "process_ns": 43016013,
+                "wall_ns": 43022537
+              }
+            }
+          }
+        ]
+      },
+      "workload_order": [
+        "train_chunk",
+        "read_256"
+      ]
+    },
+    {
+      "proof": {
+        "different_pairs": {
+          "read_256": {
+            "contiguous_vs_lexical": 4,
+            "cued_vs_contiguous": 2,
+            "cued_vs_lexical": 2
+          },
+          "train_chunk": {
+            "contiguous_vs_lexical": 122,
+            "cued_vs_contiguous": 2,
+            "cued_vs_lexical": 120
+          }
+        },
+        "input_sha256": "75a10fa79308cd73158948e63650cdd129e66c8f1daf1898fac9351dddcde864",
+        "rank_sha256": {
+          "read_256": {
+            "contiguous": "7d72a663dc25ce7de5c3f611af01d5a14e3b26a9811dc4d6c6e8bf0cc6576e3d",
+            "cued": "73983fc1cdcc32d9eae31b05a7c2ca3874d7974a3871eb43a209eb3261b9d8db",
+            "lexical": "1a70fd4a64f195634dfc5ac56f0ae0fe09bafba4c8acb898d5662d0c24e3afe0"
+          },
+          "train_chunk": {
+            "contiguous": "c9ed313d499328ed7fb132eb31f1acbfe71c3945b38fa8c1e62ef31686dc2376",
+            "cued": "7271c81015bf98a741e92a73d6ed89eb150e1026989b201b040be9edc3183c24",
+            "lexical": "31d08e8631c40a92ec753ce84019477cb4df55c12622a58a16c40aa04ddad95e"
+          }
+        },
+        "state_sha256": "0c3c30f699092294a7c5c37cb3145c28ca50f2c7e2d3772b02bebda7f9cc334d"
+      },
+      "setup_wall_ns": 31733059,
+      "trials": {
+        "read_256": [
+          {
+            "order": [
+              "lexical",
+              "contiguous",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5856969,
+                "wall_ns": 5859211
+              },
+              "cued": {
+                "process_ns": 6005620,
+                "wall_ns": 6008430
+              },
+              "lexical": {
+                "process_ns": 4561195,
+                "wall_ns": 4566307
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "lexical",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5772722,
+                "wall_ns": 5774793
+              },
+              "cued": {
+                "process_ns": 6050723,
+                "wall_ns": 6052876
+              },
+              "lexical": {
+                "process_ns": 4523486,
+                "wall_ns": 4525316
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "cued",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5757503,
+                "wall_ns": 5759687
+              },
+              "cued": {
+                "process_ns": 6037140,
+                "wall_ns": 6039427
+              },
+              "lexical": {
+                "process_ns": 4533492,
+                "wall_ns": 4535769
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "contiguous",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5806513,
+                "wall_ns": 5819352
+              },
+              "cued": {
+                "process_ns": 6105938,
+                "wall_ns": 6107931
+              },
+              "lexical": {
+                "process_ns": 4531383,
+                "wall_ns": 4533188
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "cued",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5796220,
+                "wall_ns": 5798211
+              },
+              "cued": {
+                "process_ns": 6067666,
+                "wall_ns": 6069696
+              },
+              "lexical": {
+                "process_ns": 4505769,
+                "wall_ns": 4507252
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "lexical",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5795141,
+                "wall_ns": 5797254
+              },
+              "cued": {
+                "process_ns": 6024326,
+                "wall_ns": 6026347
+              },
+              "lexical": {
+                "process_ns": 4513094,
+                "wall_ns": 4514787
+              }
+            }
+          }
+        ],
+        "train_chunk": [
+          {
+            "order": [
+              "cued",
+              "lexical",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 47837374,
+                "wall_ns": 47843097
+              },
+              "cued": {
+                "process_ns": 47109594,
+                "wall_ns": 47116687
+              },
+              "lexical": {
+                "process_ns": 43797650,
+                "wall_ns": 43804363
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "lexical",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 45673418,
+                "wall_ns": 45679136
+              },
+              "cued": {
+                "process_ns": 48458308,
+                "wall_ns": 48463973
+              },
+              "lexical": {
+                "process_ns": 43245675,
+                "wall_ns": 43252249
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "cued",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 46479497,
+                "wall_ns": 46486600
+              },
+              "cued": {
+                "process_ns": 48222897,
+                "wall_ns": 48228438
+              },
+              "lexical": {
+                "process_ns": 43893609,
+                "wall_ns": 43901062
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "contiguous",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 45844252,
+                "wall_ns": 45849757
+              },
+              "cued": {
+                "process_ns": 45845656,
+                "wall_ns": 45851672
+              },
+              "lexical": {
+                "process_ns": 43536920,
+                "wall_ns": 43543603
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "cued",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 47594500,
+                "wall_ns": 47600335
+              },
+              "cued": {
+                "process_ns": 45016539,
+                "wall_ns": 45022373
+              },
+              "lexical": {
+                "process_ns": 42181074,
+                "wall_ns": 42187269
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "contiguous",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 45542384,
+                "wall_ns": 45548385
+              },
+              "cued": {
+                "process_ns": 48458517,
+                "wall_ns": 48475820
+              },
+              "lexical": {
+                "process_ns": 42851941,
+                "wall_ns": 42870278
+              }
+            }
+          }
+        ]
+      },
+      "workload_order": [
+        "read_256",
+        "train_chunk"
+      ]
+    },
+    {
+      "proof": {
+        "different_pairs": {
+          "read_256": {
+            "contiguous_vs_lexical": 4,
+            "cued_vs_contiguous": 2,
+            "cued_vs_lexical": 2
+          },
+          "train_chunk": {
+            "contiguous_vs_lexical": 127,
+            "cued_vs_contiguous": 2,
+            "cued_vs_lexical": 125
+          }
+        },
+        "input_sha256": "412f5aa33a48fa48ab6a4c473ccbc48e3656b0c34369bafe5a1d856523475276",
+        "rank_sha256": {
+          "read_256": {
+            "contiguous": "7d72a663dc25ce7de5c3f611af01d5a14e3b26a9811dc4d6c6e8bf0cc6576e3d",
+            "cued": "73983fc1cdcc32d9eae31b05a7c2ca3874d7974a3871eb43a209eb3261b9d8db",
+            "lexical": "1a70fd4a64f195634dfc5ac56f0ae0fe09bafba4c8acb898d5662d0c24e3afe0"
+          },
+          "train_chunk": {
+            "contiguous": "f49e581d9cf6df233e33ab6481e42b3110adb094354a7ed768ef8c51f6403af2",
+            "cued": "53b4938b4881414cdb7319d0a8357bf2ea61eb3ad4234f6808b2623f0f6f0f36",
+            "lexical": "aaa0171697f3c1383734e992b6fff7d42decdf344fefa2d72dedfc9e4a6de725"
+          }
+        },
+        "state_sha256": "b60bae7f36ec1af01c8b583f430ae5dc878e05bf9747bd25788f7037c99e7891"
+      },
+      "setup_wall_ns": 31601128,
+      "trials": {
+        "read_256": [
+          {
+            "order": [
+              "lexical",
+              "cued",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5811266,
+                "wall_ns": 5813250
+              },
+              "cued": {
+                "process_ns": 6115148,
+                "wall_ns": 6117214
+              },
+              "lexical": {
+                "process_ns": 4549944,
+                "wall_ns": 4554122
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "lexical",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5802162,
+                "wall_ns": 5803974
+              },
+              "cued": {
+                "process_ns": 6037623,
+                "wall_ns": 6039584
+              },
+              "lexical": {
+                "process_ns": 4528378,
+                "wall_ns": 4529942
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "contiguous",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5773554,
+                "wall_ns": 5775320
+              },
+              "cued": {
+                "process_ns": 6027686,
+                "wall_ns": 6029731
+              },
+              "lexical": {
+                "process_ns": 4508754,
+                "wall_ns": 4510246
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "contiguous",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5774996,
+                "wall_ns": 5777242
+              },
+              "cued": {
+                "process_ns": 6026440,
+                "wall_ns": 6028463
+              },
+              "lexical": {
+                "process_ns": 4471163,
+                "wall_ns": 4473256
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "lexical",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5769016,
+                "wall_ns": 5771147
+              },
+              "cued": {
+                "process_ns": 6032321,
+                "wall_ns": 6034296
+              },
+              "lexical": {
+                "process_ns": 4503111,
+                "wall_ns": 4505048
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "cued",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5740217,
+                "wall_ns": 5742323
+              },
+              "cued": {
+                "process_ns": 5985933,
+                "wall_ns": 5987930
+              },
+              "lexical": {
+                "process_ns": 4468629,
+                "wall_ns": 4470163
+              }
+            }
+          }
+        ],
+        "train_chunk": [
+          {
+            "order": [
+              "contiguous",
+              "cued",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 46366526,
+                "wall_ns": 46374680
+              },
+              "cued": {
+                "process_ns": 46469893,
+                "wall_ns": 46476259
+              },
+              "lexical": {
+                "process_ns": 43720894,
+                "wall_ns": 43727587
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "lexical",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 47679044,
+                "wall_ns": 47684263
+              },
+              "cued": {
+                "process_ns": 49075894,
+                "wall_ns": 49081916
+              },
+              "lexical": {
+                "process_ns": 44097567,
+                "wall_ns": 44104899
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "lexical",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 47970932,
+                "wall_ns": 47976926
+              },
+              "cued": {
+                "process_ns": 46765867,
+                "wall_ns": 46772520
+              },
+              "lexical": {
+                "process_ns": 44339772,
+                "wall_ns": 44346622
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "contiguous",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 47391068,
+                "wall_ns": 47414215
+              },
+              "cued": {
+                "process_ns": 47010334,
+                "wall_ns": 47016112
+              },
+              "lexical": {
+                "process_ns": 43959855,
+                "wall_ns": 44001306
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "contiguous",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 47836549,
+                "wall_ns": 47842754
+              },
+              "cued": {
+                "process_ns": 46750336,
+                "wall_ns": 46756448
+              },
+              "lexical": {
+                "process_ns": 44043040,
+                "wall_ns": 44049795
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "cued",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 45852193,
+                "wall_ns": 45857803
+              },
+              "cued": {
+                "process_ns": 47350248,
+                "wall_ns": 47355859
+              },
+              "lexical": {
+                "process_ns": 43635669,
+                "wall_ns": 43641520
+              }
+            }
+          }
+        ]
+      },
+      "workload_order": [
+        "train_chunk",
+        "read_256"
+      ]
+    },
+    {
+      "proof": {
+        "different_pairs": {
+          "read_256": {
+            "contiguous_vs_lexical": 4,
+            "cued_vs_contiguous": 2,
+            "cued_vs_lexical": 2
+          },
+          "train_chunk": {
+            "contiguous_vs_lexical": 127,
+            "cued_vs_contiguous": 2,
+            "cued_vs_lexical": 125
+          }
+        },
+        "input_sha256": "32f0836c5b2d606fc52d0f14391497027e20770faca4188dc7d147e35aca56c6",
+        "rank_sha256": {
+          "read_256": {
+            "contiguous": "7d72a663dc25ce7de5c3f611af01d5a14e3b26a9811dc4d6c6e8bf0cc6576e3d",
+            "cued": "73983fc1cdcc32d9eae31b05a7c2ca3874d7974a3871eb43a209eb3261b9d8db",
+            "lexical": "1a70fd4a64f195634dfc5ac56f0ae0fe09bafba4c8acb898d5662d0c24e3afe0"
+          },
+          "train_chunk": {
+            "contiguous": "f8697ca359f602243e26296751bf5793d4e0180fdf1fa78714677bc80a282bc9",
+            "cued": "ffc092590997c4b1c23be07c0d256b08bd8ac24ff295cac5e12f80f41674fb37",
+            "lexical": "cddb2f8ef571947a191e74835c0b33359ccb06cdaa7a27c81b5143c84237a38f"
+          }
+        },
+        "state_sha256": "1326f44f197aafe84d8ba9fd483473ef97d9edd9d49ad7050fa78bca769097c7"
+      },
+      "setup_wall_ns": 32099141,
+      "trials": {
+        "read_256": [
+          {
+            "order": [
+              "cued",
+              "lexical",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5808671,
+                "wall_ns": 5810740
+              },
+              "cued": {
+                "process_ns": 6048038,
+                "wall_ns": 6053246
+              },
+              "lexical": {
+                "process_ns": 4541809,
+                "wall_ns": 4543840
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "cued",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5778011,
+                "wall_ns": 5780025
+              },
+              "cued": {
+                "process_ns": 6018528,
+                "wall_ns": 6020406
+              },
+              "lexical": {
+                "process_ns": 4505223,
+                "wall_ns": 4507035
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "cued",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5735255,
+                "wall_ns": 5737534
+              },
+              "cued": {
+                "process_ns": 5981990,
+                "wall_ns": 5984219
+              },
+              "lexical": {
+                "process_ns": 4509845,
+                "wall_ns": 4511962
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "lexical",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5781937,
+                "wall_ns": 5783779
+              },
+              "cued": {
+                "process_ns": 6036698,
+                "wall_ns": 6039035
+              },
+              "lexical": {
+                "process_ns": 4496209,
+                "wall_ns": 4497976
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "contiguous",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5736458,
+                "wall_ns": 5738676
+              },
+              "cued": {
+                "process_ns": 5970346,
+                "wall_ns": 5972200
+              },
+              "lexical": {
+                "process_ns": 4513883,
+                "wall_ns": 4515493
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "contiguous",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5749420,
+                "wall_ns": 5751241
+              },
+              "cued": {
+                "process_ns": 5986736,
+                "wall_ns": 5988982
+              },
+              "lexical": {
+                "process_ns": 4458290,
+                "wall_ns": 4459820
+              }
+            }
+          }
+        ],
+        "train_chunk": [
+          {
+            "order": [
+              "contiguous",
+              "lexical",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 46678560,
+                "wall_ns": 46712087
+              },
+              "cued": {
+                "process_ns": 49129641,
+                "wall_ns": 49135879
+              },
+              "lexical": {
+                "process_ns": 43912559,
+                "wall_ns": 43920111
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "contiguous",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 50755557,
+                "wall_ns": 50761915
+              },
+              "cued": {
+                "process_ns": 46910293,
+                "wall_ns": 46916002
+              },
+              "lexical": {
+                "process_ns": 44105608,
+                "wall_ns": 44112321
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "cued",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 46862745,
+                "wall_ns": 46868773
+              },
+              "cued": {
+                "process_ns": 47223620,
+                "wall_ns": 47229258
+              },
+              "lexical": {
+                "process_ns": 43880152,
+                "wall_ns": 43887063
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "cued",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 47016933,
+                "wall_ns": 47022581
+              },
+              "cued": {
+                "process_ns": 48315036,
+                "wall_ns": 48321666
+              },
+              "lexical": {
+                "process_ns": 45498948,
+                "wall_ns": 45507306
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "contiguous",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 47022662,
+                "wall_ns": 47028557
+              },
+              "cued": {
+                "process_ns": 47234735,
+                "wall_ns": 47239910
+              },
+              "lexical": {
+                "process_ns": 44268542,
+                "wall_ns": 44275437
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "lexical",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 46646021,
+                "wall_ns": 46651706
+              },
+              "cued": {
+                "process_ns": 49344411,
+                "wall_ns": 49350516
+              },
+              "lexical": {
+                "process_ns": 43990040,
+                "wall_ns": 43997191
+              }
+            }
+          }
+        ]
+      },
+      "workload_order": [
+        "read_256",
+        "train_chunk"
+      ]
+    },
+    {
+      "proof": {
+        "different_pairs": {
+          "read_256": {
+            "contiguous_vs_lexical": 4,
+            "cued_vs_contiguous": 2,
+            "cued_vs_lexical": 2
+          },
+          "train_chunk": {
+            "contiguous_vs_lexical": 128,
+            "cued_vs_contiguous": 2,
+            "cued_vs_lexical": 126
+          }
+        },
+        "input_sha256": "b9d0917ac35ab90a8f2447a03cec28f80461758032f400ae53cbbbfe78a8e4a2",
+        "rank_sha256": {
+          "read_256": {
+            "contiguous": "7d72a663dc25ce7de5c3f611af01d5a14e3b26a9811dc4d6c6e8bf0cc6576e3d",
+            "cued": "73983fc1cdcc32d9eae31b05a7c2ca3874d7974a3871eb43a209eb3261b9d8db",
+            "lexical": "1a70fd4a64f195634dfc5ac56f0ae0fe09bafba4c8acb898d5662d0c24e3afe0"
+          },
+          "train_chunk": {
+            "contiguous": "181746de1ba37a90aafc26bc7fb6caed8d610a0b3e26dadc696b79bfc38eea30",
+            "cued": "3be37fc0f050fc220a7a48ac5e7e16f3ac4760a815ddd6c7943536b6e3c4e373",
+            "lexical": "2b170c35abd0c0db5e5c2abce8eb50ae998185b5c8b2563607eb44578fb15f69"
+          }
+        },
+        "state_sha256": "d1e06d406e86dfe7a89384e5c78d4fcca92a64ebfaeeec434b98983a1eba7116"
+      },
+      "setup_wall_ns": 31481315,
+      "trials": {
+        "read_256": [
+          {
+            "order": [
+              "lexical",
+              "contiguous",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5872992,
+                "wall_ns": 5875474
+              },
+              "cued": {
+                "process_ns": 6067801,
+                "wall_ns": 6069845
+              },
+              "lexical": {
+                "process_ns": 4600101,
+                "wall_ns": 4604232
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "cued",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5820653,
+                "wall_ns": 5823012
+              },
+              "cued": {
+                "process_ns": 6112739,
+                "wall_ns": 6114895
+              },
+              "lexical": {
+                "process_ns": 4514435,
+                "wall_ns": 4516110
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "lexical",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5862643,
+                "wall_ns": 5873613
+              },
+              "cued": {
+                "process_ns": 6064799,
+                "wall_ns": 6067444
+              },
+              "lexical": {
+                "process_ns": 4540553,
+                "wall_ns": 4542212
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "lexical",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5796415,
+                "wall_ns": 5798393
+              },
+              "cued": {
+                "process_ns": 6097812,
+                "wall_ns": 6100071
+              },
+              "lexical": {
+                "process_ns": 4554241,
+                "wall_ns": 4556272
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "cued",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5801489,
+                "wall_ns": 5803710
+              },
+              "cued": {
+                "process_ns": 6050275,
+                "wall_ns": 6052010
+              },
+              "lexical": {
+                "process_ns": 4511474,
+                "wall_ns": 4513171
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "contiguous",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5766151,
+                "wall_ns": 5768511
+              },
+              "cued": {
+                "process_ns": 6008676,
+                "wall_ns": 6010854
+              },
+              "lexical": {
+                "process_ns": 4508924,
+                "wall_ns": 4510600
+              }
+            }
+          }
+        ],
+        "train_chunk": [
+          {
+            "order": [
+              "lexical",
+              "cued",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 45618877,
+                "wall_ns": 45625391
+              },
+              "cued": {
+                "process_ns": 46291721,
+                "wall_ns": 46296954
+              },
+              "lexical": {
+                "process_ns": 42767459,
+                "wall_ns": 42775522
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "cued",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 45104790,
+                "wall_ns": 45109899
+              },
+              "cued": {
+                "process_ns": 46704364,
+                "wall_ns": 46710397
+              },
+              "lexical": {
+                "process_ns": 44068587,
+                "wall_ns": 44075951
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "lexical",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 47779147,
+                "wall_ns": 47784971
+              },
+              "cued": {
+                "process_ns": 47881123,
+                "wall_ns": 47887097
+              },
+              "lexical": {
+                "process_ns": 43703659,
+                "wall_ns": 43710475
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "contiguous",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 46084427,
+                "wall_ns": 46090073
+              },
+              "cued": {
+                "process_ns": 46941828,
+                "wall_ns": 46947611
+              },
+              "lexical": {
+                "process_ns": 43224163,
+                "wall_ns": 43230613
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "lexical",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 47169710,
+                "wall_ns": 47175327
+              },
+              "cued": {
+                "process_ns": 48508657,
+                "wall_ns": 48514000
+              },
+              "lexical": {
+                "process_ns": 43635168,
+                "wall_ns": 43641796
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "contiguous",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 48320768,
+                "wall_ns": 48365945
+              },
+              "cued": {
+                "process_ns": 47133116,
+                "wall_ns": 47138542
+              },
+              "lexical": {
+                "process_ns": 43862418,
+                "wall_ns": 43869219
+              }
+            }
+          }
+        ]
+      },
+      "workload_order": [
+        "train_chunk",
+        "read_256"
+      ]
+    },
+    {
+      "proof": {
+        "different_pairs": {
+          "read_256": {
+            "contiguous_vs_lexical": 4,
+            "cued_vs_contiguous": 2,
+            "cued_vs_lexical": 2
+          },
+          "train_chunk": {
+            "contiguous_vs_lexical": 123,
+            "cued_vs_contiguous": 2,
+            "cued_vs_lexical": 121
+          }
+        },
+        "input_sha256": "4ebe26bfdda6736b489c282129749fc55f5c43d184c6c36e99051735d1843b42",
+        "rank_sha256": {
+          "read_256": {
+            "contiguous": "7d72a663dc25ce7de5c3f611af01d5a14e3b26a9811dc4d6c6e8bf0cc6576e3d",
+            "cued": "73983fc1cdcc32d9eae31b05a7c2ca3874d7974a3871eb43a209eb3261b9d8db",
+            "lexical": "1a70fd4a64f195634dfc5ac56f0ae0fe09bafba4c8acb898d5662d0c24e3afe0"
+          },
+          "train_chunk": {
+            "contiguous": "5bd42f9ea8647385724633bef29a7961b7e0c47abcee57ef6177eac4015b4215",
+            "cued": "c6f66885ebd028c8d95c377b46e3d14218616b24ca8f571e77d2bdebe8f45b4d",
+            "lexical": "71338ea4dfa5fa1d9df60ff9aba1165f32f68de3f0ba960a8aa685963453d6ce"
+          }
+        },
+        "state_sha256": "a39df43326726d2e60f28b3a69ba868bf14922825d00ae342fe908eb2af1e234"
+      },
+      "setup_wall_ns": 32278177,
+      "trials": {
+        "read_256": [
+          {
+            "order": [
+              "lexical",
+              "contiguous",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5801252,
+                "wall_ns": 5803357
+              },
+              "cued": {
+                "process_ns": 6050573,
+                "wall_ns": 6053057
+              },
+              "lexical": {
+                "process_ns": 4539468,
+                "wall_ns": 4544144
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "lexical",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5744359,
+                "wall_ns": 5746514
+              },
+              "cued": {
+                "process_ns": 6031076,
+                "wall_ns": 6032932
+              },
+              "lexical": {
+                "process_ns": 4528981,
+                "wall_ns": 4530637
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "contiguous",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5739540,
+                "wall_ns": 5741376
+              },
+              "cued": {
+                "process_ns": 5975014,
+                "wall_ns": 5976909
+              },
+              "lexical": {
+                "process_ns": 4501920,
+                "wall_ns": 4503601
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "cued",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5751354,
+                "wall_ns": 5753069
+              },
+              "cued": {
+                "process_ns": 6018053,
+                "wall_ns": 6020021
+              },
+              "lexical": {
+                "process_ns": 4539496,
+                "wall_ns": 4540996
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "cued",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5753233,
+                "wall_ns": 5755083
+              },
+              "cued": {
+                "process_ns": 6058394,
+                "wall_ns": 6060336
+              },
+              "lexical": {
+                "process_ns": 4489186,
+                "wall_ns": 4491056
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "lexical",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 5770165,
+                "wall_ns": 5772129
+              },
+              "cued": {
+                "process_ns": 5988919,
+                "wall_ns": 5990949
+              },
+              "lexical": {
+                "process_ns": 4499211,
+                "wall_ns": 4500997
+              }
+            }
+          }
+        ],
+        "train_chunk": [
+          {
+            "order": [
+              "cued",
+              "lexical",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 46936836,
+                "wall_ns": 46942628
+              },
+              "cued": {
+                "process_ns": 46747529,
+                "wall_ns": 46755694
+              },
+              "lexical": {
+                "process_ns": 43507854,
+                "wall_ns": 43513826
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "contiguous",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 46453223,
+                "wall_ns": 46459305
+              },
+              "cued": {
+                "process_ns": 44999426,
+                "wall_ns": 45016541
+              },
+              "lexical": {
+                "process_ns": 43032156,
+                "wall_ns": 43037688
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "cued",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 47294847,
+                "wall_ns": 47312440
+              },
+              "cued": {
+                "process_ns": 44388231,
+                "wall_ns": 44393713
+              },
+              "lexical": {
+                "process_ns": 41641739,
+                "wall_ns": 41647447
+              }
+            }
+          },
+          {
+            "order": [
+              "contiguous",
+              "lexical",
+              "cued"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 45810003,
+                "wall_ns": 45815326
+              },
+              "cued": {
+                "process_ns": 47137686,
+                "wall_ns": 47143372
+              },
+              "lexical": {
+                "process_ns": 42830531,
+                "wall_ns": 42836660
+              }
+            }
+          },
+          {
+            "order": [
+              "lexical",
+              "cued",
+              "contiguous"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 46001377,
+                "wall_ns": 46007368
+              },
+              "cued": {
+                "process_ns": 46665446,
+                "wall_ns": 46670987
+              },
+              "lexical": {
+                "process_ns": 43196577,
+                "wall_ns": 43202912
+              }
+            }
+          },
+          {
+            "order": [
+              "cued",
+              "contiguous",
+              "lexical"
+            ],
+            "times": {
+              "contiguous": {
+                "process_ns": 45941258,
+                "wall_ns": 45947031
+              },
+              "cued": {
+                "process_ns": 46432789,
+                "wall_ns": 46438707
+              },
+              "lexical": {
+                "process_ns": 43493316,
+                "wall_ns": 43503710
+              }
+            }
+          }
+        ]
+      },
+      "workload_order": [
+        "read_256",
+        "train_chunk"
+      ]
+    }
+  ],
+  "python": "3.12.3",
+  "repeats": 6,
+  "scope": "synthetic_cpu_selector_only",
+  "seed": 42,
+  "source_sha256": {
+    "archive": "31709fbf1002604cc35416c2f3668414a727a48faa81d215f09e1f6c455b97e6",
+    "benchmark": "ce76768eed4c95ec263ebc548a0323bcdc5f8bd82af6a5dd3d3f3d0172afa411",
+    "contiguous": "db56230f1ab7d911465764ab401aec5c2181d6150246a5613dd271dc4a56065c",
+    "cued": "2c3668c9392dddbc9896a2c31c520f35b02ae59c60a94061a4ea8be69f2219bb",
+    "lexical": "3f0e8ee6d1316786eca0efc3c7446ce913ec826c0e349b2bc02306567d9542dd",
+    "plan": "4d1ce6389499931aea22e884feef90892a811cc9896173e20a4ee3ca583db25d"
+  },
+  "threads": 1,
+  "torch": "2.8.0a0+5228986c39.nv25.06",
+  "warmups_per_mode": 1
+}

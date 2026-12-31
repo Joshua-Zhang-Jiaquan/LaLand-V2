@@ -1,0 +1,625 @@
+{
+  "receipt": "101c4e3e4684c7cbd7f5f28e251ed49af5f074b2179c186a409a4973c5efc1f5",
+  "registration": {
+    "fingerprint": "acd0f45909f0579e18dee5c3a407356747140881ed48e7079cd575331f85dfe0",
+    "identity": {
+      "arm": "F2",
+      "checkpoint": "7dd4373474ce3b02db1b99e88102add2fd51e812f45f2530863c5efa80fb28b5",
+      "cycle": 4,
+      "positions": 1073741824,
+      "release": "a83bfd5fa60e089a9cf93d0e2c6e603ce17e65c9bc1799eefdde99615ed420cd",
+      "seed": 42,
+      "source": "2cf85a50c0eb0eb5c6977cd177d3eef297823326a5e128c2a089e736453c4b3f",
+      "step": 2048
+    },
+    "policy": "lexical-46-16-v1",
+    "precision": "cpu-bf16",
+    "texts": "1095113ea939dfaf1c5447d24951eaf89c2c5bc457091ba0a589aa7a8238ffcb",
+    "version": "2.8.0a0+5228986c39.nv25.06"
+  },
+  "split": "development",
+  "tasks": {
+    "math": {
+      "all_pages": {
+        "conditional": 114,
+        "direct46": 114,
+        "gain": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "lexical": 114,
+        "losses": 0,
+        "reduction": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "rerank": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "wins": 0
+      },
+      "causal_nll": {
+        "conditional": 2.059595640483222,
+        "direct46": 2.0593953616675753,
+        "gain": 0.00013527035970667268,
+        "interval": [
+          0.0,
+          0.00040493648627708696
+        ],
+        "lexical": 2.0597309108429283,
+        "losses": 1,
+        "reduction": {
+          "gain": 0.0003355491753530811,
+          "interval": [
+            0.0,
+            0.0010044780270806674
+          ],
+          "losses": 0,
+          "wins": 1
+        },
+        "rerank": {
+          "gain": -0.00020027881564640846,
+          "interval": [
+            -0.0005995415408035804,
+            0.0
+          ],
+          "losses": 1,
+          "wins": 0
+        },
+        "wins": 1
+      },
+      "changed": 2,
+      "documents": 8,
+      "exact": {
+        "conditional": 0,
+        "direct46": 0,
+        "gain": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "lexical": 0,
+        "losses": 0,
+        "reduction": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "rerank": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "wins": 0
+      },
+      "first": {
+        "conditional": 79,
+        "direct46": 79,
+        "gain": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "lexical": 79,
+        "losses": 0,
+        "reduction": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "rerank": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "wins": 0
+      },
+      "queries": 128,
+      "redirected": 1,
+      "reduced": 1,
+      "tokens": 463
+    },
+    "related": {
+      "all_pages": {
+        "conditional": 120,
+        "direct46": 0,
+        "gain": 0.9375,
+        "interval": [
+          0.890625,
+          0.984375
+        ],
+        "lexical": 0,
+        "losses": 0,
+        "reduction": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "rerank": {
+          "gain": 0.9375,
+          "interval": [
+            0.890625,
+            0.984375
+          ],
+          "losses": 0,
+          "wins": 120
+        },
+        "wins": 120
+      },
+      "causal_nll": {
+        "conditional": 4.583436520770192,
+        "direct46": 7.885341469198465,
+        "gain": 3.3131603579968214,
+        "interval": [
+          2.8431105565745383,
+          3.8715634019114065
+        ],
+        "lexical": 7.8965968787670135,
+        "losses": 1,
+        "reduction": {
+          "gain": 0.011255409568548203,
+          "interval": [
+            3.805011510848999e-05,
+            0.02373882755637169
+          ],
+          "losses": 1,
+          "wins": 6
+        },
+        "rerank": {
+          "gain": 3.301904948428273,
+          "interval": [
+            2.818970490247011,
+            3.8655666931066635
+          ],
+          "losses": 1,
+          "wins": 120
+        },
+        "wins": 120
+      },
+      "changed": 121,
+      "copy_off_causal_nll": {
+        "conditional": 7.98659048974514,
+        "direct46": 7.9973076563328505,
+        "gain": 0.011144937947392464,
+        "interval": [
+          0.007613416761159897,
+          0.014659315347671509
+        ],
+        "lexical": 7.9977354276925325,
+        "losses": 55,
+        "reduction": {
+          "gain": 0.00042777135968208313,
+          "interval": [
+            -0.00039659813046455383,
+            0.001393638551235199
+          ],
+          "losses": 3,
+          "wins": 4
+        },
+        "rerank": {
+          "gain": 0.01071716658771038,
+          "interval": [
+            0.006663750857114792,
+            0.014082254841923714
+          ],
+          "losses": 54,
+          "wins": 67
+        },
+        "wins": 66
+      },
+      "copy_off_exact": {
+        "conditional": 0,
+        "direct46": 0,
+        "gain": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "lexical": 0,
+        "losses": 0,
+        "reduction": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "rerank": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "wins": 0
+      },
+      "documents": 8,
+      "exact": {
+        "conditional": 0,
+        "direct46": 0,
+        "gain": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "lexical": 0,
+        "losses": 0,
+        "reduction": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "rerank": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "wins": 0
+      },
+      "first": {
+        "conditional": 6,
+        "direct46": 6,
+        "gain": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "lexical": 6,
+        "losses": 0,
+        "reduction": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "rerank": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "wins": 0
+      },
+      "queries": 128,
+      "redirected": 121,
+      "reduced": 7,
+      "tokens": 512
+    },
+    "span": {
+      "all_pages": {
+        "conditional": 124,
+        "direct46": 124,
+        "gain": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "lexical": 124,
+        "losses": 0,
+        "reduction": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "rerank": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "wins": 0
+      },
+      "causal_nll": {
+        "conditional": 0.25279622758727527,
+        "direct46": 0.2535222643147037,
+        "gain": 0.0007260367274284363,
+        "interval": [
+          0.0,
+          0.002178110182285309
+        ],
+        "lexical": 0.2535222643147037,
+        "losses": 0,
+        "reduction": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "rerank": {
+          "gain": 0.0007260367274284363,
+          "interval": [
+            0.0,
+            0.002178110182285309
+          ],
+          "losses": 0,
+          "wins": 1
+        },
+        "wins": 1
+      },
+      "changed": 1,
+      "documents": 8,
+      "exact": {
+        "conditional": 124,
+        "direct46": 124,
+        "gain": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "lexical": 124,
+        "losses": 0,
+        "reduction": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "rerank": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "wins": 0
+      },
+      "first": {
+        "conditional": 124,
+        "direct46": 124,
+        "gain": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "lexical": 124,
+        "losses": 0,
+        "reduction": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "rerank": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "wins": 0
+      },
+      "queries": 128,
+      "redirected": 1,
+      "reduced": 0,
+      "tokens": 512
+    },
+    "update": {
+      "all_pages": {
+        "conditional": 121,
+        "direct46": 121,
+        "gain": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "lexical": 121,
+        "losses": 0,
+        "reduction": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "rerank": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "wins": 0
+      },
+      "causal_nll": {
+        "conditional": 0.5235305041323954,
+        "direct46": 0.522808524246102,
+        "gain": -0.0007219798862934113,
+        "interval": [
+          -0.0019902996718883514,
+          0.0
+        ],
+        "lexical": 0.522808524246102,
+        "losses": 2,
+        "reduction": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "rerank": {
+          "gain": -0.0007219798862934113,
+          "interval": [
+            -0.0019902996718883514,
+            0.0
+          ],
+          "losses": 2,
+          "wins": 0
+        },
+        "wins": 0
+      },
+      "changed": 2,
+      "documents": 8,
+      "exact": {
+        "conditional": 100,
+        "direct46": 100,
+        "gain": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "lexical": 100,
+        "losses": 0,
+        "reduction": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "rerank": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "wins": 0
+      },
+      "first": {
+        "conditional": 100,
+        "direct46": 100,
+        "gain": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "lexical": 100,
+        "losses": 0,
+        "reduction": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "rerank": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "wins": 0
+      },
+      "queries": 128,
+      "redirected": 2,
+      "reduced": 0,
+      "stale": {
+        "conditional": 22,
+        "direct46": 22,
+        "gain": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "lexical": 22,
+        "losses": 0,
+        "reduction": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "rerank": {
+          "gain": 0.0,
+          "interval": [
+            0.0,
+            0.0
+          ],
+          "losses": 0,
+          "wins": 0
+        },
+        "wins": 0
+      },
+      "tokens": 512
+    }
+  }
+}

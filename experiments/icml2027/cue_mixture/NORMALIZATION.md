@@ -1,0 +1,7 @@
+# Repeat the confidence comparison with the same operation
+
+The first 240-case comparison stopped before reporting any effects. The two reference paths reproduced all greedy token IDs, yet the reported probability on the first emission differed by up to 0.00006145. Fifteen ordinary and 21 intermediate comparisons exceeded the fixed absolute tolerance of 0.00001. The counts cover two comparisons per case and can overlap. Keep these frozen responses as a separate receipt.
+
+The initial implementation exponentiated the maximum of a log mixture. The older response record applies FP32 softmax over the complete corrected vocabulary first. Those two procedures would agree for an exactly normalized channel in exact arithmetic. The replacement driver retains the existing model, trigger, addresses, prefix, copy head, posterior updates and sparse winner calculation, then builds the entire corrected vocabulary for the same reported confidence as the original control. Require that the dense and sparse winners match during every emission. Keep the original tolerance and threshold. The extra computation is diagnostic work.
+
+Repeat the complete blinded 240-case run in a new directory, using neither the previous emissions nor scoring labels as inputs. Check every control confidence, then also check all seven greedy completions on all 240 cases against their original private receipts. A changed answer, route or eligibility is a failed check. Release no effects if any control fails.

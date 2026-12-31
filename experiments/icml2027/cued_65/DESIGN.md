@@ -1,0 +1,16 @@
+# Can a fixed lexical rule recover useful history at 65K?
+
+**Development protocol, 31 December 2026.** Freeze this comparison after seeing the ordinary and constructed step-8,954 results and the [16K results](../cued_gate/LATE.md). The reciprocal [prefix swap](../donor_65/DESIGN.md) is under way. Its model scores have not been inspected. Source lengths and token counts are already known. Use all 40 of those constructed rows, the same 20 reciprocal pairs and the same seed-42 F2 checkpoint. Keep all confirmation cases sealed.
+
+Hold the writer, two sparse reads and decoder fixed. At each 32-token boundary look only at tokens before that boundary. Use the established [cued selector](../cued_gate/DESIGN.md) unchanged. Keep the native pair if it contains no page beyond the cropped 4K history. If it does contain a remote page, require the existing four-token terminal match or an eight-token contiguous match with a successor in at least one selected remote page. If neither is present, substitute the exact addresses of the cropped 4K writer, translated to the 65K frame. The linear writer still sees the entire history. No learned routing parameters or length-specific tuning.
+
+## Decision and decomposition
+
+- Primary effect is **native 65K NLL minus cued 65K NLL** on the original prefixes. The second question is the gap between 4K NLL and cued 65K NLL. A positive value in the first contrast indicates a successful repair. Only a positive second value indicates an advantage over cropping.
+- Also report the original-prefix benefit for cued and native readers, using donated loss minus original loss in each case. The difference of these paired differences measures whether the rule changes sensitivity to the specific distant text. Give the two-reader comparison in the donor condition and compare both with always-local addresses on the full writer. A rule that simply rejects remote information may improve the primary contrast while discarding useful matches.
+- For each contrast report live and pointer-disabled scores, first slots and later slots separately, by language and pooled. Count redirects, matching remote cues and unchanged local decisions in each world. Record exact agreement between the direct selector and the blockwise mixture of the two controls for every token.
+- Use all 20 reciprocal pairs as clusters. Compute 10,000 paired whole-cluster draws stratified by language at seed 42 and the same sign-flip sensitivity as in the parent. Use nats per target, include ties and do not retune or promote on individual slices. Even if both original comparisons have positive lower bounds, these reused results are exploratory. The constructed data contain very little proven continuity across the crop.
+
+## Replay requirements
+
+Authenticate the completed parent result and private score chain against fixed hashes. Recreate selection with a separate prefix-only scalar procedure and verify both original and donated cases. At least the first pair per language must also execute direct cued forwards on both histories for both members and match every reconstructed NLL, including pointer-disabled outputs, with the same CPU BF16 path. Store no source IDs, target strings or per-case predictions in the repository.

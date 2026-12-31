@@ -1,0 +1,23 @@
+# Matched training costs and observed endpoints
+
+Positive loss differences favor the second read. Costs are cumulative H100 hours for the corrected reader. Overhead compares equal-position clocks. Interactions measure the extra gain at 16K versus 4K. Intervals use 10,000 paired document resamples.
+
+## [Step 9,600](evidence/step-9600.json)
+
+5,434,500,096 training positions per reader.
+
+| Pair | Clock | Hours | Overhead | 16K estimated gain | Interaction | Both endpoints positive¹ |
+|---|---|---:|---:|---:|---:|---|
+| F1 − F2 | Optimizer | 53.838 | +1.20% | +0.011553 [+0.003670, +0.019144] | +0.000391 [-0.001373, +0.002159] | No |
+| F1 − F2 | Trainer | 57.431 | +0.86% | +0.011866 [+0.004048, +0.019367] | +0.000430 [-0.001329, +0.002202] | No |
+| H1 − H2 | Optimizer | 53.939 | +0.82% | -0.068616 [-0.078059, -0.059225] | +0.001282 [-0.001430, +0.004016] | No |
+| H1 − H2 | Trainer | 57.340 | +0.87% | -0.068777 [-0.078211, -0.059404] | +0.001286 [-0.001427, +0.004018] | No |
+
+| Pair | Clock | Earlier | 16K observed gain | Later | 16K observed gain | Later weight |
+|---|---|---:|---:|---:|---:|---:|
+| F1 − F2 | Optimizer | 9,600 | +0.012848 [+0.005118, +0.020299] | 9,728 | +0.004774 [-0.005498, +0.015115] | 0.160 |
+| F1 − F2 | Trainer | 9,600 | +0.012848 [+0.005118, +0.020299] | 9,728 | +0.004774 [-0.005498, +0.015115] | 0.122 |
+| H1 − H2 | Optimizer | 9,600 | -0.067242 [-0.076655, -0.057774] | 9,728 | -0.080126 [-0.092044, -0.068607] | 0.107 |
+| H1 − H2 | Trainer | 9,600 | -0.067242 [-0.076655, -0.057774] | 9,728 | -0.080126 [-0.092044, -0.068607] | 0.119 |
+
+¹ Both observed 95% lower bounds must exceed zero. Interpolation assumes that the unobserved control loss changes linearly over that time interval.

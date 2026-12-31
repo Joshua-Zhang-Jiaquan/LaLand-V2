@@ -1,0 +1,184 @@
+{
+  "answer_tokens": 11,
+  "backend": "gloo",
+  "batch": 4,
+  "ce_chunk": 13,
+  "checked_per_rank": 60,
+  "clip_threshold": 1.0,
+  "distinct_steps": 2,
+  "fused": false,
+  "incoming_scale": 8,
+  "invocations_per_rank": 60,
+  "ordinary_tokens": 960,
+  "post_clip_norm_tolerance": 2e-06,
+  "precision": "cpu-bf16",
+  "ranks": 2,
+  "results": {
+    "F1": {
+      "gradient_norms": [
+        2.0046424865722656,
+        1.5079370737075806
+      ],
+      "initialization": "2d1d12aa45c64602e54f41653e1ab0fd63a56a0249effadde5390585352fd5a9",
+      "methods": {
+        "both": {
+          "casts": 8,
+          "forwards": 152,
+          "matched": true,
+          "replays": 152
+        },
+        "cast": {
+          "casts": 8,
+          "forwards": 152,
+          "matched": true,
+          "replays": 304
+        },
+        "native": {
+          "casts": 0,
+          "forwards": 0,
+          "matched": true,
+          "replays": 0
+        },
+        "retain": {
+          "casts": 0,
+          "forwards": 0,
+          "matched": true,
+          "replays": 0
+        }
+      },
+      "objectives": [
+        4.538411326552882,
+        4.543747566685531
+      ],
+      "reference": "24da87f37a7d5f8f3e1bfcc391a2dc65ab1a84cb1b2710367f6a283ebc36fb93",
+      "restart_verified": true
+    },
+    "F2": {
+      "gradient_norms": [
+        2.0034842491149902,
+        1.5071500539779663
+      ],
+      "initialization": "2d1d12aa45c64602e54f41653e1ab0fd63a56a0249effadde5390585352fd5a9",
+      "methods": {
+        "both": {
+          "casts": 8,
+          "forwards": 152,
+          "matched": true,
+          "replays": 152
+        },
+        "cast": {
+          "casts": 8,
+          "forwards": 152,
+          "matched": true,
+          "replays": 304
+        },
+        "native": {
+          "casts": 0,
+          "forwards": 0,
+          "matched": true,
+          "replays": 0
+        },
+        "retain": {
+          "casts": 0,
+          "forwards": 0,
+          "matched": true,
+          "replays": 0
+        }
+      },
+      "objectives": [
+        4.538408838907877,
+        4.5437521974968185
+      ],
+      "reference": "8397d59365ea1155b31d3af1bd1b3be7ae4c89d0e815f677d9d0a56a59f3daf6",
+      "restart_verified": true
+    },
+    "H1": {
+      "gradient_norms": [
+        1.8866521120071411,
+        1.9326421022415161
+      ],
+      "initialization": "aa6d4d5de469d65d6221a88a4f99c40096843d118721bb4ea1c8d668c375b7bd",
+      "methods": {
+        "both": {
+          "casts": 8,
+          "forwards": 152,
+          "matched": true,
+          "replays": 152
+        },
+        "cast": {
+          "casts": 8,
+          "forwards": 152,
+          "matched": true,
+          "replays": 304
+        },
+        "native": {
+          "casts": 0,
+          "forwards": 0,
+          "matched": true,
+          "replays": 0
+        },
+        "retain": {
+          "casts": 0,
+          "forwards": 0,
+          "matched": true,
+          "replays": 0
+        }
+      },
+      "objectives": [
+        4.538896764119466,
+        4.544018852927467
+      ],
+      "reference": "5d9d8f746e0f7879d18f971bba815512236721142c323696afa770763456ac7a",
+      "restart_verified": true
+    },
+    "H2": {
+      "gradient_norms": [
+        1.887755036354065,
+        1.935171127319336
+      ],
+      "initialization": "aa6d4d5de469d65d6221a88a4f99c40096843d118721bb4ea1c8d668c375b7bd",
+      "methods": {
+        "both": {
+          "casts": 8,
+          "forwards": 152,
+          "matched": true,
+          "replays": 152
+        },
+        "cast": {
+          "casts": 8,
+          "forwards": 152,
+          "matched": true,
+          "replays": 304
+        },
+        "native": {
+          "casts": 0,
+          "forwards": 0,
+          "matched": true,
+          "replays": 0
+        },
+        "retain": {
+          "casts": 0,
+          "forwards": 0,
+          "matched": true,
+          "replays": 0
+        }
+      },
+      "objectives": [
+        4.538897061203465,
+        4.5440212746822475
+      ],
+      "reference": "0cb4277ff25658032b2487f8e48528e0f13fe052e9e4fa1b071f611399d849f4",
+      "restart_verified": true
+    }
+  },
+  "seed": 42,
+  "source": "1581a1b53b7c41726298353a3eb8ff7d3f7f7fb3784231c8072d7be60f03f02c",
+  "split": "generated",
+  "stream_policy": [
+    4096,
+    16
+  ],
+  "torch": "2.8.0a0+5228986c39.nv25.06",
+  "version": "paired-cycle-four-active-clip-cpu-v1",
+  "width": 320
+}

@@ -1,0 +1,459 @@
+{
+  "arms": {
+    "F1": {
+      "delta_65536_minus_16384": {
+        "backward": {
+          "aten_calls_per_position": 3.417083740234375,
+          "matrix_flops_per_position": -183617.9296875
+        },
+        "backward_grad_enabled": {
+          "aten_calls_per_position": 2.9053802490234375,
+          "matrix_flops_per_position": 484265903.78515625
+        },
+        "clip": {
+          "aten_calls_per_position": -9.1552734375e-05,
+          "matrix_flops_per_position": 0.0
+        },
+        "forward": {
+          "aten_calls_per_position": 1.59332275390625,
+          "matrix_flops_per_position": -91808.96484375
+        },
+        "inputs": {
+          "aten_calls_per_position": -0.000640869140625,
+          "matrix_flops_per_position": 0.0
+        },
+        "optimizer": {
+          "aten_calls_per_position": 0.0,
+          "matrix_flops_per_position": 0.0
+        }
+      },
+      "ratio_65536_over_16384": {
+        "aten_calls_per_position": 21.020880775020263,
+        "matrix_flops_per_position": 1.3603181049842987,
+        "replay_positions_per_second": 0.20593649973662936,
+        "replay_us_per_position": 4.855865770656939
+      },
+      "samples": {
+        "16384": {
+          "aten_calls_per_position": 0.3953399658203125,
+          "execution_sha256": "5f7859ecd932bc5d00c67ac8fe38ee4185e1c6f1a0ee16136c691a3c225574ec",
+          "global_batch": 32,
+          "instrumented_to_replay_ratio": 1.087012061755114,
+          "matrix_flops_per_position": 1343231078.859375,
+          "phases": {
+            "backward": {
+              "aten_calls_per_position": 0.2243194580078125,
+              "matrix_flops_per_position": 761493155.4296875
+            },
+            "backward_grad_enabled": {
+              "aten_calls_per_position": 0.051910400390625,
+              "matrix_flops_per_position": 201039857.71484375
+            },
+            "clip": {
+              "aten_calls_per_position": 0.00018310546875,
+              "matrix_flops_per_position": 0.0
+            },
+            "forward": {
+              "aten_calls_per_position": 0.117950439453125,
+              "matrix_flops_per_position": 380698065.71484375
+            },
+            "inputs": {
+              "aten_calls_per_position": 0.0009765625,
+              "matrix_flops_per_position": 0.0
+            },
+            "optimizer": {
+              "aten_calls_per_position": 0.0,
+              "matrix_flops_per_position": 0.0
+            }
+          },
+          "positions": 524288,
+          "replay_positions_per_second": 353376.97604714223,
+          "replay_us_per_position": 2.829839145679358,
+          "step": 2,
+          "unmodeled_float_outputs_per_position": 294.984375
+        },
+        "65536": {
+          "aten_calls_per_position": 8.310394287109375,
+          "execution_sha256": "379e2cb2cd003ad3bf6ce734836b5d0f2b4616e9160c1b8099a9ee5a59975fa0",
+          "global_batch": 16,
+          "instrumented_to_replay_ratio": 2.1298638880499805,
+          "matrix_flops_per_position": 1827221555.75,
+          "phases": {
+            "backward": {
+              "aten_calls_per_position": 3.6414031982421875,
+              "matrix_flops_per_position": 761309537.5
+            },
+            "backward_grad_enabled": {
+              "aten_calls_per_position": 2.9572906494140625,
+              "matrix_flops_per_position": 685305761.5
+            },
+            "clip": {
+              "aten_calls_per_position": 9.1552734375e-05,
+              "matrix_flops_per_position": 0.0
+            },
+            "forward": {
+              "aten_calls_per_position": 1.711273193359375,
+              "matrix_flops_per_position": 380606256.75
+            },
+            "inputs": {
+              "aten_calls_per_position": 0.000335693359375,
+              "matrix_flops_per_position": 0.0
+            },
+            "optimizer": {
+              "aten_calls_per_position": 0.0,
+              "matrix_flops_per_position": 0.0
+            }
+          },
+          "positions": 1048576,
+          "replay_positions_per_second": 72773.21753466318,
+          "replay_us_per_position": 13.741319043969469,
+          "step": 8836,
+          "unmodeled_float_outputs_per_position": 308.9375
+        }
+      }
+    },
+    "F2": {
+      "delta_65536_minus_16384": {
+        "backward": {
+          "aten_calls_per_position": 3.4996185302734375,
+          "matrix_flops_per_position": -183617.9296875
+        },
+        "backward_grad_enabled": {
+          "aten_calls_per_position": 2.93927001953125,
+          "matrix_flops_per_position": 482457919.78515625
+        },
+        "clip": {
+          "aten_calls_per_position": -9.1552734375e-05,
+          "matrix_flops_per_position": 0.0
+        },
+        "forward": {
+          "aten_calls_per_position": 1.625091552734375,
+          "matrix_flops_per_position": -91808.96484375
+        },
+        "inputs": {
+          "aten_calls_per_position": -0.000640869140625,
+          "matrix_flops_per_position": 0.0
+        },
+        "optimizer": {
+          "aten_calls_per_position": 0.0,
+          "matrix_flops_per_position": 0.0
+        }
+      },
+      "ratio_65536_over_16384": {
+        "aten_calls_per_position": 21.08563609411228,
+        "matrix_flops_per_position": 1.35829597995513,
+        "replay_positions_per_second": 0.20994884243957718,
+        "replay_us_per_position": 4.763065079950597
+      },
+      "samples": {
+        "16384": {
+          "aten_calls_per_position": 0.4014434814453125,
+          "execution_sha256": "176bcb0b8c0ba3ef05e64b671581bde5042a8a671ade84162232d11db86cd123",
+          "global_batch": 32,
+          "instrumented_to_replay_ratio": 1.072156007721226,
+          "matrix_flops_per_position": 1345765846.859375,
+          "phases": {
+            "backward": {
+              "aten_calls_per_position": 0.22796630859375,
+              "matrix_flops_per_position": 761856547.4296875
+            },
+            "backward_grad_enabled": {
+              "aten_calls_per_position": 0.0520782470703125,
+              "matrix_flops_per_position": 203029537.71484375
+            },
+            "clip": {
+              "aten_calls_per_position": 0.00018310546875,
+              "matrix_flops_per_position": 0.0
+            },
+            "forward": {
+              "aten_calls_per_position": 0.1202392578125,
+              "matrix_flops_per_position": 380879761.71484375
+            },
+            "inputs": {
+              "aten_calls_per_position": 0.0009765625,
+              "matrix_flops_per_position": 0.0
+            },
+            "optimizer": {
+              "aten_calls_per_position": 0.0,
+              "matrix_flops_per_position": 0.0
+            }
+          },
+          "positions": 524288,
+          "replay_positions_per_second": 351163.3782761105,
+          "replay_us_per_position": 2.847677354367306,
+          "step": 2,
+          "unmodeled_float_outputs_per_position": 294.984375
+        },
+        "65536": {
+          "aten_calls_per_position": 8.464691162109375,
+          "execution_sha256": "01590bb351edbbb2263b7b2b2c86670461469c1291073cbab502e0f1636d54c7",
+          "global_batch": 16,
+          "instrumented_to_replay_ratio": 2.143642489823281,
+          "matrix_flops_per_position": 1827948339.75,
+          "phases": {
+            "backward": {
+              "aten_calls_per_position": 3.7275848388671875,
+              "matrix_flops_per_position": 761672929.5
+            },
+            "backward_grad_enabled": {
+              "aten_calls_per_position": 2.9913482666015625,
+              "matrix_flops_per_position": 685487457.5
+            },
+            "clip": {
+              "aten_calls_per_position": 9.1552734375e-05,
+              "matrix_flops_per_position": 0.0
+            },
+            "forward": {
+              "aten_calls_per_position": 1.745330810546875,
+              "matrix_flops_per_position": 380787952.75
+            },
+            "inputs": {
+              "aten_calls_per_position": 0.000335693359375,
+              "matrix_flops_per_position": 0.0
+            },
+            "optimizer": {
+              "aten_calls_per_position": 0.0,
+              "matrix_flops_per_position": 0.0
+            }
+          },
+          "positions": 1048576,
+          "replay_positions_per_second": 73726.34477624076,
+          "replay_us_per_position": 13.56367256555302,
+          "step": 8836,
+          "unmodeled_float_outputs_per_position": 308.9375
+        }
+      }
+    },
+    "H1": {
+      "delta_65536_minus_16384": {
+        "backward": {
+          "aten_calls_per_position": 3.543121337890625,
+          "matrix_flops_per_position": -183617.9296875
+        },
+        "backward_grad_enabled": {
+          "aten_calls_per_position": 2.9570465087890625,
+          "matrix_flops_per_position": 483856543.78515625
+        },
+        "clip": {
+          "aten_calls_per_position": -9.1552734375e-05,
+          "matrix_flops_per_position": 0.0
+        },
+        "forward": {
+          "aten_calls_per_position": 1.59320068359375,
+          "matrix_flops_per_position": -91808.96484375
+        },
+        "inputs": {
+          "aten_calls_per_position": -0.000640869140625,
+          "matrix_flops_per_position": 0.0
+        },
+        "optimizer": {
+          "aten_calls_per_position": 0.0,
+          "matrix_flops_per_position": 0.0
+        }
+      },
+      "ratio_65536_over_16384": {
+        "aten_calls_per_position": 20.7813956957965,
+        "matrix_flops_per_position": 1.3623197754392025,
+        "replay_positions_per_second": 0.2019346329337461,
+        "replay_us_per_position": 4.9520975449916795
+      },
+      "samples": {
+        "16384": {
+          "aten_calls_per_position": 0.4091033935546875,
+          "execution_sha256": "87c5c1c95f04b323bcfa2929094fc1d4ec2447056cd4b76905185964a71582e5",
+          "global_batch": 32,
+          "instrumented_to_replay_ratio": 1.0440189318722124,
+          "matrix_flops_per_position": 1334680438.859375,
+          "phases": {
+            "backward": {
+              "aten_calls_per_position": 0.2331695556640625,
+              "matrix_flops_per_position": 757909155.4296875
+            },
+            "backward_grad_enabled": {
+              "aten_calls_per_position": 0.0557861328125,
+              "matrix_flops_per_position": 197865217.71484375
+            },
+            "clip": {
+              "aten_calls_per_position": 0.00018310546875,
+              "matrix_flops_per_position": 0.0
+            },
+            "forward": {
+              "aten_calls_per_position": 0.118988037109375,
+              "matrix_flops_per_position": 378906065.71484375
+            },
+            "inputs": {
+              "aten_calls_per_position": 0.0009765625,
+              "matrix_flops_per_position": 0.0
+            },
+            "optimizer": {
+              "aten_calls_per_position": 0.0,
+              "matrix_flops_per_position": 0.0
+            }
+          },
+          "positions": 524288,
+          "replay_positions_per_second": 359618.7763802542,
+          "replay_us_per_position": 2.780722436312999,
+          "step": 2,
+          "unmodeled_float_outputs_per_position": 294.984375
+        },
+        "65536": {
+          "aten_calls_per_position": 8.501739501953125,
+          "execution_sha256": "371a37a686615d8899fe6a4fd9261308b1cea6e8dac3f583964c6889d8c96aea",
+          "global_batch": 16,
+          "instrumented_to_replay_ratio": 2.119209597851193,
+          "matrix_flops_per_position": 1818261555.75,
+          "phases": {
+            "backward": {
+              "aten_calls_per_position": 3.7762908935546875,
+              "matrix_flops_per_position": 757725537.5
+            },
+            "backward_grad_enabled": {
+              "aten_calls_per_position": 3.0128326416015625,
+              "matrix_flops_per_position": 681721761.5
+            },
+            "clip": {
+              "aten_calls_per_position": 9.1552734375e-05,
+              "matrix_flops_per_position": 0.0
+            },
+            "forward": {
+              "aten_calls_per_position": 1.712188720703125,
+              "matrix_flops_per_position": 378814256.75
+            },
+            "inputs": {
+              "aten_calls_per_position": 0.000335693359375,
+              "matrix_flops_per_position": 0.0
+            },
+            "optimizer": {
+              "aten_calls_per_position": 0.0,
+              "matrix_flops_per_position": 0.0
+            }
+          },
+          "positions": 1048576,
+          "replay_positions_per_second": 72619.48560442956,
+          "replay_us_per_position": 13.770408750168883,
+          "step": 8836,
+          "unmodeled_float_outputs_per_position": 308.9375
+        }
+      }
+    },
+    "H2": {
+      "delta_65536_minus_16384": {
+        "backward": {
+          "aten_calls_per_position": 3.6256561279296875,
+          "matrix_flops_per_position": -183617.9296875
+        },
+        "backward_grad_enabled": {
+          "aten_calls_per_position": 2.990936279296875,
+          "matrix_flops_per_position": 482048559.78515625
+        },
+        "clip": {
+          "aten_calls_per_position": -9.1552734375e-05,
+          "matrix_flops_per_position": 0.0
+        },
+        "forward": {
+          "aten_calls_per_position": 1.624969482421875,
+          "matrix_flops_per_position": -91808.96484375
+        },
+        "inputs": {
+          "aten_calls_per_position": -0.000640869140625,
+          "matrix_flops_per_position": 0.0
+        },
+        "optimizer": {
+          "aten_calls_per_position": 0.0,
+          "matrix_flops_per_position": 0.0
+        }
+      },
+      "ratio_65536_over_16384": {
+        "aten_calls_per_position": 20.847524898019184,
+        "matrix_flops_per_position": 1.3602809259267492,
+        "replay_positions_per_second": 0.20208534278160903,
+        "replay_us_per_position": 4.948404402988725
+      },
+      "samples": {
+        "16384": {
+          "aten_calls_per_position": 0.4152069091796875,
+          "execution_sha256": "8eb54ac3e5e73587ab4f126850f40b6d595ce25bdcf357153fcb726319eb70a9",
+          "global_batch": 32,
+          "instrumented_to_replay_ratio": 1.104624035976464,
+          "matrix_flops_per_position": 1337215206.859375,
+          "phases": {
+            "backward": {
+              "aten_calls_per_position": 0.23681640625,
+              "matrix_flops_per_position": 758272547.4296875
+            },
+            "backward_grad_enabled": {
+              "aten_calls_per_position": 0.0559539794921875,
+              "matrix_flops_per_position": 199854897.71484375
+            },
+            "clip": {
+              "aten_calls_per_position": 0.00018310546875,
+              "matrix_flops_per_position": 0.0
+            },
+            "forward": {
+              "aten_calls_per_position": 0.12127685546875,
+              "matrix_flops_per_position": 379087761.71484375
+            },
+            "inputs": {
+              "aten_calls_per_position": 0.0009765625,
+              "matrix_flops_per_position": 0.0
+            },
+            "optimizer": {
+              "aten_calls_per_position": 0.0,
+              "matrix_flops_per_position": 0.0
+            }
+          },
+          "positions": 524288,
+          "replay_positions_per_second": 357644.67550170835,
+          "replay_us_per_position": 2.7960712642993713,
+          "step": 2,
+          "unmodeled_float_outputs_per_position": 294.984375
+        },
+        "65536": {
+          "aten_calls_per_position": 8.656036376953125,
+          "execution_sha256": "39be7137be2a7f9637d498a06d79a48e708cba8eb7ba10072fd7bc4c0255879e",
+          "global_batch": 16,
+          "instrumented_to_replay_ratio": 2.133498917409448,
+          "matrix_flops_per_position": 1818988339.75,
+          "phases": {
+            "backward": {
+              "aten_calls_per_position": 3.8624725341796875,
+              "matrix_flops_per_position": 758088929.5
+            },
+            "backward_grad_enabled": {
+              "aten_calls_per_position": 3.0468902587890625,
+              "matrix_flops_per_position": 681903457.5
+            },
+            "clip": {
+              "aten_calls_per_position": 9.1552734375e-05,
+              "matrix_flops_per_position": 0.0
+            },
+            "forward": {
+              "aten_calls_per_position": 1.746246337890625,
+              "matrix_flops_per_position": 378995952.75
+            },
+            "inputs": {
+              "aten_calls_per_position": 0.000335693359375,
+              "matrix_flops_per_position": 0.0
+            },
+            "optimizer": {
+              "aten_calls_per_position": 0.0,
+              "matrix_flops_per_position": 0.0
+            }
+          },
+          "positions": 1048576,
+          "replay_positions_per_second": 72274.74684278006,
+          "replay_us_per_position": 13.83609135532926,
+          "step": 8836,
+          "unmodeled_float_outputs_per_position": 308.9375
+        }
+      }
+    }
+  },
+  "limits": "Trace counts are logical work. Replay rates are synchronized warmup updates. No steady throughput, billing, kernel utilization or phase time attribution.",
+  "release_sha256": "a83bfd5fa60e089a9cf93d0e2c6e603ce17e65c9bc1799eefdde99615ed420cd",
+  "scope": "One replay per width. Global physical positions. Packed to streamed.",
+  "seed": 42,
+  "source": "2cf85a50c0eb0eb5c6977cd177d3eef297823326a5e128c2a089e736453c4b3f",
+  "version": 1,
+  "world": 8
+}

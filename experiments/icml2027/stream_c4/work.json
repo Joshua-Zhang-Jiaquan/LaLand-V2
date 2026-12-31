@@ -1,0 +1,3368 @@
+{
+  "length": 256,
+  "nonidentical_updates": {
+    "both": 0,
+    "cast": 0,
+    "native": 0,
+    "retain": 0
+  },
+  "scope": "tiny-CPU-BF16-synthetic",
+  "seed": 42,
+  "segment": 64,
+  "source": "b44b349aa2e6dd2ea990341bc180ebb331da8e46d6da61593b225458c6ddc43b",
+  "studies": [
+    {
+      "arm": "F1",
+      "group": 4,
+      "initial": "80e73be2f7e7b6cae428f346d853c5bdd75a80e8f694f219756546bcc3398efe",
+      "variants": {
+        "both": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "e067cb1ce84854c0f05c58e3edac101d22fb01eb46f2f8dbe272bef1e668ade9",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "35089523094498d0b3cd827f4e36a7fe511cb754cd6304d91959ba4b1ba626d1",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "b2ede55d0880a85f35d967e5e4e94019004e8d1bf179c4fee4090a9c6a5aa537",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "85012b9c459e80a555333d7fce6910e30b0d69602a823e62d26dbb8303454dd0",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 12,
+                "matmuls": 752,
+                "matrix": 122376192,
+                "vocabulary_shape_mm": 4
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 244,
+                "matrix": 40497152,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 512,
+                "replay": 4
+              }
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "8e8e1d3dfec4fc7b31bfc053932187f9fc3f5e2e6a146fa93a81e2f66f6912f5",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "e8e23075e397cef07fd117ed1df0b089bed4bb9f8674a41a61a4fd06f7826c6b",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "3c72f2e1ab0de43133872a4a27ffd91d2a356fe1fc79f8176ce27e5f8403ce3c",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "7d04a53de09b506e3ad39ae78c926f7bb24475ad924a1086286b361ad263b215",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 12,
+                "matmuls": 752,
+                "matrix": 122376192,
+                "vocabulary_shape_mm": 4
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 244,
+                "matrix": 40497152,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 512,
+                "replay": 4
+              }
+            }
+          }
+        ],
+        "cast": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "e067cb1ce84854c0f05c58e3edac101d22fb01eb46f2f8dbe272bef1e668ade9",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "35089523094498d0b3cd827f4e36a7fe511cb754cd6304d91959ba4b1ba626d1",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "b2ede55d0880a85f35d967e5e4e94019004e8d1bf179c4fee4090a9c6a5aa537",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "85012b9c459e80a555333d7fce6910e30b0d69602a823e62d26dbb8303454dd0",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 16,
+                "matmuls": 860,
+                "matrix": 150818816,
+                "vocabulary_shape_mm": 8
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 244,
+                "matrix": 40497152,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 768,
+                "replay": 8
+              }
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "8e8e1d3dfec4fc7b31bfc053932187f9fc3f5e2e6a146fa93a81e2f66f6912f5",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "e8e23075e397cef07fd117ed1df0b089bed4bb9f8674a41a61a4fd06f7826c6b",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "3c72f2e1ab0de43133872a4a27ffd91d2a356fe1fc79f8176ce27e5f8403ce3c",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "7d04a53de09b506e3ad39ae78c926f7bb24475ad924a1086286b361ad263b215",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 16,
+                "matmuls": 860,
+                "matrix": 150818816,
+                "vocabulary_shape_mm": 8
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 244,
+                "matrix": 40497152,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 768,
+                "replay": 8
+              }
+            }
+          }
+        ],
+        "native": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "e067cb1ce84854c0f05c58e3edac101d22fb01eb46f2f8dbe272bef1e668ade9",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "35089523094498d0b3cd827f4e36a7fe511cb754cd6304d91959ba4b1ba626d1",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "b2ede55d0880a85f35d967e5e4e94019004e8d1bf179c4fee4090a9c6a5aa537",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "85012b9c459e80a555333d7fce6910e30b0d69602a823e62d26dbb8303454dd0",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 16,
+                "matmuls": 860,
+                "matrix": 150818816,
+                "vocabulary_shape_mm": 8
+              },
+              "conversions": [
+                4,
+                8
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 244,
+                "matrix": 40497152,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "8e8e1d3dfec4fc7b31bfc053932187f9fc3f5e2e6a146fa93a81e2f66f6912f5",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "e8e23075e397cef07fd117ed1df0b089bed4bb9f8674a41a61a4fd06f7826c6b",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "3c72f2e1ab0de43133872a4a27ffd91d2a356fe1fc79f8176ce27e5f8403ce3c",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "7d04a53de09b506e3ad39ae78c926f7bb24475ad924a1086286b361ad263b215",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 16,
+                "matmuls": 860,
+                "matrix": 150818816,
+                "vocabulary_shape_mm": 8
+              },
+              "conversions": [
+                4,
+                8
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 244,
+                "matrix": 40497152,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          }
+        ],
+        "retain": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "e067cb1ce84854c0f05c58e3edac101d22fb01eb46f2f8dbe272bef1e668ade9",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "35089523094498d0b3cd827f4e36a7fe511cb754cd6304d91959ba4b1ba626d1",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "b2ede55d0880a85f35d967e5e4e94019004e8d1bf179c4fee4090a9c6a5aa537",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "85012b9c459e80a555333d7fce6910e30b0d69602a823e62d26dbb8303454dd0",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 12,
+                "matmuls": 752,
+                "matrix": 122376192,
+                "vocabulary_shape_mm": 4
+              },
+              "conversions": [
+                4,
+                4
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 244,
+                "matrix": 40497152,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "8e8e1d3dfec4fc7b31bfc053932187f9fc3f5e2e6a146fa93a81e2f66f6912f5",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "e8e23075e397cef07fd117ed1df0b089bed4bb9f8674a41a61a4fd06f7826c6b",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "3c72f2e1ab0de43133872a4a27ffd91d2a356fe1fc79f8176ce27e5f8403ce3c",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "7d04a53de09b506e3ad39ae78c926f7bb24475ad924a1086286b361ad263b215",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 12,
+                "matmuls": 752,
+                "matrix": 122376192,
+                "vocabulary_shape_mm": 4
+              },
+              "conversions": [
+                4,
+                4
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 244,
+                "matrix": 40497152,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "arm": "F1",
+      "group": 2,
+      "initial": "80e73be2f7e7b6cae428f346d853c5bdd75a80e8f694f219756546bcc3398efe",
+      "variants": {
+        "both": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "e067cb1ce84854c0f05c58e3edac101d22fb01eb46f2f8dbe272bef1e668ade9",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "35089523094498d0b3cd827f4e36a7fe511cb754cd6304d91959ba4b1ba626d1",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "b2ede55d0880a85f35d967e5e4e94019004e8d1bf179c4fee4090a9c6a5aa537",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "85012b9c459e80a555333d7fce6910e30b0d69602a823e62d26dbb8303454dd0",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 18,
+                "matmuls": 874,
+                "matrix": 142624768,
+                "vocabulary_shape_mm": 6
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 244,
+                "matrix": 40497152,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 640,
+                "replay": 6
+              }
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "8e8e1d3dfec4fc7b31bfc053932187f9fc3f5e2e6a146fa93a81e2f66f6912f5",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "e8e23075e397cef07fd117ed1df0b089bed4bb9f8674a41a61a4fd06f7826c6b",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "3c72f2e1ab0de43133872a4a27ffd91d2a356fe1fc79f8176ce27e5f8403ce3c",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "8c06fcfaded3887882a3cbe9b0c25662a459620acef4039f9ca0242359efec01",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 18,
+                "matmuls": 874,
+                "matrix": 142624768,
+                "vocabulary_shape_mm": 6
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 244,
+                "matrix": 40497152,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 640,
+                "replay": 6
+              }
+            }
+          }
+        ],
+        "cast": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "e067cb1ce84854c0f05c58e3edac101d22fb01eb46f2f8dbe272bef1e668ade9",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "35089523094498d0b3cd827f4e36a7fe511cb754cd6304d91959ba4b1ba626d1",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "b2ede55d0880a85f35d967e5e4e94019004e8d1bf179c4fee4090a9c6a5aa537",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "85012b9c459e80a555333d7fce6910e30b0d69602a823e62d26dbb8303454dd0",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 22,
+                "matmuls": 982,
+                "matrix": 171067392,
+                "vocabulary_shape_mm": 10
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 244,
+                "matrix": 40497152,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 896,
+                "replay": 10
+              }
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "8e8e1d3dfec4fc7b31bfc053932187f9fc3f5e2e6a146fa93a81e2f66f6912f5",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "e8e23075e397cef07fd117ed1df0b089bed4bb9f8674a41a61a4fd06f7826c6b",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "3c72f2e1ab0de43133872a4a27ffd91d2a356fe1fc79f8176ce27e5f8403ce3c",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "8c06fcfaded3887882a3cbe9b0c25662a459620acef4039f9ca0242359efec01",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 22,
+                "matmuls": 982,
+                "matrix": 171067392,
+                "vocabulary_shape_mm": 10
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 244,
+                "matrix": 40497152,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 896,
+                "replay": 10
+              }
+            }
+          }
+        ],
+        "native": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "e067cb1ce84854c0f05c58e3edac101d22fb01eb46f2f8dbe272bef1e668ade9",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "35089523094498d0b3cd827f4e36a7fe511cb754cd6304d91959ba4b1ba626d1",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "b2ede55d0880a85f35d967e5e4e94019004e8d1bf179c4fee4090a9c6a5aa537",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "85012b9c459e80a555333d7fce6910e30b0d69602a823e62d26dbb8303454dd0",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 22,
+                "matmuls": 982,
+                "matrix": 171067392,
+                "vocabulary_shape_mm": 10
+              },
+              "conversions": [
+                4,
+                10
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 244,
+                "matrix": 40497152,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "8e8e1d3dfec4fc7b31bfc053932187f9fc3f5e2e6a146fa93a81e2f66f6912f5",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "e8e23075e397cef07fd117ed1df0b089bed4bb9f8674a41a61a4fd06f7826c6b",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "3c72f2e1ab0de43133872a4a27ffd91d2a356fe1fc79f8176ce27e5f8403ce3c",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "8c06fcfaded3887882a3cbe9b0c25662a459620acef4039f9ca0242359efec01",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 22,
+                "matmuls": 982,
+                "matrix": 171067392,
+                "vocabulary_shape_mm": 10
+              },
+              "conversions": [
+                4,
+                10
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 244,
+                "matrix": 40497152,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          }
+        ],
+        "retain": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "e067cb1ce84854c0f05c58e3edac101d22fb01eb46f2f8dbe272bef1e668ade9",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "35089523094498d0b3cd827f4e36a7fe511cb754cd6304d91959ba4b1ba626d1",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "b2ede55d0880a85f35d967e5e4e94019004e8d1bf179c4fee4090a9c6a5aa537",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "85012b9c459e80a555333d7fce6910e30b0d69602a823e62d26dbb8303454dd0",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 18,
+                "matmuls": 874,
+                "matrix": 142624768,
+                "vocabulary_shape_mm": 6
+              },
+              "conversions": [
+                4,
+                6
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 244,
+                "matrix": 40497152,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "8e8e1d3dfec4fc7b31bfc053932187f9fc3f5e2e6a146fa93a81e2f66f6912f5",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "e8e23075e397cef07fd117ed1df0b089bed4bb9f8674a41a61a4fd06f7826c6b",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "3c72f2e1ab0de43133872a4a27ffd91d2a356fe1fc79f8176ce27e5f8403ce3c",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "8c06fcfaded3887882a3cbe9b0c25662a459620acef4039f9ca0242359efec01",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 18,
+                "matmuls": 874,
+                "matrix": 142624768,
+                "vocabulary_shape_mm": 6
+              },
+              "conversions": [
+                4,
+                6
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 244,
+                "matrix": 40497152,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "arm": "F2",
+      "group": 4,
+      "initial": "80e73be2f7e7b6cae428f346d853c5bdd75a80e8f694f219756546bcc3398efe",
+      "variants": {
+        "both": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "8b58bb0f1c83a57ee0ac801ecdcb3c1116c6df6fd7c7541cb9079195f61a68b5",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "b1490e374e0e3a7b78c50a2215e1eac2192b4ee3299d1ab879ca2dad98271068",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "04efc4a3cc4f7d4eb6aa2fab3aadf4f40dddcf829500525d67e6a42c8439f07e",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "c364c6d8cb0e773e01ee16c516803c35fa0278eed1b65c0ce68ba611682d25a8",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 12,
+                "matmuls": 836,
+                "matrix": 125804544,
+                "vocabulary_shape_mm": 4
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 272,
+                "matrix": 41639936,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 512,
+                "replay": 4
+              }
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "ffc86fcada709549d034c975fe34b3786425125074bfb8bfc2de138ccbf8af5c",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "f97fd7e07d9035db125cf0c1ca7487f8a8fba4d0d415544149c2151d67d2d9de",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "0416a1e224e3d8d3a60cc8d6e53328c0ebeab12b8c4c6e140e5593169ecd4e51",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "dcf5ab1690ad55b858e41c45b6d411f68bc087338f9ef95ac3cf819ecd4484bc",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 12,
+                "matmuls": 836,
+                "matrix": 125804544,
+                "vocabulary_shape_mm": 4
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 272,
+                "matrix": 41639936,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 512,
+                "replay": 4
+              }
+            }
+          }
+        ],
+        "cast": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "8b58bb0f1c83a57ee0ac801ecdcb3c1116c6df6fd7c7541cb9079195f61a68b5",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "b1490e374e0e3a7b78c50a2215e1eac2192b4ee3299d1ab879ca2dad98271068",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "04efc4a3cc4f7d4eb6aa2fab3aadf4f40dddcf829500525d67e6a42c8439f07e",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "c364c6d8cb0e773e01ee16c516803c35fa0278eed1b65c0ce68ba611682d25a8",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 16,
+                "matmuls": 944,
+                "matrix": 154247168,
+                "vocabulary_shape_mm": 8
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 272,
+                "matrix": 41639936,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 768,
+                "replay": 8
+              }
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "ffc86fcada709549d034c975fe34b3786425125074bfb8bfc2de138ccbf8af5c",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "f97fd7e07d9035db125cf0c1ca7487f8a8fba4d0d415544149c2151d67d2d9de",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "0416a1e224e3d8d3a60cc8d6e53328c0ebeab12b8c4c6e140e5593169ecd4e51",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "dcf5ab1690ad55b858e41c45b6d411f68bc087338f9ef95ac3cf819ecd4484bc",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 16,
+                "matmuls": 944,
+                "matrix": 154247168,
+                "vocabulary_shape_mm": 8
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 272,
+                "matrix": 41639936,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 768,
+                "replay": 8
+              }
+            }
+          }
+        ],
+        "native": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "8b58bb0f1c83a57ee0ac801ecdcb3c1116c6df6fd7c7541cb9079195f61a68b5",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "b1490e374e0e3a7b78c50a2215e1eac2192b4ee3299d1ab879ca2dad98271068",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "04efc4a3cc4f7d4eb6aa2fab3aadf4f40dddcf829500525d67e6a42c8439f07e",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "c364c6d8cb0e773e01ee16c516803c35fa0278eed1b65c0ce68ba611682d25a8",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 16,
+                "matmuls": 944,
+                "matrix": 154247168,
+                "vocabulary_shape_mm": 8
+              },
+              "conversions": [
+                4,
+                8
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 272,
+                "matrix": 41639936,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "ffc86fcada709549d034c975fe34b3786425125074bfb8bfc2de138ccbf8af5c",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "f97fd7e07d9035db125cf0c1ca7487f8a8fba4d0d415544149c2151d67d2d9de",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "0416a1e224e3d8d3a60cc8d6e53328c0ebeab12b8c4c6e140e5593169ecd4e51",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "dcf5ab1690ad55b858e41c45b6d411f68bc087338f9ef95ac3cf819ecd4484bc",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 16,
+                "matmuls": 944,
+                "matrix": 154247168,
+                "vocabulary_shape_mm": 8
+              },
+              "conversions": [
+                4,
+                8
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 272,
+                "matrix": 41639936,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          }
+        ],
+        "retain": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "8b58bb0f1c83a57ee0ac801ecdcb3c1116c6df6fd7c7541cb9079195f61a68b5",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "b1490e374e0e3a7b78c50a2215e1eac2192b4ee3299d1ab879ca2dad98271068",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "04efc4a3cc4f7d4eb6aa2fab3aadf4f40dddcf829500525d67e6a42c8439f07e",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "c364c6d8cb0e773e01ee16c516803c35fa0278eed1b65c0ce68ba611682d25a8",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 12,
+                "matmuls": 836,
+                "matrix": 125804544,
+                "vocabulary_shape_mm": 4
+              },
+              "conversions": [
+                4,
+                4
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 272,
+                "matrix": 41639936,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "ffc86fcada709549d034c975fe34b3786425125074bfb8bfc2de138ccbf8af5c",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "f97fd7e07d9035db125cf0c1ca7487f8a8fba4d0d415544149c2151d67d2d9de",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "0416a1e224e3d8d3a60cc8d6e53328c0ebeab12b8c4c6e140e5593169ecd4e51",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "dcf5ab1690ad55b858e41c45b6d411f68bc087338f9ef95ac3cf819ecd4484bc",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 12,
+                "matmuls": 836,
+                "matrix": 125804544,
+                "vocabulary_shape_mm": 4
+              },
+              "conversions": [
+                4,
+                4
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 272,
+                "matrix": 41639936,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "arm": "F2",
+      "group": 2,
+      "initial": "80e73be2f7e7b6cae428f346d853c5bdd75a80e8f694f219756546bcc3398efe",
+      "variants": {
+        "both": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "8b58bb0f1c83a57ee0ac801ecdcb3c1116c6df6fd7c7541cb9079195f61a68b5",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "b1490e374e0e3a7b78c50a2215e1eac2192b4ee3299d1ab879ca2dad98271068",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "04efc4a3cc4f7d4eb6aa2fab3aadf4f40dddcf829500525d67e6a42c8439f07e",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "c364c6d8cb0e773e01ee16c516803c35fa0278eed1b65c0ce68ba611682d25a8",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 18,
+                "matmuls": 972,
+                "matrix": 146624512,
+                "vocabulary_shape_mm": 6
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 272,
+                "matrix": 41639936,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 640,
+                "replay": 6
+              }
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "ffc86fcada709549d034c975fe34b3786425125074bfb8bfc2de138ccbf8af5c",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "f97fd7e07d9035db125cf0c1ca7487f8a8fba4d0d415544149c2151d67d2d9de",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "0416a1e224e3d8d3a60cc8d6e53328c0ebeab12b8c4c6e140e5593169ecd4e51",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "dcf5ab1690ad55b858e41c45b6d411f68bc087338f9ef95ac3cf819ecd4484bc",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 18,
+                "matmuls": 972,
+                "matrix": 146624512,
+                "vocabulary_shape_mm": 6
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 272,
+                "matrix": 41639936,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 640,
+                "replay": 6
+              }
+            }
+          }
+        ],
+        "cast": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "8b58bb0f1c83a57ee0ac801ecdcb3c1116c6df6fd7c7541cb9079195f61a68b5",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "b1490e374e0e3a7b78c50a2215e1eac2192b4ee3299d1ab879ca2dad98271068",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "04efc4a3cc4f7d4eb6aa2fab3aadf4f40dddcf829500525d67e6a42c8439f07e",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "c364c6d8cb0e773e01ee16c516803c35fa0278eed1b65c0ce68ba611682d25a8",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 22,
+                "matmuls": 1080,
+                "matrix": 175067136,
+                "vocabulary_shape_mm": 10
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 272,
+                "matrix": 41639936,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 896,
+                "replay": 10
+              }
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "ffc86fcada709549d034c975fe34b3786425125074bfb8bfc2de138ccbf8af5c",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "f97fd7e07d9035db125cf0c1ca7487f8a8fba4d0d415544149c2151d67d2d9de",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "0416a1e224e3d8d3a60cc8d6e53328c0ebeab12b8c4c6e140e5593169ecd4e51",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "dcf5ab1690ad55b858e41c45b6d411f68bc087338f9ef95ac3cf819ecd4484bc",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 22,
+                "matmuls": 1080,
+                "matrix": 175067136,
+                "vocabulary_shape_mm": 10
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 272,
+                "matrix": 41639936,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 896,
+                "replay": 10
+              }
+            }
+          }
+        ],
+        "native": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "8b58bb0f1c83a57ee0ac801ecdcb3c1116c6df6fd7c7541cb9079195f61a68b5",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "b1490e374e0e3a7b78c50a2215e1eac2192b4ee3299d1ab879ca2dad98271068",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "04efc4a3cc4f7d4eb6aa2fab3aadf4f40dddcf829500525d67e6a42c8439f07e",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "c364c6d8cb0e773e01ee16c516803c35fa0278eed1b65c0ce68ba611682d25a8",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 22,
+                "matmuls": 1080,
+                "matrix": 175067136,
+                "vocabulary_shape_mm": 10
+              },
+              "conversions": [
+                4,
+                10
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 272,
+                "matrix": 41639936,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "ffc86fcada709549d034c975fe34b3786425125074bfb8bfc2de138ccbf8af5c",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "f97fd7e07d9035db125cf0c1ca7487f8a8fba4d0d415544149c2151d67d2d9de",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "0416a1e224e3d8d3a60cc8d6e53328c0ebeab12b8c4c6e140e5593169ecd4e51",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "dcf5ab1690ad55b858e41c45b6d411f68bc087338f9ef95ac3cf819ecd4484bc",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 22,
+                "matmuls": 1080,
+                "matrix": 175067136,
+                "vocabulary_shape_mm": 10
+              },
+              "conversions": [
+                4,
+                10
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 272,
+                "matrix": 41639936,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          }
+        ],
+        "retain": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "8b58bb0f1c83a57ee0ac801ecdcb3c1116c6df6fd7c7541cb9079195f61a68b5",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "b1490e374e0e3a7b78c50a2215e1eac2192b4ee3299d1ab879ca2dad98271068",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "04efc4a3cc4f7d4eb6aa2fab3aadf4f40dddcf829500525d67e6a42c8439f07e",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "c364c6d8cb0e773e01ee16c516803c35fa0278eed1b65c0ce68ba611682d25a8",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 18,
+                "matmuls": 972,
+                "matrix": 146624512,
+                "vocabulary_shape_mm": 6
+              },
+              "conversions": [
+                4,
+                6
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 272,
+                "matrix": 41639936,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "ffc86fcada709549d034c975fe34b3786425125074bfb8bfc2de138ccbf8af5c",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "f97fd7e07d9035db125cf0c1ca7487f8a8fba4d0d415544149c2151d67d2d9de",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "0416a1e224e3d8d3a60cc8d6e53328c0ebeab12b8c4c6e140e5593169ecd4e51",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "dcf5ab1690ad55b858e41c45b6d411f68bc087338f9ef95ac3cf819ecd4484bc",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 18,
+                "matmuls": 972,
+                "matrix": 146624512,
+                "vocabulary_shape_mm": 6
+              },
+              "conversions": [
+                4,
+                6
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 272,
+                "matrix": 41639936,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "arm": "H1",
+      "group": 4,
+      "initial": "d5cc9545a5af15566775ec5a6e47abf168e081c8346b4bbe963a1162457dd632",
+      "variants": {
+        "both": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "dc8d3260b5a8d0a756cb6d8f5618cfd80f4e9dd2a9c1746df0662c82ce59507e",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "470d80adf742a2e6d3978433485e41b916f68e9fccfc3c8cca1efdbc5602e85a",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "01c969e5bc54af0e29c83e19db89250adff0a240c1e549028dd9336efef10f98",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "629fb1ec04c7a7ea9b3dc365a047e492d08e433eb462849266616e3aafbd54d3",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 12,
+                "matmuls": 776,
+                "matrix": 113823744,
+                "vocabulary_shape_mm": 4
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 252,
+                "matrix": 37646336,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 512,
+                "replay": 4
+              }
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "b719026e2cf4d6fd59963ba760a6b4ab504766d33de85cd1397619bb3a03cf57",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "4270957b83139b3e9bf133a49d854734d5f2fbeed29db4302804a887ce7e10b5",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "48d41fa33a4f9d8d52bd538a78ed28212be077d690e5626a5fe4f386d4a260ed",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "8c7b4eee7cf2be76ba2b31b266c81fe3e770768c5d1625a4d51e4213d5142cf7",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 12,
+                "matmuls": 776,
+                "matrix": 113823744,
+                "vocabulary_shape_mm": 4
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 252,
+                "matrix": 37646336,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 512,
+                "replay": 4
+              }
+            }
+          }
+        ],
+        "cast": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "dc8d3260b5a8d0a756cb6d8f5618cfd80f4e9dd2a9c1746df0662c82ce59507e",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "470d80adf742a2e6d3978433485e41b916f68e9fccfc3c8cca1efdbc5602e85a",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "01c969e5bc54af0e29c83e19db89250adff0a240c1e549028dd9336efef10f98",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "629fb1ec04c7a7ea9b3dc365a047e492d08e433eb462849266616e3aafbd54d3",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 16,
+                "matmuls": 892,
+                "matrix": 139415552,
+                "vocabulary_shape_mm": 8
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 252,
+                "matrix": 37646336,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 768,
+                "replay": 8
+              }
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "b719026e2cf4d6fd59963ba760a6b4ab504766d33de85cd1397619bb3a03cf57",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "4270957b83139b3e9bf133a49d854734d5f2fbeed29db4302804a887ce7e10b5",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "48d41fa33a4f9d8d52bd538a78ed28212be077d690e5626a5fe4f386d4a260ed",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "8c7b4eee7cf2be76ba2b31b266c81fe3e770768c5d1625a4d51e4213d5142cf7",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 16,
+                "matmuls": 892,
+                "matrix": 139415552,
+                "vocabulary_shape_mm": 8
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 252,
+                "matrix": 37646336,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 768,
+                "replay": 8
+              }
+            }
+          }
+        ],
+        "native": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "dc8d3260b5a8d0a756cb6d8f5618cfd80f4e9dd2a9c1746df0662c82ce59507e",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "470d80adf742a2e6d3978433485e41b916f68e9fccfc3c8cca1efdbc5602e85a",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "01c969e5bc54af0e29c83e19db89250adff0a240c1e549028dd9336efef10f98",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "629fb1ec04c7a7ea9b3dc365a047e492d08e433eb462849266616e3aafbd54d3",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 16,
+                "matmuls": 892,
+                "matrix": 139415552,
+                "vocabulary_shape_mm": 8
+              },
+              "conversions": [
+                4,
+                8
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 252,
+                "matrix": 37646336,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "b719026e2cf4d6fd59963ba760a6b4ab504766d33de85cd1397619bb3a03cf57",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "4270957b83139b3e9bf133a49d854734d5f2fbeed29db4302804a887ce7e10b5",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "48d41fa33a4f9d8d52bd538a78ed28212be077d690e5626a5fe4f386d4a260ed",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "8c7b4eee7cf2be76ba2b31b266c81fe3e770768c5d1625a4d51e4213d5142cf7",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 16,
+                "matmuls": 892,
+                "matrix": 139415552,
+                "vocabulary_shape_mm": 8
+              },
+              "conversions": [
+                4,
+                8
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 252,
+                "matrix": 37646336,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          }
+        ],
+        "retain": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "dc8d3260b5a8d0a756cb6d8f5618cfd80f4e9dd2a9c1746df0662c82ce59507e",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "470d80adf742a2e6d3978433485e41b916f68e9fccfc3c8cca1efdbc5602e85a",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "01c969e5bc54af0e29c83e19db89250adff0a240c1e549028dd9336efef10f98",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "629fb1ec04c7a7ea9b3dc365a047e492d08e433eb462849266616e3aafbd54d3",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 12,
+                "matmuls": 776,
+                "matrix": 113823744,
+                "vocabulary_shape_mm": 4
+              },
+              "conversions": [
+                4,
+                4
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 252,
+                "matrix": 37646336,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "b719026e2cf4d6fd59963ba760a6b4ab504766d33de85cd1397619bb3a03cf57",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "4270957b83139b3e9bf133a49d854734d5f2fbeed29db4302804a887ce7e10b5",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "48d41fa33a4f9d8d52bd538a78ed28212be077d690e5626a5fe4f386d4a260ed",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "8c7b4eee7cf2be76ba2b31b266c81fe3e770768c5d1625a4d51e4213d5142cf7",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 12,
+                "matmuls": 776,
+                "matrix": 113823744,
+                "vocabulary_shape_mm": 4
+              },
+              "conversions": [
+                4,
+                4
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 252,
+                "matrix": 37646336,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "arm": "H1",
+      "group": 2,
+      "initial": "d5cc9545a5af15566775ec5a6e47abf168e081c8346b4bbe963a1162457dd632",
+      "variants": {
+        "both": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "dc8d3260b5a8d0a756cb6d8f5618cfd80f4e9dd2a9c1746df0662c82ce59507e",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "470d80adf742a2e6d3978433485e41b916f68e9fccfc3c8cca1efdbc5602e85a",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "01c969e5bc54af0e29c83e19db89250adff0a240c1e549028dd9336efef10f98",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "629fb1ec04c7a7ea9b3dc365a047e492d08e433eb462849266616e3aafbd54d3",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 18,
+                "matmuls": 902,
+                "matrix": 132646912,
+                "vocabulary_shape_mm": 6
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 252,
+                "matrix": 37646336,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 640,
+                "replay": 6
+              }
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "b719026e2cf4d6fd59963ba760a6b4ab504766d33de85cd1397619bb3a03cf57",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "4270957b83139b3e9bf133a49d854734d5f2fbeed29db4302804a887ce7e10b5",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "48d41fa33a4f9d8d52bd538a78ed28212be077d690e5626a5fe4f386d4a260ed",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "3d1df7d40dd1a609bc64cdde7d525cdeccf8e84c94e865e63c5a4c2e78c2e08d",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 18,
+                "matmuls": 902,
+                "matrix": 132646912,
+                "vocabulary_shape_mm": 6
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 252,
+                "matrix": 37646336,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 640,
+                "replay": 6
+              }
+            }
+          }
+        ],
+        "cast": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "dc8d3260b5a8d0a756cb6d8f5618cfd80f4e9dd2a9c1746df0662c82ce59507e",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "470d80adf742a2e6d3978433485e41b916f68e9fccfc3c8cca1efdbc5602e85a",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "01c969e5bc54af0e29c83e19db89250adff0a240c1e549028dd9336efef10f98",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "629fb1ec04c7a7ea9b3dc365a047e492d08e433eb462849266616e3aafbd54d3",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 22,
+                "matmuls": 1018,
+                "matrix": 158238720,
+                "vocabulary_shape_mm": 10
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 252,
+                "matrix": 37646336,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 896,
+                "replay": 10
+              }
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "b719026e2cf4d6fd59963ba760a6b4ab504766d33de85cd1397619bb3a03cf57",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "4270957b83139b3e9bf133a49d854734d5f2fbeed29db4302804a887ce7e10b5",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "48d41fa33a4f9d8d52bd538a78ed28212be077d690e5626a5fe4f386d4a260ed",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "3d1df7d40dd1a609bc64cdde7d525cdeccf8e84c94e865e63c5a4c2e78c2e08d",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 22,
+                "matmuls": 1018,
+                "matrix": 158238720,
+                "vocabulary_shape_mm": 10
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 252,
+                "matrix": 37646336,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 896,
+                "replay": 10
+              }
+            }
+          }
+        ],
+        "native": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "dc8d3260b5a8d0a756cb6d8f5618cfd80f4e9dd2a9c1746df0662c82ce59507e",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "470d80adf742a2e6d3978433485e41b916f68e9fccfc3c8cca1efdbc5602e85a",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "01c969e5bc54af0e29c83e19db89250adff0a240c1e549028dd9336efef10f98",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "629fb1ec04c7a7ea9b3dc365a047e492d08e433eb462849266616e3aafbd54d3",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 22,
+                "matmuls": 1018,
+                "matrix": 158238720,
+                "vocabulary_shape_mm": 10
+              },
+              "conversions": [
+                4,
+                10
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 252,
+                "matrix": 37646336,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "b719026e2cf4d6fd59963ba760a6b4ab504766d33de85cd1397619bb3a03cf57",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "4270957b83139b3e9bf133a49d854734d5f2fbeed29db4302804a887ce7e10b5",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "48d41fa33a4f9d8d52bd538a78ed28212be077d690e5626a5fe4f386d4a260ed",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "3d1df7d40dd1a609bc64cdde7d525cdeccf8e84c94e865e63c5a4c2e78c2e08d",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 22,
+                "matmuls": 1018,
+                "matrix": 158238720,
+                "vocabulary_shape_mm": 10
+              },
+              "conversions": [
+                4,
+                10
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 252,
+                "matrix": 37646336,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          }
+        ],
+        "retain": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "dc8d3260b5a8d0a756cb6d8f5618cfd80f4e9dd2a9c1746df0662c82ce59507e",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "470d80adf742a2e6d3978433485e41b916f68e9fccfc3c8cca1efdbc5602e85a",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "01c969e5bc54af0e29c83e19db89250adff0a240c1e549028dd9336efef10f98",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "629fb1ec04c7a7ea9b3dc365a047e492d08e433eb462849266616e3aafbd54d3",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 18,
+                "matmuls": 902,
+                "matrix": 132646912,
+                "vocabulary_shape_mm": 6
+              },
+              "conversions": [
+                4,
+                6
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 252,
+                "matrix": 37646336,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "b719026e2cf4d6fd59963ba760a6b4ab504766d33de85cd1397619bb3a03cf57",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "4270957b83139b3e9bf133a49d854734d5f2fbeed29db4302804a887ce7e10b5",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "48d41fa33a4f9d8d52bd538a78ed28212be077d690e5626a5fe4f386d4a260ed",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "3d1df7d40dd1a609bc64cdde7d525cdeccf8e84c94e865e63c5a4c2e78c2e08d",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 18,
+                "matmuls": 902,
+                "matrix": 132646912,
+                "vocabulary_shape_mm": 6
+              },
+              "conversions": [
+                4,
+                6
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 252,
+                "matrix": 37646336,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "arm": "H2",
+      "group": 4,
+      "initial": "d5cc9545a5af15566775ec5a6e47abf168e081c8346b4bbe963a1162457dd632",
+      "variants": {
+        "both": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "d0fc1befc1f1e7a571c68e01ea8b34e9cd9a7215c5831fa915ccff9504f17a5a",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "ab7f93866e748dcac851e0dcab2a7f305eb3e363175b0cb7f5c51bfcd799a1b9",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "7319213d1e8d7d4eab8e6e08a7986b107bd750c775960d1938fce8a5bb1f7b05",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "d3a1bb0022e623fc0255d9e3eaab5420c52bca5893a778634bacd84d20b33e03",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 12,
+                "matmuls": 860,
+                "matrix": 117252096,
+                "vocabulary_shape_mm": 4
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 280,
+                "matrix": 38789120,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 512,
+                "replay": 4
+              }
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "d157222cb32fe23d07efdfeee713485796a3f4ce44d88c50ff8a3d296425c6a2",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "54f51e51f8e5f5fee2b4c8218e6f0314b393f2368c963188e80bff8fd2fab63b",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "d49b8a27b250d50b73d76c4d66e97b4e3d2e360b45d382c47e99a04e2910555d",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "a9f96cc06e307284f2571a229df10dec54507d9a52ff26cb7cf4b15165f9cab6",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 12,
+                "matmuls": 860,
+                "matrix": 117252096,
+                "vocabulary_shape_mm": 4
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 280,
+                "matrix": 38789120,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 512,
+                "replay": 4
+              }
+            }
+          }
+        ],
+        "cast": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "d0fc1befc1f1e7a571c68e01ea8b34e9cd9a7215c5831fa915ccff9504f17a5a",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "ab7f93866e748dcac851e0dcab2a7f305eb3e363175b0cb7f5c51bfcd799a1b9",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "7319213d1e8d7d4eab8e6e08a7986b107bd750c775960d1938fce8a5bb1f7b05",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "d3a1bb0022e623fc0255d9e3eaab5420c52bca5893a778634bacd84d20b33e03",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 16,
+                "matmuls": 976,
+                "matrix": 142843904,
+                "vocabulary_shape_mm": 8
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 280,
+                "matrix": 38789120,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 768,
+                "replay": 8
+              }
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "d157222cb32fe23d07efdfeee713485796a3f4ce44d88c50ff8a3d296425c6a2",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "54f51e51f8e5f5fee2b4c8218e6f0314b393f2368c963188e80bff8fd2fab63b",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "d49b8a27b250d50b73d76c4d66e97b4e3d2e360b45d382c47e99a04e2910555d",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "a9f96cc06e307284f2571a229df10dec54507d9a52ff26cb7cf4b15165f9cab6",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 16,
+                "matmuls": 976,
+                "matrix": 142843904,
+                "vocabulary_shape_mm": 8
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 280,
+                "matrix": 38789120,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 768,
+                "replay": 8
+              }
+            }
+          }
+        ],
+        "native": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "d0fc1befc1f1e7a571c68e01ea8b34e9cd9a7215c5831fa915ccff9504f17a5a",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "ab7f93866e748dcac851e0dcab2a7f305eb3e363175b0cb7f5c51bfcd799a1b9",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "7319213d1e8d7d4eab8e6e08a7986b107bd750c775960d1938fce8a5bb1f7b05",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "d3a1bb0022e623fc0255d9e3eaab5420c52bca5893a778634bacd84d20b33e03",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 16,
+                "matmuls": 976,
+                "matrix": 142843904,
+                "vocabulary_shape_mm": 8
+              },
+              "conversions": [
+                4,
+                8
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 280,
+                "matrix": 38789120,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "d157222cb32fe23d07efdfeee713485796a3f4ce44d88c50ff8a3d296425c6a2",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "54f51e51f8e5f5fee2b4c8218e6f0314b393f2368c963188e80bff8fd2fab63b",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "d49b8a27b250d50b73d76c4d66e97b4e3d2e360b45d382c47e99a04e2910555d",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "a9f96cc06e307284f2571a229df10dec54507d9a52ff26cb7cf4b15165f9cab6",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 16,
+                "matmuls": 976,
+                "matrix": 142843904,
+                "vocabulary_shape_mm": 8
+              },
+              "conversions": [
+                4,
+                8
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 280,
+                "matrix": 38789120,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          }
+        ],
+        "retain": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "d0fc1befc1f1e7a571c68e01ea8b34e9cd9a7215c5831fa915ccff9504f17a5a",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "ab7f93866e748dcac851e0dcab2a7f305eb3e363175b0cb7f5c51bfcd799a1b9",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "7319213d1e8d7d4eab8e6e08a7986b107bd750c775960d1938fce8a5bb1f7b05",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "d3a1bb0022e623fc0255d9e3eaab5420c52bca5893a778634bacd84d20b33e03",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 12,
+                "matmuls": 860,
+                "matrix": 117252096,
+                "vocabulary_shape_mm": 4
+              },
+              "conversions": [
+                4,
+                4
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 280,
+                "matrix": 38789120,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "d157222cb32fe23d07efdfeee713485796a3f4ce44d88c50ff8a3d296425c6a2",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "54f51e51f8e5f5fee2b4c8218e6f0314b393f2368c963188e80bff8fd2fab63b",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "d49b8a27b250d50b73d76c4d66e97b4e3d2e360b45d382c47e99a04e2910555d",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "a9f96cc06e307284f2571a229df10dec54507d9a52ff26cb7cf4b15165f9cab6",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 12,
+                "matmuls": 860,
+                "matrix": 117252096,
+                "vocabulary_shape_mm": 4
+              },
+              "conversions": [
+                4,
+                4
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 280,
+                "matrix": 38789120,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "arm": "H2",
+      "group": 2,
+      "initial": "d5cc9545a5af15566775ec5a6e47abf168e081c8346b4bbe963a1162457dd632",
+      "variants": {
+        "both": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "d0fc1befc1f1e7a571c68e01ea8b34e9cd9a7215c5831fa915ccff9504f17a5a",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "ab7f93866e748dcac851e0dcab2a7f305eb3e363175b0cb7f5c51bfcd799a1b9",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "7319213d1e8d7d4eab8e6e08a7986b107bd750c775960d1938fce8a5bb1f7b05",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "8c3783410243c91c082a829da2ee647e736867053b33c9416811f972e3b9c923",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 18,
+                "matmuls": 1000,
+                "matrix": 136646656,
+                "vocabulary_shape_mm": 6
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 280,
+                "matrix": 38789120,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 640,
+                "replay": 6
+              }
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "d157222cb32fe23d07efdfeee713485796a3f4ce44d88c50ff8a3d296425c6a2",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "54f51e51f8e5f5fee2b4c8218e6f0314b393f2368c963188e80bff8fd2fab63b",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "d49b8a27b250d50b73d76c4d66e97b4e3d2e360b45d382c47e99a04e2910555d",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "a9f96cc06e307284f2571a229df10dec54507d9a52ff26cb7cf4b15165f9cab6",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 18,
+                "matmuls": 1000,
+                "matrix": 136646656,
+                "vocabulary_shape_mm": 6
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 280,
+                "matrix": 38789120,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 640,
+                "replay": 6
+              }
+            }
+          }
+        ],
+        "cast": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "d0fc1befc1f1e7a571c68e01ea8b34e9cd9a7215c5831fa915ccff9504f17a5a",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "ab7f93866e748dcac851e0dcab2a7f305eb3e363175b0cb7f5c51bfcd799a1b9",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "7319213d1e8d7d4eab8e6e08a7986b107bd750c775960d1938fce8a5bb1f7b05",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "8c3783410243c91c082a829da2ee647e736867053b33c9416811f972e3b9c923",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 22,
+                "matmuls": 1116,
+                "matrix": 162238464,
+                "vocabulary_shape_mm": 10
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 280,
+                "matrix": 38789120,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 896,
+                "replay": 10
+              }
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "d157222cb32fe23d07efdfeee713485796a3f4ce44d88c50ff8a3d296425c6a2",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "54f51e51f8e5f5fee2b4c8218e6f0314b393f2368c963188e80bff8fd2fab63b",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "d49b8a27b250d50b73d76c4d66e97b4e3d2e360b45d382c47e99a04e2910555d",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "a9f96cc06e307284f2571a229df10dec54507d9a52ff26cb7cf4b15165f9cab6",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 22,
+                "matmuls": 1116,
+                "matrix": 162238464,
+                "vocabulary_shape_mm": 10
+              },
+              "conversions": [
+                1,
+                0
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 280,
+                "matrix": 38789120,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": {
+                "backward": 1,
+                "bytes": 3072,
+                "casts": 1,
+                "forward": 4,
+                "projections": 896,
+                "replay": 10
+              }
+            }
+          }
+        ],
+        "native": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "d0fc1befc1f1e7a571c68e01ea8b34e9cd9a7215c5831fa915ccff9504f17a5a",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "ab7f93866e748dcac851e0dcab2a7f305eb3e363175b0cb7f5c51bfcd799a1b9",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "7319213d1e8d7d4eab8e6e08a7986b107bd750c775960d1938fce8a5bb1f7b05",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "8c3783410243c91c082a829da2ee647e736867053b33c9416811f972e3b9c923",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 22,
+                "matmuls": 1116,
+                "matrix": 162238464,
+                "vocabulary_shape_mm": 10
+              },
+              "conversions": [
+                4,
+                10
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 280,
+                "matrix": 38789120,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "d157222cb32fe23d07efdfeee713485796a3f4ce44d88c50ff8a3d296425c6a2",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "54f51e51f8e5f5fee2b4c8218e6f0314b393f2368c963188e80bff8fd2fab63b",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "d49b8a27b250d50b73d76c4d66e97b4e3d2e360b45d382c47e99a04e2910555d",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "a9f96cc06e307284f2571a229df10dec54507d9a52ff26cb7cf4b15165f9cab6",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 22,
+                "matmuls": 1116,
+                "matrix": 162238464,
+                "vocabulary_shape_mm": 10
+              },
+              "conversions": [
+                4,
+                10
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 280,
+                "matrix": 38789120,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          }
+        ],
+        "retain": [
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "d0fc1befc1f1e7a571c68e01ea8b34e9cd9a7215c5831fa915ccff9504f17a5a",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "ab7f93866e748dcac851e0dcab2a7f305eb3e363175b0cb7f5c51bfcd799a1b9",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "7319213d1e8d7d4eab8e6e08a7986b107bd750c775960d1938fce8a5bb1f7b05",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "8c3783410243c91c082a829da2ee647e736867053b33c9416811f972e3b9c923",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 18,
+                "matmuls": 1000,
+                "matrix": 136646656,
+                "vocabulary_shape_mm": 6
+              },
+              "conversions": [
+                4,
+                6
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 280,
+                "matrix": 38789120,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          },
+          {
+            "categories": {
+              "gradients": {
+                "different": 0,
+                "digest": "d157222cb32fe23d07efdfeee713485796a3f4ce44d88c50ff8a3d296425c6a2",
+                "max_abs": 0.0,
+                "tensors": 69
+              },
+              "model": {
+                "different": 0,
+                "digest": "54f51e51f8e5f5fee2b4c8218e6f0314b393f2368c963188e80bff8fd2fab63b",
+                "max_abs": 0.0,
+                "tensors": 72
+              },
+              "optimizer": {
+                "different": 0,
+                "digest": "d49b8a27b250d50b73d76c4d66e97b4e3d2e360b45d382c47e99a04e2910555d",
+                "max_abs": 0.0,
+                "tensors": 207
+              },
+              "stats": {
+                "different": 0,
+                "digest": "a9f96cc06e307284f2571a229df10dec54507d9a52ff26cb7cf4b15165f9cab6",
+                "max_abs": 0.0,
+                "tensors": 4
+              }
+            },
+            "counts": {
+              "backward": {
+                "log_softmax": 18,
+                "matmuls": 1000,
+                "matrix": 136646656,
+                "vocabulary_shape_mm": 6
+              },
+              "conversions": [
+                4,
+                6
+              ],
+              "forward": {
+                "log_softmax": 12,
+                "matmuls": 280,
+                "matrix": 38789120,
+                "vocabulary_shape_mm": 4
+              },
+              "lease": null
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "torch": "2.8.0a0+5228986c39.nv25.06"
+}

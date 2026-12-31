@@ -19,7 +19,7 @@ from evaluation.long_context import digest
 from . import reader
 
 STEPS = (2048, 4096, 6144, 8834)
-METHODS = ("lexical", "conditional")
+METHODS = ("lexical", "direct46", "conditional")
 FILES = ["bind.json"] + [f"document-{i:02d}.json" for i in range(32)]
 
 
@@ -113,6 +113,26 @@ def document(native, variant, meta, tokens, annotations):
             equivalent(control, new)
         else:
             equivalent(old, new)
+        # Recover the provisional pair from the same clean history without
+        # touching gold labels. Charge the duplicate search to validation.
+        info = {}
+        n = state.keys.size(1)
+        proposed, _ = reader.lookup(
+            None,
+            torch.tensor([n], device=native.bos.device),
+            n,
+            state.index,
+            state.copy_ids,
+            1,
+            diagnostics=info,
+            text_vocab=native.cfg.text_vocab,
+        )
+        first = info["first_pass"][0, 0].tolist()
+        check(proposed[0, 0, :2].tolist() == rerouted["pages"], "rerank mismatch")
+        if first != route["pages"] and first != rerouted["pages"]:
+            intermediate, reduced = linked._read(
+                native, state, seed + j, "prefix_override", first
+            )
         # Only the scorer sees offsets, required pages and answer tokens.
         target = linked._tensor(native, tokens[a:b])
         evidence = annotation["evidence"]
@@ -125,8 +145,22 @@ def document(native, variant, meta, tokens, annotations):
         args = (seed + j, target, stale, keep, task == "related")
         left = answer(native, old, route, *args)
         right = answer(variant, new, rerouted, *args) if changed else left
+        if first == route["pages"]:
+            mid = left
+        elif first == rerouted["pages"]:
+            mid = right
+        else:
+            mid = answer(native, intermediate, reduced, *args)
         stats.append(
-            dict(tokens=b - a, changed=changed, lexical=left, conditional=right)
+            dict(
+                tokens=b - a,
+                changed=changed,
+                reduced=first != route["pages"],
+                redirected=first != rerouted["pages"],
+                lexical=left,
+                direct46=mid,
+                conditional=right,
+            )
         )
     return dict(meta=meta, scores=stats)
 
@@ -139,6 +173,14 @@ def validate(doc, meta, annotations):
     for row, annotation in zip(doc["scores"], annotations, strict=True):
         a, b = annotation["answer"]
         check(row["tokens"] == b - a and type(row["changed"]) is bool, "wrong cut")
+        for flag, left, right in (
+            ("reduced", "lexical", "direct46"),
+            ("redirected", "direct46", "conditional"),
+        ):
+            check(
+                type(row[flag]) is bool and (row[flag] or row[left] == row[right]),
+                "inconsistent direct path",
+            )
         for k in METHODS:
             s = row[k]
             variants = [s, s["copy_off"]] if meta["task"] == "related" else [s]
@@ -193,6 +235,8 @@ def aggregate(docs, task):
         documents=8,
         tokens=int(sizes.sum()),
         changed=sum(r["changed"] for r in rows),
+        reduced=sum(r["reduced"] for r in rows),
+        redirected=sum(r["redirected"] for r in rows),
     )
     for name in fields:
         cost = name.endswith("nll")
@@ -206,14 +250,33 @@ def aggregate(docs, task):
                 else row[k][name]
             )
 
-        original, proposed = [
+        original, direct, proposed = [
             np.array([values(r, k) for r in rows]).reshape(8, 16) for k in METHODS
         ]
         direction = -1 if cost or name == "stale" else 1
         delta = (proposed - original) * direction
         sums = (delta * weights).sum(1)
         estimates = sums[draws].sum(1) / counts[draws].sum(1)
+
+        def contrast(a, b):
+            margin = (b - a) * direction
+            total = (margin * weights).sum(1)
+            draws_gain = total[draws].sum(1) / counts[draws].sum(1)
+            return dict(
+                gain=float(total.sum() / counts.sum()),
+                interval=np.quantile(draws_gain, [0.025, 0.975]).tolist(),
+                wins=int((margin > 0).sum()),
+                losses=int((margin < 0).sum()),
+            )
+
         out[name] = dict(
+            direct46=(
+                float((direct * weights).sum() / weights.sum())
+                if cost
+                else int(direct.sum())
+            ),
+            reduction=contrast(original, direct),
+            rerank=contrast(direct, proposed),
             lexical=(
                 float((original * weights).sum() / weights.sum())
                 if cost

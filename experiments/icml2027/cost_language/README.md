@@ -1,0 +1,29 @@
+# Does the second read earn its training cost?
+
+[Design](DESIGN.md) · [Clock and endpoint tables](TABLES.md) · [Matched checkpoint comparisons](../cycle_four_findings/EVIDENCE.md)
+
+The second read improves ordinary language loss for the flat model in the first comparison. The size of this improvement depends on the treatment of training time. The hierarchical combination performs worse on this panel. Neither comparison establishes that the second read helps with distant inputs.
+
+## First comparison at step 9,600
+
+The corrected flat reader F2 used 53.838 aggregate H100 hours in optimizer updates, 1.20% more than F1 at equal positions. F1 crossed that budget between steps 9,600 and 9,728. Linear interpolation puts 16.0% weight on its later observation. The estimated F1 minus F2 16K loss difference is **+0.011553 nats per token**, with a paired 95% interval of [0.003670, 0.019144]. Including recorded trainer overhead gives +0.011866 [0.004048, 0.019367].
+
+The actual observed F1 comparisons give +0.012848 [0.005118, 0.020299] at the earlier step and +0.004774 [−0.005498, 0.015115] at the later one. The second interval crosses zero. Interpolation therefore supports an estimated gain, while sensitivity to the observed endpoints warrants caution. The optimizer-time estimate of the additional improvement at 16K over 4K is +0.000391 [−0.001373, 0.002159].
+
+For H1 minus H2 the optimizer-time estimate is −0.068616 [−0.078059, −0.059225]. H2 loses at both observed endpoints. The flat and hierarchical variants have different architectures. These within-family contrasts do not identify why the effect differs.
+
+## Scope and reproduction
+
+The reader trains on 65K inputs. This analysis scores the same 256 ordinary development documents, 64 per domain, at 4K and 16K. The intervals condition on seed 42, these clocks and the interpolation model. The clock ends at the recorded update in each trajectory. Additional validation, queueing, inference and other expenses may change end-to-end costs.
+
+The [step 9,600 aggregate](evidence/step-9600.json) was reconstructed twice from the cumulative training logs and frozen development observations. Step 10,240 repeats the analysis and step 10,752 is the primary endpoint. A missing bracket stays missing. No checkpoint is selected using an interpolation.
+
+Run from `experiments/icml2027` with one CPU thread. The first command uses only the published aggregates. The second requires the original read-only development and timing store, including the following checkpoint.
+
+```sh
+python -BS cost_language/render.py | cmp - cost_language/TABLES.md
+python -B -m cost_language.run --root "$ROUND_FOUR" --step 9600 \
+  | cmp - cost_language/evidence/step-9600.json
+```
+
+A review found that a slower control might take more than one reporting interval to reach the same cost. The reader now extends the search in consecutive 128-update intervals using only the clocks until every observed comparison is bracketed or the available data end. It preserves the equal-position comparison when a time estimate is unavailable and distinguishes a pending report, a time before the first observation and exhaustion of the stage. The step 9,600 replay with that change reproduced every data field. Only the code digest changed.

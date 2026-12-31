@@ -1,0 +1,193 @@
+{
+  "arithmetic_only": true,
+  "code": [
+    "6a8a0e722e7f5da0c4aa3ce58d2a2fdfed5941e3e399c6f21afc9241257f6971",
+    "5f4cc734e59a98868b05e6f9a328e8209aee7ac648effd96c2dbace8ed859c23"
+  ],
+  "excluded_interrupted_optimizer_hours": 98.56107350927806,
+  "forecast": {
+    "assumed_remaining_billed_to_update_ratio": 1.25,
+    "minimum_update_hours": 500,
+    "observed_floor_met": false,
+    "observed_update_hours": 132.24527091018018,
+    "phase_caps": {
+      "finalist": 500,
+      "reserve": 700,
+      "screen": 900
+    },
+    "positions_unprofiled": 12884901888,
+    "remaining_stages": {
+      "65536": {
+        "baseline_remaining_update_hours": {
+          "F1": 36.14465338913016,
+          "F2": 36.06017381104603,
+          "H1": 37.14228163972712,
+          "H2": 37.356292946372
+        },
+        "extrapolated_width": false,
+        "phase": "screen",
+        "remaining_positions_per_arm": 1210056704,
+        "source_profile_width": 65536
+      },
+      "131072": {
+        "baseline_remaining_update_hours": {
+          "F1": 32.072898674583435,
+          "F2": 31.99793586006164,
+          "H1": 32.95814246020847,
+          "H2": 33.1480450408015
+        },
+        "extrapolated_width": true,
+        "phase": "finalist",
+        "remaining_positions_per_arm": 1073741824,
+        "source_profile_width": 65536
+      },
+      "262144": {
+        "baseline_remaining_update_hours": {
+          "F1": 32.072898674583435,
+          "F2": 31.99793586006164,
+          "H1": 32.95814246020847,
+          "H2": 33.1480450408015
+        },
+        "extrapolated_width": true,
+        "phase": "finalist",
+        "remaining_positions_per_arm": 1073741824,
+        "source_profile_width": 65536
+      },
+      "524288": {
+        "baseline_remaining_update_hours": {
+          "F1": 32.072898674583435,
+          "F2": 31.99793586006164,
+          "H1": 32.95814246020847,
+          "H2": 33.1480450408015
+        },
+        "extrapolated_width": true,
+        "phase": "reserve",
+        "remaining_positions_per_arm": 1073741824,
+        "source_profile_width": 65536
+      }
+    },
+    "scenarios": [
+      {
+        "projected_margin_hours": {
+          "finalist": 126.81744491086238,
+          "reserve": 537.2787224554312,
+          "screen": 72.62074776715585
+        },
+        "projected_remaining_billed_hours": {
+          "finalist": 325.4425550891376,
+          "reserve": 162.7212775445688,
+          "screen": 183.37925223284415
+        },
+        "projected_total_update_hours": 669.4797388034206,
+        "remaining_ideal_barrier_hours": 17.100053508597064,
+        "remaining_update_hours": {
+          "finalist": 260.3540440713101,
+          "reserve": 130.17702203565506,
+          "screen": 146.70340178627532
+        },
+        "unprofiled_time_factor": 1
+      },
+      {
+        "projected_margin_hours": {
+          "finalist": -198.62511017827524,
+          "reserve": 374.5574449108624,
+          "screen": 72.62074776715585
+        },
+        "projected_remaining_billed_hours": {
+          "finalist": 650.8851101782752,
+          "reserve": 325.4425550891376,
+          "screen": 183.37925223284415
+        },
+        "projected_total_update_hours": 1060.0108049103858,
+        "remaining_ideal_barrier_hours": 29.530570398897623,
+        "remaining_update_hours": {
+          "finalist": 520.7080881426202,
+          "reserve": 260.3540440713101,
+          "screen": 146.70340178627532
+        },
+        "unprofiled_time_factor": 2
+      },
+      {
+        "projected_margin_hours": {
+          "finalist": -524.067665267413,
+          "reserve": 211.83616736629352,
+          "screen": 72.62074776715585
+        },
+        "projected_remaining_billed_hours": {
+          "finalist": 976.327665267413,
+          "reserve": 488.1638326337065,
+          "screen": 183.37925223284415
+        },
+        "projected_total_update_hours": 1450.541871017351,
+        "remaining_ideal_barrier_hours": 41.96108728919819,
+        "remaining_update_hours": {
+          "finalist": 781.0621322139303,
+          "reserve": 390.53106610696517,
+          "screen": 146.70340178627532
+        },
+        "unprofiled_time_factor": 3
+      },
+      {
+        "projected_margin_hours": {
+          "finalist": -849.5102203565505,
+          "reserve": 49.11488982172477,
+          "screen": 72.62074776715585
+        },
+        "projected_remaining_billed_hours": {
+          "finalist": 1301.7702203565505,
+          "reserve": 650.8851101782752,
+          "screen": 183.37925223284415
+        },
+        "projected_total_update_hours": 1841.0729371243162,
+        "remaining_ideal_barrier_hours": 54.39160417949875,
+        "remaining_update_hours": {
+          "finalist": 1041.4161762852405,
+          "reserve": 520.7080881426202,
+          "screen": 146.70340178627532
+        },
+        "unprofiled_time_factor": 4
+      },
+      {
+        "projected_margin_hours": {
+          "finalist": -2151.2804407131007,
+          "reserve": -601.7702203565505,
+          "screen": 72.62074776715585
+        },
+        "projected_remaining_billed_hours": {
+          "finalist": 2603.540440713101,
+          "reserve": 1301.7702203565505,
+          "screen": 183.37925223284415
+        },
+        "projected_total_update_hours": 3403.197201552177,
+        "remaining_ideal_barrier_hours": 104.113671740701,
+        "remaining_update_hours": {
+          "finalist": 2082.832352570481,
+          "reserve": 1041.4161762852405,
+          "screen": 146.70340178627532
+        },
+        "unprofiled_time_factor": 8
+      }
+    ],
+    "supplied_phase_headroom": {
+      "finalist": 452.26,
+      "reserve": 700.0,
+      "screen": 256
+    },
+    "unprofiled_break_even_positions_per_second_per_worker": 129531.5239946426,
+    "unprofiled_break_even_time_factor": 0.5660275109663088
+  },
+  "hypothetical_after_65k": 278.9486726964555,
+  "inputs": {
+    "admission": "ce42496225e9a2c1b2a1a26e9e36704928220954e0bcdc3bd1e5f925519b5f7b",
+    "qualification": "4b8da36b493c94696bb9fa8dfb7c61279329fca0c6bd84db4804008f9f17c12e",
+    "retained": "897ec28879a500bba1871dcf76812884ebe544d95d3166fdc9eb271a75a7b93e",
+    "stop": "b4e107b156852cb788ef273f7a4d52b7e50e304defb62e9feffb0a6cd0842d72"
+  },
+  "maximum_uniform_later_time_multiplier": {
+    "finalist": 1.3896768966680695,
+    "reserve": 4.3018344654298355
+  },
+  "minimum_uniform_later_time_multiplier": 0.5660275109663088,
+  "same_rate_total": 669.4797388034206,
+  "verified_at_admission": 132.24527091018018
+}

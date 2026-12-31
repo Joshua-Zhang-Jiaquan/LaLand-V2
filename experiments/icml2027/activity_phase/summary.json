@@ -1,0 +1,814 @@
+{
+  "block_updates": 10,
+  "bootstrap_draws": 4000,
+  "max_skew_s": 0.1,
+  "scope": "training_telemetry",
+  "seed": 42,
+  "stages": {
+    "16384": {
+      "arms": {
+        "F1": {
+          "accepted": {
+            "busy_pct": 99.359375,
+            "mean_card_range_pp": 1.9444444444444444,
+            "snapshots": 72,
+            "watts": 544.4398784722222
+          },
+          "clock": {
+            "excluded_eval": 1,
+            "inter_update_gap_ms": [
+              1.7130374908447266,
+              1.9638538360595703,
+              71.50864601135254
+            ],
+            "max_epoch_vs_charge_delta_ms": 0.0004593748599290848,
+            "median_seconds": 1.490675449371338,
+            "profile_end_busy_pct": 100.0,
+            "profile_updates": 100,
+            "selected_end_busy_pct": 100.0
+          },
+          "eligible_updates": 99,
+          "endpoint_minus_periodic_pp": {
+            "ci95": [
+              0.16911764705882354,
+              1.2166666666666666
+            ],
+            "mean": 0.640625,
+            "updates": 72,
+            "valid_draws": 4000
+          },
+          "endpoint_minus_tail_pp": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "updates": 7,
+            "valid_draws": 3999
+          },
+          "equal_update_periodic_pct": 99.359375,
+          "last_quarter_second": {
+            "busy_pct": 100.0,
+            "mean_card_range_pp": 0.0,
+            "snapshots": 7,
+            "watts": 552.29125
+          },
+          "matched_endpoint_pct": 100.0,
+          "monitor": {
+            "card_points": 578,
+            "card_timestamp_busy_pct": 99.36159169550173,
+            "crossing_snapshots": 1,
+            "legacy_busy_pct": 99.3681506849315,
+            "legacy_watts": 544.5669006849315,
+            "max_board_skew_ms": 1.0001659393310547,
+            "max_spacing_s": 4.000999927520752,
+            "median_spacing_s": 2.000999927520752,
+            "reassigned_card_points": 6,
+            "skewed_snapshots": 0,
+            "snapshots": 73
+          },
+          "samples_per_update": [
+            0,
+            1,
+            1
+          ],
+          "tail_minus_rest_pp": {
+            "updates": 0
+          },
+          "tail_minus_rest_watts": {
+            "updates": 0
+          },
+          "updates_sampled": 72
+        },
+        "F2": {
+          "accepted": {
+            "busy_pct": 98.71114864864865,
+            "mean_card_range_pp": 4.256756756756757,
+            "snapshots": 74,
+            "watts": 547.3649493243244
+          },
+          "clock": {
+            "excluded_eval": 1,
+            "inter_update_gap_ms": [
+              1.8353462219238281,
+              2.032756805419922,
+              24.27959442138672
+            ],
+            "max_epoch_vs_charge_delta_ms": 0.0011883676056534398,
+            "median_seconds": 1.5012338161468506,
+            "profile_end_busy_pct": 100.0,
+            "profile_updates": 100,
+            "selected_end_busy_pct": 100.0
+          },
+          "eligible_updates": 99,
+          "endpoint_minus_periodic_pp": {
+            "ci95": [
+              0.523972602739726,
+              2.14
+            ],
+            "mean": 1.2888513513513513,
+            "updates": 74,
+            "valid_draws": 4000
+          },
+          "endpoint_minus_tail_pp": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "updates": 11,
+            "valid_draws": 3999
+          },
+          "equal_update_periodic_pct": 98.71114864864865,
+          "last_quarter_second": {
+            "busy_pct": 100.0,
+            "mean_card_range_pp": 0.0,
+            "snapshots": 11,
+            "watts": 552.3085227272727
+          },
+          "matched_endpoint_pct": 100.0,
+          "monitor": {
+            "card_points": 599,
+            "card_timestamp_busy_pct": 98.72621035058431,
+            "crossing_snapshots": 1,
+            "legacy_busy_pct": 98.72833333333334,
+            "legacy_watts": 547.4450333333334,
+            "max_board_skew_ms": 11.999845504760742,
+            "max_spacing_s": 2.0139999389648438,
+            "median_spacing_s": 2.000999927520752,
+            "reassigned_card_points": 5,
+            "skewed_snapshots": 0,
+            "snapshots": 75
+          },
+          "samples_per_update": [
+            0,
+            1,
+            1
+          ],
+          "tail_minus_rest_pp": {
+            "updates": 0
+          },
+          "tail_minus_rest_watts": {
+            "updates": 0
+          },
+          "updates_sampled": 74
+        },
+        "H1": {
+          "accepted": {
+            "busy_pct": 99.03645833333333,
+            "mean_card_range_pp": 3.0416666666666665,
+            "snapshots": 72,
+            "watts": 565.9987326388889
+          },
+          "clock": {
+            "excluded_eval": 1,
+            "inter_update_gap_ms": [
+              1.516580581665039,
+              1.6968250274658203,
+              45.90725898742676
+            ],
+            "max_epoch_vs_charge_delta_ms": 0.0011567026430014948,
+            "median_seconds": 1.4613394737243652,
+            "profile_end_busy_pct": 100.0,
+            "profile_updates": 100,
+            "selected_end_busy_pct": 100.0
+          },
+          "eligible_updates": 99,
+          "endpoint_minus_periodic_pp": {
+            "ci95": [
+              0.6179577464788732,
+              1.3151408450704225
+            ],
+            "mean": 0.9635416666666666,
+            "updates": 72,
+            "valid_draws": 4000
+          },
+          "endpoint_minus_tail_pp": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "updates": 11,
+            "valid_draws": 4000
+          },
+          "equal_update_periodic_pct": 99.03645833333333,
+          "last_quarter_second": {
+            "busy_pct": 100.0,
+            "mean_card_range_pp": 0.0,
+            "snapshots": 11,
+            "watts": 565.6530681818182
+          },
+          "matched_endpoint_pct": 100.0,
+          "monitor": {
+            "card_points": 576,
+            "card_timestamp_busy_pct": 99.03645833333333,
+            "crossing_snapshots": 0,
+            "legacy_busy_pct": 99.03645833333333,
+            "legacy_watts": 565.9987326388889,
+            "max_board_skew_ms": 11.999845504760742,
+            "max_spacing_s": 4.000999927520752,
+            "median_spacing_s": 2.000999927520752,
+            "reassigned_card_points": 0,
+            "skewed_snapshots": 0,
+            "snapshots": 72
+          },
+          "samples_per_update": [
+            0,
+            1,
+            1
+          ],
+          "tail_minus_rest_pp": {
+            "updates": 0
+          },
+          "tail_minus_rest_watts": {
+            "updates": 0
+          },
+          "updates_sampled": 72
+        },
+        "H2": {
+          "accepted": {
+            "busy_pct": 98.85787671232876,
+            "mean_card_range_pp": 3.6027397260273974,
+            "snapshots": 73,
+            "watts": 560.9635102739726
+          },
+          "clock": {
+            "excluded_eval": 1,
+            "inter_update_gap_ms": [
+              1.8413066864013672,
+              2.0165443420410156,
+              47.569990158081055
+            ],
+            "max_epoch_vs_charge_delta_ms": 0.000374158849680839,
+            "median_seconds": 1.4721219539642334,
+            "profile_end_busy_pct": 100.0,
+            "profile_updates": 100,
+            "selected_end_busy_pct": 100.0
+          },
+          "eligible_updates": 99,
+          "endpoint_minus_periodic_pp": {
+            "ci95": [
+              0.6883333333333334,
+              1.665
+            ],
+            "mean": 1.1421232876712328,
+            "updates": 73,
+            "valid_draws": 4000
+          },
+          "endpoint_minus_tail_pp": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "mean": 0.0,
+            "updates": 14,
+            "valid_draws": 4000
+          },
+          "equal_update_periodic_pct": 98.85787671232876,
+          "last_quarter_second": {
+            "busy_pct": 100.0,
+            "mean_card_range_pp": 0.0,
+            "snapshots": 14,
+            "watts": 560.5025892857143
+          },
+          "matched_endpoint_pct": 100.0,
+          "monitor": {
+            "card_points": 584,
+            "card_timestamp_busy_pct": 98.85787671232876,
+            "crossing_snapshots": 0,
+            "legacy_busy_pct": 98.85787671232876,
+            "legacy_watts": 560.9635102739726,
+            "max_board_skew_ms": 23.999929428100586,
+            "max_spacing_s": 2.0280001163482666,
+            "median_spacing_s": 2.000999927520752,
+            "reassigned_card_points": 0,
+            "skewed_snapshots": 0,
+            "snapshots": 73
+          },
+          "samples_per_update": [
+            0,
+            1,
+            1
+          ],
+          "tail_minus_rest_pp": {
+            "updates": 0
+          },
+          "tail_minus_rest_watts": {
+            "updates": 0
+          },
+          "updates_sampled": 73
+        }
+      },
+      "pooled_deciles": [
+        {
+          "busy_pct": 97.428125,
+          "mean_card_range_pp": 7.975,
+          "snapshots": 40,
+          "watts": 560.5410625
+        },
+        {
+          "busy_pct": 94.75,
+          "mean_card_range_pp": 14.333333333333334,
+          "snapshots": 18,
+          "watts": 569.2247222222222
+        },
+        {
+          "busy_pct": 98.75520833333333,
+          "mean_card_range_pp": 6.875,
+          "snapshots": 24,
+          "watts": 569.4578124999999
+        },
+        {
+          "busy_pct": 99.14722222222223,
+          "mean_card_range_pp": 2.7555555555555555,
+          "snapshots": 45,
+          "watts": 552.2439722222223
+        },
+        {
+          "busy_pct": 98.86931818181819,
+          "mean_card_range_pp": 2.3636363636363638,
+          "snapshots": 22,
+          "watts": 555.2915340909091
+        },
+        {
+          "busy_pct": 99.85576923076923,
+          "mean_card_range_pp": 0.7307692307692307,
+          "snapshots": 26,
+          "watts": 543.666875
+        },
+        {
+          "busy_pct": 100.0,
+          "mean_card_range_pp": 0.0,
+          "snapshots": 40,
+          "watts": 541.849375
+        },
+        {
+          "busy_pct": 100.0,
+          "mean_card_range_pp": 0.0,
+          "snapshots": 29,
+          "watts": 550.1258189655173
+        },
+        {
+          "busy_pct": 100.0,
+          "mean_card_range_pp": 0.0,
+          "snapshots": 17,
+          "watts": 558.6803676470588
+        },
+        {
+          "busy_pct": 100.0,
+          "mean_card_range_pp": 0.0,
+          "snapshots": 30,
+          "watts": 558.1442083333333
+        }
+      ],
+      "pooled_lag_bins": [
+        {
+          "busy_pct": 100.0,
+          "mean_card_range_pp": 0.0,
+          "snapshots": 43,
+          "watts": 558.3872674418604
+        },
+        {
+          "busy_pct": 100.0,
+          "mean_card_range_pp": 0.0,
+          "snapshots": 55,
+          "watts": 547.0301363636364
+        },
+        {
+          "busy_pct": 99.31760204081633,
+          "mean_card_range_pp": 1.9795918367346939,
+          "snapshots": 98,
+          "watts": 549.8692474489795
+        }
+      ]
+    },
+    "65536": {
+      "arms": {
+        "F1": {
+          "accepted": {
+            "busy_pct": 48.03599570200573,
+            "mean_card_range_pp": 45.568767908309454,
+            "snapshots": 698,
+            "watts": 243.16106196275075
+          },
+          "clock": {
+            "excluded_eval": 1,
+            "inter_update_gap_ms": [
+              2.548694610595703,
+              2.9807090759277344,
+              104.33077812194824
+            ],
+            "max_epoch_vs_charge_delta_ms": 0.0013723037000090699,
+            "median_seconds": 14.1063551902771,
+            "profile_end_busy_pct": 90.59875,
+            "profile_updates": 100,
+            "selected_end_busy_pct": 90.6199494949495
+          },
+          "eligible_updates": 99,
+          "endpoint_minus_periodic_pp": {
+            "ci95": [
+              41.5188943001443,
+              43.738974567099575
+            ],
+            "mean": 42.66290885040885,
+            "updates": 99,
+            "valid_draws": 4000
+          },
+          "endpoint_minus_tail_pp": {
+            "ci95": [
+              -1.55,
+              2.3125
+            ],
+            "mean": 0.45454545454545453,
+            "updates": 11,
+            "valid_draws": 3999
+          },
+          "equal_update_periodic_pct": 47.95704064454065,
+          "last_quarter_second": {
+            "busy_pct": 90.11363636363636,
+            "mean_card_range_pp": 46.45454545454545,
+            "snapshots": 11,
+            "watts": 207.4378409090909
+          },
+          "matched_endpoint_pct": 90.6199494949495,
+          "monitor": {
+            "card_points": 5584,
+            "card_timestamp_busy_pct": 48.03599570200573,
+            "crossing_snapshots": 0,
+            "legacy_busy_pct": 48.03599570200573,
+            "legacy_watts": 243.16106196275075,
+            "max_board_skew_ms": 80.99985122680664,
+            "max_spacing_s": 2.0809998512268066,
+            "median_spacing_s": 2.000999927520752,
+            "reassigned_card_points": 0,
+            "skewed_snapshots": 0,
+            "snapshots": 698
+          },
+          "samples_per_update": [
+            6,
+            7,
+            8
+          ],
+          "tail_minus_rest_pp": {
+            "ci95": [
+              40.523809523809526,
+              43.91865079365079
+            ],
+            "mean": 42.11444805194805,
+            "updates": 11,
+            "valid_draws": 3999
+          },
+          "tail_minus_rest_watts": {
+            "ci95": [
+              -39.54338293650793,
+              -30.625323129251708
+            ],
+            "mean": -34.411387987012986,
+            "updates": 11,
+            "valid_draws": 3999
+          },
+          "updates_sampled": 99
+        },
+        "F2": {
+          "accepted": {
+            "busy_pct": 48.52769784172662,
+            "mean_card_range_pp": 42.68920863309353,
+            "snapshots": 695,
+            "watts": 245.10081474820146
+          },
+          "clock": {
+            "excluded_eval": 1,
+            "inter_update_gap_ms": [
+              2.267122268676758,
+              2.719402313232422,
+              22.94754981994629
+            ],
+            "max_epoch_vs_charge_delta_ms": 0.00038742932417790144,
+            "median_seconds": 14.066956043243408,
+            "profile_end_busy_pct": 87.0875,
+            "profile_updates": 100,
+            "selected_end_busy_pct": 87.10353535353535
+          },
+          "eligible_updates": 99,
+          "endpoint_minus_periodic_pp": {
+            "ci95": [
+              37.291283369408376,
+              39.86020923520923
+            ],
+            "mean": 38.59526064213564,
+            "updates": 99,
+            "valid_draws": 4000
+          },
+          "endpoint_minus_tail_pp": {
+            "ci95": [
+              2.5,
+              10.875
+            ],
+            "mean": 5.4,
+            "updates": 10,
+            "valid_draws": 3961
+          },
+          "equal_update_periodic_pct": 48.508274711399714,
+          "last_quarter_second": {
+            "busy_pct": 81.8125,
+            "mean_card_range_pp": 57.3,
+            "snapshots": 10,
+            "watts": 223.26837500000002
+          },
+          "matched_endpoint_pct": 87.10353535353535,
+          "monitor": {
+            "card_points": 5560,
+            "card_timestamp_busy_pct": 48.52769784172662,
+            "crossing_snapshots": 0,
+            "legacy_busy_pct": 48.52769784172662,
+            "legacy_watts": 245.10081474820146,
+            "max_board_skew_ms": 56.999921798706055,
+            "max_spacing_s": 4.000999927520752,
+            "median_spacing_s": 2.000999927520752,
+            "reassigned_card_points": 0,
+            "skewed_snapshots": 0,
+            "snapshots": 695
+          },
+          "samples_per_update": [
+            7,
+            7,
+            8
+          ],
+          "tail_minus_rest_pp": {
+            "ci95": [
+              32.4375,
+              37.19940476190476
+            ],
+            "mean": 35.06934523809524,
+            "updates": 10,
+            "valid_draws": 3961
+          },
+          "tail_minus_rest_watts": {
+            "ci95": [
+              -26.327868303571446,
+              -17.430323129251708
+            ],
+            "mean": -22.223071428571437,
+            "updates": 10,
+            "valid_draws": 3961
+          },
+          "updates_sampled": 99
+        },
+        "H1": {
+          "accepted": {
+            "busy_pct": 47.77192362093352,
+            "mean_card_range_pp": 44.87977369165488,
+            "snapshots": 707,
+            "watts": 237.5808168316832
+          },
+          "clock": {
+            "excluded_eval": 1,
+            "inter_update_gap_ms": [
+              2.450704574584961,
+              2.852201461791992,
+              372.69067764282227
+            ],
+            "max_epoch_vs_charge_delta_ms": 0.00875350150408849,
+            "median_seconds": 14.49253249168396,
+            "profile_end_busy_pct": 93.2675,
+            "profile_updates": 100,
+            "selected_end_busy_pct": 93.28787878787878
+          },
+          "eligible_updates": 99,
+          "endpoint_minus_periodic_pp": {
+            "ci95": [
+              44.85660173160172,
+              46.2909151034151
+            ],
+            "mean": 45.61488395863395,
+            "updates": 99,
+            "valid_draws": 4000
+          },
+          "endpoint_minus_tail_pp": {
+            "ci95": [
+              0.5,
+              3.642857142857143
+            ],
+            "mean": 2.05,
+            "updates": 15,
+            "valid_draws": 4000
+          },
+          "equal_update_periodic_pct": 47.672994829244836,
+          "last_quarter_second": {
+            "busy_pct": 91.375,
+            "mean_card_range_pp": 58.8,
+            "snapshots": 15,
+            "watts": 205.18491666666668
+          },
+          "matched_endpoint_pct": 93.28787878787878,
+          "monitor": {
+            "card_points": 5712,
+            "card_timestamp_busy_pct": 47.80952380952381,
+            "crossing_snapshots": 1,
+            "legacy_busy_pct": 47.80952380952381,
+            "legacy_watts": 237.55079306722686,
+            "max_board_skew_ms": 1927.0000457763672,
+            "max_spacing_s": 4.002000093460083,
+            "median_spacing_s": 2.000999927520752,
+            "reassigned_card_points": 4,
+            "skewed_snapshots": 6,
+            "snapshots": 714
+          },
+          "samples_per_update": [
+            6,
+            7,
+            8
+          ],
+          "tail_minus_rest_pp": {
+            "ci95": [
+              43.354395604395606,
+              48.413265306122454
+            ],
+            "mean": 45.845238095238095,
+            "updates": 15,
+            "valid_draws": 4000
+          },
+          "tail_minus_rest_watts": {
+            "ci95": [
+              -35.20493303571428,
+              -24.090164285714273
+            ],
+            "mean": -29.62869285714285,
+            "updates": 15,
+            "valid_draws": 4000
+          },
+          "updates_sampled": 99
+        },
+        "H2": {
+          "accepted": {
+            "busy_pct": 47.92215672676838,
+            "mean_card_range_pp": 43.262135922330096,
+            "snapshots": 721,
+            "watts": 237.51763349514562
+          },
+          "clock": {
+            "excluded_eval": 1,
+            "inter_update_gap_ms": [
+              2.379894256591797,
+              2.8634071350097656,
+              21.207571029663086
+            ],
+            "max_epoch_vs_charge_delta_ms": 0.0004306085230609824,
+            "median_seconds": 14.572138547897339,
+            "profile_end_busy_pct": 92.78625,
+            "profile_updates": 100,
+            "selected_end_busy_pct": 92.78535353535354
+          },
+          "eligible_updates": 99,
+          "endpoint_minus_periodic_pp": {
+            "ci95": [
+              44.383342352092356,
+              45.706800144300146
+            ],
+            "mean": 45.02872474747475,
+            "updates": 99,
+            "valid_draws": 4000
+          },
+          "endpoint_minus_tail_pp": {
+            "ci95": [
+              1.0454545454545454,
+              5.472222222222222
+            ],
+            "mean": 3.0,
+            "updates": 12,
+            "valid_draws": 4000
+          },
+          "equal_update_periodic_pct": 47.75662878787879,
+          "last_quarter_second": {
+            "busy_pct": 90.67708333333333,
+            "mean_card_range_pp": 47.0,
+            "snapshots": 12,
+            "watts": 213.4310416666667
+          },
+          "matched_endpoint_pct": 92.78535353535354,
+          "monitor": {
+            "card_points": 5768,
+            "card_timestamp_busy_pct": 47.92215672676838,
+            "crossing_snapshots": 0,
+            "legacy_busy_pct": 47.92215672676838,
+            "legacy_watts": 237.51763349514562,
+            "max_board_skew_ms": 69.99993324279785,
+            "max_spacing_s": 2.069999933242798,
+            "median_spacing_s": 2.000999927520752,
+            "reassigned_card_points": 0,
+            "skewed_snapshots": 0,
+            "snapshots": 721
+          },
+          "samples_per_update": [
+            7,
+            7,
+            8
+          ],
+          "tail_minus_rest_pp": {
+            "ci95": [
+              42.294642857142854,
+              46.5952380952381
+            ],
+            "mean": 44.82440476190476,
+            "updates": 12,
+            "valid_draws": 4000
+          },
+          "tail_minus_rest_watts": {
+            "ci95": [
+              -27.58668831168831,
+              -17.728392857142847
+            ],
+            "mean": -22.525877976190472,
+            "updates": 12,
+            "valid_draws": 4000
+          },
+          "updates_sampled": 99
+        }
+      },
+      "pooled_deciles": [
+        {
+          "busy_pct": 44.471416382252556,
+          "mean_card_range_pp": 37.95221843003413,
+          "snapshots": 293,
+          "watts": 206.50055034129693
+        },
+        {
+          "busy_pct": 43.28713768115942,
+          "mean_card_range_pp": 41.79710144927536,
+          "snapshots": 276,
+          "watts": 228.34034420289854
+        },
+        {
+          "busy_pct": 49.50134892086331,
+          "mean_card_range_pp": 43.50359712230216,
+          "snapshots": 278,
+          "watts": 254.7732913669065
+        },
+        {
+          "busy_pct": 49.60618279569893,
+          "mean_card_range_pp": 44.121863799283155,
+          "snapshots": 279,
+          "watts": 255.39505376344087
+        },
+        {
+          "busy_pct": 48.4957337883959,
+          "mean_card_range_pp": 46.31399317406143,
+          "snapshots": 293,
+          "watts": 255.08776450511945
+        },
+        {
+          "busy_pct": 37.002232142857146,
+          "mean_card_range_pp": 35.24285714285714,
+          "snapshots": 280,
+          "watts": 226.10425892857143
+        },
+        {
+          "busy_pct": 44.52517985611511,
+          "mean_card_range_pp": 47.79496402877698,
+          "snapshots": 278,
+          "watts": 232.48346223021582
+        },
+        {
+          "busy_pct": 48.91906779661017,
+          "mean_card_range_pp": 44.291525423728814,
+          "snapshots": 295,
+          "watts": 253.86498728813558
+        },
+        {
+          "busy_pct": 48.569907407407406,
+          "mean_card_range_pp": 42.84814814814815,
+          "snapshots": 270,
+          "watts": 254.4990787037037
+        },
+        {
+          "busy_pct": 66.34677419354838,
+          "mean_card_range_pp": 57.26881720430107,
+          "snapshots": 279,
+          "watts": 241.56743727598567
+        }
+      ],
+      "pooled_lag_bins": [
+        {
+          "busy_pct": 88.91927083333333,
+          "mean_card_range_pp": 52.708333333333336,
+          "snapshots": 48,
+          "watts": 211.53013020833336
+        },
+        {
+          "busy_pct": 76.25,
+          "mean_card_range_pp": 63.13157894736842,
+          "snapshots": 38,
+          "watts": 233.44710526315788
+        },
+        {
+          "busy_pct": 65.00526315789473,
+          "mean_card_range_pp": 62.45263157894737,
+          "snapshots": 95,
+          "watts": 246.76361842105263
+        }
+      ]
+    }
+  },
+  "tail_s": 0.25
+}

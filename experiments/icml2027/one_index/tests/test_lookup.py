@@ -122,3 +122,21 @@ class TestHistory(TestCase):
         ):
             with self.assertRaises(ValueError):
                 lookup(new, pos, 0, None, Pages((new,)), len(new))
+
+    def test_only_verified_ids_reach_the_shortlist(self):
+        from one_index.lookup import _finish
+
+        direct = torch.arange(46)[None, None]
+        # The first two verified pages are followed by exact lexical matches.
+        for candidate, change in ((80, False), (80, True), (8, True)):
+            result = _finish(
+                direct, torch.tensor([[candidate]]), torch.tensor([[change]])
+            )
+            ids = result[result >= 0].tolist()
+            expected = list(range(46))
+            if change:
+                if candidate in expected:
+                    expected.remove(candidate)
+                expected.insert(1, candidate)
+            self.assertEqual(ids, expected)
+            self.assertEqual(result.shape, (1, 1, 62))

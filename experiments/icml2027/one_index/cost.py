@@ -31,6 +31,9 @@ def measure(call, device, repeats):
     for k in range(-2, repeats):
         for i in (0, 1) if k % 2 == 0 else (1, 0):
             dt, (rank, index) = timed(device, lambda: call[i]())
+            # Clean commit has no return shortlist.
+            if rank is None:
+                rank = index[:, 0:1, :2]
             if baseline[i] is None:
                 baseline[i] = rank[..., :2].clone()
             check(torch.equal(rank[..., :2], baseline[i]), "unstable rank")
@@ -59,6 +62,7 @@ def paired(device, repeats, batch):
     ids = Pages((x,))
     pos = torch.arange(0, x.size(1), 2, device=device)
     routes = (lexical.lookup, lookup)
+    writes = [lambda f=f: f(x, pos, 0, None, ids, batch, skip=True) for f in routes]
     full = [lambda f=f: f(x, pos, 0, None, ids, batch) for f in routes]
     prefix = x[:, :-2]
     archive = Pages((prefix,))
@@ -82,7 +86,8 @@ def paired(device, repeats, batch):
         batch=batch,
         logical_posting_slots=62,
         index_bytes_per_row=prior[0].numel() * 4,
-        prefill_16384=measure(full, device, repeats),
+        packed_lookup_16384=measure(full, device, repeats),
+        clean_write_16384=measure(writes, device, repeats),
         query_16352=measure(reads, device, repeats),
     )
 

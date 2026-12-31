@@ -117,17 +117,16 @@ def _distinct(items):
     return ~(items.unsqueeze(-1) == items.unsqueeze(-2)).triu(1).any(-1)
 
 
-def _finish(direct, secondary, other, changed):
-    # Keep the winner first, then the direct list in rank order, then the
-    # residual proposals. Filtering duplicates must not reorder the survivors.
-    head = direct[..., :1]
-    replaced = torch.where(changed, secondary, direct[..., 1])
-    rest = torch.cat((head, replaced[..., None], direct[..., 1:], other.long()), -1)
-    values, order = torch.sort(rest, dim=-1, stable=True)
-    duplicates = F.pad(values[..., 1:] == values[..., :-1], (1, 0)) | (values < 0)
-    mask = torch.empty_like(duplicates).scatter_(-1, order, duplicates)
-    rank = mask.int().argsort(dim=-1, stable=True)
-    return rest.masked_fill(mask, -1).gather(-1, rank[..., :PROBES])
+def _finish(direct, secondary, changed):
+    # Keep the actual first pair, then the exact-ranked direct candidates.
+    # A raw posting alone never earns a shortlist or region hit.
+    chosen = torch.where(changed, secondary, direct[..., 1])
+    tail = direct[..., 1:]
+    positions = torch.arange(tail.size(-1), device=direct.device)
+    src = positions + (tail == chosen[..., None]).long().cumsum(-1).clamp_max(1)
+    rest = F.pad(tail, (0, 1), value=-1).gather(-1, src)
+    order = torch.cat((direct[..., :1], chosen[..., None], rest), -1)
+    return F.pad(order, (0, PROBES - order.size(-1)), value=-1)
 
 
 def rerank(history, ids, query, pos, diagnostics):
@@ -169,7 +168,7 @@ def rerank(history, ids, query, pos, diagnostics):
     if diagnostics is not None:
         diagnostics["first_pass"] = direct[..., :2]
         diagnostics["redirected"] = redirect
-    return _finish(direct, priority & (MAX - 1), other, redirect)
+    return _finish(direct, priority & (MAX - 1), redirect)
 
 
 @torch.no_grad()
@@ -268,6 +267,9 @@ def lookup(
         meter["token_comparisons"] = reads * 46 * WIDTH**2
         meter["adjacent_pair_checks"] = reads * 46 * (WIDTH - 1) ** 2
         meter["trigram_comparisons"] = reads * 18 * (WIDTH - 2) ** 2
+        meter["novel_pair_comparisons"] = reads * (WIDTH - 1) ** 2
+        meter["distinct_trigram_comparisons"] = reads * 2 * (WIDTH - 2) ** 2
+        meter["collision_checks_at_boundary"] = batch * 8 * (WIDTH - 1) if offset else 0
         diagnostics["lexical"] = meter
     if offset + n == 0:
         return pos.new_full((batch, s, PROBES), -1), None
