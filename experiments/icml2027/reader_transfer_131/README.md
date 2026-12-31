@@ -27,3 +27,5 @@ python -B -m reader_transfer_131.capture --root "$ROUND_FOUR" --pilot "$PILOT" \
 Repeat for F1, H1 and H2 only after verifying their gate at the corresponding checkpoint. The capture prints a receipt after each durable pair. Resume with `--receipt` and the last witnessed hash. Add `--replay` to reconstruct the full summary from that terminal receipt. Neither command changes a model. Keep all per-target files private.
 
 Use `python -B -m reader_transfer_131.report` with the same root and pilot arguments. Supply the two F2 directories in chronological order to `--reference`. Repeat `--record` with an archive and its summary for F1, H1 and H2 at 10,882, then for those three readers in the same order at 11,394. Supply all six independently witnessed summary file digests in that order to `--witness`. It replays all records, checks F2's original signed estimates against the independent public study, and reports the two snapshots and paired changes. It never approves a model, a new experiment or a training transition.
+
+For the generated CPU allocator control and its memory tradeoff, see [host measurements](ALLOCATOR.md).

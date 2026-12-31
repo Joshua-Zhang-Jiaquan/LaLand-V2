@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**Training at 262K.** F1 reached [8.356B positions](cycle-four/README.md#december-31--first-262k-profile). Its 262K training speed was within 0.1% of the 131K measurement, with 46.59% periodic activity and 8.44 GiB mean memory per card. Whether the larger context improves prediction remains open.
+
 **Decoding at 131K.** Preparing BF16 weights once and updating the projections one token at a time cut [one-thread CPU time](../../experiments/icml2027/aligned_time/README.md) by a paired median of 28.65%. Retaining the original attention dimensions removed the observed discrepancy on two generated prompts. The evaluation decoder and training configuration remain unchanged.
 
 **What earns its cost?** F2 leads F1 by [0.01215 nats at equal estimated training time](../../experiments/icml2027/wide_clock/TABLES.md) at the interim 131K checkpoint. That lead depends on interpolation. With the neural reader fixed, a [small budget for distant exact matches](../../experiments/icml2027/guard_risk/README.md) lowered average loss. Three pairs account for 71.7% of positive pair gains and 44 of 72 training histories regressed.

@@ -1,6 +1,6 @@
 # Matrix work and restart checks at longer widths
 
-The [review inventory](pins.json) contains 7 of 24 possible reader and stop combinations. Missing records carry no decision. A completed profile alone gives no development approval.
+The [review inventory](pins.json) contains 8 of 24 possible reader and stop combinations. Missing records carry no decision. A completed profile alone gives no development approval.
 
 ## Logical matrix work
 
@@ -12,6 +12,7 @@ We compare the traced second update with the same reader’s [65,536 reference](
 | [F2](evidence/F2-11002.json) | 131,072 | 10,884 | 239 | Skip last | 2.39047 | 2.39047 | 1.19523 |
 | [H1](evidence/H1-11002.json) | 131,072 | 10,884 | 239 | Skip last | 2.39051 | 2.39051 | 1.19526 |
 | [H2](evidence/H2-11002.json) | 131,072 | 10,884 | 239 | Skip last | 2.39054 | 2.39054 | 1.19527 |
+| [F1](evidence/F1-11514.json) | 262,144 | 11,396 | 256 | Skip last | 4.78080 | 4.78080 | 1.19520 |
 
 ## Replay diagnostics
 
@@ -26,6 +27,7 @@ Exact counts cover 11,523 sampled values and six scalar checks per rank and upda
 | [F1](evidence/F1-11394.json) | 11,394 | 0 | 0 | 3.71e-10 | 5.96e-08 | No | Yes |
 | [F2](evidence/F2-11394.json) | 11,394 | 0 | 0 | 7.45e-10 | 0 | No | Yes |
 | [H1](evidence/H1-11394.json) | 11,394 | 0 | 0 | 9.31e-10 | 0 | No | Yes |
+| [F1](evidence/F1-11514.json) | 11,514 | 0 | 0 | 3.72e-10 | 5.96e-08 | No | Yes |
 
 ## Allocation clocks
 
@@ -40,3 +42,4 @@ Times are H100-hours. Trainer time runs from one clean exit to the next and equa
 | F1 | [11,394](../boundary_snapshot/evidence/F1-11394.json) | Reported pass | 392 | 59,963 | 30.4662 | 0.4659 | 0.0000 | 30.9321 |
 | F2 | [11,394](../boundary_snapshot/evidence/F2-11394.json) | Reported pass | 392 | 58,420 | 31.2710 | 0.4827 | 0.0000 | 31.7537 |
 | H1 | [11,394](../boundary_snapshot/evidence/H1-11394.json) | Reported pass | 392 | 57,607 | 31.7125 | 0.4941 | 0.0000 | 32.2067 |
+| F1 | [11,514](../boundary_snapshot/evidence/F1-11514.json) | Profile | 120 | 59,534 | 18.7873 | 0.9615 | 0.3292 | 19.7488 |

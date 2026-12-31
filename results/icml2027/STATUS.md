@@ -915,3 +915,7 @@ The two flat readers [completed 131K training](cycle-four/README.md#december-31-
 ## 2026-12-31 21:20 UTC
 
 [H1 finished 131K](cycle-four/README.md#december-31--h1-completes-131k-training) and joined F1 and F2 in 262K qualification. H2 remained at 131K. All 32 cards were active at the snapshot. [Admission calculations](../../experiments/icml2027/state_admission/TABLES.md) include a separate bound allowing partial pauses. No predictive student or confirmation job was requested.
+
+## 2026-12-31 23:20 UTC
+
+[F1 qualified at 262K](cycle-four/README.md#december-31--first-262k-profile) and started the continuation to step 11,650. Across eight cards the post-warmup rate was 59,591 positions/s. All four readers were active. The [fixed 131K analysis](../../experiments/icml2027/fixed_131/README.md) will compare the same histories at different training stages.

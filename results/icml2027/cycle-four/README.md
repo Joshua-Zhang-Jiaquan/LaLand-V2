@@ -295,3 +295,21 @@ The [new measurement](../../../experiments/icml2027/aligned_time/TABLES.md) time
 | Prepared weights, incremental projections | 10.143 | 10.370 |
 
 Preparing the replica once provided the larger saving. On the prepared reader, the four original to incremental CPU ratios were 1.061, 1.060, 1.067 and 1.078. No trace differences appeared on either forced case. In two further runs both the first and last path above generated 64 tokens from the same prompts without forcing. All decisions agreed. The next question is how much the shorter [neural history](../../../experiments/icml2027/read_cost_131/README.md) saves under these same numerical checks. Continue using the original decoder for scoring.
+
+## December 31 · First 262K profile
+
+F1 reached [step 11,514](../../../experiments/icml2027/boundary_snapshot/evidence/F1-11514.json) at 8,355,832,832 positions. Two independent checkpoint reads agreed. The [replay checks](../../../experiments/icml2027/width_trace/TABLES.md) across eight ranks passed for two restart updates and one traced update. F1 entered the continuation to 11,650 with the same recipe.
+
+| F1 after warmup | 65,536 | 131,072 | 262,144 |
+| --- | ---: | ---: | ---: |
+| Positions/s over eight H100s | 74,396 | 59,543 | 59,591 |
+| Mean card activity in periodic samples | 47.96% | 46.92% | 46.59% |
+| Activity at update end | 90.62% | 90.32% | 85.78% |
+| Mean memory per card, GiB | 8.17 | 8.23 | 8.44 |
+| Matrix operations per position relative to 65K | 1.000 | 1.19522 | 1.19520 |
+
+The [profile throughput](../../../experiments/icml2027/width_activity/TABLES.md) stayed within 0.1% of the 131K reading when the training length doubled. One traced update at each length showed almost unchanged matrix work per position. These results concern one matched worker at two lengths. They do not establish asymptotic cost or efficiency at 524K.
+
+The 262K activity measurements covered all 99 eligible updates. Two updates had gaps longer than three seconds. The endpoint overstated periodic activity by 39.18 percentage points. The board peak was 8.51 GiB per GPU. Both periodic activity and memory remain far below the utilization target.
+
+F1's ordinary language NLL was 3.71614 at 16K and 3.71723 at 4K. The 262K figure refers to training length. The next matched comparison needs the other three readers at the same number of positions.
