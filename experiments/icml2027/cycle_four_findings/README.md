@@ -10,6 +10,8 @@
 
 [Training cost at equal time](../cost_language/README.md) · [Ordinary text during 131K training](../wide_language/TABLES.md) · [Testing the effect of text beyond 262K](../remote_endpoint/DESIGN.md)
 
+[Fixed-weight H2 and F2 controls](MECHANISM.md) · [State feedback controls](../state_intervention/README.md) · [Reducing repeated training work](../stream_state/README.md)
+
 ## Training decisions
 
 The [stage decisions](../gate_margins/DECISIONS.md) separate retrieval from ordinary text. A 131K probe can pass when the useful evidence lies much nearer than 65K. The [continuous-history comparison](../source_131/README.md) replaces only text more than 65,536 tokens from the scored targets. Its primary endpoint is the end of 131K training. It uses future training records and has little English and no Chinese or QA coverage.

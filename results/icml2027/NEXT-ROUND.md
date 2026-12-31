@@ -2,7 +2,18 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
-**December 31.** [Round four](cycle-four/README.md) resumed at 16K. Focus subsequent development on [fixed-condition predictive-state updates](../../experiments/icml2027/state_loop/README.md). Keep seed 42 fixed.
+**December 31.** [Round four](cycle-four/README.md) completed 65K training. At that point F2 led on ordinary language loss and H1 on recalled revisions. A second query and a second learned state update are different interventions. Keep seed 42 fixed. [Training credit](../../experiments/icml2027/stage_account/TABLES.md) counts completed allocations only.
+
+## Can the second state update improve the prediction?
+
+1. Continue the registered [staged training](../../experiments/icml2027/cycle_four/README.md) only through verified width gates. At step 11,394 compare using 131K against 65K, then exchange text beyond 65,536 positions. Use the [training-stream comparison](../../experiments/icml2027/source_131/DESIGN.md) for diagnosis only. Keep the standalone long test off.
+2. In a separate [direct comparison](../../experiments/icml2027/state_loop/README.md), train one versus two applications of a shared cell. P starts at zero and D starts from a Gaussian draw. Within each pair the conditioning and training-only teacher stay fixed. Each step uses the same page pair. Check that parameter counts, prefixes and targets match. Measure training and inference cost separately.
+3. Use the [three inference paths](../../experiments/icml2027/state_intervention/README.md) on each frozen student. Keep the direct residual while resetting only the input to cell two. Compare with resetting both paths. Require the one-step intervention to be exactly null. Test the trained difference and the frozen intervention separately, with and without copying.
+4. Hardware qualification should start with a native baseline. If memory and budget permit a matched [vocabulary reuse trial](../../experiments/icml2027/stream_state/README.md), compare every gradient and the resumed optimizer trajectory before evaluating throughput. Include teacher execution, periodic activity throughout each update and the maximum memory across ranks. Retaining additional activations needs a separate memory check.
+
+The current round keeps its original workers. The student controls have passed synthetic CPU tests only. They have no GPU result and no effect on the current rankings. A new training round requires a release, a budget check against each phase, capacity under the shared cap and hardware qualification. Preserve the sealed evaluation panels.
+
+## Earlier decisions
 
 **December 30 at 13:30 UTC.** [Cycle one closed at 512 updates](iterative/README.md#cycle-one-decision). The local mixer gave the lowest loss at 6.54815, with zero net English and six net Chinese answers. A3 recovered the most at 10/40. No model met the bilingual floor, and no repair improved both loss and net recovery over A4. Hold all extensions, confirmation and transfer.
 
