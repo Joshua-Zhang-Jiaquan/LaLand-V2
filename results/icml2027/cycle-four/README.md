@@ -101,8 +101,8 @@ The four eight-hour limits reserve up to 256 H100-hours. This raises the screeni
 
 ## December 31 · 65K training resumed
 
-At 13:14 UTC the scheduler owner reported all four readers running on 32 H100s. The [recovery audit](../../experiments/icml2027/restart_audit/RECOVERY.md) covers 64 rank-level replay checks. F1, F2 and H1 had each saved update 10,240. H2 had saved 9,856. These 1,664 additional saved updates took 52.4883 optimizer H100-hours. Credit toward the round minimum awaits allocation closure and review.
+At 13:14 UTC the scheduler owner reported all four readers running on 32 H100s. The [recovery audit](../../../experiments/icml2027/restart_audit/RECOVERY.md) covers 64 rank-level replay checks. F1, F2 and H1 had each saved update 10,240. H2 had saved 9,856. These 1,664 additional saved updates took 52.4883 optimizer H100-hours. Credit toward the round minimum awaits allocation closure and review.
 
 On the same 256 development suffixes at update 10,240, F2 scored 3.81143 nats per token and F1 scored 3.82452 with 16K input. F2's advantage was 0.01309 [0.00584, 0.02036]. The extra improvement from 4K to 16K for F2 relative to F1 was 0.00043 [−0.00134, 0.00227]. The second interval includes zero. The 65K training width differs from the 16K input used for these scores.
 
-The [evidence overview](../../experiments/icml2027/cycle_four_findings/README.md) separates trained-reader effects from lexical copying. A longer lookup cache helped on continuous training histories, while the packed development comparison remained inconclusive. The scheduled 65K gate and supplemental 131K check remain pending.
+The [evidence overview](../../../experiments/icml2027/cycle_four_findings/README.md) separates trained-reader effects from lexical copying. A longer lookup cache helped on continuous training histories, while the packed development comparison remained inconclusive. The scheduled 65K gate and supplemental 131K check remain pending.
