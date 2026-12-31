@@ -887,3 +887,7 @@ All four [65K recovery jobs](cycle-four/README.md#december-31--65k-recovery-queu
 ## 2026-12-31 13:14 UTC
 
 All four [65K workers resumed](cycle-four/README.md#december-31--65k-training-resumed). The publisher verified the saved trajectory against the private logs, reproduced all 12 paired estimates and intervals and checked 64 rank-level restart records. The [development evidence](../../experiments/icml2027/cycle_four_findings/README.md) supports a small F2 advantage over F1 at 16K. The extra benefit from longer input remains uncertain.
+
+## 2026-12-31 18:40 UTC
+
+All four readers completed the 65K gate and are training at 131K. The [day log](DAY-2026-12-31.md) tracks verified checkpoints and costs. The [two-length study](../../experiments/icml2027/dual_history/README.md) limits how much distant matches can raise loss over one episode. The [updated comparison](../../experiments/icml2027/source_65/ENDPOINTS.md) separates improvement in language loss from the value of a longer neural history. Both diagnostics are on the training stream.

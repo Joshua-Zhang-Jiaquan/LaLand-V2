@@ -1,4 +1,14 @@
-# Continuous 65K histories at step 8,954
+# Continuous 65K histories before and after 1,928 more updates
+
+[Endpoint comparison and domain means](ENDPOINTS.md) · [Registered design](DESIGN.md) · [Reproduction](#verification)
+
+From step 8,954 to 10,882, F2's loss on the full history decreased by 0.15185 nats per target. F1 improved by 0.15180. The difference in improvement was +0.00005 [−0.00965, +0.00972]. The earlier advantage of F2 persisted. At the end of 65K training the loss gap was **0.01528 [0.00664, 0.02428]** in favor of F2.
+
+For the same F2 weights at 10,882, replacing all but the final 4K with a partner's text raised loss by 0.03854 [0.01573, 0.06702]. Yet reading the true full 65K instead of the last 16K gave a gain of −0.00308 [−0.02427, +0.01767]. The corresponding gain from 4K was +0.02196 [−0.00079, +0.05021]. Neither reader clears all three criteria. The change in F2's gain over the 16K crop was −0.00205 [−0.00411, −0.00026]. The change in F1's gain was −0.00292 [−0.00491, −0.00103]. These endpoint differences combine additional exposure and optimizer progress. We lack a separately trained 16K-only counterfactual.
+
+An [independent check](evidence/independent-10882.json) of the 216 endpoint intervals and domain summaries matched to within 2.7 × 10⁻¹⁵. Both full-archive replays of the paired changes agreed. The same 110 histories underlie all these measurements. Keep the results separate from development ranking.
+
+## First checkpoint at step 8,954
 
 F2 assigns higher likelihood to the true history than to a mismatched one. The evidence for an improvement over reading the true final 16K is inconclusive. The [prespecified test](DESIGN.md) for useful extra context did not pass. This is a training-stream diagnostic. The ordinary examples are scheduled from step 10,883 onward. Do not use these texts to choose a recipe, replace a development gate or make a generalization claim.
 
@@ -47,3 +57,20 @@ cmp independent.json source_65/evidence/independent-8954.json
 ```
 
 The aggregate replay matched byte for byte. An [independent check](evidence/independent-8954.json) decoded the authenticated arrays, reconstructed the cue branches and redrew pairs directly. It matched all 216 intervals, means and domain summaries to a maximum absolute difference of 1.78 × 10⁻¹⁵. The replay reuses inference outputs and cannot detect a model implementation error.
+
+### Final checkpoint and paired trajectory
+
+Repeat the same measurement and verification at step 10,882 with the corresponding window profile, a separate private folder and its own terminal receipt. The final [window profile](../window_gain/evidence/windows-10882.json) SHA-256 is `882a984de2fc6696a8843069dd297de698118502b0f54d4d7fc57c9193798982`. The final aggregate SHA-256 is `3a8fc155c85a1c7014b1f7b41f6f617746ec3202f525650fe490093dc5f996ee`. With both private folders present, run the following from the experiment directory in Bash.
+
+```bash
+python -B -m source_65.trajectory --root "$ROUND" --pilot "$PILOT" \
+    --private "$PRIVATE"/source-65-{8954,10882} \
+    --profile window_gain/evidence/windows-{8954,10882}.json \
+    --report source_65/evidence/step-{8954,10882}.json \
+    --expected 579617f2de30cf445438b85835849e9d6acd83f095be2b3cbe4bf5315aff8073 \
+        3a8fc155c85a1c7014b1f7b41f6f617746ec3202f525650fe490093dc5f996ee \
+    | cmp - source_65/evidence/change-10882.json
+python -BS -m source_65.endpoints | cmp - source_65/ENDPOINTS.md
+```
+
+The final command uses only the checked public aggregates.

@@ -153,3 +153,11 @@ The [two-pointer CPU replay](../../../experiments/icml2027/compact_pointer/READM
 ### Progress into 131K
 
 All continuations use the reviewed seed, data order, 10B-position endpoint, priority 4 and eight H100s per job. As of 17:37 UTC, F1, F2 and H1 are running and H2 is queued. The [verified training clock](../../../experiments/icml2027/stage_account/TABLES.md) credited 307.7431 of 500 H100-hours from closed work. The [first flat pair observation](../../../experiments/icml2027/wide_language/TABLES.md) at 7.043B positions favors F2 at 16K. Evidence of effective use of much older content remains unresolved.
+
+## December 31 · First three flat comparisons during 131K training
+
+At update 11,136 the [two-query reader](../../../experiments/icml2027/wide_language/README.md) led the single-query reader by 0.01423 nats per target [0.00724, 0.02123] on 16K text. Its relative gain of 0.378% falls below the 0.5% target at this observation. The 95% interval covers that target. Neither the absolute difference nor the relative estimate measures the contribution of distant evidence.
+
+A [continuous 65K comparison](../../../experiments/icml2027/source_65/ENDPOINTS.md) using the same 110 training histories at updates 8,954 and 10,882 found that F2 retained a similar absolute advantage as training progressed. On the later checkpoint, exchanging everything before the last 4K hurt prediction by 0.03854 nats. Extending from 16K to 65K did not reliably lower loss. A wrong history can hurt even if keeping more correct history offers little improvement.
+
+The [two-length predictor](../../../experiments/icml2027/dual_history/README.md) tackles a related problem for a single external cache. The reader scores both lengths from the same lookup and can recover from misleading long matches as it observes more text. The loss bound is per episode. Mean gains at step 10,882 over a fixed blend remain uncertain. All measurements at step 11,394 remain pending for this snapshot.

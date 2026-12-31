@@ -2,6 +2,10 @@
 
 [Fourth cycle](cycle-four/README.md) · [Third cycle](cycle-three/README.md) · [Second cycle](cycle-two/README.md) · [First cycle](iterative/README.md) · [Historical finalist comparison](finalists/README.md)
 
+## Latest development evidence
+
+See the [daily record](DAY-2026-12-31.md) and [round-four comparisons](cycle-four/README.md) for training beyond 65K. The original 38 screens below document how the current readers were selected. The [ordinary text results](../../experiments/icml2027/wide_language/TABLES.md) test prediction at matched training positions. The [strict-distance study](../../experiments/icml2027/source_131/README.md) asks what information the reader can use beyond 65K. Neither is a sealed test result.
+
 ## Original screen registry
 
 [Next training round](NEXT-ROUND.md) · [Experiment protocol](../../PLAN.md) · [Dated updates](STATUS.md) · [Paper draft](../../paper/icml2027/main.pdf)

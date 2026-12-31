@@ -29,7 +29,15 @@ Use identical strict-prefix suffixes to score causal NLL and bytes. Compare inta
 
 Run `python -m state_loop.preflight --teacher-root "$TEACHER_ROOT"` against the private training archive. The check verified the original checkpoint digest and receipt, then ran BF16 forward and backward on a synthetic 320-token row in each of the four full development models. Every trainable tensor received a finite gradient. The teacher remained frozen.
 
-With no arguments, the [same check](preflight.py) exercises synthetic BF16 training, backward and an AdamW update using the 58,851-parameter test configuration. P2 passed at widths 16,384, 65,536 and 262,144. D2 passed at 15,936, 131,072 and 524,288. This covers the final short batch shape as well as every regular context width. GPU capacity, throughput and long-context accuracy for the full models remain unmeasured.
+With no arguments, the [same check](preflight.py) exercises synthetic BF16 training, backward and an AdamW update using the 58,851-parameter test configuration. P2 passed at widths 16,384, 65,536 and 262,144. D2 passed at 15,936, 131,072 and 524,288. Each isolated forward uses one generated row. These checks omit rank scheduling, production capacity and long-context accuracy.
+
+The initial preflight used a packed path for both short widths. The actual eight-rank schedule uses a global batch of 32 at 16,384 positions and 16 at 15,936. Only the first meets the trainer’s packing rule. The [corrected check](tests/test_preflight.py) captures the actual forward options from the trainer for each of the four recipes across all six shapes. Two new CPU runs with the scheduled packed policy at 16,384 and four streamed segments at 15,936 produced the same sample digests. Each digest covers 3,219 values from model weights, Adam moments and step counters. Reproduce the [short-width records](preflight-short.json) on a single CPU thread with the original numerical environment.
+
+```sh
+python -B -m state_loop.preflight --width 16384 --width 15936 \
+  | python -BS -c 'import json,sys; print(json.dumps([json.loads(x) for x in sys.stdin],indent=2,sort_keys=True))' \
+  | cmp - state_loop/preflight-short.json
+```
 
 ## Training and scoring integration
 

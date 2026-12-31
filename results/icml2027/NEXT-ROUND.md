@@ -13,6 +13,12 @@
 
 The current round keeps its original workers. The student controls have passed synthetic CPU tests only. They have no GPU result and no effect on the current rankings. A new training round requires a release, a budget check against each phase, capacity under the shared cap and hardware qualification. Preserve the sealed evaluation panels.
 
+### Evidence needed before launch
+
+Preserve serial streamed rows for exact replay. In the [paired-row trial](../../experiments/icml2027/stream_pair/README.md) a shared backward changed the gradients even after restoring the original vocabulary projection sizes. [Cast reuse with separate rows](../../experiments/icml2027/stream_state/README.md) preserved the tested optimizer trajectories on CPU. Measure speeds only after qualification on the target hardware.
+
+For each trained student, compare [native and aligned noise](../../experiments/icml2027/state_score/README.md) when the visible history changes. Report both pointer settings. A two-step student differs from a one-step student in the size and supervision of each update. The frozen feedback contrasts are essential to separate these effects. The complete operator path still needs to check the teacher on the training mount and review every resume before any dispatch.
+
 ## Earlier decisions
 
 **December 30 at 13:30 UTC.** [Cycle one closed at 512 updates](iterative/README.md#cycle-one-decision). The local mixer gave the lowest loss at 6.54815, with zero net English and six net Chinese answers. A3 recovered the most at 10/40. No model met the bilingual floor, and no repair improved both loss and net recovery over A4. Hold all extensions, confirmation and transfer.
