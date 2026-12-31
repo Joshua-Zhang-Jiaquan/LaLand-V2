@@ -1,0 +1,29 @@
+# Closed optimizer work and campaign charges
+
+**241.0930 of 500 H100-hours** qualify from completed allocations. Another 98.5611 saved optimizer hours came from interrupted attempts and are excluded from that floor. Open attempts receive zero credit here. The floor by itself cannot establish effectiveness.
+
+| Reader | Last eligible step | Credited hours | Excluded saved hours | Open through step | Reserved hours |
+|---|---:|---:|---:|---:|---:|
+| F1 | [10,882](../boundary_snapshot/evidence/F1-10882.json) | 68.9713 | 24.0397 | 11,002 | 24.0000 |
+| F2 | [10,882](../boundary_snapshot/evidence/F2-10882.json) | 69.4284 | 24.5054 | 11,002 | 24.0000 |
+| H1 | [10,882](../boundary_snapshot/evidence/H1-10882.json) | 69.7020 | 24.8888 | 11,002 | 24.0000 |
+| H2 | [8,954](../boundary_snapshot/evidence/H2-8954.json) | 32.9912 | 25.1271 | 10,882 | 64.0000 |
+
+These steps only include eligible time after closure. A reader can have a newer checkpoint in the [training inventory](../restart_audit/CONTINUATION.md).
+
+## Phase accounting
+
+| Phase | Charged | Full open reservations | Limit | Room after reservations |
+|---|---:|---:|---:|---:|
+| diagnose | 44.6089 | 0.0000 | 500 | 455.3911 |
+| screen | 533.7822 | 64.0000 | 900 | 302.2178 |
+| finalist | 47.7400 | 72.0000 | 500 | 380.2600 |
+| confirmation | 0.0000 | 0.0000 | 2,400 | 2400.0000 |
+| transfer | 0.0000 | 0.0000 | 1,600 | 1600.0000 |
+| evaluate | 9.0178 | 0.0000 | 900 | 890.9822 |
+| reserve | 0.0000 | 0.0000 | 700 | 700.0000 |
+| **Campaign** | **635.1489** | **136.0000** | **7,500** | **6728.8511** |
+
+Charges include the [five closed diagnostics](../commitment_review/README.md) and time spent on evaluation and failed work. Open requests reserve their full duration. The aggregate room does not override a phase limit. The [evidence](evidence.json) records the attempt cutoffs for this snapshot.
+
+Private reconstruction arguments are `--cutoffs 5+ 5+ 5+ 4+`.

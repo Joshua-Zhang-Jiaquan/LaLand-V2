@@ -1,4 +1,32 @@
-# F2 revision behavior at 65K
+# Which value does each reader keep at 65K?
+
+[Registered plan](DESIGN.md) · [Two-reader replay](evidence/both-8954.json) · [Exploratory cross-reader comparison](evidence/supplement-8954.json)
+
+Both readers saw the same 40 development backgrounds, 20 English and 20 Chinese, at training step 8,954. Each background has an intact, removed, updated and unrelated-key condition. The 400 binary native checks including stale indicators matched the GPU records. Two complete replays produced the same bytes. An independent calculation recovered all 70 within-reader contrasts and the signed difference in gains.
+
+| Ordered evidence | F2 latest / 40 | H2 latest / 40 | H2 minus F2, percentage points [95% interval] |
+|---|---:|---:|---:|
+| Native | 24 | 35 | +27.5 [10.0, 45.0] |
+| Cue selection | 24 | 35 | +27.5 [10.0, 45.0] |
+| Newer first | 26 | 36 | +25.0 [7.5, 42.5] |
+| Cue selection then newer first | 26 | 36 | +25.0 [7.5, 42.5] |
+| Older first | 12 | 26 | +35.0 [17.5, 52.5] |
+
+**The prespecified policy comparison did not clear its threshold.** Cue selection followed by newer-first ordering improved F2 by 5.0 points [0.0, 12.5] and H2 by 2.5 [0.0, 7.5]. The difference in increments was 2.5 points [−5.0, 10.0]. Both readers retained all intact and unrelated answers and produced zero removed-target matches under all five policies. Reversing the order mattered more. H2 improved by 25 points [12.5, 40.0] when moving from older first to newer first. F2 improved by 35 [20.0, 50.0]. Native already put the newer evidence first on 35 out of 40 updates.
+
+The cross-reader differences above are exploratory. On native ordering H2 alone answered 14 updates correctly, F2 alone answered 3 and the two agreed on correctness 23 times. H2's net gain was nine cases in Chinese and two in English. The sample is small and reused. These readers differ in training architecture and ordinary language loss. No single module, mechanism for resolving revisions or general reasoning advantage is identified.
+
+## Reproduction from the completed archive
+
+The published [first half](evidence/f2-8954.json) equals the F2 statistics in the combined result. After the original two-reader development run, use the completed private archive with the registered reader implementation. The separate [integer resampling check](paired.py) authenticates the archive, replays the paired intervals and reports cross-reader effects. Both replays keep each background together and resample within language.
+
+```sh
+pin=$(python -BS -c 'import json; print(json.load(open("order_65/evidence/both-8954.json"))["receipt"])')
+python -B -m order_65.run --root "$ROOT" --pilot "$PILOT" --private "$PRIVATE" --receipt "$pin" --replay | cmp - order_65/evidence/both-8954.json
+python -B -m order_65.paired --private "$PRIVATE" | cmp - order_65/evidence/supplement-8954.json
+```
+
+## Earlier F2 interim result
 
 **Interim result on all 40 F2 backgrounds.** [Registration](DESIGN.md) · [Primary replay](evidence/f2-8954.json) · [Earlier 16K order comparison](../revision_order/README.md)
 

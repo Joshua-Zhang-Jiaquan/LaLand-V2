@@ -1,0 +1,14 @@
+# Decisions at completed development boundaries
+
+These are development results at seed 42. Each language requires at least 14 of 20 correct regions and two more exact answers with the target present than after removal. Every domain’s 4K loss must be within 2% of its best earlier reference. The 65K and 262K boundaries also require a 131K check after a primary pass.
+
+| Reader | Step | Decision | Width | Check | English region / net | Chinese region / net | Smallest 4K margin | Failures |
+|---|---:|---|---:|---|---:|---:|---:|---|
+| [F1](evidence/F1-10882.json) | 10,882 | Pass | 65,536 | Primary | 20 / +20 | 20 / +20 | +0.20390 | None |
+| [F1](evidence/F1-10882.json) | 10,882 | Pass | 131,072 | Additional | 20 / +20 | 20 / +20 | +0.20390 | None |
+| [F2](evidence/F2-10882.json) | 10,882 | Pass | 65,536 | Primary | 20 / +20 | 20 / +20 | +0.20421 | None |
+| [F2](evidence/F2-10882.json) | 10,882 | Pass | 131,072 | Additional | 20 / +20 | 20 / +20 | +0.20421 | None |
+| [H1](evidence/H1-10882.json) | 10,882 | Pass | 65,536 | Primary | 20 / +20 | 20 / +20 | +0.24453 | None |
+| [H1](evidence/H1-10882.json) | 10,882 | Pass | 131,072 | Additional | 20 / +20 | 20 / +20 | +0.24453 | None |
+
+A positive margin means the 4K loss stayed below its ceiling. Decision refers to the full boundary. Additional probes share the preceding references. A pass allows hardware qualification for a longer stage when the run is eligible. It cannot demonstrate a natural long-document advantage or establish that the next job started.

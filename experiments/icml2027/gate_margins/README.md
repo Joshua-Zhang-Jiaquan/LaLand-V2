@@ -16,3 +16,17 @@ python -BS -m unittest discover -s gate_margins/tests
 ```
 
 The trainer and scheduler use their own registered checks. This module has no authority to release or modify a job.
+
+## Publication check
+
+The [decision table](DECISIONS.md) links each completed boundary to
+[verified payload and sensor records](../boundary_snapshot/TABLES.md).
+It recomputes the short-loss ceilings from previous primary controls,
+checks the original region counts and removed-target arithmetic, verifies
+extra-probe requirements, and rejects drift from the saved decision.
+Recreating the underlying observations still requires the registered
+private development evidence.
+
+```sh
+python -BS -m gate_margins.table | cmp - gate_margins/DECISIONS.md
+```

@@ -6,11 +6,18 @@
 
 [Checkpoint inventory](../restart_audit/CONTINUATION.md) · [Targets without exact matches](../match_scope/README.md) · [One read over 16K with a 65K index](../read_tradeoff/README.md)
 
+## Training decisions
+
+The [stage decisions](../gate_margins/DECISIONS.md) separate retrieval from ordinary text. A 131K probe can pass when the useful evidence lies much nearer than 65K. The [continuous-history comparison](../source_131/README.md) replaces only text more than 65,536 tokens from the scored targets. Its primary endpoint is the end of 131K training. It uses future training records and has little English and no Chinese or QA coverage.
+
+The [accounting table](../stage_account/TABLES.md) separates closed training credit from charges and reservations, including a [shared capacity overrun](../commitment_review/README.md) outside the four-reader controller. Use the [width scenarios](../width_forecast/README.md) to check sensitivity to slower updates and overhead. The candidate model and its matched control must pass independently. The frozen workers retain their original recomputation policy.
+
 ## Which result should guide the next experiment?
 
 | Question | Result | Implication |
 |---|---|---|
-| Which reader predicts best so far? | In the [ordinary 16K comparison](../restart_audit/CONTINUATION.md), F2 leads F1 by 0.01811 nats at update 10,752. Their paired 95% interval is [0.01070, 0.02533]. | Keep F1 as the matched control. The trained gap and a fixed-weight intervention answer different questions. |
+| Which reader predicts best so far? | In the [ordinary 16K comparison](../restart_audit/CONTINUATION.md), F2 leads F1 by 0.01749 nats at update 10,880. Their paired 95% interval is [0.01054, 0.02453]. | Keep F1 as the matched control. The trained gap and a fixed-weight intervention answer different questions. |
+| Who tracks revised facts? | On the [paired 65K revision probe](../order_65/README.md) H2 selected the latest value in 35 of 40 cases versus 24 for F2. Newer-first ordering helped by one and two cases respectively. | Keep the H/L reader as a revision control. Forcing recent pages first missed its prespecified threshold. |
 | What does the second read add at inference? | On [110 training-stream histories](../read_paths/RESULTS.md) at update 8,954, adding the entire second correction to frozen F2 reduced NLL by 0.000134 at 65K [−0.000094, +0.000359]. | A within-model gain is unresolved. The [direct state-transition study](../state_loop/README.md) addresses a different question. |
 | What has the largest observed language effect? | [Sparse continuation lookup](../suffix_transfer/README.md) improved F2 by 0.40283 nats on 236 ordinary development documents. F1 improved by 0.40378. [Repeated spans](../suffix_repeats/README.md) account for much of the effect. | Use an exact cache with a fixed copy weight as a strong baseline for both. No evidence here favors a more complex sequential weight update over that control. |
 | Does a longer cache help? | At fixed neural input, going from a 4K to 16K cache improved F2 by 0.07473 nats [0.04984, 0.10334]. On [a separate 40-row packed panel](../suffix_cache/README.md), going from 16K to 65K gained 0.00287 [−0.00289, +0.01157]. | Preserve both shorter controls. Avoid comparing effect sizes as a learning curve because the panels and checkpoints differ. |
@@ -34,6 +41,8 @@ The [frozen F2 comparison](../read_tradeoff/README.md) asks how much accuracy on
 - [End-to-end CPU timing](../reader_cost/README.md) on matched generated IDs reduced median prefill from 2.298 to 0.590 seconds when shortening the prefix and using a single query. The median paired CPU-time ratio over the entire request was only 1.081. Later decoding dominated the total. No H100 inference speedup has been measured.
 - The [pinned interval inventory](../boundary_snapshot/TABLES.md) compares update-end samples with the periodic GPU monitor. The [matrix work model](../width_work/README.md) predicts about 2.39 times as much work per 131K update as at 65K under the observed replay pattern. Verify the actual trace before using that forecast. No optimization was applied to these live workers.
 
+- [Request-local BF16 weights](../reader_cast/TABLES.md) reduced CPU time for 64 synthetic decisions on F2 by a factor of 2.35 versus uncached inference. A second process gave 2.31. First prediction time stayed similar. The 381 MiB of retained copies and a timed native-cache baseline both matter for deployment.
+
 ## Context exposure and cost
 
 - [Exposure audit](../source_figure/README.md) • In the registered 524K stage, 68,056 of 805,306,368 ordinary targets have more than 262,144 preceding positions from the same source. No packed row uses a single 524K record. The [source inventory](../parent_lengths/README.md) shows why stream continuity and data supply both matter. The [upper bound after repacking](../history_ceiling/README.md) is 0.83208% of ordinary targets even if every size-admitted record in the 540 groups is usable. QA contributes none. These counts describe the schedule and possible alternatives. Completion is tracked separately.
@@ -44,7 +53,7 @@ The [combined mask and target-index changes](../joint_ddp/README.md) passed eigh
 
 ## Evidence boundaries
 
-Run the 65K development gates and the 131K probe at the registered stop. A reader may advance only with a successful allocation closure, intact state, independent gate replay and a fresh phase, funding and capacity check. All four creation receipts must remain accounted for. The first 131K allocation is a qualification. Preserve the cost controls, one seed, aggregate 32-card cap and the separate round-wide minimum of 500 credited update hours.
+Replay the two boundary checks at the registered 65K stop. Use the linked decision table for each completed reader. A reader may advance only with a successful allocation closure, intact state, independent gate replay and a fresh phase, funding and capacity check. All four creation receipts must remain accounted for. The first 131K allocation is a qualification. Preserve the cost controls, one seed, aggregate 32-card cap and the separate round-wide minimum of 500 credited update hours.
 
 There are no sealed scores here. The [paired revision tests](../revision_transfer/README.md), [two-hop controls](../relay_transfer/README.md) and [literal rule](../relay_literal/README.md) help distinguish address coverage from correct reasoning. Any paper should keep lexical recall, reasoning, causal likelihood and wall-clock cost as separate claims. No acceptance, scaling or submission decision follows from this snapshot.
 
