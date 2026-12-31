@@ -25,7 +25,7 @@ def setup(tmp_path):
     (b / "incoming").mkdir(parents=True)
     out = tmp_path / "results" / "reader"
     out.mkdir(parents=True)
-    spec = dict(id="reader", phase="screen", config=dict(steps=512))
+    spec = dict(id="reader", phase="screen", kind="train", config=dict(steps=512))
     resume = dict(step=120)
     save(out / "latest.json", resume)
     (out / "status").write_text("complete")
@@ -43,7 +43,17 @@ def setup(tmp_path):
 
 def test_clean_delivery_restart(setup):
     work, out, spec = setup
-    assert not controller.restart_boundary(work, out, spec)
+    # Check the normal operator rejects a failed predecessor before dispatch.
+    pilot = out.parents[1] / "pilot"
+    (pilot.parent / "hl-next16").mkdir()
+    (pilot.parent / "hl-next16/hold").touch()
+    from confirmation_training.binding import bind
+
+    submit = bind(
+        controller.submit, validate_spec=lambda s: s["id"], phase_inventory=lambda *_: None
+    )
+    with pytest.raises(ValueError, match="no clean restart"):
+        submit(out.parents[1], pilot, {}, dict(spec, kind="train"), "frozen", True)
     assert recovery["restart_boundary"](work, out, spec)
     with pytest.raises(ValueError):
         recovery["restart_boundary"](work, out, dict(spec, phase="finalist"))

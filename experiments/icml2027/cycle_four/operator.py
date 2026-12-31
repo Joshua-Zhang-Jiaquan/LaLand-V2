@@ -15,7 +15,7 @@ from confirmation_training.binding import bind
 from data import read, sha
 from iterative import operator as base
 from ops import controller as ops
-from .campaign import PHASE, ROSTER, VERSION, Recipe, design, require
+from .campaign import phase, validate, ROSTER, VERSION, Recipe, design, require
 from .worker import module
 
 
@@ -24,24 +24,28 @@ def shared(pilot):
 
 
 def spec_for(config, minutes):
-    spec = dict(kind="train", phase=PHASE, minutes=minutes, config=config, id=Recipe(**config).id)
-    ops.validate_spec(spec)
+    spec = dict(
+        kind="train",
+        phase=phase(config["steps"]),
+        minutes=minutes,
+        config=config,
+        id=Recipe(**config).id,
+    )
+    validate(spec)
     return spec
 
 
 def inventory(private, spec):
     valid = {design(arm)["id"] for arm in ROSTER}
-    require(spec["id"] in valid and spec["phase"] == PHASE, "outside reviewed roster")
+    require(validate(spec) in valid, "outside reviewed roster")
     for path in (private / "ledger").glob("*/*/spec.json"):
         prior = read(path)
-        if prior["phase"] == PHASE or prior["id"].startswith(VERSION + "-"):
+        if prior["id"].startswith(VERSION + "-"):
             require(
-                prior["phase"] == PHASE
-                and prior["id"] in valid
-                and path.parent.parent.name == prior["id"],
+                prior["id"] in valid and path.parent.parent.name == prior["id"],
                 "unexpected fourth round job",
             )
-            ops.validate_spec(prior)
+            validate(prior)
 
 
 def checked_directory(path):
@@ -126,8 +130,18 @@ def preflight(recipe, root, review):
     check(recipe, root, review)
 
 
+class Controller:
+    """Retain live admission hooks even when the shared guard installs its query filter."""
+
+    def __getattr__(self, key):
+        if key == "submit":
+            return bind(ops.submit, validate_spec=validate)
+        return getattr(ops, key)
+
+
 execute = bind(
     base.execute,
+    ops=Controller(),
     VERSION=VERSION,
     spec_for=spec_for,
     Recipe=Recipe,

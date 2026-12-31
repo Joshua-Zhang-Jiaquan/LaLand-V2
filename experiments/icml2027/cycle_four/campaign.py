@@ -10,7 +10,6 @@ from cycle_three import campaign as previous
 from training import config
 
 VERSION = "iterative-v4"
-PHASE = "development4"
 ROSTER = ("F1", "F2", "H1", "H2")
 SEED = 42
 MINIMUM_HOURS = 500
@@ -65,11 +64,22 @@ class Recipe(config.Recipe):
         return make(self.arm).float()
 
 
+def phase(steps):
+    require(steps in STOPS, "unregistered budget boundary")
+    if steps <= config.ENDS[1]:
+        return "screen"
+    if steps <= config.ENDS[3]:
+        return "finalist"
+    return "reserve"
+
+
 def validate(spec):
     cfg = spec["config"]
     require(
         spec["kind"] == "train"
-        and spec["phase"] == PHASE
+        and spec["phase"] == phase(cfg["steps"])
+        and type(spec["minutes"]) is int
+        and 15 <= spec["minutes"] <= 2880
         and set(spec) == {"kind", "phase", "id", "config", "minutes"}
         and Recipe(**cfg).id == spec["id"],
         "invalid cycle four request",

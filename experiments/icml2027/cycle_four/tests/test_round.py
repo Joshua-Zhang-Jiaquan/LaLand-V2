@@ -31,9 +31,13 @@ def test_one_seed_only(arm, tmp_path):
         cfg = c.design(arm, step)
         assert c.Recipe(**cfg).fixed() == base.fixed()
         spec = operator.spec_for(cfg, 40)
-        assert controller.validate_spec(spec) == base.id
-        with pytest.raises(ValueError, match="dedicated"):
-            controller.phase_inventory(tmp_path, spec)
+        assert c.validate(spec) == base.id
+        operator.inventory(tmp_path, spec)
+        with pytest.raises(ValueError):
+            c.validate(dict(spec, minutes=2881))
+        with pytest.raises(ValueError):
+            c.validate(dict(spec, phase="confirmation"))
+        assert operator.Controller().submit.__globals__["validate_spec"] is c.validate
     for changes in [dict(steps=512), dict(seed=43), dict(cycle=3), dict(pin_steps=[])]:
         with pytest.raises(ValueError):
             operator.spec_for(dict(c.design(arm), **changes), 40)

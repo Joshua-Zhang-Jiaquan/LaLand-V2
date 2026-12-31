@@ -11,7 +11,7 @@ from cycle_three import campaign as prior
 from . import layout, train, replay
 from .campaign import (
     VERSION,
-    PHASE,
+    phase,
     SEED,
     MINIMUM_HOURS,
     TARGET,
@@ -75,7 +75,7 @@ def charges(private, pilot, cfg, commit):
                 sha(remote / file) == sha(work / file)
                 for file in ("config.json", "spec.json", "manifest.json")
             )
-            and spec["phase"] == m["phase"] == PHASE
+            and spec["phase"] == m["phase"] == phase(spec["config"]["steps"])
             and Recipe(**spec["config"]).fixed() == cfg.fixed()
             and closed["job_id"] == read(work / "receipt.json")["job_id"]
             and closed["status"] == "job_succeeded"

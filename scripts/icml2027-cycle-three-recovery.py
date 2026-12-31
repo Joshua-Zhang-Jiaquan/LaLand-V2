@@ -98,6 +98,10 @@ def operate(private, pilot, batch, review, rid, dispatch):
         batch == recovery(private, pilot, batch["configs"][rid]["arm"]),
         "recovery changed",
     )
+    require(
+        "restart_boundary" in host,
+        "historical retry requires the reviewed ab585fd7 controller checkout",
+    )
     submit = bind(host["submit"], restart_boundary=restart_boundary)
     ops = SimpleNamespace(**dict(vars(controller), submit=submit))
     execute = bind(operator.execute, ops=ops)
