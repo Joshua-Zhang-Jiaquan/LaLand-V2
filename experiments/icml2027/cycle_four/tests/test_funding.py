@@ -118,3 +118,39 @@ def test_unfunded_or_nonmember_rejected(monkeypatch, member, balance):
     )
     with pytest.raises(ValueError):
         fn({"workspace_id": "synthetic"}, "example")
+
+
+def test_continuation_isolated_from_legacy_operator(monkeypatch):
+    continuation = runpy.run_path(str(scripts / "icml2027-cycle-four-continue.py"))
+    with pytest.raises(ValueError):
+        continuation["supervisor"]("unrecognized")
+    checks = continuation["fund"]
+    monkeypatch.setitem(checks, "project_pin", lambda p: "verified")
+    calls = []
+    monkeypatch.setitem(
+        checks,
+        "funding",
+        lambda original, project: calls.append((original.copy(), project)),
+    )
+    host = continuation["host"]
+    supervisor = continuation["supervisor"]("alternative")
+    api = supervisor.__globals__["api"]
+    assert api["monitor"] is not host["api"]["monitor"]
+    assert (
+        api["monitor"].__globals__["reconcile"].__globals__["capacity"]
+        is checks["capacity"]
+    )
+    assert (
+        api["proposal"].__globals__["execute"] is api["submit"].__globals__["execute"]
+    )
+    assert supervisor.__globals__["observe"].__globals__["api"] is api
+    controller = continuation["Continuation"]("alternative")
+    template = {"project_id": ops.PROJECT}
+    with pytest.raises(KeyError):
+        controller.validate_template(template, None)
+    assert calls == []
+    monkeypatch.setattr(ops, "validate_template", lambda t, p: None)
+    controller.validate_template(template, None)
+    assert calls == [({"project_id": ops.PROJECT}, "alternative")]
+    assert template == {"project_id": "alternative"}
+    assert ops.PROJECT != "alternative"
