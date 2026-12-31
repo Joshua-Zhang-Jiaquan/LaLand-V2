@@ -33,3 +33,16 @@ The [paired development report](context-2048.json) covers 236 identical 256-toke
 F2's 16K loss was 1.29% lower than F1's at 1.22% higher update time. The relative advantage was present at 4K too. The [paired difference](../../../experiments/icml2027/context_value/README.md) between those gains was 0.00266 nats per target [0.00080, 0.00461]. F2's own 16K loss was still 0.00048 higher than at 4K. H2's 16K loss was 0.17889 higher than H1's. The two-read overhead for H/L was 1.11%. Intervals resample documents within domains at one seed. No arm shows a reliable absolute reduction in text loss from the extra context here.
 
 Additional development checks cover [non-copyable distant arithmetic](../../../experiments/icml2027/distant_sums/README.md), [incremental decoding](../../../experiments/icml2027/incremental_ar/README.md), [one-index retrieval](../../../experiments/icml2027/one_index/README.md) and [common Qwen text](../../../experiments/icml2027/shared_text/README.md). Their CPU and synthetic checks are separate from the training measurements. Cross-model bits-per-byte comparisons require the same strings. No external benchmark has been opened.
+
+## Matched exposure and trainer time
+
+Each row covers the same 236 development suffixes. The exposure rows are paired at the same update. The last row uses the first time each model crossed 24 trainer H100-hours, including evaluation and recovery. No score was used to choose those checkpoints. The largest overshoot was 0.58%, inside the 2% tolerance. These hours are a separate measure from the round's 500-hour optimizer minimum.
+
+| Comparison | F1 NLL | F2 NLL | H1 NLL | H2 NLL | F2 relative reduction vs F1 |
+|---|---:|---:|---:|---:|---:|
+| [2,048 updates](context-2048.json) | 5.32627 | 5.25757 | 5.70507 | 5.88397 | 1.290% |
+| [4,096 updates](context-4096.json) | 4.61570 | 4.57370 | 5.01369 | 5.10705 | 0.910% |
+| [6,144 updates](context-6144.json) | 4.22376 | 4.20692 | 4.49981 | 4.59509 | 0.399% |
+| [24 trainer hours](matched-24.json) | 4.20612 | 4.18693 | 4.45323 | 4.53529 | 0.456% |
+
+At the [matched crossing](../../../experiments/icml2027/context_value/matched.py), F1, F2, H1 and H2 reached updates 6,630, 6,563, 6,760 and 6,697 respectively. The difference in F2 vs F1 gains between 16K and 4K was −0.00218 nats [−0.00649, +0.00120]. Each reader recovered 20/20 net answers in each language. A saturated repetition panel cannot show an additional five points of recovery. Continue the registered curriculum and the separate non-copy diagnostics. The round is still below its minimum.

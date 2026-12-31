@@ -859,3 +859,7 @@ The four [16K qualifications](cycle-four/README.md) closed with 1.6264 credited 
 ## 2026-12-31 02:19 UTC
 
 The [2,048-update measurements](cycle-four/README.md#update-2048--1073741824-positions-per-reader) total 27.0872 credited H100-hours at matched exposure. The flat second read had lower loss at both 4K and 16K. H2 had higher loss than H1. The extra 12K positions have yet to reduce absolute loss reliably. All four runs continue.
+
+## 2026-12-31 04:20 UTC
+
+All four models crossed 24 trainer H100-hours. The [cost-matched comparison](cycle-four/README.md#matched-exposure-and-trainer-time) shows a 0.456% F2 loss reduction relative to F1 and identical repeated-span net recovery. This is a single-seed interim observation. Through 6,144 updates the four readers had accumulated 81.3302 credited hours. Two separately scheduled diagnostics briefly raised shared commitments to 48, with 1.4844 additional hours charged to the diagnostic ledger. Those allocations closed. Four training workers remain active at 32 H100s.
