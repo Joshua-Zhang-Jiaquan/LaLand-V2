@@ -867,3 +867,7 @@ All four models crossed 24 trainer H100-hours. The [cost-matched comparison](cyc
 ## 2026-12-31 05:24 UTC
 
 The [16K stage](cycle-four/README.md#first-stage-complete) closed at 4,631,290,880 positions per reader. All four gates passed independent replay and the round had accumulated 116.9887 credited H100-hours. All four workers entered 65K qualification after receipt reconciliation. The separate CPU intervention replay started from the retained F2 and H2 checkpoints.
+
+## 2026-12-31 09:38 UTC
+
+All four workers passed 65K qualification. During the continuation all four [scheduler allocations stopped simultaneously](cycle-four/README.md#65k-qualification-and-interruption). The shared checkpoint at update 9,728 passed payload and optimizer audits. Four private backup sets were verified. The ledger has 520.9489 billed campaign H100-hours and zero live commitments. The 500-hour minimum for this round remains unmet. Hold GPU resubmission pending clarification of the stop.

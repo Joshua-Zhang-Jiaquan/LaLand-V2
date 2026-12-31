@@ -59,3 +59,18 @@ All four 16K runs reached update 8,834 and 4,631,290,880 positions each. Each pa
 | H2 | 4.25840 | 4.27492 | 1.65262 | 29.1061 | 31.9689 |
 
 The [matched development measurements](context-8834.json) show a 0.164% relative reduction for F2 vs F1. The absolute reduction was 0.00659 nats [−0.00228, +0.01528] across paired documents at seed 42. F2's own 16K loss was 0.00616 higher than at 4K. H2's 16K loss was 0.05374 higher than H1's. Repeated-span retrieval was saturated. These results support advancing to the next width under the safety and retention gate. They do not establish a benefit from longer context, feedback, or hierarchy.
+
+## 65K qualification and interruption
+
+At update 8,954 the four readers completed 20 warmups and 100 measured updates at 65,536 positions. Each reader had processed 4,757,120,000 positions over both widths. Each passed restore, replay and execution checks. The round reached 132.2453 credited optimizer H100-hours across the completed allocations. The campaign had billed 408.4444 hours at this boundary.
+
+| Reader | 65K positions per second | Last logged update | Verified checkpoint | Updates since checkpoint |
+|---|---:|---:|---:|---:|
+| F1 | 74,396 | 9,854 | 9,728 | 126 |
+| F2 | 74,570 | 9,833 | 9,728 | 105 |
+| H1 | 72,398 | 9,818 | 9,728 | 90 |
+| H2 | 71,983 | 9,808 | 9,728 | 80 |
+
+The scheduler stopped all four workers at 09:28:21 UTC on December 31. All four nodes reported ready and the instance records showed container stops without a cause. None wrote a clean exit record. The ledger reconciled four stopped receipts, zero outstanding commitments, 112.5044 hours for those attempts and **520.9489 billed campaign H100-hours** across all rounds and diagnostics. No automatic resubmission followed.
+
+The [interruption audit](../../../scripts/icml2027-cycle-four-interruption.py) verified every payload, model tensor, optimizer moment and all 237 Adam counters per model at 5,568,717,824 positions. The saved prefixes account for 230.8063 optimizer H100-hours, including the interrupted attempts. Their logged tails total 401 updates, 420,478,976 positions and 12.7616 hours of unsaved work. Preserve the tails for accounting and replay from the published common checkpoint. Keep the stopped allocations separate from the scientific spending floor. The [offline recovery check](../../../scripts/icml2027-cycle-four-resume.py) verified the separate copies and the frozen trainer's restart requirements. It has no submission path.
