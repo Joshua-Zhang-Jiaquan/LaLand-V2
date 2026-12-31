@@ -46,3 +46,16 @@ Each row covers the same 236 development suffixes. The exposure rows are paired 
 | [24 trainer hours](matched-24.json) | 4.20612 | 4.18693 | 4.45323 | 4.53529 | 0.456% |
 
 At the [matched crossing](../../../experiments/icml2027/context_value/matched.py), F1, F2, H1 and H2 reached updates 6,630, 6,563, 6,760 and 6,697 respectively. The difference in F2 vs F1 gains between 16K and 4K was −0.00218 nats [−0.00649, +0.00120]. Each reader recovered 20/20 net answers in each language. A saturated repetition panel cannot show an additional five points of recovery. Continue the registered curriculum and the separate non-copy diagnostics. The round is still below its minimum.
+
+## First stage complete
+
+All four 16K runs reached update 8,834 and 4,631,290,880 positions each. Each passed the registered gate, including 20/20 regions and 20/20 net recoveries in each language. The [independent gate replay](../../../experiments/icml2027/cycle_four_audit/README.md) confirmed all four decisions and the original-panel anchor. All checkpoints were verified against their payload digests and receipts. The round reached 116.9887 credited hours and 128.9733 billed H100-hours. The whole campaign had charged 391.44 H100-hours at closure.
+
+| Reader | 4K NLL | 16K NLL | 16K bits per byte | Update H100-hours | Billed H100-hours |
+|---|---:|---:|---:|---:|---:|
+| F1 | 4.01152 | 4.01690 | 1.55287 | 29.3778 | 32.6133 |
+| F2 | 4.00415 | 4.01030 | 1.55032 | 29.6354 | 32.7178 |
+| H1 | 4.19799 | 4.22118 | 1.63184 | 28.8694 | 31.6733 |
+| H2 | 4.25840 | 4.27492 | 1.65262 | 29.1061 | 31.9689 |
+
+The [matched development measurements](context-8834.json) show a 0.164% relative reduction for F2 vs F1. The absolute reduction was 0.00659 nats [−0.00228, +0.01528] across paired documents at seed 42. F2's own 16K loss was 0.00616 higher than at 4K. H2's 16K loss was 0.05374 higher than H1's. Repeated-span retrieval was saturated. These results support advancing to the next width under the safety and retention gate. They do not establish a benefit from longer context, feedback, or hierarchy.

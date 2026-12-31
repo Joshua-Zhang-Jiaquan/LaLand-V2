@@ -863,3 +863,7 @@ The [2,048-update measurements](cycle-four/README.md#update-2048--1073741824-pos
 ## 2026-12-31 04:20 UTC
 
 All four models crossed 24 trainer H100-hours. The [cost-matched comparison](cycle-four/README.md#matched-exposure-and-trainer-time) shows a 0.456% F2 loss reduction relative to F1 and identical repeated-span net recovery. This is a single-seed interim observation. Through 6,144 updates the four readers had accumulated 81.3302 credited hours. Two separately scheduled diagnostics briefly raised shared commitments to 48, with 1.4844 additional hours charged to the diagnostic ledger. Those allocations closed. Four training workers remain active at 32 H100s.
+
+## 2026-12-31 05:24 UTC
+
+The [16K stage](cycle-four/README.md#first-stage-complete) closed at 4,631,290,880 positions per reader. All four gates passed independent replay and the round had accumulated 116.9887 credited H100-hours. All four workers entered 65K qualification after receipt reconciliation. The separate CPU intervention replay started from the retained F2 and H2 checkpoints.
