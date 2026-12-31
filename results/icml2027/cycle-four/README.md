@@ -128,3 +128,24 @@ At the earlier 8,954 checkpoint, H2 answered 35 of 40 revised-key questions corr
 The [closed-work ledger](../../../experiments/icml2027/stage_account/TABLES.md) counts 241.0930 eligible training H100-hours. It excludes 98.5611 saved optimizer hours from the interrupted attempts. The scheduler charged 3.1667 H100-hours for [five additional diagnostics](../../../experiments/icml2027/commitment_review/README.md) that led to a shared reservation overrun. All five were closed before the first 131K submission. F1, F2 and H1 each received their next 8-card request after the full accounting check showed 24 outstanding cards.
 
 The [131K cost scenarios](../../../experiments/icml2027/width_forecast/README.md) leave uncertainty about the remaining phase budget. Measure the full qualification before estimating sustained performance. A [separate CPU inference experiment](../../../experiments/icml2027/reader_cast/TABLES.md) found lower cost after the first prediction with request-local BF16 weights. This tells us nothing about H100 training speed.
+
+## December 31 · Completed 65K stage
+
+At **6,778,774,528 positions per reader** all four 200.7M models passed the [stage decision and supplemental probe](../../../experiments/icml2027/gate_margins/DECISIONS.md). The models still differ sharply across tasks. The [four-reader table](../../../experiments/icml2027/stage_65/TABLES.md) reconciles three development panels and the [full comparison](../../../experiments/icml2027/stage_65/README.md) explains the evidence limits.
+
+| Question | Observed result | Next comparison |
+|---|---|---|
+| Does F2 predict text better than F1? | On 256 documents, 16K loss was 3.78672 vs 3.80475. At the [primary time match](../../../experiments/icml2027/cost_language/README.md), the estimated benefit was 0.01492 nats. The later observed control interval covered zero. | Keep both and use the [131K cost protocol](../../../experiments/icml2027/wide_clock/DESIGN.md). |
+| Did longer context help at 65K? | [F2's penalty](../../../experiments/icml2027/within_width/evidence/step-10882.json) declined on 28 of 40 constructed histories. The full input still cost 0.02167 nats more than its final 4K. | Compare swaps within continuous histories and the matched step-11,394 checkpoint. |
+| Who keeps revised facts? | H1 picked the latest value in 35 of 40 cases, H2 in 33, F2 in 25 and F1 in 23. All answered every intact lookup correctly. | Preserve the hierarchy as a revision control. |
+| Is the external target close? | On the [same 16 texts](../../../experiments/icml2027/shared_stages/evidence/all-10882.json) Qwen3.5-4B used 0.56448 bits per target byte. F2 used 1.34122. | Retain an identical cache policy on both models and expand evidence before drawing wider conclusions. |
+
+### Separate neural history from sparse history
+
+Adding a cache to 65K F2 gave a large total improvement on the [36-pair training diagnostic](../../../experiments/icml2027/cache_131/README.md). The incremental gain from using evidence beyond 65,536 positions was uncertain. With the full posterior cache fixed, using 131K neural input gave higher loss than 65K on this baseline. The [registered comparison](../../../experiments/icml2027/cache_131/DESIGN.md) repeats the same calculation after 131K training. Keep these previously observed records out of model selection.
+
+The [two-pointer CPU replay](../../../experiments/icml2027/compact_pointer/README.md) rebuilt 75 blocks instead of 416. Its reconstruction took 43.108 ms versus 104.509 ms in sums of per-history medians. We verified exact agreement on 36,864 mixed scores. No whole-model or H100 speedup is implied. The active training code stayed unchanged.
+
+### Progress into 131K
+
+All continuations use the reviewed seed, data order, 10B-position endpoint, priority 4 and eight H100s per job. As of 17:37 UTC, F1, F2 and H1 are running and H2 is queued. The [verified training clock](../../../experiments/icml2027/stage_account/TABLES.md) credited 307.7431 of 500 H100-hours from closed work. The [first flat pair observation](../../../experiments/icml2027/wide_language/TABLES.md) at 7.043B positions favors F2 at 16K. Evidence of effective use of much older content remains unresolved.

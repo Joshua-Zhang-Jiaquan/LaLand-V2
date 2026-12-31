@@ -38,4 +38,22 @@ Positive loss differences favor the second read. Costs are cumulative H100 hours
 | H1 − H2 | Optimizer | 10,240 | -0.083544 [-0.095380, -0.071987] | 10,368 | -0.096058 [-0.111088, -0.081763] | 0.258 |
 | H1 − H2 | Trainer | 10,240 | -0.083544 [-0.095380, -0.071987] | 10,368 | -0.096058 [-0.111088, -0.081763] | 0.200 |
 
+## [Step 10,752](evidence/step-10752.json)
+
+6,642,459,648 training positions per reader.
+
+| Pair | Clock | Hours | Overhead | 16K estimated gain | Interaction | Both endpoints positive¹ |
+|---|---|---:|---:|---:|---:|---|
+| F1 − F2 | Optimizer | 89.873 | +1.01% | +0.014917 [+0.007650, +0.022054] | +0.001397 [-0.000305, +0.003086] | No |
+| F1 − F2 | Trainer | 97.197 | +0.22% | +0.017366 [+0.010076, +0.024536] | +0.001345 [-0.000385, +0.003044] | No |
+| H1 − H2 | Optimizer | 92.015 | +1.77% | -0.094026 [-0.108138, -0.080243] | +0.002659 [-0.000199, +0.005459] | No |
+| H1 − H2 | Trainer | 98.506 | +1.47% | -0.093207 [-0.107243, -0.079477] | +0.002683 [-0.000177, +0.005489] | No |
+
+| Pair | Clock | Earlier | 16K observed gain | Later | 16K observed gain | Later weight |
+|---|---|---:|---:|---:|---:|---:|
+| F1 − F2 | Optimizer | 10,752 | +0.018113 [+0.010698, +0.025333] | 10,880 | +0.003964 [-0.006719, +0.014344] | 0.226 |
+| F1 − F2 | Trainer | 10,752 | +0.018113 [+0.010698, +0.025333] | 10,880 | +0.003964 [-0.006719, +0.014344] | 0.053 |
+| H1 − H2 | Optimizer | 10,752 | -0.086762 [-0.100666, -0.073450] | 10,880 | -0.105451 [-0.121494, -0.089539] | 0.389 |
+| H1 − H2 | Trainer | 10,752 | -0.086762 [-0.100666, -0.073450] | 10,880 | -0.105451 [-0.121494, -0.089539] | 0.345 |
+
 ¹ Both observed 95% lower bounds must exceed zero. Interpolation assumes that the unobserved control loss changes linearly over that time interval.

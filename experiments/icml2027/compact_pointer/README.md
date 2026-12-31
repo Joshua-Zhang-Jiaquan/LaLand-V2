@@ -1,25 +1,40 @@
-# Compact alternate pointer
+# Rebuilding the second pointer only where the pages change
 
-This generated CPU reference changes the alternate address only. In the same single-threaded inference and autocast context as the original flat F1 or F2 read, use the complete primary `Address`, archived carry and `pointer_posterior.network.trace` outputs from one call to `prepare`. Supply both ordered page pairs in full-history coordinates.
+[Registered design](DESIGN.md) · [Timing and score record](step-10882.json) · [Original shared decoder](../scope_mix/README.md)
 
-```python
-from compact_pointer import rebuild
+At F2 step 10,882, the compact implementation reduced time spent rebuilding the alternate pointer by **58.8%** in the single-thread CPU comparison. It reproduced every tested field and target loss exactly. The timing starts once the decoder and archive are available. It excludes search, the main decoder, training, and output projection. We have no corresponding GPU or whole-inference speed measurement.
 
-positions = offset // 16 + 2 * torch.arange(global_ids.size(1))
-second = rebuild(net, carry, global_ids, recent_ids, bank[5], streams, positions=positions)
-```
+## What was measured
 
-Here `offset` counts tokens before the scored suffix. The caller verifies the primary pair against the original bank and the provenance of the alternate pages. The helper checks absolute positions before compacting. It accepts only distinct historical pages strictly older than the preceding page, with every slot valid and both archives intact. Identical pairs reuse the primary address. Changed pairs use the original row, query and gate logits even when only the order changes. The returned address shares the original valid mask and recent tokens. Treat both as immutable.
+The same 36 reciprocal training pairs give 144 histories and 1,152 blocks. An alternate page tuple occurred in 75 blocks across 52 histories. The original implementation rebuilt all eight blocks in those histories, 416 in total. The compact version gathered only the 75 changed blocks and restored their entries after computing the new pointer. The other 92 histories skipped both alternatives. Each changed history had a warmup in each implementation and six paired trials in alternating order.
 
-The reader's historical pointer bias uses raw content scores before the attention softmax. It discards the latest page. Both key projections and RMS normalization act independently per token. The alternate path can therefore omit that page and compute only the 32 historical slots in each changed block. The original writer, decoder hidden state, linear state and vocabulary scores stay fixed. The caller still computes alternate alignment and pointer terms as needed.
+| Estimate | Full time / compact time | Paired 95% interval |
+|---|---:|---:|
+| Median per history, pooled | 2.424 | [2.349, 2.491] |
+| Full call first | 2.250 | [2.187, 2.308] |
+| Compact call first | 2.639 | [2.550, 2.720] |
+| All six repetitions summed | 2.532 | [2.405, 2.671] |
 
-For `N` total blocks and `M` changed blocks, a full alternate rebuild projects `48N` reader tokens and `32N` copy tokens. This implementation projects `32M` tokens in each layer and indexes `2M` pages in each of the value and ID archives. It still scans chunk boundaries and clones the full output IDs, keys and biases on any change. These are logical work counts. End-to-end speed and larger model numerical agreement remain unmeasured.
+The sums of per-history medians were 104.509 ms and 43.108 ms. Reversing order changed the magnitude of the ratio, so neither order alone estimates the primary comparison. The intervals resample 36 reciprocal pairs within domain, conditional on the recorded CPU timings. They omit machine-to-machine variation and repeated timing campaigns.
 
-Run from `experiments/icml2027` with generated tiny parameters only.
+## Correctness
 
-```sh
-CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
-PYTHONPATH=.:../hl-block200:../.. python -B -m unittest discover -s compact_pointer/tests -v
-```
+All eight address fields matched, including validity, page IDs, projected keys and pointer scores. Each primary, secondary, mixed, deployed and disabled NLL vector had 36,864 targets, including 2,400 for changed blocks. There were zero bit differences in these arrays. Eight future-target mutations passed. Across 256 dense checks the maximum NLL error was below 2 × 10⁻¹⁵. These results concern implementation equivalence. They cannot resolve whether two address ranges improve language modeling.
 
-Tests trace actual indexed rows and projection sizes, then compare with `pointer_posterior.network.rebuild` in FP32 and CPU BF16 autocast. Unchanged terms must match exactly. Floating-point comparisons on changed blocks allow `atol=2e-6` and `rtol=1e-5` because compacted matrix shapes may select different kernels. No worker or scoring path imports this prototype.
+## Reproduction
+
+Use the historical reader environment with a single CPU and BLAS thread. The private input paths are the original step-10,882 training and scoring archives. Data access follows [the shared decoder protocol](../scope_mix/README.md). Run the following from the experiment directory for an authenticated replay. The final command requires the recorded timing files. A fresh timing run produces new measurements and a new receipt.
+
+~~~sh
+python -B -m unittest discover -s compact_pointer/tests
+args=(--root "$ROUND_FOUR" --pilot "$PILOT" --step 10882
+      --source "$PRIVATE/source-131-10882" --expected b7fe18366a7e27810f0d31ddc5c42b0f506c5ab33d36c6f89995ab9f74c1b00a
+      --source-receipt 0371f1946512d41394ba48475203fd545d536b980057a6064d5bfbe7231e1cff
+      --dense "$PRIVATE/scope-mix-10882" --dense-receipt 6cecc10db3afecbf279498b60593d98d9017c8ad71cdf38084785c87e4ccc87e
+      --private "$PRIVATE/compact-10882" --replay
+      --receipt 274b44eab6c35506382a26b479a32e751de0d4b4a599ca3218aa22e957996fc5)
+python -B -c 'from historical_reader import launch; import sys; launch(["-m","compact_pointer.report",*sys.argv[1:]])' \
+  "${args[@]}" | cmp - compact_pointer/step-10882.json
+~~~
+
+To collect fresh observations replace the private output path by a new empty directory, omit `--replay` and `--receipt`, and use `compact_pointer.capture`. Store the final printed receipt separately. On a restart supply only a previously witnessed prefix receipt. Per-pair timings, score arrays and example contents stay private.

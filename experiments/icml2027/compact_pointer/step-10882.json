@@ -1,0 +1,224 @@
+{
+  "archive": {
+    "binding": {
+      "checkpoint": "91310f6eb6d88a54615ec5cfb73842962d868912c7b8f1d82a1c7d05d8003234",
+      "dense_receipt": "6cecc10db3afecbf279498b60593d98d9017c8ad71cdf38084785c87e4ccc87e",
+      "design": "1d8eb06db209928005bc76662f2d5952c0ea6df6a3b5c9900a8ae115bd31cc96",
+      "implementation": "c3b42dd6096158c5d926de00433fa09cbe0de2fc7ea9232276100256d89b116f",
+      "ordered": "e0c18f1aa8a9bbfc78b4a63d6b275d9ab3d1482a0633774b33b2464468b50b83",
+      "reference": "671f1e822796d2f03639c550eb5d980a5e8a869121022f9352e71e52e3736cfe",
+      "version": "compact-10882-v1"
+    },
+    "pairs": 36,
+    "receipt": "274b44eab6c35506382a26b479a32e751de0d4b4a599ca3218aa22e957996fc5"
+  },
+  "checks": {
+    "cpu_component_improved": true,
+    "numerical": true
+  },
+  "code": {
+    "analysis": "9281af0f1841a3b884551535c34f8899758998af2686f5b27f41a9181ebf35ba",
+    "mixture": "d8f60c4d1c0e958374bcfab48a9ec7229d70e93a696ee2ce7aaf21b321a47e98",
+    "timing": "041915b2d51a1191e976ef0521129e11c42c0e889f3c1a2ef7acc9ca48ba3e3a"
+  },
+  "likelihood": {
+    "disabled": {
+      "different": 0,
+      "elements": 36864,
+      "max_absolute": 0.0,
+      "violations": 0
+    },
+    "global_fp64": {
+      "different": 0,
+      "elements": 36864,
+      "max_absolute": 0.0,
+      "violations": 0
+    },
+    "mixed": {
+      "different": 0,
+      "elements": 36864,
+      "max_absolute": 0.0,
+      "violations": 0
+    },
+    "mixed_redirected": {
+      "different": 0,
+      "elements": 2400,
+      "max_absolute": 0.0,
+      "violations": 0
+    },
+    "mixed_unchanged": {
+      "different": 0,
+      "elements": 34464,
+      "max_absolute": 0.0,
+      "violations": 0
+    },
+    "native_fp32": {
+      "different": 0,
+      "elements": 36864,
+      "max_absolute": 0.0,
+      "violations": 0
+    },
+    "restricted": {
+      "different": 0,
+      "elements": 36864,
+      "max_absolute": 0.0,
+      "violations": 0
+    },
+    "restricted_redirected": {
+      "different": 0,
+      "elements": 2400,
+      "max_absolute": 0.0,
+      "violations": 0
+    },
+    "restricted_unchanged": {
+      "different": 0,
+      "elements": 34464,
+      "max_absolute": 0.0,
+      "violations": 0
+    }
+  },
+  "mode": "one_cpu_thread_bf16_autocast",
+  "reader": "F2",
+  "split": "training",
+  "step": 10882,
+  "timing": {
+    "address_passed": true,
+    "changed_blocks": 75,
+    "changed_histories": 52,
+    "domains": {
+      "en": 3,
+      "math": 33
+    },
+    "draws": 10000,
+    "fields": {
+      "bias": {
+        "different": 0,
+        "elements": 425984,
+        "max_absolute": 0.0,
+        "violations": 0
+      },
+      "ids": {
+        "different": 0,
+        "elements": 13312,
+        "max_absolute": 0.0,
+        "violations": 0
+      },
+      "keys": {
+        "different": 0,
+        "elements": 851968,
+        "max_absolute": 0.0,
+        "violations": 0
+      },
+      "log_copy": {
+        "different": 0,
+        "elements": 13312,
+        "max_absolute": 0.0,
+        "violations": 0
+      },
+      "log_keep": {
+        "different": 0,
+        "elements": 13312,
+        "max_absolute": 0.0,
+        "violations": 0
+      },
+      "pointer": {
+        "different": 0,
+        "elements": 425984,
+        "max_absolute": 0.0,
+        "violations": 0
+      },
+      "recent": {
+        "different": 0,
+        "elements": 6656,
+        "max_absolute": 0.0,
+        "violations": 0
+      },
+      "valid": {
+        "different": 0,
+        "elements": 13312,
+        "max_absolute": 0.0,
+        "violations": 0
+      }
+    },
+    "histories": 144,
+    "pairs": 36,
+    "seed": 42,
+    "timing": {
+      "compact_first": {
+        "ci95": [
+          2.5499343880847936,
+          2.719578890418674
+        ],
+        "compact_ns": 40225570,
+        "full_ns": 106159083,
+        "ratio": 2.6390945609968983,
+        "undefined_draws": 0
+      },
+      "full_first": {
+        "ci95": [
+          2.1866022729187016,
+          2.307750567780302
+        ],
+        "compact_ns": 45569637,
+        "full_ns": 102531013,
+        "ratio": 2.2499852917415164,
+        "undefined_draws": 0
+      },
+      "primary": {
+        "ci95": [
+          2.349102818521349,
+          2.491433098189808
+        ],
+        "compact_ns": 43108268,
+        "full_ns": 104508524,
+        "ratio": 2.4243266744096514,
+        "undefined_draws": 0
+      },
+      "raw": {
+        "ci95": [
+          2.4050029118436775,
+          2.6713155383943845
+        ],
+        "compact_ns": 257993352,
+        "full_ns": 653220102,
+        "ratio": 2.5319261017237373,
+        "undefined_draws": 0
+      },
+      "raw_compact_first": {
+        "ci95": [
+          2.5520762305900377,
+          2.7298189215444757
+        ],
+        "compact_ns": 121105636,
+        "full_ns": 320239596,
+        "ratio": 2.644299692212508,
+        "undefined_draws": 0
+      },
+      "raw_full_first": {
+        "ci95": [
+          2.244820513528488,
+          2.659755374392322
+        ],
+        "compact_ns": 136887716,
+        "full_ns": 332980506,
+        "ratio": 2.4325083048357676,
+        "undefined_draws": 0
+      }
+    }
+  },
+  "version": "compact-10882-timing-v1",
+  "workload": {
+    "alternate_repeats": 6,
+    "blocks": 1152,
+    "compact": 75,
+    "dense_positions": 256,
+    "maxima": {
+      "nats_error": 1.7763568394002505e-15,
+      "norm_error": 1.9673151996357774e-13,
+      "probability_error": 4.440892098500626e-16
+    },
+    "mutations": 8,
+    "orders": 2,
+    "reference": 416
+  }
+}

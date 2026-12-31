@@ -1,0 +1,897 @@
+{
+  "arm": "F2",
+  "audit": {
+    "counts": {
+      "active_from_longer_match": 0,
+      "any_remote": 723,
+      "changed_by_buffer": 1,
+      "changed_by_exchange": 704,
+      "changed_by_length": 609,
+      "correct_remote": 276
+    },
+    "max_oracle_error": 3.552713678800501e-15,
+    "max_product_error": 2.2737367544323206e-13,
+    "order": "a27489f993951876bc18282fed93d686109c6678545db916e6989523c7c48694",
+    "work": {
+      "buffered": {
+        "active": 7002,
+        "candidate_count": 19096,
+        "positions": 4737024,
+        "winners": 13614
+      },
+      "exchanged": {
+        "active": 7078,
+        "candidate_count": 19381,
+        "positions": 9437184,
+        "winners": 13791
+      },
+      "full": {
+        "active": 7352,
+        "candidate_count": 20612,
+        "positions": 9437184,
+        "winners": 14646
+      },
+      "nominal": {
+        "active": 7001,
+        "candidate_count": 19094,
+        "positions": 4718592,
+        "winners": 13613
+      }
+    }
+  },
+  "code": "2814c274798bc0eee61fbd4b30b871b4fef453e95a2a699fc00613310a05b3d5",
+  "design": "696c7bc494b579694d006fab5a72840e1143f06c11ec2d77cdb1ba738a660ea1",
+  "inputs": [
+    {
+      "checkpoint": "91310f6eb6d88a54615ec5cfb73842962d868912c7b8f1d82a1c7d05d8003234",
+      "gate_chains": [
+        "9ea0768fd6ba900c46e9dbcf237ef067f8608d3d315421f4f1580f3b3bfb7d28",
+        "beb05deb7ad0a7613dfb9d54ca0c5e24a9e08479dc05200634bd875f15c55674",
+        "7c2c6f20285de5db03e270d1ed89cf7ef43b7f83528bbbb994e174ebe7fbabbd"
+      ],
+      "input_roster": "30a8c01a90638f8b64ab94e5e520a23a3ee39e7cc69afc9b367389bf7c1e9a2d",
+      "profile": "1613872501c44fdfa8cb8b57958a2f97c5e9d962f3b676a460a86b877650e67f",
+      "receipt": "0371f1946512d41394ba48475203fd545d536b980057a6064d5bfbe7231e1cff",
+      "source": "b7fe18366a7e27810f0d31ddc5c42b0f506c5ab33d36c6f89995ab9f74c1b00a",
+      "step": 10882
+    }
+  ],
+  "minimum_distance": 65537,
+  "primary": 11394,
+  "results": [
+    {
+      "comparisons": {
+        "cluster_counts": {
+          "en": 3,
+          "math": 33
+        },
+        "draws": 10000,
+        "old_coverage": {
+          "active_pairs": 35,
+          "active_recipients": 49,
+          "active_targets": 276
+        },
+        "pairs": 36,
+        "parents": 72,
+        "scores": {
+          "neural131": {
+            "extra": {
+              "active_pairs": 35,
+              "active_recipients": 55,
+              "active_targets": 2415,
+              "by_domain": {
+                "en": 0.004373528107990622,
+                "math": 0.0019398159129665243
+              },
+              "ci95": [
+                0.0008498590077792276,
+                0.0036100572644619977
+              ],
+              "mean": 0.002142625262551866,
+              "negatives": 4,
+              "omit_pair": [
+                0.0017845606880132724,
+                0.002203843131893186
+              ],
+              "positives": 20,
+              "ties": 12
+            },
+            "fixed_gain": {
+              "active_pairs": 36,
+              "active_recipients": 72,
+              "active_targets": 7352,
+              "by_domain": {
+                "en": 0.24706224952764158,
+                "math": 0.4013596100975588
+              },
+              "ci95": [
+                0.27054951195004173,
+                0.5279250242401516
+              ],
+              "mean": 0.38850149671673245,
+              "negatives": 1,
+              "omit_pair": [
+                0.3444902599174964,
+                0.39998649539180015
+              ],
+              "positives": 35,
+              "ties": 0
+            },
+            "fixed_length": {
+              "active_pairs": 35,
+              "active_recipients": 60,
+              "active_targets": 467,
+              "by_domain": {
+                "en": 0.005997134270737658,
+                "math": 0.0021816416561892967
+              },
+              "ci95": [
+                -0.004305176844517616,
+                0.010880606786305851
+              ],
+              "mean": 0.0024995993740683266,
+              "negatives": 27,
+              "omit_pair": [
+                -0.00018720366932374133,
+                0.0030741856035696757
+              ],
+              "positives": 8,
+              "ties": 1
+            },
+            "fixed_nominal": {
+              "active_pairs": 35,
+              "active_recipients": 60,
+              "active_targets": 468,
+              "by_domain": {
+                "en": 0.005997134270737658,
+                "math": 0.002140617320218656
+              },
+              "ci95": [
+                -0.004358647524914021,
+                0.010852529487688696
+              ],
+              "mean": 0.0024619937327619063,
+              "negatives": 27,
+              "omit_pair": [
+                -0.00022588375752463085,
+                0.003035505515368786
+              ],
+              "positives": 8,
+              "ties": 1
+            },
+            "fixed_swap": {
+              "active_pairs": 36,
+              "active_recipients": 64,
+              "active_targets": 534,
+              "by_domain": {
+                "en": 0.0073509373577688025,
+                "math": 0.004351649967277272
+              },
+              "ci95": [
+                -0.002340410974820203,
+                0.013076172087459436
+              ],
+              "mean": 0.004601590583151566,
+              "negatives": 24,
+              "omit_pair": [
+                0.0019748444314475907,
+                0.005236233704341007
+              ],
+              "positives": 12,
+              "ties": 0
+            },
+            "older_correct": {
+              "active_pairs": 32,
+              "active_recipients": 44,
+              "active_targets": 208,
+              "by_domain": {
+                "en": 0.023408195344617033,
+                "math": 0.011272412454151406
+              },
+              "ci95": [
+                0.005026370333776568,
+                0.02127365600156519
+              ],
+              "mean": 0.01228372769502354,
+              "negatives": 8,
+              "omit_pair": [
+                0.009540110558810832,
+                0.012655118390158284
+              ],
+              "positives": 24,
+              "ties": 4
+            },
+            "over_fixed": {
+              "active_pairs": 36,
+              "active_recipients": 72,
+              "active_targets": 3423,
+              "by_domain": {
+                "en": 0.011778293822566224,
+                "math": 0.004014180338615141
+              },
+              "ci95": [
+                0.0003722638195938485,
+                0.009820159672589876
+              ],
+              "mean": 0.0046611897956110645,
+              "negatives": 26,
+              "omit_pair": [
+                0.003232177801328932,
+                0.004871726823316018
+              ],
+              "positives": 10,
+              "ties": 0
+            },
+            "over_static": {
+              "active_pairs": 36,
+              "active_recipients": 72,
+              "active_targets": 7280,
+              "by_domain": {
+                "en": 0.0249115206420655,
+                "math": 0.028273102379014776
+              },
+              "ci95": [
+                0.011603264194002472,
+                0.045865857900990195
+              ],
+              "mean": 0.027992970567602336,
+              "negatives": 15,
+              "omit_pair": [
+                0.023084858932932665,
+                0.02974337586790345
+              ],
+              "positives": 21,
+              "ties": 0
+            },
+            "posterior_gain": {
+              "active_pairs": 36,
+              "active_recipients": 72,
+              "active_targets": 7308,
+              "by_domain": {
+                "en": 0.25884054335020784,
+                "math": 0.40537379043617405
+              },
+              "ci95": [
+                0.2734855362899762,
+                0.5343564452147659
+              ],
+              "mean": 0.3931626865123435,
+              "negatives": 1,
+              "omit_pair": [
+                0.3477439238733639,
+                0.4044692925404099
+              ],
+              "positives": 35,
+              "ties": 0
+            },
+            "posterior_length": {
+              "active_pairs": 35,
+              "active_recipients": 60,
+              "active_targets": 2578,
+              "by_domain": {
+                "en": 0.010370662378728279,
+                "math": 0.004121457569155821
+              },
+              "ci95": [
+                -0.0021381093521279024,
+                0.013032808922559242
+              ],
+              "mean": 0.004642224636620192,
+              "negatives": 26,
+              "omit_pair": [
+                0.0020166394581486655,
+                0.005251416155381942
+              ],
+              "positives": 8,
+              "ties": 2
+            },
+            "posterior_nominal": {
+              "active_pairs": 35,
+              "active_recipients": 60,
+              "active_targets": 2578,
+              "by_domain": {
+                "en": 0.010370662378728279,
+                "math": 0.004121071509549184
+              },
+              "ci95": [
+                -0.002138817128073405,
+                0.013032463881785809
+              ],
+              "mean": 0.00464187074864744,
+              "negatives": 26,
+              "omit_pair": [
+                0.002016275459090978,
+                0.005251052156324254
+              ],
+              "positives": 8,
+              "ties": 2
+            },
+            "posterior_swap": {
+              "active_pairs": 36,
+              "active_recipients": 64,
+              "active_targets": 2739,
+              "by_domain": {
+                "en": 0.011290140732203899,
+                "math": 0.0061715367197021
+              },
+              "ci95": [
+                -0.00030739602967968653,
+                0.014933304943653067
+              ],
+              "mean": 0.00659808705407725,
+              "negatives": 23,
+              "omit_pair": [
+                0.0040283836589616396,
+                0.0072244802679940255
+              ],
+              "positives": 12,
+              "ties": 1
+            },
+            "remaining": {
+              "active_pairs": 35,
+              "active_recipients": 60,
+              "active_targets": 2370,
+              "by_domain": {
+                "en": -0.013037532965888754,
+                "math": -0.007150954884995583
+              },
+              "ci95": [
+                -0.009476094016363854,
+                -0.005829424207047493
+              ],
+              "mean": -0.007641503058403349,
+              "negatives": 34,
+              "omit_pair": [
+                -0.00785989962322537,
+                -0.0072064899449381615
+              ],
+              "positives": 1,
+              "ties": 1
+            },
+            "static_gain": {
+              "active_pairs": 36,
+              "active_recipients": 72,
+              "active_targets": 7352,
+              "by_domain": {
+                "en": 0.2339290227081424,
+                "math": 0.3771006880571593
+              },
+              "ci95": [
+                0.2610767172232401,
+                0.48961144749498003
+              ],
+              "mean": 0.36516971594474124,
+              "negatives": 1,
+              "omit_pair": [
+                0.3246590649404313,
+                0.3756582225550333
+              ],
+              "positives": 35,
+              "ties": 0
+            },
+            "static_length": {
+              "active_pairs": 35,
+              "active_recipients": 60,
+              "active_targets": 467,
+              "by_domain": {
+                "en": 0.010273922893476794,
+                "math": 0.004850602464748485
+              },
+              "ci95": [
+                -0.00044122024183499683,
+                0.012479458539444896
+              ],
+              "mean": 0.0053025458338091785,
+              "negatives": 24,
+              "omit_pair": [
+                0.0029216311900468273,
+                0.00573978242912307
+              ],
+              "positives": 11,
+              "ties": 1
+            },
+            "static_nominal": {
+              "active_pairs": 35,
+              "active_recipients": 60,
+              "active_targets": 468,
+              "by_domain": {
+                "en": 0.010273922893476794,
+                "math": 0.004833575826937656
+              },
+              "ci95": [
+                -0.0004752525459547193,
+                0.012468220801152695
+              ],
+              "mean": 0.005286938082482585,
+              "negatives": 24,
+              "omit_pair": [
+                0.0029055775029680456,
+                0.005723728742044289
+              ],
+              "positives": 11,
+              "ties": 1
+            },
+            "static_swap": {
+              "active_pairs": 36,
+              "active_recipients": 64,
+              "active_targets": 534,
+              "by_domain": {
+                "en": 0.010835801941234178,
+                "math": 0.0057095273743587365
+              },
+              "ci95": [
+                0.00036649015933891844,
+                0.013332386366595967
+              ],
+              "mean": 0.006136716921598357,
+              "negatives": 22,
+              "omit_pair": [
+                0.0037796357374871247,
+                0.006581733289484586
+              ],
+              "positives": 14,
+              "ties": 0
+            }
+          },
+          "neural65": {
+            "extra": {
+              "active_pairs": 35,
+              "active_recipients": 55,
+              "active_targets": 2411,
+              "by_domain": {
+                "en": 0.004364308390184954,
+                "math": 0.0019436764760574089
+              },
+              "ci95": [
+                0.0008536764710612344,
+                0.0036167852691204763
+              ],
+              "mean": 0.002145395802234704,
+              "negatives": 4,
+              "omit_pair": [
+                0.0017873191428178622,
+                0.002206692835455867
+              ],
+              "positives": 20,
+              "ties": 12
+            },
+            "fixed_gain": {
+              "active_pairs": 36,
+              "active_recipients": 72,
+              "active_targets": 7352,
+              "by_domain": {
+                "en": 0.26378975382647324,
+                "math": 0.4019871947312877
+              },
+              "ci95": [
+                0.271445627113122,
+                0.5300579396040374
+              ],
+              "mean": 0.39047074132255316,
+              "negatives": 1,
+              "omit_pair": [
+                0.3464831349901925,
+                0.40200649584979004
+              ],
+              "positives": 35,
+              "ties": 0
+            },
+            "fixed_length": {
+              "active_pairs": 35,
+              "active_recipients": 60,
+              "active_targets": 467,
+              "by_domain": {
+                "en": 0.005918278629370148,
+                "math": 0.0025560043044797255
+              },
+              "ci95": [
+                -0.004244852625240217,
+                0.011566125925549852
+              ],
+              "mean": 0.002836193831553927,
+              "negatives": 27,
+              "omit_pair": [
+                0.00014426515289807373,
+                0.00341617254213067
+              ],
+              "positives": 8,
+              "ties": 1
+            },
+            "fixed_nominal": {
+              "active_pairs": 35,
+              "active_recipients": 60,
+              "active_targets": 468,
+              "by_domain": {
+                "en": 0.005918278629370148,
+                "math": 0.002514979968509085
+              },
+              "ci95": [
+                -0.004314919943694913,
+                0.011530090930390471
+              ],
+              "mean": 0.002798588190247507,
+              "negatives": 27,
+              "omit_pair": [
+                0.00010558506469718423,
+                0.0033774924539297807
+              ],
+              "positives": 8,
+              "ties": 1
+            },
+            "fixed_swap": {
+              "active_pairs": 36,
+              "active_recipients": 64,
+              "active_targets": 534,
+              "by_domain": {
+                "en": 0.007272081716401292,
+                "math": 0.004715985883299369
+              },
+              "ci95": [
+                -0.002295407471687299,
+                0.013793435975832108
+              ],
+              "mean": 0.004928993869391195,
+              "negatives": 24,
+              "omit_pair": [
+                0.002296859477530692,
+                0.005568766866763289
+              ],
+              "positives": 12,
+              "ties": 0
+            },
+            "older_correct": {
+              "active_pairs": 32,
+              "active_recipients": 44,
+              "active_targets": 207,
+              "by_domain": {
+                "en": 0.023363250326809772,
+                "math": 0.011612079868735118
+              },
+              "ci95": [
+                0.005126142348024651,
+                0.021906399877783575
+              ],
+              "mean": 0.012591344073574672,
+              "negatives": 8,
+              "omit_pair": [
+                0.009842035140304888,
+                0.012971305877640161
+              ],
+              "positives": 24,
+              "ties": 4
+            },
+            "over_fixed": {
+              "active_pairs": 36,
+              "active_recipients": 72,
+              "active_targets": 3423,
+              "by_domain": {
+                "en": 0.011910849886978681,
+                "math": 0.004180067971588605
+              },
+              "ci95": [
+                0.00045290169458054945,
+                0.010098580329347953
+              ],
+              "mean": 0.004824299797871111,
+              "negatives": 26,
+              "omit_pair": [
+                0.0033826392941458117,
+                0.005039497111354923
+              ],
+              "positives": 10,
+              "ties": 0
+            },
+            "over_static": {
+              "active_pairs": 36,
+              "active_recipients": 72,
+              "active_targets": 7280,
+              "by_domain": {
+                "en": 0.027216851831541527,
+                "math": 0.028414968067086956
+              },
+              "ci95": [
+                0.011776502659774854,
+                0.046343173867058
+              ],
+              "mean": 0.02831512504745817,
+              "negatives": 14,
+              "omit_pair": [
+                0.023397602720353013,
+                0.030089112904136434
+              ],
+              "positives": 22,
+              "ties": 0
+            },
+            "posterior_gain": {
+              "active_pairs": 36,
+              "active_recipients": 72,
+              "active_targets": 7304,
+              "by_domain": {
+                "en": 0.2757006037134519,
+                "math": 0.40616726270287634
+              },
+              "ci95": [
+                0.2748081930792752,
+                0.5363889396100192
+              ],
+              "mean": 0.39529504112042424,
+              "negatives": 1,
+              "omit_pair": [
+                0.34987760286467556,
+                0.4066621888254694
+              ],
+              "positives": 35,
+              "ties": 0
+            },
+            "posterior_length": {
+              "active_pairs": 35,
+              "active_recipients": 60,
+              "active_targets": 2574,
+              "by_domain": {
+                "en": 0.010282587019555102,
+                "math": 0.004499680780537134
+              },
+              "ci95": [
+                -0.002080025981564583,
+                0.013674211609646526
+              ],
+              "mean": 0.004981589633788632,
+              "negatives": 26,
+              "omit_pair": [
+                0.002350957978221376,
+                0.005600325365886992
+              ],
+              "positives": 8,
+              "ties": 2
+            },
+            "posterior_nominal": {
+              "active_pairs": 35,
+              "active_recipients": 60,
+              "active_targets": 2574,
+              "by_domain": {
+                "en": 0.010282587019555102,
+                "math": 0.004499300076222892
+              },
+              "ci95": [
+                -0.002080374960519305,
+                0.01367403143429617
+              ],
+              "mean": 0.00498124065483391,
+              "negatives": 26,
+              "omit_pair": [
+                0.002350599028439376,
+                0.005599966416104992
+              ],
+              "positives": 8,
+              "ties": 2
+            },
+            "posterior_swap": {
+              "active_pairs": 36,
+              "active_recipients": 64,
+              "active_targets": 2734,
+              "by_domain": {
+                "en": 0.011204456661260692,
+                "math": 0.006539963448426221
+              },
+              "ci95": [
+                -0.0002203905998887296,
+                0.01568324086845944
+              ],
+              "mean": 0.0069286712161624265,
+              "negatives": 23,
+              "omit_pair": [
+                0.004353670462948708,
+                0.007564357762413435
+              ],
+              "positives": 12,
+              "ties": 1
+            },
+            "remaining": {
+              "active_pairs": 35,
+              "active_recipients": 60,
+              "active_targets": 2367,
+              "by_domain": {
+                "en": -0.013080663307254672,
+                "math": -0.007112399088197984
+              },
+              "ci95": [
+                -0.009420789340181661,
+                -0.0058105692961473165
+              ],
+              "mean": -0.007609754439786042,
+              "negatives": 34,
+              "omit_pair": [
+                -0.007827231548559568,
+                -0.007170137331757693
+              ],
+              "positives": 1,
+              "ties": 1
+            },
+            "static_gain": {
+              "active_pairs": 36,
+              "active_recipients": 72,
+              "active_targets": 7352,
+              "by_domain": {
+                "en": 0.24848375188191033,
+                "math": 0.37775229463578935
+              },
+              "ci95": [
+                0.2623386450759038,
+                0.491509718836785
+              ],
+              "mean": 0.36697991607296615,
+              "negatives": 1,
+              "omit_pair": [
+                0.3264800001443226,
+                0.37751530693490337
+              ],
+              "positives": 35,
+              "ties": 0
+            },
+            "static_length": {
+              "active_pairs": 35,
+              "active_recipients": 60,
+              "active_targets": 467,
+              "by_domain": {
+                "en": 0.010236296170422786,
+                "math": 0.005167500025906849
+              },
+              "ci95": [
+                -0.00038775422659017265,
+                0.013045643737605507
+              ],
+              "mean": 0.005589899704616511,
+              "negatives": 24,
+              "omit_pair": [
+                0.0032016086806237977,
+                0.0060341215584705414
+              ],
+              "positives": 11,
+              "ties": 1
+            },
+            "static_nominal": {
+              "active_pairs": 35,
+              "active_recipients": 60,
+              "active_targets": 468,
+              "by_domain": {
+                "en": 0.010236296170422786,
+                "math": 0.00515047338809602
+              },
+              "ci95": [
+                -0.00040027287889873734,
+                0.013029717548251931
+              ],
+              "mean": 0.005574291953289917,
+              "negatives": 24,
+              "omit_pair": [
+                0.003185554993545015,
+                0.0060180678713917584
+              ],
+              "positives": 11,
+              "ties": 1
+            },
+            "static_swap": {
+              "active_pairs": 36,
+              "active_recipients": 64,
+              "active_targets": 534,
+              "by_domain": {
+                "en": 0.01079817521818017,
+                "math": 0.0060178563718479945
+              },
+              "ci95": [
+                0.00041179649435633384,
+                0.013863463290476087
+              ],
+              "mean": 0.006416216275709009,
+              "negatives": 22,
+              "omit_pair": [
+                0.004051534296604653,
+                0.006867993487372615
+              ],
+              "positives": 14,
+              "ties": 0
+            }
+          },
+          "scope": {
+            "base": {
+              "active_pairs": 36,
+              "active_recipients": 72,
+              "active_targets": 18432,
+              "by_domain": {
+                "en": 0.014218017587078672,
+                "math": -0.0038544831843135502
+              },
+              "ci95": [
+                -0.00742090929920113,
+                0.0030788201395515746
+              ],
+              "mean": -0.0023484414533641983,
+              "negatives": 23,
+              "omit_pair": [
+                -0.004078558941203776,
+                -0.0010174932510901736
+              ],
+              "positives": 13,
+              "ties": 0
+            },
+            "fixed": {
+              "active_pairs": 36,
+              "active_recipients": 72,
+              "active_targets": 18432,
+              "by_domain": {
+                "en": -0.0025094867117529504,
+                "math": -0.004482067818042335
+              },
+              "ci95": [
+                -0.00770497126288213,
+                -0.0013188647816584896
+              ],
+              "mean": -0.004317686059184886,
+              "negatives": 26,
+              "omit_pair": [
+                -0.005058983928555548,
+                -0.003160267415703198
+              ],
+              "positives": 10,
+              "ties": 0
+            },
+            "posterior": {
+              "active_pairs": 36,
+              "active_recipients": 72,
+              "active_targets": 18432,
+              "by_domain": {
+                "en": -0.0026420427761654117,
+                "math": -0.004647955451015798
+              },
+              "ci95": [
+                -0.008053810542911828,
+                -0.0013959302030038122
+              ],
+              "mean": -0.004480796061444933,
+              "negatives": 27,
+              "omit_pair": [
+                -0.00522684710750716,
+                -0.0032221961082105834
+              ],
+              "positives": 9,
+              "ties": 0
+            },
+            "static": {
+              "active_pairs": 36,
+              "active_recipients": 72,
+              "active_targets": 18432,
+              "by_domain": {
+                "en": -0.0003367115866893821,
+                "math": -0.004506089762943622
+              },
+              "ci95": [
+                -0.0076895385216754495,
+                -0.0009447148828729994
+              ],
+              "mean": -0.004158641581589101,
+              "negatives": 25,
+              "omit_pair": [
+                -0.005022688299941156,
+                -0.0029732373337669903
+              ],
+              "positives": 11,
+              "ties": 0
+            }
+          }
+        },
+        "seed": 42,
+        "targets": 18432,
+        "tolerance": 1e-12
+      },
+      "criteria": {
+        "adaptive": false,
+        "lexical": false
+      },
+      "primary": false,
+      "step": 10882
+    }
+  ],
+  "seed": 42,
+  "split": "training",
+  "version": "cache-131-v1"
+}

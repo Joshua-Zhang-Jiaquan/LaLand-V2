@@ -20,6 +20,14 @@ The estimated H1 minus H2 difference at equal optimizer time is −0.086774 [−
 
 The [10,240 record](evidence/step-10240.json) was reproduced twice. A wording change to the output of the upstream clock check changed its code digest. Two fresh 9,600 reads agreed with every earlier field except that digest. Both tables now use the same verified implementation.
 
+## Primary result at step 10,752
+
+The [last prespecified estimate](evidence/step-10752.json) uses the step 10,880 observation for the later side of the time comparison. At matched cumulative optimizer cost F2 lowered estimated 16K development NLL by **0.014917 nats per target** [0.007650, 0.022054]. It used 89.873 optimizer H100-hours, 1.01% more than F1 at the same positions. F1 reached that time 22.6% of the way between the observed clocks at 10,752 and 10,880. Interpolation using recorded trainer time gives +0.017366 [0.010076, 0.024536].
+
+The observed F1 comparison at the same positions gives +0.018113 [0.010698, 0.025333]. Against the same F2 checkpoint, the later F1 comparison gives +0.003964 [−0.006719, 0.014344]. The estimated gain passes the [interpolation criterion](DESIGN.md) and misses the two-endpoint criterion, as at both earlier observations. At matched optimizer time the additional 16K benefit relative to 4K is +0.001397 [−0.000305, +0.003086]. These data support a modest ordinary language gain for this flat model. They leave the value of additional history open.
+
+H2 used 1.77% more optimizer time than H1 at equal positions and had higher loss. H1 minus H2 at equal optimizer time was −0.094026 [−0.108138, −0.080243]. Both actual H1 observations favor the single-read control. The [131K extension](../wide_clock/DESIGN.md) fixes different observations and does not combine the two training stages.
+
 ## Scope and reproduction
 
 The reader trains on 65K inputs. This analysis scores the same 256 ordinary development documents, 64 per domain, at 4K and 16K. The intervals condition on seed 42, these clocks and the interpolation model. The clock ends at the recorded update in each trajectory. Additional validation, queueing, inference and other expenses may change end-to-end costs.

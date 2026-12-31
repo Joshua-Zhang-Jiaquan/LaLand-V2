@@ -1,17 +1,17 @@
 # Verified checkpoints after the interruption
 
-[Aggregate with SHA-256 records](checked-10880-10496.json) · [Earlier inventory](RECOVERY.md) · [Four-way matched results](../cycle_four_findings/EVIDENCE.md)
+[Aggregate with SHA-256 records](checked-10880.json) · [Earlier inventory](RECOVERY.md) · [Four-way matched results](../cycle_four_findings/EVIDENCE.md)
 
-Two passes agree on **33 checkpoint records**, 79,440,478,833 bytes, 4,224 updates and 134.0715 saved optimizer H100-hours. Each update is counted once from step 9,729. At each save we checked the binary SHA-256. Replays rehash retained files. When automatic rotation removes a binary, the replay compares its earlier observation with the current sidecar, size record and development report. Historical receipts do not restore model weights. The totals here exclude every earlier attempt. Eligibility still requires successful closure and the independent training review.
+Two passes agree on **36 checkpoint records**, 86,662,342,756 bytes, 4,608 updates and 146.7990 saved optimizer H100-hours. Each update is counted once from step 9,729. At each save we checked the binary SHA-256. Replays rehash retained files. When automatic rotation removes a binary, the replay compares its earlier observation with the current sidecar, size record and development report. Historical receipts do not restore model weights. The totals here exclude every earlier attempt. Eligibility still requires successful closure and the independent training review.
 
 | Reader | Saved step | Positions | 16K development NLL | Positions/s over last 128 | Saved optimizer H100-hours |
 |---|---:|---:|---:|---:|---:|
 | F1 | 10,880 | 6,776,677,376 | 3.80474 | 75,063 | 35.7704 |
 | F2 | 10,880 | 6,776,677,376 | 3.78725 | 74,594 | 35.9788 |
 | H1 | 10,880 | 6,776,677,376 | 3.94575 | 72,593 | 36.9096 |
-| H2 | 10,496 | 6,374,024,192 | 4.07836 | 70,277 | 25.4128 |
+| H2 | 10,880 | 6,776,677,376 | 4.03408 | 70,284 | 38.1402 |
 
-The most recent common checkpoint here is 10,496. Compare rows at matching steps. These development scores measure up to 16K even during 65K training. They cannot show an advantage from 65K context.
+The most recent common checkpoint here is 10,880. Compare rows at matching steps. These development scores measure up to 16K even during 65K training. They cannot show an advantage from 65K context.
 
 ## Matched flat readers
 
@@ -34,6 +34,6 @@ Each entry gives the paired mean difference in nats per target and a 95% interva
 Run the original packet audit with the [recovery procedure](RECOVERY.md). Point `RECEIPTS` to the private per-checkpoint observations from the time of each save. Regenerate the table with the pinned aggregate.
 
 ```sh
-python -B -m restart_audit.payloads --root "$CYCLE_FOUR" --through 10880 10880 10880 10496 --receipts "$RECEIPTS" | cmp - restart_audit/checked-10880-10496.json
-python -BS -m restart_audit.inventory checked-10880-10496.json d4323a4b4756c68b01d33de624ac4bd30a754e21fb50fab19b549a6808db5aec | cmp - restart_audit/CONTINUATION.md
+python -B -m restart_audit.payloads --root "$CYCLE_FOUR" --through 10880 10880 10880 10880 --receipts "$RECEIPTS" | cmp - restart_audit/checked-10880.json
+python -BS -m restart_audit.inventory checked-10880.json caf24d9e0ce7b6820db8c0ac3dada97d9c83717bc2c62b566489a4b67ae1beca | cmp - restart_audit/CONTINUATION.md
 ```

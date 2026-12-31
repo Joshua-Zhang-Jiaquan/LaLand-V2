@@ -1,10 +1,14 @@
 # LaLand-V2 cycle four • development evidence
 
+[Completed 65K training stage](../stage_65/README.md) · [Matched 16K, 65K and 4K reference results](../stage_65/TABLES.md)
+
 31 December 2026, seed 42. Four 200.7M-parameter readers are on a staged 10B-position curriculum. The scientific goal is to improve causal prediction as **usable** context grows, while measuring the cost of that improvement. We have evidence for lexical copying up to 16K. The case for a second learned query, for reliable improvement beyond 16K, and for closing the reference-model gap remains open.
 
 [65K history and fixed-rule comparison](../cache_history_figure/README.md) · [Training and restart records](../restart_audit/RECOVERY.md) · [Matched results and source fingerprints](EVIDENCE.md) · [Training-side release history](../../../results/icml2027/cycle-four/README.md)
 
 [Checkpoint inventory](../restart_audit/CONTINUATION.md) · [Targets without exact matches](../match_scope/README.md) · [One read over 16K with a 65K index](../read_tradeoff/README.md)
+
+[Training cost at equal time](../cost_language/README.md) · [Ordinary text during 131K training](../wide_language/TABLES.md) · [Testing the effect of text beyond 262K](../remote_endpoint/DESIGN.md)
 
 ## Training decisions
 

@@ -1,5 +1,7 @@
 # F2 against Qwen3.5-4B on identical text
 
+[All four readers at 10,882](evidence/all-10882.json) · [Four-reader comparison](../stage_65/TABLES.md)
+
 **Qwen3.5-4B still had lower loss on all 16 texts.** At the end of 65K training, F2 used 1.34122 bits per target byte. Qwen used 0.56448. Their gap declined by an estimated 0.01461 since step 9,728. The paired interval includes zero. The shared online cache reduced the gap by 0.14116 [0.07455, 0.23081] at the new checkpoint.
 
 [Design](DESIGN.md) · [F2 at step 10,882](evidence/f2-10882.json) · [Earlier matched result](../shared_overlay/README.md) · [Training boundary](../boundary_snapshot/evidence/F2-10882.json)

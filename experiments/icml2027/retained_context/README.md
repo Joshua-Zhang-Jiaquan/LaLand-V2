@@ -1,5 +1,7 @@
 # What changed after another 937 million positions at 65K?
 
+[Follow-up through 10,882](evidence/step-10882.json) · [Results after all 2,048 updates](../stage_65/README.md)
+
 F2 achieved the lowest ordinary language loss. Nearly all of its improvement was also present when the input was cropped to 4K. On this panel the additional benefit of the longer input remains uncertain.
 
 [Analysis plan](DESIGN.md) · [Canonical gate receipts](anchors.json) · [Paired results](evidence/step-9728.json) · [Figure values](gain.csv)
