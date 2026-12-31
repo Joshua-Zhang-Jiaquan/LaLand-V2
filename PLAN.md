@@ -4,6 +4,8 @@
 
 Can repeated hidden-state computation over one reusable exact retrieval improve language prediction and distant recall at a matched cost? The proposed model must keep an iterative state mechanism. H/L separation and token diffusion are independent hypotheses. A single-pass result can falsify the paper claim.
 
+**Active method question.** Does repeatedly updating a predictive state under fixed linear-memory conditioning improve causal modeling and distant reasoning at low cost? The [single-seed training round](results/icml2027/cycle-four/README.md) tests an evidence correction under a new query. The [direct state comparison](experiments/icml2027/state_loop/README.md) isolates the learned transition and continuous latent denoising. Treat retrieval, alignment and copying as controls. The active training target is 10B positions per staged run with at least 500 credited H100-hours per round. The primary external comparator is Qwen3.5-4B.
+
 ## Design
 
 Use the 199,635,840-parameter length-adjusted block pilot at commit `a8a8e41` as the reference. Preserve the existing pilot, expose its loss normalization and record a frozen checkpoint comparison before attributing gains. The gated sparse prototype at `7583615` supplies numerical reference ideas only.

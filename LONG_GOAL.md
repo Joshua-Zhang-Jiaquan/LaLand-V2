@@ -2,6 +2,8 @@
 
 **Active through the four-week research window.** The target is to improve both language prediction and precise retrieval beyond 262,144 tokens while retaining the cost advantages of sparse and linear attention. Compare a repeated-state reader with the strongest eligible single-pass model. Keep the two-model hierarchy and token diffusion as testable options. A negative result is a valid conclusion. The current external target is [Qwen3.5-4B](experiments/icml2027/qwen4b/README.md) with up to 1B student parameters, or 2B total for H/L. The [35B](HL.md#locked-comparison) and [9B](experiments/icml2027/iterative/COMPARISON.md) protocols are historical.
 
+**December 31 update.** [Round four](results/icml2027/DAY-2026-12-31.md) is active with seed 42 only. The main research question is whether linear attention with repeated predictive-state updates improves language likelihood and distant recall at low incremental cost.
+
 **December 30 decision.** [Three development cycles](results/icml2027/cycle-three/README.md#four-extensions-at-2048-updates) are complete. Keep confirmation and scale transfer on hold. The milestone table below records the earlier pilot review.
 
 [Full protocol](PLAN.md) · [Next training round](results/icml2027/NEXT-ROUND.md) · [December 29 digest](results/icml2027/DAY-2026-12-29.md) · [Verified screen results](results/icml2027/LATEST.md) · [Dated evidence](results/icml2027/STATUS.md) · [Working paper](paper/icml2027/main.pdf) · [Team roles](AGENTS.md)

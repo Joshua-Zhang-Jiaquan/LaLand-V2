@@ -7,10 +7,10 @@
 \usepackage{icml2027}
 \usepackage{amsmath,amssymb,mathtools}
 
-\icmltitlerunning{Separating Page Retrieval from Answer Recovery}
+\icmltitlerunning{Predictive State Refinement with Linear Attention}
 \begin{document}
 \twocolumn[
-  \icmltitle{Separating Page Retrieval from Answer Recovery\texorpdfstring{\\}{ }in a Block Language Model}
+  \icmltitle{Can Predictive State Refinement Improve\texorpdfstring{\\}{ }Language Models with Linear Attention?}
   \begin{icmlauthorlist}
     \icmlauthor{Anonymous Authors}{anon}
   \end{icmlauthorlist}
@@ -22,47 +22,42 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-How much does finding the right evidence help a language model use
-a long prefix? We separate causal prediction, page selection and
-exact generation in a 200M-parameter model with linear memory and
-one retrieval of two historical pages per block. In an initial pilot, giving
-the reader the correct pages reduced answer loss relative to wrong
-pages but recovered no complete answers. On matched training streams,
-a lexical index with a pointer recovered 235 of 512 answers, all on
-span and update tasks. A second search located complete evidence for
-119 additional indirect queries. In a paired H100 replay the reader
-solved none of them, and exact answers fell to 209. At equal training exposure
+Can a model improve its predictions by refining a small hidden state
+while reusing the same linear memory and retrieved pages?
+In a 200M-parameter block language model, at equal training exposure
 and parameter count, training with two state updates instead of one
 reduced causal text loss by 0.55\% at 16K. Exact answers changed
 from 243 to 242. Both models had higher loss at 16K than at 4K.
 At fixed weights, omitting the second update at inference had
 no clear effect on text loss and changed no answer's correctness.
+A separate retrieval control recovered 235 of 512 answers with a
+lexical index and pointer. A second search located complete evidence for
+119 additional indirect queries. In paired replay the reader solved
+none of them and exact answers fell to 209. These results leave the
+benefit of refinement at matched cost unresolved.
 These comparisons use one training seed and development data.
 \end{abstract}
 
 \section{Introduction}
-A model with a large context window faces two separate decisions. It must
-locate the right part of the history and use that information to produce a
-particular answer. For instance, a model asked about a revised value might
-retrieve the obsolete entry, attend to both entries without resolving their
-order, or identify the new value while assigning a higher score to a frequent
-alternative. Exact-match failure looks the same in all three cases.
+Linear attention compresses a prefix into statistics that many queries
+can reuse. We ask whether a language model can spend a small amount of
+additional computation on the next block, improving both causal prediction
+and the use of distant information. A block-local predictive state can
+evolve under a shared update or a continuous denoising step. The persistent
+memory changes only when the model commits clean tokens.
 
-This distinction matters for efficient attention. A compressed state can
-summarize the prefix cheaply while a small set of retrieved tokens preserves
-details. An aggregate language loss can improve through the compressed path
-even if the retrieved tokens contribute little. Conversely, a forced read can
-increase the probability of an answer without changing a single decoded token.
-We ask four questions.
+Three operations have different implications. A changed query can select
+different content from fixed memory. Another state transition can change
+predictions even with the query fixed. A pointer can recover a span without
+resolving which of two conflicting records is current. We use retrieval
+and copying as controls for the following questions.
 \begin{enumerate}
-\item Does a change in attention weighting improve strict next-token prediction
-at a fixed training exposure? Does extra context help at fixed weights?
-\item Where does evidence disappear between the coarse search, the final page
-selection and the generated answer?
-\item With the prefix and model fixed, how much does reading the right page
-change the distribution over answers?
 \item With a fixed read, does another hidden-state update help
-prediction or retrieval when its cost is included?
+prediction or recall when its cost is included?
+\item Does extra context help on identical targets at fixed weights?
+\item How much does reading the right page change the distribution
+over answers?
+\item Where does evidence disappear between search and generation?
 \end{enumerate}
 We pair frozen interventions with matched training runs. A reader
 can copy a revision on one panel yet fail to keep a changed value
@@ -244,13 +239,13 @@ raising answer NLL relative to separate retrieval
 (Appendix~\ref{app:shared}).
 
 \section{Conclusion}
-In a frozen lexical reader, changing the companion page improved
-evidence coverage and answer likelihood while reducing exact
-generation. Training with a second state update improved text loss
-at equal exposure. Removing that update from a trained model had
-little effect on the same suffixes (Table~\ref{tab:loop-text}).
-The comparison leaves open whether recurrence helps optimization
-and whether it improves distant recall at matched cost.
+Training with a second state update improved text loss at equal
+exposure. Removing that update from a trained model had little effect
+on the same suffixes (Table~\ref{tab:loop-text}). Better evidence
+coverage also failed to guarantee better answers. Distinguishing an
+optimization effect from useful iterative inference requires a shared
+transition with fixed conditioning, matched single-pass controls, and
+end-to-end timing. A benefit from latent denoising remains unestablished.
 
 \section*{AI Disclosure Statement}
 Generative AI coding assistants proposed experiments, drafted and tested

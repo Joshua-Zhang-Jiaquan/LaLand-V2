@@ -851,3 +851,7 @@ All [final CPU interventions](cycle-three/README.md#final-intervention-results) 
 ## 2026-12-31 · Round four registration
 
 The revised plan extends method development with one fixed seed. Each model targets a complete 10B-position staged curriculum. The round requires at least 500 hours of credited optimizer work before a scientific decision. The [schedule and controls](../../experiments/icml2027/cycle_four/README.md) preserve the 32-H100 cap and the overall budget. The scheduler ledger had charged 260.9822 H100-hours before this round.
+
+## 2026-12-31 01:21 UTC
+
+The four [16K qualifications](cycle-four/README.md) closed with 1.6264 credited and 2.8133 billed H100-hours. Host review now verifies the three frozen tensors separately and persists verified scheduler closures. All four resumed workers passed restart checks and are training toward update 8,834 on 32 H100s. The [daily report](DAY-2026-12-31.md) distinguishes the second memory query from the direct predictive-state comparison. No method decision is due.

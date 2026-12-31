@@ -1,0 +1,26 @@
+# Predictive state refinement with one fixed read
+
+Can a small shared transition improve causal language modeling and distant reasoning at low incremental cost? The [original sampler](../../../laland/model.py) separated the prefix condition from the evolving state. This implementation preserves that distinction and uses an autoregressive decoder so every token has a causal likelihood.
+
+## Which state changes?
+
+The [round four reader](../cycle_four/reader.py) makes one learned cell update. Its second query changes the predictive state via gated differences of linear and exact content. It also changes a pointer bias. If the two queries are identical the second update vanishes. The archive and linear memory remain unchanged until clean tokens are committed. This tests a specific query correction. It cannot identify the effect of calling the transition cell twice with a fixed condition.
+
+The [development diagnostic](../../../scripts/icml2027-cycle-four-mechanism.py) crosses the original and corrected predictive states with the original and corrected pointer biases on each frozen F2 or H2 checkpoint. It compares the same 236 suffixes, exact greedy outputs on 40 cases, and base-model NLL with copying disabled. Disabling the pointer must erase any effect of changing only its bias. The recomputation used for this intervention is excluded from serving benchmarks. The copy head can still depend on the hidden state, so the pointer-disabled comparison is essential.
+
+## Direct comparison
+
+All four [recipes](recipe.py) share the flat writer, one lexical lookup, corrected FP32 linear attention, two historical pages plus the latest page, one set of slot weights, one pointer bias, an autoregressive decoder, the same training-only teacher, and seed 42. The condition comes from the prefix and stays fixed within the loop. The predictive state has 32 slots of width 160 for the 200M model or 256 at 1B scale. It is local to this prediction. The model writes clean tokens only once. All four start with identical weights, 200,693,443 parameters at development scale and 994,395,715 in the larger configuration.
+
+| Pair | Initial state | Transition | Primary comparison |
+|---|---|---|---|
+| P1, P2 | Zero | Add the predicted velocity divided by the number of steps | Two steps against one |
+| D1, D2 | Stateless Gaussian | Cosine DDIM with a velocity prediction | Two steps against one |
+
+For N steps, let δ = π/(2N) and θ = (N − i)δ at zero-based step i. The same time-conditioned cell predicts v from the current state z and the fixed condition. D uses z′ = cos(δ)z − sin(δ)v and predicts a clean endpoint cos(θ)z − sin(θ)v. P uses z′ = z + v/N and predicts z + (N − i)v/N. The auxiliary loss averages endpoint error against a detached projection of the frozen teacher. Clean targets are absent from inference. The existing trainer uses the configuration value `refinement="diffusion"` for all teacher-supervised arms. The explicit `dynamics` field distinguishes residual and DDIM updates. This is continuous latent denoising under endpoint supervision. The decoder does no token diffusion.
+
+## Decisions and costs
+
+The paired comparisons require identical training order, 10B positions per staged run and at least 500 aggregate credited H100-hours per round. Count all teacher execution, validation, I/O and retries in billed cost. Verify 20 warmups and 100 timed updates at every width. The four direct recipes are implemented and CPU-tested. They have no active GPU allocation. Launch requires reconciliation of the ongoing round, a new source release and development panel, and sufficient capacity and remaining budget.
+
+Use identical strict-prefix suffixes to score causal NLL and bytes. Compare intact, shortened, shuffled and evidence-removed prefixes. Include indirect bindings, changed records and arithmetic requiring distant evidence. Score novel answers separately from copied spans. Test feedback removal, pointer removal and forced evidence. Record prefill and decode time, time to first token, peak memory, growing archive size, throughput and GPU-seconds per correct answer at batches 1 and 8. Compare exposure and measured cost separately. Report the teacher overhead at training time. Single-seed gains are exploratory. Preserve sealed panels until admission.
