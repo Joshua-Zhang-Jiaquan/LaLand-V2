@@ -1,0 +1,29 @@
+# Training activity after warmup
+
+Activity records are pending for 131,072 (H1, H2), 262,144 (F1, F2, H1, H2), 524,288 (F1, F2, H1, H2). Missing entries carry no assessment of progress or eligibility.
+
+## Paired activity on eight H100s
+
+Each reader’s 65,536 baseline appears once. Reader links open the paired records and step links open boundary receipts. After 20 warmups we omit the evaluation update from telemetry. Each observed update has equal weight. A sample contains all eight cards within 100 ms in the same update.
+
+Gap is endpoint minus periodic busy. Its 95% interval uses 4,000 circular bootstrap draws of paired updates in blocks of ten. Gaps and changes are in percentage points. Each change subtracts that reader’s 65,536 baseline.
+
+| Reader | Width | Step | Updates | Samples | Endpoint | Periodic | Gap [95%] | Δ periodic | Δ gap |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [F1](evidence/F1-131072.json) | 65,536 | [8,954](../boundary_snapshot/evidence/F1-8954.json) | 99/99 | 698 | 90.62% | 47.96% | +42.66 [+41.52, +43.74] | — | — |
+| [F2](evidence/F2-131072.json) | 65,536 | [8,954](../boundary_snapshot/evidence/F2-8954.json) | 99/99 | 695 | 87.10% | 48.51% | +38.60 [+37.29, +39.86] | — | — |
+| [F1](evidence/F1-131072.json) | 131,072 | [11,002](../boundary_snapshot/evidence/F1-11002.json) | 99/99 | 1,714 | 90.32% | 46.92% | +43.39 [+42.62, +44.13] | -1.03 | +0.73 |
+| [F2](evidence/F2-131072.json) | 131,072 | [11,002](../boundary_snapshot/evidence/F2-11002.json) | 99/99 | 1,751 | 91.40% | 46.43% | +44.97 [+44.46, +45.44] | -2.07 | +6.37 |
+
+## Throughput and sampled board use
+
+Eight-card training rates use the 100 measured update durations. The rate ratio uses the same reader at 65,536. Memory use and power are per-card means. Brackets give the largest sampled memory use on any card. Regular counts observed updates with no sampling gap over three seconds, including the update edges.
+
+| Reader | Width | Positions/s | Rate ratio | GiB/card [peak] | W/card | Est. mJ/position | Regular | Mean capacity used |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| F1 | 65,536 | 74,396 | 1.000× | 8.17 [8.21] | 243.2 | 26.16 | 99/99 | 10.25% |
+| F2 | 65,536 | 74,570 | 1.000× | 8.22 [8.29] | 245.1 | 26.30 | 99/99 | 10.32% |
+| F1 | 131,072 | 59,543 | 0.800× | 8.23 [8.41] | 239.3 | 32.15 | 84/99 | 10.33% |
+| F2 | 131,072 | 59,068 | 0.792× | 8.31 [8.43] | 239.3 | 32.41 | 95/99 | 10.43% |
+
+For each observed update we multiply the sum of the eight boards’ mean sampled power by update duration and divide by physical positions. Polling can miss brief changes. Host and facility energy are excluded. These single-seed comparisons span different training stages. GPU busy alone cannot identify useful throughput or establish a speedup from context length. See the [sampling protocol](README.md).

@@ -4,6 +4,18 @@ The [design](DESIGN.md) fixes the sample, policy and comparisons. The ordinary 1
 
 The statistical unit is a reciprocal pair of histories. There are 36 such pairs, three English and 33 math. Each history is scored in its original form and again after exchanging its distant prefix. The inputs are scheduled training records that first occur after both registered checkpoints. They cannot be used to select weights, rank training recipes or claim held-out performance.
 
+## Before training at 131K
+
+At step 10,882, combining two pointers on a shared decoder reduced NLL by **0.003111 nats** relative to the global pointer on the same FP64 probability calculation. The paired 95% interval was [+0.000860, +0.006130]. Relative to the deployed FP32 path the reduction was 0.003069 [+0.000819, +0.006090]. This is an exploratory baseline on 72 scheduled training histories.
+
+**The combined criterion remains unmet.** The interval against the restricted pointer spanned zero, as did the comparison with the shorter 65K reader and the exchanged-prefix penalty. The equal mixture of both complete archived predictions scored 0.003218 nats better than the single-decoder approach [0.002084, 0.004403]. This motivates keeping its higher workload visible.
+
+The original inputs changed ordered page pairs on 60 of 576 blocks. Of these, 38 improved and 22 worsened. The 516 unchanged blocks contributed exactly zero. All 73,728 deployed and disabled reference log losses matched the earlier archive. The maximum discrepancy against an independent probability assembly was 1.78 × 10⁻¹⁵ nats over 256 checked targets. Two of the eight dense and mutation checks exercised different ordered pairs. The other six verified identical sources.
+
+[Comparisons by position and language](TABLES.md) · [Aggregate record](evidence/step-10882.json) · [Table verifier](table.py)
+
+The primary comparison remains fixed at step 11,394. Run `python -BS -m scope_mix.table` to reproduce the table. Replaying the baseline requires the cumulative receipt `6cecc10db3afecbf279498b60593d98d9017c8ad71cdf38084785c87e4ccc87e` and the original report and receipt below.
+
 ## Work accounting
 
 | Count over one checkpoint | Main predictions | Additional checks | Combined |

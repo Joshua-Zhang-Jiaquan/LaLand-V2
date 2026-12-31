@@ -280,6 +280,23 @@ class Comparison(TestCase):
             path.write_text("".join(invalid))
             with self.assertRaises(ValueError):
                 list(w._groups(path, 0, 6, {}, sha256()))
+        # A slow read bracketed by non-overlapping polls cannot enter
+        # the accepted sample even when all its cards fall inside the step.
+        path.write_text("".join(group(1) + group(3, 4.34) + group(9.35)))
+        accepted, monitor = audit.align(
+            [audit.Window(0, 10, 100)], [w._groups(path, 0, 10, {}, sha256())]
+        )
+        self.assertEqual([s.first for s in accepted[0]], [1, 9.35])
+        self.assertEqual(monitor["skewed_snapshots"], 1)
+        self.assertGreater(monitor["max_board_skew_ms"], 4300)
+        for items in (
+            group(1) + group(3, 4.34) + group(7),
+            group(1) + group(3, 4.34),
+            group(1, 1.1) + group(2, 4.34) + group(9),
+        ):
+            path.write_text("".join(items))
+            with self.assertRaises(ValueError):
+                list(w._groups(path, 0, 10, {}, sha256()))
         path.write_text("".join(group(1) + group(2, 0.2) + group(4, 0.02)))
         accepted, monitor = audit.align(
             [audit.Window(0, 4, 100)], [w._groups(path, 0, 4, {}, sha256())]

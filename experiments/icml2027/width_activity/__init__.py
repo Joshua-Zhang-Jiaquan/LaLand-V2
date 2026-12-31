@@ -85,6 +85,8 @@ def _records(out, arm, stage, receipt):
 def _groups(path, first, last, cards, seal):
     """Retain memory columns alongside the stream passed to activity_phase.align."""
     previous = -math.inf
+    previous_end = None
+    delayed = False
     prior_cards = [-math.inf] * CARDS
     with path.open(newline="") as f:
         reader = csv.reader(f, skipinitialspace=True, strict=True)
@@ -92,9 +94,15 @@ def _groups(path, first, last, cards, seal):
             t = audit._time(group[0][0])
             check(t > previous, "duplicate or reversed monitor time")
             previous = t
+            # A long eight-card read is unusable as a synchronized observation.
+            # Its chronological neighbours must still disambiguate the stream.
+            if delayed:
+                check(t > previous_end, "overlapping delayed monitor sample")
+                delayed = False
             if t > last:
                 break
-            if t < first - 2:
+            if t < first - 2 and audit._time(group[-1][0]) < first:
+                previous_end = audit._time(group[-1][0])
                 continue
             check(
                 all(len(r) == 6 for r in group)
@@ -102,10 +110,14 @@ def _groups(path, first, last, cards, seal):
                 "partial or unordered cards",
             )
             stamps = [audit._time(r[0]) for r in group]
+            delayed = stamps[-1] - t > 2
             check(
-                stamps == sorted(stamps) and stamps[-1] - t <= 2 and t not in cards,
+                stamps == sorted(stamps)
+                and t not in cards
+                and (not delayed or (previous_end is not None and t > previous_end)),
                 "ambiguous snapshot times",
             )
+            previous_end = stamps[-1]
             check(
                 all(x > y for x, y in zip(stamps, prior_cards, strict=True)),
                 "repeated card timestamp",
@@ -122,6 +134,8 @@ def _groups(path, first, last, cards, seal):
             cards[t] = values
             seal.update(snapshot.digest(group).encode())
             yield [(stamp, (b, w)) for stamp, (b, _, _, w) in zip(stamps, values, strict=True)]
+
+        check(not delayed, "unbracketed delayed monitor sample")
 
 
 def _observe(ledger, spans, intervals, receipt):

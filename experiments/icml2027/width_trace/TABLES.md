@@ -1,0 +1,30 @@
+# Matrix work and restart checks at longer widths
+
+The [review inventory](pins.json) contains 2 of 24 possible reader and stop combinations. Missing records carry no decision. A completed profile alone gives no development approval.
+
+## Logical matrix work
+
+We compare the traced second update with the same reader’s [65,536 reference](../width_checks/profile-8954.json) at step 8,836. The expected multiplier uses the recorded linked target count and omits the final segment of each group during outer replay. A compatible total does not establish operator order, hardware efficiency or elapsed time.
+
+| Reader | Width | Step | Linked targets | Compatible replay | Expected ×/update | Observed ×/update | Observed ×/position |
+|---|---:|---:|---:|---|---:|---:|---:|
+| [F1](evidence/F1-11002.json) | 131,072 | 10,884 | 239 | Skip last | 2.39044 | 2.39044 | 1.19522 |
+| [F2](evidence/F2-11002.json) | 131,072 | 10,884 | 239 | Skip last | 2.39047 | 2.39047 | 1.19523 |
+
+## Replay diagnostics
+
+Exact counts cover 11,523 sampled values and six scalar checks per rank and update. Each allocation restarts on two updates across eight ranks. Each width has one eight-rank trace per reader. Stage ends reuse that trace. The maximum differences and alarm cover both checks. A difference above 0.00001 raises an alarm even when the relative bound suffices.
+
+| Reader | Stop | Restart exact /16 | Trace exact /8 | Max sample Δ | Max scalar Δ | Alarm | Sufficient bounds |
+|---|---:|---:|---:|---:|---:|---|---|
+| [F1](evidence/F1-11002.json) | 11,002 | 0 | 0 | 3.71e-10 | 0 | No | Yes |
+| [F2](evidence/F2-11002.json) | 11,002 | 0 | 0 | 9.31e-10 | 0 | No | Yes |
+
+## Allocation clocks
+
+Times are H100-hours. Trainer time runs from one clean exit to the next and equals synchronized optimizer time plus other work. The trace is part of other work and appears only at the profile stop. Stop links open the boundary receipts. The trainer’s gate status requires separate review. Rates cover synchronized training updates. Scheduler billing and eligibility for a training budget require independent accounting.
+
+| Reader | Stop | Status | Updates | Positions/s | Optimizer | Other | Trace within other | Trainer |
+|---|---:|---|---:|---:|---:|---:|---:|---:|
+| F1 | [11,002](../boundary_snapshot/evidence/F1-11002.json) | Profile | 120 | 59,564 | 9.3890 | 0.6557 | 0.1652 | 10.0446 |
+| F2 | [11,002](../boundary_snapshot/evidence/F2-11002.json) | Profile | 120 | 59,049 | 9.4708 | 0.6348 | 0.1636 | 10.1056 |
