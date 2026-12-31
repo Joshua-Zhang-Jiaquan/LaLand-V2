@@ -1,0 +1,15 @@
+# Can the second pointer gather only changed blocks?
+
+Engineering check registered on December 31 after the [shared-decoder baseline](../scope_mix/TABLES.md). On that panel, 75 of 1,152 blocks have a different ordered pair over both views. A dense secondary gather rebuilt 416 blocks because the prototype acts on all eight blocks as soon as one differs. This test measures a compact implementation of exactly that intervention. No parameters or experimental decisions change.
+
+## Inputs and matching
+
+Replay only the 36 already scored F2 reciprocal pairs from step 10,882 at one CPU thread and BF16 autocast. Retain the CPU checkpoint digest, prior reader and ordered route commitments from the original measurements. Do not access any other data. This is an implementation audit with previously observed inputs. It cannot establish language improvements, performance on new inputs or long-context reasoning.
+
+Compare compact and reference addresses within the same forward using the same primary reconstruction, prefix, queries, gate logits and absolute positions. Require exact IDs and validity, exact terms on unchanged blocks, and a maximum tolerance of 0.000002 absolute plus 0.00001 times the reference magnitude on other floating-point terms. Keep the original dense and mutation checks on the first pair in each domain. Reconcile every changed-address flag and all native, disabled, restricted and mixed target scores with the committed archive. Require bitwise equality on global and disabled losses and unchanged predicted probabilities. For the alternate and mixed NLLs report exact counts and maximum differences. Use the same absolute and relative tolerance as for the addresses. Report any violations without using a timing win to override them.
+
+## Time and workload
+
+Time only the alternate pointer reconstruction, including selection, gather, key projections and scatter where applicable. Both functions get the same already prepared inputs. Each changed history receives one untimed call of each, then six consecutive paired timings with three invocations in each order. Histories without changes execute neither alternative, so their timed cost is zero. Do not time the independent correctness audits, mutation or controls. Use the monotonic high-resolution counter in nanoseconds. Retain all individual timings privately, including slow calls.
+
+For the primary comparison take the median of the six observations per algorithm per history, sum over the original and exchanged histories and divide the reference duration by the compact duration. Preserve each reciprocal pair and resample within domain as in the original panel. Compute 10,000 draws with seed 42. Report both orders separately and raw totals as sensitivity checks. Report an undefined ratio if a denominator vanishes. Only describe a measured improvement of this CPU component when all correctness checks pass and the primary lower interval exceeds one. No conclusion about whole-model inference latency, GPU performance, deployment or training cost follows.

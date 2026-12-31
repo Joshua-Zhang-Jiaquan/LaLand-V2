@@ -1,0 +1,10 @@
+# Ordinary language modeling during longer training
+
+All models use the same 256 development documents. The long scoring window always ends at 16,384 tokens. Positive loss differences favor the left reader. Changes compare the difference with the stated earlier step. Extra context gain measures the left reader’s additional improvement from 4K to 16K. Brackets show paired 95% intervals conditional on this training seed.
+
+| Step | Training width | Earlier step | Readers | Left NLL | Right NLL | Right minus left | Change | Extra context gain |
+|---:|---:|---:|---|---:|---:|---|---|---|
+| [11,002](evidence/flat-11002.json) | 131,072 | 10,882 | F2 vs F1 | 3.77416 | 3.79369 | +0.01953 [+0.01273, +0.02652] | +0.00150 [-0.00292, +0.00595] | +0.00065 [-0.00140, +0.00259] |
+| [11,008](evidence/flat-11008.json) | 131,072 | 11,002 | F2 vs F1 | 3.77030 | 3.79051 | +0.02021 [+0.01328, +0.02710] | +0.00068 [-0.00119, +0.00247] | +0.00083 [-0.00117, +0.00270] |
+
+The [full receipts](pins.json) also cover the first slot of every 32-token block, the other slots and the four domain means. These repeated development observations are exploratory.
