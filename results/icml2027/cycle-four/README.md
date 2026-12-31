@@ -227,3 +227,15 @@ The [step 11,394 checkpoint](../../../experiments/icml2027/boundary_snapshot/evi
 H1 passed the [development checks](../../../experiments/icml2027/gate_margins/DECISIONS.md) with 20 region hits and 20 net recoveries per language. The smallest distance was 6,988. Across 392 updates on eight cards H1 trained at 57,607 positions/s. The periodic monitor measured 45.30% activity and 8.22 GiB of memory per device. Sampling only at the end of each update yielded 90.96% activity. The full periodic record is the more useful estimate of sustained usage.
 
 The eight-card H1 continuation passed admission review and started 262K qualification. Its 300-minute reservation covers the next 120 updates. At 21:20 UTC, F1, F2 and H1 were in 262K qualification and H2 was still at 131K. Combined commitments remained at 32 cards.
+
+## December 31 · Separating the cost of history and a second read
+
+F2 can update the exact continuation index across the full prompt while feeding a shorter recent prefix to its neural layers. We compared one and two reads at both neural lengths. The index saw all 130,816 visible positions in each case.
+
+| Measurement | Shorter prefix, one read | Full prefix, two reads | What the comparison covers |
+|---|---:|---:|---|
+| [Loss, step 10,882](../../../experiments/icml2027/read_cost_131/README.md) | 3.169909 | 3.174273 | Nats per forced target on 36 reciprocal pairs, training sources |
+| [Prefill, step 11,394](../../../experiments/icml2027/read_time_131/TABLES.md) | 2.325 s | 4.588 s | Median process CPU time on generated IDs |
+| [Through 64 predictions, step 11,394](../../../experiments/icml2027/read_time_131/TABLES.md) | 20.107 s | 21.411 s | Same CPU timing test, including prefill |
+
+The shorter path saved most of its time before the first prediction. The paired median reduction was 6.1% over the whole request. Removing query two alone did not consistently save time. The timing and loss tests use different inputs and checkpoints. They do not establish a joint quality and speed advantage. The [protocol and execution notes](../../../experiments/icml2027/read_time_131/README.md) document the rejected warmup, host interruption and verification of all completed measurements.
