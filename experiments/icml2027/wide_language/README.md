@@ -2,13 +2,27 @@
 
 [Checkpoint comparisons](TABLES.md) · [Effect definitions](../wide_effect/README.md) · [Evidence checks](../wide_save/README.md)
 
+## At the end of 131K training
+
+F2 had lower 16K loss than F1 at all six checkpoints. At 7,852,516,352 training positions the two readers scored **3.72807 and 3.74246**, respectively. The difference was 0.01439 nats per target [0.00723, 0.02123]. Its point estimate was positive in all four domains, from 0.00315 in QA to 0.02487 in English. English and Chinese contributed most of the difference.
+
+**The advantage persists, but its link to context length is uncertain.** The relative reduction was 0.385%. Its simultaneous 95% band was 0.163% to 0.606%. The band for additional benefit from 4K to 16K included zero at every checkpoint. The change in the ordinary advantage since step 11,002 was −0.00514 nats [−0.01073, −0.00011] with a pointwise interval. The last two observations differ by just two updates and share every development parent.
+
+![Across six observations, F2 reduces 16K loss. Its additional gain from 4K to 16K has a band spanning zero throughout.](margin-11394.svg)
+
+[Accessible table](margin-11394.md) · [Six paired observations](margin-11394.json) · [Design and limits](MARGIN.md)
+
+The [training records](../boundary_snapshot/TABLES.md) put F2 at 134.676 retained optimizer H100-hours compared with 132.866 for F1, a 1.36% overhead. These times include surviving updates from interrupted runs. The [research floor](../stage_account/TABLES.md) excludes those hours. Over the final 392 updates, the eight-card throughput was 58,420 versus 59,963 positions/s. Neither comparison estimates serving cost. Equal-cost interpolation waits for the [complete four-reader grid](../terminal_cost/README.md).
+
+## Earlier observations
+
 At step 11,264, F2 scored 3.73137 and F1 scored 3.74873 on the same 256 ordinary suffixes. The relative reduction was **0.463% [0.279%, 0.644%]**. F2 gained +0.00063 [−0.00130, +0.00247] nats more than F1 when increasing the scoring window from 4K to 16K. The paired change in the absolute advantage since step 11,002 was −0.00217 [−0.00706, +0.00246]. The magnitude required for promotion remains uncertain. All four observations are pointwise.
 
 At step 11,136, F2 scored 3.75075 nats per target on 16K ordinary text and F1 scored 3.76498. The second flat read reduced loss by **0.378% [0.193%, 0.564%]**. The two earlier estimates were 0.515% [0.336%, 0.697%] at 11,002 and 0.533% [0.353%, 0.712%] at 11,008. The estimate at 11,136 falls below the 0.5% target. All three pointwise intervals include that threshold. The gain in nats narrowed by 0.00530 [0.00078, 0.01007] from 11,002 to 11,136.
 
 F2's extra improvement when moving the scoring window from 4K to 16K was +0.00119 [−0.00067, +0.00305] at 11,136. We have evidence for lower ordinary loss on these documents. The extra benefit of longer history remains uncertain. Context beyond 16K needs a separate test.
 
-The [six-checkpoint analysis](MARGIN.md) was fixed after the first two paired scores and the F1 score at 11,136 were known. The [first report](margin-11136.json) covered three comparisons. The [updated report](margin-11264.json) covers four. Simultaneous intervals for each metric require all six checkpoints.
+The [six-checkpoint analysis](MARGIN.md) was fixed after the first two paired scores and the F1 score at 11,136 were known. The [first report](margin-11136.json) covered three comparisons. The following reports covered [four](margin-11264.json) and [five](margin-11392.json). We first computed simultaneous intervals with all six observations.
 
 These checkpoints share seed 42 and the same data order. Step 11,002 ended the first 120 updates at width 131,072. Step 11,008 is six updates later. Comparing these observations does not isolate a training width effect. It includes the additional exposure, differences in optimizer state and the stage schedule. At each width we compare the two profiles with their immediate predecessor. Ordinary saves use the initial 120-update profile at their training width as the reference. The 256 documents and 256 targets per document are reused throughout development. The pointwise intervals describe variation in this panel, without a sequential testing correction. No result on this page changes the training gate.
 
@@ -17,6 +31,9 @@ These checkpoints share seed 42 and the same data order. Step 11,002 ended the f
 Use the experiment directory and one CPU thread. The public command checks the entire receipt inventory against the published hashes, linked stage observations, signed domain and slot means and difference identities.
 
 ~~~sh
+PIN=72ff95856b97ae7271902bd742412b1e120b7c8e46622ce06e8dbcca590364f2
+python -BS -m wide_language.plot --sha256 "$PIN" | cmp - wide_language/margin-11394.svg
+python -BS -m wide_language.plot --sha256 "$PIN" --format markdown | cmp - wide_language/margin-11394.md
 python -B -m wide_language.table | cmp - wide_language/TABLES.md
 python -B -W error -m unittest discover -s wide_language/tests
 ~~~

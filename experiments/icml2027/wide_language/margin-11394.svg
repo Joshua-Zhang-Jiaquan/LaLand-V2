@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="495" viewBox="0 0 850 495" role="img" aria-labelledby="title description">
+<title id="title">F2 versus F1 during 131K training</title>
+<desc id="description">Six paired development checkpoints from one training seed. Positive values favor F2. Left, percent reduction in 16K loss. Right, extra loss reduction from scoring at 16K instead of 4K in nats per target. The 16K band is above zero at 6 of 6 steps. The extra gain band includes zero at 6 of 6. The 16K estimate reaches 0.5% at 2 of 6 steps. Its simultaneous lower bound exceeds 0.5% at 0 of 6.</desc>
+<rect width="850" height="495" fill="#ffffff"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="20.00" y="31" font-size="22" fill="#172e43" font-weight="700" text-anchor="start">F2 versus F1 during 131K training</text>
+<text x="830.00" y="30" font-size="14" fill="#086959" font-weight="700" text-anchor="end">Exploratory  ·  one training seed</text>
+<text x="20.00" y="55" font-size="14" fill="#172e43" font-weight="400" text-anchor="start">Scores use 4K and 16K windows on the same 256 development documents. Positive values favor F2.</text>
+<line x1="26.00" y1="75" x2="58.00" y2="75" stroke="#086959" stroke-width="4"/>
+<circle cx="42.00" cy="75" r="5.5" fill="#086959" stroke="white" stroke-width="1.5"/>
+<line x1="20.00" y1="91" x2="64.00" y2="91" stroke="#45596d" stroke-width="1.8"/>
+<line x1="20.00" y1="87" x2="20.00" y2="95" stroke="#45596d" stroke-width="1.8"/>
+<line x1="64.00" y1="87" x2="64.00" y2="95" stroke="#45596d" stroke-width="1.8"/>
+<text x="76.00" y="80" font-size="13" fill="#172e43" font-weight="400" text-anchor="start">Estimate and pointwise 95% interval</text>
+<text x="76.00" y="96" font-size="13" fill="#172e43" font-weight="400" text-anchor="start">Simultaneous 95% band across six steps</text>
+<line x1="478.00" y1="78" x2="518.00" y2="78" stroke="#45596d" stroke-width="1.5"/>
+<text x="529.00" y="82" font-size="13" fill="#172e43" font-weight="400" text-anchor="start">Zero difference</text>
+<line x1="664.00" y1="78" x2="704.00" y2="78" stroke="#ab530e" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="715.00" y="82" font-size="13" fill="#172e43" font-weight="400" text-anchor="start">0.5% target</text>
+<line x1="19.00" y1="106" x2="831.00" y2="106" stroke="#b5c5ce" stroke-width="1"/>
+<text x="20.00" y="164" font-size="13" fill="#45596d" font-weight="700" text-anchor="start">Step</text>
+<rect x="12" y="174" width="826" height="42" fill="#f1f5f7"/>
+<text x="20.00" y="199" font-size="14" fill="#172e43" font-weight="700" text-anchor="start">11,002</text>
+<text x="20.00" y="241" font-size="14" fill="#172e43" font-weight="700" text-anchor="start">11,008</text>
+<rect x="12" y="258" width="826" height="42" fill="#f1f5f7"/>
+<text x="20.00" y="283" font-size="14" fill="#172e43" font-weight="700" text-anchor="start">11,136</text>
+<text x="20.00" y="325" font-size="14" fill="#172e43" font-weight="700" text-anchor="start">11,264</text>
+<rect x="12" y="342" width="826" height="42" fill="#f1f5f7"/>
+<text x="20.00" y="367" font-size="14" fill="#172e43" font-weight="700" text-anchor="start">11,392</text>
+<text x="20.00" y="409" font-size="14" fill="#172e43" font-weight="700" text-anchor="start">11,394</text>
+<line x1="445.00" y1="114" x2="445.00" y2="425" stroke="#c9d5dd" stroke-width="1"/>
+<text x="95.00" y="126" font-size="16" fill="#172e43" font-weight="700" text-anchor="start">A   Relative 16K loss reduction</text>
+<text x="95.00" y="145" font-size="13" fill="#45596d" font-weight="400" text-anchor="start">One minus F2 / F1 mean loss (%)</text>
+<text x="428.00" y="164" font-size="13" fill="#45596d" font-weight="700" text-anchor="end">Estimate</text>
+<text x="110.68" y="164" font-size="13" fill="#45596d" font-weight="400" text-anchor="middle">0</text>
+<text x="181.89" y="164" font-size="13" fill="#45596d" font-weight="400" text-anchor="middle">0.25</text>
+<line x1="181.89" y1="174" x2="181.89" y2="426" stroke="#cfdae2" stroke-width="1"/>
+<text x="253.11" y="164" font-size="13" fill="#ab530e" font-weight="400" text-anchor="middle">0.5</text>
+<text x="324.32" y="164" font-size="13" fill="#45596d" font-weight="400" text-anchor="middle">0.75</text>
+<line x1="324.32" y1="174" x2="324.32" y2="426" stroke="#cfdae2" stroke-width="1"/>
+<line x1="110.68" y1="174" x2="110.68" y2="426" stroke="#45596d" stroke-width="1.5"/>
+<line x1="253.11" y1="174" x2="253.11" y2="426" stroke="#ab530e" stroke-width="1.8" stroke-dasharray="5 4"/>
+<g>
+<title>Step 11,002 · A   Relative 16K loss reduction · pointwise 95% +0.3361 to +0.6974 · simultaneous 95% +0.3004 to +0.7295</title>
+<line x1="206.43" y1="189" x2="309.35" y2="189" stroke="#086959" stroke-width="4"/>
+<circle cx="257.36" cy="189" r="5.5" fill="#086959" stroke="white" stroke-width="1.5"/>
+<line x1="196.24" y1="200" x2="318.47" y2="200" stroke="#45596d" stroke-width="1.8"/>
+<line x1="196.24" y1="196" x2="196.24" y2="204" stroke="#45596d" stroke-width="1.8"/>
+<line x1="318.47" y1="196" x2="318.47" y2="204" stroke="#45596d" stroke-width="1.8"/>
+<text x="428.00" y="199" font-size="14" fill="#172e43" font-weight="700" text-anchor="end">+0.5149</text>
+</g>
+<g>
+<title>Step 11,008 · A   Relative 16K loss reduction · pointwise 95% +0.3527 to +0.7122 · simultaneous 95% +0.3183 to +0.7482</title>
+<line x1="211.16" y1="231" x2="313.56" y2="231" stroke="#086959" stroke-width="4"/>
+<circle cx="262.58" cy="231" r="5.5" fill="#086959" stroke="white" stroke-width="1.5"/>
+<line x1="201.35" y1="242" x2="323.81" y2="242" stroke="#45596d" stroke-width="1.8"/>
+<line x1="201.35" y1="238" x2="201.35" y2="246" stroke="#45596d" stroke-width="1.8"/>
+<line x1="323.81" y1="238" x2="323.81" y2="246" stroke="#45596d" stroke-width="1.8"/>
+<text x="428.00" y="241" font-size="14" fill="#172e43" font-weight="700" text-anchor="end">+0.5333</text>
+</g>
+<g>
+<title>Step 11,136 · A   Relative 16K loss reduction · pointwise 95% +0.1933 to +0.5636 · simultaneous 95% +0.1564 to +0.5996</title>
+<line x1="165.75" y1="273" x2="271.22" y2="273" stroke="#086959" stroke-width="4"/>
+<circle cx="218.35" cy="273" r="5.5" fill="#086959" stroke="white" stroke-width="1.5"/>
+<line x1="155.24" y1="284" x2="281.46" y2="284" stroke="#45596d" stroke-width="1.8"/>
+<line x1="155.24" y1="280" x2="155.24" y2="288" stroke="#45596d" stroke-width="1.8"/>
+<line x1="281.46" y1="280" x2="281.46" y2="288" stroke="#45596d" stroke-width="1.8"/>
+<text x="428.00" y="283" font-size="14" fill="#172e43" font-weight="700" text-anchor="end">+0.3780</text>
+</g>
+<g>
+<title>Step 11,264 · A   Relative 16K loss reduction · pointwise 95% +0.2785 to +0.6436 · simultaneous 95% +0.2459 to +0.6805</title>
+<line x1="190.01" y1="315" x2="294.01" y2="315" stroke="#086959" stroke-width="4"/>
+<circle cx="242.62" cy="315" r="5.5" fill="#086959" stroke="white" stroke-width="1.5"/>
+<line x1="180.72" y1="326" x2="304.52" y2="326" stroke="#45596d" stroke-width="1.8"/>
+<line x1="180.72" y1="322" x2="180.72" y2="330" stroke="#45596d" stroke-width="1.8"/>
+<line x1="304.52" y1="322" x2="304.52" y2="330" stroke="#45596d" stroke-width="1.8"/>
+<text x="428.00" y="325" font-size="14" fill="#172e43" font-weight="700" text-anchor="end">+0.4632</text>
+</g>
+<g>
+<title>Step 11,392 · A   Relative 16K loss reduction · pointwise 95% +0.1931 to +0.5702 · simultaneous 95% +0.1622 to +0.6082</title>
+<line x1="165.68" y1="357" x2="273.11" y2="357" stroke="#086959" stroke-width="4"/>
+<circle cx="220.40" cy="357" r="5.5" fill="#086959" stroke="white" stroke-width="1.5"/>
+<line x1="156.88" y1="368" x2="283.91" y2="368" stroke="#45596d" stroke-width="1.8"/>
+<line x1="156.88" y1="364" x2="156.88" y2="372" stroke="#45596d" stroke-width="1.8"/>
+<line x1="283.91" y1="364" x2="283.91" y2="372" stroke="#45596d" stroke-width="1.8"/>
+<text x="428.00" y="367" font-size="14" fill="#172e43" font-weight="700" text-anchor="end">+0.3852</text>
+</g>
+<g>
+<title>Step 11,394 · A   Relative 16K loss reduction · pointwise 95% +0.1942 to +0.5664 · simultaneous 95% +0.1633 to +0.6057</title>
+<line x1="165.99" y1="399" x2="272.01" y2="399" stroke="#086959" stroke-width="4"/>
+<circle cx="220.22" cy="399" r="5.5" fill="#086959" stroke="white" stroke-width="1.5"/>
+<line x1="157.21" y1="410" x2="283.23" y2="410" stroke="#45596d" stroke-width="1.8"/>
+<line x1="157.21" y1="406" x2="157.21" y2="414" stroke="#45596d" stroke-width="1.8"/>
+<line x1="283.23" y1="406" x2="283.23" y2="414" stroke="#45596d" stroke-width="1.8"/>
+<text x="428.00" y="409" font-size="14" fill="#172e43" font-weight="700" text-anchor="end">+0.3845</text>
+</g>
+<text x="473.00" y="126" font-size="16" fill="#172e43" font-weight="700" text-anchor="start">B   Extra benefit from 4K to 16K</text>
+<text x="473.00" y="145" font-size="13" fill="#45596d" font-weight="400" text-anchor="start">F2 minus F1 loss reduction (nats per target)</text>
+<text x="830.00" y="164" font-size="13" fill="#45596d" font-weight="700" text-anchor="end">Estimate</text>
+<text x="493.56" y="164" font-size="13" fill="#45596d" font-weight="400" text-anchor="middle">−0.002</text>
+<line x1="493.56" y1="174" x2="493.56" y2="426" stroke="#cfdae2" stroke-width="1"/>
+<text x="570.86" y="164" font-size="13" fill="#45596d" font-weight="400" text-anchor="middle">0</text>
+<text x="648.16" y="164" font-size="13" fill="#45596d" font-weight="400" text-anchor="middle">0.002</text>
+<line x1="648.16" y1="174" x2="648.16" y2="426" stroke="#cfdae2" stroke-width="1"/>
+<line x1="570.86" y1="174" x2="570.86" y2="426" stroke="#45596d" stroke-width="1.5"/>
+<g>
+<title>Step 11,002 · B   Extra benefit from 4K to 16K · pointwise 95% −0.001405 to +0.002587 · simultaneous 95% −0.001803 to +0.003104</title>
+<line x1="516.57" y1="189" x2="670.84" y2="189" stroke="#086959" stroke-width="4"/>
+<circle cx="596.00" cy="189" r="5.5" fill="#086959" stroke="white" stroke-width="1.5"/>
+<line x1="501.16" y1="200" x2="690.85" y2="200" stroke="#45596d" stroke-width="1.8"/>
+<line x1="501.16" y1="196" x2="501.16" y2="204" stroke="#45596d" stroke-width="1.8"/>
+<line x1="690.85" y1="196" x2="690.85" y2="204" stroke="#45596d" stroke-width="1.8"/>
+<text x="830.00" y="199" font-size="14" fill="#172e43" font-weight="700" text-anchor="end">+0.000650</text>
+</g>
+<g>
+<title>Step 11,008 · B   Extra benefit from 4K to 16K · pointwise 95% −0.001175 to +0.002701 · simultaneous 95% −0.001544 to +0.003198</title>
+<line x1="525.46" y1="231" x2="675.27" y2="231" stroke="#086959" stroke-width="4"/>
+<circle cx="602.83" cy="231" r="5.5" fill="#086959" stroke="white" stroke-width="1.5"/>
+<line x1="511.19" y1="242" x2="694.46" y2="242" stroke="#45596d" stroke-width="1.8"/>
+<line x1="511.19" y1="238" x2="511.19" y2="246" stroke="#45596d" stroke-width="1.8"/>
+<line x1="694.46" y1="238" x2="694.46" y2="246" stroke="#45596d" stroke-width="1.8"/>
+<text x="830.00" y="241" font-size="14" fill="#172e43" font-weight="700" text-anchor="end">+0.000827</text>
+</g>
+<g>
+<title>Step 11,136 · B   Extra benefit from 4K to 16K · pointwise 95% −0.000674 to +0.003049 · simultaneous 95% −0.001095 to +0.003475</title>
+<line x1="544.80" y1="273" x2="688.70" y2="273" stroke="#086959" stroke-width="4"/>
+<circle cx="616.85" cy="273" r="5.5" fill="#086959" stroke="white" stroke-width="1.5"/>
+<line x1="528.53" y1="284" x2="705.18" y2="284" stroke="#45596d" stroke-width="1.8"/>
+<line x1="528.53" y1="280" x2="528.53" y2="288" stroke="#45596d" stroke-width="1.8"/>
+<line x1="705.18" y1="280" x2="705.18" y2="288" stroke="#45596d" stroke-width="1.8"/>
+<text x="830.00" y="283" font-size="14" fill="#172e43" font-weight="700" text-anchor="end">+0.001190</text>
+</g>
+<g>
+<title>Step 11,264 · B   Extra benefit from 4K to 16K · pointwise 95% −0.001297 to +0.002473 · simultaneous 95% −0.001678 to +0.002936</title>
+<line x1="520.71" y1="315" x2="666.45" y2="315" stroke="#086959" stroke-width="4"/>
+<circle cx="595.16" cy="315" r="5.5" fill="#086959" stroke="white" stroke-width="1.5"/>
+<line x1="505.99" y1="326" x2="684.34" y2="326" stroke="#45596d" stroke-width="1.8"/>
+<line x1="505.99" y1="322" x2="505.99" y2="330" stroke="#45596d" stroke-width="1.8"/>
+<line x1="684.34" y1="322" x2="684.34" y2="330" stroke="#45596d" stroke-width="1.8"/>
+<text x="830.00" y="325" font-size="14" fill="#172e43" font-weight="700" text-anchor="end">+0.000629</text>
+</g>
+<g>
+<title>Step 11,392 · B   Extra benefit from 4K to 16K · pointwise 95% −0.001695 to +0.002433 · simultaneous 95% −0.002058 to +0.003032</title>
+<line x1="505.35" y1="357" x2="664.89" y2="357" stroke="#086959" stroke-width="4"/>
+<circle cx="589.68" cy="357" r="5.5" fill="#086959" stroke="white" stroke-width="1.5"/>
+<line x1="491.31" y1="368" x2="688.05" y2="368" stroke="#45596d" stroke-width="1.8"/>
+<line x1="491.31" y1="364" x2="491.31" y2="372" stroke="#45596d" stroke-width="1.8"/>
+<line x1="688.05" y1="364" x2="688.05" y2="372" stroke="#45596d" stroke-width="1.8"/>
+<text x="830.00" y="367" font-size="14" fill="#172e43" font-weight="700" text-anchor="end">+0.000487</text>
+</g>
+<g>
+<title>Step 11,394 · B   Extra benefit from 4K to 16K · pointwise 95% −0.001775 to +0.002375 · simultaneous 95% −0.002123 to +0.002942</title>
+<line x1="502.25" y1="399" x2="662.67" y2="399" stroke="#086959" stroke-width="4"/>
+<circle cx="586.69" cy="399" r="5.5" fill="#086959" stroke="white" stroke-width="1.5"/>
+<line x1="488.82" y1="410" x2="684.57" y2="410" stroke="#45596d" stroke-width="1.8"/>
+<line x1="488.82" y1="406" x2="488.82" y2="414" stroke="#45596d" stroke-width="1.8"/>
+<line x1="684.57" y1="406" x2="684.57" y2="414" stroke="#45596d" stroke-width="1.8"/>
+<text x="830.00" y="409" font-size="14" fill="#172e43" font-weight="700" text-anchor="end">+0.000410</text>
+</g>
+<line x1="19.00" y1="426" x2="831.00" y2="426" stroke="#b5c5ce" stroke-width="1"/>
+<text x="20.00" y="447" font-size="14" fill="#172e43" font-weight="700" text-anchor="start">The 16K band is above zero at 6 of 6 steps. The extra gain band includes zero at 6 of 6.</text>
+<text x="20.00" y="468" font-size="14" fill="#172e43" font-weight="400" text-anchor="start">The 16K estimate reaches 0.5% at 2 of 6 steps. Its simultaneous lower bound exceeds 0.5% at 0 of 6.</text>
+<text x="20.00" y="487" font-size="13" fill="#45596d" font-weight="400" text-anchor="start">Each metric has its own approximate simultaneous band from 10,000 paired document resamples.</text>
+</g>
+</svg>

@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**Flat readers after 131K training.** F2's ordinary development loss was [0.3845% below F1](cycle-four/README.md#december-31--flat-readers-after-131k-training) at step 11,394. All six matched estimates favored F2. None resolved the extra benefit of extending 4K to 16K. [Qwen3.5-4B still leads](../../experiments/icml2027/shared_stages/TRAJECTORY.md) on all 16 shared 4K texts.
+
 **During 131K training.** The two flat readers reached step 11,264. F2 leads F1 by [0.463% on ordinary text](../../experiments/icml2027/wide_language/README.md). The 95% interval includes the 0.5% target. The [mechanism checks](cycle-four/README.md#december-31--ordinary-language-at-11264) separate distant memory, the second query and the cost of exact history lookup. These are development observations.
 
 **First 131K profile.** At the same 7.0304B positions F2 leads F1 on ordinary 16K prediction by 0.01953 nats per target. All four readers score worse with all 131K positions than with 4K on [constructed development histories](../../experiments/icml2027/window_gain/SUMMARY.md). H2 picks the latest version of a fact in 35 of 40 cases. These results come from one training seed.

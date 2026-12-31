@@ -201,3 +201,21 @@ F1 completed step 11,394 at **7,852,516,352 training positions**. Its ordinary 1
 [The checkpoint receipt](../../../experiments/icml2027/boundary_snapshot/evidence/F1-11394.json) matched two reconstructions. Its [training decision](../../../experiments/icml2027/gate_margins/DECISIONS.md) includes 20 of 20 region hits and 20 net recoveries in each of English and Chinese. The minimum gap was 6,988 positions. This gate permits the next width check. It does not show retrieval at the maximum length.
 
 The last 392 updates averaged 59,963 positions/s across eight H100s. End-of-update samples averaged 88.42% busy. The periodic monitor recorded **46.11% busy and 8.14 GiB in use per GPU**. End-of-update readings would substantially overstate activity. [Both restart and trace checks](../../../experiments/icml2027/width_trace/TABLES.md) passed their numerical tolerances.
+
+## December 31 · Flat readers after 131K training
+
+F2 passed [step 11,394](../../../experiments/icml2027/boundary_snapshot/evidence/F2-11394.json) with the same 7,852,516,352 training positions as F1. Its gate also recorded 20 of 20 region hits and 20 net recoveries in each language with a shortest gap of 6,988 positions. Both readers entered 262K qualification.
+
+**F2 leads on ordinary development loss.** On 256 common documents F2 scored 3.72807 nats per target and F1 scored 3.74246 at 16K. The reduction was 0.3845% with a simultaneous 95% band of 0.1633% to 0.6057%. All [six matched steps](../../../experiments/icml2027/wide_language/margin-11394.md) had positive lower bounds. No lower bound exceeded the 0.5% target. Going from 4K to 16K added 0.000410 nats of benefit to F2 relative to F1 [−0.002123, +0.002942]. This separate band included zero at all six steps. Both comparisons reuse a single training seed.
+
+![Ordinary development loss and additional context gain](../../../experiments/icml2027/wide_language/margin-11394.svg)
+
+**The absolute gap remains large.** The [separate shared-text comparison](../../../experiments/icml2027/shared_stages/TRAJECTORY.md) used identical 4K windows for F2 and Qwen3.5-4B. The native gap fell from 0.79135 at 9,728 to 0.74368 bits per target byte at 11,394. Qwen remained ahead on all 16 texts. The F2 pointer helped on every text. With an online cache available to both models Qwen led by 0.61097 bits per target byte.
+
+F2 averaged 58,420 positions/s across the last 392 updates versus F1's 59,963. The periodic monitor measured 45.94% busy and 8.18 GiB per GPU for F2. These measurements cover the end of 131K training. The 262K profiles and their costs are separate.
+
+## December 31 · Two continuous sources before 262K training
+
+The [earlier reading](../../../experiments/icml2027/source_262/TABLES.md) covers the only two eligible long training sources in the audited packet. Each contributes four overlapping windows and 1,024 scored tokens. With the pointer active, F2 lost 0.002510 and 0.002139 nats per target by extending 262,144 tokens to 266,240. Exchanging the remote opening with text from the other domain slightly improved predictions on both. Disabling F2's second query on the full view also improved both, by 0.001228 and 0.000609 nats. The native model missed both directional tests on each source.
+
+These are small CPU BF16 differences with a cross-domain donor. The primary comparison uses the same texts and thresholds after the 262K stage, at step 11,650. These training examples cannot establish a population effect, qualify a run or select a model.

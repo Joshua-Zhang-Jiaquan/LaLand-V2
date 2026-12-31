@@ -16,7 +16,15 @@ Each member contributes four windows with four disjoint 256-token targets. Measu
 
 The nearest exchanged position lies 262,145 tokens before the first target. The short view and all its target positions are byte-identical to the corresponding suffixes of both alternatives. The extra 256-token buffer immediately before the short view protects the local writer from the exchange. Since the donor comes from another domain, a shift in vocabulary or topic could explain a response to swapping the opening.
 
-Use the same checkpoint to predict each view. Native F1 is a separately trained single-reader control. Native F2 uses the residual second query. F2 first-only disables that correction in the same trained weights. Turn the direct pointer off separately in every case. The primary question at 11,650 is whether F2 with the pointer active beats both the short and exchanged views on **each** source. Require a separate gain in both contrasts on each source to attribute an advantage to the second query. An earlier matched comparison at 11,394 uses the same two records. Neither checkpoint has yet been scored here.
+Use the same checkpoint to predict each view. Native F1 is a separately trained single-reader control. Native F2 uses the residual second query. F2 first-only disables that correction in the same trained weights. Turn the direct pointer off separately in every case. The primary question at 11,650 is whether F2 with the pointer active beats both the short and exchanged views on **each** source. Require a separate gain in both contrasts on each source to attribute an advantage to the second query. An earlier matched comparison at 11,394 uses the same two records. [The interim reading is available](TABLES.md).
+
+## Earlier reading after 131K training
+
+At [step 11,394](evidence/step-11394.json), keeping the longer opening **increased** F2 loss on both sources. Full minus short was +0.002510 nats per target on A and +0.002139 on B. Replacing the first 3,840 tokens with the other source's opening slightly improved loss on both. The intact view therefore missed both directional predictions on each source.
+
+Disabling the residual second query reduced full-view loss by 0.001228 on A and 0.000609 on B. Turning off the pointer changed the direction of the exchange contrast, but full history remained worse than short on both sources. The fine differences come from CPU BF16 scores and may be sensitive to precision. The [full table](TABLES.md) includes F1, all pointer controls and the two query contrasts.
+
+These two training documents were scored before the model trained at 262K. **Step 11,650 is the registered primary measurement.** Neither reading can show population performance.
 
 ## Verification and work
 

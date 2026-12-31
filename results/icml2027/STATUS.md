@@ -907,3 +907,7 @@ The [two-source training study](../../experiments/icml2027/source_262/README.md)
 ## 2026-12-31 20:48 UTC
 
 [F1 finished 131K training](cycle-four/README.md#december-31--first-131k-completion). Its eight-card qualification for 262K was queued. The three other 131K continuations were active. [Two CPU replays](../../experiments/icml2027/state_device/README.md#generated-distributed-restart) checked the new predictive-state adapter on four tiny students after an explicit checkpoint reload. The active four readers retain the original trainer.
+
+## 2026-12-31 21:06 UTC
+
+The two flat readers [completed 131K training](cycle-four/README.md#december-31--flat-readers-after-131k-training) and moved into 262K qualification. F2's 16K loss reduction was 0.3845% at the last step. The effect specific to increasing context from 4K to 16K remains unresolved. Its native loss on the [Qwen comparison](../../experiments/icml2027/shared_stages/TRAJECTORY.md) was 1.30816 against 0.56448 bits per target byte. Confirmation and test remain sealed.

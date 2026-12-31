@@ -1,8 +1,25 @@
 # F2 against Qwen3.5-4B on identical text
 
+[Score trajectory through step 11,394](TRAJECTORY.md) · [F2 measurements](evidence/f2-11394.json) · [Training record](../boundary_snapshot/evidence/F2-11394.json)
+
+**Qwen3.5-4B had lower loss on all 16 texts.** F2 reduced the gap on 14 texts between steps 9,728 and 11,394. The mean reduction was 0.04767 bits per target byte [0.03044, 0.08072]. The evidence is limited to these repeatedly scored 4K development windows. Training continued for additional positions as the training width increased.
+
+## Step 11,394 after 7,852,516,352 training positions
+
+| Policy | F2 | F2 with pointer off | Qwen | F2 minus Qwen [paired 95% interval] |
+|---|---:|---:|---:|---:|
+| Native | 1.30816 | 1.41378 | 0.56448 | +0.74368 [+0.63020, +0.90524] |
+| Online cache on both | 1.17416 | 1.21202 | 0.56319 | +0.61097 [+0.50877, +0.73995] |
+
+Keeping the native pointer reduced F2 loss on all 16 texts, averaging 0.10562 [0.04132, 0.27033]. Applying the same online cache to both models narrowed their gap by 0.13271 [0.06764, 0.21948]. The online cache exploits tokens already seen in the prefix. It is an inference control. The result cannot establish a benefit from remote history or separate the effects of training duration and context length. See the [matched long-context comparison](../wide_language/README.md) for a separate test.
+
+Rebuild the complete trajectory with `python -BS -m shared_stages.curve` from `experiments/icml2027`. The command checks the saved panel, the four policies on both models, the historical reference, and the F2 training gates.
+
+## Previous comparison
+
 [All four readers at 10,882](evidence/all-10882.json) · [Four-reader comparison](../stage_65/TABLES.md)
 
-**Qwen3.5-4B still had lower loss on all 16 texts.** At the end of 65K training, F2 used 1.34122 bits per target byte. Qwen used 0.56448. Their gap declined by an estimated 0.01461 since step 9,728. The paired interval includes zero. The shared online cache reduced the gap by 0.14116 [0.07455, 0.23081] at the new checkpoint.
+At the end of 65K training, F2 used 1.34122 bits per target byte. Qwen used 0.56448. Their gap declined by an estimated 0.01461 since step 9,728. The paired interval includes zero. The shared online cache reduced the gap by 0.14116 [0.07455, 0.23081] at the new checkpoint.
 
 [Design](DESIGN.md) · [F2 at step 10,882](evidence/f2-10882.json) · [Earlier matched result](../shared_overlay/README.md) · [Training boundary](../boundary_snapshot/evidence/F2-10882.json)
 
