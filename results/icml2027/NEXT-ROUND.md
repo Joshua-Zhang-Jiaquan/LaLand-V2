@@ -2,6 +2,10 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
+**December 31, 21:20 UTC.** Continue the existing [four readers](cycle-four/README.md#december-31--h1-completes-131k-training). Measure [whether a shorter neural read can retain language quality](../../experiments/icml2027/read_cost_131/DESIGN.md) with the same sparse history. Preserve the negative interim result on [two continuous histories beyond 262K](../../experiments/icml2027/source_262/TABLES.md) and retest at the registered pre-exposure checkpoint.
+
+Recompute the [student capacity bounds](../../experiments/icml2027/state_admission/TABLES.md) on actual closing receipts before a new round. Staggering releases unused reservations. It cannot recover hours already consumed. The single-pair calculation exposes the sensitivity to student count. No change to the four-student proposal, phase allocations or 500-hour floor follows from it.
+
 **December 31.** [Round four](cycle-four/README.md) completed 65K training. At that point F2 led on ordinary language loss and H1 on recalled revisions. A second query and a second learned state update are different interventions. Keep seed 42 fixed. [Training credit](../../experiments/icml2027/stage_account/TABLES.md) counts completed allocations only.
 
 **After 131K qualification.** F2 leads on absolute loss while H2 handles more revisions. The [matched comparison](../../experiments/icml2027/window_gain/SUMMARY.md) finds a 131K loss penalty in all four models. First complete the current gated comparison. Reconcile the [student budget](../../experiments/icml2027/state_cost/README.md) before another training round. All six modeled scenarios leave less room than four simultaneous 262K student qualifications would require. Check staggered admission and measured end-to-end training rates separately. The [candidate optimization](../../experiments/icml2027/state_speed/README.md) has only been measured on CPU.

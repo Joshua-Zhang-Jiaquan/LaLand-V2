@@ -911,3 +911,7 @@ The [two-source training study](../../experiments/icml2027/source_262/README.md)
 ## 2026-12-31 21:06 UTC
 
 The two flat readers [completed 131K training](cycle-four/README.md#december-31--flat-readers-after-131k-training) and moved into 262K qualification. F2's 16K loss reduction was 0.3845% at the last step. The effect specific to increasing context from 4K to 16K remains unresolved. Its native loss on the [Qwen comparison](../../experiments/icml2027/shared_stages/TRAJECTORY.md) was 1.30816 against 0.56448 bits per target byte. Confirmation and test remain sealed.
+
+## 2026-12-31 21:20 UTC
+
+[H1 finished 131K](cycle-four/README.md#december-31--h1-completes-131k-training) and joined F1 and F2 in 262K qualification. H2 remained at 131K. All 32 cards were active at the snapshot. [Admission calculations](../../experiments/icml2027/state_admission/TABLES.md) include a separate bound allowing partial pauses. No predictive student or confirmation job was requested.

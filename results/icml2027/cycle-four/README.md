@@ -219,3 +219,11 @@ F2 averaged 58,420 positions/s across the last 392 updates versus F1's 59,963. T
 The [earlier reading](../../../experiments/icml2027/source_262/TABLES.md) covers the only two eligible long training sources in the audited packet. Each contributes four overlapping windows and 1,024 scored tokens. With the pointer active, F2 lost 0.002510 and 0.002139 nats per target by extending 262,144 tokens to 266,240. Exchanging the remote opening with text from the other domain slightly improved predictions on both. Disabling F2's second query on the full view also improved both, by 0.001228 and 0.000609 nats. The native model missed both directional tests on each source.
 
 These are small CPU BF16 differences with a cross-domain donor. The primary comparison uses the same texts and thresholds after the 262K stage, at step 11,650. These training examples cannot establish a population effect, qualify a run or select a model.
+
+## December 31 · H1 completes 131K training
+
+The [step 11,394 checkpoint](../../../experiments/icml2027/boundary_snapshot/evidence/H1-11394.json) and its development record were reconstructed twice. H1 scored 3.88086 nats per target on the ordinary 16K panel, behind F1 at 3.74246 and F2 at 3.72807. H1's 4K loss was 3.87305. All three readers had processed 7,852,516,352 training positions. The matched four-way comparison awaits H2.
+
+H1 passed the [development checks](../../../experiments/icml2027/gate_margins/DECISIONS.md) with 20 region hits and 20 net recoveries per language. The smallest distance was 6,988. Across 392 updates on eight cards H1 trained at 57,607 positions/s. The periodic monitor measured 45.30% activity and 8.22 GiB of memory per device. Sampling only at the end of each update yielded 90.96% activity. The full periodic record is the more useful estimate of sustained usage.
+
+The eight-card H1 continuation passed admission review and started 262K qualification. Its 300-minute reservation covers the next 120 updates. At 21:20 UTC, F1, F2 and H1 were in 262K qualification and H2 was still at 131K. Combined commitments remained at 32 cards.
