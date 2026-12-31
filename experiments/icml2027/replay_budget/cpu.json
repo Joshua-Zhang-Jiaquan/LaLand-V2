@@ -1,0 +1,517 @@
+{
+  "cpu_bfloat16": {
+    "F1": {
+      "steps": [
+        {
+          "clipped": "62695e8b28037eb43eef9a93847a7df7a3c505f11873f7b9d5fff704334560a4",
+          "norm": 6.783767223358154,
+          "pre_clip": "973d41de717f481240a33837a9d34e8a41d654e91ebb55e609492c4d3eb0d197",
+          "weights": "44aba3ca8c4033ffd527ddc906c4615ef4b8dd69ec53a866782ecba24d479cb4"
+        },
+        {
+          "clipped": "16f9a442678445547845ba120a9233672e096882dc60f4b42b131649c12d9e70",
+          "norm": 6.7650370597839355,
+          "pre_clip": "b7b9a0049307390e52065498eb208f8fb544e37779bc81bccba2385bf764053b",
+          "weights": "3d553f7ecf901d0d6aec539f588d1f67abf5df730d8838defb8708e2bc140e8f"
+        }
+      ],
+      "work": {
+        "bypass": {
+          "backward": {
+            "casts": 0,
+            "ce": 276,
+            "gradient_fill": 144,
+            "layouts": 36,
+            "matrix": 1273407488,
+            "nonzero": 0,
+            "score_fill": 288,
+            "segment": 36
+          },
+          "forward": {
+            "casts": 8,
+            "ce": 138,
+            "gradient_fill": 0,
+            "layouts": 36,
+            "matrix": 342087680,
+            "nonzero": 0,
+            "score_fill": 144,
+            "segment": 36
+          }
+        },
+        "combined": {
+          "backward": {
+            "casts": 0,
+            "ce": 138,
+            "gradient_fill": 144,
+            "layouts": 36,
+            "matrix": 1033783296,
+            "nonzero": 0,
+            "score_fill": 144,
+            "segment": 36
+          },
+          "forward": {
+            "casts": 8,
+            "ce": 138,
+            "gradient_fill": 0,
+            "layouts": 36,
+            "matrix": 342087680,
+            "nonzero": 0,
+            "score_fill": 144,
+            "segment": 36
+          }
+        },
+        "joint": {
+          "backward": {
+            "casts": 0,
+            "ce": 340,
+            "gradient_fill": 144,
+            "layouts": 52,
+            "matrix": 1434380288,
+            "nonzero": 0,
+            "score_fill": 352,
+            "segment": 52
+          },
+          "forward": {
+            "casts": 8,
+            "ce": 138,
+            "gradient_fill": 0,
+            "layouts": 36,
+            "matrix": 342087680,
+            "nonzero": 0,
+            "score_fill": 144,
+            "segment": 36
+          }
+        },
+        "native": {
+          "backward": {
+            "casts": 340,
+            "ce": 340,
+            "gradient_fill": 288,
+            "layouts": 0,
+            "matrix": 1434380288,
+            "nonzero": 52,
+            "score_fill": 704,
+            "segment": 52
+          },
+          "forward": {
+            "casts": 138,
+            "ce": 138,
+            "gradient_fill": 0,
+            "layouts": 0,
+            "matrix": 342087680,
+            "nonzero": 36,
+            "score_fill": 288,
+            "segment": 36
+          }
+        },
+        "retain": {
+          "backward": {
+            "casts": 0,
+            "ce": 202,
+            "gradient_fill": 144,
+            "layouts": 52,
+            "matrix": 1194756096,
+            "nonzero": 0,
+            "score_fill": 208,
+            "segment": 52
+          },
+          "forward": {
+            "casts": 8,
+            "ce": 138,
+            "gradient_fill": 0,
+            "layouts": 36,
+            "matrix": 342087680,
+            "nonzero": 0,
+            "score_fill": 144,
+            "segment": 36
+          }
+        }
+      }
+    },
+    "F2": {
+      "steps": [
+        {
+          "clipped": "9859ad0897db08bcbda9c6db37f12028bec820f4e16fbe87f49c8d09b2888614",
+          "norm": 6.783592224121094,
+          "pre_clip": "cbb8e314271ee83b328a7cb0c70702b9b6c2513ffd35f184a2fef64248d3e4a6",
+          "weights": "e7629be98ef547b49a7ac8cd5eee2c17c54337135b9f5e4c796f740f71acfc6f"
+        },
+        {
+          "clipped": "984f363ef1e6028182c19a4a369d32e639c7127525e8419cc050e7d940255997",
+          "norm": 6.765146255493164,
+          "pre_clip": "d80fc528ccb3a5edfb9bc0ae0ee0cdbb593546d51fbb73e0c12df2cd46072f8e",
+          "weights": "bd56a4c02578414aabfa8cf6aff3580d7224a689f41d290333878f88bb44c37d"
+        }
+      ],
+      "work": {
+        "bypass": {
+          "backward": {
+            "casts": 0,
+            "ce": 276,
+            "gradient_fill": 144,
+            "layouts": 36,
+            "matrix": 1302548480,
+            "nonzero": 0,
+            "score_fill": 288,
+            "segment": 36
+          },
+          "forward": {
+            "casts": 8,
+            "ce": 138,
+            "gradient_fill": 0,
+            "layouts": 36,
+            "matrix": 351801344,
+            "nonzero": 0,
+            "score_fill": 144,
+            "segment": 36
+          }
+        },
+        "combined": {
+          "backward": {
+            "casts": 0,
+            "ce": 138,
+            "gradient_fill": 144,
+            "layouts": 36,
+            "matrix": 1062924288,
+            "nonzero": 0,
+            "score_fill": 144,
+            "segment": 36
+          },
+          "forward": {
+            "casts": 8,
+            "ce": 138,
+            "gradient_fill": 0,
+            "layouts": 36,
+            "matrix": 351801344,
+            "nonzero": 0,
+            "score_fill": 144,
+            "segment": 36
+          }
+        },
+        "joint": {
+          "backward": {
+            "casts": 0,
+            "ce": 340,
+            "gradient_fill": 144,
+            "layouts": 52,
+            "matrix": 1468092416,
+            "nonzero": 0,
+            "score_fill": 352,
+            "segment": 52
+          },
+          "forward": {
+            "casts": 8,
+            "ce": 138,
+            "gradient_fill": 0,
+            "layouts": 36,
+            "matrix": 351801344,
+            "nonzero": 0,
+            "score_fill": 144,
+            "segment": 36
+          }
+        },
+        "native": {
+          "backward": {
+            "casts": 340,
+            "ce": 340,
+            "gradient_fill": 288,
+            "layouts": 0,
+            "matrix": 1468092416,
+            "nonzero": 52,
+            "score_fill": 704,
+            "segment": 52
+          },
+          "forward": {
+            "casts": 138,
+            "ce": 138,
+            "gradient_fill": 0,
+            "layouts": 0,
+            "matrix": 351801344,
+            "nonzero": 36,
+            "score_fill": 288,
+            "segment": 36
+          }
+        },
+        "retain": {
+          "backward": {
+            "casts": 0,
+            "ce": 202,
+            "gradient_fill": 144,
+            "layouts": 52,
+            "matrix": 1228468224,
+            "nonzero": 0,
+            "score_fill": 208,
+            "segment": 52
+          },
+          "forward": {
+            "casts": 8,
+            "ce": 138,
+            "gradient_fill": 0,
+            "layouts": 36,
+            "matrix": 351801344,
+            "nonzero": 0,
+            "score_fill": 144,
+            "segment": 36
+          }
+        }
+      }
+    },
+    "H1": {
+      "steps": [
+        {
+          "clipped": "2e045e8cd94ff254b10a3281c99227c651fc0bf44f40bde57cf723d576dae17c",
+          "norm": 6.576951026916504,
+          "pre_clip": "4ff0d7bd659d3cddf8740aa2faa5d9a99573d95436b9786feaefeb4a1b78db95",
+          "weights": "108b22e2918d7d442d3fbf6609c6fa295770d8637516311ec284c063d93a7de9"
+        },
+        {
+          "clipped": "f35079ac993c76306d6bc06262268af00613735f4b4f823b851fd91502286308",
+          "norm": 7.048797607421875,
+          "pre_clip": "12e4739e3e9a45fb6f30c1b66c38e3cfef1859b214c050af378af3adfe1acd06",
+          "weights": "4283d096f608ffc8e39d3edc05056885495f315d8e625bffab3f435d73039fe0"
+        }
+      ],
+      "work": {
+        "bypass": {
+          "backward": {
+            "casts": 0,
+            "ce": 276,
+            "gradient_fill": 72,
+            "layouts": 36,
+            "matrix": 1176479744,
+            "nonzero": 0,
+            "score_fill": 144,
+            "segment": 36
+          },
+          "forward": {
+            "casts": 8,
+            "ce": 138,
+            "gradient_fill": 0,
+            "layouts": 36,
+            "matrix": 317855744,
+            "nonzero": 0,
+            "score_fill": 72,
+            "segment": 36
+          }
+        },
+        "combined": {
+          "backward": {
+            "casts": 0,
+            "ce": 138,
+            "gradient_fill": 72,
+            "layouts": 36,
+            "matrix": 961087488,
+            "nonzero": 0,
+            "score_fill": 72,
+            "segment": 36
+          },
+          "forward": {
+            "casts": 8,
+            "ce": 138,
+            "gradient_fill": 0,
+            "layouts": 36,
+            "matrix": 317855744,
+            "nonzero": 0,
+            "score_fill": 72,
+            "segment": 36
+          }
+        },
+        "joint": {
+          "backward": {
+            "casts": 0,
+            "ce": 340,
+            "gradient_fill": 72,
+            "layouts": 52,
+            "matrix": 1326049280,
+            "nonzero": 0,
+            "score_fill": 176,
+            "segment": 52
+          },
+          "forward": {
+            "casts": 8,
+            "ce": 138,
+            "gradient_fill": 0,
+            "layouts": 36,
+            "matrix": 317855744,
+            "nonzero": 0,
+            "score_fill": 72,
+            "segment": 36
+          }
+        },
+        "native": {
+          "backward": {
+            "casts": 340,
+            "ce": 340,
+            "gradient_fill": 144,
+            "layouts": 0,
+            "matrix": 1326049280,
+            "nonzero": 52,
+            "score_fill": 352,
+            "segment": 52
+          },
+          "forward": {
+            "casts": 138,
+            "ce": 138,
+            "gradient_fill": 0,
+            "layouts": 0,
+            "matrix": 317855744,
+            "nonzero": 36,
+            "score_fill": 144,
+            "segment": 36
+          }
+        },
+        "retain": {
+          "backward": {
+            "casts": 0,
+            "ce": 202,
+            "gradient_fill": 72,
+            "layouts": 52,
+            "matrix": 1110657024,
+            "nonzero": 0,
+            "score_fill": 104,
+            "segment": 52
+          },
+          "forward": {
+            "casts": 8,
+            "ce": 138,
+            "gradient_fill": 0,
+            "layouts": 36,
+            "matrix": 317855744,
+            "nonzero": 0,
+            "score_fill": 72,
+            "segment": 36
+          }
+        }
+      }
+    },
+    "H2": {
+      "steps": [
+        {
+          "clipped": "3f5f22eb4d5e583bc2b34ae75932a43f12e900ee14d7aae3f1678102f07908f9",
+          "norm": 6.5724029541015625,
+          "pre_clip": "e5110637a31b0e2972f3314b58d3436dbbc737aa637bc34960ce62adcf6627e5",
+          "weights": "5eeca9ac6a5456dc82804787b38c44be5daed1b89cf503675aabe8c9c69a5928"
+        },
+        {
+          "clipped": "bf57cfddeecd89d782b18183015b48b188d6da31d615dfb47168956bdf8d69ad",
+          "norm": 7.04968786239624,
+          "pre_clip": "02d4f0747b9eb4ccc9e9715722ddaf1fa702407a980e2275e73b7894185add3e",
+          "weights": "2fdfc49b26a884263eba9af0c80dce1d1ab8141bc42afe9ff08a90a9304b264e"
+        }
+      ],
+      "work": {
+        "bypass": {
+          "backward": {
+            "casts": 0,
+            "ce": 276,
+            "gradient_fill": 72,
+            "layouts": 36,
+            "matrix": 1205620736,
+            "nonzero": 0,
+            "score_fill": 144,
+            "segment": 36
+          },
+          "forward": {
+            "casts": 8,
+            "ce": 138,
+            "gradient_fill": 0,
+            "layouts": 36,
+            "matrix": 327569408,
+            "nonzero": 0,
+            "score_fill": 72,
+            "segment": 36
+          }
+        },
+        "combined": {
+          "backward": {
+            "casts": 0,
+            "ce": 138,
+            "gradient_fill": 72,
+            "layouts": 36,
+            "matrix": 990228480,
+            "nonzero": 0,
+            "score_fill": 72,
+            "segment": 36
+          },
+          "forward": {
+            "casts": 8,
+            "ce": 138,
+            "gradient_fill": 0,
+            "layouts": 36,
+            "matrix": 327569408,
+            "nonzero": 0,
+            "score_fill": 72,
+            "segment": 36
+          }
+        },
+        "joint": {
+          "backward": {
+            "casts": 0,
+            "ce": 340,
+            "gradient_fill": 72,
+            "layouts": 52,
+            "matrix": 1359761408,
+            "nonzero": 0,
+            "score_fill": 176,
+            "segment": 52
+          },
+          "forward": {
+            "casts": 8,
+            "ce": 138,
+            "gradient_fill": 0,
+            "layouts": 36,
+            "matrix": 327569408,
+            "nonzero": 0,
+            "score_fill": 72,
+            "segment": 36
+          }
+        },
+        "native": {
+          "backward": {
+            "casts": 340,
+            "ce": 340,
+            "gradient_fill": 144,
+            "layouts": 0,
+            "matrix": 1359761408,
+            "nonzero": 52,
+            "score_fill": 352,
+            "segment": 52
+          },
+          "forward": {
+            "casts": 138,
+            "ce": 138,
+            "gradient_fill": 0,
+            "layouts": 0,
+            "matrix": 327569408,
+            "nonzero": 36,
+            "score_fill": 144,
+            "segment": 36
+          }
+        },
+        "retain": {
+          "backward": {
+            "casts": 0,
+            "ce": 202,
+            "gradient_fill": 72,
+            "layouts": 52,
+            "matrix": 1144369152,
+            "nonzero": 0,
+            "score_fill": 104,
+            "segment": 52
+          },
+          "forward": {
+            "casts": 8,
+            "ce": 138,
+            "gradient_fill": 0,
+            "layouts": 36,
+            "matrix": 327569408,
+            "nonzero": 0,
+            "score_fill": 72,
+            "segment": 36
+          }
+        }
+      }
+    }
+  },
+  "torch": "2.8.0a0+5228986c39.nv25.06"
+}

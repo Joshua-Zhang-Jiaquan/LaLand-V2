@@ -1,0 +1,46 @@
+# F2 against Qwen3.5-4B on identical text
+
+**Qwen3.5-4B still had lower loss on all 16 texts.** At the end of 65K training, F2 used 1.34122 bits per target byte. Qwen used 0.56448. Their gap declined by an estimated 0.01461 since step 9,728. The paired interval includes zero. The shared online cache reduced the gap by 0.14116 [0.07455, 0.23081] at the new checkpoint.
+
+[Design](DESIGN.md) · [F2 at step 10,882](evidence/f2-10882.json) · [Earlier matched result](../shared_overlay/README.md) · [Training boundary](../boundary_snapshot/evidence/F2-10882.json)
+
+## Step 10,882 after 6,778,774,528 training positions
+
+All columns use bits per UTF-8 target byte, with lower scores better. Gaps subtract Qwen from F2. A positive reduction means the gap shrank since step 9,728 with the same policy on both checkpoints.
+
+| Policy on both models | F2 | Qwen | Gap [95% interval] | Reduction since step 9,728 [95% interval] |
+|---|---:|---:|---:|---:|
+| Native | 1.341217 | 0.564480 | 0.776737 [0.658418, 0.948655] | +0.014614 [−0.000020, +0.028663] |
+| Fixed half copy | 1.197842 | 0.574499 | 0.623343 [0.519039, 0.755698] | +0.008772 [−0.003529, +0.019244] |
+| Online posterior | 1.198773 | 0.563194 | 0.635580 [0.529239, 0.773153] | +0.008830 [−0.003487, +0.019317] |
+
+The native gap decreased on 11 documents and increased on five. By domain, the changes favoring F2 were +0.05377 in math, +0.01771 in QA, +0.00066 in English and −0.01368 in Chinese. Each domain has only four documents. A smaller gap under fixed copying partly reflects worse Qwen performance. See the complete record for the static midpoint, direct pointer ablations, signs and paired intervals. The F2-only report contains no imputed contrasts for other readers.
+
+### What this measures
+
+The audited tokenizers agree for each full string, prefix and continuation. Each text has 3,840 context tokens and 256 targets. The suffixes total 15,312 bytes. We reused the frozen reference cross-entropies and verified the earlier panel. All methods predict before observing the current label. Each resample of whole documents recomputes its domain byte totals. Average four domain rates equally across 10,000 shared resamples at seed 42.
+
+The width of **evaluation stays at 4K** while training context and cumulative positions change together. The small development panel was used before. It cannot establish abilities on long, unseen contexts or support a checkpoint promotion. F2 is a 200.7M development model. The common external cache gives no evidence for a learned advantage over the reference.
+
+### Reproduction
+
+From `experiments/icml2027`, run the synthetic checks with PyTorch and NumPy. Use the registered Python paths and one CPU thread. The measurement commands also require the authenticated model store, the historical same-text archive, both tokenizers and the original overlay receipts. Keep per-document outputs private.
+
+```sh
+export PYTHONPATH="$PWD:$PWD/../hl-block200:$PWD/../.."
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -B -m pytest -q -p no:cacheprovider --import-mode=importlib shared_stages/tests
+args=(--pilot "$PILOT" --primary "$PRIMARY" --step 10882)
+boundary=e76c64c4dbc1832f64c345353fbf61b9f9f5174575906b614906b199862b2b01
+receipt=ccd8dffe6b04271d44556529d6b2a06af06d34ae96a108b69f6c619081f2b334
+function same_text_cpu {
+  python -B -c 'from historical_reader import launch; import sys; launch(["-m",*sys.argv[1:]])' "$@"
+}
+same_text_cpu shared_stages.capture "${args[@]}" --base "$BASE" --arm F2 \
+  --boundary "$boundary" --folder "$PRIVATE/shared-stage-F2-10882" --root "$ROUND_FOUR"
+same_text_cpu shared_stages.paired "${args[@]}" --base-dir "$BASE" \
+  --archive "$PRIVATE" --overlay "$OVERLAY" --boundaries "$boundary" \
+  --receipts "$receipt" | cmp - shared_stages/evidence/f2-10882.json
+```
+
+For an existing archive, omit `--root` from capture and supply the witnessed `--receipt`. Check the final printed receipt against the expected digest. The paired command accepts either F2 alone or all four boundary pins and receipts in F1, F2, H1, H2 order. The historical observer uses two internal stream names for the native and pointer-disabled layouts. The boundary pin and loaded checkpoint independently identify every model.

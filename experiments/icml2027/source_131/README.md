@@ -2,6 +2,24 @@
 
 The [predeclared design](DESIGN.md) uses the same 256 target tokens under an ordinary 65K crop, an ordinary 131K crop and a 131K history in which the first 65,280 tokens come from another member. The last 65,792 tokens are unchanged, including a 256-token buffer for the local mixer. Every replaced token is at least **65,537** positions from every scored target. Ordered sparse reads, linear memory and the second query have separate controls.
 
+## Before 131K training
+
+At the end of 65K training, F2's linear state carried a measurable signal from positions beyond 65,536. The original predictor still had no clear advantage over the shorter view. This is the baseline for [the registered comparison](DESIGN.md) with step 11,394.
+
+[All contrasts and first-slot checks](TABLES.md) · [Complete baseline](evidence/step-10882.json) · [Independent numerical check](../source_131_verify/README.md)
+
+| Intervention at step 10,882 | Difference in nats per target | Paired 95% interval |
+|---|---:|---:|
+| Native loss at 65K minus 131K | −0.002348 | [−0.007421, +0.003079] |
+| Exchange loss minus original at 131K | +0.001980 | [−0.003288, +0.008098] |
+| Exchange effect with the same sparse reads and pointer disabled | +0.003830 | [+0.002157, +0.005549] |
+| Same intervention with linear memory disabled too | 0 | [0, 0] |
+| One query minus two at 131K, fixed weights | −0.000069 | [−0.000306, +0.000161] |
+
+The first two intervals cross zero. The controlled exchange result indicates sensitivity to the content of older writes after holding the ordered sparse reads fixed. With both linear paths and direct pointing disabled, the decoder inputs agreed on all 576 blocks and losses agreed on all 18,432 targets. This isolates a path through the model. It does not establish a net benefit from extending the input, semantic reasoning or a benefit from a second query.
+
+The sample contains 33 math pairs and three English pairs. Its 72 uninterrupted prefixes come from later training packets. The 95% limits use 10,000 paired draws stratified by domain. The historical replay reproduced the aggregate byte for byte, and a separate checker regenerated 90 contrasts and their intervals from private losses. That checker verifies repetition counts and conservation across groups, but the private loss files lack per-block repetition labels. The original input audit covers those labels. Keep these observations outside recipe selection.
+
 ## How much evidence can these inputs support?
 
 The [metadata replay](roster.json) identified 91 eligible members in 89 of 4,608 plain training rows scheduled after the 131K stage. It excluded 17 candidates already represented by the 65K panel and two from parents reserved for longer history. The remaining 36 reciprocal pairs contain **66 math and 6 English** inputs. Chinese and QA are absent. These examples cannot support a balanced four-domain conclusion. The assignment is fixed before scoring.
