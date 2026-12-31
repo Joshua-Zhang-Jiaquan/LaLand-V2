@@ -61,7 +61,8 @@ Run the standard-library checks from this directory.
     python coverage_records.py --render
     python correction_records.py --render
     python window_records.py --render
-    python -m unittest -q test_decoder_records test_stack_records test_copy_records test_operator_records test_shared_records test_value_records test_placement_records test_lookup_records test_frequency_records test_precision_records test_language_records test_joint_records test_loop_records test_read_records test_gate_records test_window_records test_correction_records test_coverage_records test_inventory
+    python cycle_four_records.py --render
+    python -m unittest -q test_decoder_records test_stack_records test_copy_records test_operator_records test_shared_records test_value_records test_placement_records test_lookup_records test_frequency_records test_precision_records test_language_records test_joint_records test_loop_records test_read_records test_gate_records test_window_records test_correction_records test_coverage_records test_cycle_four_records test_inventory
     python verify.py
 
 The independent graph checks require NumPy. The [operator verifier](../../experiments/icml2027/long_probe/README.md) checks the registered source identity, full safety schema, thresholds and timing arithmetic. Run these commands from this directory.
@@ -80,7 +81,9 @@ Run this check from this directory after integration with the published aggregat
 
     python verify.py --phase-a ../../results/icml2027/phase-a
 
-The checker reads 11 pilot aggregates, one synthetic order probe and 123 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 29 tables and 130 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
+[Cycle four](results/cycle_four.tex) distinguishes a second query over the same memory from repeating a learned transition. Its reproducibility check uses eight public aggregates. It includes the matched four-reader step 10,496, the later flat comparison at 10,880 and the separate revision test at 8,954. Training-hour totals in that table include saved work from interrupted jobs. Use the [closed allocation ledger](../../experiments/icml2027/stage_account/TABLES.md) for training credit.
+
+The checker reads 11 pilot aggregates, one synthetic order probe and 131 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 30 tables and 134 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
 
 | Evidence | Aggregate files | Scope |
 |---|---|---|

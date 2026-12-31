@@ -238,6 +238,14 @@ Sharing one page pair preserves the exact-answer gains while
 raising answer NLL relative to separate retrieval
 (Appendix~\ref{app:shared}).
 
+A second query can also reread the same memory without repeating
+the learned state transition (Appendix~\ref{app:cycle-four}).
+At step 10,496 the flat two-query model reduced 16K loss by
+0.01718 nats relative to its single-query control. Its extra gain
+from extending 4K to 16K remained uncertain. The hierarchical
+two-query reader recovered more revised values than the flat one at
+step 8,954 but had higher text loss.
+
 \section{Conclusion}
 Training with a second state update improved text loss at equal
 exposure. Removing that update from a trained model had little effect

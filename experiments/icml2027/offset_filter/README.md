@@ -1,5 +1,17 @@
 # Tracking sparse continuations across predictions
 
+## Result on the frozen development data
+
+**Do not promote the offset filter.** In the [predeclared comparison](DESIGN.md), F2 at step 8,834 scored 3.600035 nats per target with the 16K index. Tracking the earlier source increased loss by 0.000493 [0.000181, 0.000822] relative to assigning exactly the same carried mass uniformly across the winning positions. The matched F1 control had the same direction, +0.000482 [0.000165, 0.000813]. These results share documents and are not independent replications.
+
+F2 carried some mass on 11,801 of 60,416 targets, yet only 397 predictions differed from uniform weighting after pooling token IDs. The observed token's loss changed by more than 1e−12 on 192. [A derivation and generated examples](IDENTITY.md) explain why unequal weights require a difference in earlier winning positions, through the four-posting limit or the 16-token match cap. Most continuations do not distinguish sources.
+
+The strong length-based rule and putting all carried mass on the newest source both lost to the offset filter. The comparison with the simpler fixed half-copy expert was unresolved. First slots alone were worse than fixed by 0.01850 [0.00904, 0.02846]. These are pointwise, exploratory results on reused development documents. No decision about the architecture or long-context scaling follows. The [full tables](TABLES.md) include all controls at both lengths, the slot split, paired changes and sensitivity to domain omission.
+
+Each reader used 59 documents in each of four domains and 256 targets per document. Both cache lengths had the same 16K neural probabilities. We revalidated the [entire previous comparison](../suffix_transfer/README.md), checked every posting with an independent scan, then scored all 944 arm, document and length combinations. Two full replays agreed byte for byte. No raw text, token IDs, model files or per-document predictions are included.
+
+## Scoring
+
 `offset_filter.score(base, observed, rows)` consumes the same 256 aligned
 FP64 neural losses, accepted IDs and candidate tuples as
 [`suffix_cache.engine.score`](../suffix_cache/engine.py). It returns four
@@ -47,13 +59,20 @@ weight can come from changing overall confidence. The matched controls
 isolate where the choice of source matters. These tests do not establish
 serving latency or general reasoning ability.
 
-## Generated checks
+## Reproducing the results
 
-Run from `experiments/icml2027` with NumPy. The dense oracle rescans
-visible prefixes, constructs every vocabulary probability and updates a
-posterior over absolute source positions.
+From `experiments/icml2027`, use the standard library for the [aggregate](paired-8834.json) and table checks.
 
 ```sh
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
-python -B -m unittest discover -s offset_filter/tests -v
+python -BS offset_filter/verify.py | cmp - offset_filter/TABLES.md
+```
+
+Run synthetic regressions with NumPy, PyTorch and pytest. The last command also requires the authenticated training workspace, the pilot development store and the original private probability archives for F1 and F2. The historical reader snapshot is isolated from the live host and uses one CPU thread.
+
+```sh
+export PYTHONPATH="$PWD:$PWD/../hl-block200:$PWD/../.."
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -B -m pytest -q --import-mode=importlib -p no:cacheprovider offset_filter/tests
+python -B -c 'from historical_reader import launch; import sys; launch(["-m","offset_filter.run",*sys.argv[1:]])' \
+  --root "$ROUND_FOUR" --pilot "$PILOT" --archive "$PRIVATE" | cmp - offset_filter/paired-8834.json
 ```
