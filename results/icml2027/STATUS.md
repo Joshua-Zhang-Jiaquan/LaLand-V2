@@ -883,3 +883,7 @@ The four [fixed-read state recipes](../../experiments/icml2027/state_loop/README
 ## 2026-12-31 10:26 UTC
 
 All four [65K recovery jobs](cycle-four/README.md#december-31--65k-recovery-queued) were queued at priority 4 with 32 H100s committed. Each request binds the original release and its verified update 9,728 checkpoint. The maximum additional reservation is 256 H100-hours. No new updates are credited at submission.
+
+## 2026-12-31 13:14 UTC
+
+All four [65K workers resumed](cycle-four/README.md#december-31--65k-training-resumed). The publisher verified the saved trajectory against the private logs, reproduced all 12 paired estimates and intervals and checked 64 rank-level restart records. The [development evidence](../../experiments/icml2027/cycle_four_findings/README.md) supports a small F2 advantage over F1 at 16K. The extra benefit from longer input remains uncertain.
