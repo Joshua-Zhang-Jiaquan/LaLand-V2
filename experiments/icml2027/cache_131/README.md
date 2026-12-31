@@ -2,6 +2,25 @@
 
 [Design](DESIGN.md) · [Full baseline](evidence/step-10882.json) · [Native neural diagnostic](../source_131/README.md)
 
+## After training at 131K
+
+**The exact cache reduced loss on 35 of 36 pairs. Extending it past 65,536 helped only nine.** This [step 11,394 comparison](evidence/step-11394.json) holds the 65K neural prediction fixed. In the length comparison the buffer retains the last 65,792 positions. Extending the cache adds only positions at least 65,537 tokens away.
+
+| Loss reduction, nats per target | Step 11,394, paired 95% interval | Change since 10,882, paired 95% interval |
+|---|---:|---:|
+| No cache to full posterior | +0.381961 [+0.264465, +0.520084] | −0.013334 [−0.019298, −0.008103] |
+| Buffered to full posterior | +0.004503 [−0.002249, +0.012710] | −0.000479 [−0.001244, +0.000169] |
+| Exchanged to intact full posterior | +0.006452 [−0.000424, +0.014823] | −0.000477 [−0.001242, +0.000170] |
+| Buffered to full fixed | +0.002306 [−0.004514, +0.010721] | −0.000531 [−0.001306, +0.000135] |
+| Full fixed to full posterior | +0.005051 [+0.000465, +0.010658] | +0.000226 [−0.000093, +0.000657] |
+| Posterior length gain minus fixed length gain | +0.002197 [+0.000874, +0.003693] | +0.000051 [−0.000015, +0.000153] |
+
+The 276 positions where a remote winner supplied the right ID contributed 0.011847 nats per target across the full denominator. The other 18,156 positions offset 0.007344. These labels describe the result after prediction. They are unavailable to a causal selector. The longer index increased loss on 25 pairs and tied on two. Both the length and exchange intervals cross zero. The registered criteria for lexical access and adaptation remain unmet.
+
+At fixed full index and two queries, extending neural context to 131K increased loss by 0.003904 [0.000530, 0.007803]. The 131K neural contrast and the index contrast answer separate questions. The same 72 later training histories enter every comparison. Two independent replays agreed on the entire result, including the earlier record. The maximum independent NLL discrepancy across both checkpoints was below 5.4 × 10⁻¹⁵.
+
+## Before training at 131K
+
 At step 10,882 the longer exact cache had an uncertain advantage. With a fixed 65,536-token neural reader, adding the earliest 65,280 tokens to an index already covering the last 65,792 reduced mean loss by 0.00498 nats per target. Its interval includes zero. This is the baseline before 131K training. The registered primary endpoint is step 11,394.
 
 ## A large overall gain and a small marginal gain
@@ -23,7 +42,7 @@ Holding the full posterior cache fixed and extending the neural input from 65K t
 
 ## What was checked
 
-The earliest changed token group ends 65,537 positions before the first target. A 256-token buffer stays intact. We scored all 36 training-stream pairs, including both directions, with three English pairs and 33 math pairs. Earlier and later checks use the same public roster and neural archive verifiers. Every posting agreed with a direct prefix scan. Individual NLL discrepancies in an independent implementation were below 4 × 10⁻¹⁵. Bootstrap intervals condition on one seed and these repeated records. The observations are excluded from model selection.
+The earliest changed token group ends 65,537 positions before the first target. A 256-token buffer stays intact. We scored all 36 training-stream pairs, including both directions, with three English pairs and 33 math pairs. Earlier and later checks use the same public roster and neural archive verifiers. Every posting agreed with a direct prefix scan. At the baseline, individual NLL discrepancies in an independent implementation were below 4 × 10⁻¹⁵. Bootstrap intervals condition on one seed and these repeated records. The observations are excluded from model selection.
 
 Use the [isolated historical reader](../historical_reader/README.md) to preserve the originally recorded code identity. From the experiment directory, with one CPU thread, a verified original source archive and no GPU visibility, use the following commands.
 

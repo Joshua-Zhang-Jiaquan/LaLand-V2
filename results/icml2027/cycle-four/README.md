@@ -239,3 +239,22 @@ F2 can update the exact continuation index across the full prompt while feeding 
 | [Through 64 predictions, step 11,394](../../../experiments/icml2027/read_time_131/TABLES.md) | 20.107 s | 21.411 s | Same CPU timing test, including prefill |
 
 The shorter path saved most of its time before the first prediction. The paired median reduction was 6.1% over the whole request. Removing query two alone did not consistently save time. The timing and loss tests use different inputs and checkpoints. They do not establish a joint quality and speed advantage. The [protocol and execution notes](../../../experiments/icml2027/read_time_131/README.md) document the rejected warmup, host interruption and verification of all completed measurements.
+
+## December 31 · Does the trained reader benefit from 131K?
+
+At step 11,394, F2's corrected linear state retained information from more than 65,536 positions away. The measured gain disappeared into the uncertainty of the full reader. All comparisons below use 18,432 forced targets in 36 reciprocal pairs of continuous histories. These later training examples are imbalanced, with 33 math pairs and three English pairs.
+
+| Intervention | Loss reduction in nats per target | Paired 95% interval |
+|---|---:|---:|
+| Double the neural input from 65K to 131K | −0.001665 | [−0.007074, +0.004158] |
+| Restore the correct distant text at 131K | +0.002575 | [−0.003084, +0.008913] |
+| Restore that text while fixing pages and disabling copying | +0.003688 | [+0.001208, +0.006215] |
+| Activate the second query at 131K | +0.000083 | [−0.000188, +0.000368] |
+| Add the entire exact continuation index to the 65K reader | +0.381961 | [+0.264465, +0.520084] |
+| Extend only the index beyond 65,536 positions | +0.004503 | [−0.002249, +0.012710] |
+
+With both linear paths disabled in the fixed-page control, all decoder inputs and losses matched exactly. See the [source exchange](../../../experiments/icml2027/source_131/README.md), [index controls](../../../experiments/icml2027/cache_131/README.md) and [history decision](../../../experiments/icml2027/history_choice/README.md). These measurements cannot establish an effective 131K context window. The full index and shorter neural history remain an engineering hypothesis.
+
+![Loss and time changes for shorter neural history and one fewer query](../../../experiments/icml2027/read_cost_131/comparison.svg)
+
+[Full table](../../../experiments/icml2027/read_cost_131/TABLES.md). Language loss and CPU timing come from different inputs. Timing includes prefill and 64 forced decisions on generated IDs. Neither analysis measures H100 inference.

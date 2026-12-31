@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**F2 after 131K training.** The [linear state carries information from beyond 65K](../../experiments/icml2027/source_131/README.md). On 72 later training histories the full reader scored 3.51977 nats per target at 131K and 3.51810 at 65K, with no clear difference. A [separate index comparison](../../experiments/icml2027/read_cost_131/README.md) favored 65K neural context with a 131K index. The extra gain from *extending the index itself* remained uncertain. These results are exploratory.
+
 **Flat readers after 131K training.** F2's ordinary development loss was [0.3845% below F1](cycle-four/README.md#december-31--flat-readers-after-131k-training) at step 11,394. All six matched estimates favored F2. None resolved the extra benefit of extending 4K to 16K. [Qwen3.5-4B still leads](../../experiments/icml2027/shared_stages/TRAJECTORY.md) on all 16 shared 4K texts.
 
 **During 131K training.** The two flat readers reached step 11,264. F2 leads F1 by [0.463% on ordinary text](../../experiments/icml2027/wide_language/README.md). The 95% interval includes the 0.5% target. The [mechanism checks](cycle-four/README.md#december-31--ordinary-language-at-11264) separate distant memory, the second query and the cost of exact history lookup. These are development observations.

@@ -2,9 +2,23 @@
 
 [Study design](DESIGN.md) · [Step 10,882](evidence/step-10882.json) · [Earlier comparison at shorter lengths](../read_tradeoff/README.md)
 
+## After training at 131K
+
+**A shorter neural reader still scored better with the full index.** F2 at step 11,394 scored 3.136235 nats per target with 65K and one query, compared with 3.140048 at 131K and two queries. The paired reduction was 0.003813 [0.000417, 0.007729]. This advantage changed by −0.000551 [−0.001707, +0.000618] since the earlier measurement.
+
+![Paired effects of shortening the neural history and removing the second query on F2 loss and CPU time](comparison.svg)
+
+[Both checkpoints and all four treatments](TABLES.md) · [Primary record](evidence/step-11394.json) · [Timing methods and checks](../read_time_131/README.md)
+
+The 65K two-query path had the lowest point estimate, 3.136144. At 65K, removing query two changed NLL by +0.000092 [−0.000198, +0.000373]. At 131K the corresponding change was +0.000054 [−0.000219, +0.000340]. At either query count, shortening the neural input reduced loss. The data do not distinguish the benefit of the second query.
+
+The shorter one-query path retained the complete index. Limiting that index to the buffered history increased loss by 0.004516 [−0.002242, +0.012729]. Exchanging the oldest text increased loss by 0.006466 [−0.000418, +0.014841]. Neither establishes a benefit from the part of the index beyond 65,536 tokens.
+
+The timing comparison uses generated IDs on one CPU thread. The separate language test uses 18,432 forced targets in 72 future training records at the time of each snapshot. Their overlap and domain imbalance limit interpretation. A positive result here cannot justify changing the training recipe.
+
 ## Before training at 131K
 
-On these 36 reciprocal pairs the shorter configuration scored better in 27 pairs and worse in nine. Both readers used the same full continuation index. At step 10,882 F2 had trained through 65K, so its 131K neural input was an extrapolation. The primary reading at 11,394 is pending.
+On these 36 reciprocal pairs the shorter configuration scored better in 27 pairs and worse in nine. Both readers used the same full continuation index. At step 10,882 F2 had trained through 65K, so its 131K neural input was an extrapolation. The later comparison above includes its 131K training.
 
 | Neural positions | Queries per block | Nats per target, full index |
 |---:|---:|---:|
@@ -45,3 +59,17 @@ python -B -c 'from historical_reader import launch; import sys; launch(["-m","re
 ~~~
 
 For the primary reading supply the two archives, source report hashes and archive receipts in chronological order and the combined cache report hash. All hypotheses concern 72 reused training histories, with three English and 33 mathematics pairs. They cannot select a model or establish broad language quality.
+
+For the paired replay and the chart from the two published reports, run the following from the same directory. Rebuilding the chart requires no model or private inputs.
+
+~~~sh
+python -B -c 'from historical_reader import launch; import sys; launch(["-m","read_cost_131.run",*sys.argv[1:]])' \
+  --root "$ROUND" --pilot "$PILOT" --archive "$ARCHIVE_10882" "$ARCHIVE_11394" \
+  --source b7fe18366a7e27810f0d31ddc5c42b0f506c5ab33d36c6f89995ab9f74c1b00a e02808388ad10ffefa55dea53fc04261da29bbae8613a9a4220a1dae6abcbd8b \
+  --receipt 0371f1946512d41394ba48475203fd545d536b980057a6064d5bfbe7231e1cff b1480525a37c9e003c3aea4c8371187cfbc3407e2ce59aea9253a256a9c48d88 \
+  --cache 597a6fc5503291b1e40caaa3a844d3c807acc2310d7b34901a598c36c21e3429 \
+  | cmp - read_cost_131/evidence/step-11394.json
+
+python -B -m read_cost_131.report --quality 5ee7aa1e16fc315c71d9af4da141ff15bb74e3d9f1eb2996ecec2fd1c10ba4b7 \
+  --timing 10a56e32c12873bd3352c410c939f0e6f488f5bf7c8a413ef9a3121b471c0a86 --format svg | cmp - read_cost_131/comparison.svg
+~~~

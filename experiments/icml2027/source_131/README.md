@@ -2,6 +2,25 @@
 
 The [predeclared design](DESIGN.md) uses the same 256 target tokens under an ordinary 65K crop, an ordinary 131K crop and a 131K history in which the first 65,280 tokens come from another member. The last 65,792 tokens are unchanged, including a 256-token buffer for the local mixer. Every replaced token is at least **65,537** positions from every scored target. Ordered sparse reads, linear memory and the second query have separate controls.
 
+## After 131K training
+
+**The linear state carries useful information from beyond 65,536 tokens, but the full prediction shows no reliable advantage over the recent 65K.** This is the registered step 11,394 measurement on the same 72 later training histories. They cover English and math only. Neither the longer input nor the second query satisfies a criterion for improvement here.
+
+[Endpoint and slot results](TABLES.md) · [Step 11,394](evidence/step-11394.json) · [Paired changes](evidence/change-11394.json) · [First-block decision](../history_choice/README.md)
+
+| Loss difference in nats per target | Step 11,394, paired 95% interval | Change since step 10,882, paired 95% interval |
+|---|---:|---:|
+| 65K minus 131K, native | −0.001665 [−0.007074, +0.004158] | +0.000684 [−0.000505, +0.001871] |
+| Exchanged minus original, native | +0.002575 [−0.003084, +0.008913] | +0.000595 [−0.000959, +0.002138] |
+| Exchanged minus original, same pages and copying disabled | +0.003688 [+0.001208, +0.006215] | −0.000142 [−0.001873, +0.001745] |
+| One minus two queries at 131K, native | +0.000083 [−0.000188, +0.000368] | +0.000152 [−0.000231, +0.000557] |
+
+The 131K NLL fell by 0.047666 across training and the 65K NLL fell by 0.046983. Both improved on these histories. Their difference in improvement remains uncertain. This comparison combines training time, new examples and the wider curriculum.
+
+**Where the evidence changes.** The full reader selected a different ordered pair from the recent reader on 60 of 576 original blocks. With direct copying disabled, forcing the shorter reader's addresses at 131K reduced NLL by 0.001680 [0.000326, 0.003345]. With copying enabled that reduction was 0.001071 [−0.004778, +0.006298]. The controls point to a possible cost of broader routing. They do not identify its cause or establish that changing addresses alone improves the deployed predictor.
+
+With the ordered pages fixed and both the pointer and linear paths disabled, the exchanged view again matched all 576 decoder inputs and all 18,432 token losses exactly. All three ordered address sequences matched across checkpoints. The later capture resumed after pair 31 from a verified prefix. The final 36-pair archive produced a byte-identical replay. Independent calculations reproduced the 90 contrasts per checkpoint and the matched changes. There is only one training seed. No input from this diagnostic is eligible for confirmation or architecture choice.
+
 ## Before 131K training
 
 At the end of 65K training, F2's linear state carried a measurable signal from positions beyond 65,536. The original predictor still had no clear advantage over the shorter view. This is the baseline for [the registered comparison](DESIGN.md) with step 11,394.
