@@ -1,0 +1,108 @@
+\subsection{Language quality and use of distant history}
+\label{app:reach}
+At the end of 65K training (step 10,882), each reader had seen
+6.779 billion positions. We kept the prediction
+targets fixed within each comparison. All intervals below use 10,000
+paired bootstrap draws within domain or language. They describe
+variation across examples for a single training seed.
+
+\begin{table}[!ht]
+\centering
+\caption{End of 65K training. Text and packed give mean NLL in nats
+on the last 256 tokens of 256 ordinary 16K documents and 40 packed
+65K rows, respectively. Gain is 4K minus 65K NLL on the packed rows.
+Latest counts exact recoveries after a value changed.}
+\label{tab:reach}
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{lrrrr}
+\toprule
+Reader & 16K text & 65K packed & 4K minus 65K & Latest \\
+\midrule
+F1 & 3.80475 & 4.58339 & \(-0.02081\) & 23/40 \\
+F2 & 3.78672 & 4.55613 & \(-0.02167\) & 25/40 \\
+H1 & 3.94615 & 4.79224 & \(-0.04003\) & 35/40 \\
+H2 & 4.03416 & 4.87711 & \(-0.03584\) & 33/40 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What improved?}
+F2 had the lowest mean loss in both text columns of
+Table~\ref{tab:reach}. On ordinary text, F1 minus F2 at 16K was
+\(+0.01803\;[+0.01118,+0.02498]\) nats. For F2 alone, the benefit of
+16K over 4K increased by \(+0.00268\;[+0.00060,+0.00490]\) since step 8,834.
+Its final level was \(+0.00250\;[-0.00599,+0.01278]\) and the
+difference in benefit relative to F1 was
+\(+0.00074\;[-0.00095,+0.00241]\). Both intervals include zero. On packed
+rows the longer input still increased loss for all four readers.
+H1's advantage over F2 in recovering the latest value was
+\(+0.25000\;[+0.07500,+0.42500]\) in absolute probability. All four recovered
+every intact value. On a separate shared panel of 16 texts,
+Qwen3.5-4B had lower native loss than F2 on every text, averaging
+0.56448 versus
+1.34122 bits per UTF-8 target byte.
+
+\paragraph{Cost sensitivity.}
+F2 used 89.873 aggregate H100 hours for optimizer updates
+through step 10,752, 1.01\% more than F1.
+Interpolating F1's per-document scores between steps 10,752 and
+10,880 at the same optimizer time gave an estimated 16K advantage
+of \(+0.01492\;[+0.00765,+0.02205]\) for F2. Holding that F2
+checkpoint fixed against the later observed F1 gave
+\(+0.00396\;[-0.00672,+0.01434]\). The estimate passes the interpolation
+criterion and fails the requirement for positive lower limits at
+both observed endpoints. This clock excludes inference and idle time.
+
+\paragraph{Can distant writes affect the prediction?}
+Before any 131K training, we took 36 pairs of uninterrupted histories
+from later training packets (33 mathematics, three English). These
+diagnostics cannot be used for model selection or held-out claims.
+We scored the last 256 tokens of each history, then swapped the
+first 65,280 tokens within each pair. This keeps 65,792 positions
+fixed and separates every replaced token from every target by
+at least 65,537 positions. The resampling unit is a pair.
+
+\begin{table}[!ht]
+\centering
+\caption{F2 at step 10,882 on 18,432 targets. Entries give first
+minus second NLL or swapped minus intact NLL in nats, with 95\%
+intervals. The last two rows fix the neural input at 65K.}
+\label{tab:remote}
+\small
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{lr}
+\toprule
+Intervention & Difference [95\% interval] \\
+\midrule
+65K vs. 131K & \(-0.00235\;[-0.00742,+0.00308]\) \\
+Swapped vs. intact & \(+0.00198\;[-0.00329,+0.00810]\) \\
+Swap, linear path & \(+0.00383\;[+0.00216,+0.00555]\) \\
+One vs. two reads & \(-0.00007\;[-0.00031,+0.00016]\) \\
+Global pointer vs. mixture & \(+0.00311\;[+0.00086,+0.00613]\) \\
+Recent pointer vs. mixture & \(+0.00381\;[-0.00062,+0.01099]\) \\
+Buffered cache vs. full cache & \(+0.00498\;[-0.00208,+0.01367]\) \\
+Swapped vs. intact cache & \(+0.00693\;[-0.00022,+0.01568]\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The native swap and length effects in Table~\ref{tab:remote} are
+uncertain. Holding the ordered sparse reads fixed and disabling the
+copy pointer isolates a positive swap penalty through linear memory.
+Disabling linear memory as well left every target loss unchanged.
+Removing the second query at fixed weights had little effect.
+
+We also averaged pointer predictions over global and recent pages
+using one 131K decoder. Restricting the ranking to recent pages
+changes the pointer's choices while leaving the decoder state
+intact. The mixture improved on the global pointer. Its comparison
+with the recent pointer remains uncertain.
+
+An online posterior cache reduced 65K neural loss by
+\(+0.39530\;[+0.27481,+0.53639]\) with the full 131K index.
+Extending the index from 65,792 to 131,072 helped only
+8 pairs, hurt 26 and tied on
+2. The extension and swap intervals both include zero.
+The large overall cache benefit therefore gives little evidence
+about the value of its oldest entries.

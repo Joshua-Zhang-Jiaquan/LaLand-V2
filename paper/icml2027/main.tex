@@ -240,11 +240,12 @@ raising answer NLL relative to separate retrieval
 
 A second query can also reread the same memory without repeating
 the learned state transition (Appendix~\ref{app:cycle-four}).
-At step 10,496 the flat two-query model reduced 16K loss by
-0.01718 nats relative to its single-query control. Its extra gain
-from extending 4K to 16K remained uncertain. The hierarchical
-two-query reader recovered more revised values than the flat one at
-step 8,954 but had higher text loss.
+At the end of 65K training, the flat two-query reader lowered
+16K loss by 0.01803 nats relative to its single-query control.
+The additional benefit from extending 4K to 16K remained uncertain.
+Swapping distant writes affected predictions through linear memory,
+yet the full reader showed no clear gain from extending to 131K
+before training at that length (Appendix~\ref{app:reach}).
 
 \section{Conclusion}
 Training with a second state update improved text loss at equal

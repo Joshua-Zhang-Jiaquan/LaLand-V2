@@ -1,6 +1,6 @@
 # LaLand-V2 cycle four • development evidence
 
-[Completed 65K training stage](../stage_65/README.md) · [Matched 16K, 65K and 4K reference results](../stage_65/TABLES.md)
+[Research draft, Tables 31 and 32](../../../paper/icml2027/main.pdf#page=24) · [Reproduce both tables](../../../paper/icml2027/reach_records.py) · [Completed 65K training stage](../stage_65/README.md) · [Matched 16K, 65K and 4K reference results](../stage_65/TABLES.md)
 
 31 December 2026, seed 42. Four 200.7M-parameter readers are on a staged 10B-position curriculum. The scientific goal is to improve causal prediction as **usable** context grows, while measuring the cost of that improvement. We have evidence for lexical copying up to 16K. The case for a second learned query, for reliable improvement beyond 16K, and for closing the reference-model gap remains open.
 
@@ -20,8 +20,8 @@ The [accounting table](../stage_account/TABLES.md) separates closed training cre
 
 | Question | Result | Implication |
 |---|---|---|
-| Which reader predicts best so far? | In the [ordinary 16K comparison](../restart_audit/CONTINUATION.md), F2 leads F1 by 0.01749 nats at update 10,880. Their paired 95% interval is [0.01054, 0.02453]. | Keep F1 as the matched control. The trained gap and a fixed-weight intervention answer different questions. |
-| Who tracks revised facts? | On the [paired 65K revision probe](../order_65/README.md) H2 selected the latest value in 35 of 40 cases versus 24 for F2. Newer-first ordering helped by one and two cases respectively. | Keep the H/L reader as a revision control. Forcing recent pages first missed its prespecified threshold. |
+| Which reader predicts best so far? | At the [end of 65K training](../stage_65/TABLES.md), F2 leads F1 by 0.01803 nats on ordinary 16K text [0.01118, 0.02498]. The [flat comparison at 11,008](../wide_language/TABLES.md) gives 0.02021 [0.01328, 0.02710]. | Keep F1 as the matched control. The extra gain from extending the input from 4K to 16K remains uncertain. |
+| Who tracks revised facts? | H2 led at [8,954](../order_65/README.md). At [10,882](../stage_65/TABLES.md), H1 recalled the latest value in 35 of 40 cases, H2 in 33, F2 in 25 and F1 in 23. H1 exceeded F2 by 25 percentage points [7.5, 42.5]. | Keep H1 as a revision control. A second read is unnecessary for the strongest observed revision score at this endpoint. |
 | What does the second read add at inference? | On [110 training-stream histories](../read_paths/RESULTS.md) at update 8,954, adding the entire second correction to frozen F2 reduced NLL by 0.000134 at 65K [−0.000094, +0.000359]. | A within-model gain is unresolved. The [direct state-transition study](../state_loop/README.md) addresses a different question. |
 | What has the largest observed language effect? | [Sparse continuation lookup](../suffix_transfer/README.md) improved F2 by 0.40283 nats on 236 ordinary development documents. F1 improved by 0.40378. [Repeated spans](../suffix_repeats/README.md) account for much of the effect. | Use an exact cache with a fixed copy weight as a strong baseline for both. No evidence here favors a more complex sequential weight update over that control. |
 | Does carrying source identity help? | [Source tracking](../offset_filter/README.md) changed 397 of 60,416 F2 predictions after pooling and increased NLL by 0.000493 [0.000181, 0.000822] against equal weighting with the same copy mass. | Keep the fixed lexical baseline. The predeclared test failed. |
