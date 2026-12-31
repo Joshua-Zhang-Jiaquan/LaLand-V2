@@ -8,7 +8,7 @@ HERE = Path(__file__).resolve().parent
 CORE = run_path(str(HERE.parent / "state_speed/collect.py"))
 
 
-CASES = ("state_direct", "state_empty")
+CASES = ("state_direct", "state_empty", "state_joint")
 
 
 def checked(paths, *, case=CASES[0]):

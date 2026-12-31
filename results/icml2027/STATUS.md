@@ -899,3 +899,7 @@ The four 131K training profiles closed at step 11,002 and all four continuations
 ## 2026-12-31 19:58 UTC
 
 [Ordinary text](cycle-four/README.md#december-31--ordinary-language-at-11264) favors F2 at step 11,264. The extra advantage from longer input is still uncertain. [Continuous histories](../../experiments/icml2027/source_far/README.md#step-10882) show sensitivity to distant tokens through the linear state after a boundary correction. The [guarded sparse predictor](../../experiments/icml2027/guard_replay/README.md) lowers average harm relative to the equal-prior baseline. A simpler matched-budget control remains competitive. The registered training decisions and data restrictions are unchanged.
+
+## 2026-12-31 20:19 UTC
+
+The [two-source training study](../../experiments/icml2027/source_262/README.md) and [shared-cost comparison](../../experiments/icml2027/terminal_cost/DESIGN.md) have fixed inputs or rules. Only two continuous sources have the required reach. Actual scoring depends on the original training decisions. The [daily record](DAY-2026-12-31.md) includes the sparse gain concentration and predictive-state CPU tests.

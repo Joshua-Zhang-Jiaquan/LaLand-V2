@@ -8,6 +8,10 @@
 
 **During 131K training.** Compare the [one-query path](../../experiments/icml2027/read_tradeoff/README.md) with two reads at a fixed index length before attributing the language gap to additional inference work. Retain the [equal-budget full alternative](../../experiments/icml2027/guard_replay/DESIGN.md) when testing the filtered index at step 11,394. Apply the original checkpoint and training rules independently. The [phase outlook](../../experiments/icml2027/stage_outlook/README.md) tracks both charges and temporary reservations. Every subsequent decision needs the actual close, observed rate and replay evidence.
 
+**Before the 131K endpoint.** Use the [two continuous training sources](../../experiments/icml2027/source_262/README.md) to check for a response to history more than 262,144 positions away before either source appears in its scheduled packet. The check cannot establish generalization across sources. The [cost analysis](../../experiments/icml2027/terminal_cost/DESIGN.md) compares ordinary language at equal cumulative costs within each pair. Keep the original cost and promotion decisions separate.
+
+For predictive students retain the [256-target CE tile](../../experiments/icml2027/state_tile/README.md). Compare [reusing prepared target positions and attention layouts](../../experiments/icml2027/state_joint/README.md) at fixed arithmetic before changing matrix geometry. Generated two-rank checks establish a CPU implementation baseline. Quantify hardware speed and memory on the actual training shape before adopting an optimization.
+
 ## Can the second state update improve the prediction?
 
 1. Continue the registered [staged training](../../experiments/icml2027/cycle_four/README.md) only through verified width gates. At step 11,394 compare using 131K against 65K, then exchange text beyond 65,536 positions. Use the [training-stream comparison](../../experiments/icml2027/source_131/DESIGN.md) for diagnosis only. Keep the standalone long test off.
