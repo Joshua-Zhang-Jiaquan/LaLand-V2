@@ -23,5 +23,6 @@ All models use the same 256 development documents. The long scoring window alway
 | [11,394](evidence/all-11394.json) | 131,072 | 11,002 | H2 vs H1 | 3.96754 | 3.88086 | -0.08668 [-0.09945, -0.07441] | -0.00488 [-0.01019, +0.00041] | +0.00122 [-0.00166, +0.00406] |
 | [11,394](evidence/all-11394.json) | 131,072 | 11,002 | H1 vs F2 | 3.88086 | 3.72807 | -0.15280 [-0.17299, -0.13169] | +0.01122 [+0.00554, +0.01686] | -0.00849 [-0.01214, -0.00486] |
 | [11,514](evidence/flat-11514.json) | 262,144 | 11,394 | F2 vs F1 | 3.70007 | 3.71614 | +0.01607 [+0.00920, +0.02288] | +0.00168 [-0.00175, +0.00533] | +0.00016 [-0.00171, +0.00195] |
+| [11,520](evidence/flat-11520.json) | 262,144 | 11,514 | F2 vs F1 | 3.70102 | 3.71759 | +0.01657 [+0.00981, +0.02335] | +0.00050 [-0.00092, +0.00191] | +0.00042 [-0.00142, +0.00220] |
 
 The [full receipts](pins.json) also cover the first slot of every 32-token block, the other slots and the four domain means. These repeated development observations are exploratory.

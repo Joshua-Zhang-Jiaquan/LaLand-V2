@@ -22,3 +22,4 @@ Values cover the interval since each reader’s preceding pin. Endpoint busy is 
 | [11,394](evidence/H2-11394.json) | H2 | 131,072 | 392 | 56,810 | 32.1571 | 90.74% | 45.12% | 8.27 | 7,138 | Pass |
 | [11,514](evidence/F1-11514.json) | F1 | 262,144 | 120 | 59,534 | 18.7873 | 85.45% | 46.68% | 8.44 | 4,189 | Profile |
 | [11,514](evidence/F2-11514.json) | F2 | 262,144 | 120 | 58,820 | 19.0154 | 84.33% | 46.24% | 8.43 | 4,239 | Profile |
+| [11,514](evidence/H1-11514.json) | H1 | 262,144 | 120 | 57,692 | 19.3872 | 85.98% | 45.23% | 8.47 | 4,320 | Profile |

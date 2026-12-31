@@ -4,6 +4,10 @@
 
 ## Latest development evidence
 
+**Round four reached [500.2938 credited H100-hours](cycle-four/README.md#december-31--training-credit-exceeds-500-hours).** H1 finished its first 120 updates at 262K with ordinary 16K NLL of 3.85298. H2's corresponding measurement is pending. Each run still targets 10B positions.
+
+**Prompt processing accounts for most of the measured cost difference.** With both queries and a complete 131K lexical index, cutting F2's neural prefix to 65K saved [22.14% of total CPU time](../../experiments/icml2027/aligned_span/README.md) on the generated workload. This comparison gives no GPU or language quality result.
+
 **All four readers finished 131K training.** [F2 had the lowest ordinary 16K loss](cycle-four/README.md#december-31--all-four-readers-finish-131k-training) at 3.72807. H2 chose the latest revision most often, in 34 of 40 prompts. Every model had higher loss on full constructed 131K histories than on the final 4K. The [same-history comparison](../../experiments/icml2027/fixed_131/TABLES.md) found no clear improvement in F2's use of distant history over the 131K training stage.
 
 **Does the second query earn its cost?** F2 beat both observed F1 controls at the [primary 11,264 comparison](../../experiments/icml2027/wide_clock/TABLES.md). At the [131K stage endpoint](../../experiments/icml2027/terminal_cost/TABLES.md), F2's estimated ordinary advantage was 0.3594% [0.1709%, 0.5397%] at matched optimizer time. This remains below the required lower bound. [Qwen3.5-4B](../../experiments/icml2027/shared_stages/README.md) led every reader on all 16 shared texts.
