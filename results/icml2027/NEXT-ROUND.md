@@ -2,6 +2,8 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
+**January 1, 16:22 UTC.** Keep the [10B comparison](../../experiments/icml2027/state_loop/README.md) on hold. [The 131K replay rate](../../experiments/icml2027/graph_device/TABLES.md) is insufficient to validate the combined budget. Compare frozen-teacher and decoder execution on identical generated rows, then require exact full updates before using any new clock. Retain the simpler global posterior as a control after the [conditional update failed](../../experiments/icml2027/horizon_evidence/TABLES.md). Keep the standalone 524K test stopped and confirmation sealed.
+
 **January 1, 15:22 UTC.** Check [decoder replay in a full distributed update](../../experiments/icml2027/graph_device/DESIGN.md). Require exact numerical replay before timing and separate cost evidence before a 10B commitment. Measure single-read inference with the F2 weights. Check whether a comparison learned on familiar symbols generalizes to unseen values. Keep confirmation sealed and the standalone 524K test stopped.
 
 **January 1, 14:41 UTC.** Hold full training. The [measured D2 rate](../../experiments/icml2027/stable_device/TABLES.md) leaves a [large conditional gap](../../experiments/icml2027/state_mixed/TABLES.md) for the unmeasured branches. Compare [decoder replay and vocabulary scratch](../../experiments/icml2027/unit_device/DESIGN.md) with exact numerical controls. Require an integrated replay and new timing before changing a training recipe. Test learned value pairs at separated offsets. Keep confirmation sealed and the standalone 524K test stopped.

@@ -1,0 +1,887 @@
+{
+  "controls": {
+    "absent": {
+      "L": {
+        "explicit": "403f3536d4c6e0d2449eb77526aa35dfca2283dc779b822c1de01002e398a886",
+        "prefill_queries": 0,
+        "queries": 2,
+        "readers": 1,
+        "signature": "403f3536d4c6e0d2449eb77526aa35dfca2283dc779b822c1de01002e398a886"
+      },
+      "S": {
+        "explicit": "0f4cc8519ce960ebbda4d0d8e7fd8a4988c7bf94b067501a601aa44ec4f9121d",
+        "prefill_queries": 0,
+        "queries": 1,
+        "readers": 1,
+        "signature": "0f4cc8519ce960ebbda4d0d8e7fd8a4988c7bf94b067501a601aa44ec4f9121d"
+      }
+    },
+    "repeat": {
+      "L": {
+        "explicit": "ea814306e24dfb9d55e3a4b41455ce5a0b9b54366e5ea8b364d4bc06b405d304",
+        "prefill_queries": 0,
+        "queries": 2,
+        "readers": 1,
+        "signature": "ea814306e24dfb9d55e3a4b41455ce5a0b9b54366e5ea8b364d4bc06b405d304"
+      },
+      "S": {
+        "explicit": "b3d3d212c8b418b4a8d7f33afda2b6338683b99584a2e7ecbe694c7ada0de6c4",
+        "prefill_queries": 0,
+        "queries": 1,
+        "readers": 1,
+        "signature": "b3d3d212c8b418b4a8d7f33afda2b6338683b99584a2e7ecbe694c7ada0de6c4"
+      }
+    }
+  },
+  "identity": {
+    "accepted": 8,
+    "batch": 1,
+    "boundary": "e3b64b76268eebe4867c5109e8d5212e091ad61f9071829bb5876db4a9c54623",
+    "checkpoint": "1b8ba7e38e901de706ecb6e195def900448269bbdb3c4d4db685cbd8920559a5",
+    "code": {
+      "__init__.py": "2fc887dc310ae501d753fb6d86d981f416fe846b02a00382f064409b161ef612",
+      "run.py": "1fb7f03a828bd85b959ee3a6aee18a3ae84365e2fc14e6c42ca893dbf2197b58"
+    },
+    "generated": {
+      "absent": "9c2f4b4350ab3e176e85bf0da7d034d7a35671ea8baa3cb889a10c815a5c85a3",
+      "repeat": "7f93eda52ecfe8897c33e22adf16ab20f1ce512708819bc6c26cb1ba01ab77c1"
+    },
+    "plan": "94f8eac9e2edffc1e68593a8e0c5c12d7b6267cf09c27df266411ce5dc0e9a44",
+    "positions": 10000000000,
+    "precision": "cpu-bf16-autocast-no-cache",
+    "prefix": 16128,
+    "seed": 42,
+    "sidecar": "d518d6ffe9934d020ad03d88d3a5106ac55071eb94aa197dbed15d1d81861071",
+    "step": 11778,
+    "threads": 1,
+    "upstream": "5238405fa7fba69e1eb96003f3850a7c33a4ba47533e2d77370c7ef9da224595",
+    "version": 1
+  },
+  "pairs": [
+    {
+      "case": "repeat",
+      "runs": [
+        {
+          "cpu": [
+            552427516,
+            7185364,
+            330629114,
+            1920884274
+          ],
+          "key": "L",
+          "signature": "ea814306e24dfb9d55e3a4b41455ce5a0b9b54366e5ea8b364d4bc06b405d304",
+          "wall": [
+            1508589696,
+            7185792,
+            1097265065,
+            6090235872
+          ]
+        },
+        {
+          "cpu": [
+            574999205,
+            6907848,
+            286448776,
+            1861884626
+          ],
+          "key": "S",
+          "signature": "b3d3d212c8b418b4a8d7f33afda2b6338683b99584a2e7ecbe694c7ada0de6c4",
+          "wall": [
+            2091689300,
+            6907744,
+            1006504469,
+            6679086271
+          ]
+        }
+      ]
+    },
+    {
+      "case": "absent",
+      "runs": [
+        {
+          "cpu": [
+            574848096,
+            6964743,
+            292062944,
+            1894539914
+          ],
+          "key": "S",
+          "signature": "0f4cc8519ce960ebbda4d0d8e7fd8a4988c7bf94b067501a601aa44ec4f9121d",
+          "wall": [
+            1991068659,
+            6964864,
+            900614165,
+            6199666350
+          ]
+        },
+        {
+          "cpu": [
+            599805467,
+            7639066,
+            287138734,
+            1864934245
+          ],
+          "key": "L",
+          "signature": "403f3536d4c6e0d2449eb77526aa35dfca2283dc779b822c1de01002e398a886",
+          "wall": [
+            1988078367,
+            7640434,
+            990947665,
+            6316495311
+          ]
+        }
+      ]
+    },
+    {
+      "case": "absent",
+      "runs": [
+        {
+          "cpu": [
+            568258517,
+            7526545,
+            284508761,
+            1885831047
+          ],
+          "key": "L",
+          "signature": "403f3536d4c6e0d2449eb77526aa35dfca2283dc779b822c1de01002e398a886",
+          "wall": [
+            1992393277,
+            7525874,
+            996678413,
+            6179889817
+          ]
+        },
+        {
+          "cpu": [
+            706515067,
+            6436911,
+            286994638,
+            1993142583
+          ],
+          "key": "S",
+          "signature": "0f4cc8519ce960ebbda4d0d8e7fd8a4988c7bf94b067501a601aa44ec4f9121d",
+          "wall": [
+            1904559884,
+            6437441,
+            995234305,
+            6208487573
+          ]
+        }
+      ]
+    },
+    {
+      "case": "repeat",
+      "runs": [
+        {
+          "cpu": [
+            580565772,
+            6484661,
+            293330896,
+            1905223776
+          ],
+          "key": "S",
+          "signature": "b3d3d212c8b418b4a8d7f33afda2b6338683b99584a2e7ecbe694c7ada0de6c4",
+          "wall": [
+            1920466725,
+            6485135,
+            989645885,
+            7194846781
+          ]
+        },
+        {
+          "cpu": [
+            555885072,
+            7086588,
+            282641852,
+            1877673673
+          ],
+          "key": "L",
+          "signature": "ea814306e24dfb9d55e3a4b41455ce5a0b9b54366e5ea8b364d4bc06b405d304",
+          "wall": [
+            1799468091,
+            7086512,
+            898871875,
+            5691835046
+          ]
+        }
+      ]
+    },
+    {
+      "case": "repeat",
+      "runs": [
+        {
+          "cpu": [
+            540968458,
+            6487027,
+            281975259,
+            1884721288
+          ],
+          "key": "S",
+          "signature": "b3d3d212c8b418b4a8d7f33afda2b6338683b99584a2e7ecbe694c7ada0de6c4",
+          "wall": [
+            1528546083,
+            74496821,
+            897965227,
+            6098556743
+          ]
+        },
+        {
+          "cpu": [
+            583170377,
+            7095035,
+            286781734,
+            1901496790
+          ],
+          "key": "L",
+          "signature": "ea814306e24dfb9d55e3a4b41455ce5a0b9b54366e5ea8b364d4bc06b405d304",
+          "wall": [
+            2103827514,
+            79150548,
+            1006925500,
+            6709414898
+          ]
+        }
+      ]
+    },
+    {
+      "case": "absent",
+      "runs": [
+        {
+          "cpu": [
+            564430662,
+            7489660,
+            293230956,
+            1879491405
+          ],
+          "key": "L",
+          "signature": "403f3536d4c6e0d2449eb77526aa35dfca2283dc779b822c1de01002e398a886",
+          "wall": [
+            1612590403,
+            7490384,
+            885501135,
+            6391031559
+          ]
+        },
+        {
+          "cpu": [
+            549577219,
+            6510811,
+            284626234,
+            1899626448
+          ],
+          "key": "S",
+          "signature": "0f4cc8519ce960ebbda4d0d8e7fd8a4988c7bf94b067501a601aa44ec4f9121d",
+          "wall": [
+            1625098851,
+            74538516,
+            998662025,
+            5804527725
+          ]
+        }
+      ]
+    },
+    {
+      "case": "absent",
+      "runs": [
+        {
+          "cpu": [
+            551822123,
+            6364897,
+            285280424,
+            1886497909
+          ],
+          "key": "S",
+          "signature": "0f4cc8519ce960ebbda4d0d8e7fd8a4988c7bf94b067501a601aa44ec4f9121d",
+          "wall": [
+            1979973324,
+            6377233,
+            1001301259,
+            6118733931
+          ]
+        },
+        {
+          "cpu": [
+            566257757,
+            7385612,
+            288330001,
+            1895721183
+          ],
+          "key": "L",
+          "signature": "403f3536d4c6e0d2449eb77526aa35dfca2283dc779b822c1de01002e398a886",
+          "wall": [
+            1993944922,
+            7385590,
+            988463178,
+            6219807353
+          ]
+        }
+      ]
+    },
+    {
+      "case": "repeat",
+      "runs": [
+        {
+          "cpu": [
+            551298898,
+            7389474,
+            292029738,
+            1881938478
+          ],
+          "key": "L",
+          "signature": "ea814306e24dfb9d55e3a4b41455ce5a0b9b54366e5ea8b364d4bc06b405d304",
+          "wall": [
+            1770970314,
+            7389288,
+            1016014039,
+            6683141364
+          ]
+        },
+        {
+          "cpu": [
+            560867551,
+            6267657,
+            274463545,
+            1837920262
+          ],
+          "key": "S",
+          "signature": "b3d3d212c8b418b4a8d7f33afda2b6338683b99584a2e7ecbe694c7ada0de6c4",
+          "wall": [
+            1813095062,
+            64607987,
+            722489478,
+            5677797087
+          ]
+        }
+      ]
+    }
+  ],
+  "runtime": {
+    "cpu_capability": "AVX512",
+    "python": "3.12.3",
+    "torch": "2.8.0a0+5228986c39.nv25.06"
+  },
+  "summary": {
+    "absent": {
+      "cpu": {
+        "first": {
+          "delta_ns": {
+            "maximum": 8604722,
+            "median": 281850.0,
+            "minimum": -4924210
+          },
+          "live_ns": 287734367.5,
+          "ratio": {
+            "maximum": 1.0302316546126946,
+            "median": 1.001013998949062,
+            "minimum": 0.9831399015138326
+          },
+          "single_ns": 286137531.0
+        },
+        "later": {
+          "delta_ns": {
+            "maximum": 9223274,
+            "median": -24870356.0,
+            "minimum": -107311536
+          },
+          "live_ns": 1882661226.0,
+          "ratio": {
+            "maximum": 1.004889098448505,
+            "median": 0.9868868433325204,
+            "minimum": 0.9461596290625235
+          },
+          "single_ns": 1897083181.0
+        },
+        "prefill": {
+          "delta_ns": {
+            "maximum": 24957371,
+            "median": 14644538.5,
+            "minimum": -138256550
+          },
+          "live_ns": 567258137.0,
+          "ratio": {
+            "maximum": 1.0434155930473847,
+            "median": 1.0265934880795544,
+            "minimum": 0.804311958148233
+          },
+          "single_ns": 563335109.5
+        },
+        "proposal": {
+          "delta_ns": {
+            "maximum": 1089634,
+            "median": 999782.0,
+            "minimum": 674323
+          },
+          "live_ns": 7508102.5,
+          "ratio": {
+            "maximum": 1.16927902218937,
+            "median": 1.1553542015515497,
+            "minimum": 1.0968195093487298
+          },
+          "single_ns": 6473861.0
+        },
+        "through_first": {
+          "delta_ns": {
+            "maximum": 24437014,
+            "median": 19606705.0,
+            "minimum": -139652793
+          },
+          "live_ns": 863562324.0,
+          "ratio": {
+            "maximum": 1.0290669672758164,
+            "median": 1.0228182189942903,
+            "minimum": 0.8603397513772876
+          },
+          "single_ns": 858671613.5
+        },
+        "total": {
+          "delta_ns": {
+            "maximum": 27729200,
+            "median": -2298107.0,
+            "minimum": -246964329
+          },
+          "live_ns": 2751909711.5,
+          "ratio": {
+            "maximum": 1.0101573450262027,
+            "median": 0.9991778438464196,
+            "minimum": 0.9174884834429553
+          },
+          "single_ns": 2754378204.5
+        }
+      },
+      "wall": {
+        "first": {
+          "delta_ns": {
+            "maximum": 90333500,
+            "median": -5696986.5,
+            "minimum": -113160890
+          },
+          "live_ns": 989705421.5,
+          "ratio": {
+            "maximum": 1.1003021088392497,
+            "median": 0.9943148130459931,
+            "minimum": 0.8866875007087608
+          },
+          "single_ns": 996948165.0
+        },
+        "later": {
+          "delta_ns": {
+            "maximum": 586503834,
+            "median": 108951191.5,
+            "minimum": -28597756
+          },
+          "live_ns": 6268151332.0,
+          "ratio": {
+            "maximum": 1.1010424726673176,
+            "median": 1.0176815386136675,
+            "minimum": 0.9953937644774601
+          },
+          "single_ns": 6159200140.5
+        },
+        "prefill": {
+          "delta_ns": {
+            "maximum": 87833393,
+            "median": 5490653.0,
+            "minimum": -12508448
+          },
+          "live_ns": 1990235822.0,
+          "ratio": {
+            "maximum": 1.0461174225803445,
+            "median": 1.0027773024581697,
+            "minimum": 0.9923029617599551
+          },
+          "single_ns": 1942266604.0
+        },
+        "proposal": {
+          "delta_ns": {
+            "maximum": 1088433,
+            "median": 841963.5,
+            "minimum": -67048132
+          },
+          "live_ns": 7508129.0,
+          "ratio": {
+            "maximum": 1.1690785204866343,
+            "median": 1.127557565558444,
+            "minimum": 0.10049011439937978
+          },
+          "single_ns": 6701152.5
+        },
+        "through_first": {
+          "delta_ns": {
+            "maximum": 90365934,
+            "median": 45080326.0,
+            "minimum": -192717470
+          },
+          "live_ns": 2988230078.0,
+          "ratio": {
+            "maximum": 1.0310938512495647,
+            "median": 1.015541185727186,
+            "minimum": 0.9285781738781935
+          },
+          "single_ns": 2902439659.0
+        },
+        "total": {
+          "delta_ns": {
+            "maximum": 393786364,
+            "median": 154031517.5,
+            "minimum": 61768178
+          },
+          "live_ns": 9193044212.0,
+          "ratio": {
+            "maximum": 1.0463124039312395,
+            "median": 1.0169246492176416,
+            "minimum": 1.006776750509184
+          },
+          "single_ns": 9102349892.5
+        }
+      }
+    },
+    "all": {
+      "cpu": {
+        "first": {
+          "delta_ns": {
+            "maximum": 44180338,
+            "median": 3928026.0,
+            "minimum": -10689044
+          },
+          "live_ns": 287734367.5,
+          "ratio": {
+            "maximum": 1.1542346894161628,
+            "median": 1.013867742569631,
+            "minimum": 0.9635597744875808
+          },
+          "single_ns": 285864600.0
+        },
+        "later": {
+          "delta_ns": {
+            "maximum": 58999648,
+            "median": -5455884.5,
+            "minimum": -107311536
+          },
+          "live_ns": 1883884762.5,
+          "ratio": {
+            "maximum": 1.0316881331829635,
+            "median": 0.9971448117360746,
+            "minimum": 0.9461596290625235
+          },
+          "single_ns": 1890518911.5
+        },
+        "prefill": {
+          "delta_ns": {
+            "maximum": 42201919,
+            "median": 2433490.5,
+            "minimum": -138256550
+          },
+          "live_ns": 565344209.5,
+          "ratio": {
+            "maximum": 1.0780117923252375,
+            "median": 1.0045497451677734,
+            "minimum": 0.804311958148233
+          },
+          "single_ns": 567857823.5
+        },
+        "proposal": {
+          "delta_ns": {
+            "maximum": 1121817,
+            "median": 826586.0,
+            "minimum": 277516
+          },
+          "live_ns": 7387543.0,
+          "ratio": {
+            "maximum": 1.178985065711158,
+            "median": 1.1235808047939275,
+            "minimum": 1.0401740165678226
+          },
+          "single_ns": 6485844.0
+        },
+        "through_first": {
+          "delta_ns": {
+            "maximum": 47616402,
+            "median": 19606705.0,
+            "minimum": -139652793
+          },
+          "live_ns": 863562324.0,
+          "ratio": {
+            "maximum": 1.0574085327128893,
+            "median": 1.0228182189942903,
+            "minimum": 0.8603397513772876
+          },
+          "single_ns": 855911636.5
+        },
+        "total": {
+          "delta_ns": {
+            "maximum": 80885813,
+            "median": 16015585.5,
+            "minimum": -246964329
+          },
+          "live_ns": 2751909711.5,
+          "ratio": {
+            "maximum": 1.0296258935185985,
+            "median": 1.005863606112993,
+            "minimum": 0.9174884834429553
+          },
+          "single_ns": 2735290583.5
+        }
+      },
+      "wall": {
+        "first": {
+          "delta_ns": {
+            "maximum": 293524561,
+            "median": 45888804.0,
+            "minimum": -113160890
+          },
+          "live_ns": 993813039.0,
+          "ratio": {
+            "maximum": 1.4062682847818582,
+            "median": 1.0458125423726679,
+            "minimum": 0.8866875007087608
+          },
+          "single_ns": 992440095.0
+        },
+        "later": {
+          "delta_ns": {
+            "maximum": 1005344277,
+            "median": 108951191.5,
+            "minimum": -1503011735
+          },
+          "live_ns": 6268151332.0,
+          "ratio": {
+            "maximum": 1.1770659045392546,
+            "median": 1.0176815386136675,
+            "minimum": 0.7910988543954651
+          },
+          "single_ns": 6159200140.5
+        },
+        "prefill": {
+          "delta_ns": {
+            "maximum": 575281431,
+            "median": -7749370.0,
+            "minimum": -583099604
+          },
+          "live_ns": 1893773229.0,
+          "ratio": {
+            "maximum": 1.376358578519873,
+            "median": 0.9954005544901509,
+            "minimum": 0.7212302974442715
+          },
+          "single_ns": 1912513304.5
+        },
+        "proposal": {
+          "delta_ns": {
+            "maximum": 4653727,
+            "median": 638473.5,
+            "minimum": -67048132
+          },
+          "live_ns": 7439836.0,
+          "ratio": {
+            "maximum": 1.1690785204866343,
+            "median": 1.0776002041800834,
+            "minimum": 0.10049011439937978
+          },
+          "single_ns": 6936304.0
+        },
+        "through_first": {
+          "delta_ns": {
+            "maximum": 688895431,
+            "median": 45080326.0,
+            "minimum": -492060960
+          },
+          "live_ns": 2890520053.5,
+          "ratio": {
+            "maximum": 1.2754470976967807,
+            "median": 1.015541185727186,
+            "minimum": 0.8415314417451704
+          },
+          "single_ns": 2902439659.0
+        },
+        "total": {
+          "delta_ns": {
+            "maximum": 1299753586,
+            "median": 154031517.5,
+            "minimum": -1714183002
+          },
+          "live_ns": 9193044212.0,
+          "ratio": {
+            "maximum": 1.1511417850837646,
+            "median": 1.0169246492176416,
+            "minimum": 0.8304710076199058
+          },
+          "single_ns": 9102349892.5
+        }
+      }
+    },
+    "repeat": {
+      "cpu": {
+        "first": {
+          "delta_ns": {
+            "maximum": 44180338,
+            "median": 11186334.0,
+            "minimum": -10689044
+          },
+          "live_ns": 289405736.0,
+          "ratio": {
+            "maximum": 1.1542346894161628,
+            "median": 1.040523824991375,
+            "minimum": 0.9635597744875808
+          },
+          "single_ns": 284212017.5
+        },
+        "later": {
+          "delta_ns": {
+            "maximum": 58999648,
+            "median": 30396859.0,
+            "minimum": -27550103
+          },
+          "live_ns": 1891717634.0,
+          "ratio": {
+            "maximum": 1.0316881331829635,
+            "median": 1.0164254003024151,
+            "minimum": 0.9855397022926928
+          },
+          "single_ns": 1873302957.0
+        },
+        "prefill": {
+          "delta_ns": {
+            "maximum": 42201919,
+            "median": -16070171.0,
+            "minimum": -24680700
+          },
+          "live_ns": 554156294.0,
+          "ratio": {
+            "maximum": 1.0780117923252375,
+            "median": 0.9718421920415872,
+            "minimum": 0.9574885375777888
+          },
+          "single_ns": 567933378.0
+        },
+        "proposal": {
+          "delta_ns": {
+            "maximum": 1121817,
+            "median": 604967.5,
+            "minimum": 277516
+          },
+          "live_ns": 7140199.5,
+          "ratio": {
+            "maximum": 1.178985065711158,
+            "median": 1.093274979408649,
+            "minimum": 1.0401740165678226
+          },
+          "single_ns": 6485844.0
+        },
+        "through_first": {
+          "delta_ns": {
+            "maximum": 47616402,
+            "median": 15502761.0,
+            "minimum": -34767817
+          },
+          "live_ns": 863882628.0,
+          "ratio": {
+            "maximum": 1.0574085327128893,
+            "median": 1.0180199487620252,
+            "minimum": 0.9605082299513419
+          },
+          "single_ns": 854977291.0
+        },
+        "total": {
+          "delta_ns": {
+            "maximum": 80885813,
+            "median": 58764738.5,
+            "minimum": -62317920
+          },
+          "live_ns": 2755600262.0,
+          "ratio": {
+            "maximum": 1.0296258935185985,
+            "median": 1.0217777566201844,
+            "minimum": 0.9776285878109058
+          },
+          "single_ns": 2722196243.5
+        }
+      },
+      "wall": {
+        "first": {
+          "delta_ns": {
+            "maximum": 293524561,
+            "median": 99860434.5,
+            "minimum": -90774010
+          },
+          "live_ns": 1011469769.5,
+          "ratio": {
+            "maximum": 1.4062682847818582,
+            "median": 1.1057576835904643,
+            "minimum": 0.908276271971767
+          },
+          "single_ns": 943805556.0
+        },
+        "later": {
+          "delta_ns": {
+            "maximum": 1005344277,
+            "median": 11003878.0,
+            "minimum": -1503011735
+          },
+          "live_ns": 6386688618.0,
+          "ratio": {
+            "maximum": 1.1770659045392546,
+            "median": 1.006000531583667,
+            "minimum": 0.7910988543954651
+          },
+          "single_ns": 6388821507.0
+        },
+        "prefill": {
+          "delta_ns": {
+            "maximum": 575281431,
+            "median": -81561691.0,
+            "minimum": -583099604
+          },
+          "live_ns": 1785219202.5,
+          "ratio": {
+            "maximum": 1.376358578519873,
+            "median": 0.9568807906302237,
+            "minimum": 0.7212302974442715
+          },
+          "single_ns": 1866780893.5
+        },
+        "proposal": {
+          "delta_ns": {
+            "maximum": 4653727,
+            "median": 439712.5,
+            "minimum": -57218699
+          },
+          "live_ns": 7287540.0,
+          "ratio": {
+            "maximum": 1.0927316085170162,
+            "median": 1.051360218133715,
+            "minimum": 0.11437112256724544
+          },
+          "single_ns": 35757865.5
+        },
+        "through_first": {
+          "delta_ns": {
+            "maximum": 688895431,
+            "median": -8495076.5,
+            "minimum": -492060960
+          },
+          "live_ns": 2749900059.5,
+          "ratio": {
+            "maximum": 1.2754470976967807,
+            "median": 1.0011381128733943,
+            "minimum": 0.8415314417451704
+          },
+          "single_ns": 2758395136.0
+        },
+        "total": {
+          "delta_ns": {
+            "maximum": 1299753586,
+            "median": 59307016.0,
+            "minimum": -1714183002
+          },
+          "live_ns": 9090395715.0,
+          "ratio": {
+            "maximum": 1.1511417850837646,
+            "median": 1.0172150354629115,
+            "minimum": 0.8304710076199058
+          },
+          "single_ns": 9191876329.0
+        }
+      }
+    }
+  }
+}

@@ -426,3 +426,7 @@ The 10B checkpoints are unchanged. The separate [strict D2 measurement](../../..
 ## January 1, 15:22 UTC — Equal reads at the last checkpoint
 
 Using the final F2 weights with one read scored 3.675709 against F1 at 3.690513 on the [paired 16K CPU replay](../../../experiments/icml2027/first_read/TABLES.md). The advantage was also present at 4K. There is no measured latency gain yet. The separate [generated decoder trial](../../../experiments/icml2027/unit_summary/TABLES.md) concerns D2 training and supplies no language score for F2.
+
+## January 1, 16:22 UTC — Timings and the opening’s values
+
+The [one-read measurement](../../../experiments/icml2027/first_latency/TABLES.md) used the final F2 parameters. A shorter proposal did not consistently shorten a complete CPU request. [Holding addresses fixed](../../../experiments/icml2027/remote_association/TABLES.md) failed to identify a loss benefit from associating remote keys with their values. The separate [eight-card D2 comparison](../../../experiments/icml2027/graph_device/TABLES.md) improved training throughput on generated inputs. No new language model was trained in that trial.

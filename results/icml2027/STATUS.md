@@ -1029,3 +1029,7 @@ The [strict D2 check](../../experiments/icml2027/stable_device/TABLES.md) passed
 ## January 1, 15:22 UTC — Candidate for one-read deployment
 
 F2 [retained its advantage with one read](../../experiments/icml2027/first_read/TABLES.md) at 16K. The reduction was 0.4011%, below the 0.5% target. The [six generated language models](../../experiments/icml2027/soft_pairs/TABLES.md) still solved no complete layouts. The [isolated decoder](../../experiments/icml2027/unit_summary/TABLES.md) took one third as long under replay. Whole-step numerical and speed checks are pending. [Full development note](DAY-2027-01-01.md#1522-utc--one-read-at-inference-and-replaying-the-decoder).
+
+## January 1, 16:22 UTC — Complete step replay
+
+D2 reached [137,633 positions/s](../../experiments/icml2027/graph_device/TABLES.md) with replay, **1.7529×** the earlier strict rate. The matched inputs and metrics passed all 120 updates. [One-read F2](../../experiments/icml2027/first_latency/TABLES.md) reduced block preparation without a consistent request-level benefit. [The distant association](../../experiments/icml2027/remote_association/TABLES.md) was inconclusive and [the learned distance](../../experiments/icml2027/quadratic_trial/TABLES.md) failed. [Measurements and decisions](DAY-2027-01-01.md#1622-utc--full-update-replay-and-predictive-memory).

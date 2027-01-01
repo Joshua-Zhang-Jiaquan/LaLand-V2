@@ -1,5 +1,15 @@
 # Counterfactual value associations
 
+[Final F2 measurements](TABLES.md) · [Aggregate](result.json)
+
+Removing the opening’s key–value associations changed loss too little to establish either primary effect on these 40 constructed histories. Native minus factorized loss was −0.0000594 nats on intact openings. The exchange penalty changed by −0.0001966 nats. Both simultaneous 95% intervals include zero. The result leaves the role of distant associations unresolved. It supplies no evidence for removing the map or for scaling the reader.
+
+The complete archive and its replay produced identical aggregates. All eight direct prefill and eight future-label checks passed. The following check reproduces the table from the pinned public evidence and tests the arithmetic. Private scores are needed to regenerate the paired draws.
+
+```sh
+python -BS -m remote_association.table | cmp - remote_association/TABLES.md
+```
+
 The [design](DESIGN.md) fixes two primary contrasts and the interval rule before the final step. This is a secondary development analysis. The [endpoint](../remote_endpoint/README.md) must already have passed its independent checks. Its procedure, scores and eligibility rules stay unchanged.
 
 The [observer](observation.py) changes the numerator of the opening's per-head linear memory, with exact addresses fixed and direct copying disabled. The [paired analysis](stats.py) estimates both directions of the exchange and keeps the 20 reciprocal pairs intact. The [entry point](./__main__.py) checks every original score and binding against the earlier aggregate before loading a checkpoint. It stores one private record for four factorized views of a pair. Generated tests cover small direct replays, mass conservation, future mutation, forced pages, the private record codec and the simultaneous interval calculation.

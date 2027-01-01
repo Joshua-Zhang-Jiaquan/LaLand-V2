@@ -2,6 +2,10 @@
 
 [Registration](DESIGN.md) · [Isolated results](../unit_summary/TABLES.md) · [Decoder](../decoder_replay/README.md) · [Row integration](../replay_row/README.md)
 
+[New numerical and timing results](TABLES.md) · [Billing](../graph_account/TABLES.md) · [Work and remaining cost](../replay_work/MEASURED.md)
+
+**137,633 positions/s**, 1.7529× the strict control. Both eight-H100 diagnostics completed on the same immutable release at seed 42. All five numerical checks were exact, including restart. In the separate 20+100 timing run, every input and metric record agreed with the strict control and the three saved full-state digests agreed. The measured clock covers complete distributed updates on generated inputs. It excludes initialization. No natural-language model was retained or credited.
+
 ## What changed
 
 In the [earlier strict comparison](../stable_device/TABLES.md), the
