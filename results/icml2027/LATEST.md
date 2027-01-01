@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Strict replay and the speed gap](DAY-2027-01-01.md#1441-utc--strict-replay-and-the-training-speed-gap)** · D2 passed all five comparisons exactly. Its [generated 131K rate](../../experiments/icml2027/stable_device/TABLES.md) of 78,518 positions/s fell below the 131,558 four-student reference. A frozen readout reached 177/192 on aligned examples, while all 12 end-to-end fits scored 96/192. See the [updated appendix](../../paper/icml2027/main.pdf).
+
 **[A shortcut after retrieval](DAY-2027-01-01.md#1312-utc--combining-retrieved-values-and-rechecking-d2)** · Moving both values together preserved all 192 answers. Moving them apart cut accuracy in half. The [generated controls](../../experiments/icml2027/pair_probability/TABLES.md) leave generalization to learned features open. The [D2 recheck](../../experiments/icml2027/stable_device/README.md) is ready for hardware.
 
 **[Fixed weights and a hardware check](DAY-2027-01-01.md#1239-utc--checkpoint-evidence-and-a-failed-d2-comparison)** · F2 leads F1 after training. Turning off F2’s [second correction](../../experiments/icml2027/endpoint_correction/TABLES.md) at inference barely changed ordinary development loss. A different [two-step D2 implementation](../../experiments/icml2027/diagnostic_summary/TABLES.md) failed its numerical check. Timing stays on hold. The [working paper](../../paper/icml2027/main.pdf) covers the four completed 10B runs.

@@ -1,0 +1,15 @@
+# Where do two local value edits affect a prediction?
+
+The [original four fits](../equality_probe/TABLES.md) and [six extra readouts](../page_comparison/TABLES.md) selected both edited pages yet failed the equality rule. On the subsequent P2 Product fit with the [scaled training objective](../edit_contrast/DESIGN.md), the within-query spread of answer logits was often about one part in a million of a logit unit. We specify this descriptive investigation after seeing those failures. It cannot select a recipe.
+
+## Scope
+
+Replay three fits from seed 42 on one CPU thread with the same final step and no copy head. Use P2 under ordinary cross entropy, P2 Product with that same loss, and P2 Product with the scaled contrast. Reproduce the exact starting and fitted weight fingerprints, all 192 objective records and all matched inference logits or statistics available in the retained original run. Report the untrained and fitted versions on the same 24 generated two-record quartets at 640 prefix tokens. Do not use any campaign data or model. Change no update, reader, loss or evaluation code.
+
+## Signal decomposition
+
+In canonical edit order 00, 01, 10, 11, capture the four outputs of each fixed observation point. Compute descriptive norms in FP64 using the original FP32 values. For a vector $x$ take the four-point average, two signed main contrasts using signs $(-,-,+,+)$ and $(-,+,-,+)$ and the joint contrast with signs $(+,-,-,+)$. Divide each signed sum by four. The sum of the four mean squares equals the mean squared activation across cases. Show the root mean square of the joint term and of both main terms together. Compare each with total RMS and report the scale itself. A common additive value cancels in all three contrasts. A binary prediction also has a signed joint term. Correct strict signs for all four answers require this term to be positive and large enough to offset both main effects and any shared bias.
+
+Measure both selected pages together in ascending address order, the historical value at the edited offset, the original exact read, the additional comparison before projection where present, the condition before the first state update, both velocities, the final projected correction, the corrected plan, the decoder hidden vector, all logits and the binary logit difference. For vectors with prediction slots take the first answer slot. Include both pages when no query slot exists. Verify on every quartet that probes leave scores and selections unchanged and that the two cell calls receive the same condition. Use the same frozen weights without instrumentation to cross-check. Preserve zero denominators as missing ratios.
+
+Compare medians over 24 backgrounds. Also show the signed endpoint, the within-family standard deviation of the answer-logit gap, and the number of quartets with all signs correct. Hold generated rows, intermediate tensors and predictions outside version control. This decomposition describes how the signal changes on each representation. It does not determine necessity, data efficiency or behavior on longer inputs. A small change at one point need not rule out later amplification.

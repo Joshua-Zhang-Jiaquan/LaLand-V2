@@ -1021,3 +1021,7 @@ The [trained F2 comparison](../../experiments/icml2027/endpoint_correction/READM
 ## January 1, 13:12 UTC — Check the offset shortcut
 
 The [generated comparison](DAY-2027-01-01.md#1312-utc--combining-retrieved-values-and-rechecking-d2) found a strong dependency on matching token offsets and familiar IDs. Test what learned page values retain before extending this result to language modelling. A [stricter D2 qualification](../../experiments/icml2027/stable_device/README.md) is ready for the device check. Timing remains blocked.
+
+## January 1, 14:41 UTC — Exact replay and a rate below the budget target
+
+The [strict D2 check](../../experiments/icml2027/stable_device/TABLES.md) passed 5/5 comparisons. On generated inputs the 131K rate was 78,518 positions/s [78,469, 78,565] per eight H100s. The [next measurement](../../experiments/icml2027/unit_device/README.md) isolates decoder and vocabulary changes. The next 10B training round still needs a feasible timing plan. The [generated reader study](DAY-2027-01-01.md#1441-utc--strict-replay-and-the-training-speed-gap) separates high probe accuracy from the end-to-end failure.

@@ -368,6 +368,11 @@ def verify(source):
     check(q.SHARED - previous == missing and not q.SOURCES & previous,
           "Unexpected overlap with earlier query records")
     previous.update(q.SOURCES | missing)
+    import read_control_records as controls
+    controls.verify()
+    check(set(controls.SHARED) <= previous and not set(controls.SOURCES) & previous
+          and len(controls.SOURCES) == 3, "Unexpected read control inputs")
+    previous.update(controls.SOURCES)
     import opening_records as op
     op.verify()
     check(not op.SOURCES & previous, "Unexpected duplicate opening measurements")
@@ -383,13 +388,13 @@ def verify(source):
     verify_window()
     for artifact in (
         "gates", "window", "correction", "coverage", "cycle_four", "reach",
-        "long_training", "exposure", "arithmetic", "endpoint", "query", "opening", "index_final", "fixed", "distant", "continuation", "guarded", "serving", "compact",
+        "long_training", "exposure", "arithmetic", "endpoint", "query", "read_controls", "opening", "index_final", "fixed", "distant", "continuation", "guarded", "serving", "compact",
     ):
         check(appendix.count(r"\input{results/" + artifact + "}") == 1, "Missing control evidence")
     manuscript = expand(main)
     table_count, data_rows = inventory(manuscript)
-    check(table_count == len(tables)+40 and
-          data_rows == n+188+len(q.PINS)+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES),
+    check(table_count == len(tables)+41 and
+          data_rows == n+194+len(q.PINS)+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES),
           "Table inventory differs from verified row counts")
     bib = (ROOT / "references.bib").read_text()
     entries = re.findall(r"@\w+\{([\w-]+),", bib)

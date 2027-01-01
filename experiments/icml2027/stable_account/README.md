@@ -1,5 +1,15 @@
 # D2 costs after numerical failure
 
+[Settled costs](TABLES.md) · [Anonymous entries](charges.json) · [Hardware evidence](../stable_device/TABLES.md)
+
+The second arithmetic attempt and its timing run charged 8.5133
+H100-hours in total. Neither earned optimizer credit. The original failed
+attempt appears once in the opening balance.
+
+```sh
+python -BS -m stable_account stable_account/charges.json --sha256 c1fa865281281b87c343fb2a0ff1690a5a615c58d1121065da7de76efdc296da --arithmetic stable_device/arithmetic.json --arithmetic-sha256 0cc1b6f9628fb6c5c940a4cab0e9d68b28b1155e3df9112ef08f1d5331e8f668 | cmp - stable_account/TABLES.md
+```
+
 This offline table starts from the [first bill](../diagnostic_account/arithmetic.json)
 and [failed numerical comparison](../diagnostic_summary/arithmetic.json).
 It pins both files and replays the reader and QR7 account. The first job

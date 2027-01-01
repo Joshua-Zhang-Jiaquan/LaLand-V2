@@ -17,6 +17,8 @@ This review accompanies the [working draft](main.pdf). It narrows the claims sup
 
 The strongest result is an intervention in a fixed model. Better evidence coverage and lower answer loss need not improve exact generation. Identify the affected task and the number of independent documents. A counterexample on one model cannot establish how a different backbone will behave.
 
+The [frozen F2 comparison](results/read_controls.tex) measures the immediate effect of the second query on ordinary development text. Its 16K interval includes both improvement and harm. The [separately trained readers](results/query.tex) can differ throughout the network. Neither comparison establishes a serving speedup. The raw-page equality checks use separate small classifiers on generated inputs. The aligned classifier failed when offsets differed or values were unseen. A [generated D2 arithmetic check](../../experiments/icml2027/diagnostic_summary/TABLES.md) failed its numerical tolerance and supplies no timing or language result.
+
 Keep the matched-cost recurrence claim, long-distance recovery, generalization across training seeds, and comparisons with external models open. Resolve them using the [registered experiments](../../PLAN.md). Follow-up ideas in this note do not add arms to the 38-screen comparison or change the gates.
 
 The bibliography uses the cited arXiv versions for preprints. Recheck the publication records and any later revisions before a submission decision.

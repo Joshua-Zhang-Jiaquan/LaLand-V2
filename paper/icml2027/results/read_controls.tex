@@ -1,0 +1,73 @@
+\subsection{Second-query correction and raw-page access}
+\label{app:read-controls}
+\paragraph{Second query at fixed weights.}
+We froze F2 after 10B positions. At each block we kept the first
+query and selected pages fixed and switched the second query's
+state and pointer-bias corrections independently. We scored
+the same final 256 tokens in each of 256 development documents
+using CPU BF16. At 16K, loss with both corrections off minus
+loss with both on was \(-0.000105\,[-0.000282,+0.000071]\) nats per token.
+Correction helped 116 documents and hurt 140.
+The 16K effect minus the 4K effect was \(-0.000041\,[-0.000280,+0.000191]\).
+At 16K the intervals for each correction alone also spanned zero.
+With direct copying disabled, the loss difference for both
+corrections together was \(-0.000097\,[-0.000281,+0.000089]\).
+Brackets show pointwise 95\% bootstrap intervals from 10,000 paired
+resamples of whole documents within four domains at one seed.
+The corrected 16K CPU mean differed from its GPU counterpart by
+\(+0.000194\), larger in magnitude than the estimated effect.
+This comparison leaves open how training with two queries changed
+the weights (Table~\ref{tab:query}).
+
+\paragraph{Equality from raw pages.}
+In a separate generated task, small 96-way classifiers bypassed the
+neural reader and decoder. Given two names, they predicted whether
+the named values matched. Lexical lookup found both 16-token pages
+on every row. After one full-batch update, an aligned classifier
+ranked every original answer first yet incurred 3.060
+nats per answer. An additive classifier pooling across slots scored
+0.734 despite tying the two answer logits.
+Hiding either page made the pair classifier uniform by construction.
+
+We then fit fresh classifiers on the same 768 examples in 192
+updates, with intercepts and normalized feature counts.
+The additive head counts individual tokens. The aligned head
+pairs tokens at matching offsets. The shifted head first rotates
+the second page by one slot. The cross head uses all 256 pairs (Table~\ref{tab:raw-pages}).
+
+\begin{table}[!ht]
+\caption{Generated four-record inputs of 1,280 tokens. Losses are nats
+per answer. Gain is additive minus aligned loss. Wins count layouts
+with lower aligned loss. Complete requires all 16 answers correct
+across four assignments and four questions. Each count is out of 12.}
+\label{tab:raw-pages}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{Loss} & & & \multicolumn{2}{c}{Complete} \\
+\cmidrule(lr){2-5}\cmidrule(l){8-9}
+Condition & Additive & Aligned & Shifted & Cross & Gain & Wins & Aligned & Cross \\
+\midrule
+Original & 0.6950 & 0.0300 & 0.6957 & 0.3904 & \(+0.6650\) & 12 & 12 & 6 \\
+Fresh & 0.6949 & 0.0300 & 0.6957 & 0.4063 & \(+0.6649\) & 12 & 12 & 4 \\
+Move together & 0.6949 & 0.0300 & 0.6957 & 0.4063 & \(+0.6649\) & 12 & 12 & 4 \\
+Move apart & 0.6949 & 0.8560 & 0.6957 & 0.4063 & \(-0.1611\) & 0 & 0 & 4 \\
+Unseen values & 0.6959 & 0.8562 & 0.6957 & 0.7277 & \(-0.1603\) & 0 & 0 & 0 \\
+Distractors & 0.6941 & 0.1972 & 0.6957 & 1.1302 & \(+0.4969\) & 12 & 3 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The primary comparison used the original layouts, which had
+appeared in earlier diagnostics.
+The other rows reuse the same 12 fresh layouts. Moving both
+values to a common new slot preserved aligned features.
+Separating them or introducing unseen value IDs reduced aligned
+accuracy to half and reversed the loss advantage on every layout.
+Distractors inserted both familiar values on each page.
+Memorizing familiar value pairs could explain the successes.
+These comparisons share layouts and a single seed.
+The aggregates lack layout-level dispersion for intervals.
+They cannot establish transfer to language modeling or a speed gain.

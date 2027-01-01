@@ -1,5 +1,9 @@
 # Reporting the fixed D2 hardware diagnostics
 
+**Later evidence.** A [new strict worker](../stable_device/TABLES.md)
+passed five comparisons and completed a separate speed test. The failure
+below applies to the earlier release. Keep both outcomes in the record.
+
 ## January 1 decision
 
 [Six updates](TABLES.md) · [Arithmetic](arithmetic.json) · [Snapshot comparison](identity.json) · [Charges](../diagnostic_account/TABLES.md)

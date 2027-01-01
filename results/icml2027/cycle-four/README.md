@@ -418,3 +418,7 @@ Using the [second correction](../../../experiments/icml2027/endpoint_correction/
 ## January 1, 13:12 UTC — Beyond lookup
 
 A [small classifier](../../../experiments/icml2027/pair_probability/TABLES.md) read both selected pages and learned the generated relation at matching offsets. It fell from 192/192 to 96/192 when the offsets differed. This [development check](../DAY-2027-01-01.md#1312-utc--combining-retrieved-values-and-rechecking-d2) bypasses the trained network. Separately, [D2](../../../experiments/icml2027/stable_device/DESIGN.md) must pass its numerical comparison before any timing.
+
+## January 1, 14:41 UTC — A fixed-condition alternative
+
+The 10B checkpoints are unchanged. The separate [strict D2 measurement](../../../experiments/icml2027/stable_device/TABLES.md) reproduced all arithmetic controls but reached 78,518 positions/s at 131K. These generated tokens provide no evidence about the trained F2 reader. A [frozen P2 writer](../../../experiments/icml2027/neural_pairs/TABLES.md) exposed both values to a classifier at matching offsets. [All 12 trained tiny students](../../../experiments/icml2027/edit_contrast/TABLES.md) remained at half accuracy on the four-record task.

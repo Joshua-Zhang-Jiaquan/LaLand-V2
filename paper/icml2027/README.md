@@ -114,7 +114,7 @@ python -BS arithmetic_records.py
 python -BS four_way.py | cmp - results/four_way.tex
 python -BS endpoint_records.py --through 11778 --pins endpoints.json --render | cmp - results/endpoint.tex
 python -BS continuation_records.py
-python -BS -m unittest -q test_inventory test_query_records test_arithmetic_records test_exposure_records test_four_way test_endpoint_records test_compact_records test_distant_records test_continuation_records
+python -BS -m unittest -q test_inventory test_query_records test_read_control_records test_arithmetic_records test_exposure_records test_four_way test_endpoint_records test_compact_records test_distant_records test_continuation_records
 python -BS verify.py
 ~~~
 
@@ -122,11 +122,13 @@ The [arithmetic appendix](results/arithmetic.tex) adds five aggregate files and 
 
 The [paired query analysis](results/query.tex) contrasts the second read in flat and H/L models with within-panel simultaneous bands. It reuses the [analysis of four readers](../../experiments/icml2027/reader_interaction/DESIGN.md) and checks earlier point estimates and marginal intervals. Reproduce the table using `python -BS query_records.py | cmp - results/query.tex`.
 
+The [read controls](results/read_controls.tex) add three records and reuse the final F2 checkpoint receipt and window comparison. Run `python -BS read_control_records.py | cmp - results/read_controls.tex` and `python -BS -m unittest test_read_control_records`. The checker reconciles both GPU baselines, checks sign-count constraints and effect arithmetic, and rebuilds 2,112 generated page selections and feature inventories. The paired limits and fitted losses come from the pinned aggregates. No classifier fitting, checkpoint access or neural inference enters this replay.
+
 The [524K comparison](results/opening.tex) links the endpoint to the [neural prefix exchange](../../experiments/icml2027/remote_endpoint/TABLES.md), [sensitivity to single pairs](../../experiments/icml2027/opening_influence/TABLES.md) and the [external index](../../experiments/icml2027/remote_length/TABLES.md). All three refer to the same 40 packed histories and the same F2 checkpoint. Run `python -BS opening_records.py | cmp - results/opening.tex` and `python -BS -m unittest test_opening_records` to check the published measurements and bindings.
 
 The [index controls](results/index_final.tex) compare the small neural window with a full sparse index, local lookup, and two ways to carry matches forward. Run `python -BS index_final_records.py | cmp - results/index_final.tex` and `python -BS -m unittest test_index_final_records` to reconstruct the gains and simultaneous bands. The bootstrap radii are recorded observations.
 
-The checker reads 11 pilot aggregates, one synthetic order probe and 256 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 46 tables and 241 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
+The checker reads 11 pilot aggregates, one synthetic order probe and 259 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 47 tables and 247 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
 
 | Evidence | Aggregate files | Scope |
 |---|---|---|
@@ -153,6 +155,8 @@ The checker reads 11 pilot aggregates, one synthetic order probe and 256 additio
 | Local loop at inference | s21-loop-generation.json, s21-loop-transitions.json and s21-loop-text.json | Compare projection and tied updates on text and generated answers. |
 | Gates and retrieval | memory-gates.json, six gating endpoints, S15, S17 and paired.json | Rebuild the count interaction and the change from recent to lexical access. |
 | Query timing and index coverage | route-control-37.json, route-control-38.json, coverage-37.json and coverage-38.json | Reconcile indexed and exhaustive rankings, common-pool and key controls, and the first-read counts against GPU aggregates. |
+| Frozen F2 second query | endpoint_correction/evidence/F2.json | Paired CPU development effects at 4K and 16K. Keep GPU drift separate. |
+| Equality from raw pages | pair_access/result.json and pair_probability/result.json | Generated softmax classifiers. Preserve the failures with displaced values, unseen IDs and distractors. |
 | Corrected memory | S08, S18, S19, S20 and paired.json | Check the two subtraction orders, duplication, eviction, mass audit and region bound. |
 | Ordinary text and local reach | ar-control-34.json through ar-control-38.json, attention-34-35.json, window-reach.json, S34 through S38 and query-timing.json | Contrast autoregressive readers. Verify call counts, the window reach bound and the synthetic first-route timing test. |
 | Selective copying | signature_dev/generation.json and shared generation records | Count generated answers and proposal accuracy separately. |

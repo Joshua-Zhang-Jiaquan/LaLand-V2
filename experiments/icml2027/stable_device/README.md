@@ -2,6 +2,29 @@
 
 [Protocol](DESIGN.md) · [First result](../diagnostic_summary/TABLES.md) · [Accounting](../stable_account/README.md) · [Isolated probes](../isolated_vjp/README.md)
 
+## January 1 result
+
+[Combined evidence](TABLES.md) · [Attention checks](PROBES.md) · [Conditional rates](../state_mixed/TABLES.md) · [Charge](../stable_account/TABLES.md)
+
+The strict release passed all five comparisons exactly. Timing at 131K
+then reached **78,518 positions/s** on eight H100s. Holding work fixed,
+the update time would have to fall by 40.32% to reach the optimistic
+four-student reference. A [separate component study](../unit_device/DESIGN.md)
+tests whether spare memory can reduce decoder and loss costs. It requires
+its own admission. Neither measurement qualifies a training run.
+
+Regenerate the tables and an offline interactive clock comparison from
+`experiments/icml2027`. The public files contain summaries. Authenticating
+the measurements still requires the private receipt chain.
+
+```sh
+python -BS -m diagnostic_summary.table --arithmetic stable_device/arithmetic.json --sha256 0cc1b6f9628fb6c5c940a4cab0e9d68b28b1155e3df9112ef08f1d5331e8f668 --timing stable_device/timing.json --timing-sha256 dd54fa977dadf42b482b023229ac7e6f7b38266b54a1e79a32b147ec64de4bf0 | cmp - stable_device/TABLES.md
+python -BS -m stable_device.project stable_device/probes.json --sha256 7ed303262bd5d14f18280e97f81dbc54d94d7ccc6763660db2990121822e3311 --arithmetic stable_device/arithmetic.json --arithmetic-sha256 0cc1b6f9628fb6c5c940a4cab0e9d68b28b1155e3df9112ef08f1d5331e8f668 | cmp - stable_device/PROBES.md
+python -BS -m stable_device.view --arithmetic stable_device/arithmetic.json --sha256 0cc1b6f9628fb6c5c940a4cab0e9d68b28b1155e3df9112ef08f1d5331e8f668 --timing stable_device/timing.json --timing-sha256 dd54fa977dadf42b482b023229ac7e6f7b38266b54a1e79a32b147ec64de4bf0 > "$OUT"
+```
+
+## Original motivation
+
 The first [hardware comparison](../generated_device/README.md) failed despite agreement in the first scalar objective. The two restarts passed within tolerance and changed some gradient bits. This motivates testing whether the two implementations agree under stricter repeatability settings. The result cannot establish where the original failures arose. Nothing in this directory schedules a worker.
 
 ## What changes
