@@ -372,3 +372,7 @@ F1, F2 and H1 were at steps 11,684, 11,677 and 11,665. H2 was at 11,583. The [ge
 ## January 1 at 04:04 UTC
 
 At 524K, F1 was at 11,693 updates, F2 at 11,686 and H1 at 11,674. H2 reached 11,600 of 11,650 at 262K. The [compact continuation study](../../../experiments/icml2027/suffix_packed/README.md) is an isolated implementation comparison. It changes neither the original four readers nor the language-scoring paths.
+
+## January 1, 04:43 UTC · Checking the opening directly
+
+The [two-source table](../../../experiments/icml2027/source_262/TABLES.md) completes the registered step 11,650 comparison. F2 had a larger loss with extra context on both training sources. The [remote association protocol](../../../experiments/icml2027/remote_association/DESIGN.md) uses the final constructed development panel only after the native endpoint replay. Neither analysis changes the training decisions.

@@ -975,3 +975,7 @@ F1, F2 and H1 continued at 524K. H2 reached 11,583 of 11,650 at 262K. The [new m
 ## January 1 at 04:04 UTC
 
 The [four original runs](DAY-2027-01-01.md#0404-utc--four-mib-for-the-524k-continuation-index) reached 8.7165B–9.2870B positions. Three were at 524K. On generated histories two compact indexes each reproduced exact continuation candidates across 6.35 million prefixes and reduced fixed arrays to 4 MiB. Neither met the CPU timing criterion. The version that removes duplicates on insertion avoided a slow forced miss.
+
+## 2027-01-01 04:43 UTC
+
+[Two continuous training sources](DAY-2027-01-01.md#0443-utc--two-real-sources-beyond-262k) both disfavored extending F2 from 262,144 to 266,240 positions. The controlled opening swap had opposite signs on the two sources. Registered a separate conditional test of the remote key and value association. Two-rank CPU trajectories matched across both reuse optimizations. Three original readers continue at 524K and H2 at 262K.

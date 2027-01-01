@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[F2 on two continuous sources beyond 262K](DAY-2027-01-01.md#0443-utc--two-real-sources-beyond-262k)** · At 11,650, both sources favored the shorter input. The opening exchange gave inconsistent signs. Two-rank synthetic training checks reproduced updates and restarts with both proposed optimizations.
+
 **[A 4 MiB continuation index at 524K](DAY-2027-01-01.md#0404-utc--four-mib-for-the-524k-continuation-index)** · Both compact variants reproduced the reference outputs. Neither passed the timing criterion. Favor removal on insertion when memory is the constraint. F1 passed 9.28B positions.
 
 **[Most of the CPU saving comes from prefill](DAY-2027-01-01.md#0343-utc--where-the-shorter-reader-saves-time)** · F2 used 58.95% less total process CPU time with a short neural prompt and full 262K index on one generated case. The 64 forced decisions alone saved 0.28%. GPU performance remains unmeasured for this comparison.

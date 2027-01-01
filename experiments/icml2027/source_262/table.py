@@ -9,6 +9,7 @@ import re
 HERE = Path(__file__).resolve().parent
 PINS = {
     11394: "14d2be454804f9a13100be0579aa225e29ecfc0435c05de661b623a90fd4b030",
+    11650: "8fd64ff3d5ee8f2bb31e89008a159c6d44dac202880ccafe7d8bba1d0759a918",
 }
 STEPS = {11394: (131072, 7852516352), 11650: (262144, 8926258176)}
 COMPARISONS = {"F2_vs_first": "F2_first", "F2_vs_F1": "F1"}
