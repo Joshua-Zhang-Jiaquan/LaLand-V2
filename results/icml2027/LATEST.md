@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**Distant copying trades average loss for protection on individual passages.** The [capped rule](../../experiments/icml2027/interval_copy/TABLES.md) met its span limit on all 72 training histories but lost 0.001266 nats per target to the same votes without clipping. [Halving the old linear state](../../experiments/icml2027/aged_linear/TABLES.md) left a small, uncertain benefit after accounting for decoder normalization. The four 262K runs continue unchanged.
+
 **[January 1](DAY-2027-01-01.md)** · Four workers are training at 262K. The check of all [three long-width input profiles](../../experiments/icml2027/state_packets/README.md) matched the expected native inputs. The next [sparse experiment](../../experiments/icml2027/interval_copy/DESIGN.md) limits the loss from remote votes within any contiguous span.
 
 **Round four reached [500.2938 credited H100-hours](cycle-four/README.md#december-31--training-credit-exceeds-500-hours).** H1 finished its first 120 updates at 262K with ordinary 16K NLL of 3.85298. H2's corresponding measurement is pending. Each run still targets 10B positions.

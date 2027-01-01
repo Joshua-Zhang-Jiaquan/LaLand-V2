@@ -2,6 +2,8 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
+**January 1, 00:43 UTC.** Finish the [four-cell count comparison](../../experiments/icml2027/count_cross/DESIGN.md) on the same training histories. Compare both state weights at the same decoder count before attributing an improvement to decay. Retain the [unclipped comparator](../../experiments/icml2027/interval_copy/TABLES.md) in future studies of safer sparse reads. It outscored clipping on the primary mean. No change to the running jobs, advancement rules or phase limits follows.
+
 **January 1, 00:23 UTC.** Complete the per-reader 262K decisions with the additional 131K probe. Preserve the 10B-position curriculum, current single training seed, priority and capacity checks. Keep the [paired student comparison](../../experiments/icml2027/state_loop/README.md) separate until funding, authenticated parents and real hardware measurements support it. Record both processed positions and supervised targets. Use the [off-update measurements](../../experiments/icml2027/state_peaks/README.md) alongside ordinary update peaks.
 
 The next sparse continuation intervention uses [one additional scalar of clipped log odds](../../experiments/icml2027/interval_copy/DESIGN.md). Use the same posteriors and index controls on the training histories with the checkpoints at 10,882 and 11,394. Preserve the unclipped and fixed-odds controls even if the effect is small. A bound on worst cumulative loss does not establish an improvement in average likelihood.

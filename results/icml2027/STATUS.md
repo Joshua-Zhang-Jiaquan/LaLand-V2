@@ -931,3 +931,7 @@ The two flat readers [completed 131K training](cycle-four/README.md#december-31-
 ## 2027-01-01 00:23 UTC
 
 [H1 passed its restart](DAY-2027-01-01.md) and all four workers continued at 262K with 32 cards combined. The paired student input check reproduced 5,760 rows across three widths. A new sparse prediction rule will test whether limiting the impact of distant copies over short intervals can retain the mean improvement over buffered history.
+
+## 2027-01-01 00:43 UTC
+
+Four active 262K workers occupied 32 H100s. The [two training-only comparisons](DAY-2027-01-01.md#0043-utc--what-does-the-older-text-contribute) reproduced on CPU. Capping distant votes reduced worst-span losses at a cost in mean likelihood. The half-state reader passed only the history-exchange check. The [factorial follow-up](../../experiments/icml2027/count_cross/DESIGN.md) isolates the role of the count.
