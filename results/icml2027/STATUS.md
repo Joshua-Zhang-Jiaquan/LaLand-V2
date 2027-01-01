@@ -951,3 +951,7 @@ The [sparse comparison and accounting update](DAY-2027-01-01.md#0126-utc--sparse
 ## 2027-01-01 01:43 UTC
 
 The [confirmed split](DAY-2027-01-01.md#0143-utc--separate-qr7-capacity-confirmed) resolves the earlier hold. The original readers and QR7 each had 32 H100s running. The temporary QR7 allocation expires January 3 at 01:16 UTC. The phase budgets and the 7,500-hour campaign limit remain fixed. The January profile was authorized and is billed once.
+
+## 2027-01-01 02:14 UTC
+
+[Step 11,514](DAY-2027-01-01.md#0214-utc--first-matched-262k-panel-and-f1-at-524k) favors F2 for ordinary and constructed language modeling at equal training positions. The added advantage from a longer prefix remains uncertain. F1 passed both probes at 11,650 and began 524K training. No method has passed all promotion criteria.

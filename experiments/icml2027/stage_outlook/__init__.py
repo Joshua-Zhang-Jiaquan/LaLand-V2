@@ -9,6 +9,7 @@ from width_forecast import CARDS, CASES, FLOOR, PHASES, ROLES, cost, schedule
 TRIALS = {w["stop"]: w for w in schedule()}
 NEXT = dict(zip(TRIALS, list(TRIALS)[1:]))
 END = max(TRIALS)
+CAMPAIGN_LIMIT = sum(QUOTAS.values())
 CASES_USED = ("illustrative", "slower_later", "higher_overhead")
 
 
@@ -59,7 +60,17 @@ def timeline(snapshot, jobs, *, barrier=False):
     clock = snapshot["eligible"]
 
     def held(phase):
+        if phase == "transfer":
+            return snapshot["held"][phase]  # No QR7 release time is inferred.
         return fsum(CARDS * m / 60 for _, s, m in open_.values() if TRIALS[s]["phase"] == phase)
+
+    def campaign():
+        charged, booked = fsum(paid.values()), fsum(held(k) for k in QUOTAS)
+        return dict(
+            campaign_charged=charged,
+            campaign_booked=booked,
+            campaign_room=CAMPAIGN_LIMIT - charged - booked,
+        )
 
     def record(action, arm, stop, minutes, **extra):
         phase = TRIALS[stop]["phase"]
@@ -73,8 +84,7 @@ def timeline(snapshot, jobs, *, barrier=False):
                 phase=phase,
                 charged=paid[phase],
                 booked=held(phase),
-                campaign_charged=fsum(paid.values()),
-                campaign_booked=fsum(held(k) for k in PHASES),
+                **campaign(),
                 cards=CARDS * len(open_),
                 eligible=clock,
                 **extra,
@@ -101,6 +111,7 @@ def timeline(snapshot, jobs, *, barrier=False):
     for arm in ROLES:
         minutes = snapshot["readers"][arm]["open_minutes"]
         if minutes is not None:
+            check(progress[arm] in NEXT, "request beyond last reader step")
             book(arm, NEXT[progress[arm]], minutes, "existing")
     check(
         all(isclose(held(k), h, abs_tol=1e-10) for k, h in snapshot["held"].items()),
@@ -111,7 +122,7 @@ def timeline(snapshot, jobs, *, barrier=False):
         entry.update(
             cards=CARDS * len(open_),
             booked=held(entry["phase"]),
-            campaign_booked=fsum(snapshot["held"].values()),
+            **campaign(),
         )
 
     while min(progress.values()) < END:
@@ -122,18 +133,18 @@ def timeline(snapshot, jobs, *, barrier=False):
             stop = NEXT[step]
             job = jobs[arm, stop]
             phase = job["phase"]
-            room = min(
-                QUOTAS[phase] - paid[phase] - held(phase),
-                sum(QUOTAS.values()) - fsum(paid.values()) - fsum(held(k) for k in PHASES),
-            )
+            phase_room = QUOTAS[phase] - paid[phase] - held(phase)
+            campaign_room = campaign()["campaign_room"]
+            room = min(phase_room, campaign_room)
             limit = min(2880, floor((room - 0.1) * 60 / CARDS))
             if limit < job["minimum"]:
-                record("wait", arm, stop, 0, limit=limit, minimum=job["minimum"])
+                binding = "campaign" if campaign_room < phase_room else "phase"
+                record("wait", arm, stop, 0, limit=limit, minimum=job["minimum"], binding=binding)
                 continue
             check(CARDS * (len(open_) + 1) <= 32, "card cap")
             book(arm, stop, min(job["preferred"], limit), "book")
         if not open_:
-            return "phase shortfall", events
+            return events[-1]["binding"] + " shortfall", events
         now = min(end for end, _, _ in open_.values())
         # At a modeled timeout no bill, release or update credit can be inferred.
         for arm in ROLES:
@@ -167,8 +178,19 @@ def scenario(snapshot, name):
             hours_left = room[members[0]["phase"]] + fsum(j["charge"] for j in members)
             usable = hours_left * 3600 / CARDS - fsum(j["fixed"] for j in members)
             rates[width] = fsum(j["variable"] for j in members) / usable if usable > 0 else None
+    # Replace only the readers' bookings. The original diagnostic and any
+    # authenticated QR7 bills are already included in charged.
+    opening = fsum(snapshot["charged"].values()) + fsum(snapshot["held"].values())
+    paid = fsum(snapshot["charged"].values()) + fsum(j["charge"] for j in jobs.values())
+    bookings = snapshot["held"]["transfer"]
     result = dict(
         conditional_room=room,
+        conditional_campaign=dict(
+            charged=paid,
+            booked=bookings,
+            exposure=paid + bookings,
+            room=CAMPAIGN_LIMIT - paid - bookings,
+        ),
         minimum_phase_rate=rates,
         conditional_clock=snapshot["eligible"] + fsum(j["credit"] for j in jobs.values()),
     )
@@ -184,6 +206,9 @@ def scenario(snapshot, name):
         result[order] = dict(
             status=status,
             events=events,
+            peak_campaign=max(
+                [opening] + [e["campaign_charged"] + e["campaign_booked"] for e in events]
+            ),
             elapsed_min=minutes,
             latest_window_min=max(windows, default=0),
             mean_cards=card_minutes / minutes if minutes else None,

@@ -21,17 +21,17 @@ All four were queued at 2027-01-01T01:27:48Z and running at 2027-01-01T01:28:25Z
 
 ## Budget in H100-hours
 
-Amounts use exact hours, minutes and seconds. The [original account](../stage_account/TABLES.md) uses F1, F2, H1 and H2 cutoffs `8+ 8+ 8+ 7+` with 32 reader cards held. The [booking snapshot](at_booking.json) preserves the earlier 32-card reader count. Only the four additional transfer holds use the [external observation](external.json).
+Amounts use exact hours, minutes and seconds. The [original account](../stage_account/TABLES.md) uses F1, F2, H1 and H2 cutoffs `9+ 8+ 8+ 8+` with 32 reader cards held. The [booking snapshot](at_booking.json) preserves the earlier 32-card reader count. Only the four additional transfer holds use the [external observation](external.json).
 
 | Phase | Original paid | Original holds | Additional QR7 paid | QR7 holds | Limit | Room |
 |---|---:|---:|---:|---:|---:|---:|
 | diagnose | 44:47:52 | 0:00:00 | 0:00:00 | 0:00:00 | 500:00:00 | 455:12:08 |
 | screen | 572:49:36 | 0:00:00 | 0:00:00 | 0:00:00 | 900:00:00 | 327:10:24 |
-| finalist | 276:55:36 | 152:16:00 | 0:00:00 | 0:00:00 | 500:00:00 | 70:48:24 |
+| finalist | 319:13:52 | 113:12:00 | 0:00:00 | 0:00:00 | 500:00:00 | 67:34:08 |
 | confirmation | 0:00:00 | 0:00:00 | 0:00:00 | 0:00:00 | 2,400:00:00 | 2,400:00:00 |
 | transfer | 0:00:00 | 0:00:00 | 0:00:00 | 1,530:40:00 | 1,600:00:00 | 69:20:00 |
 | evaluate | 9:01:04 | 0:00:00 | 0:00:00 | 0:00:00 | 900:00:00 | 890:58:56 |
-| reserve | 0:00:00 | 0:00:00 | 0:00:00 | 0:00:00 | 700:00:00 | 700:00:00 |
-| **Campaign** | 903:34:08 | 152:16:00 | 0:00:00 | 1,530:40:00 | 7,500:00:00 | 4,913:29:52 |
+| reserve | 0:00:00 | 68:00:00 | 0:00:00 | 0:00:00 | 700:00:00 | 632:00:00 |
+| **Campaign** | 945:52:24 | 181:12:00 | 0:00:00 | 1,530:40:00 | 7,500:00:00 | 4,842:15:36 |
 
 Each open request holds its entire duration. An authenticated terminal record replaces its hold with billed time once. This snapshot grants no training credit or dispatch authority.

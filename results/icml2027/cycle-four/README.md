@@ -344,3 +344,9 @@ H1 completed its first 120 updates at 262,144 positions per sequence. Its throug
 The [accounting snapshot](../../../experiments/icml2027/stage_account/TABLES.md) reached **500.2938 qualifying H100-hours**. Each completed allocation contributes optimizer work once. The 98.5611 saved hours from interrupted attempts remain excluded from the minimum. The round still requires the registered 10B positions per model. Crossing this cost threshold provides no evidence by itself for predictive quality, long-context benefit or cost effectiveness.
 
 Campaign charges reached 903.3800 H100-hours, with 152.2667 more reserved. This includes earlier research phases. The finalist phase had 70.8067 hours of room after reservations. Later admissions require a new account check. The [conditional estimates](../../../experiments/icml2027/state_admission/TABLES.md) still point to a tight budget for running all four proposed predictive-state students under the same phase allocation.
+
+## January 1, 02:14 UTC · F1 starts 524K
+
+F1 began its first 120 updates at 524,288 after step 11,650. F2, H1 and H2 were training toward 11,650. All four were active on eight H100s each. Check [device measurements](../../../experiments/icml2027/width_activity/TABLES.md) separately from update throughput. For example H2 at 262K averaged 45.21% busy in periodic readings and 83.28% in endpoint readings.
+
+The [four-reader comparison](../DAY-2027-01-01.md#0214-utc--first-matched-262k-panel-and-f1-at-524k) stops at 11,514 for matched long scores. Closed allocations credit 540.75 training H100-hours. The [combined account](../../../experiments/icml2027/qr7_account/TABLES.md) leaves 4,842 hours, 15 minutes and 36 seconds after full holds. QR7 has a separate card allowance and shares campaign costs. Unrelated work on the project counts toward cash availability only.

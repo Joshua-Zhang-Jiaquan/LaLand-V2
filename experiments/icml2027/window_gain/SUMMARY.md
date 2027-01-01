@@ -20,6 +20,10 @@ Each row uses 40 bilingual constructed histories, 256 ordinary histories capped 
 | [11,394](evidence/windows-11394.json) | F2 | 131,072 | 4.56422 | -0.02241 [-0.03463, -0.01157] | 3.72807 | +0.00068 [-0.00744, +0.01027] | 40 / 0 | 26 / 14 |
 | [11,394](evidence/windows-11394.json) | H1 | 131,072 | 4.79632 | -0.04117 [-0.05935, -0.02454] | 3.88086 | -0.00781 [-0.01612, +0.00220] | 40 / 0 | 33 / 7 |
 | [11,394](evidence/windows-11394.json) | H2 | 131,072 | 4.87760 | -0.03986 [-0.05427, -0.02667] | 3.96754 | -0.00659 [-0.01513, +0.00366] | 40 / 0 | 34 / 6 |
+| [11,514](evidence/windows-11514.json) | F1 | 262,144 | 4.59030 | -0.02920 [-0.04374, -0.01651] | 3.71614 | +0.00110 [-0.00687, +0.01075] | 40 / 0 | 27 / 13 |
+| [11,514](evidence/windows-11514.json) | F2 | 262,144 | 4.56001 | -0.02733 [-0.04139, -0.01440] | 3.70007 | +0.00126 [-0.00667, +0.01085] | 40 / 0 | 33 / 7 |
+| [11,514](evidence/windows-11514.json) | H1 | 262,144 | 4.80418 | -0.04678 [-0.06601, -0.02853] | 3.85298 | -0.00726 [-0.01558, +0.00274] | 40 / 0 | 31 / 9 |
+| [11,514](evidence/windows-11514.json) | H2 | 262,144 | 4.88337 | -0.04555 [-0.06121, -0.03047] | 3.93858 | -0.00581 [-0.01428, +0.00441] | 40 / 0 | 36 / 4 |
 
 Exact / removed gives the number of correct responses with the original fact and after removal. Latest / stale counts responses after replacing the fact. A response can match neither. These probes measure different abilities from next-token prediction.
 

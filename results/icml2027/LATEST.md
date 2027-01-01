@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[First matched 262K panel](DAY-2027-01-01.md#0214-utc--first-matched-262k-panel-and-f1-at-524k)** · F2 led on ordinary development loss at 3.70007. All four readers predicted the matched suffix worse under the full history than at 4K despite perfect planted retrieval. F1 entered 524K training after 8.926B positions.
+
 **[Separate capacity confirmed at 01:43 UTC](DAY-2027-01-01.md#0143-utc--separate-qr7-capacity-confirmed)** · 32 original H100s and 32 temporary QR7 H100s were running. The [combined account](../../experiments/icml2027/qr7_account/TABLES.md) includes all reservations. F1 has processed 8.855B of 10B positions. Its next development evaluation is at step 11,650.
 
 **[Earlier resource hold at 01:29 UTC](DAY-2027-01-01.md#0129-utc--four-more-eight-card-requests-on-the-shared-project)** · The four training readers were running on 32 H100s. Another controller started four additional eight-card requests. The shared inventory reached 64. The training controller paused admissions until the scope was confirmed.

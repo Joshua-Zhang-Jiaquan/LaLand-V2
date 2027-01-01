@@ -2,6 +2,7 @@
 
 from math import fsum, isfinite
 
+import qr7_account
 import stage_account as ledger
 from boundary_snapshot import report as boundaries
 from width_activity import report as activity
@@ -45,6 +46,10 @@ def snapshot(items, records, traces, comparisons):
             if item["billed_ms"] is None:
                 break
             record = records[arm, stop]
+            check(
+                record["reported_gate"] is (None if wave["probe"] else True),
+                "missing stage decision or unexpected profile decision",
+            )
             if wave["probe"]:
                 trace = traces.get((stop, arm))
                 comparison = comparisons.get((wave["width"], arm))
@@ -80,6 +85,32 @@ def snapshot(items, records, traces, comparisons):
     )
 
 
-def public():
-    items = ledger.read(ledger.ROOT / "stage_account/evidence.json")
-    return snapshot(items, boundaries.report(), width_trace.report()[0], activity.report())
+def public(terminal=None, *, pin=None):
+    """Use the same reader cut as the combined account and retain unresolved transfer holds."""
+    path = ledger.ROOT / "stage_account/evidence.json"
+    items = ledger.read(path)
+    snap = snapshot(items, boundaries.report(), width_trace.report()[0], activity.report())
+    account = qr7_account.current(terminal, pin=pin)
+    check(
+        ledger.digest(items) == ledger.digest(ledger.read(path))
+        and account["reader_holds"]
+        == CARDS * sum(r["open_minutes"] is not None for r in snap["readers"].values()),
+        "changed reader reservations",
+    )
+    for phase, row in account["phases"].items():
+        check(
+            qr7_account.exact(snap["charged"][phase]) == row["original_paid"]
+            and qr7_account.exact(snap["held"][phase]) == row["original_hold"]
+            and (phase == "transfer" or row["qr7_hold"] == row["qr7_paid"] == 0),
+            "different reader or QR7 account",
+        )
+    transfer = account["phases"]["transfer"]
+    check(transfer["original_hold"] == transfer["original_paid"] == 0, "transfer already included")
+    snap["charged"]["transfer"] = transfer["qr7_paid"] / qr7_account.HOUR
+    snap["held"]["transfer"] = transfer["qr7_hold"] / qr7_account.HOUR
+    snap["qr7"] = {
+        k: account[k]
+        for k in ("cutoff_ms", "closed", "open_qr7_cards", "late", "unresolved_at_expiry")
+    }
+    snap["digest"] = ledger.digest([snap["digest"], qr7_account.ANCHOR, pin, account])
+    return snap

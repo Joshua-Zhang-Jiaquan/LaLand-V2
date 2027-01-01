@@ -120,7 +120,12 @@ class Outlook(TestCase):
             self.assertAlmostEqual(event["booked"], held)
             self.assertAlmostEqual(event["campaign_charged"], fsum(charged.values()))
             self.assertAlmostEqual(
-                event["campaign_booked"], sum(m for n, m in holds.values()) / 7.5
+                event["campaign_booked"],
+                s["held"]["transfer"] + sum(m for n, m in holds.values()) / 7.5,
+            )
+            self.assertAlmostEqual(
+                event["campaign_room"],
+                sum(ledger.QUOTAS.values()) - event["campaign_booked"] - event["campaign_charged"],
             )
             self.assertLessEqual(charged[p] + held, ledger.QUOTAS[p])
             self.assertEqual(event["cards"], 8 * len(holds))
@@ -221,3 +226,44 @@ class Outlook(TestCase):
         ):
             with self.assertRaises(ValueError):
                 self.sample((11514,) * 4, mutate=mutate)
+
+    def test_reader_end_and_failed_gate(self):
+        s = self.sample((11778,) * 4)
+        s["held"]["transfer"] = 32 * 2870 / 60
+        out = scenario(s, "illustrative")
+        planned = out["conditional_campaign"]
+        opening = fsum(s["charged"].values()) + s["held"]["transfer"]
+        self.assertAlmostEqual(planned["exposure"], opening)
+        self.assertAlmostEqual(planned["room"], 7500 - opening)
+        self.assertEqual(out["minimum_phase_rate"], {})
+        for order in ("barrier", "independent"):
+            run = out[order]
+            self.assertEqual(run["events"], [])
+            self.assertEqual(run["status"], "complete")
+            self.assertIsNone(run["mean_cards"])
+            self.assertAlmostEqual(run["peak_campaign"], opening)
+        s["readers"]["F1"]["open_minutes"] = 90
+        with self.assertRaisesRegex(ValueError, "last reader step"):
+            scenario(s, "illustrative")
+        for step in (11650, 11778):
+            with self.subTest(step=step), self.assertRaisesRegex(ValueError, "development gate"):
+                self.sample(
+                    (step,) * 4, mutate=lambda i, r, t: r["F2", step].update(reported_gate=False)
+                )
+
+    def test_original_booking_room_includes_transfer(self):
+        s = self.sample((11394,) * 4)
+        # Stress only the campaign branch with a hypothetical tighter aggregate cap.
+        transfer = 32 * 2870 / 60
+        cap = fsum(s["charged"].values()) + transfer + 39
+        with mock.patch("stage_outlook.CAMPAIGN_LIMIT", cap):
+            self.assertEqual(scenario(s, "illustrative")["independent"]["status"], "complete")
+            s["held"]["transfer"] = transfer
+            run = scenario(s, "illustrative")["independent"]
+            self.assertTrue(run["events"])
+            self.assertEqual(run["status"], "campaign shortfall")
+            for event in run["events"]:
+                self.assertEqual(event["action"], "wait")
+                self.assertEqual(event["cards"], 0)
+                self.assertAlmostEqual(event["campaign_room"], 39)
+                self.assertAlmostEqual(event["campaign_booked"], transfer)
