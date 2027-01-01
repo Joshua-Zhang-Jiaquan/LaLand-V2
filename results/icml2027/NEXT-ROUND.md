@@ -2,6 +2,8 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
+**January 1, 03:20 UTC.** Require the four-reader record before publishing the 262K short-reader table. Preserve both the scalar and component-wise safeguards. At 10B use the [same F2 replay](../../experiments/icml2027/short_endpoint/DESIGN.md) to separate the value of a short neural prefix from the value of sparse entries more than 262K positions away. No additional long neural pass or standalone evaluation is needed.
+
 **January 1, 02:55 UTC.** Verify H2 independently when it finishes 262K. Compare 4K neural predictions with long, shortened and exchanged sparse indices. [Whole-suffix context selection](../../experiments/icml2027/context_mixture/README.md) has little room on the existing long panel. Test whether finer use of sparse evidence can improve on the strong recent-context baseline.
 
 **January 1, 02:36 UTC.** Continue both flat readers at 524K. Keep H1 and H2 on their own continuation checks. Reproduce the [context mixture](../../experiments/icml2027/context_mixture/DESIGN.md) for each remaining complete four-reader panel. The initial result supports adapting the context length on ordinary text. Keep the 4K comparison and the independent distant intervention as separate tests.

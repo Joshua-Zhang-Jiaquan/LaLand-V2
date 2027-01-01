@@ -963,3 +963,7 @@ The [confirmed split](DAY-2027-01-01.md#0143-utc--separate-qr7-capacity-confirme
 ## 2027-01-01 02:55 UTC
 
 [Three readers at 524K](DAY-2027-01-01.md#0255-utc--three-readers-at-524k-and-the-qwen-comparison) and one at 262K. The same-text F2 results improved versus step 9,728 on all 16 texts but trailed Qwen3.5-4B throughout. A 4K predictor with a longer sparse index is under evaluation.
+
+## 2027-01-01 03:20 UTC
+
+[The projection rehearsal](DAY-2027-01-01.md#0320-utc--keeping-recent-evidence-while-using-a-longer-index) met its worst-span limit. The simpler matched mixture had slightly lower mean loss. H1 passed its 524K restart, the 262K short reader replayed exactly and the final short-reader protocol is fixed.

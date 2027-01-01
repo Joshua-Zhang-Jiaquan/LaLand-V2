@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Three readers have verified 524K starts](DAY-2027-01-01.md#0320-utc--keeping-recent-evidence-while-using-a-longer-index)** · A replay on training histories kept every span within a quarter bit of the nearby predictor. The simpler scalar mixture remained competitive. Final development evidence is pending.
+
 **[H1 joins F1 and F2 at 524K](DAY-2027-01-01.md#0255-utc--three-readers-at-524k-and-the-qwen-comparison)** · At step 11,650 F2 scored 1.30189 bits per target byte versus 0.56448 for Qwen3.5-4B. An online cache reduced the difference from 0.73741 to 0.60312. All 16 gaps still favor Qwen.
 
 **[F1 and F2 enter 524K training](DAY-2027-01-01.md#0236-utc--f2-passes-both-gates-and-starts-524k-training)** · The ordinary advantage for F2 was 0.01436 nats at 8.926B positions. A [causal context mixture](../../experiments/icml2027/context_mixture/README.md) beat both fixed views on ordinary text through the first five checkpoints. Its advantage over 4K on long histories remains uncertain.

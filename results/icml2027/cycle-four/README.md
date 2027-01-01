@@ -360,3 +360,7 @@ The latest [matched ordinary and context results](../DAY-2027-01-01.md#0236-utc-
 ## January 1, 02:55 UTC · H1 follows both flat readers
 
 H1 completed 136 more 262K updates at 58,250 positions/s with [45.78% periodic busy time and 8.39 GiB mean memory](../../../experiments/icml2027/boundary_snapshot/TABLES.md). Both continuation checks passed. F1, F2 and H1 were running toward 11,770, and H2 toward 11,650. The [campaign balance](../../../experiments/icml2027/qr7_account/TABLES.md) after all current reservations is 4,736 hours and 32 minutes. The [current development comparison](../DAY-2027-01-01.md#0255-utc--three-readers-at-524k-and-the-qwen-comparison) includes the common-text reference and the limit on selecting one context for a whole suffix.
+
+## January 1, 03:20 UTC · Three verified starts at 524K
+
+The first two H1 updates at 524K passed restart and execution checks. F1, F2 and H1 were at 11,674, 11,668 and 11,655 respectively. H2 was training at 262K. The [new sparse comparison](../../../experiments/icml2027/short_endpoint/README.md) requires the final F2 decision and an existing paired archive. [Rehearsal results](../DAY-2027-01-01.md#0320-utc--keeping-recent-evidence-while-using-a-longer-index) report both mean loss and the largest cost of a wrong match. Neither this rehearsal nor a generated fixture counts toward training or promotion.
