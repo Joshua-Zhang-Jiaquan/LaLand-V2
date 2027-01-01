@@ -390,3 +390,9 @@ The [draft](../../../paper/icml2027/main.pdf) now covers all four 262K endpoints
 At 06:13 UTC all four original readers were running at 524,288 positions per sequence. F1 had reached 9.7483B training positions, F2 9.6896B, H1 9.5722B and H2 8.9430B. H2 completed two restart comparisons on eight ranks with a maximum sampled absolute difference of 1.46 × 10⁻¹⁰. Its separate execution replay passed with 1.24 × 10⁻¹⁰. The saved step 11,652 establishes continuation. The full profile through step 11,770 and the primary endpoint at 11,778 are pending. The four requests used 32 H100s and QR7 used its separate 32. The standalone evaluation stayed stopped. The sealed split remains unopened.
 
 The [bound](../../../experiments/icml2027/read_envelope/README.md) applies only to normalized linear weights. The [device diagnostic](../../../experiments/icml2027/generated_device/NODE.md) is awaiting the four terminal receipts.
+
+## January 1, 06:35 UTC · Matched exposure and context
+
+At 06:35 UTC F1, F2, H1 and H2 had respectively processed 9.8238B, 9.7651B, 9.6477B and 9.0101B training positions. All four remained in the 524,288-position profile on eight H100s each. QR7 used its own temporary allocation of 32. No additional request was made. Step 11,652 was the latest verified save in each run. The first 524K profile closes at 11,770, eight updates before the 10B endpoint. The standalone test remains stopped and the held-out split stays sealed.
+
+[Stage comparison](../../../experiments/icml2027/stage_results/README.md) · [Revision and language effects](../../../experiments/icml2027/read_factorial/TABLES.md) · [Unused training suffixes](../../../experiments/icml2027/paired_tails/README.md) · [Daily summary](../DAY-2027-01-01.md#0635-utc--how-much-long-training-text-can-the-reader-actually-use)

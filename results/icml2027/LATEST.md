@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Three matched stages](../../experiments/icml2027/stage_results/README.md)** · F2 has the lowest ordinary loss. At 262K its cost-adjusted gain over F1 is 0.341% against a 0.5% target. The [revision comparison](../../experiments/icml2027/read_factorial/README.md) favors H/L on average. The [proposed data change](../../experiments/icml2027/paired_tails/README.md) could supply 34.94 times as many long-history targets, mostly from math. All four original training runs were above 9B positions at 06:35 UTC.
+
 **[What can another query change?](../../experiments/icml2027/read_envelope/README.md)** · [Appendix J](../../paper/icml2027/main.pdf) bounds the number of background pages able to receive a large raw linear weight. The [four thresholds](../../experiments/icml2027/read_envelope/TABLES.md) apply to a fixed prefix. They imply no limit on exact retrieval or answer accuracy.
 
 **[Working paper through 262K](../../paper/icml2027/main.pdf)** · The [new tables](../../paper/icml2027/README.md) distinguish language loss from exact retrieval and revised facts. Three readers were training at 524K and one was queued at 05:36 UTC. The draft remains internal.

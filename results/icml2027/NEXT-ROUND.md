@@ -2,6 +2,8 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
+**January 1, 06:35 UTC.** Preserve the four controlled runs through the [final comparison](../../experiments/icml2027/stage_results/README.md). A later [paired data study](../../experiments/icml2027/paired_tails/DESIGN.md) should report math and Chinese separately and verify source overlap before building any rows. English and QA still lack matched pairs. The [decoder timing proposal](../../experiments/icml2027/decoder_graph/README.md) needs isolated hardware evidence before any integration.
+
 **January 1, 06:13 UTC.** Separate the effects of reweighting an unchanged linear bank and retrieving different exact pages. Keep the [concentration bound](../../experiments/icml2027/read_envelope/README.md) distinct from language and exact-answer measurements. Require hardware traces before combining [clock reuse](../../experiments/icml2027/row_clock/README.md) with the device candidate.
 
 **January 1, 05:37 UTC.** Close the four 10B endpoints and repeat the matched 4K comparisons before revising the [paper](../../paper/icml2027/main.pdf). Preserve the native endpoint and its paired controls. Verify all [generated worker records](../../experiments/icml2027/generated_device/NODE.md) independently of scheduler completion and billing before interpreting device arithmetic.
