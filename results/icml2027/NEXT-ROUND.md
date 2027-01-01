@@ -2,6 +2,8 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
+**January 1, 03:43 UTC.** Keep prompt throughput, decision throughput and language quality separate. Compare [source-specific credit](../../experiments/icml2027/copy_path/DESIGN.md) to the matched scalar and fixed updates. Use all seven simultaneous bands at the final F2 checkpoint. A sparse index with a 524K span can help by copying a local phrase. Require all three distance controls before attributing a gain to distant history.
+
 **January 1, 03:20 UTC.** Require the four-reader record before publishing the 262K short-reader table. Preserve both the scalar and component-wise safeguards. At 10B use the [same F2 replay](../../experiments/icml2027/short_endpoint/DESIGN.md) to separate the value of a short neural prefix from the value of sparse entries more than 262K positions away. No additional long neural pass or standalone evaluation is needed.
 
 **January 1, 02:55 UTC.** Verify H2 independently when it finishes 262K. Compare 4K neural predictions with long, shortened and exchanged sparse indices. [Whole-suffix context selection](../../experiments/icml2027/context_mixture/README.md) has little room on the existing long panel. Test whether finer use of sparse evidence can improve on the strong recent-context baseline.

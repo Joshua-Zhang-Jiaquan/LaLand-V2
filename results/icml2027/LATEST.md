@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Most of the CPU saving comes from prefill](DAY-2027-01-01.md#0343-utc--where-the-shorter-reader-saves-time)** · F2 used 58.95% less total process CPU time with a short neural prompt and full 262K index on one generated case. The 64 forced decisions alone saved 0.28%. GPU performance remains unmeasured for this comparison.
+
 **[Three readers have verified 524K starts](DAY-2027-01-01.md#0320-utc--keeping-recent-evidence-while-using-a-longer-index)** · A replay on training histories kept every span within a quarter bit of the nearby predictor. The simpler scalar mixture remained competitive. Final development evidence is pending.
 
 **[H1 joins F1 and F2 at 524K](DAY-2027-01-01.md#0255-utc--three-readers-at-524k-and-the-qwen-comparison)** · At step 11,650 F2 scored 1.30189 bits per target byte versus 0.56448 for Qwen3.5-4B. An online cache reduced the difference from 0.73741 to 0.60312. All 16 gaps still favor Qwen.

@@ -364,3 +364,7 @@ H1 completed 136 more 262K updates at 58,250 positions/s with [45.78% periodic b
 ## January 1, 03:20 UTC · Three verified starts at 524K
 
 The first two H1 updates at 524K passed restart and execution checks. F1, F2 and H1 were at 11,674, 11,668 and 11,655 respectively. H2 was training at 262K. The [new sparse comparison](../../../experiments/icml2027/short_endpoint/README.md) requires the final F2 decision and an existing paired archive. [Rehearsal results](../DAY-2027-01-01.md#0320-utc--keeping-recent-evidence-while-using-a-longer-index) report both mean loss and the largest cost of a wrong match. Neither this rehearsal nor a generated fixture counts toward training or promotion.
+
+## January 1 at 03:43 UTC
+
+F1, F2 and H1 were at steps 11,684, 11,677 and 11,665. H2 was at 11,583. The [generated CPU timing](../../../experiments/icml2027/short_time_262/TABLES.md) separates prompt processing from the next 64 decisions. [Tracking the earlier passage](../../../experiments/icml2027/copy_path/DESIGN.md) tests whether carrying confidence between predictions requires keeping each source position. Neither study changes the four original models.

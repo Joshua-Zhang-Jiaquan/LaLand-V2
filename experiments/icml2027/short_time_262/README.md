@@ -45,3 +45,11 @@ python -BS -m short_time_262.verify "$RESULT" --sha256 "$REPORT_SHA256" \
 - `layout` counts source and additional replica tensor storage. `scratch` records the incremental decoder's local KV allocation per block. `storage` records three untimed snapshots at prefill and after each commit. `carry_storage_bytes` counts underlying tensor storages once, including the neural page index and archived K/V and IDs. Those subset fields overlap the total. `container_bytes` covers the separate continuation index object, ring, dictionary and tuples, excluding Python integers. None of these is peak memory. Dense audit arrays, carry copies, tensor temporaries, allocator overhead and prompt objects also require headroom.
 
 The verifier cannot derive predictions from hashes alone. One generated repeat and four paired orders on one CPU host do not establish quality or a transferable speedup.
+
+## F2 at step 11,650
+
+[Four timed pairs](TABLES.md) · [Verified measurements](trained-11650.json)
+
+Keeping the full continuation index and shortening only the neural prompt saved **58.95%** of total process CPU time at the median, ranging from 58.50% to 61.72%. Through the first prediction the saving was 85.43%. The remaining 63 forced predictions took about six CPU seconds in both paths. The main benefit was the shorter prefill. Consequently the percentage saved on longer completions may be lower.
+
+We used one thread pinned to logical CPU 34 on a shared host. The corresponding median wall-time saving was 61.01%, with more variation. The retained neural state after prefill decreased from 143,722,240 to 9,520,896 bytes. Each path also kept the same separate continuation index. These are storage snapshots and exclude temporary allocations. The 64 forced decisions use one generated request. A serving comparison on H100 remains open.

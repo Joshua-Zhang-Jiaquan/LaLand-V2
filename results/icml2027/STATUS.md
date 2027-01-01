@@ -967,3 +967,7 @@ The [confirmed split](DAY-2027-01-01.md#0143-utc--separate-qr7-capacity-confirme
 ## 2027-01-01 03:20 UTC
 
 [The projection rehearsal](DAY-2027-01-01.md#0320-utc--keeping-recent-evidence-while-using-a-longer-index) met its worst-span limit. The simpler matched mixture had slightly lower mean loss. H1 passed its 524K restart, the 262K short reader replayed exactly and the final short-reader protocol is fixed.
+
+## January 1 at 03:43 UTC
+
+F1, F2 and H1 continued at 524K. H2 reached 11,583 of 11,650 at 262K. The [new measurement](DAY-2027-01-01.md#0343-utc--where-the-shorter-reader-saves-time) shows 58.95% less paired process CPU time for one generated 262K request with a shortened neural prompt. The continuation index still covered the full prompt. Most savings occurred before the first prediction. Preserve the matched training schedule and the separate [source tracking comparison](../../experiments/icml2027/copy_path/README.md).

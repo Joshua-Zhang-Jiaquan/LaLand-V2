@@ -1,0 +1,2098 @@
+{
+  "arm": "F2",
+  "audit": {
+    "clean": {
+      "L": {
+        "native": {
+          "commits": [
+            "458cc2552d57bfef4253bf79c93b024daa48eac1fdecdf8c33d6c3f73b84fc44",
+            "0b9a7572bdc577d7e3a37e305f328e3ca87b0af3802e5932c0a1f58ffeb9edd9"
+          ],
+          "forward": {
+            "other_cast_values": 663201792,
+            "table_casts": 64,
+            "weight_cast_values": 12760270912
+          },
+          "projections": {
+            "down": 2048,
+            "gate_up": 2048,
+            "out": 2048,
+            "qkv": 2048
+          },
+          "result": {
+            "layout": null,
+            "observed": {
+              "accepted": 64,
+              "active": 0,
+              "decode_queries": 4,
+              "lexical": 261888,
+              "posterior_nll": 11.298483291983233,
+              "prefill_queries": 0,
+              "prefix": 261888,
+              "signature": "f5eba7bfe944cf93169a5d2838282790cb10316ca291ee227a3670d6603d967a"
+            },
+            "work": {
+              "accepted": 64,
+              "block_kv_bytes": 0,
+              "block_kv_peak_bytes": 0,
+              "blocks": 2,
+              "body_positions_per_layer": 2048,
+              "commits": 2,
+              "layers": 28,
+              "lexical_prefix": 261888,
+              "neural_prefix": 261888,
+              "pointer_positions": 2048,
+              "queries_per_block": 2,
+              "vocab_positions": 64
+            }
+          },
+          "scratch": [
+            0,
+            0
+          ],
+          "setup": null,
+          "storage": [
+            {
+              "archived_id_bytes": 1047552,
+              "archived_kv_bytes": 134086656,
+              "carry_storage_bytes": 143722240,
+              "container_bytes": 44224464,
+              "continuation_ids": 261888,
+              "keys": 261884,
+              "neural": 261888,
+              "page_index_bytes": 6291456,
+              "posting_ids": 261884
+            },
+            {
+              "archived_id_bytes": 1047680,
+              "archived_kv_bytes": 134103040,
+              "carry_storage_bytes": 143746944,
+              "container_bytes": 44228304,
+              "continuation_ids": 261920,
+              "keys": 261916,
+              "neural": 261920,
+              "page_index_bytes": 6291456,
+              "posting_ids": 261916
+            },
+            {
+              "archived_id_bytes": 1047808,
+              "archived_kv_bytes": 134119424,
+              "carry_storage_bytes": 143755264,
+              "container_bytes": 44232144,
+              "continuation_ids": 261952,
+              "keys": 261948,
+              "neural": 261952,
+              "page_index_bytes": 6291456,
+              "posting_ids": 261948
+            }
+          ],
+          "timeline": "980b1b66a1b0558a41f3291c2a867187716326408fd4a3b4f518a3da4284577a",
+          "trace": "aebf3bc728cd5acc792d6b80fee5a61d1815dd317ce5f93f5e41dbc889fa7eb9"
+        },
+        "prepared": {
+          "commits": [
+            "458cc2552d57bfef4253bf79c93b024daa48eac1fdecdf8c33d6c3f73b84fc44",
+            "0b9a7572bdc577d7e3a37e305f328e3ca87b0af3802e5932c0a1f58ffeb9edd9"
+          ],
+          "forward": {
+            "other_cast_values": 481847296,
+            "table_casts": 0,
+            "weight_cast_values": 0
+          },
+          "projections": {
+            "down": 64,
+            "gate_up": 64,
+            "out": 64,
+            "qkv": 64
+          },
+          "result": {
+            "layout": {
+              "additional_storage_bytes": 401567110,
+              "buffer_objects": 0,
+              "parameter_objects": 240,
+              "prepared_bf16_values": 200603011,
+              "retained_fp32_values": 90272,
+              "source_storage_bytes": 802773132
+            },
+            "observed": {
+              "accepted": 64,
+              "active": 0,
+              "decode_queries": 4,
+              "lexical": 261888,
+              "posterior_nll": 11.298483291983233,
+              "prefill_queries": 0,
+              "prefix": 261888,
+              "signature": "f5eba7bfe944cf93169a5d2838282790cb10316ca291ee227a3670d6603d967a"
+            },
+            "work": {
+              "accepted": 64,
+              "block_kv_bytes": 0,
+              "block_kv_peak_bytes": 1132544,
+              "blocks": 2,
+              "body_positions_per_layer": 64,
+              "commits": 2,
+              "layers": 28,
+              "lexical_prefix": 261888,
+              "neural_prefix": 261888,
+              "pointer_positions": 2048,
+              "queries_per_block": 2,
+              "vocab_positions": 64
+            }
+          },
+          "scratch": [
+            1132544,
+            1132544
+          ],
+          "setup": {
+            "other_cast_values": 0,
+            "table_casts": 1,
+            "weight_cast_values": 200603011
+          },
+          "storage": [
+            {
+              "archived_id_bytes": 1047552,
+              "archived_kv_bytes": 134086656,
+              "carry_storage_bytes": 143722240,
+              "container_bytes": 44224464,
+              "continuation_ids": 261888,
+              "keys": 261884,
+              "neural": 261888,
+              "page_index_bytes": 6291456,
+              "posting_ids": 261884
+            },
+            {
+              "archived_id_bytes": 1047680,
+              "archived_kv_bytes": 134103040,
+              "carry_storage_bytes": 143746944,
+              "container_bytes": 44228304,
+              "continuation_ids": 261920,
+              "keys": 261916,
+              "neural": 261920,
+              "page_index_bytes": 6291456,
+              "posting_ids": 261916
+            },
+            {
+              "archived_id_bytes": 1047808,
+              "archived_kv_bytes": 134119424,
+              "carry_storage_bytes": 143755264,
+              "container_bytes": 44232144,
+              "continuation_ids": 261952,
+              "keys": 261948,
+              "neural": 261952,
+              "page_index_bytes": 6291456,
+              "posting_ids": 261948
+            }
+          ],
+          "timeline": "980b1b66a1b0558a41f3291c2a867187716326408fd4a3b4f518a3da4284577a",
+          "trace": "aebf3bc728cd5acc792d6b80fee5a61d1815dd317ce5f93f5e41dbc889fa7eb9"
+        }
+      },
+      "S": {
+        "native": {
+          "commits": [
+            "fee10203414f27a999aa111b1939b19156800b3e2b5516a325f2be97febf3bae",
+            "5427e9aa94931c0e1d0129c800d63ac659d682c2f598accf823d5bb49e67c3a4"
+          ],
+          "forward": {
+            "other_cast_values": 167749632,
+            "table_casts": 64,
+            "weight_cast_values": 12713822272
+          },
+          "projections": {
+            "down": 2048,
+            "gate_up": 2048,
+            "out": 2048,
+            "qkv": 2048
+          },
+          "result": {
+            "layout": null,
+            "observed": {
+              "accepted": 64,
+              "active": 0,
+              "decode_queries": 4,
+              "lexical": 261888,
+              "posterior_nll": 11.311866621153325,
+              "prefill_queries": 0,
+              "prefix": 3840,
+              "signature": "b301ea9a332faae3c233e67d865486888eeaa19e9286dc360ee8a91decb0143a"
+            },
+            "work": {
+              "accepted": 64,
+              "block_kv_bytes": 0,
+              "block_kv_peak_bytes": 0,
+              "blocks": 2,
+              "body_positions_per_layer": 2048,
+              "commits": 2,
+              "layers": 28,
+              "lexical_prefix": 261888,
+              "neural_prefix": 3840,
+              "pointer_positions": 2048,
+              "queries_per_block": 2,
+              "vocab_positions": 64
+            }
+          },
+          "scratch": [
+            0,
+            0
+          ],
+          "setup": null,
+          "storage": [
+            {
+              "archived_id_bytes": 15360,
+              "archived_kv_bytes": 1966080,
+              "carry_storage_bytes": 9520896,
+              "container_bytes": 44224464,
+              "continuation_ids": 261888,
+              "keys": 261884,
+              "neural": 3840,
+              "page_index_bytes": 6291456,
+              "posting_ids": 261884
+            },
+            {
+              "archived_id_bytes": 15488,
+              "archived_kv_bytes": 1982464,
+              "carry_storage_bytes": 9545600,
+              "container_bytes": 44228304,
+              "continuation_ids": 261920,
+              "keys": 261916,
+              "neural": 3872,
+              "page_index_bytes": 6291456,
+              "posting_ids": 261916
+            },
+            {
+              "archived_id_bytes": 15616,
+              "archived_kv_bytes": 1998848,
+              "carry_storage_bytes": 9553920,
+              "container_bytes": 44232144,
+              "continuation_ids": 261952,
+              "keys": 261948,
+              "neural": 3904,
+              "page_index_bytes": 6291456,
+              "posting_ids": 261948
+            }
+          ],
+          "timeline": "6bbf1c9c718304c8ff226dd76e789267589b4f8e3bc446ac839ea2767d44dbdd",
+          "trace": "97523e2eb73ae27fd4d7c3f10ba6c0d3de72215fe052edeb3e5074be06db4530"
+        },
+        "prepared": {
+          "commits": [
+            "fee10203414f27a999aa111b1939b19156800b3e2b5516a325f2be97febf3bae",
+            "5427e9aa94931c0e1d0129c800d63ac659d682c2f598accf823d5bb49e67c3a4"
+          ],
+          "forward": {
+            "other_cast_values": 52455424,
+            "table_casts": 0,
+            "weight_cast_values": 0
+          },
+          "projections": {
+            "down": 64,
+            "gate_up": 64,
+            "out": 64,
+            "qkv": 64
+          },
+          "result": {
+            "layout": {
+              "additional_storage_bytes": 401567110,
+              "buffer_objects": 0,
+              "parameter_objects": 240,
+              "prepared_bf16_values": 200603011,
+              "retained_fp32_values": 90272,
+              "source_storage_bytes": 802773132
+            },
+            "observed": {
+              "accepted": 64,
+              "active": 0,
+              "decode_queries": 4,
+              "lexical": 261888,
+              "posterior_nll": 11.311866621153325,
+              "prefill_queries": 0,
+              "prefix": 3840,
+              "signature": "b301ea9a332faae3c233e67d865486888eeaa19e9286dc360ee8a91decb0143a"
+            },
+            "work": {
+              "accepted": 64,
+              "block_kv_bytes": 0,
+              "block_kv_peak_bytes": 1132544,
+              "blocks": 2,
+              "body_positions_per_layer": 64,
+              "commits": 2,
+              "layers": 28,
+              "lexical_prefix": 261888,
+              "neural_prefix": 3840,
+              "pointer_positions": 2048,
+              "queries_per_block": 2,
+              "vocab_positions": 64
+            }
+          },
+          "scratch": [
+            1132544,
+            1132544
+          ],
+          "setup": {
+            "other_cast_values": 0,
+            "table_casts": 1,
+            "weight_cast_values": 200603011
+          },
+          "storage": [
+            {
+              "archived_id_bytes": 15360,
+              "archived_kv_bytes": 1966080,
+              "carry_storage_bytes": 9520896,
+              "container_bytes": 44224464,
+              "continuation_ids": 261888,
+              "keys": 261884,
+              "neural": 3840,
+              "page_index_bytes": 6291456,
+              "posting_ids": 261884
+            },
+            {
+              "archived_id_bytes": 15488,
+              "archived_kv_bytes": 1982464,
+              "carry_storage_bytes": 9545600,
+              "container_bytes": 44228304,
+              "continuation_ids": 261920,
+              "keys": 261916,
+              "neural": 3872,
+              "page_index_bytes": 6291456,
+              "posting_ids": 261916
+            },
+            {
+              "archived_id_bytes": 15616,
+              "archived_kv_bytes": 1998848,
+              "carry_storage_bytes": 9553920,
+              "container_bytes": 44232144,
+              "continuation_ids": 261952,
+              "keys": 261948,
+              "neural": 3904,
+              "page_index_bytes": 6291456,
+              "posting_ids": 261948
+            }
+          ],
+          "timeline": "6bbf1c9c718304c8ff226dd76e789267589b4f8e3bc446ac839ea2767d44dbdd",
+          "trace": "97523e2eb73ae27fd4d7c3f10ba6c0d3de72215fe052edeb3e5074be06db4530"
+        }
+      }
+    },
+    "repeat": {
+      "L": {
+        "native": {
+          "commits": [
+            "8e0eec1d150b036d1b22081f7d50a9c7f6832973ce6622b730a5930c4a7e9333",
+            "4e8324e205a262442a7e5320a3a73cef0dad93af12abc84c7adc5fc348879d66"
+          ],
+          "forward": {
+            "other_cast_values": 663201792,
+            "table_casts": 64,
+            "weight_cast_values": 12760270912
+          },
+          "projections": {
+            "down": 2048,
+            "gate_up": 2048,
+            "out": 2048,
+            "qkv": 2048
+          },
+          "result": {
+            "layout": null,
+            "observed": {
+              "accepted": 64,
+              "active": 64,
+              "decode_queries": 4,
+              "lexical": 261888,
+              "posterior_nll": 0.7039323462535828,
+              "prefill_queries": 0,
+              "prefix": 261888,
+              "signature": "5dff296938b3dd87851dff10c592a1155bba2746049a51d66ad8cc91c413c6c0"
+            },
+            "work": {
+              "accepted": 64,
+              "block_kv_bytes": 0,
+              "block_kv_peak_bytes": 0,
+              "blocks": 2,
+              "body_positions_per_layer": 2048,
+              "commits": 2,
+              "layers": 28,
+              "lexical_prefix": 261888,
+              "neural_prefix": 261888,
+              "pointer_positions": 2048,
+              "queries_per_block": 2,
+              "vocab_positions": 64
+            }
+          },
+          "scratch": [
+            0,
+            0
+          ],
+          "setup": null,
+          "storage": [
+            {
+              "archived_id_bytes": 1047552,
+              "archived_kv_bytes": 134086656,
+              "carry_storage_bytes": 143722240,
+              "container_bytes": 44223120,
+              "continuation_ids": 261888,
+              "keys": 261872,
+              "neural": 261888,
+              "page_index_bytes": 6291456,
+              "posting_ids": 261884
+            },
+            {
+              "archived_id_bytes": 1047680,
+              "archived_kv_bytes": 134103040,
+              "carry_storage_bytes": 143746944,
+              "container_bytes": 44223376,
+              "continuation_ids": 261920,
+              "keys": 261872,
+              "neural": 261920,
+              "page_index_bytes": 6291456,
+              "posting_ids": 261916
+            },
+            {
+              "archived_id_bytes": 1047808,
+              "archived_kv_bytes": 134119424,
+              "carry_storage_bytes": 143755264,
+              "container_bytes": 44223632,
+              "continuation_ids": 261952,
+              "keys": 261872,
+              "neural": 261952,
+              "page_index_bytes": 6291456,
+              "posting_ids": 261948
+            }
+          ],
+          "timeline": "980b1b66a1b0558a41f3291c2a867187716326408fd4a3b4f518a3da4284577a",
+          "trace": "f55d3e9878d302f785b90b8af2df6c255b65dd5f712f9d46322ca101e0f27c96"
+        },
+        "prepared": {
+          "commits": [
+            "8e0eec1d150b036d1b22081f7d50a9c7f6832973ce6622b730a5930c4a7e9333",
+            "4e8324e205a262442a7e5320a3a73cef0dad93af12abc84c7adc5fc348879d66"
+          ],
+          "forward": {
+            "other_cast_values": 481847296,
+            "table_casts": 0,
+            "weight_cast_values": 0
+          },
+          "projections": {
+            "down": 64,
+            "gate_up": 64,
+            "out": 64,
+            "qkv": 64
+          },
+          "result": {
+            "layout": {
+              "additional_storage_bytes": 401567110,
+              "buffer_objects": 0,
+              "parameter_objects": 240,
+              "prepared_bf16_values": 200603011,
+              "retained_fp32_values": 90272,
+              "source_storage_bytes": 802773132
+            },
+            "observed": {
+              "accepted": 64,
+              "active": 64,
+              "decode_queries": 4,
+              "lexical": 261888,
+              "posterior_nll": 0.7039323462535828,
+              "prefill_queries": 0,
+              "prefix": 261888,
+              "signature": "5dff296938b3dd87851dff10c592a1155bba2746049a51d66ad8cc91c413c6c0"
+            },
+            "work": {
+              "accepted": 64,
+              "block_kv_bytes": 0,
+              "block_kv_peak_bytes": 1132544,
+              "blocks": 2,
+              "body_positions_per_layer": 64,
+              "commits": 2,
+              "layers": 28,
+              "lexical_prefix": 261888,
+              "neural_prefix": 261888,
+              "pointer_positions": 2048,
+              "queries_per_block": 2,
+              "vocab_positions": 64
+            }
+          },
+          "scratch": [
+            1132544,
+            1132544
+          ],
+          "setup": {
+            "other_cast_values": 0,
+            "table_casts": 1,
+            "weight_cast_values": 200603011
+          },
+          "storage": [
+            {
+              "archived_id_bytes": 1047552,
+              "archived_kv_bytes": 134086656,
+              "carry_storage_bytes": 143722240,
+              "container_bytes": 44223120,
+              "continuation_ids": 261888,
+              "keys": 261872,
+              "neural": 261888,
+              "page_index_bytes": 6291456,
+              "posting_ids": 261884
+            },
+            {
+              "archived_id_bytes": 1047680,
+              "archived_kv_bytes": 134103040,
+              "carry_storage_bytes": 143746944,
+              "container_bytes": 44223376,
+              "continuation_ids": 261920,
+              "keys": 261872,
+              "neural": 261920,
+              "page_index_bytes": 6291456,
+              "posting_ids": 261916
+            },
+            {
+              "archived_id_bytes": 1047808,
+              "archived_kv_bytes": 134119424,
+              "carry_storage_bytes": 143755264,
+              "container_bytes": 44223632,
+              "continuation_ids": 261952,
+              "keys": 261872,
+              "neural": 261952,
+              "page_index_bytes": 6291456,
+              "posting_ids": 261948
+            }
+          ],
+          "timeline": "980b1b66a1b0558a41f3291c2a867187716326408fd4a3b4f518a3da4284577a",
+          "trace": "f55d3e9878d302f785b90b8af2df6c255b65dd5f712f9d46322ca101e0f27c96"
+        }
+      },
+      "S": {
+        "native": {
+          "commits": [
+            "e8aba6b052fcb51d66161123b041d8aeaad40be677762c7ad9cab55057fef926",
+            "4e3060a794f1ea7577d25c5919e12507797c7f8ac141075dd15cede6c5491ca1"
+          ],
+          "forward": {
+            "other_cast_values": 167749632,
+            "table_casts": 64,
+            "weight_cast_values": 12713822272
+          },
+          "projections": {
+            "down": 2048,
+            "gate_up": 2048,
+            "out": 2048,
+            "qkv": 2048
+          },
+          "result": {
+            "layout": null,
+            "observed": {
+              "accepted": 64,
+              "active": 64,
+              "decode_queries": 4,
+              "lexical": 261888,
+              "posterior_nll": 0.7039308837637669,
+              "prefill_queries": 0,
+              "prefix": 3840,
+              "signature": "a82f2aff5cd782f7da9484f988768e3ddef93d31775b3c6c84eb62c0234d12e6"
+            },
+            "work": {
+              "accepted": 64,
+              "block_kv_bytes": 0,
+              "block_kv_peak_bytes": 0,
+              "blocks": 2,
+              "body_positions_per_layer": 2048,
+              "commits": 2,
+              "layers": 28,
+              "lexical_prefix": 261888,
+              "neural_prefix": 3840,
+              "pointer_positions": 2048,
+              "queries_per_block": 2,
+              "vocab_positions": 64
+            }
+          },
+          "scratch": [
+            0,
+            0
+          ],
+          "setup": null,
+          "storage": [
+            {
+              "archived_id_bytes": 15360,
+              "archived_kv_bytes": 1966080,
+              "carry_storage_bytes": 9520896,
+              "container_bytes": 44223120,
+              "continuation_ids": 261888,
+              "keys": 261872,
+              "neural": 3840,
+              "page_index_bytes": 6291456,
+              "posting_ids": 261884
+            },
+            {
+              "archived_id_bytes": 15488,
+              "archived_kv_bytes": 1982464,
+              "carry_storage_bytes": 9545600,
+              "container_bytes": 44223376,
+              "continuation_ids": 261920,
+              "keys": 261872,
+              "neural": 3872,
+              "page_index_bytes": 6291456,
+              "posting_ids": 261916
+            },
+            {
+              "archived_id_bytes": 15616,
+              "archived_kv_bytes": 1998848,
+              "carry_storage_bytes": 9553920,
+              "container_bytes": 44223632,
+              "continuation_ids": 261952,
+              "keys": 261872,
+              "neural": 3904,
+              "page_index_bytes": 6291456,
+              "posting_ids": 261948
+            }
+          ],
+          "timeline": "6bbf1c9c718304c8ff226dd76e789267589b4f8e3bc446ac839ea2767d44dbdd",
+          "trace": "9372cb52926d4d9f398fee2a3167c5ae83f36da9f775100497436a421e0a6a28"
+        },
+        "prepared": {
+          "commits": [
+            "e8aba6b052fcb51d66161123b041d8aeaad40be677762c7ad9cab55057fef926",
+            "4e3060a794f1ea7577d25c5919e12507797c7f8ac141075dd15cede6c5491ca1"
+          ],
+          "forward": {
+            "other_cast_values": 52455424,
+            "table_casts": 0,
+            "weight_cast_values": 0
+          },
+          "projections": {
+            "down": 64,
+            "gate_up": 64,
+            "out": 64,
+            "qkv": 64
+          },
+          "result": {
+            "layout": {
+              "additional_storage_bytes": 401567110,
+              "buffer_objects": 0,
+              "parameter_objects": 240,
+              "prepared_bf16_values": 200603011,
+              "retained_fp32_values": 90272,
+              "source_storage_bytes": 802773132
+            },
+            "observed": {
+              "accepted": 64,
+              "active": 64,
+              "decode_queries": 4,
+              "lexical": 261888,
+              "posterior_nll": 0.7039308837637669,
+              "prefill_queries": 0,
+              "prefix": 3840,
+              "signature": "a82f2aff5cd782f7da9484f988768e3ddef93d31775b3c6c84eb62c0234d12e6"
+            },
+            "work": {
+              "accepted": 64,
+              "block_kv_bytes": 0,
+              "block_kv_peak_bytes": 1132544,
+              "blocks": 2,
+              "body_positions_per_layer": 64,
+              "commits": 2,
+              "layers": 28,
+              "lexical_prefix": 261888,
+              "neural_prefix": 3840,
+              "pointer_positions": 2048,
+              "queries_per_block": 2,
+              "vocab_positions": 64
+            }
+          },
+          "scratch": [
+            1132544,
+            1132544
+          ],
+          "setup": {
+            "other_cast_values": 0,
+            "table_casts": 1,
+            "weight_cast_values": 200603011
+          },
+          "storage": [
+            {
+              "archived_id_bytes": 15360,
+              "archived_kv_bytes": 1966080,
+              "carry_storage_bytes": 9520896,
+              "container_bytes": 44223120,
+              "continuation_ids": 261888,
+              "keys": 261872,
+              "neural": 3840,
+              "page_index_bytes": 6291456,
+              "posting_ids": 261884
+            },
+            {
+              "archived_id_bytes": 15488,
+              "archived_kv_bytes": 1982464,
+              "carry_storage_bytes": 9545600,
+              "container_bytes": 44223376,
+              "continuation_ids": 261920,
+              "keys": 261872,
+              "neural": 3872,
+              "page_index_bytes": 6291456,
+              "posting_ids": 261916
+            },
+            {
+              "archived_id_bytes": 15616,
+              "archived_kv_bytes": 1998848,
+              "carry_storage_bytes": 9553920,
+              "container_bytes": 44223632,
+              "continuation_ids": 261952,
+              "keys": 261872,
+              "neural": 3904,
+              "page_index_bytes": 6291456,
+              "posting_ids": 261948
+            }
+          ],
+          "timeline": "6bbf1c9c718304c8ff226dd76e789267589b4f8e3bc446ac839ea2767d44dbdd",
+          "trace": "9372cb52926d4d9f398fee2a3167c5ae83f36da9f775100497436a421e0a6a28"
+        }
+      }
+    }
+  },
+  "batch": 1,
+  "cycle": 4,
+  "decisions": [
+    "9ea0768fd6ba900c46e9dbcf237ef067f8608d3d315421f4f1580f3b3bfb7d28",
+    "beb05deb7ad0a7613dfb9d54ca0c5e24a9e08479dc05200634bd875f15c55674",
+    "7c2c6f20285de5db03e270d1ed89cf7ef43b7f83528bbbb994e174ebe7fbabbd",
+    "2f8d67ec5fade615041905685dd6b3a45beafa89f33e6cd9ed361b22203a7d7c",
+    "b0afcec98676a08f2df008affb81b57c014075ae3bd018e1350fdc09fdf9e520"
+  ],
+  "design": "4be82b63d4f27f54c42e872017bee5ba74f41b74fb9b2e511f9628dc9f63ebf6",
+  "device": "cpu",
+  "files": {
+    "../hl-block200/model.py": "914b4c2b16cc1208eb3264ab0405aabee3f604266d98a32faddfc25e244bbb9f",
+    "aligned_span/__init__.py": "b72beaa8eb863107aed2090a36e11d63dbf99a19417c5bbd955383b9dd912ec4",
+    "aligned_span/run.py": "248fd6882766c93da1c54cf9968aa59df2b5766a83f5a94b642024044a0ac539",
+    "aligned_span/stats.py": "604c9627b0dfbbd0af3ff386f03ead1a8e53b3d00c5d4dba6ae6c874810060e5",
+    "aligned_time/__init__.py": "269b575aff9c970731d568892bca347aea000bd49813b4011da1df4d79727290",
+    "aligned_time/session.py": "4e0f7ac3acf5505df3a40018205b402e29099f4688ca63f8c5b959421148f699",
+    "architecture/__init__.py": "084e6b48bd29c34537967fb1f20ffd1f6eb014b877429110965173f9b6efebd9",
+    "architecture/archive.py": "31709fbf1002604cc35416c2f3668414a727a48faa81d215f09e1f6c455b97e6",
+    "architecture/config.py": "b7a590c8ac9a6d419fa6d299c69dbb8d29721935a6c5dceb693e7a13b85c9db1",
+    "architecture/copy_read.py": "c28ba87e678bc44444185eb2599c1b221477f6994021f70a8450e2b86e8da44c",
+    "architecture/decoder.py": "be86f20ad513726e20094953feec5a6499a01996c2dbec5a79f6aab44b64761f",
+    "architecture/lexical.py": "3f0e8ee6d1316786eca0efc3c7446ce913ec826c0e349b2bc02306567d9542dd",
+    "architecture/mass_audit.py": "3072bbb6ee655d3299942d6a93e7c2f078d2755108f29055a9b12f2973076b5a",
+    "architecture/memory.py": "48a9cbc8f21fc6b57e50bef140a4bb4cf28f6bcab80b686d9f2395595258b65b",
+    "architecture/network.py": "9db2d550459450e652f4a175b39c4a89be7e90dfc83cc87f68a1f31979c94f7b",
+    "architecture/refinement.py": "887981e320b4662b2e66462f69f26bc8cde2a5ff411d5531c32c69c02c58211f",
+    "architecture/routing.py": "71040e415184b46e010924246ce14e91d6d984b31a1f30cdc870288d121dbc65",
+    "architecture/vocabulary.py": "6922c3d4967397f8b80ab75140857ad93f5df1d1794ac2524f3b95fd74f4b9d4",
+    "boundary_snapshot/__init__.py": "631aee8a6498e6c491ff120ad067e0d464cd741cb3a8e9c4c28832d540bf1fa8",
+    "confirmation/stages.py": "1f52f363458522aff39ca3c8a3251ed617ac23843a1c73aa6834951dfda61315",
+    "confirmation_training/binding.py": "059252014fc81967e9419d16dac4d5e3a86c30950ccdd6c6bc49101072677b5e",
+    "controls/attention.py": "6ca42fbad1470474f719fff9a244383539b50b47fe24c9927d471ba4428c9a0c",
+    "cycle_four/campaign.py": "265efc637c474d96f3f841e558846dbda3c3d17adcd80661c117b3e9c61b18a5",
+    "cycle_four/model.py": "877d06b19c713fc372ebe5d2cb43bffed2e29dbaf44d5a90aae592a77e1a7edb",
+    "cycle_four/reader.py": "e66f185eee6a0001eac66425eaf545cc935de4480ac8582953f9b5587087f1ca",
+    "cycle_four_audit/gates.py": "517371b311de81fa325a9d885adb52fc11bf37220baa273ccfcbe59fe6bd733e",
+    "cycle_three/alignment.py": "d25228ac3e5c655fd87516cc05faa1b648c4b235069f720d289f245adfd7b36e",
+    "cycle_three/model.py": "c7a36e90d5bb23c582b214ac6efe0dc4d68e305048f16704a64a8e4bf407db1b",
+    "cycle_two/model.py": "44a39cda1b9212cfc5c155450c3c1bc4d83fe0fefaf275214fe27032092d992e",
+    "cycle_two/reader.py": "6e485bb2be49335cc58427f024b22e87d3e7d0a27fdfba427b135f9390de785e",
+    "distant_sums/custody.py": "f0631f0bf5b208f39098906cc00552b3a6d73e994043b7abaf7583790510f643",
+    "distant_sums/reader.py": "c2c09ccff17ff7b89c124c3a4159ceffb4f07e15ed6f3004540f0d2077693f86",
+    "donor_65/members.py": "604d561f20ce395623f6cecebefb272e749c1184b511d94ae094ca30462f8874",
+    "dual_greedy/__init__.py": "2dc1e0c04272dc2d06bae488abf280dec0cb2fa32b93af46472f39834db213dd",
+    "dual_greedy/f2.py": "af9e0f3270b2992028818ae7dfbd71bfaddceca63db9c5fee3b03256b080cdd3",
+    "evaluation/development.py": "75329c2ecbbb9f46e889e628ebd5e279ff7d73fec1600b713b86d0b5e3d1f955",
+    "fixed_131/__main__.py": "8dbe6c40111af2197d047c1825040d3c179a226702f86362349f8debf7d3df7b",
+    "fixed_attention/__init__.py": "e15336f64c6b786a29907f4815d17a8d385270204020c4f2d59d822d0d1fc599",
+    "historical_reader/__init__.py": "a7544f4506707ed0d21c5c39b393771eb7ef9d80d6b0ab6748722d161cc0ea83",
+    "historical_reader/files.json": "1b74f700537bb73fc2ba992a1903513e67b4e3db00c701470375f35f04d7e50f",
+    "incremental_ar/reader.py": "75dfa0af2cf4f90e3427b24d83cf7a4c5af33f192f9e5d25b0eeb4f95b61182f",
+    "incremental_time/audit.py": "09465f88a9ae78d277323cc904f8de62bb7c53c6d03afd027b385f89ad660aaa",
+    "incremental_time/run.py": "c079ffc28d4a7074f8b2a86ba633eccd0441239c97fa1424a51d3d2c350bd605",
+    "iterative/local.py": "85b6cb223a81fddce54f46d11258650621afee8e19c96c23fdd5de88b5cd6705",
+    "iterative/reader.py": "99044078a8025df38d009bd491dce92c9f39b6d6e1c358f7937a4219c80d1227",
+    "prepared_incremental/__init__.py": "aee834ae6b5d484a49663398c7f865c4564dff3b650d5627609f70d629794e74",
+    "prepared_inference/audit.py": "6c18155ba3b492beb79ef3f6c66e7b96dc02f1b68b929db7df7434ce8989b2a9",
+    "prepared_inference/replica.py": "590a260014a0d7097364580fcf025b2aeb72c1b770812733c8d2cf058be69ce8",
+    "prepared_time/run.py": "58eb1c19014a9d65a62eaffe9333de0e84062eee4ab50e58e7dbded3591fcc22",
+    "prepared_time/trial.py": "f03a56f2d6fd7bfe8f74f31a551174cf9b224701ccf6ca219c8f9a4795b4da9e",
+    "read_incremental/__init__.py": "4ef2e93c153d5fb1de1c154620e0bdf8a743250a12bc0afd0a053db26c11e3db",
+    "read_time_131/__init__.py": "5693392c92ed9a89f10fbecb06d370df65116a2156f72132854bf0b29c10fa33",
+    "read_time_131/run.py": "7b30b429b3a393bd4664d85b47f447e18e80206fbab21ee363f8916579c1b1c9",
+    "reader_cost/__init__.py": "429fb83f95e3e5a98a67845c5fccf3cf1211d2c866fd0fef7bbcab057a752de7",
+    "reader_cost/verify.py": "04ebe367acfac7d4051832736a2299626a7b0fd4d3f1c6e00344e0e00558692f",
+    "restart_audit/__init__.py": "108099d460c11d3af7e8f688813b56f964ad61c04dfcaf830dc2cde733eb8b90",
+    "shared_stages/capture.py": "1735c024ad119bea623338189d2d7051d76ddfa225a2d99f55441f6b0da5267a",
+    "short_reader_262/DESIGN.md": "d12b00036f824dd41fe51546573ba9b1503230c581d99808dc55f5d9e6803a79",
+    "short_reader_262/neural.py": "192d7e417852f93084854d0993ac10084fe6b9adfd0a972d26e7e22d024cecae",
+    "short_time_262/__init__.py": "3ab9fe70444410766df5f3407939f7c379905663825f7e8cf45fa047d34050b6",
+    "short_time_262/run.py": "21f5c989d07754b61f75605a2f1ad3161eddef27ddc74a19e83f1c3213160831",
+    "short_time_262/session.py": "6b1664b0e5762971a516dd50216bc062eadd8937dcad30ee364409ec246a4fe0",
+    "short_time_262/verify.py": "ab72a6c8bf3657126fd077813d8383c249c08821ddc19f6b37c868dc7f6345d2",
+    "source_262/eligibility.py": "30f25fe5b54172772cc11df416d2268e0bfafe938a5405e46964b4a1cfa55b5f",
+    "suffix_cache/engine.py": "f8ca663a2770f7c7dd655339ccd35dd28cdcf343dacec55f52bfd99fc611c555",
+    "suffix_cache/index.py": "97427656f56a8060c6edc73c964f3dcbaea15034cece4e2f04131d28394c5448",
+    "suffix_cache/oracle.py": "142a596377a9d99bc5ea6a5be000a081f0621d3dd13a1566403e6e076f75951f",
+    "width_checks/__init__.py": "ebe1db7f798fd7eaf6a2e313e75c809f81d4aba81772a3840616a75fd2225e5e",
+    "window_gain/__main__.py": "ef12eba9e3cb7d50530a575d66e69380514fba34639a5b5fa7874da783217f58",
+    "within_width/analysis.py": "06840b7498ac14b3798b3734fa7b2ff36f0d1d0ef107e3836664017636aa7c73"
+  },
+  "inputs": {
+    "clean": "5e3288f36e19f193fe488afc759e74a3c6e6b53d6b4636637c52ba24de4a8a7c",
+    "repeat": "2bf83261bf5ac8577d472ad2666e8e8e437e32f40cac21ea7522c34c06d64828"
+  },
+  "pins": {
+    "boundary": "52421238a8b26aaef92d60b05bcb4845a1b5ec27eeacf219faeadd31c4c11f9d",
+    "chain": "b0afcec98676a08f2df008affb81b57c014075ae3bd018e1350fdc09fdf9e520",
+    "checkpoint": "02ba1903075c6ad63a58e7d42e8b4a278d90d1ba2a1a12478f26df6ae3e5e2aa",
+    "primary": "2155314d7ef7368d71a8b1271794fadd596ab0a05d92d5adee26f7ddc2c865c9",
+    "probe_131072": "47f89db24aa9ce86cb5e1e3f50890479eef3268d3e86a6fcce52531825e12e48"
+  },
+  "positions": 8926258176,
+  "precision": "BF16",
+  "registration": "8c8a47ad74b4774793579db94277efc160a8f7e95d2afef6a548078b6602a522",
+  "report": {
+    "cpu": {
+      "long_over_short": {
+        "decode": {
+          "maximum": 1.0166621700001612,
+          "median": 1.0028757328556972,
+          "minimum": 0.9961846127323837,
+          "values": [
+            0.9968634113444798,
+            1.0088880543669145,
+            0.9961846127323837,
+            1.0166621700001612
+          ]
+        },
+        "first": {
+          "maximum": 1.37057627277234,
+          "median": 1.3378139533871143,
+          "minimum": 0.9539832358599286,
+          "values": [
+            0.9539832358599286,
+            1.3436718446828557,
+            1.37057627277234,
+            1.3319560620913726
+          ]
+        },
+        "next63": {
+          "maximum": 1.0111853484293003,
+          "median": 1.0004347982933117,
+          "minimum": 0.9897734469357892,
+          "values": [
+            0.9975631877192541,
+            1.0033064088673693,
+            0.9897734469357892,
+            1.0111853484293003
+          ]
+        },
+        "prefill": {
+          "maximum": 15.396531353946482,
+          "median": 7.168374993156423,
+          "minimum": 7.013112590523167,
+          "values": [
+            15.396531353946482,
+            7.250359298840182,
+            7.013112590523167,
+            7.086390687472664
+          ]
+        },
+        "prefill_only": {
+          "maximum": 30.408524659191233,
+          "median": 29.69223222736858,
+          "minimum": 26.550016023466622,
+          "values": [
+            30.132353835520576,
+            30.408524659191233,
+            29.252110619216587,
+            26.550016023466622
+          ]
+        },
+        "release": {
+          "maximum": 1.4709238153583442,
+          "median": 1.115264545404148,
+          "minimum": 1.0102779279395235,
+          "values": [
+            1.0102779279395235,
+            1.4709238153583442,
+            1.0138067802203983,
+            1.216722310587898
+          ]
+        },
+        "setup": {
+          "maximum": 3.084999059355893,
+          "median": 1.029011900695806,
+          "minimum": 0.9808964079454344,
+          "values": [
+            3.084999059355893,
+            0.9808964079454344,
+            0.9971766343090729,
+            1.060847167082539
+          ]
+        },
+        "through_first": {
+          "maximum": 13.774311380900146,
+          "median": 6.862133017939782,
+          "minimum": 6.72132872068026,
+          "values": [
+            13.774311380900146,
+            6.942855040699429,
+            6.72132872068026,
+            6.781410995180135
+          ]
+        },
+        "total": {
+          "maximum": 2.6121497119431893,
+          "median": 2.4361819188719607,
+          "minimum": 2.409680879557911,
+          "values": [
+            2.6121497119431893,
+            2.440933144450959,
+            2.409680879557911,
+            2.4314306932929624
+          ]
+        }
+      },
+      "median_ns": {
+        "L": {
+          "decode": 6110208307.0,
+          "first": 135046070.0,
+          "next63": 5975162237.0,
+          "prefill": 12950368888.5,
+          "prefill_only": 11485645893.5,
+          "release": 32982000.0,
+          "setup": 1437305443.0,
+          "through_first": 13087497060.0,
+          "total": 19006919576.5
+        },
+        "S": {
+          "decode": 6081012666.0,
+          "first": 100947253.5,
+          "next63": 5979972210.5,
+          "prefill": 1820848586.5,
+          "prefill_only": 393242586.0,
+          "release": 26829324.0,
+          "setup": 1411772636.0,
+          "through_first": 1921795840.0,
+          "total": 7852640067.5
+        }
+      },
+      "short_savings_pct": {
+        "decode": {
+          "maximum": 1.6389092160435714,
+          "median": 0.28316475028328236,
+          "minimum": -0.3830000201620498,
+          "values": [
+            -0.3146457799358737,
+            0.8809752805024385,
+            -0.3830000201620498,
+            1.6389092160435714
+          ]
+        },
+        "first": {
+          "maximum": 27.037989795544547,
+          "median": 25.249757570223437,
+          "minimum": -4.8236449457721875,
+          "values": [
+            -4.8236449457721875,
+            25.577066755013533,
+            27.037989795544547,
+            24.922448385433338
+          ]
+        },
+        "next63": {
+          "maximum": 1.1061620351476398,
+          "median": 0.04263738576630316,
+          "minimum": -1.033221601960621,
+          "values": [
+            -0.24427648401073032,
+            0.32955125554333664,
+            -1.033221601960621,
+            1.1061620351476398
+          ]
+        },
+        "prefill": {
+          "maximum": 93.50503060065098,
+          "median": 86.0480119725585,
+          "minimum": 85.74099606854591,
+          "values": [
+            93.50503060065098,
+            86.20758008282476,
+            85.74099606854591,
+            85.88844386229223
+          ]
+        },
+        "prefill_only": {
+          "maximum": 96.7114484796363,
+          "median": 96.63137565537386,
+          "minimum": 96.23352393039562,
+          "values": [
+            96.68130805360057,
+            96.7114484796363,
+            96.58144325714716,
+            96.23352393039562
+          ]
+        },
+        "release": {
+          "maximum": 32.01551368203379,
+          "median": 9.586926469733603,
+          "minimum": 1.0173366808562734,
+          "values": [
+            1.0173366808562734,
+            32.01551368203379,
+            1.3618749144089004,
+            17.811978025058306
+          ]
+        },
+        "setup": {
+          "maximum": 67.58507925740545,
+          "median": 2.726289375547142,
+          "minimum": -1.947564686731762,
+          "values": [
+            67.58507925740545,
+            -1.947564686731762,
+            -0.28313596546345465,
+            5.735714716557738
+          ]
+        },
+        "through_first": {
+          "maximum": 92.74010894376448,
+          "median": 85.42525488589867,
+          "minimum": 85.12198939291291,
+          "values": [
+            92.74010894376448,
+            85.5967034579011,
+            85.12198939291291,
+            85.25380631389623
+          ]
+        },
+        "total": {
+          "maximum": 61.717355041794455,
+          "median": 58.95200617647221,
+          "minimum": 58.50072893538236,
+          "values": [
+            61.717355041794455,
+            59.032061067574595,
+            58.50072893538236,
+            58.87195128536982
+          ]
+        }
+      }
+    },
+    "wall": {
+      "long_over_short": {
+        "decode": {
+          "maximum": 1.2599008241852312,
+          "median": 1.1064204290185353,
+          "minimum": 0.9971079594099762,
+          "values": [
+            1.1634861464984811,
+            1.0493547115385893,
+            0.9971079594099762,
+            1.2599008241852312
+          ]
+        },
+        "first": {
+          "maximum": 2.373549487701232,
+          "median": 1.3226588051271706,
+          "minimum": 0.7177948801619194,
+          "values": [
+            0.7177948801619194,
+            1.1912423723467533,
+            1.4540752379075879,
+            2.373549487701232
+          ]
+        },
+        "next63": {
+          "maximum": 1.2454437142209873,
+          "median": 1.1091308202441288,
+          "minimum": 0.9887500828883953,
+          "values": [
+            1.1712389545391928,
+            1.0470226859490648,
+            0.9887500828883953,
+            1.2454437142209873
+          ]
+        },
+        "prefill": {
+          "maximum": 17.873955582590654,
+          "median": 7.708511588472369,
+          "minimum": 6.0509648452003075,
+          "values": [
+            17.873955582590654,
+            6.982144376534948,
+            6.0509648452003075,
+            8.434878800409791
+          ]
+        },
+        "prefill_only": {
+          "maximum": 34.7427520347469,
+          "median": 33.72584074709406,
+          "minimum": 25.65953132160597,
+          "values": [
+            34.7427520347469,
+            33.09172480373252,
+            25.65953132160597,
+            34.359956690455604
+          ]
+        },
+        "release": {
+          "maximum": 3.660549803198039,
+          "median": 2.008070920187132,
+          "minimum": 0.39740780823721983,
+          "values": [
+            1.123231468114185,
+            3.660549803198039,
+            0.39740780823721983,
+            2.8929103722600784
+          ]
+        },
+        "setup": {
+          "maximum": 3.8664521167933383,
+          "median": 1.1563170286541649,
+          "minimum": 0.8834060624196495,
+          "values": [
+            3.8664521167933383,
+            1.1020575156544974,
+            0.8834060624196495,
+            1.2105765416538325
+          ]
+        },
+        "through_first": {
+          "maximum": 15.415662448948998,
+          "median": 7.422586267539063,
+          "minimum": 5.822067683386936,
+          "values": [
+            15.415662448948998,
+            6.690643891319459,
+            5.822067683386936,
+            8.154528643758667
+          ]
+        },
+        "total": {
+          "maximum": 2.759915388566839,
+          "median": 2.571406953457028,
+          "minimum": 2.2762801233875103,
+          "values": [
+            2.704513408043538,
+            2.438300498870518,
+            2.2762801233875103,
+            2.759915388566839
+          ]
+        }
+      },
+      "median_ns": {
+        "L": {
+          "decode": 12220440366.5,
+          "first": 251197366.0,
+          "next63": 11959303670.5,
+          "prefill": 22662695925.5,
+          "prefill_only": 20081311592.5,
+          "release": 75842442.5,
+          "setup": 2581384333.0,
+          "through_first": 22959940876.5,
+          "total": 34563825515.0
+        },
+        "S": {
+          "decode": 11014367830.5,
+          "first": 184556367.5,
+          "next63": 10821297542.0,
+          "prefill": 3037550012.5,
+          "prefill_only": 603866100.0,
+          "release": 46833169.5,
+          "setup": 2433683912.5,
+          "through_first": 3192539232.0,
+          "total": 13696024551.5
+        }
+      },
+      "short_savings_pct": {
+        "decode": {
+          "maximum": 20.62867324126938,
+          "median": 9.377371927397704,
+          "minimum": -0.29004287476905866,
+          "values": [
+            14.051404650626376,
+            4.7033392041690325,
+            -0.29004287476905866,
+            20.62867324126938
+          ]
+        },
+        "first": {
+          "maximum": 57.869005673503196,
+          "median": 23.640897375499357,
+          "minimum": -39.31556599768739,
+          "values": [
+            -39.31556599768739,
+            16.054027021386496,
+            31.22776772961222,
+            57.869005673503196
+          ]
+        },
+        "next63": {
+          "maximum": 19.707330922980315,
+          "median": 9.555705890573202,
+          "minimum": -1.1377917743117472,
+          "values": [
+            14.620326097893855,
+            4.49108568325255,
+            -1.1377917743117472,
+            19.707330922980315
+          ]
+        },
+        "prefill": {
+          "maximum": 94.40526751127206,
+          "median": 86.91110878838217,
+          "minimum": 83.47370996886205,
+          "values": [
+            94.40526751127206,
+            85.67775247729448,
+            83.47370996886205,
+            88.14446509946987
+          ]
+        },
+        "prefill_only": {
+          "maximum": 97.12170181855518,
+          "median": 97.03386595839284,
+          "minimum": 96.10281268404161,
+          "values": [
+            97.12170181855518,
+            96.97809646994524,
+            96.10281268404161,
+            97.08963544684043
+          ]
+        },
+        "release": {
+          "maximum": 72.68169936859348,
+          "median": 38.201945028430984,
+          "minimum": -151.63068748842554,
+          "values": [
+            10.9711552438146,
+            72.68169936859348,
+            -151.63068748842554,
+            65.43273481304736
+          ]
+        },
+        "setup": {
+          "maximum": 74.13649594529687,
+          "median": 13.327682979368271,
+          "minimum": -13.198227014765983,
+          "values": [
+            74.13649594529687,
+            9.260634241388644,
+            -13.198227014765983,
+            17.3947317173479
+          ]
+        },
+        "through_first": {
+          "maximum": 93.51309096633614,
+          "median": 86.39531545963155,
+          "minimum": 82.82397157880071,
+          "values": [
+            93.51309096633614,
+            85.05375541960296,
+            82.82397157880071,
+            87.73687549966014
+          ]
+        },
+        "total": {
+          "maximum": 63.76700517187677,
+          "median": 61.00629986661069,
+          "minimum": 56.06867583099475,
+          "values": [
+            63.02477195986962,
+            58.98782777335177,
+            56.06867583099475,
+            63.76700517187677
+          ]
+        }
+      }
+    }
+  },
+  "runtime": {
+    "cpu_capability": "AVX512",
+    "numpy": "1.26.4",
+    "python": "3.12.3",
+    "torch": "2.8.0a0+5228986c39.nv25.06"
+  },
+  "seed": 42,
+  "split": "generated",
+  "step": 11650,
+  "threads": 1,
+  "trials": [
+    [
+      {
+        "cpu": [
+          947629131,
+          372861356,
+          105573717,
+          5853413522,
+          24376270
+        ],
+        "path": "S",
+        "result": {
+          "layout": {
+            "additional_storage_bytes": 401567110,
+            "buffer_objects": 0,
+            "parameter_objects": 240,
+            "prepared_bf16_values": 200603011,
+            "retained_fp32_values": 90272,
+            "source_storage_bytes": 802773132
+          },
+          "observed": {
+            "accepted": 64,
+            "active": 64,
+            "decode_queries": 4,
+            "lexical": 261888,
+            "posterior_nll": 0.7039308837637669,
+            "prefill_queries": 0,
+            "prefix": 3840,
+            "signature": "a82f2aff5cd782f7da9484f988768e3ddef93d31775b3c6c84eb62c0234d12e6"
+          },
+          "work": {
+            "accepted": 64,
+            "block_kv_bytes": 0,
+            "block_kv_peak_bytes": 1132544,
+            "blocks": 2,
+            "body_positions_per_layer": 64,
+            "commits": 2,
+            "layers": 28,
+            "lexical_prefix": 261888,
+            "neural_prefix": 3840,
+            "pointer_positions": 2048,
+            "queries_per_block": 2,
+            "vocab_positions": 64
+          }
+        },
+        "stamps": [
+          [
+            129581771,
+            145612628
+          ],
+          [
+            1077210902,
+            1285844756
+          ],
+          [
+            1450072258,
+            1790878193
+          ],
+          [
+            1555645975,
+            1948503815
+          ],
+          [
+            7409059497,
+            10642984665
+          ],
+          [
+            7433435767,
+            10667359935
+          ]
+        ],
+        "wall": [
+          1140232128,
+          505033437,
+          157625622,
+          8694480850,
+          24375270
+        ]
+      },
+      {
+        "cpu": [
+          239060618,
+          10860492066,
+          99165595,
+          5682562584,
+          33447403
+        ],
+        "path": "L",
+        "result": {
+          "layout": {
+            "additional_storage_bytes": 401567110,
+            "buffer_objects": 0,
+            "parameter_objects": 240,
+            "prepared_bf16_values": 200603011,
+            "retained_fp32_values": 90272,
+            "source_storage_bytes": 802773132
+          },
+          "observed": {
+            "accepted": 64,
+            "active": 64,
+            "decode_queries": 4,
+            "lexical": 261888,
+            "posterior_nll": 0.7039323462535828,
+            "prefill_queries": 0,
+            "prefix": 261888,
+            "signature": "5dff296938b3dd87851dff10c592a1155bba2746049a51d66ad8cc91c413c6c0"
+          },
+          "work": {
+            "accepted": 64,
+            "block_kv_bytes": 0,
+            "block_kv_peak_bytes": 1132544,
+            "blocks": 2,
+            "body_positions_per_layer": 64,
+            "commits": 2,
+            "layers": 28,
+            "lexical_prefix": 261888,
+            "neural_prefix": 261888,
+            "pointer_positions": 2048,
+            "queries_per_block": 2,
+            "vocab_positions": 64
+          }
+        },
+        "stamps": [
+          [
+            7548875423,
+            10850871371
+          ],
+          [
+            7787936041,
+            11182004203
+          ],
+          [
+            18648428107,
+            27765508916
+          ],
+          [
+            18747593702,
+            27980743660
+          ],
+          [
+            24430156286,
+            38390199598
+          ],
+          [
+            24463603689,
+            38460423956
+          ]
+        ],
+        "wall": [
+          331132832,
+          16583504713,
+          215234744,
+          10409455938,
+          70224358
+        ]
+      }
+    ],
+    [
+      {
+        "cpu": [
+          430051065,
+          359300445,
+          99880578,
+          6120379119,
+          27387135
+        ],
+        "path": "S",
+        "result": {
+          "layout": {
+            "additional_storage_bytes": 401567110,
+            "buffer_objects": 0,
+            "parameter_objects": 240,
+            "prepared_bf16_values": 200603011,
+            "retained_fp32_values": 90272,
+            "source_storage_bytes": 802773132
+          },
+          "observed": {
+            "accepted": 64,
+            "active": 64,
+            "decode_queries": 4,
+            "lexical": 261888,
+            "posterior_nll": 0.7039308837637669,
+            "prefill_queries": 0,
+            "prefix": 3840,
+            "signature": "a82f2aff5cd782f7da9484f988768e3ddef93d31775b3c6c84eb62c0234d12e6"
+          },
+          "work": {
+            "accepted": 64,
+            "block_kv_bytes": 0,
+            "block_kv_peak_bytes": 1132544,
+            "blocks": 2,
+            "body_positions_per_layer": 64,
+            "commits": 2,
+            "layers": 28,
+            "lexical_prefix": 261888,
+            "neural_prefix": 3840,
+            "pointer_positions": 2048,
+            "queries_per_block": 2,
+            "vocab_positions": 64
+          }
+        },
+        "stamps": [
+          [
+            24583681266,
+            38616778405
+          ],
+          [
+            25013732331,
+            39232685861
+          ],
+          [
+            25373032776,
+            39744122812
+          ],
+          [
+            25472913354,
+            39932676900
+          ],
+          [
+            31593292473,
+            50772221722
+          ],
+          [
+            31620679608,
+            50839625723
+          ]
+        ],
+        "wall": [
+          615907456,
+          511436951,
+          188554088,
+          10839544822,
+          67404001
+        ]
+      },
+      {
+        "cpu": [
+          1326707131,
+          10826568142,
+          95284397,
+          6105464904,
+          27668618
+        ],
+        "path": "L",
+        "result": {
+          "layout": {
+            "additional_storage_bytes": 401567110,
+            "buffer_objects": 0,
+            "parameter_objects": 240,
+            "prepared_bf16_values": 200603011,
+            "retained_fp32_values": 90272,
+            "source_storage_bytes": 802773132
+          },
+          "observed": {
+            "accepted": 64,
+            "active": 64,
+            "decode_queries": 4,
+            "lexical": 261888,
+            "posterior_nll": 0.7039323462535828,
+            "prefill_queries": 0,
+            "prefix": 261888,
+            "signature": "5dff296938b3dd87851dff10c592a1155bba2746049a51d66ad8cc91c413c6c0"
+          },
+          "work": {
+            "accepted": 64,
+            "block_kv_bytes": 0,
+            "block_kv_peak_bytes": 1132544,
+            "blocks": 2,
+            "body_positions_per_layer": 64,
+            "commits": 2,
+            "layers": 28,
+            "lexical_prefix": 261888,
+            "neural_prefix": 261888,
+            "pointer_positions": 2048,
+            "queries_per_block": 2,
+            "vocab_positions": 64
+          }
+        },
+        "stamps": [
+          [
+            31730035299,
+            50989048056
+          ],
+          [
+            33056742430,
+            53370424743
+          ],
+          [
+            43883310572,
+            71139151913
+          ],
+          [
+            43978594969,
+            71274495072
+          ],
+          [
+            50084059873,
+            83970192217
+          ],
+          [
+            50111728491,
+            84045902512
+          ]
+        ],
+        "wall": [
+          2381376687,
+          17768727170,
+          135343159,
+          12695697145,
+          75710295
+        ]
+      }
+    ],
+    [
+      {
+        "cpu": [
+          1412684990,
+          11856151001,
+          135049497,
+          6048330469,
+          37652699
+        ],
+        "path": "L",
+        "result": {
+          "layout": {
+            "additional_storage_bytes": 401567110,
+            "buffer_objects": 0,
+            "parameter_objects": 240,
+            "prepared_bf16_values": 200603011,
+            "retained_fp32_values": 90272,
+            "source_storage_bytes": 802773132
+          },
+          "observed": {
+            "accepted": 64,
+            "active": 64,
+            "decode_queries": 4,
+            "lexical": 261888,
+            "posterior_nll": 0.7039323462535828,
+            "prefill_queries": 0,
+            "prefix": 261888,
+            "signature": "5dff296938b3dd87851dff10c592a1155bba2746049a51d66ad8cc91c413c6c0"
+          },
+          "work": {
+            "accepted": 64,
+            "block_kv_bytes": 0,
+            "block_kv_peak_bytes": 1132544,
+            "blocks": 2,
+            "body_positions_per_layer": 64,
+            "commits": 2,
+            "layers": 28,
+            "lexical_prefix": 261888,
+            "neural_prefix": 261888,
+            "pointer_positions": 2048,
+            "queries_per_block": 2,
+            "vocab_positions": 64
+          }
+        },
+        "stamps": [
+          [
+            50239408414,
+            84269773093
+          ],
+          [
+            51652093404,
+            87333773858
+          ],
+          [
+            63508244405,
+            108053683702
+          ],
+          [
+            63643293902,
+            108268772813
+          ],
+          [
+            69691624371,
+            119771099565
+          ],
+          [
+            69729277070,
+            119864801638
+          ]
+        ],
+        "wall": [
+          3064000765,
+          20719909844,
+          215089111,
+          11502326752,
+          93702073
+        ]
+      },
+      {
+        "cpu": [
+          1440197944,
+          389895634,
+          100507797,
+          6028398120,
+          25597994
+        ],
+        "path": "S",
+        "result": {
+          "layout": {
+            "additional_storage_bytes": 401567110,
+            "buffer_objects": 0,
+            "parameter_objects": 240,
+            "prepared_bf16_values": 200603011,
+            "retained_fp32_values": 90272,
+            "source_storage_bytes": 802773132
+          },
+          "observed": {
+            "accepted": 64,
+            "active": 64,
+            "decode_queries": 4,
+            "lexical": 261888,
+            "posterior_nll": 0.7039308837637669,
+            "prefill_queries": 0,
+            "prefix": 3840,
+            "signature": "a82f2aff5cd782f7da9484f988768e3ddef93d31775b3c6c84eb62c0234d12e6"
+          },
+          "work": {
+            "accepted": 64,
+            "block_kv_bytes": 0,
+            "block_kv_peak_bytes": 1132544,
+            "blocks": 2,
+            "body_positions_per_layer": 64,
+            "commits": 2,
+            "layers": 28,
+            "lexical_prefix": 261888,
+            "neural_prefix": 3840,
+            "pointer_positions": 2048,
+            "queries_per_block": 2,
+            "vocab_positions": 64
+          }
+        },
+        "stamps": [
+          [
+            69838100061,
+            120077739090
+          ],
+          [
+            71278298005,
+            122857993951
+          ],
+          [
+            71668193639,
+            123484129638
+          ],
+          [
+            71768701436,
+            123664688285
+          ],
+          [
+            77797099556,
+            134650435687
+          ],
+          [
+            77822697550,
+            134676033501
+          ]
+        ],
+        "wall": [
+          2780254861,
+          626135687,
+          180558647,
+          10985747402,
+          25597814
+        ]
+      }
+    ],
+    [
+      {
+        "cpu": [
+          1461925896,
+          11601081036,
+          139213700,
+          5870887028,
+          33998864
+        ],
+        "path": "L",
+        "result": {
+          "layout": {
+            "additional_storage_bytes": 401567110,
+            "buffer_objects": 0,
+            "parameter_objects": 240,
+            "prepared_bf16_values": 200603011,
+            "retained_fp32_values": 90272,
+            "source_storage_bytes": 802773132
+          },
+          "observed": {
+            "accepted": 64,
+            "active": 64,
+            "decode_queries": 4,
+            "lexical": 261888,
+            "posterior_nll": 0.7039323462535828,
+            "prefill_queries": 0,
+            "prefix": 261888,
+            "signature": "5dff296938b3dd87851dff10c592a1155bba2746049a51d66ad8cc91c413c6c0"
+          },
+          "work": {
+            "accepted": 64,
+            "block_kv_bytes": 0,
+            "block_kv_peak_bytes": 1132544,
+            "blocks": 2,
+            "body_positions_per_layer": 64,
+            "commits": 2,
+            "layers": 28,
+            "lexical_prefix": 261888,
+            "neural_prefix": 261888,
+            "pointer_positions": 2048,
+            "queries_per_block": 2,
+            "vocab_positions": 64
+          }
+        },
+        "stamps": [
+          [
+            77942701745,
+            134960178190
+          ],
+          [
+            79404627641,
+            137596336862
+          ],
+          [
+            91005708677,
+            157775329049
+          ],
+          [
+            91144922377,
+            158062634670
+          ],
+          [
+            97015809405,
+            168744151512
+          ],
+          [
+            97049808269,
+            168778148768
+          ]
+        ],
+        "wall": [
+          2636158672,
+          20178992187,
+          287305621,
+          10681516842,
+          33997256
+        ]
+      },
+      {
+        "cpu": [
+          1466065134,
+          396589538,
+          101573114,
+          5931546301,
+          33535842
+        ],
+        "path": "S",
+        "result": {
+          "layout": {
+            "additional_storage_bytes": 401567110,
+            "buffer_objects": 0,
+            "parameter_objects": 240,
+            "prepared_bf16_values": 200603011,
+            "retained_fp32_values": 90272,
+            "source_storage_bytes": 802773132
+          },
+          "observed": {
+            "accepted": 64,
+            "active": 64,
+            "decode_queries": 4,
+            "lexical": 261888,
+            "posterior_nll": 0.7039308837637669,
+            "prefill_queries": 0,
+            "prefix": 3840,
+            "signature": "a82f2aff5cd782f7da9484f988768e3ddef93d31775b3c6c84eb62c0234d12e6"
+          },
+          "work": {
+            "accepted": 64,
+            "block_kv_bytes": 0,
+            "block_kv_peak_bytes": 1132544,
+            "blocks": 2,
+            "body_positions_per_layer": 64,
+            "commits": 2,
+            "layers": 28,
+            "lexical_prefix": 261888,
+            "neural_prefix": 3840,
+            "pointer_positions": 2048,
+            "queries_per_block": 2,
+            "vocab_positions": 64
+          }
+        },
+        "stamps": [
+          [
+            97181667463,
+            168990042629
+          ],
+          [
+            98647732597,
+            171974127507
+          ],
+          [
+            99044322135,
+            172760540631
+          ],
+          [
+            99145895249,
+            172958127120
+          ],
+          [
+            105077441550,
+            183761177382
+          ],
+          [
+            105110977392,
+            183846724911
+          ]
+        ],
+        "wall": [
+          2984084878,
+          786413124,
+          197586489,
+          10803050262,
+          85547529
+        ]
+      }
+    ],
+    [
+      {
+        "cpu": [
+          1383347328,
+          428256267,
+          101386710,
+          5836708388,
+          26271513
+        ],
+        "path": "S",
+        "result": {
+          "layout": {
+            "additional_storage_bytes": 401567110,
+            "buffer_objects": 0,
+            "parameter_objects": 240,
+            "prepared_bf16_values": 200603011,
+            "retained_fp32_values": 90272,
+            "source_storage_bytes": 802773132
+          },
+          "observed": {
+            "accepted": 64,
+            "active": 64,
+            "decode_queries": 4,
+            "lexical": 261888,
+            "posterior_nll": 0.7039308837637669,
+            "prefill_queries": 0,
+            "prefix": 3840,
+            "signature": "a82f2aff5cd782f7da9484f988768e3ddef93d31775b3c6c84eb62c0234d12e6"
+          },
+          "work": {
+            "accepted": 64,
+            "block_kv_bytes": 0,
+            "block_kv_peak_bytes": 1132544,
+            "blocks": 2,
+            "body_positions_per_layer": 64,
+            "commits": 2,
+            "layers": 28,
+            "lexical_prefix": 261888,
+            "neural_prefix": 3840,
+            "pointer_positions": 2048,
+            "queries_per_block": 2,
+            "vocab_positions": 64
+          }
+        },
+        "stamps": [
+          [
+            105225324884,
+            184065196506
+          ],
+          [
+            106608672212,
+            186152309470
+          ],
+          [
+            107036928479,
+            186733905983
+          ],
+          [
+            107138315189,
+            186863325775
+          ],
+          [
+            112975023577,
+            196832688860
+          ],
+          [
+            113001295090,
+            196858951198
+          ]
+        ],
+        "wall": [
+          2087112964,
+          581596513,
+          129419792,
+          9969363085,
+          26262338
+        ]
+      },
+      {
+        "cpu": [
+          1467520094,
+          11370210751,
+          135042643,
+          5901994005,
+          31965136
+        ],
+        "path": "L",
+        "result": {
+          "layout": {
+            "additional_storage_bytes": 401567110,
+            "buffer_objects": 0,
+            "parameter_objects": 240,
+            "prepared_bf16_values": 200603011,
+            "retained_fp32_values": 90272,
+            "source_storage_bytes": 802773132
+          },
+          "observed": {
+            "accepted": 64,
+            "active": 64,
+            "decode_queries": 4,
+            "lexical": 261888,
+            "posterior_nll": 0.7039323462535828,
+            "prefill_queries": 0,
+            "prefix": 261888,
+            "signature": "5dff296938b3dd87851dff10c592a1155bba2746049a51d66ad8cc91c413c6c0"
+          },
+          "work": {
+            "accepted": 64,
+            "block_kv_bytes": 0,
+            "block_kv_peak_bytes": 1132544,
+            "blocks": 2,
+            "body_positions_per_layer": 64,
+            "commits": 2,
+            "layers": 28,
+            "lexical_prefix": 261888,
+            "neural_prefix": 261888,
+            "pointer_positions": 2048,
+            "queries_per_block": 2,
+            "vocab_positions": 64
+          }
+        },
+        "stamps": [
+          [
+            113106693599,
+            197040391045
+          ],
+          [
+            114574213693,
+            199567001039
+          ],
+          [
+            125944424444,
+            219550632037
+          ],
+          [
+            126079467087,
+            219857816318
+          ],
+          [
+            131981461092,
+            232274096907
+          ],
+          [
+            132013426228,
+            232350071497
+          ]
+        ],
+        "wall": [
+          2526609994,
+          19983630998,
+          307184281,
+          12416280589,
+          75974590
+        ]
+      }
+    ]
+  ],
+  "version": "short-time-262-v1",
+  "width": 262144
+}
