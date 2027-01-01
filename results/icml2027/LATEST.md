@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Working paper through 262K](../../paper/icml2027/main.pdf)** · The [new tables](../../paper/icml2027/README.md) distinguish language loss from exact retrieval and revised facts. Three readers were training at 524K and one was queued at 05:36 UTC. The draft remains internal.
+
 **[Four matched 262K endpoints](DAY-2027-01-01.md#0520-utc--all-four-262k-results)** · F2 led on ordinary development loss. The estimated 0.3406% gain at common training cost was below the 0.5% target. H2 answered 35 of 40 revisions correctly. Each reader lost to the 4K crop on packed targets.
 
 **[F2 on two continuous sources beyond 262K](DAY-2027-01-01.md#0443-utc--two-real-sources-beyond-262k)** · At 11,650, both sources favored the shorter input. The opening exchange gave inconsistent signs. Two-rank synthetic training checks reproduced updates and restarts with both proposed optimizations.

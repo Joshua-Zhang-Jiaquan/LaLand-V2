@@ -1,0 +1,47 @@
+\subsection{Does the reader benefit from more history?}
+\label{sec:paired-history}
+We compared one and two queries of the same memory in four
+separately trained 200M models (Appendix~\ref{app:cycle-four}).
+The second query adjusts content and pointer scores without
+repeating the state transition. F uses a flat state and H uses
+a hierarchy. All runs used seed 42 and the same data order.
+
+\begin{table}[!ht]
+\caption{At 8.926B positions per model, 16K loss is mean
+NLL on 256 ordinary texts. History gain is 4K minus 262K
+loss on 40 packed histories with identical suffixes. Both
+use nats per target. Brackets are paired 95\% intervals.
+Edit gives current and stale answers on 40 separate probes.}
+\label{tab:paired-history}
+\centering
+\small
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & 16K loss & History gain & Edit \\
+\midrule
+F1 & 3.7018 & \(-0.027\,[-0.042,\!-0.015]\) & 25/15 \\
+F2 & 3.6874 & \(-0.026\,[-0.040,\!-0.013]\) & 28/12 \\
+H1 & 3.8362 & \(-0.042\,[-0.060,\!-0.026]\) & 30/10 \\
+H2 & 3.9218 & \(-0.042\,[-0.058,\!-0.028]\) & 35/5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At equal exposure, F1 minus F2 loss was
+\(+0.01436\) nats on ordinary text, a relative
+reduction of \(+0.388\%\).
+At 172.8 retained optimizer H100-hours per model,
+the interpolated reduction was \(+0.341\%\)
+(\(95\%\) interval \([+0.158,+0.521]\%\)).
+The cost comparison uses saved checkpoints
+(Table~\ref{tab:endpoint}). It excludes inference time.
+On the separate retrieval task, the shortest original
+gap was 13,516 positions. All four recalled each planted value. None reproduced the value after removal.
+
+On 16 shared 4K texts, F2 scored 1.302
+bits per target byte and Qwen3.5-4B scored
+0.564. These values average loss per
+UTF-8 byte over four domains. Training exposure and model
+size differ. This comparison quantifies the remaining gap
+without isolating an architectural effect.

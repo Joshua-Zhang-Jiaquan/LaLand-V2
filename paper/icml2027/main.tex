@@ -33,8 +33,10 @@ no clear effect on text loss and changed no answer's correctness.
 A separate retrieval control recovered 235 of 512 answers with a
 lexical index and pointer. A second search located complete evidence for
 119 additional indirect queries. In paired replay the reader solved
-none of them and exact answers fell to 209. These results leave the
-benefit of refinement at matched cost unresolved.
+none of them and exact answers fell to 209. In a further
+comparison, all four readers recovered every planted fact,
+yet each assigned higher loss to the same target text at 262K
+than at 4K. The benefit of refinement at matched cost remains open.
 These comparisons use one training seed and development data.
 \end{abstract}
 
@@ -238,14 +240,29 @@ Sharing one page pair preserves the exact-answer gains while
 raising answer NLL relative to separate retrieval
 (Appendix~\ref{app:shared}).
 
-A second query can reread memory without repeating the learned
-state transition (Appendix~\ref{app:cycle-four}). After 131K
-training, the flat two-query model led its single-query control
-by 0.01439 nats on ordinary 16K text. Its extra gain from
-extending 4K to 16K remained uncertain. On continuous records,
-replacing distant text affected predictions through the linear
-state, yet the full reader showed no clear gain from extending
-65K to 131K (Appendices~\ref{app:reach} and~\ref{app:long-training}).
+\input{results/four_way}
+
+Table~\ref{tab:paired-history} separates finding a fact
+from deciding whether it has changed. F2 had the lowest
+ordinary loss while H2 recovered the most revisions. All four
+readers assigned lower probabilities to the packed targets
+on average when given the full context.
+A separate check on continuous records found that exchanging
+distant text affected predictions through the linear state.
+We found no consistent gain from extending the reader from
+65K to 131K or beyond 262K on these records
+(Appendix~\ref{app:long-training} and Table~\ref{tab:distant}).
+
+\paragraph{Which part of a long index matters?}
+At step 11,650 we paired the same flat two-query model with
+an index of recent continuations. A 4K neural window with a
+262K index improved on native 262K prediction in all 20
+pairs of histories. Extending the index alone from 4K to 262K
+improved only three pairs. Omitting them reversed the mean
+gain (Table~\ref{tab:continuation}). Thus a gain over native
+prediction can overstate the value of distant history. The
+compact index preserved all tested outputs in a separate
+CPU study (Table~\ref{tab:compact}).
 
 \section{Conclusion}
 Training with a second state update improved text loss at equal

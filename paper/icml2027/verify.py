@@ -250,6 +250,15 @@ def verify(source):
     from index_records import verify as verify_index, SOURCES as INDEX_INPUTS
     from serving_records import verify as verify_serving, SOURCES as SERVING_STUDIES
     from fixed_records import verify as verify_fixed, SOURCES as FIXED_INPUTS, BOUNDARIES
+    from compact_records import verify as verify_compact, SOURCES as COMPACT_INPUTS
+    from distant_records import (
+        verify as verify_distant, SOURCES as DISTANT_INPUTS, BOUNDARIES as DISTANT_BOUNDARIES,
+    )
+    import endpoint_records as endpoint
+    import continuation_records as continuation
+    continuation.verify()
+    verify_compact()
+    verify_distant()
     verify_fixed()
     verify_long()
     verify_index()
@@ -266,6 +275,7 @@ def verify(source):
     additions = (
         (REACH_INPUTS, 8), (LONG_INPUTS, 9), (INDEX_INPUTS, 5),
         ({d + "/trained-11394.json" for d in SERVING_STUDIES}, 4),
+        (COMPACT_INPUTS, 3), (DISTANT_INPUTS, 4), (continuation.SOURCES, 4),
     )
     for group, size in additions:
         check(len(group) == size and previous.isdisjoint(group), "Duplicate or missing input")
@@ -275,19 +285,34 @@ def verify(source):
         "window_gain/evidence/windows-10882.json", "window_gain/evidence/windows-11394.json",
     }, "Unexpected shared references in fixed-window analysis")
     previous.update(fixed)
+    check(len(DISTANT_BOUNDARIES) == 4 and (set(DISTANT_BOUNDARIES) & previous) == {
+        "boundary_snapshot/evidence/F1-11394.json", "boundary_snapshot/evidence/F2-11394.json",
+    }, "Unexpected shared boundaries in two-source analysis")
+    previous.update(DISTANT_BOUNDARIES)
+    import four_way as paired
+    through = paired.THROUGH
+    binding = paired.records()
+    text = endpoint.render(binding)
+    check((ROOT / "results/four_way.tex").read_text() == paired.render(binding)
+          and main.count(r"\input{results/four_way}") == 1, "Changed main length table")
+    check((ROOT / "results/endpoint.tex").read_text() == text, "Changed endpoint table")
+    inputs = endpoint.sources(through)
+    overlap = set(endpoint.FIXTURE) | set(BOUNDARIES) | set(DISTANT_BOUNDARIES)
+    check(inputs & previous == overlap, "Unexpected shared endpoint records")
+    previous.update(inputs)
     verify_coverage()
     verify_correction()
     verify_gates()
     verify_window()
     for artifact in (
         "gates", "window", "correction", "coverage", "cycle_four", "reach",
-        "long_training", "fixed", "guarded", "serving",
+        "long_training", "endpoint", "fixed", "distant", "continuation", "guarded", "serving", "compact",
     ):
         check(appendix.count(r"\input{results/" + artifact + "}") == 1, "Missing control evidence")
     manuscript = expand(main)
     table_count, data_rows = inventory(manuscript)
-    check(table_count == len(tables)+30 and
-          data_rows == n+116+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES),
+    check(table_count == len(tables)+35 and
+          data_rows == n+154+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES),
           "Table inventory differs from verified row counts")
     bib = (ROOT / "references.bib").read_text()
     entries = re.findall(r"@\w+\{([\w-]+),", bib)
@@ -300,6 +325,7 @@ def verify(source):
     check(r"\usepackage{icml2027}" in main and r"\icmlauthor{Anonymous Authors}" in main,
           "Review style")
     check("github.com/" not in manuscript + bib, "Repository link in paper")
+    check(len(data) == 12, "Changed pilot inventory")
     total_inputs = 1 + len(previous)
     check("initial fully masked slot-zero argmax" in " ".join(results.split())
           and "Initial counts correct" in routing,

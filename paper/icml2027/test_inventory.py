@@ -12,11 +12,11 @@ class InventoryTest(unittest.TestCase):
 
     def test_rendered_counts(self):
         self.assertNotIn(r"\input{", self.text)
-        self.assertEqual(v.inventory(self.text), (36, 165))
+        self.assertEqual(v.inventory(self.text), (41, 203))
 
     def test_recursive_results(self):
         for label in ("tab:readspan", "tab:decline", "tab:loop-effect", "tab:loop-text", "tab:gates", "tab:window", "tab:coverage", "tab:correction", "tab:decoder", "tab:trainedvalues", "tab:shared", "tab:ordinary-share", "app:operators", "app:reach", "tab:reach", "tab:remote",
-                      "tab:long-training", "tab:source-change", "tab:guarded", "tab:serving"):
+                      "tab:paired-history", "tab:endpoint", "tab:continuation", "tab:compact", "tab:distant", "tab:long-training", "tab:source-change", "tab:guarded", "tab:serving"):
             self.assertEqual(self.text.count("\\label{" + label + "}"), 1)
 
     def test_reject_removed_insert(self):

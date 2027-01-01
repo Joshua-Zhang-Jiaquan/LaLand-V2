@@ -1,0 +1,42 @@
+\subsection{Development at common training cost}
+\begin{table}[!ht]
+\caption{Development by training step. Width counts training
+positions per sequence. The 16K gain gives F2's relative loss
+reduction over F1 on 256 ordinary texts at the smaller retained
+optimizer budget. The remaining outcomes use observed F2 weights.}
+\label{tab:endpoint}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Step & 11,394 & 11,650 \\
+\midrule
+Width & 131,072 & 262,144 \\
+H100 hours & 132.9 & 172.8 \\
+16K gain (\%) & \(+0.359\) & \(+0.341\) \\
+95\% CI & \([0.171,\!0.540]\) & \([0.158,\!0.521]\) \\
+Target & N/N & N/N \\
+Packed gain & \(-0.022\) & \(-0.026\) \\
+95\% CI & \([-0.035,\!-0.012]\) & \([-0.040,\!-0.013]\) \\
+Latest/stale (\%) & 65.0/35.0 & 70.0/30.0 \\
+Byte gap & \(+0.744\) & \(+0.737\) \\
+95\% CI & \([0.630,\!0.905]\) & \([0.627,\!0.897]\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:endpoint} interpolates document losses within each
+stage to match H100 hours. Dashes indicate no overlap. A star
+marks the first interpolation interval or disagreeing signs at
+the two observed endpoints. Target records whether the 16K gain
+reaches \(0.5\%\) and whether its lower limit exceeds that threshold.
+
+Packed gain is 4K minus full-width loss in nats per token on 40
+constructed histories. Latest and stale answer rates use 40
+injected probes. On 16 shared 4K texts, byte gap is F2 minus
+Qwen3.5-4B (0.564 bits per UTF-8 byte). A negative gap
+favors F2. Paired intervals use 10,000 stratified draws at seed
+42 and omit timing, interpolation and training uncertainty.
+Only step 11,778 is the primary endpoint. These diagnostics
+cannot confirm the effect or justify scaling.

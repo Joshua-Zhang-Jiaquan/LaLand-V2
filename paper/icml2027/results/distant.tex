@@ -1,0 +1,53 @@
+\subsection{An intact opening beyond 262,144 tokens}
+We scored two training sources scheduled for later updates.
+Each contributed four overlapping histories with disjoint
+256-token targets. The full view processed 266,240 positions
+including targets. Short kept the last 262,144 positions.
+Swap replaced the first 3,840 tokens with the other source's
+opening, 262,145 to 265,984 tokens before the first target.
+The sources come from different domains, so a topic shift could
+affect the swap comparison.
+
+\begin{table}[!ht]
+\caption{CPU BF16 loss in nats per target, by source.
+\(S\) and \(X\) give Short and Swap minus Full in thousandths
+of a nat. Positive values favor Full. Early uses step 11,394.
+All other rows use step 11,650. First only disables F2's second
+query. Copy off disables its direct pointer. Both off combines
+these interventions. F1 trained separately.}
+\label{tab:distant}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Reader & Source & Full & Short & Swap & \(S\) & \(X\) \\
+\midrule
+F2 early & A & 3.53033 & 3.52782 & 3.53017 & \(-2.510\) & \(-0.166\) \\
+ & B & 4.35254 & 4.35040 & 4.35242 & \(-2.139\) & \(-0.125\) \\
+F2 & A & 3.53915 & 3.53661 & 3.53733 & \(-2.533\) & \(-1.813\) \\
+ & B & 4.32517 & 4.32407 & 4.32593 & \(-1.097\) & \(+0.761\) \\
+First only & A & 3.53906 & 3.53644 & 3.53738 & \(-2.622\) & \(-1.680\) \\
+ & B & 4.32666 & 4.32373 & 4.32582 & \(-2.936\) & \(-0.841\) \\
+Copy off & A & 3.65954 & 3.65853 & 3.65960 & \(-1.004\) & \(+0.061\) \\
+ & B & 4.40413 & 4.40237 & 4.40441 & \(-1.753\) & \(+0.282\) \\
+Both off & A & 3.65953 & 3.65829 & 3.65925 & \(-1.245\) & \(-0.286\) \\
+ & B & 4.40552 & 4.40209 & 4.40446 & \(-3.422\) & \(-1.055\) \\
+F1 & A & 3.47839 & 3.47826 & 3.47794 & \(-0.136\) & \(-0.454\) \\
+ & B & 4.32696 & 4.32472 & 4.32796 & \(-2.234\) & \(+1.000\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The primary F2 comparison at 11,650 required positive \(S\)
+and \(X\) on each source (Table~\ref{tab:distant}). Full had higher
+loss than Short on both. The two contrasts averaged
+\(-1.815\) and
+\(-0.526\) in table units.
+Adding the second query changed \(X\) by
+\(-0.133\) on A and
+\(+1.602\) on B.
+With copying disabled, the second query improved both contrasts
+on both sources. \(S\) stayed negative on each. Small changes may
+depend on precision. Two training sources cannot establish a
+population effect.

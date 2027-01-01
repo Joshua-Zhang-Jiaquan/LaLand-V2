@@ -29,3 +29,15 @@ python -BS -m unittest discover -s generated_device/tests -p test_verify_result.
 ~~~
 
 No output from these tests is a hardware result.
+
+## Checking a completed worker
+
+The worker emits six progress records in fixed order, a raw report and its derived summary. The [offline verifier](bundle.py) checks the launch and exit receipts, verifies the lifetime of each rank, reconstructs the comparison set for every event and regenerates the numerical summary independently. The private receipt covers every JSON file in the worker folder, including its three input records. The text log remains private and is outside the digest. Retain the digest separately from the folder. Use the original manifest digest from the host.
+
+~~~sh
+python -BS -m unittest discover -s generated_device/tests -p test_bundle.py
+python -BS -m generated_device.bundle --work "$WORK" --manifest "$MANIFEST"
+python -BS -m generated_device.bundle --work "$WORK" --manifest "$MANIFEST" --receipt "$RECEIPT"
+~~~
+
+On the first pass the command returns a digest only. The second pass accepts that digest and returns the regenerated aggregate. An authentic report can record a failed numerical comparison after successful execution. Check the aggregate's `passed` field separately. A failed process or a disagreement between the worker and the verifier requires retaining the private evidence and reviewing the failure. In every case include the actual device time in the diagnosis budget. The local tests cover fabricated examples and confer no hardware result.

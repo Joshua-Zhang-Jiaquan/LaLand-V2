@@ -380,3 +380,7 @@ The [two-source table](../../../experiments/icml2027/source_262/TABLES.md) compl
 ## January 1, 05:20 UTC · All four 262K endpoints
 
 The [four-reader comparison](../DAY-2027-01-01.md#0520-utc--all-four-262k-results) includes the common-cost estimate, same-text Qwen comparison, revision counts and distance controls. All checkpoint bytes and both decision records per arm passed. The 4K reader with a full continuation index beat native 262K prediction on all 20 pairs, but beat the local index on only three. The [524K primary comparison](../../../experiments/icml2027/remote_endpoint/DESIGN.md) remains unchanged.
+
+## January 1, 05:37 UTC · Paper through step 11,650
+
+The [draft](../../../paper/icml2027/main.pdf) now covers all four 262K endpoints. The [day log](../DAY-2027-01-01.md#0537-utc--working-paper-through-262k) records the build and synthetic worker checks. The 524K training stage remained open.

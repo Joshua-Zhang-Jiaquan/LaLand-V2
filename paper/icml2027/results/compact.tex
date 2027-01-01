@@ -1,0 +1,38 @@
+\subsection{Prefill, decoding and index storage}
+We timed F2 (step 11,650, BF16, batch one) on one CPU thread.
+Both paths indexed all 261,888 tokens of one generated prompt
+with a repeated suffix. Shortening the neural prefix from the
+full prompt to 3,840 tokens reduced median prefill
+time from 11.49 to 0.39 CPU seconds.
+Decoding 64 forced decisions took 6.11 and
+6.08 seconds, respectively. Including setup and release,
+median paired savings were 58.95\% across four counterbalanced pairs.
+
+\begin{table}[!ht]
+\caption{Index alone at 524,288 positions on repeated 32-token
+groups. Fill and online (lookup and append) give median paired
+CPU time ratios, packed over reference. Each study retimed the
+reference. Brackets give the range. Wins count lower online times.
+Visits count entries examined on a forced single-bucket miss
+(4 for the reference).}
+\label{tab:compact}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Filter & Fill & Online & Wins & Visits \\
+\midrule
+Eager & 1.383 & 1.090 [1.025, 1.117] & 0/8 & 7 \\
+Delayed & 1.021 & 0.964 [0.933, 1.010] & 7/8 & 524,284 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both packed indexes in Table~\ref{tab:compact} matched reference
+outputs on the same 6,352,914 generated prefixes. Packing reduced
+array payload from 14 to 4 MiB
+(71.43\%) at 524,288 positions. Peak memory was unmeasured.
+Filtering duplicates on insertion (eager) or lookup (delayed)
+fell short of the required eight online wins. These runs leave
+language quality and GPU speed open.

@@ -983,3 +983,7 @@ The [four original runs](DAY-2027-01-01.md#0404-utc--four-mib-for-the-524k-conti
 ## 2027-01-01 05:20 UTC
 
 [Four matched 262K endpoints](DAY-2027-01-01.md#0520-utc--all-four-262k-results) put F2 first on ordinary language loss, with an estimated gain of 0.3406% over F1 at common optimizer cost. H2 led on revisions with 35 correct of 40. Each reader retrieved all original facts but lost to a 4K crop on packed text. The common 4K text panel still favored Qwen3.5-4B on every text. Three readers trained at 524K and H2 queued.
+
+## January 1, 05:37 UTC · Paper update
+
+The [internal draft](../../paper/icml2027/main.pdf) and [results](DAY-2027-01-01.md#0520-utc--all-four-262k-results) cover four readers through 262K. F2 led on ordinary language, H2 on revisions and 4K beat 262K on identical packed development targets for every reader. The primary 10B comparison remains pending. The synthetic state-loop worker passed the local checks. No hardware result follows from these checks.
