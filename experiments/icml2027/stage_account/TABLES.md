@@ -15,15 +15,15 @@ These steps only include eligible time after closure. A reader can have a newer 
 
 | Phase | Charged | Full open reservations | Limit | Room after reservations |
 |---|---:|---:|---:|---:|
-| diagnose | 44.6089 | 0.0000 | 500 | 455.3911 |
+| diagnose | 44.7978 | 0.0000 | 500 | 455.2022 |
 | screen | 572.8267 | 0.0000 | 900 | 327.1733 |
 | finalist | 276.9267 | 152.2667 | 500 | 70.8067 |
 | confirmation | 0.0000 | 0.0000 | 2,400 | 2400.0000 |
 | transfer | 0.0000 | 0.0000 | 1,600 | 1600.0000 |
 | evaluate | 9.0178 | 0.0000 | 900 | 890.9822 |
 | reserve | 0.0000 | 0.0000 | 700 | 700.0000 |
-| **Campaign** | **903.3800** | **152.2667** | **7,500** | **6444.3533** |
+| **Campaign** | **903.5689** | **152.2667** | **7,500** | **6444.1644** |
 
-Charges include the [five closed diagnostics](../commitment_review/README.md) and time spent on evaluation and failed work. Open requests reserve their full duration. The aggregate room does not override a phase limit. The [evidence](evidence.json) records the attempt cutoffs for this snapshot.
+Charges include the [six closed diagnostics](../commitment_review/README.md) and time spent on evaluation and failed work. Open requests reserve their full duration. The aggregate room does not override a phase limit. The [evidence](evidence.json) records the attempt cutoffs for this snapshot.
 
 Private reconstruction arguments are `--cutoffs 8+ 8+ 8+ 7+`.

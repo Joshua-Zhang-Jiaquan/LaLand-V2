@@ -2,6 +2,10 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
+**January 1, 01:29 UTC.** Hold all new admissions from the training controller. The [four additional reservations](DAY-2027-01-01.md#0129-utc--four-more-eight-card-requests-on-the-shared-project) require a fresh capacity review. Preserve the running readers and verify each new training checkpoint as it arrives.
+
+**January 1, 01:26 UTC.** Keep both the uncapped alternative and the cap without the overlap calculation. On the [training panel](../../experiments/icml2027/mass_floor/README.md), the evidence separates worst-span risk from average likelihood. Preserve the original 262K design. Before any further allocation reconcile the [six separate profile receipts](../../experiments/icml2027/commitment_review/README.md) and include all external campaign requests in the capacity check.
+
 **January 1, 01:05 UTC.** Preserve the five original [short-reader contrasts](../../experiments/icml2027/short_reader_262/DESIGN.md). The [component floor](../../experiments/icml2027/mass_floor/DESIGN.md) uses the same neural predictions with a separate hypothesis and separate decision. Check the old aggregate first. Only the 4K neural input with the 262K index is primary for this follow-up. At the same verified step compare the two flat models on the [two-operand panel](../../experiments/icml2027/sums_262/DESIGN.md). Show joint success and the individual operand margins alongside exact answers.
 
 **January 1, 00:43 UTC.** Finish the [four-cell count comparison](../../experiments/icml2027/count_cross/DESIGN.md) on the same training histories. Compare both state weights at the same decoder count before attributing an improvement to decay. Retain the [unclipped comparator](../../experiments/icml2027/interval_copy/TABLES.md) in future studies of safer sparse reads. It outscored clipping on the primary mean. No change to the running jobs, advancement rules or phase limits follows.

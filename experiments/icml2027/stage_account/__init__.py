@@ -6,7 +6,7 @@ import math
 
 from restart_audit import check, read, digest, file_hash, ARMS
 from boundary_snapshot.report import verify
-from commitment_review.replay import audit
+from commitment_review.replay import cumulative
 
 ROOT = Path(__file__).resolve().parent.parent
 FIRST = read(
@@ -160,7 +160,7 @@ def collect(private, marks):
 def calculate(items):
     check(set(items) == set(ARMS), "four arms required")
     spent = dict(FIRST["cost"]["before"])
-    spent["diagnose"] += float(audit()[2])
+    spent["diagnose"] += float(cumulative()[2])
     held = dict.fromkeys(spent, 0.0)
     snapshots, evidence = {}, set()
     for arm in ARMS:

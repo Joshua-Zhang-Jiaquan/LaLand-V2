@@ -13,7 +13,7 @@ Closed allocations contribute 500.29 of 500 qualifying H100-hours. The clock exc
 |---|---:|---:|---:|
 | finalist | 276.93 | 152.27 | 70.81 |
 | reserve | 0.00 | 0.00 | 700.00 |
-| campaign | 903.38 | 152.27 | 6444.35 |
+| campaign | 903.57 | 152.27 | 6444.16 |
 
 ## If every remaining interval closes cleanly
 
@@ -57,4 +57,4 @@ Wait counts distinct readers delayed for phase room. Shortened counts windows be
 | higher_overhead | 11,770 | 4 | 0 | 0 | 510 | +112.0 | 43,032 |
 | higher_overhead | 11,778 | 3 | 0 | 0 | 73–74 | -8.6 | 86,993 |
 
-[Assumptions and reproduction](README.md) · Public cut `b182bb361a48b19034afabc81404cd5ce5849d96c988364d2f74d6404c365a94`
+[Assumptions and reproduction](README.md) · Public cut `683fe0f769df7b56532849f28a063df3ed91de42ae9a8a9d78f583a06b6636b4`

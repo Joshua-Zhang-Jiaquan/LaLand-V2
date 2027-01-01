@@ -1,9 +1,18 @@
 import unittest
 from fractions import Fraction
-from commitment_review.replay import EXTRA, audit
+from commitment_review.replay import EXTRA, JANUARY, JANUARY_WINDOW, audit, cumulative
 
 
 class Reservations(unittest.TestCase):
+    def test_new_day(self):
+        self.assertEqual(
+            audit(JANUARY, JANUARY_WINDOW, "2027-01-01"),
+            (40, {40: 187}, Fraction(17, 90)),
+        )
+        self.assertEqual(cumulative(), (48, {40: 574, 48: 1281}, Fraction(151, 45)))
+        with self.assertRaises(ValueError):
+            audit(JANUARY, ("01:10:28", "01:22:46"), "2027-01-01")
+
     def test_from_per_second_counts(self):
         def elapsed(s):
             h, m, n = map(int, s.split(":"))

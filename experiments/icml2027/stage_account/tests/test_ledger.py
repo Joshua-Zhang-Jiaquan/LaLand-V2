@@ -12,7 +12,7 @@ class Clocks(unittest.TestCase):
         status, spent, held = calculate(rows)
         self.assertAlmostEqual(held["screen"], 256.0)
         self.assertAlmostEqual(
-            sum(spent.values()), FIRST["cost"]["campaign_before"] + 19 / 6
+            sum(spent.values()), FIRST["cost"]["campaign_before"] + (1425 + 85) * 8 / 3600
         )
         self.assertAlmostEqual(
             sum(r["eligible"] for r in status.values()), 132.2453, places=4

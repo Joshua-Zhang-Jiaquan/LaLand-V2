@@ -57,7 +57,7 @@ def render(items):
     )
     print()
     print(
-        "Charges include the [five closed diagnostics](../commitment_review/README.md) and "
+        "Charges include the [six closed diagnostics](../commitment_review/README.md) and "
         "time spent on evaluation and failed work. Open requests reserve their full duration. "
         "The aggregate room does not override a phase limit. "
         "The [evidence](evidence.json) records the attempt cutoffs for this snapshot."

@@ -939,3 +939,11 @@ Four active 262K workers occupied 32 H100s. The [two training-only comparisons](
 ## 2027-01-01 01:05 UTC
 
 F1 passed update 11,600 on the existing 262K run. Four workers remain active. The [next three controls](DAY-2027-01-01.md#0105-utc--three-checks-before-the-262k-decision) separate decoder calibration, safe sparse copying and generation with two distant operands. The new controls are outside the admission process.
+
+## 2027-01-01 01:26 UTC
+
+The [sparse comparison and accounting update](DAY-2027-01-01.md#0126-utc--sparse-prediction-on-the-training-histories-and-a-capacity-overage) reproduces the earlier probabilities after a numerical repair. The uncapped reader retained a lower average loss. Another launch path briefly brought the shared running count to 40. Its profile finished successfully, and the four-reader inventory returned to 32. The additional 0.1889 H100-hours count toward diagnosis.
+
+## 2027-01-01 01:29 UTC
+
+[Another controller](DAY-2027-01-01.md#0129-utc--four-more-eight-card-requests-on-the-shared-project) added four eight-card requests after the previous profile closed. The inventory showed 64 running. The original four-reader controller is holding further admissions while the shared limit and those 1,530.67 additional reserved H100-hours are reconciled.

@@ -4,6 +4,24 @@
 
 The [eight-token rule](../interval_copy/README.md) almost eliminated costly spans on the F2 training sample. It also missed many opportunities to copy. This experiment keeps all the matching rules of the original two suffix predictors. It asks how far to move from a near prediction toward the full one while limiting losses on any contiguous span. The primary comparison is a 4K neural input with a 262K index. The older 131K training measurements are descriptive.
 
+## What changed on the 131K training histories?
+
+At F2 step 11,394 with a 65K neural input, the [full results](TRAINING.md) show lower mean loss than the near predictor by **0.005790 nats per target** [0.001749, 0.010903]. Only 14 reciprocal pairs improved, 21 worsened and one tied. Gains on a minority of pairs determined the positive mean. Thirty-three of 36 pairs were math. Replacing the remote history increased loss by 0.005931 nats.
+
+The main benefit is control of losses on short passages. In 72 intact histories the largest cumulative excess was 0.173226 nats. The allowance was 0.173287. The uncapped alternative exceeded the allowance on 16 histories, with a maximum of 3.740666. It also beat the proposed rule on mean loss by 0.001961 nats [0.000114, 0.004593]. Against a simple cap with no overlap calculation the advantage of the proposed reader was 0.000135 [−0.000063, 0.000348]. This sample does not establish a need for the overlap calculation.
+
+### Numerical repair
+
+The first replay failed the 2 × 10⁻¹⁰ absolute tolerance on the proposed weight. On an independent scan, three weights disagreed by more than that limit, with maximum error 2.44 × 10⁻⁹. Both child posteriors can be close to one. Subtraction of rounded coefficients loses relative precision in the small deficit. Differencing nearly identical NLLs can also discard an increase in the remaining allowance.
+
+For log odds b ≥ a, the reader now computes the posterior difference as σ(b)σ(−a)(1 − exp(a − b)). Reversing the order changes the sign. To update the allowance near equality it differences the two mixtures before taking logs. If p and q are the two posterior weights before halving, P the observed neural probability and u and v the two fractions of the sparse vote on the accepted ID, then 2(F − B) = (q − p)(u − P) + q(v − u). A child without a vote has posterior weight zero in this expression.
+
+The [17 generated cases](tests/test_close.py) check the current and following weights. Both complete replays agreed byte for byte. Across the four panels maximum weight error fell to 7.44 × 10⁻¹⁵. The [greedy check](greedy-10882.json) reproduced the original report exactly. We kept the original reference, tolerance, data and decision rule.
+
+~~~sh
+python -BS -m mass_floor.table --sha256 74d88313054d2ba8373b6b3b1ae8fb119eb2e66914b60e56e20f82310a20bc98 | cmp - mass_floor/TRAINING.md
+~~~
+
 ## What the reader does
 
 1. Look up the last four IDs once. Form a near forecast from the cropped posting list and a long forecast from the whole list. Both reuse the neural probability for each ID.

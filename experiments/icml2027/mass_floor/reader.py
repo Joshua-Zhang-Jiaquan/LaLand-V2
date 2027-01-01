@@ -24,6 +24,65 @@ def deficit(buffer, full):
     return -expm1(shift)
 
 
+def _sigmoid(z):
+    e = exp(-abs(z))
+    return (e if z < 0 else 1.0) / (1.0 + e)
+
+
+def _posterior_change(local, distant, state):
+    """Return local copy posterior p and q - p before halving for neural mixing."""
+    a, b = state.near, state.far
+    p = _sigmoid(a) if local else 0.0
+    if not local or not distant:
+        return p, (_sigmoid(b) if distant else 0.0) - p
+    # Even when both sigmoid values round to one the difference can control
+    # the next sparse weight. Only exponentiate nonpositive arguments.
+    if a > b:
+        return p, p * _sigmoid(-b) * expm1(b - a)
+    return p, -_sigmoid(b) * _sigmoid(-a) * expm1(a - b)
+
+
+def _posterior_deficit(local, distant, state, near, far):
+    p, delta = _posterior_change(local, distant, state)
+    gap = max(0.0, delta / (2.0 - p))
+    if not local:
+        return gap
+    votes = dict(distant)
+    a, b = state.near, state.far
+    # When a successor gets the same fraction of each vote, compute
+    # 1 - sigmoid(b)/sigmoid(a) without subtracting saturated coefficients.
+    same = -_sigmoid(-b) * expm1(b - a) if b < a else 0.0
+    m, n = dict(near.extra), dict(far.extra)
+    for token, vote in local:
+        if token not in votes:
+            return 1.0
+        if votes[token] == vote:
+            gap = max(gap, same)
+        elif n[token] < m[token]:
+            gap = max(gap, -expm1(n[token] - m[token]))
+    return gap
+
+
+def _relative_log(prediction, token, base, fallback):
+    """Compute log(F/B) before rounding B and F separately near equality."""
+    if abs(fallback) > 0.5:
+        return fallback
+    p, delta = _posterior_change(prediction.local, prediction.distant, prediction.prior)
+    left = dict(prediction.local).get(token, 0.0)
+    right = dict(prediction.distant).get(token, 0.0)
+    if left == right == 0.0:
+        return log1p(-delta / (2.0 - p))
+    # 2(F-B) = (q-p)(v_B-P) + q(v_F-v_B). A small P is safe unless
+    # the denominator is also tiny, when the log-domain fallback is better.
+    neural = exp(-base)
+    scale = (2.0 - p) * neural + p * left
+    if scale < 1e-280:
+        return fallback
+    q = _sigmoid(prediction.prior.far) if prediction.distant else 0.0
+    change = (delta * (left - neural) + q * (right - left)) / scale
+    return log1p(change) if -0.5 < change < 0.75 else fallback
+
+
 def combine(b, f, near, far):
     """Inputs near and far are log weights. Both children share the same projection."""
     if b == f or far == float("-inf"):
@@ -85,7 +144,7 @@ class State:
         a, b = (distribution(winners(r)) for r in (crop(row, cut), row))
         u = Probability().mix(a, self.near)
         v = Probability().mix(b, self.far)
-        gap = deficit(u, v)
+        gap = _posterior_deficit(a, b, self, u, v)
         alpha = fraction(gap, self.allowance, rule)
         # The cap-only control can retain tiny odds that matter on a later hit.
         if rule == "cap":
@@ -128,13 +187,7 @@ class Prediction(Probability):
         nll = self.loss(token, base)
         near = self.buffered.loss(token, base)
         far = self.full.loss(token, base)
-        # Cancel P analytically on a miss to keep small changes when P is tiny.
-        relative = (
-            self.full.neural - self.buffered.neural
-            if token not in dict(self.full.extra)
-            and token not in dict(self.buffered.extra)
-            else near - far
-        )
+        relative = _relative_log(self, token, base, near - far)
         check(
             relative >= 0 or expm1(relative) >= -self.gap - 2e-12,
             "invalid component floor",
