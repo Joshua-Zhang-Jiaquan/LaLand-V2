@@ -11,7 +11,7 @@
 
 These steps only include eligible time after closure. A reader can have a newer checkpoint in the [training inventory](../restart_audit/CONTINUATION.md).
 
-## Phase accounting
+## Phase accounting before QR7 transfer reservations
 
 | Phase | Charged | Full open reservations | Limit | Room after reservations |
 |---|---:|---:|---:|---:|
@@ -24,6 +24,6 @@ These steps only include eligible time after closure. A reader can have a newer 
 | reserve | 0.0000 | 0.0000 | 700 | 700.0000 |
 | **Campaign** | **903.5689** | **152.2667** | **7,500** | **6444.1644** |
 
-Charges include the [six closed diagnostics](../commitment_review/README.md) and time spent on evaluation and failed work. Open requests reserve their full duration. The aggregate room does not override a phase limit. The [evidence](evidence.json) records the attempt cutoffs for this snapshot.
+Charges include the [six closed diagnostics](../commitment_review/README.md) and time spent on evaluation and failed work. Open requests reserve their full duration. This cut excludes the four QR7 transfer holds. See the [combined account](../qr7_account/TABLES.md) for remaining room. The [evidence](evidence.json) records the attempt cutoffs for this snapshot.
 
 Private reconstruction arguments are `--cutoffs 8+ 8+ 8+ 7+`.

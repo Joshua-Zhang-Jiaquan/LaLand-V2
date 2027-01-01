@@ -2,7 +2,9 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
-**January 1, 01:29 UTC.** Hold all new admissions from the training controller. The [four additional reservations](DAY-2027-01-01.md#0129-utc--four-more-eight-card-requests-on-the-shared-project) require a fresh capacity review. Preserve the running readers and verify each new training checkpoint as it arrives.
+**January 1, 01:43 UTC.** The [capacity review](DAY-2027-01-01.md#0143-utc--separate-qr7-capacity-confirmed) is complete. Resume the original per-reader gates. Never borrow unused QR7 capacity. Charge both groups against the same campaign and phase budgets. Verify the 262K endpoint and its fixed 131K probe before each 524K training qualification.
+
+**January 1, 01:29 UTC.** The training controller paused new admissions. The [four additional reservations](DAY-2027-01-01.md#0129-utc--four-more-eight-card-requests-on-the-shared-project) required a fresh capacity review. Preserve the running readers and verify each new training checkpoint as it arrives.
 
 **January 1, 01:26 UTC.** Keep both the uncapped alternative and the cap without the overlap calculation. On the [training panel](../../experiments/icml2027/mass_floor/README.md), the evidence separates worst-span risk from average likelihood. Preserve the original 262K design. Before any further allocation reconcile the [six separate profile receipts](../../experiments/icml2027/commitment_review/README.md) and include all external campaign requests in the capacity check.
 

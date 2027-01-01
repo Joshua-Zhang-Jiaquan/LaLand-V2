@@ -42,7 +42,7 @@ def render(items):
         "A reader can have a newer checkpoint in the [training inventory](../restart_audit/CONTINUATION.md)."
     )
     print()
-    print("## Phase accounting")
+    print("## Phase accounting before QR7 transfer reservations")
     print()
     print(
         "| Phase | Charged | Full open reservations | Limit | Room after reservations |"
@@ -59,7 +59,8 @@ def render(items):
     print(
         "Charges include the [six closed diagnostics](../commitment_review/README.md) and "
         "time spent on evaluation and failed work. Open requests reserve their full duration. "
-        "The aggregate room does not override a phase limit. "
+        "This cut excludes the four QR7 transfer holds. "
+        "See the [combined account](../qr7_account/TABLES.md) for remaining room. "
         "The [evidence](evidence.json) records the attempt cutoffs for this snapshot."
     )
     print()

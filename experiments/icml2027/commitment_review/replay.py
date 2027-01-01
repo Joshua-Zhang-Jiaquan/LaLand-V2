@@ -3,6 +3,8 @@
 from datetime import datetime, timezone
 from fractions import Fraction
 
+from qr7_capacity import BEGIN, END, PER_GROUP
+
 DATE = "2026-12-31"
 READERS = 4
 CAP = 32
@@ -61,19 +63,32 @@ def audit(extra=EXTRA, base=BASE, date=DATE):
     return peak, duration, Fraction(charge, 3600)
 
 
+def covered_profile(profile=JANUARY):
+    """Verify the one separately authorized QR7 diagnostic."""
+    date = "2027-01-01"
+    peak, duration, charge = audit(profile, JANUARY_WINDOW, date)
+    if (
+        profile != JANUARY
+        or not BEGIN <= second(profile[0][1], date) < second(profile[0][2], date) <= END
+        or peak > CAP + PER_GROUP
+    ):
+        raise ValueError("uncovered temporary profile")
+    return peak, duration, charge
+
+
 def cumulative():
-    """Add disjoint daily intervals once. Never add the two daily peaks."""
+    """Return peak and seconds above the applicable cap, plus all billed hours."""
     left = audit()
-    right = audit(JANUARY, JANUARY_WINDOW, "2027-01-01")
+    right = covered_profile()
     if {e[0] for e in EXTRA} & {e[0] for e in JANUARY}:
         raise ValueError("repeated diagnostic")
-    duration = left[1].copy()
-    for count, seconds in right[1].items():
-        duration[count] = duration.get(count, 0) + seconds
-    return max(left[0], right[0]), duration, left[2] + right[2]
+    return left[0], left[1], left[2] + right[2]
 
 
 if __name__ == "__main__":
     peak, duration, charge = cumulative()
-    print("peak", peak, "seconds over cap", sum(duration.values()), duration)
-    print("billed H100-hours", round(float(charge), 6))
+    print(
+        "December 31 peak", peak, "seconds over cap", sum(duration.values()), duration
+    )
+    print("January 1 authorized QR7 profile", covered_profile()[1])
+    print("all six billed H100-hours", round(float(charge), 6))

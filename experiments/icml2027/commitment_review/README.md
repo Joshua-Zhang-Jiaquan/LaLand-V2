@@ -1,8 +1,8 @@
-# Shared commitment overages
+# Shared GPU commitments
 
-## January 1, 2027
+## January 1, 2027 · temporary QR7 allowance
 
-The four eight-card training allocations were active when another eight-card profile entered the shared ledger at 01:19:40 UTC. Its own record listed 32 cards already committed. At 01:21:19 the live inventory showed 32 running and eight more committed. At 01:21:37 all 40 were running. This exceeded the campaign limit. All four training jobs continued. The other profile finished successfully at 01:22:47. The inventory at 01:22:54 showed 32 running and no other commitments.
+The four eight-card training allocations were active when another eight-card profile entered the shared ledger at 01:19:40 UTC. Its own record listed 32 cards already committed. At 01:21:19 the live inventory showed 32 running and eight more committed. At 01:21:37 all 40 were running. The user confirmed a separate allowance of 32 H100s for QR7 from January 1 at 01:16 UTC through January 3 at 01:16 UTC. The profile fits that allowance. This corrects our initial interpretation of the shared limit. All four training jobs continued. The other profile finished successfully at 01:22:47. The inventory at 01:22:54 showed 32 running and no other commitments.
 
 | Quantity | Observed |
 |---|---:|
@@ -11,9 +11,11 @@ The four eight-card training allocations were active when another eight-card pro
 | Additional diagnosis charge | 0.1889 H100-hours |
 | Extra credited training | 0 H100-hours |
 
-The scheduler reported priority 20 on the extra request. The four-reader controller uses priority 4. The additional profile came through a different launch path. A lock by itself cannot prevent a writer from recording 32 cards and then submitting eight more. On discovery the training controller held new requests, checked each identity and duration against the live service and included the extra charge in the [phase account](../stage_account/TABLES.md). The extra profile ended on its own.
+The profile request specified `task_priority=4`, as did the four readers. The scheduler returned a separate `priority=20` field. These observations do not establish a change in requested priority. We paused new requests during reconciliation. The original four jobs continued uninterrupted.
 
-The six closed diagnostics together account for 3.3556 H100-hours. Across both days the campaign had 40 cards committed for 9 min 34 s and 48 for 21 min 21 s. These are wall times with overlapping commitments. They do not imply 40 or 48 GPUs executing throughout. A participating writer must require the current commitments **plus** the requested GPUs to fit before submission. The four training workers take all 32 slots whenever all are open. A timing check or short profile counts toward this limit too.
+At 01:28:25 UTC, 32 original H100s and 32 QR7 H100s were running. The QR7 training requests all remained queued after the last safe full-duration start. Their owner must release them by January 3 at 01:16 UTC. See the [combined budget and timeline](../qr7_account/TABLES.md) and [capacity tests](../qr7_capacity). A QR7 slot cannot be reassigned to an additional reader.
+
+The six closed diagnostics together account for 3.3556 H100-hours. The December overages below stand. The January profile is billed once and is inside the temporary QR7 window.
 
 ## December 31, 2026
 
@@ -28,7 +30,7 @@ These figures use creation through terminal time, including pending jobs. They d
 
 The initial F1 promotion preview rejected the additional allocations. Before resuming, the operator checked every closed receipt against the scheduler, bound each historical entry to its request, manifest, specification and closure, and re-ran the shared capacity and phase accounting. All five were terminal before F1 finished. The preview confirmed 24 live or pending cards. F1's subsequent 131K qualification returned the count to 32.
 
-Keep one writer for all participating experiments. Every submission must include queued, starting and restarting work across projects, use the shared lease, recheck immediately before creating a job, then verify the receipt. A new unknown or reopened diagnostic requires reconciliation. Independent submitters that do not use this lease can still cause an overlap. This report provides no submission capability.
+Use one writer per approved group and a common accounting lease. Every submission must include queued, starting and restarting work across projects, use the shared lease, recheck immediately before creating a job, then verify the receipt. A new unknown or reopened diagnostic requires reconciliation. Independent submitters that do not use this lease can still cause an overlap. This report provides no submission capability.
 
 ## Reproduction
 

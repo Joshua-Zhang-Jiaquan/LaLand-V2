@@ -4,9 +4,11 @@
 
 ## Latest development evidence
 
-**[Resource hold at 01:29 UTC](DAY-2027-01-01.md#0129-utc--four-more-eight-card-requests-on-the-shared-project)** · The four training readers were running on 32 H100s. Another controller started four additional eight-card requests. The shared inventory reached 64. Further admissions from the training controller are on hold.
+**[Separate capacity confirmed at 01:43 UTC](DAY-2027-01-01.md#0143-utc--separate-qr7-capacity-confirmed)** · 32 original H100s and 32 temporary QR7 H100s were running. The [combined account](../../experiments/icml2027/qr7_account/TABLES.md) includes all reservations. F1 has processed 8.855B of 10B positions. Its next development evaluation is at step 11,650.
 
-**[Protected sparse copying](../../experiments/icml2027/mass_floor/TRAINING.md)** lowered loss by 0.00579 nats versus the near reader on 131K training histories at one checkpoint and neural length. Just 14 of 36 pairs improved. The uncapped alternative had lower mean loss and exceeded the quarter-bit allowance in 16 of 72 histories. The [new overage](../../experiments/icml2027/commitment_review/README.md) ended at 01:22:47 UTC.
+**[Earlier resource hold at 01:29 UTC](DAY-2027-01-01.md#0129-utc--four-more-eight-card-requests-on-the-shared-project)** · The four training readers were running on 32 H100s. Another controller started four additional eight-card requests. The shared inventory reached 64. The training controller paused admissions until the scope was confirmed.
+
+**[Protected sparse copying](../../experiments/icml2027/mass_floor/TRAINING.md)** lowered loss by 0.00579 nats versus the near reader on 131K training histories at one checkpoint and neural length. Just 14 of 36 pairs improved. The uncapped alternative had lower mean loss and exceeded the quarter-bit allowance in 16 of 72 histories. The [authorized QR7 profile](../../experiments/icml2027/commitment_review/README.md) ended at 01:22:47 UTC.
 
 **[The next 262K checks](DAY-2027-01-01.md#0105-utc--three-checks-before-the-262k-decision)** include short neural input with a long sparse index and a matched arithmetic comparison where both operands are distant. Training remains on the four original seed-42 workers. No measured gain is claimed from the new controls.
 
