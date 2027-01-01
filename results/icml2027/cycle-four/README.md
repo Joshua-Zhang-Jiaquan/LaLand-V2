@@ -414,3 +414,7 @@ The [four training records](../../../experiments/icml2027/stage_account/TABLES.m
 ## F2 with its trained weights frozen
 
 Using the [second correction](../../../experiments/icml2027/endpoint_correction/TABLES.md) improved 116 documents and worsened 140 at 16K. The saving of −0.000105 nats per target has a paired interval spanning zero. Keep the effect of a second read at inference distinct from differences induced during training. The [working draft](../../../paper/icml2027/main.pdf) covers the four trained endpoints. The [generated D2 numerical check](../../../experiments/icml2027/diagnostic_summary/TABLES.md) concerns a separate proposed training implementation and does not change those checkpoints.
+
+## January 1, 13:12 UTC — Beyond lookup
+
+A [small classifier](../../../experiments/icml2027/pair_probability/TABLES.md) read both selected pages and learned the generated relation at matching offsets. It fell from 192/192 to 96/192 when the offsets differed. This [development check](../DAY-2027-01-01.md#1312-utc--combining-retrieved-values-and-rechecking-d2) bypasses the trained network. Separately, [D2](../../../experiments/icml2027/stable_device/DESIGN.md) must pass its numerical comparison before any timing.

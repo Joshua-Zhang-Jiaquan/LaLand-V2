@@ -1017,3 +1017,7 @@ The [four training records](../../experiments/icml2027/stage_account/TABLES.md) 
 ## January 1, 12:39 UTC — Implementation check failed
 
 The [trained F2 comparison](../../experiments/icml2027/endpoint_correction/README.md) shows no resolved benefit from executing its second correction on ordinary text. [All ten tiny readers](../../experiments/icml2027/page_comparison/README.md) also failed to combine two retrieved values at the tested budget. The [D2 hardware check](../../experiments/icml2027/diagnostic_summary/README.md) passed both restarts but failed all three cross-implementation comparisons. Hold timing and training. The [bill](../../experiments/icml2027/diagnostic_account/TABLES.md) and [updated manuscript](../../paper/icml2027/main.pdf) are available with the [daily report](DAY-2027-01-01.md#1239-utc--checkpoint-evidence-and-a-failed-d2-comparison).
+
+## January 1, 13:12 UTC — Check the offset shortcut
+
+The [generated comparison](DAY-2027-01-01.md#1312-utc--combining-retrieved-values-and-rechecking-d2) found a strong dependency on matching token offsets and familiar IDs. Test what learned page values retain before extending this result to language modelling. A [stricter D2 qualification](../../experiments/icml2027/stable_device/README.md) is ready for the device check. Timing remains blocked.
