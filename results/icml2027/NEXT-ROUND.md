@@ -2,6 +2,8 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
+**January 1, 01:05 UTC.** Preserve the five original [short-reader contrasts](../../experiments/icml2027/short_reader_262/DESIGN.md). The [component floor](../../experiments/icml2027/mass_floor/DESIGN.md) uses the same neural predictions with a separate hypothesis and separate decision. Check the old aggregate first. Only the 4K neural input with the 262K index is primary for this follow-up. At the same verified step compare the two flat models on the [two-operand panel](../../experiments/icml2027/sums_262/DESIGN.md). Show joint success and the individual operand margins alongside exact answers.
+
 **January 1, 00:43 UTC.** Finish the [four-cell count comparison](../../experiments/icml2027/count_cross/DESIGN.md) on the same training histories. Compare both state weights at the same decoder count before attributing an improvement to decay. Retain the [unclipped comparator](../../experiments/icml2027/interval_copy/TABLES.md) in future studies of safer sparse reads. It outscored clipping on the primary mean. No change to the running jobs, advancement rules or phase limits follows.
 
 **January 1, 00:23 UTC.** Complete the per-reader 262K decisions with the additional 131K probe. Preserve the 10B-position curriculum, current single training seed, priority and capacity checks. Keep the [paired student comparison](../../experiments/icml2027/state_loop/README.md) separate until funding, authenticated parents and real hardware measurements support it. Record both processed positions and supervised targets. Use the [off-update measurements](../../experiments/icml2027/state_peaks/README.md) alongside ordinary update peaks.

@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[The next 262K checks](DAY-2027-01-01.md#0105-utc--three-checks-before-the-262k-decision)** include short neural input with a long sparse index and a matched arithmetic comparison where both operands are distant. Training remains on the four original seed-42 workers. No measured gain is claimed from the new controls.
+
 **Distant copying trades average loss for protection on individual passages.** The [capped rule](../../experiments/icml2027/interval_copy/TABLES.md) met its span limit on all 72 training histories but lost 0.001266 nats per target to the same votes without clipping. [Halving the old linear state](../../experiments/icml2027/aged_linear/TABLES.md) left a small, uncertain benefit after accounting for decoder normalization. The four 262K runs continue unchanged.
 
 **[January 1](DAY-2027-01-01.md)** · Four workers are training at 262K. The check of all [three long-width input profiles](../../experiments/icml2027/state_packets/README.md) matched the expected native inputs. The next [sparse experiment](../../experiments/icml2027/interval_copy/DESIGN.md) limits the loss from remote votes within any contiguous span.

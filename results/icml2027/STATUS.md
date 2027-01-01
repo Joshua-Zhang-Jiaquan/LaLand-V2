@@ -935,3 +935,7 @@ The two flat readers [completed 131K training](cycle-four/README.md#december-31-
 ## 2027-01-01 00:43 UTC
 
 Four active 262K workers occupied 32 H100s. The [two training-only comparisons](DAY-2027-01-01.md#0043-utc--what-does-the-older-text-contribute) reproduced on CPU. Capping distant votes reduced worst-span losses at a cost in mean likelihood. The half-state reader passed only the history-exchange check. The [factorial follow-up](../../experiments/icml2027/count_cross/DESIGN.md) isolates the role of the count.
+
+## 2027-01-01 01:05 UTC
+
+F1 passed update 11,600 on the existing 262K run. Four workers remain active. The [next three controls](DAY-2027-01-01.md#0105-utc--three-checks-before-the-262k-decision) separate decoder calibration, safe sparse copying and generation with two distant operands. The new controls are outside the admission process.
