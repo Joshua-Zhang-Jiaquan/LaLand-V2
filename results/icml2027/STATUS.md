@@ -959,3 +959,7 @@ The [confirmed split](DAY-2027-01-01.md#0143-utc--separate-qr7-capacity-confirme
 ## 2027-01-01 02:36 UTC
 
 [F2 at 524K and the first five context mixtures](DAY-2027-01-01.md#0236-utc--f2-passes-both-gates-and-starts-524k-training) are verified through the first 524K save and the 262K profile respectively. F2 retains a 0.39% ordinary advantage at equal positions after 262K training. Mixing context lengths helps on ordinary text. A gain over 4K on the 262K histories remains uncertain.
+
+## 2027-01-01 02:55 UTC
+
+[Three readers at 524K](DAY-2027-01-01.md#0255-utc--three-readers-at-524k-and-the-qwen-comparison) and one at 262K. The same-text F2 results improved versus step 9,728 on all 16 texts but trailed Qwen3.5-4B throughout. A 4K predictor with a longer sparse index is under evaluation.

@@ -1,8 +1,17 @@
 # F2 against Qwen3.5-4B on identical text
 
-[Score trajectory through step 11,394](TRAJECTORY.md) · [F2 measurements](evidence/f2-11394.json) · [Training record](../boundary_snapshot/evidence/F2-11394.json)
+[Score trajectory through step 11,650](TRAJECTORY.md) · [F2 measurements](evidence/f2-11650.json) · [Training record](../boundary_snapshot/evidence/F2-11650.json)
 
-**Qwen3.5-4B had lower loss on all 16 texts.** F2 reduced the gap on 14 texts between steps 9,728 and 11,394. The mean reduction was 0.04767 bits per target byte [0.03044, 0.08072]. The evidence is limited to these repeatedly scored 4K development windows. Training continued for additional positions as the training width increased.
+**Qwen3.5-4B still led on all 16 texts.** F2 narrowed its native gap on all 16 between steps 9,728 and 11,650. Its mean improvement was 0.05394 bits per UTF-8 target byte [0.03572, 0.08316]. The same small 4K panel is used repeatedly. No long-context inference follows from this comparison.
+
+## Step 11,650 after 8,926,258,176 training positions
+
+| Policy | F2 | F2 with pointer off | Qwen | F2 minus Qwen [paired 95% interval] |
+|---|---:|---:|---:|---:|
+| Native | 1.30189 | 1.40623 | 0.56448 | +0.73741 [+0.62670, +0.89680] |
+| Online cache on both | 1.16632 | 1.20244 | 0.56319 | +0.60312 [+0.50388, +0.72846] |
+
+With the online cache on both models the gap fell by 0.13429 [0.06961, 0.22024] at step 11,650. The cache narrows the gap more than the measured training improvement since 9,728. Those two effects share examples and can overlap. Comparison with the [context-length mixture](../context_mixture/README.md) requires different measurement panels. The two interventions should be evaluated separately.
 
 ## All four readers through 131K training
 

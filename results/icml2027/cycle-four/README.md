@@ -356,3 +356,7 @@ The [four-reader comparison](../DAY-2027-01-01.md#0214-utc--first-matched-262k-p
 F2 completed the [262K interval](../../../experiments/icml2027/boundary_snapshot/TABLES.md) at 58,862 positions/s with 46.55% periodic device activity and 8.37 GiB mean use. The two gates passed. F1 and F2 have each written a 524K training checkpoint. H1 and H2 are still at 262K. The [closed account](../../../experiments/icml2027/stage_account/TABLES.md) credits 562.2867 H100-hours for updates. [Campaign room](../../../experiments/icml2027/qr7_account/TABLES.md) is 4,789 hours, 15 minutes and 52 seconds.
 
 The latest [matched ordinary and context results](../DAY-2027-01-01.md#0236-utc--f2-passes-both-gates-and-starts-524k-training) keep equal-position language quality separate from long-context gains.
+
+## January 1, 02:55 UTC · H1 follows both flat readers
+
+H1 completed 136 more 262K updates at 58,250 positions/s with [45.78% periodic busy time and 8.39 GiB mean memory](../../../experiments/icml2027/boundary_snapshot/TABLES.md). Both continuation checks passed. F1, F2 and H1 were running toward 11,770, and H2 toward 11,650. The [campaign balance](../../../experiments/icml2027/qr7_account/TABLES.md) after all current reservations is 4,736 hours and 32 minutes. The [current development comparison](../DAY-2027-01-01.md#0255-utc--three-readers-at-524k-and-the-qwen-comparison) includes the common-text reference and the limit on selecting one context for a whole suffix.

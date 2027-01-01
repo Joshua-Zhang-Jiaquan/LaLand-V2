@@ -27,3 +27,18 @@ python -BS context_mixture/table.py | cmp - context_mixture/TABLES.md
 ```
 
 The first replay validates the complete [window analysis](../window_gain/DESIGN.md) and checks every row identity before applying the sequential likelihood identity. A separate scalar implementation uses 40-digit decimal arithmetic on whole sequence probabilities. The public table checks input commitments, source identities and summaries. It cannot reconstruct bootstrap intervals without the private development rows. No raw text, predictions or per-document losses are published.
+
+## Explore checkpoints offline
+
+Run `python -BS context_mixture/view.py > context-mixture.html` in the same directory. Open the file in a browser. The page contains the checked aggregates and works without JavaScript or network access. Choose a checkpoint to compare the two panels and expand the reader table for the full breakdown. The same horizontal scale spans all panels. The page always opens on the latest complete observation.
+
+## How much room is left for choosing between fixed lengths?
+
+For a single frozen reader, even a selector that saw the answers could do no better than taking the smaller whole-suffix loss on each row. Subtract that hindsight mean from the short mean. This bounds the improvement of choosing a fixed view once for the entire suffix, including any choice made from the prefix alone. It also bounds the improvement of the specified sequence mixture, whose likelihood is between the two component likelihoods. A model that changes its predictor within the suffix can exceed this limit.
+
+| Step 11,514 · F2 | Maximum gain over 4K | Share of 4K loss | Mixture gain | Difference from hindsight |
+|---|---:|---:|---:|---:|
+| Ordinary 16K | 0.01664 | 0.450% | 0.01444 | 0.00220 |
+| Constructed 262K | 0.00364 | 0.080% | 0.00144 | 0.00220 |
+
+These are descriptive limits on [these rows](evidence/step-11514.json). The ordinary 16K and constructed 262K panels use different text. Neither percentage is a comparison with a matched training-cost baseline. Further improvements on these long histories will require better predictions from distant evidence or a finer decision than choosing a whole sequence.

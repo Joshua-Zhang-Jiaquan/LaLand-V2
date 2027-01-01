@@ -2,6 +2,8 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
+**January 1, 02:55 UTC.** Verify H2 independently when it finishes 262K. Compare 4K neural predictions with long, shortened and exchanged sparse indices. [Whole-suffix context selection](../../experiments/icml2027/context_mixture/README.md) has little room on the existing long panel. Test whether finer use of sparse evidence can improve on the strong recent-context baseline.
+
 **January 1, 02:36 UTC.** Continue both flat readers at 524K. Keep H1 and H2 on their own continuation checks. Reproduce the [context mixture](../../experiments/icml2027/context_mixture/DESIGN.md) for each remaining complete four-reader panel. The initial result supports adapting the context length on ordinary text. Keep the 4K comparison and the independent distant intervention as separate tests.
 
 **January 1, 02:14 UTC.** F1 is training at 524K. Collect the [remaining 262K endpoints](DAY-2027-01-01.md#0214-utc--first-matched-262k-panel-and-f1-at-524k) and repeat the equal-cost and fixed-width comparisons. Keep the [posterior projection test](../../experiments/icml2027/posterior_projection/DESIGN.md) on existing scores while the four readers finish. The observed F2 advantage has yet to establish a benefit specific to the longer window.
