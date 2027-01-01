@@ -955,3 +955,7 @@ The [confirmed split](DAY-2027-01-01.md#0143-utc--separate-qr7-capacity-confirme
 ## 2027-01-01 02:14 UTC
 
 [Step 11,514](DAY-2027-01-01.md#0214-utc--first-matched-262k-panel-and-f1-at-524k) favors F2 for ordinary and constructed language modeling at equal training positions. The added advantage from a longer prefix remains uncertain. F1 passed both probes at 11,650 and began 524K training. No method has passed all promotion criteria.
+
+## 2027-01-01 02:36 UTC
+
+[F2 at 524K and the first five context mixtures](DAY-2027-01-01.md#0236-utc--f2-passes-both-gates-and-starts-524k-training) are verified through the first 524K save and the 262K profile respectively. F2 retains a 0.39% ordinary advantage at equal positions after 262K training. Mixing context lengths helps on ordinary text. A gain over 4K on the 262K histories remains uncertain.

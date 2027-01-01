@@ -350,3 +350,9 @@ Campaign charges reached 903.3800 H100-hours, with 152.2667 more reserved. This 
 F1 began its first 120 updates at 524,288 after step 11,650. F2, H1 and H2 were training toward 11,650. All four were active on eight H100s each. Check [device measurements](../../../experiments/icml2027/width_activity/TABLES.md) separately from update throughput. For example H2 at 262K averaged 45.21% busy in periodic readings and 83.28% in endpoint readings.
 
 The [four-reader comparison](../DAY-2027-01-01.md#0214-utc--first-matched-262k-panel-and-f1-at-524k) stops at 11,514 for matched long scores. Closed allocations credit 540.75 training H100-hours. The [combined account](../../../experiments/icml2027/qr7_account/TABLES.md) leaves 4,842 hours, 15 minutes and 36 seconds after full holds. QR7 has a separate card allowance and shares campaign costs. Unrelated work on the project counts toward cash availability only.
+
+## January 1, 02:36 UTC · Both flat readers at 524K
+
+F2 completed the [262K interval](../../../experiments/icml2027/boundary_snapshot/TABLES.md) at 58,862 positions/s with 46.55% periodic device activity and 8.37 GiB mean use. The two gates passed. F1 and F2 have each written a 524K training checkpoint. H1 and H2 are still at 262K. The [closed account](../../../experiments/icml2027/stage_account/TABLES.md) credits 562.2867 H100-hours for updates. [Campaign room](../../../experiments/icml2027/qr7_account/TABLES.md) is 4,789 hours, 15 minutes and 52 seconds.
+
+The latest [matched ordinary and context results](../DAY-2027-01-01.md#0236-utc--f2-passes-both-gates-and-starts-524k-training) keep equal-position language quality separate from long-context gains.

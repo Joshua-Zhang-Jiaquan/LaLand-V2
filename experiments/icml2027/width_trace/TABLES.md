@@ -1,6 +1,6 @@
 # Matrix work and restart checks at longer widths
 
-The [review inventory](pins.json) contains 13 of 24 possible reader and stop combinations. Missing records carry no decision. A completed profile alone gives no development approval.
+The [review inventory](pins.json) contains 14 of 24 possible reader and stop combinations. Missing records carry no decision. A completed profile alone gives no development approval.
 
 ## Logical matrix work
 
@@ -36,6 +36,7 @@ Exact counts cover 11,523 sampled values and six scalar checks per rank and upda
 | [H1](evidence/H1-11514.json) | 11,514 | 0 | 0 | 1.86e-10 | 0 | No | Yes |
 | [H2](evidence/H2-11514.json) | 11,514 | 0 | 0 | 1.85e-10 | 0 | No | Yes |
 | [F1](evidence/F1-11650.json) | 11,650 | 0 | 0 | 5.96e-08 | 5.96e-08 | No | Yes |
+| [F2](evidence/F2-11650.json) | 11,650 | 0 | 0 | 4.66e-10 | 0 | No | Yes |
 
 ## Allocation clocks
 
@@ -56,3 +57,4 @@ Times are H100-hours. Trainer time runs from one clean exit to the next and equa
 | H1 | [11,514](../boundary_snapshot/evidence/H1-11514.json) | Profile | 120 | 57,692 | 19.3872 | 1.0312 | 0.3342 | 20.4183 |
 | H2 | [11,514](../boundary_snapshot/evidence/H2-11514.json) | Profile | 120 | 57,835 | 19.3390 | 1.0282 | 0.3450 | 20.3672 |
 | F1 | [11,650](../boundary_snapshot/evidence/F1-11650.json) | Reported pass | 136 | 60,024 | 21.1185 | 0.7265 | 0.0000 | 21.8450 |
+| F2 | [11,650](../boundary_snapshot/evidence/F2-11650.json) | Reported pass | 136 | 58,862 | 21.5353 | 0.7436 | 0.0000 | 22.2790 |

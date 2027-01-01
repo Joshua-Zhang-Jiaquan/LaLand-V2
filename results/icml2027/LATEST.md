@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[F1 and F2 enter 524K training](DAY-2027-01-01.md#0236-utc--f2-passes-both-gates-and-starts-524k-training)** · The ordinary advantage for F2 was 0.01436 nats at 8.926B positions. A [causal context mixture](../../experiments/icml2027/context_mixture/README.md) beat both fixed views on ordinary text through the first five checkpoints. Its advantage over 4K on long histories remains uncertain.
+
 **[First matched 262K panel](DAY-2027-01-01.md#0214-utc--first-matched-262k-panel-and-f1-at-524k)** · F2 led on ordinary development loss at 3.70007. All four readers predicted the matched suffix worse under the full history than at 4K despite perfect planted retrieval. F1 entered 524K training after 8.926B positions.
 
 **[Separate capacity confirmed at 01:43 UTC](DAY-2027-01-01.md#0143-utc--separate-qr7-capacity-confirmed)** · 32 original H100s and 32 temporary QR7 H100s were running. The [combined account](../../experiments/icml2027/qr7_account/TABLES.md) includes all reservations. F1 has processed 8.855B of 10B positions. Its next development evaluation is at step 11,650.

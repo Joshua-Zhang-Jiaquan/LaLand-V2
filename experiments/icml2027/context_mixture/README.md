@@ -1,0 +1,29 @@
+# Mixing context lengths with the same weights
+
+The [development table](TABLES.md) compares a causal posterior over two context lengths with using either length alone. The [design](DESIGN.md) fixes the final 524K evaluation at step 11,778 as primary. Only originally scheduled development scores enter the analysis.
+
+## First five stops
+
+At step 11,514, F2 scored **3.68689** on the ordinary panel versus 3.70133 at 4K and 3.70007 at 16K. Gains were positive in all four domains. Its improvement over 4K was 0.01444 nats per target [0.00729, 0.02159], with 0.00954 left after removing the three largest improvements. The advantage over each fixed view cleared the simultaneous bounds at each of the first five stops. The panels repeat the same documents, so those five observations do not count as five independent trials.
+
+On the constructed 262K panel, the mixture scored 4.53124 versus 4.53268 at 4K and 4.56001 at full width. The difference from 4K is uncertain at +0.00144 [−0.01080, +0.01368]. The rule beat 4K on 10 of 40 documents. Removing the top three gains leaves −0.00097. A positive mixture gain on a row is equivalent to a positive full-view gain on that row. The mixture likelihood lies between the two component likelihoods. The 10/40 count describes heterogeneity and gives no independent evidence for adaptive routing.
+
+The bootstrap resamples packed rows within each domain. At 262K the [language scorer](../evaluation/development.py) uses the last 262,144 tokens of a packed 524,288-token row, while the [planted retrieval task](../../hl-block200/evaluate.py) edits the first 262,112. These are separate tasks on disjoint portions of each row. Neither the number of rows nor the number of repeated checkpoints identifies the number of independent source documents.
+
+The gain of the mixture over 4K for F2 exceeded the corresponding gain for F1 by just 0.00025 [−0.00690, +0.00740] on ordinary text. The comparison provides no clear evidence that a second query improves this type of adaptation. Keep the single-query reader as a control.
+
+## Use
+
+For one suffix, instantiate [Predictor](__init__.py). Call `predict(short_log_probs, full_log_probs)` before accepting a token and `observe(short_nll, full_nll)` with that token's losses afterward. Each reader must condition on exactly the same accepted targets and its own fixed prefix. Inputs are finite normalized log probabilities. Reinitialize before the next suffix. The [single-path sampling identity](SAMPLING.md) has narrower conditions. Scoring observed text still requires both probabilities.
+
+For an authenticated local checkout with existing four-reader development files, run from `experiments/icml2027` with its training import paths and NumPy 1.26.4.
+
+```sh
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -B -m unittest discover -s context_mixture/tests
+python -B -m context_mixture --root "$ROUND_FOUR" --step 11514 | cmp - context_mixture/evidence/step-11514.json
+python -BS context_mixture/audit.py --root "$ROUND_FOUR" --step 11514
+python -BS context_mixture/table.py | cmp - context_mixture/TABLES.md
+```
+
+The first replay validates the complete [window analysis](../window_gain/DESIGN.md) and checks every row identity before applying the sequential likelihood identity. A separate scalar implementation uses 40-digit decimal arithmetic on whole sequence probabilities. The public table checks input commitments, source identities and summaries. It cannot reconstruct bootstrap intervals without the private development rows. No raw text, predictions or per-document losses are published.
