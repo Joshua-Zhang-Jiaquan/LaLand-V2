@@ -927,3 +927,7 @@ The two flat readers [completed 131K training](cycle-four/README.md#december-31-
 ## 2026-12-31 23:55 UTC
 
 [Round four reached 500.2938 eligible H100-hours](cycle-four/README.md#december-31--training-credit-exceeds-500-hours) after H1 passed 262K qualification. F1, F2 and H2 were running. The H1 continuation was queued at the cutoff. The [matched CPU timing](../../experiments/icml2027/aligned_span/TABLES.md) separated prompt processing time from the effect of a second query. No candidate has been selected for confirmation.
+
+## 2027-01-01 00:23 UTC
+
+[H1 passed its restart](DAY-2027-01-01.md) and all four workers continued at 262K with 32 cards combined. The paired student input check reproduced 5,760 rows across three widths. A new sparse prediction rule will test whether limiting the impact of distant copies over short intervals can retain the mean improvement over buffered history.

@@ -379,6 +379,7 @@ def _audit(record, plan, mode):
     check(
         pin(checkpoint["saved"])
         and checkpoint["saved"] == checkpoint["loaded"]
+        and checkpoint["saved"] != identity["checkpoint"]
         and _same(checkpoint["restored"], dict(credits[0]["state"], gradients=None))
         and all(
             len({plan["initial"][k], *(credits[i]["state"][k] for i in (0, 1, -1))}) == 4
@@ -420,6 +421,10 @@ def compare(plan, first, second, *, pins):
         check(
             max(first["end_ns"], first["start_ns"] + first["duration_ns"]) <= second["start_ns"],
             "overlapping worker windows",
+        )
+        check(
+            first["snapshot"]["saved"] != second["snapshot"]["saved"],
+            "snapshot metadata must identify one mode",
         )
         (a, left), (b, right) = (pair[k] for k in MODES)
         drift = _differences(zip(a, b, strict=True))

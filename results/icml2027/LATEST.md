@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[January 1](DAY-2027-01-01.md)** · Four workers are training at 262K. The check of all [three long-width input profiles](../../experiments/icml2027/state_packets/README.md) matched the expected native inputs. The next [sparse experiment](../../experiments/icml2027/interval_copy/DESIGN.md) limits the loss from remote votes within any contiguous span.
+
 **Round four reached [500.2938 credited H100-hours](cycle-four/README.md#december-31--training-credit-exceeds-500-hours).** H1 finished its first 120 updates at 262K with ordinary 16K NLL of 3.85298. H2's corresponding measurement is pending. Each run still targets 10B positions.
 
 **Prompt processing accounts for most of the measured cost difference.** With both queries and a complete 131K lexical index, cutting F2's neural prefix to 65K saved [22.14% of total CPU time](../../experiments/icml2027/aligned_span/README.md) on the generated workload. This comparison gives no GPU or language quality result.

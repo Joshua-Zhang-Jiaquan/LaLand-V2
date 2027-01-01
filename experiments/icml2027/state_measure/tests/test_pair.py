@@ -187,6 +187,20 @@ def run(records):
 
 
 class Comparison(unittest.TestCase):
+    def test_snapshot_bytes_are_role_specific(self):
+        for reverse in (False, True):
+            for target in (0, 1):
+                for reuse_parent in (True, False):
+                    plan, *records = fixture(reverse=reverse)
+                    duplicate = (
+                        plan["identity"]["checkpoint"]
+                        if reuse_parent
+                        else records[1 - target]["snapshot"]["saved"]
+                    )
+                    records[target]["snapshot"].update(saved=duplicate, loaded=duplicate)
+                    with self.assertRaisesRegex(ValueError, "checkpoint|snapshot"):
+                        run([plan, *records])  # Recompute all external pins for the mutation.
+
     def test_paired_accounting(self):
         for arm, n in (("P1", 131072), ("P2", 262144), ("D1", 524288), ("D2", 131072)):
             with self.subTest(arm=arm):

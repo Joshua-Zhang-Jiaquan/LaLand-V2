@@ -2,6 +2,10 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
+**January 1, 00:23 UTC.** Complete the per-reader 262K decisions with the additional 131K probe. Preserve the 10B-position curriculum, current single training seed, priority and capacity checks. Keep the [paired student comparison](../../experiments/icml2027/state_loop/README.md) separate until funding, authenticated parents and real hardware measurements support it. Record both processed positions and supervised targets. Use the [off-update measurements](../../experiments/icml2027/state_peaks/README.md) alongside ordinary update peaks.
+
+The next sparse continuation intervention uses [one additional scalar of clipped log odds](../../experiments/icml2027/interval_copy/DESIGN.md). Use the same posteriors and index controls on the training histories with the checkpoints at 10,882 and 11,394. Preserve the unclipped and fixed-odds controls even if the effect is small. A bound on worst cumulative loss does not establish an improvement in average likelihood.
+
 **December 31, 23:43 UTC.** Keep all four readers through their registered checks. Prioritize the F2 versus F1 analysis. Require evidence that the hierarchy improves the result per unit of training time before considering a further hierarchical trial. Exact answers with obvious lexical matches are insufficient evidence for the natural-language objective. Continue tracking stale revisions even at a perfect single-key score.
 
 The [registered shorter-reader experiment](../../experiments/icml2027/short_reader_262/DESIGN.md) will compare the full neural path with a 4K neural reader paired with a 262K sparse index. Preserve the exact same target tokens. Retain both the shortened and exchanged index controls before claiming value from evidence more than 131,072 positions away. Treat the work of building that index separately from the work of running the neural reader.
