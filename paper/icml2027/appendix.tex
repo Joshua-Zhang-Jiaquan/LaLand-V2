@@ -69,6 +69,76 @@ treating these panels as a final test.
 \input{results/continuation}
 \input{results/compact}
 
+\section{What can repeated queries concentrate on?}
+\label{app:concentration}
+Consider a single clean prefix and its fixed key features. The question here
+is how many distinct pages could receive at least a fraction \(\tau\)
+of one head's raw normalized linear read. Each page may choose its own
+best query. We allow any number of rounds, slots and adaptive queries.
+
+\paragraph{Page mass.}
+Remove permanently excluded pages. For one KV head let \(X\in
+\mathbb{R}_{+}^{N\times D}\) contain the page sums of the remaining key
+features. A query has nonnegative features \(q\). Let \(E\) contain up to
+\(k<N\) additional pages to exclude, possibly different for each query.
+For positive denominator the share on page \(i\) is
+\[
+ a_i(q,E) =
+ \frac{\mathbf{1}\{i\notin E\}\sum_j X_{ij}q_j}
+      {\sum_{\ell\notin E}\sum_j X_{\ell j}q_j}.
+\]
+This definition applies to the linear part of Eq.~\eqref{eq:exclude}
+before mixing values, projections and exact attention. It assumes exact arithmetic.
+
+\paragraph{Claim.}
+Across \(H\) distinct KV banks, at most \(\min\{N,HD(k+b)\}\) pages
+can attain \(a_i\geq\tau\) for \(0<\tau\leq1\), with \(b=\lfloor1/\tau\rfloor\).
+If all entries are positive and \(N-k>1/\tau\), use \(b=\lceil1/\tau\rceil-1\).
+
+\paragraph{Proof.}
+For each feature \(j\), set aside its \(k\) largest entries and let
+\(T_j\) be the sum of the rest. Under any allowed exclusions the included
+column sum is at least \(T_j\). If \(T_j>0\), each remaining page has
+normalized column share at most \(X_{ij}/T_j\). These upper bounds sum to
+one, so at most \(b\) of them reach \(\tau\). Under strict positivity,
+when \(1/\tau\) is integral and there are more than \(1/\tau\) remaining
+pages, those pages cannot use the entire mass. If \(T_j=0\), only the
+set-aside entries can have positive mass in that column. A normalized read
+is a convex combination of included column shares, weighted by \(q_j\)
+times each included column sum. At least one column must reach the threshold.
+Taking the union over columns and banks proves the claim. \(\square\)
+
+\paragraph{A tighter calculation for paired features.}
+Our two softmax halves use logits \(u,-u\) of dimension \(d=D/2\geq2\).
+Write \(z_a=\exp(u_a)\) and \(X_i=(X_i^+,X_i^-)\).
+After dropping a common scale, multiplying each score by
+\((\sum_a z_a)(\sum_b 1/z_b)\) gives
+\[
+ \sum_{a\ne b}
+ \left(\frac{z_a}{z_b}+\frac{1}{d-1}\right)
+ (X_{ia}^+ + X_{ib}^-).
+\]
+Expanding the product first gives all ordered pairs, including diagonal
+terms of coefficient one. Each half-coordinate appears in \(d-1\)
+off-diagonal pairs, so the added weights reproduce the diagonal sum.
+Consequently the normalized share is a weighted average of normalized
+off-diagonal pair scores. For positive \(X\), its supremum over unrestricted
+logits is the greatest pair share. To approach pair \((a,b)\), take
+\(u_a=t\), \(u_b=-t\), all others zero, and let \(t\) increase without bound.
+To allow \(k\) exclusions, omit the \(k\) largest other scores for each
+pair before maximizing. Learned, RMS-normalized logits can restrict this
+supremum further.
+
+\paragraph{Scope in F2.}
+The final 32-token block at 524,288 positions has 32,766 complete
+16-token prefix pages. With three valid exact pages fixed, \(N=32{,}763\),
+\(H=2\), \(D=128\), \(k=0\). For \(\tau=0.1\), at most \(2{,}304\) pages
+can qualify. The full planning read adds mass to the denominator and cannot
+increase the share on a background page at a fixed query. This is an
+architectural bound. It neither limits exact retrieval nor rules out useful
+information at small weights. Signed residuals, later prefixes and rounding
+in the subtraction require separate analysis.
+
 \section{Prospective controls and decision criteria}
 \label{app:future}
 We describe the proposed comparisons and their advancement criteria.

@@ -14,7 +14,10 @@ _PROC = Path("/proc")
 def _path(text):
     path = Path(text)
     check(
-        path.anchor == "/" and str(path) == text and ".." not in path.parts and "\0" not in text,
+        path.anchor == "/"
+        and str(path) == text
+        and ".." not in path.parts
+        and "\0" not in text,
         "unsafe cgroup path",
     )
     return path
@@ -62,7 +65,9 @@ def _levels(kind, member):
                 continue
             leaf = mount / member.relative_to(base)
             procs = leaf / "cgroup.procs"
-            check(leaf.resolve() == leaf and not procs.is_symlink(), "redirected cgroup")
+            check(
+                leaf.resolve() == leaf and not procs.is_symlink(), "redirected cgroup"
+            )
             if not procs.is_file():
                 continue
             with procs.open() as stream:
@@ -96,7 +101,10 @@ def _available():
     for folder, root in _levels(kind, member):
         cap = folder / ("memory.max" if v2 else "memory.limit_in_bytes")
         current = folder / ("memory.current" if v2 else "memory.usage_in_bytes")
-        check(not cap.is_symlink() and not current.is_symlink(), "redirected memory counter")
+        check(
+            not cap.is_symlink() and not current.is_symlink(),
+            "redirected memory counter",
+        )
         if v2 and not cap.exists() and not current.exists():
             # The real v2 root and subtrees without the memory controller
             # have no local counters. Their visible ancestors still count.
@@ -127,10 +135,35 @@ def capacity():
     )
 
 
+def full_board(name, capacity):
+    """Apply the same hardware class at rank startup and in offline replay."""
+    return (
+        type(name) is str
+        and name.startswith("NVIDIA H100")
+        and "MIG" not in name.upper()
+        and type(capacity) is int
+        and 75 << 30 <= capacity <= 81 << 30
+    )
+
+
+def qualified(device, cuda):
+    check(
+        full_board(
+            cuda.get_device_name(device),
+            cuda.get_device_properties(device).total_memory,
+        )
+        and cuda.get_device_capability(device) == (9, 0)
+        and cuda.is_bf16_supported(including_emulation=False)
+        and cuda.get_allocator_backend() == "native",
+        "expected a full H100 80GB with native BF16 and native allocator",
+    )
+
+
 def devices(device):
     from torch import cuda
     from training import train
 
+    qualified(device, cuda)
     ids = train.gather(str(cuda.get_device_properties(device).uuid))
     check(
         len(ids) == len(set(ids)) == 8 and all(v and v != "None" for v in ids),

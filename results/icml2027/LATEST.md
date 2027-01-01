@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[What can another query change?](../../experiments/icml2027/read_envelope/README.md)** · [Appendix J](../../paper/icml2027/main.pdf) bounds the number of background pages able to receive a large raw linear weight. The [four thresholds](../../experiments/icml2027/read_envelope/TABLES.md) apply to a fixed prefix. They imply no limit on exact retrieval or answer accuracy.
+
 **[Working paper through 262K](../../paper/icml2027/main.pdf)** · The [new tables](../../paper/icml2027/README.md) distinguish language loss from exact retrieval and revised facts. Three readers were training at 524K and one was queued at 05:36 UTC. The draft remains internal.
 
 **[Four matched 262K endpoints](DAY-2027-01-01.md#0520-utc--all-four-262k-results)** · F2 led on ordinary development loss. The estimated 0.3406% gain at common training cost was below the 0.5% target. H2 answered 35 of 40 revisions correctly. Each reader lost to the 4K crop on packed targets.

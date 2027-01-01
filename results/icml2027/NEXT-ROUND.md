@@ -2,6 +2,8 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
+**January 1, 06:13 UTC.** Separate the effects of reweighting an unchanged linear bank and retrieving different exact pages. Keep the [concentration bound](../../experiments/icml2027/read_envelope/README.md) distinct from language and exact-answer measurements. Require hardware traces before combining [clock reuse](../../experiments/icml2027/row_clock/README.md) with the device candidate.
+
 **January 1, 05:37 UTC.** Close the four 10B endpoints and repeat the matched 4K comparisons before revising the [paper](../../paper/icml2027/main.pdf). Preserve the native endpoint and its paired controls. Verify all [generated worker records](../../experiments/icml2027/generated_device/NODE.md) independently of scheduler completion and billing before interpreting device arithmetic.
 
 **January 1, 05:20 UTC.** Retain F1 and the local continuation index as cost and accuracy controls. Keep all four 10B endpoints. Separate target retrieval, revised-fact accuracy, native language modeling and the contribution of history beyond 262K. A generated D2 diagnostic requires confirmed closure of all four current attempts through 10B, capacity and funding review, and separate accounting. Its [arithmetic checks](../../experiments/icml2027/generated_device/NODE.md) provide no training admission.

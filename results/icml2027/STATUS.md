@@ -987,3 +987,9 @@ The [four original runs](DAY-2027-01-01.md#0404-utc--four-mib-for-the-524k-conti
 ## January 1, 05:37 UTC · Paper update
 
 The [internal draft](../../paper/icml2027/main.pdf) and [results](DAY-2027-01-01.md#0520-utc--all-four-262k-results) cover four readers through 262K. F2 led on ordinary language, H2 on revisions and 4K beat 262K on identical packed development targets for every reader. The primary 10B comparison remains pending. The synthetic state-loop worker passed the local checks. No hardware result follows from these checks.
+
+## January 1, 06:13 UTC · The limit of repeated linear reads
+
+The [paper](../../paper/icml2027/main.pdf) now bounds attention concentration for any number of queries on one unchanged bank. The [interactive calculation](../../experiments/icml2027/read_envelope/README.md) varies the minimum attention share and the exclusion rule. Exact sparse retrieval remains outside the bound. The [row reuse experiment](../../experiments/icml2027/row_clock/README.md) passed generated CPU replay. Its speed effect remains unmeasured.
+
+At 06:13 UTC all four original readers were running at 524,288 positions per sequence. F1 had reached 9.7483B training positions, F2 9.6896B, H1 9.5722B and H2 8.9430B. H2 completed two restart comparisons on eight ranks with a maximum sampled absolute difference of 1.46 × 10⁻¹⁰. Its separate execution replay passed with 1.24 × 10⁻¹⁰. The saved step 11,652 establishes continuation. The full profile through step 11,770 and the primary endpoint at 11,778 are pending. The four requests used 32 H100s and QR7 used its separate 32. The standalone evaluation stayed stopped. The sealed split remains unopened.

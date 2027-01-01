@@ -36,6 +36,7 @@ def main():
     import torch
     from torch import distributed as dist
     from generated_step.rows import Generated, FIRST
+    from .machine import qualified
     from .trajectory import run
     from .verify_result import validate
 
@@ -48,6 +49,7 @@ def main():
     entry.require(torch.cuda.device_count() == 8, "wrong local card count")
     device = torch.device("cuda", rank)
     torch.cuda.set_device(rank)
+    qualified(device, torch.cuda)
     torch.cuda.set_per_process_memory_fraction(0.947, rank)
     torch.cuda.manual_seed(42)
     dist.init_process_group("nccl", timeout=timedelta(seconds=420), device_id=device)

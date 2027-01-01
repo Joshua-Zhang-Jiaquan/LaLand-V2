@@ -13,6 +13,29 @@ from generated_device import machine
 GIB = 1 << 30
 
 
+class DeviceClass(TestCase):
+    def test_qualified(self):
+        api = SimpleNamespace(
+            get_device_name=lambda d: "NVIDIA H100 80GB HBM3",
+            get_device_properties=lambda d: SimpleNamespace(total_memory=80 * GIB),
+            get_device_capability=lambda d: (9, 0),
+            is_bf16_supported=lambda including_emulation: not including_emulation,
+            get_allocator_backend=lambda: "native",
+        )
+        machine.qualified(0, api)
+        for key, fn in (
+            ("get_allocator_backend", lambda: "cudaMallocAsync"),
+            ("get_device_name", lambda d: "NVIDIA H100 80GB HBM3 MIG 7g.80gb"),
+            ("get_device_properties", lambda d: SimpleNamespace(total_memory=40 * GIB)),
+            ("get_device_capability", lambda d: (8, 0)),
+        ):
+            with (
+                patch.object(api, key, fn),
+                self.assertRaisesRegex(ValueError, "full H100"),
+            ):
+                machine.qualified(0, api)
+
+
 class HostCapacity(TestCase):
     def setUp(self):
         tmp = TemporaryDirectory()
@@ -156,5 +179,8 @@ class HostCapacity(TestCase):
         for folder in ("/../pod", r"/\057outside"):
             self.mounts.write_text("")
             self.mount(name="bad" + str(len(folder)), root=folder)
-            with self.subTest(folder), self.assertRaisesRegex(ValueError, "unsafe|escape"):
+            with (
+                self.subTest(folder),
+                self.assertRaisesRegex(ValueError, "unsafe|escape"),
+            ):
                 machine.capacity()

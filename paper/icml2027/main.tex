@@ -242,15 +242,15 @@ raising answer NLL relative to separate retrieval
 
 \input{results/four_way}
 
-Table~\ref{tab:paired-history} separates finding a fact
-from deciding whether it has changed. F2 had the lowest
-ordinary loss while H2 recovered the most revisions. All four
-readers assigned lower probabilities to the packed targets
-on average when given the full context.
-A separate check on continuous records found that exchanging
-distant text affected predictions through the linear state.
-We found no consistent gain from extending the reader from
-65K to 131K or beyond 262K on these records
+Table~\ref{tab:paired-history} separates finding facts from
+tracking revisions. F2 led on ordinary loss and H2 on revisions.
+Full context raised average packed loss in all four readers.
+For a fixed linear bank, even unlimited queries face a bound
+on how many pages can receive large individual weights
+(Appendix~\ref{app:concentration}). On continuous records,
+exchanging distant text changed predictions through linear
+memory, but extending 65K to 131K or going beyond 262K
+gave no consistent gain
 (Appendix~\ref{app:long-training} and Table~\ref{tab:distant}).
 
 \paragraph{Which part of a long index matters?}

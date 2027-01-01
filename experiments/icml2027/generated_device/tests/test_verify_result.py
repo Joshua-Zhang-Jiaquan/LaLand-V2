@@ -98,8 +98,8 @@ def fixture():
                 reserved=19 * GB,
                 current=12 * GB,
                 used=20 * GB,
-                total=80 * GB,
-                free=60 * GB,
+                total=80 << 30,
+                free=(80 << 30) - 20 * GB,
                 busy=0.5,
             )
             for i in range(8)
@@ -131,7 +131,7 @@ def fixture():
         },
         instrumented=events,
         workers=workers,
-        allocation=dict(model="NVIDIA H100 80GB HBM3", count=8, capacity=80 * GB, allocator=0.947),
+        allocation=dict(model="NVIDIA H100 80GB HBM3", count=8, capacity=80 << 30, allocator=0.947),
     )
 
 
@@ -265,6 +265,32 @@ class Review(TestCase):
                 with self.assertRaises(ValueError):
                     validate(raw)
 
+    def test_mig_and_internally_consistent_small_device(self):
+        raw = fixture()
+        raw["allocation"]["model"] += " MIG 7g.80gb"
+        with self.assertRaisesRegex(ValueError, "full H100"):
+            validate(raw)
+        raw = fixture()
+        raw["allocation"]["capacity"] = 40 << 30
+        for event in raw["instrumented"]:
+            for r in event["rows"]:
+                r.update(total=40 << 30, free=(40 << 30) - r["used"])
+            event["peaks"] = summarize(event["rows"], 1.875)
+        with self.assertRaisesRegex(ValueError, "full H100"):
+            validate(raw)
+
+    def test_live_snapshots_require_memory_on_each_rank(self):
+        for field in ("current", "allocated"):
+            raw = fixture()
+            event = raw["instrumented"][2]
+            row = event["rows"][6]
+            row[field] = 5_947_402_312
+            event["peaks"] = summarize(event["rows"], 1.875)
+            validate(raw)
+            row[field] -= 1
+            with self.assertRaisesRegex(ValueError, "captured rows"):
+                validate(raw)
+
     def test_memory_limits_and_partial_usage(self):
         raw = fixture()
         event = raw["instrumented"][-1]
@@ -273,7 +299,7 @@ class Review(TestCase):
         out = validate(raw)
         self.assertEqual(out["memory"]["busy_rank_samples"], 47)
         self.assertIsNone(out["memory"]["mean_busy_fraction"])
-        event["rows"][3]["reserved"] = 76 * GB
+        event["rows"][3]["reserved"] = 82 * GB
         event["peaks"] = summarize(event["rows"], 1.875)
         self.assertFalse(event["peaks"]["passed"])
         with self.assertRaises(ValueError):

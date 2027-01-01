@@ -384,3 +384,9 @@ The [four-reader comparison](../DAY-2027-01-01.md#0520-utc--all-four-262k-result
 ## January 1, 05:37 UTC · Paper through step 11,650
 
 The [draft](../../../paper/icml2027/main.pdf) now covers all four 262K endpoints. The [day log](../DAY-2027-01-01.md#0537-utc--working-paper-through-262k) records the build and synthetic worker checks. The 524K training stage remained open.
+
+## January 1, 06:13 UTC · The limit of repeated linear reads
+
+At 06:13 UTC all four original readers were running at 524,288 positions per sequence. F1 had reached 9.7483B training positions, F2 9.6896B, H1 9.5722B and H2 8.9430B. H2 completed two restart comparisons on eight ranks with a maximum sampled absolute difference of 1.46 × 10⁻¹⁰. Its separate execution replay passed with 1.24 × 10⁻¹⁰. The saved step 11,652 establishes continuation. The full profile through step 11,770 and the primary endpoint at 11,778 are pending. The four requests used 32 H100s and QR7 used its separate 32. The standalone evaluation stayed stopped. The sealed split remains unopened.
+
+The [bound](../../../experiments/icml2027/read_envelope/README.md) applies only to normalized linear weights. The [device diagnostic](../../../experiments/icml2027/generated_device/NODE.md) is awaiting the four terminal receipts.

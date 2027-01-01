@@ -11,6 +11,7 @@ import re
 
 from state_measure import _peaks
 from .telemetry import _memory, summarize
+from .machine import full_board
 
 __all__ = ["validate"]
 
@@ -202,10 +203,8 @@ def _observations(report):
     _fields(allocation, ("model", "count", "capacity", "allocator"))
     _matches(allocation, dict(count=8, allocator=0.947))
     _check(
-        type(allocation["model"]) is str
-        and allocation["model"].startswith("NVIDIA H100")
-        and type(allocation["capacity"]) is int,
-        "not an H100 allocation",
+        full_board(allocation["model"], allocation["capacity"]),
+        "expected a full H100 80GB allocation",
     )
     events, readings = {}, []
     for name, event in zip(_NAMES, _array(report["instrumented"], 6), strict=True):

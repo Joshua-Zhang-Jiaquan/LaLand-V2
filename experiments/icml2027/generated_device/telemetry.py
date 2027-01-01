@@ -25,7 +25,7 @@ def _check(condition, reason):
 def _memory(row):
     # state_measure is pure arithmetic. Importing state_observe.timing directly
     # would initialize its package and require PyTorch even for offline review.
-    from state_measure import _memory as validate
+    from state_measure import LIVE_FLOOR, TRAINABLE, _memory as validate
 
     free, total, used = row["free"], row["total"], row["used"]
     busy = row["busy"]
@@ -38,7 +38,15 @@ def _memory(row):
         "inconsistent board reading",
     )
     memory = {key: row[key] for key in (*_STATS, "used", "busy")}
-    return validate({"memory": memory}, total)
+    reading = validate({"memory": memory}, total)
+    # The clipped gradient is already in LIVE_FLOOR. Capture also retains
+    # two FP32 clones and both 131K teacher outputs (at least BF16).
+    captured = 2 * (4 * TRAINABLE + 131072 * 640 * 2)
+    _check(
+        min(memory["allocated"], memory["current"]) >= LIVE_FLOOR + captured,
+        "reported memory cannot contain both captured rows",
+    )
+    return reading
 
 
 def read_board(device, *, cuda=None):
@@ -93,7 +101,9 @@ def summarize(rows, elapsed: float):
     """Check a single rank-ordered update. The pass flag is solely a memory check."""
     from state_measure import _peaks
 
-    _check(type(rows) is list and len(rows) == 8 and _duration(elapsed), "invalid update")
+    _check(
+        type(rows) is list and len(rows) == 8 and _duration(elapsed), "invalid update"
+    )
     readings = []
     for rank, row in enumerate(rows):
         _check(
@@ -109,7 +119,8 @@ def summarize(rows, elapsed: float):
     # Evaluate both inequalities per device in bytes, including at exact equality.
     reserved_ok = all(r["reserved"] * 1000 <= 947 * r["total"] for r in rows)
     board_ok = all(
-        sample[4] * 1000 < 968 * row["total"] for row, sample in zip(rows, readings, strict=True)
+        sample[4] * 1000 < 968 * row["total"]
+        for row, sample in zip(rows, readings, strict=True)
     )
     return dict(
         **_peaks(readings),

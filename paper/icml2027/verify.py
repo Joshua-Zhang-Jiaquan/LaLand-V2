@@ -160,6 +160,26 @@ def expected_rows(data):
     return rows
 
 
+def verify_concentration(main, appendix):
+    """Lock the illustrative geometry and claim scope. This does not prove the inequality."""
+    prefix = (524_288 - 32) // 16
+    background = prefix - 3
+    numerator = 2 * (2 * 64) * (10 - 1)
+    number = lambda n: f"{n:,}".replace(",", "{,}")
+    check(main.count(r"\ref{app:concentration}") == 1 and
+          appendix.count(r"\label{app:concentration}") == 1, "Missing concentration result")
+    section = " ".join(appendix.split(r"\label{app:concentration}")[1].split(
+        r"\section{", 1)[0].split())
+    check(all(t in section for t in (
+        f"524,288 positions has {prefix:,} complete",
+        r"\(N=" + number(background) + r"\)",
+        r"\(H=2\)", r"\(D=128\)", r"\(k=0\)", r"\(\tau=0.1\)",
+        r"at most \(" + number(numerator) + r"\) pages can qualify",
+        r"\lceil1/\tau\rceil-1", "If all entries are positive", "exact arithmetic",
+        "unrestricted logits", "neither limits exact retrieval nor rules out useful",
+    )), "Changed concentration bound or assumptions")
+
+
 def verify(source):
     data = load_records(source)
     results = (ROOT / "results/phase_a.tex").read_text()
@@ -186,6 +206,7 @@ def verify(source):
     check(r"\input{results/state}" in main, "Missing iterative state comparison")
     appendix = (ROOT / "appendix.tex").read_text()
     check(r"\input{results/state_detail}" in appendix, "Missing state results appendix")
+    verify_concentration(main, appendix)
     verify_abstract(main, source.parent)
     from decoder_records import verify as verify_decoder, SOURCES as EXTRA, CELLS, PREFIX
     decoder = verify_decoder(source.parent)

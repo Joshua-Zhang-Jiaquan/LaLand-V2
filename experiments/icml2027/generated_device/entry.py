@@ -2,7 +2,7 @@
 
 import argparse
 import fcntl
-from hashlib import file_digest
+from hashlib import file_digest, sha256
 import json
 import os
 from pathlib import Path
@@ -185,7 +185,15 @@ def preflight(work, pilot, ticket, source, *, initial):
             == {"manifest.json", "spec.json", "review.json"},
             "worker already started or attempt has extra files",
         )
-    read = utility["read"]
+
+    def read(path, expected, private):
+        value = utility["read"](path, expected, private)
+        require(
+            sha256(canonical(value) + b"\n").hexdigest() == expected,
+            "noncanonical worker input",
+        )
+        return value
+
     m = read(work / "manifest.json", ticket, True)
     require(
         set(m)
@@ -286,6 +294,8 @@ def launch_environment(source):
             "NODE_RANK",
             "ROLE_RANK",
             "ROLE_WORLD_SIZE",
+            "PYTORCH_ALLOC_CONF",
+            "PYTORCH_NO_CUDA_MEMORY_CACHING",
         }
     }
     clean.update(

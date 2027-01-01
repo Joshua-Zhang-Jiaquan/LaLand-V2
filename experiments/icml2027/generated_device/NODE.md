@@ -41,3 +41,13 @@ python -BS -m generated_device.bundle --work "$WORK" --manifest "$MANIFEST" --re
 ~~~
 
 On the first pass the command returns a digest only. The second pass accepts that digest and returns the regenerated aggregate. An authentic report can record a failed numerical comparison after successful execution. Check the aggregate's `passed` field separately. A failed process or a disagreement between the worker and the verifier requires retaining the private evidence and reviewing the failure. In every case include the actual device time in the diagnosis budget. The local tests cover fabricated examples and confer no hardware result.
+
+## Admission and replay safeguards
+
+Use `entry.record` for each of the three input files, including the final newline. The launcher rejects even rehashed JSON with a different encoding because the offline replay requires the same bytes. The worker clears conflicting CUDA allocator settings, verifies the native allocator, rejects partitioned devices and checks the full H100 memory range before NCCL startup. The report reader repeats the device and capacity checks.
+
+The peak allocated and current reserved measurements must each cover at least 5,947,402,312 bytes on every rank. The [ordinary FP32 floor](../state_measure/__init__.py) includes the live gradient. The diagnostic additionally retains two independent copies of the 200,527,043 FP32 gradients and two 131,072 × 640 teacher outputs of at least two bytes per element. Buffers, inputs, intermediate activations and allocator slack can raise the actual peak.
+
+The [capacity check](allocation.py) accepts four authenticated final reader receipts and the four separately identified QR7 reservations. It requires all original readers to have finished and rejects an unknown active peer, any additional synthetic attempt or an unexplained difference between the project and campaign inventories. A queued or restarting device check counts as eight cards. A completed job cannot be proposed a second time. The caller must still verify identities, bills and locks against the live service. The local tests use constructed records.
+
+The [release builder](release.py) reads the reviewed SHA256 commit and tree with replacement objects disabled. It checks each Git blob and writes only the registered source and JSON files. It verifies the full inventory in a private staging directory. It does not use the working copy or contact the scheduler. Compare a first local build with a second build under a new private directory by passing the first inventory digest as `expected`. Use the same digest for the mounted release. Independently confirm the commit and tree on the designated GitHub branch first.

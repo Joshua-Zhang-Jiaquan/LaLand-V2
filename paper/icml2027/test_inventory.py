@@ -10,6 +10,14 @@ class InventoryTest(unittest.TestCase):
         cls.main = (v.ROOT / "main.tex").read_text()
         cls.text = v.expand(cls.main)
 
+    def test_concentration_values_and_scope(self):
+        appendix = (v.ROOT / "appendix.tex").read_text()
+        v.verify_concentration(self.main, appendix)
+        for term in (r"2{,}304", r"32{,}763", "If all entries are positive",
+                     "unrestricted", "neither limits exact retrieval"):
+            with self.subTest(term=term), self.assertRaisesRegex(ValueError, "concentration"):
+                v.verify_concentration(self.main, appendix.replace(term, "changed"))
+
     def test_rendered_counts(self):
         self.assertNotIn(r"\input{", self.text)
         self.assertEqual(v.inventory(self.text), (41, 203))

@@ -2,6 +2,7 @@
 
 from hashlib import sha256
 import fcntl
+import json
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -99,6 +100,14 @@ class Exercise(TestCase):
             self.check()
         self.assertEqual(self.check(False), self.manifest)
 
+    def test_rehashed_indented_manifest_is_unreplayable(self):
+        manifest = self.work / "manifest.json"
+        manifest.write_text(json.dumps(self.manifest, indent=2) + "\n")
+        self.ticket = entry.raw(manifest)
+        for initial in (True, False):
+            with self.assertRaisesRegex(ValueError, "noncanonical"):
+                self.check(initial)
+
     def test_manifest_binds_files_and_hold(self):
         self.hold.unlink()
         with self.assertRaisesRegex(ValueError, "standalone hold"):
@@ -147,12 +156,18 @@ class Exercise(TestCase):
                 "MASTER_PORT": "1",
                 "PYTHONPATH": "other",
                 "PET_NNODES": "17",
+                "PYTORCH_ALLOC_CONF": "backend:cudaMallocAsync",
+                "PYTORCH_CUDA_ALLOC_CONF": "backend:cudaMallocAsync",
+                "PYTORCH_NO_CUDA_MEMORY_CACHING": "1",
                 "RANK": "4",
             },
         ):
             env = entry.launch_environment(self.source)
             self.assertEqual(env["OMP_NUM_THREADS"], "1")
             self.assertNotIn("other", env["PYTHONPATH"])
+            self.assertNotIn("PYTORCH_ALLOC_CONF", env)
+            self.assertNotIn("PYTORCH_NO_CUDA_MEMORY_CACHING", env)
+            self.assertEqual(env["PYTORCH_CUDA_ALLOC_CONF"], "expandable_segments:True")
             self.assertFalse(
                 {"MASTER_PORT", "RANK", "WORLD_SIZE", "PET_NNODES"}.intersection(env)
             )
