@@ -2,6 +2,13 @@
 
 [Registration](DESIGN.md) · [Decoder](../decoder_unit/README.md) · [Vocabulary](../vocab_unit/README.md) · [Decision rule](../unit_summary/README.md)
 
+[Measurements](../unit_summary/TABLES.md) · [Cost](../unit_account/TABLES.md)
+
+All eight devices returned complete records under the strict arithmetic
+policy. Two replays of the private records agreed on the [aggregate](../unit_summary/result.json).
+The pinned build came from [b091516](https://github.com/Joshua-Zhang-Jiaquan/LaLand-V2/commit/b0915164e9f07bf4f9c398c9af7530c393b5552a26224496c8267f1c5e111fd4).
+The verified bundle digest was `7554742caa9e7a1418ba8d3b6ee1c388fb8b8aa614dd03f7e1da93118c811e69`.
+
 This package contains the worker and the independent receipt replay. It
 has no scheduler client. A component timing never qualifies a 10B run.
 The decoder branch uses static addresses to test graph replay. The

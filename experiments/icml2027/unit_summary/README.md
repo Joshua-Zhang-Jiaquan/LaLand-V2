@@ -1,5 +1,25 @@
 # Anonymous D2 component totals
 
+**[Measured results](TABLES.md)** · [Aggregate](result.json) · [Cost](../unit_account/TABLES.md)
+
+Decoder replay won all 16 paired windows. Across cards, it reduced the
+time for an isolated segment from 265.24 to 88.33 ms. The ratio was 3.003×.
+The reusable workspace reduced vocabulary time by about 1.1%. Its forward
+pass saved time while its backward pass took longer. All four cards per
+comparison favored the candidate on total time.
+
+**Next experiment.** Test the decoder change alone to preserve attribution.
+The full reader still needs to prepare the prefix, route to pages, compute
+the teacher, run the vocabulary head and synchronize gradients. Decoder
+replay moves some work across these boundaries. No projection from the
+isolated ratio qualifies another training run.
+
+Reproduce the published aggregate from the experiment directory with
+
+```sh
+python -BS -m unit_summary unit_summary/result.json --sha256 46e0b309ae42b939f6661fe7c81c55f486725fced4248f8343c297054acfd628 | cmp - unit_summary/TABLES.md
+```
+
 The [decoder](../decoder_unit/DESIGN.md) and
 [vocabulary](../vocab_unit/DESIGN.md) studies use separate groups of four
 H100s. This package compares paths within each group. It contains no training

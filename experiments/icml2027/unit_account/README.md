@@ -1,5 +1,14 @@
 # One D2 component invoice
 
+[Ledger](TABLES.md) · [Invoice](charges.json) · [Measurements](../unit_summary/TABLES.md)
+
+The worker closed successfully after 72 billed seconds, or 0.1600
+H100-hours. Both experiments shared this charge. Reproduce the table with
+
+```sh
+python -BS -m unit_account unit_account/charges.json --sha256 e19fb43f8c49b741d1502fe7fb25a85834ac9d729dc48b471fec2ab04622715d --predecessor stable_account/charges.json --predecessor-sha256 c1fa865281281b87c343fb2a0ff1690a5a615c58d1121065da7de76efdc296da --arithmetic stable_device/arithmetic.json --arithmetic-sha256 0cc1b6f9628fb6c5c940a4cab0e9d68b28b1155e3df9112ef08f1d5331e8f668 --timing stable_device/timing.json --timing-sha256 dd54fa977dadf42b482b023229ac7e6f7b38266b54a1e79a32b147ec64de4bf0 | cmp - unit_account/TABLES.md
+```
+
 The [component study](../unit_device/DESIGN.md) shares one 30-minute allocation
 of eight H100s between decoder and vocabulary measurements. The booking needs
 four H100-hours. The ledger charges eight times the terminal billed wall time

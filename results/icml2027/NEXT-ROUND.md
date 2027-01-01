@@ -2,6 +2,8 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
+**January 1, 15:22 UTC.** Check [decoder replay in a full distributed update](../../experiments/icml2027/graph_device/DESIGN.md). Require exact numerical replay before timing and separate cost evidence before a 10B commitment. Measure single-read inference with the F2 weights. Check whether a comparison learned on familiar symbols generalizes to unseen values. Keep confirmation sealed and the standalone 524K test stopped.
+
 **January 1, 14:41 UTC.** Hold full training. The [measured D2 rate](../../experiments/icml2027/stable_device/TABLES.md) leaves a [large conditional gap](../../experiments/icml2027/state_mixed/TABLES.md) for the unmeasured branches. Compare [decoder replay and vocabulary scratch](../../experiments/icml2027/unit_device/DESIGN.md) with exact numerical controls. Require an integrated replay and new timing before changing a training recipe. Test learned value pairs at separated offsets. Keep confirmation sealed and the standalone 524K test stopped.
 
 **January 1, 13:12 UTC.** Repeat [the numerical comparison](../../experiments/icml2027/stable_device/DESIGN.md) with the same strict settings on both implementations. Verify all isolated operations, five comparisons, saves and charges before timing. The [classification controls](../../experiments/icml2027/pair_probability/TABLES.md) motivate testing the neural features with and without pooling. A solution restricted to one token offset or familiar IDs would have limited value. Keep confirmation and new training on hold.

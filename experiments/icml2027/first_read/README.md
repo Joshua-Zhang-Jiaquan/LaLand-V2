@@ -2,6 +2,10 @@
 
 [Exploratory protocol](DESIGN.md) · [Both corrections at fixed weights](../endpoint_correction/README.md) · [Four training paths](../reader_interaction/README.md)
 
+[Paired results](TABLES.md) · [F1 and F2 evidence](evidence/F1.json)
+
+At 16K, deploying F2 with a single read retained a 0.401% reduction relative to F1 using one read (lower bound 0.224%). The upper bound on the cost of omitting the second read was 0.0019%. Both exploratory conditions passed. The contrast was similar at 4K. The result concerns the trained weights on ordinary development documents. The direct effect of adding the second read during training is unresolved, and a timing comparison is still required.
+
 One is the native single-query checkpoint. Live uses the separate model
 trained with two queries. Off keeps the weights from Live and omits the
 second read. The [implementation](score.py) also maps those weights into

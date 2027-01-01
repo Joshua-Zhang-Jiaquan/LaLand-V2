@@ -1025,3 +1025,7 @@ The [generated comparison](DAY-2027-01-01.md#1312-utc--combining-retrieved-value
 ## January 1, 14:41 UTC — Exact replay and a rate below the budget target
 
 The [strict D2 check](../../experiments/icml2027/stable_device/TABLES.md) passed 5/5 comparisons. On generated inputs the 131K rate was 78,518 positions/s [78,469, 78,565] per eight H100s. The [next measurement](../../experiments/icml2027/unit_device/README.md) isolates decoder and vocabulary changes. The next 10B training round still needs a feasible timing plan. The [generated reader study](DAY-2027-01-01.md#1441-utc--strict-replay-and-the-training-speed-gap) separates high probe accuracy from the end-to-end failure.
+
+## January 1, 15:22 UTC — Candidate for one-read deployment
+
+F2 [retained its advantage with one read](../../experiments/icml2027/first_read/TABLES.md) at 16K. The reduction was 0.4011%, below the 0.5% target. The [six generated language models](../../experiments/icml2027/soft_pairs/TABLES.md) still solved no complete layouts. The [isolated decoder](../../experiments/icml2027/unit_summary/TABLES.md) took one third as long under replay. Whole-step numerical and speed checks are pending. [Full development note](DAY-2027-01-01.md#1522-utc--one-read-at-inference-and-replaying-the-decoder).

@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[One read at inference and replaying the decoder](DAY-2027-01-01.md#1522-utc--one-read-at-inference-and-replaying-the-decoder)** · F2 retained a [0.4011% reduction at equal reads](../../experiments/icml2027/first_read/TABLES.md). [Decoder replay](../../experiments/icml2027/unit_summary/TABLES.md) was 3.003× faster in isolation. Integrated speed is pending. All [six tiny language models](../../experiments/icml2027/soft_pairs/TABLES.md) found the pages and failed to compare their values reliably.
+
 **[Strict replay and the speed gap](DAY-2027-01-01.md#1441-utc--strict-replay-and-the-training-speed-gap)** · D2 passed all five comparisons exactly. Its [generated 131K rate](../../experiments/icml2027/stable_device/TABLES.md) of 78,518 positions/s fell below the 131,558 four-student reference. A frozen readout reached 177/192 on aligned examples, while all 12 end-to-end fits scored 96/192. See the [updated appendix](../../paper/icml2027/main.pdf).
 
 **[A shortcut after retrieval](DAY-2027-01-01.md#1312-utc--combining-retrieved-values-and-rechecking-d2)** · Moving both values together preserved all 192 answers. Moving them apart cut accuracy in half. The [generated controls](../../experiments/icml2027/pair_probability/TABLES.md) leave generalization to learned features open. The [D2 recheck](../../experiments/icml2027/stable_device/README.md) is ready for hardware.
