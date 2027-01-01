@@ -2,6 +2,8 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
+**January 1, 05:20 UTC.** Retain F1 and the local continuation index as cost and accuracy controls. Keep all four 10B endpoints. Separate target retrieval, revised-fact accuracy, native language modeling and the contribution of history beyond 262K. A generated D2 diagnostic requires confirmed closure of all four current attempts through 10B, capacity and funding review, and separate accounting. Its [arithmetic checks](../../experiments/icml2027/generated_device/NODE.md) provide no training admission.
+
 **January 1, 04:43 UTC.** Preserve the [native endpoint](../../experiments/icml2027/remote_endpoint/DESIGN.md) and use its authenticated output to test [query-dependent remote values](../../experiments/icml2027/remote_association/DESIGN.md). Keep the [D2 arithmetic rehearsal](../../experiments/icml2027/generated_device/README.md) separate from evidence of model quality or training speed.
 
 **January 1, 04:04 UTC.** Keep the [compact index](../../experiments/icml2027/suffix_packed/README.md) available for memory-constrained development. Check exact equality on the original constructed suffixes before integrating it. Preserve the official reader paths and multiple-comparison rules through the final 10B decision. Report training and serving memory separately.

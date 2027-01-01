@@ -1,0 +1,1546 @@
+{
+  "arm": "F2",
+  "boundary": "52421238a8b26aaef92d60b05bcb4845a1b5ec27eeacf219faeadd31c4c11f9d",
+  "chain": "b0afcec98676a08f2df008affb81b57c014075ae3bd018e1350fdc09fdf9e520",
+  "code": {
+    "cache_131/engine.py": "2769aa0d857159f5d2d450308609dd006c90b81bf86d8b137e4a92aa2519e1e1",
+    "confirmation_training/binding.py": "059252014fc81967e9419d16dac4d5e3a86c30950ccdd6c6bc49101072677b5e",
+    "dual_history/__init__.py": "1f27edf83980cd574f296a3048adba13e4912ca34e9be2d69a176964e9f06d95",
+    "dual_history/run.py": "9553214eb90ec24a1ff85aaf3ab9d0596b3e883a9cb6135f6e2cf427fadbc11c",
+    "history_guard/__init__.py": "28b19f2b7db2065e3f6fea08a465da8ecf03bd44c806a44d0dd523ec277ec5f2",
+    "interval_copy/__init__.py": "9ce7124d001126a224bf53744275d8341f8e50ea93ad581c1d977e50e44c981a",
+    "mass_floor/reader.py": "180271c1c0bbee27b601e6ac890840404f20e0b1a0d3299cca5d177f106fa741",
+    "mass_floor/run.py": "aa414e825171194cf810a46178bfd86b74042bfd842fc47e2fce88c4069d35d3",
+    "mass_floor/scoring.py": "d96e80cb8ee0fa8e73f32197b710575699006aece22781b4a76c7623ce0a7d80",
+    "mass_floor/stats.py": "4a61c12d521d74b2589a34091a026873640be06a649a38f2db3f0cad66c2cee4",
+    "mass_reference/__init__.py": "7ce3bf26741542eb0c4631f6ed4c549068a431f28f996ee02444feae3c393296",
+    "reader_transfer_131/effects.py": "d2d78844ced6f8820271cdfe477391b61ce55b4023ec86d61cdc06f6484b3815",
+    "short_reader_262/__init__.py": "2666d0e50512244df4da4bba58a2e042fc6c2f8fa690a4f9a96f34b13a8a412e",
+    "short_reader_262/__main__.py": "d4155b5c8eb06f94958bdc35ac41debfbe2d0d35f5a6f0d2cac20073a4e82553",
+    "short_reader_262/index.py": "a3cdba55df06cea4afc9d8ae7523a7f98fc3b16729ee40e479118f9c99b39634",
+    "suffix_cache/engine.py": "f8ca663a2770f7c7dd655339ccd35dd28cdcf343dacec55f52bfd99fc611c555",
+    "suffix_cache/index.py": "97427656f56a8060c6edc73c964f3dcbaea15034cece4e2f04131d28394c5448"
+  },
+  "cycle": 4,
+  "design": "450a3852ac99b699edb8f1236c3ba3441f1dceafe7121c4b7b23ce9ac5c4e9a2",
+  "draws": 10000,
+  "eligible_for_selection": false,
+  "numpy": "1.26.4",
+  "ordered": "f00bd1178ce5dc963628382ea83586dc4a189ab0f774dea319c97e98874565b6",
+  "panel": "constructed_development",
+  "previous": "faa9eaf3c4acd0b40a9e0dcb087d6c45932dbfeec2b4426b895423c950c60c1b",
+  "reader": "02ba1903075c6ad63a58e7d42e8b4a278d90d1ba2a1a12478f26df6ae3e5e2aa",
+  "results": {
+    "long": {
+      "contrasts": {
+        "buffer": {
+          "band95": [
+            -0.0031703905999598773,
+            0.03134727992798007
+          ],
+          "by_domain": {
+            "chinese": 0.003988685762622086,
+            "english": 0.02418820356539811
+          },
+          "ci95": [
+            -0.00039451539683737715,
+            0.034063042250356605
+          ],
+          "mean": 0.014088444664010097,
+          "negative": 16,
+          "positive": 4,
+          "ties": 0
+        },
+        "cap": {
+          "band95": [
+            -0.01726136198005044,
+            0.01725630854788951
+          ],
+          "by_domain": {
+            "chinese": 6.362471393867432e-05,
+            "english": -6.867814609960502e-05
+          },
+          "ci95": [
+            -0.00025963638359762046,
+            0.0003130413711244123
+          ],
+          "mean": -2.5267160804653787e-06,
+          "negative": 13,
+          "positive": 7,
+          "ties": 0
+        },
+        "exchanged": {
+          "band95": [
+            -0.008514883190743778,
+            0.026002787337196173
+          ],
+          "by_domain": {
+            "chinese": 3.370118274283129e-05,
+            "english": 0.017454202963709562
+          },
+          "ci95": [
+            -2.34011398336748e-05,
+            0.0259994575546834
+          ],
+          "mean": 0.008743952073226197,
+          "negative": 9,
+          "positive": 9,
+          "ties": 2
+        },
+        "full": {
+          "by_domain": {
+            "chinese": 0.0014958345258046881,
+            "english": -0.0034596016494364773
+          },
+          "ci95": [
+            -0.015472404478058555,
+            0.010411771929492195
+          ],
+          "mean": -0.0009818835618158924,
+          "negative": 5,
+          "positive": 15,
+          "ties": 0
+        },
+        "half": {
+          "band95": [
+            -0.015102991863165102,
+            0.019414678664774847
+          ],
+          "by_domain": {
+            "chinese": -1.876976421859545e-05,
+            "english": 0.004330456565828343
+          },
+          "ci95": [
+            -0.0002066595913490889,
+            0.006265587638448425
+          ],
+          "mean": 0.002155843400804874,
+          "negative": 14,
+          "positive": 6,
+          "ties": 0
+        },
+        "truncated": {
+          "band95": [
+            -0.00802225117562079,
+            0.02649541935231916
+          ],
+          "by_domain": {
+            "chinese": -4.279349814753573e-05,
+            "english": 0.018515961674845902
+          },
+          "ci95": [
+            -9.77112058741978e-05,
+            0.027149722132454444
+          ],
+          "mean": 0.009236584088349185,
+          "negative": 11,
+          "positive": 4,
+          "ties": 5
+        },
+        "uncapped": {
+          "by_domain": {
+            "chinese": -0.0026870471686843674,
+            "english": -0.014384685041517672
+          },
+          "ci95": [
+            -0.019653247611059212,
+            -7.531986647333934e-05
+          ],
+          "mean": -0.008535866105101021,
+          "negative": 13,
+          "positive": 7,
+          "ties": 0
+        }
+      },
+      "levels": {
+        "buffer": {
+          "exchanged": {
+            "by_domain": {
+              "chinese": 4.814049078378749,
+              "english": 3.9004125649801793
+            },
+            "ci95": [
+              4.156791435225104,
+              4.546802426146519
+            ],
+            "mean": 4.357230821679463,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          },
+          "intact": {
+            "by_domain": {
+              "chinese": 4.814049078378749,
+              "english": 3.9004125649801793
+            },
+            "ci95": [
+              4.156791435225104,
+              4.546802426146519
+            ],
+            "mean": 4.357230821679463,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          },
+          "truncated": {
+            "by_domain": {
+              "chinese": 4.814049078378749,
+              "english": 3.9004125649801793
+            },
+            "ci95": [
+              4.156791435225104,
+              4.546802426146519
+            ],
+            "mean": 4.357230821679463,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          }
+        },
+        "cap": {
+          "exchanged": {
+            "by_domain": {
+              "chinese": 4.810216532866801,
+              "english": 3.893342643100657
+            },
+            "ci95": [
+              4.1495221229438854,
+              4.543785508941129
+            ],
+            "mean": 4.351779587983729,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          },
+          "intact": {
+            "by_domain": {
+              "chinese": 4.810124017330065,
+              "english": 3.8761556832686805
+            },
+            "ci95": [
+              4.145092418902217,
+              4.530453980385195
+            ],
+            "mean": 4.343139850299373,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          },
+          "truncated": {
+            "by_domain": {
+              "chinese": 4.8101035722049605,
+              "english": 3.8945193963524476
+            },
+            "ci95": [
+              4.149852020593455,
+              4.544240783465998
+            ],
+            "mean": 4.352311484278704,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          }
+        },
+        "full": {
+          "exchanged": {
+            "by_domain": {
+              "chinese": 4.811831101715791,
+              "english": 3.900100113084625
+            },
+            "ci95": [
+              4.1523388948280235,
+              4.548843797878798
+            ],
+            "mean": 4.355965607400209,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          },
+          "intact": {
+            "by_domain": {
+              "chinese": 4.81155622714193,
+              "english": 3.8727647597653445
+            },
+            "ci95": [
+              4.145876402314005,
+              4.527642841202211
+            ],
+            "mean": 4.342160493453637,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          },
+          "truncated": {
+            "by_domain": {
+              "chinese": 4.811115996754212,
+              "english": 3.8979518337808785
+            },
+            "ci95": [
+              4.150476090264424,
+              4.547387135736658
+            ],
+            "mean": 4.354533915267545,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          }
+        },
+        "half": {
+          "exchanged": {
+            "by_domain": {
+              "chinese": 4.810063255217434,
+              "english": 3.8938831273614154
+            },
+            "ci95": [
+              4.149683787220547,
+              4.5440493669767825
+            ],
+            "mean": 4.3519731912894235,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          },
+          "intact": {
+            "by_domain": {
+              "chinese": 4.810041622851907,
+              "english": 3.8805548179806086
+            },
+            "ci95": [
+              4.1462767910486855,
+              4.534278803536168
+            ],
+            "mean": 4.345298220416258,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          },
+          "truncated": {
+            "by_domain": {
+              "chinese": 4.810028036209273,
+              "english": 3.8950382040557336
+            },
+            "ci95": [
+              4.149837179931765,
+              4.5441414311269
+            ],
+            "mean": 4.352533120132504,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          }
+        },
+        "proposal": {
+          "exchanged": {
+            "by_domain": {
+              "chinese": 4.8100940937988685,
+              "english": 3.89367856437849
+            },
+            "ci95": [
+              4.149909983368687,
+              4.544071044587562
+            ],
+            "mean": 4.351886329088679,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          },
+          "intact": {
+            "by_domain": {
+              "chinese": 4.810060392616125,
+              "english": 3.8762243614147804
+            },
+            "ci95": [
+              4.145234371523222,
+              4.530414395484586
+            ],
+            "mean": 4.343142377015452,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          },
+          "truncated": {
+            "by_domain": {
+              "chinese": 4.810017599117978,
+              "english": 3.8947403230896263
+            },
+            "ci95": [
+              4.149886717960485,
+              4.544277382778454
+            ],
+            "mean": 4.352378961103803,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          }
+        },
+        "uncapped": {
+          "exchanged": {
+            "by_domain": {
+              "chinese": 4.807513894248645,
+              "english": 3.8899483654444764
+            },
+            "ci95": [
+              4.1442309902937655,
+              4.542623040322498
+            ],
+            "mean": 4.348731129846561,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          },
+          "intact": {
+            "by_domain": {
+              "chinese": 4.8073733454474405,
+              "english": 3.8618396763732634
+            },
+            "ci95": [
+              4.137040055401855,
+              4.521690064320456
+            ],
+            "mean": 4.334606510910352,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          },
+          "truncated": {
+            "by_domain": {
+              "chinese": 4.807353051113658,
+              "english": 3.891639900387278
+            },
+            "ci95": [
+              4.14536586878667,
+              4.543273317635633
+            ],
+            "mean": 4.349496475750469,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          }
+        }
+      },
+      "observed": {
+        "changed": 948,
+        "largest_gap": 1.0,
+        "lowest_allowance": 1.0494316592587616e-06,
+        "max_error": {
+          "allowance": 3.608224830031759e-16,
+          "alpha": 2.3314683517128287e-15,
+          "buffer": 1.7763568394002505e-15,
+          "cap": 1.7763568394002505e-15,
+          "full": 1.7763568394002505e-15,
+          "gap": 4.440892098500626e-16,
+          "half": 1.7763568394002505e-15,
+          "proposal": 1.7763568394002505e-15,
+          "uncapped": 2.6645352591003757e-15
+        },
+        "mean_weight_over_changes": 0.34646781275031946,
+        "partial_overlap": 931,
+        "recipients": 40,
+        "takes_full": 231,
+        "targets": 10240
+      },
+      "pairs": 20,
+      "radius": 0.017258835263969974,
+      "recipients": 40,
+      "risk": {
+        "buffer": {
+          "exchanged": {
+            "intervals_above_cap": 0,
+            "max_interval": 0.0,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.0,
+                "english": 0.0
+              },
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0,
+              "negative": 0,
+              "positive": 0,
+              "ties": 20
+            }
+          },
+          "intact": {
+            "intervals_above_cap": 0,
+            "max_interval": 0.0,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.0,
+                "english": 0.0
+              },
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0,
+              "negative": 0,
+              "positive": 0,
+              "ties": 20
+            }
+          },
+          "truncated": {
+            "intervals_above_cap": 0,
+            "max_interval": 0.0,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.0,
+                "english": 0.0
+              },
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0,
+              "negative": 0,
+              "positive": 0,
+              "ties": 20
+            }
+          }
+        },
+        "cap": {
+          "exchanged": {
+            "intervals_above_cap": 0,
+            "max_interval": 0.1732840588162436,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.09596912893892666,
+                "english": 0.13349915451015223
+              },
+              "ci95": [
+                0.09558543544896161,
+                0.13358716141985685
+              ],
+              "mean": 0.11473414172453947,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          },
+          "intact": {
+            "intervals_above_cap": 0,
+            "max_interval": 0.17328535839451276,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.0943413210392198,
+                "english": 0.13424218740091845
+              },
+              "ci95": [
+                0.096239204146707,
+                0.13248192381101342
+              ],
+              "mean": 0.1142917542200691,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          },
+          "truncated": {
+            "intervals_above_cap": 0,
+            "max_interval": 0.17326698364706242,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.08905601158455305,
+                "english": 0.12804672427767633
+              },
+              "ci95": [
+                0.08944362197191584,
+                0.12791098705526252
+              ],
+              "mean": 0.10855136793111468,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          }
+        },
+        "full": {
+          "exchanged": {
+            "intervals_above_cap": 33,
+            "max_interval": 11.14398085276396,
+            "worst": {
+              "by_domain": {
+                "chinese": 2.096759679263541,
+                "english": 3.9168219311594696
+              },
+              "ci95": [
+                2.1267450037384314,
+                3.9174952561486913
+              ],
+              "mean": 3.006790805211506,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          },
+          "intact": {
+            "intervals_above_cap": 35,
+            "max_interval": 11.788216352438152,
+            "worst": {
+              "by_domain": {
+                "chinese": 2.040944708158835,
+                "english": 4.3284384137383505
+              },
+              "ci95": [
+                2.150551690537753,
+                4.287635169762626
+              ],
+              "mean": 3.1846915609485924,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          },
+          "truncated": {
+            "intervals_above_cap": 33,
+            "max_interval": 9.164325414906523,
+            "worst": {
+              "by_domain": {
+                "chinese": 1.9265359200111831,
+                "english": 2.7551963905164767
+              },
+              "ci95": [
+                1.6019443308283585,
+                3.111938755204944
+              ],
+              "mean": 2.34086615526383,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          }
+        },
+        "half": {
+          "exchanged": {
+            "intervals_above_cap": 0,
+            "max_interval": 0.17124519570618374,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.06525453162673799,
+                "english": 0.10273773219733581
+              },
+              "ci95": [
+                0.06639850961501566,
+                0.10154281208548732
+              ],
+              "mean": 0.08399613191203692,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          },
+          "intact": {
+            "intervals_above_cap": 0,
+            "max_interval": 0.17096911769859513,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.06354937059482832,
+                "english": 0.10563450762606967
+              },
+              "ci95": [
+                0.06697184142083595,
+                0.10243415143415029
+              ],
+              "mean": 0.084591939110449,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          },
+          "truncated": {
+            "intervals_above_cap": 0,
+            "max_interval": 0.16301177662412453,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.05997067632092965,
+                "english": 0.09147228826418677
+              },
+              "ci95": [
+                0.058656160771178766,
+                0.09322362347440466
+              ],
+              "mean": 0.0757214822925582,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          }
+        },
+        "proposal": {
+          "exchanged": {
+            "intervals_above_cap": 0,
+            "max_interval": 0.17328663235752398,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.11901512325569148,
+                "english": 0.15614628651444318
+              },
+              "ci95": [
+                0.12082486711141378,
+                0.152607755338718
+              ],
+              "mean": 0.13758070488506735,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          },
+          "intact": {
+            "intervals_above_cap": 0,
+            "max_interval": 0.17328574570832583,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.12052153095074061,
+                "english": 0.16073560204239964
+              },
+              "ci95": [
+                0.127962541746199,
+                0.15266397535105156
+              ],
+              "mean": 0.14062856649657013,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          },
+          "truncated": {
+            "intervals_above_cap": 0,
+            "max_interval": 0.17323779898313563,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.11265812250828808,
+                "english": 0.15029626449924316
+              },
+              "ci95": [
+                0.11531951351632017,
+                0.14645439171572278
+              ],
+              "mean": 0.1314771935037656,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          }
+        },
+        "uncapped": {
+          "exchanged": {
+            "intervals_above_cap": 12,
+            "max_interval": 4.852030263919618,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.4533330040014599,
+                "english": 0.5526085989834673
+              },
+              "ci95": [
+                0.13674649918458343,
+                1.025861262174419
+              ],
+              "mean": 0.5029708014924636,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          },
+          "intact": {
+            "intervals_above_cap": 11,
+            "max_interval": 8.317766166821386,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.45170521499418415,
+                "english": 0.7790564660503355
+              },
+              "ci95": [
+                0.1316941010125702,
+                1.22178017876526
+              ],
+              "mean": 0.6153808405222598,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          },
+          "truncated": {
+            "intervals_above_cap": 10,
+            "max_interval": 4.852030263919618,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.4464707095457222,
+                "english": 0.4459627069427947
+              },
+              "ci95": [
+                0.11363795938232787,
+                0.9373201300801595
+              ],
+              "mean": 0.44621670824425863,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          }
+        }
+      },
+      "targets": 10240
+    },
+    "short": {
+      "contrasts": {
+        "buffer": {
+          "band95": [
+            -0.002369582027532423,
+            0.02851849561327317
+          ],
+          "by_domain": {
+            "chinese": 0.0039276194800441635,
+            "english": 0.022221294105696586
+          },
+          "ci95": [
+            -0.0003959849009364941,
+            0.030682733517062594
+          ],
+          "mean": 0.013074456792870373,
+          "negative": 16,
+          "positive": 4,
+          "ties": 0
+        },
+        "cap": {
+          "band95": [
+            -0.01539576747342497,
+            0.015492310167380622
+          ],
+          "by_domain": {
+            "chinese": 0.0001299849714809738,
+            "english": -3.3442277525321256e-05
+          },
+          "ci95": [
+            -0.00022385612333893984,
+            0.00040829570800399943
+          ],
+          "mean": 4.827134697782627e-05,
+          "negative": 13,
+          "positive": 7,
+          "ties": 0
+        },
+        "exchanged": {
+          "band95": [
+            -0.007627743438784725,
+            0.023260334202020866
+          ],
+          "by_domain": {
+            "chinese": 4.161754181083756e-05,
+            "english": 0.015590973221425306
+          },
+          "ci95": [
+            -2.6861769874265734e-05,
+            0.0232233029731021
+          ],
+          "mean": 0.007816295381618071,
+          "negative": 9,
+          "positive": 9,
+          "ties": 2
+        },
+        "full": {
+          "by_domain": {
+            "chinese": 0.0017700116616944372,
+            "english": -0.0035443454544077705
+          },
+          "ci95": [
+            -0.015098406138404158,
+            0.010387872977826344
+          ],
+          "mean": -0.0008871668963566674,
+          "negative": 5,
+          "positive": 15,
+          "ties": 0
+        },
+        "half": {
+          "band95": [
+            -0.013369901426513882,
+            0.017518176214291713
+          ],
+          "by_domain": {
+            "chinese": -1.1651075742282667e-05,
+            "english": 0.004159925863520113
+          },
+          "ci95": [
+            -0.00021188447973921452,
+            0.005963629447236874
+          ],
+          "mean": 0.0020741373938889147,
+          "negative": 14,
+          "positive": 6,
+          "ties": 0
+        },
+        "truncated": {
+          "band95": [
+            -0.007225434471653252,
+            0.023662643169152342
+          ],
+          "by_domain": {
+            "chinese": -4.2795113689810136e-05,
+            "english": 0.016480003811188897
+          },
+          "ci95": [
+            -0.0001005923893746604,
+            0.0242010778028782
+          ],
+          "mean": 0.008218604348749544,
+          "negative": 11,
+          "positive": 4,
+          "ties": 5
+        },
+        "uncapped": {
+          "by_domain": {
+            "chinese": -0.002561440275126976,
+            "english": -0.014313599674615832
+          },
+          "ci95": [
+            -0.01938303010903757,
+            -8.414462608872734e-05
+          ],
+          "mean": -0.008437519974871405,
+          "negative": 13,
+          "positive": 7,
+          "ties": 0
+        }
+      },
+      "criteria": {
+        "all_five": false,
+        "positive_lower_band": [],
+        "useful_beyond_131k": false
+      },
+      "levels": {
+        "buffer": {
+          "exchanged": {
+            "by_domain": {
+              "chinese": 4.790319626855605,
+              "english": 3.8830836568635845
+            },
+            "ci95": [
+              4.137740771544599,
+              4.528189120164065
+            ],
+            "mean": 4.3367016418595945,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          },
+          "intact": {
+            "by_domain": {
+              "chinese": 4.790319626855605,
+              "english": 3.8830836568635845
+            },
+            "ci95": [
+              4.137740771544599,
+              4.528189120164065
+            ],
+            "mean": 4.3367016418595945,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          },
+          "truncated": {
+            "by_domain": {
+              "chinese": 4.790319626855605,
+              "english": 3.8830836568635845
+            },
+            "ci95": [
+              4.137740771544599,
+              4.528189120164065
+            ],
+            "mean": 4.3367016418595945,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          }
+        },
+        "cap": {
+          "exchanged": {
+            "by_domain": {
+              "chinese": 4.7865857946290475,
+              "english": 3.876167876188421
+            },
+            "ci95": [
+              4.1307426737412465,
+              4.5244426098640105
+            ],
+            "mean": 4.331376835408735,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          },
+          "intact": {
+            "by_domain": {
+              "chinese": 4.786521992347042,
+              "english": 3.860828920480363
+            },
+            "ci95": [
+              4.1273704496574455,
+              4.5126075573090745
+            ],
+            "mean": 4.323675456413703,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          },
+          "truncated": {
+            "by_domain": {
+              "chinese": 4.7865010108469646,
+              "english": 3.8771427898574506
+            },
+            "ci95": [
+              4.131457945470529,
+              4.525242530656381
+            ],
+            "mean": 4.3318219003522085,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          }
+        },
+        "full": {
+          "exchanged": {
+            "by_domain": {
+              "chinese": 4.788419039835908,
+              "english": 3.881906711623268
+            },
+            "ci95": [
+              4.134209205791662,
+              4.529000445548975
+            ],
+            "mean": 4.335162875729589,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          },
+          "intact": {
+            "by_domain": {
+              "chinese": 4.788162019037257,
+              "english": 3.8573180173034807
+            },
+            "ci95": [
+              4.128259952319851,
+              4.508742235811095
+            ],
+            "mean": 4.322740018170369,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          },
+          "truncated": {
+            "by_domain": {
+              "chinese": 4.787718131289123,
+              "english": 3.8796080240888076
+            },
+            "ci95": [
+              4.132566029273056,
+              4.5277512859832365
+            ],
+            "mean": 4.333663077688965,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          }
+        },
+        "half": {
+          "exchanged": {
+            "by_domain": {
+              "chinese": 4.786406052154986,
+              "english": 3.8769105998636517
+            },
+            "ci95": [
+              4.131273736688098,
+              4.52511650758705
+            ],
+            "mean": 4.331658326009319,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          },
+          "intact": {
+            "by_domain": {
+              "chinese": 4.786380356299818,
+              "english": 3.8650222886214083
+            },
+            "ci95": [
+              4.128130567639808,
+              4.515168616162156
+            ],
+            "mean": 4.325701322460614,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          },
+          "truncated": {
+            "by_domain": {
+              "chinese": 4.786366648632901,
+              "english": 3.87785341315094
+            },
+            "ci95": [
+              4.131536975434804,
+              4.525886863421267
+            ],
+            "mean": 4.33211003089192,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          }
+        },
+        "proposal": {
+          "exchanged": {
+            "by_domain": {
+              "chinese": 4.786433624917372,
+              "english": 3.8764533359793134
+            },
+            "ci95": [
+              4.130918982938159,
+              4.524470383702223
+            ],
+            "mean": 4.331443480448343,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          },
+          "intact": {
+            "by_domain": {
+              "chinese": 4.786392007375562,
+              "english": 3.8608623627578886
+            },
+            "ci95": [
+              4.127365307005568,
+              4.512521176422087
+            ],
+            "mean": 4.323627185066725,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          },
+          "truncated": {
+            "by_domain": {
+              "chinese": 4.786349212261872,
+              "english": 3.877342366569077
+            },
+            "ci95": [
+              4.131217429545239,
+              4.525278480096528
+            ],
+            "mean": 4.331845789415475,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          }
+        },
+        "uncapped": {
+          "exchanged": {
+            "by_domain": {
+              "chinese": 4.783970412207917,
+              "english": 3.8724390978703247
+            },
+            "ci95": [
+              4.126120787475221,
+              4.523183684375697
+            ],
+            "mean": 4.328204755039121,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          },
+          "intact": {
+            "by_domain": {
+              "chinese": 4.783830567100434,
+              "english": 3.8465487630832724
+            },
+            "ci95": [
+              4.118290912467111,
+              4.503049607164808
+            ],
+            "mean": 4.315189665091854,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          },
+          "truncated": {
+            "by_domain": {
+              "chinese": 4.783809737292939,
+              "english": 3.8739234938876117
+            },
+            "ci95": [
+              4.126338885630767,
+              4.523383049565069
+            ],
+            "mean": 4.328866615590275,
+            "negative": 0,
+            "positive": 20,
+            "ties": 0
+          }
+        }
+      },
+      "observed": {
+        "changed": 956,
+        "largest_gap": 1.0,
+        "lowest_allowance": 9.76917005944755e-07,
+        "max_error": {
+          "allowance": 3.885780586188048e-16,
+          "alpha": 1.4432899320127035e-15,
+          "buffer": 1.7763568394002505e-15,
+          "cap": 1.7763568394002505e-15,
+          "full": 3.552713678800501e-15,
+          "gap": 5.551115123125783e-16,
+          "half": 1.7763568394002505e-15,
+          "proposal": 1.7763568394002505e-15,
+          "uncapped": 3.9968028886505635e-15
+        },
+        "mean_weight_over_changes": 0.34006491642182585,
+        "partial_overlap": 939,
+        "recipients": 40,
+        "takes_full": 226,
+        "targets": 10240
+      },
+      "pairs": 20,
+      "radius": 0.015444038820402796,
+      "recipients": 40,
+      "risk": {
+        "buffer": {
+          "exchanged": {
+            "intervals_above_cap": 0,
+            "max_interval": 0.0,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.0,
+                "english": 0.0
+              },
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0,
+              "negative": 0,
+              "positive": 0,
+              "ties": 20
+            }
+          },
+          "intact": {
+            "intervals_above_cap": 0,
+            "max_interval": 0.0,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.0,
+                "english": 0.0
+              },
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0,
+              "negative": 0,
+              "positive": 0,
+              "ties": 20
+            }
+          },
+          "truncated": {
+            "intervals_above_cap": 0,
+            "max_interval": 0.0,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.0,
+                "english": 0.0
+              },
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "mean": 0.0,
+              "negative": 0,
+              "positive": 0,
+              "ties": 20
+            }
+          }
+        },
+        "cap": {
+          "exchanged": {
+            "intervals_above_cap": 0,
+            "max_interval": 0.17328404346466575,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.0963578738684272,
+                "english": 0.13308388111062502
+              },
+              "ci95": [
+                0.09549377604714737,
+                0.1335843658287276
+              ],
+              "mean": 0.11472087748952611,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          },
+          "intact": {
+            "intervals_above_cap": 0,
+            "max_interval": 0.1732853574313868,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.09484026793028126,
+                "english": 0.13393575966861068
+              },
+              "ci95": [
+                0.09634367819962045,
+                0.1325854800549638
+              ],
+              "mean": 0.11438801379944599,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          },
+          "truncated": {
+            "intervals_above_cap": 0,
+            "max_interval": 0.17327259762266722,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.08941625664382666,
+                "english": 0.1276640980678258
+              },
+              "ci95": [
+                0.08933837739596447,
+                0.12807101355905015
+              ],
+              "mean": 0.10854017735582625,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          }
+        },
+        "full": {
+          "exchanged": {
+            "intervals_above_cap": 33,
+            "max_interval": 11.1383862306081,
+            "worst": {
+              "by_domain": {
+                "chinese": 2.136839581203875,
+                "english": 3.7671364145051456
+              },
+              "ci95": [
+                2.070659785030485,
+                3.876511233605201
+              ],
+              "mean": 2.95198799785451,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          },
+          "intact": {
+            "intervals_above_cap": 35,
+            "max_interval": 11.787546225389626,
+            "worst": {
+              "by_domain": {
+                "chinese": 2.0824937513390074,
+                "english": 4.296783028103225
+              },
+              "ci95": [
+                2.1414523029704773,
+                4.311110617104585
+              ],
+              "mean": 3.1896383897211162,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          },
+          "truncated": {
+            "intervals_above_cap": 33,
+            "max_interval": 9.497523329497042,
+            "worst": {
+              "by_domain": {
+                "chinese": 1.9671463904143773,
+                "english": 2.6231758249976083
+              },
+              "ci95": [
+                1.5533898700130269,
+                3.081058739984493
+              ],
+              "mean": 2.295161107705993,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          }
+        },
+        "half": {
+          "exchanged": {
+            "intervals_above_cap": 0,
+            "max_interval": 0.17122977045935428,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.06572927324586196,
+                "english": 0.10146590008528919
+              },
+              "ci95": [
+                0.0658928492209154,
+                0.10129855525987844
+              ],
+              "mean": 0.0835975866655756,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          },
+          "intact": {
+            "intervals_above_cap": 0,
+            "max_interval": 0.17093635875557356,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.06407273052876818,
+                "english": 0.1051264676990237
+              },
+              "ci95": [
+                0.0666948353711961,
+                0.10261873360534929
+              ],
+              "mean": 0.08459959911389595,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          },
+          "truncated": {
+            "intervals_above_cap": 0,
+            "max_interval": 0.15756380582800664,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.06046270483666312,
+                "english": 0.0903920848723551
+              },
+              "ci95": [
+                0.05830385064619997,
+                0.09310727270849564
+              ],
+              "mean": 0.07542739485450912,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          }
+        },
+        "proposal": {
+          "exchanged": {
+            "intervals_above_cap": 0,
+            "max_interval": 0.1732866267677194,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.11906077857542088,
+                "english": 0.15585074316092426
+              },
+              "ci95": [
+                0.12041147506412224,
+                0.1526477821305554
+              ],
+              "mean": 0.13745576086817257,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          },
+          "intact": {
+            "intervals_above_cap": 0,
+            "max_interval": 0.17328581822297948,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.12074714011001464,
+                "english": 0.16079849398070045
+              },
+              "ci95": [
+                0.12803947883913236,
+                0.152829520186822
+              ],
+              "mean": 0.14077281704535755,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          },
+          "truncated": {
+            "intervals_above_cap": 0,
+            "max_interval": 0.173188792638432,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.11283780875563154,
+                "english": 0.14996304710091046
+              },
+              "ci95": [
+                0.11493525620856547,
+                0.14653422070959918
+              ],
+              "mean": 0.131400427928271,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          }
+        },
+        "uncapped": {
+          "exchanged": {
+            "intervals_above_cap": 12,
+            "max_interval": 4.852030263919618,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.45180145423136303,
+                "english": 0.5487471189975694
+              },
+              "ci95": [
+                0.1374159708540837,
+                1.0192002925011832
+              ],
+              "mean": 0.5002742866144663,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          },
+          "intact": {
+            "intervals_above_cap": 11,
+            "max_interval": 8.329006977057766,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.45028387520953717,
+                "english": 0.7792675252257004
+              },
+              "ci95": [
+                0.1322757097282717,
+                1.2208778519954435
+              ],
+              "mean": 0.6147757002176187,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          },
+          "truncated": {
+            "intervals_above_cap": 10,
+            "max_interval": 4.852030263919618,
+            "worst": {
+              "by_domain": {
+                "chinese": 0.4449109250951375,
+                "english": 0.44621436991798386
+              },
+              "ci95": [
+                0.11375397981671852,
+                0.9357512962931636
+              ],
+              "mean": 0.4455626475065607,
+              "negative": 0,
+              "positive": 20,
+              "ties": 0
+            }
+          }
+        }
+      },
+      "targets": 10240
+    }
+  },
+  "seed": 42,
+  "step": 11650,
+  "torch": "2.8.0a0+5228986c39.nv25.06",
+  "version": "mass-floor-v1"
+}

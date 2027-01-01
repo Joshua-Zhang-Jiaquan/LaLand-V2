@@ -1,5 +1,11 @@
 # Comparing one and two reads at a common training budget
 
+## Interim measurement after 262K training
+
+The [step 11,650 comparison](TABLES.md) puts F2 ahead of F1 by 0.3879% at equal positions and by 0.3406% [+0.1581%, +0.5211%] at equal retained optimizer time. The point estimate falls short of the 0.5% target and the interval spans that target. Using the earlier saved F2 checkpoint alone gives +0.0204% [−0.2387%, +0.2640%]. The interpolated value depends on the shape between checkpoints.
+
+H2 trails H1 by 2.294% on the same interpolated clock. Both comparisons use 16K language loss. The [separate constructed results](../window_gain/SUMMARY.md) test prediction at the full trained width. The primary comparison remains fixed at step 11,778.
+
 The [design](DESIGN.md) fixes the checkpoint grids, two clocks and estimands before any of these stages close. [Replay](run.py) reconstructs each four-reader development comparison on the corresponding grid and checks the [training log](clocks.py) through its last step. A missing save, a changed interval or a missing member of a pair blocks the calculation. A later stage can finish independently of an earlier report.
 
 ## First stage endpoint at 131K

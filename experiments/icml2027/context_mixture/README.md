@@ -1,5 +1,9 @@
 # Mixing context lengths with the same weights
 
+## Sixth stop at 8.926B positions
+
+The [latest 262K evidence](evidence/step-11650.json) shows the same split. On ordinary text the F2 mixture scored 3.67457 nats per token and improved over both fixed views. On the 40 packed histories it scored 4.46845 and beat 4K on 13 histories. Its mean gain over 4K was +0.00198 [−0.01022, +0.01418]. Removing the three largest gains changed the estimate to −0.00058. Neither panel showed a clear additional advantage for F2's second query over F1's single query. Each mixture consumes predictions at both lengths, so this result cannot establish serving efficiency.
+
 The [development table](TABLES.md) compares a causal posterior over two context lengths with using either length alone. The [design](DESIGN.md) fixes the final 524K evaluation at step 11,778 as primary. Only originally scheduled development scores enter the analysis.
 
 ## First five stops

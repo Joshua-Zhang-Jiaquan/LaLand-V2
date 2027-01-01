@@ -979,3 +979,7 @@ The [four original runs](DAY-2027-01-01.md#0404-utc--four-mib-for-the-524k-conti
 ## 2027-01-01 04:43 UTC
 
 [Two continuous training sources](DAY-2027-01-01.md#0443-utc--two-real-sources-beyond-262k) both disfavored extending F2 from 262,144 to 266,240 positions. The controlled opening swap had opposite signs on the two sources. Registered a separate conditional test of the remote key and value association. Two-rank CPU trajectories matched across both reuse optimizations. Three original readers continue at 524K and H2 at 262K.
+
+## 2027-01-01 05:20 UTC
+
+[Four matched 262K endpoints](DAY-2027-01-01.md#0520-utc--all-four-262k-results) put F2 first on ordinary language loss, with an estimated gain of 0.3406% over F1 at common optimizer cost. H2 led on revisions with 35 correct of 40. Each reader retrieved all original facts but lost to a 4K crop on packed text. The common 4K text panel still favored Qwen3.5-4B on every text. Three readers trained at 524K and H2 queued.

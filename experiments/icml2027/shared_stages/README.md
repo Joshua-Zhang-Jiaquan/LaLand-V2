@@ -1,5 +1,19 @@
 # F2 against Qwen3.5-4B on identical text
 
+## All four readers at step 11,650
+
+On the [same 16 development texts](evidence/all-11650.json), Qwen3.5-4B beat every reader on every text. Each score averages the four domain ratios of total loss in bits to total UTF-8 target bytes. Lower is better.
+
+| Model | Native | Online cache | Native difference from Qwen [paired 95%] |
+|---|---:|---:|---:|
+| Qwen3.5-4B | 0.56448 | 0.56319 | Reference |
+| F1 | 1.29546 | 1.16171 | +0.73098 [+0.61056, +0.89426] |
+| F2 | 1.30189 | 1.16632 | +0.73741 [+0.62670, +0.89680] |
+| H1 | 1.33584 | 1.20759 | +0.77136 [+0.66386, +0.90982] |
+| H2 | 1.37066 | 1.22269 | +0.80618 [+0.68481, +0.96702] |
+
+F1 minus F2 was −0.00643 [−0.02945, +0.00559]. The tiny 4K panel leaves the order uncertain. F2 led on the separate [ordinary 16K evaluation](../wide_language/TABLES.md), which uses a different population and token loss. H1 minus H2 here was −0.03482 [−0.06793, −0.01240].
+
 [Score trajectory through step 11,650](TRAJECTORY.md) · [F2 measurements](evidence/f2-11650.json) · [Training record](../boundary_snapshot/evidence/F2-11650.json)
 
 **Qwen3.5-4B still led on all 16 texts.** F2 narrowed its native gap on all 16 between steps 9,728 and 11,650. Its mean improvement was 0.05394 bits per UTF-8 target byte [0.03572, 0.08316]. The same small 4K panel is used repeatedly. No long-context inference follows from this comparison.

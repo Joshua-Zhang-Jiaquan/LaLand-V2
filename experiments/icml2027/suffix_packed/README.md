@@ -1,5 +1,16 @@
 # Exact continuation candidates in one 64-bit word per position
 
+## Ordered lookups on the F2 development panel
+
+At step 11,650 the [2 MiB array](verified-11650.json) reproduced all 20,480 lookups after 20,971,520 appends over 40 original and 40 exchanged histories. The two independent runs produced the same aggregate bytes. There were 2,875 nonempty lookups and 6,359 returned postings. The [paired protocol](REPLAY.md) checks posting order and shorter views against the original lookup and a direct scan. It uses the archived [tracking predictions](../copy_path/EXPLORATORY.md). It tests index correctness, without a claim of faster inference or greater accuracy.
+
+~~~sh
+python -BS -m suffix_packed.panel_check suffix_packed/verified-11650.json \
+    --expected bcf9672f430582d701f254d52085c2ca2ed616731f58a8832d0940ee0ca37be8 \
+    --tracking copy_path/trained-11650.json \
+    --parent 251c14d472352dc24cb3729bb96efe031544e3ac90147fb5cf36de7308306ffe
+~~~
+
 **Both implementations need 4 MiB of arrays at 524,288 tokens.** They returned the same IDs, order, offsets and lengths as the existing [14 MiB native index](../suffix_native/README.md) in the measured streams. Use eager removal as the compact reference for future experiments. The [CPU trials](TABLES.md) show a memory tradeoff. Neither candidate met its own criterion for lower online CPU time. Existing training, scoring and serving entry points are unchanged.
 
 | At 524,288 on the doubled stream | First variant | Follow-up |

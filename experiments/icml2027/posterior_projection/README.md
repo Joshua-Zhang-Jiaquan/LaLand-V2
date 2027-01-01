@@ -1,5 +1,14 @@
 # Predicting with a constrained sparse posterior
 
+## Step 11,650 on constructed histories
+
+The [development comparison](DEVELOPMENT.md) gives the projection a gain of −0.000029 nats per target over the matched scalar control. The simultaneous band [−0.015337, +0.015280] spans zero. No superiority claim follows for projecting individual sparse weights. The average gain over the near posterior changes sign after removing the three strongest gains.
+
+~~~sh
+python -BS -m posterior_projection.table posterior_projection/development.json \
+    --sha256 c4d33049d30f3ce85d609f24b96af4208e0b0f7a6fa502bfd92f26992435483e | cmp - posterior_projection/DEVELOPMENT.md
+~~~
+
 [Design and decision criteria](DESIGN.md) · [Prediction](reader.py) · [Paired analysis](analysis.py) · [Source verification](run.py)
 
 The full suffix predictor can help a few examples while assigning too little probability to recent matches. We project the *uncapped posterior* onto a set of distributions that preserve a minimum share of the near predictor's component weights. This uses one unchanged neural forecast and a single lookup with at most four successors. The line control scales every correction by the same fraction. The projection can preserve one local component while reallocating mass between others.

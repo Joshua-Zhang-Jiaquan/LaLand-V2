@@ -1,32 +1,128 @@
 """One local NCCL group on eight H100 devices. No scheduler or data access."""
 
 from math import isclose
+import os
 from pathlib import Path
+import re
 import shutil
 
 from vocab_qualify.protocol import check
+
+_PROC = Path("/proc")
+
+
+def _path(text):
+    path = Path(text)
+    check(
+        path.anchor == "/" and str(path) == text and ".." not in path.parts and "\0" not in text,
+        "unsafe cgroup path",
+    )
+    return path
+
+
+def _mount_path(text):
+    # mountinfo quotes spaces, tabs, newlines and backslashes as octal.
+    check(not re.search(r"\\(?!(?:040|011|012|134))", text), "invalid mount escape")
+    return _path(re.sub(r"\\([0-7]{3})", lambda m: chr(int(m[1], 8)), text))
+
+
+def _membership():
+    groups = {}
+    for line in (_PROC / "self/cgroup").read_text().splitlines():
+        number, controllers, member = line.split(":", 2)
+        check(number.isdecimal(), "invalid cgroup hierarchy")
+        if number == "0" and not controllers:
+            kind = "cgroup2"
+        elif "memory" in controllers.split(",") and number != "0":
+            kind = "cgroup"
+        else:
+            continue
+        check(kind not in groups, "duplicate memory hierarchy")
+        groups[kind] = _path(member)
+    check(groups, "missing process memory hierarchy")
+    # In hybrid mode a controller bound to v1 cannot also govern memory in v2.
+    kind = "cgroup" if "cgroup" in groups else "cgroup2"
+    return kind, groups[kind]
+
+
+def _levels(kind, member):
+    """Find the calling process, including bind mounts and namespaced roots."""
+    pid = str(os.getpid())
+    found = False
+    for line in (_PROC / "self/mountinfo").read_text().splitlines():
+        left, right = line.split(" - ", 1)
+        fs, _, options = right.split()[:3]
+        if fs != kind or (fs == "cgroup" and "memory" not in options.split(",")):
+            continue
+        root, mount = map(_mount_path, left.split()[3:5])
+        # A private cgroup namespace may report membership relative to /
+        # even though this mount exposes only a subtree. Prove either mapping.
+        for base in dict.fromkeys((root, Path("/"))):
+            if not member.is_relative_to(base):
+                continue
+            leaf = mount / member.relative_to(base)
+            procs = leaf / "cgroup.procs"
+            check(leaf.resolve() == leaf and not procs.is_symlink(), "redirected cgroup")
+            if not procs.is_file():
+                continue
+            with procs.open() as stream:
+                if not any(line.strip() == pid for line in stream):
+                    continue
+            found = True
+            while True:
+                yield leaf, leaf == mount and root == Path("/")
+                if leaf == mount:
+                    break
+                leaf = leaf.parent
+            # Check any wider alias too. Ancestors hidden on every mount
+            # still need independent host-side headroom checks.
+            break
+    check(found, "cannot locate worker memory cgroup")
+
+
+def _bytes(value):
+    check(value.isascii() and value.isdecimal(), "invalid cgroup memory counter")
+    return int(value)
+
+
+def _available():
+    entries = re.findall(
+        r"^MemAvailable:[ \t]+([0-9]+)[ \t]+kB$", (_PROC / "meminfo").read_text(), re.M
+    )
+    check(len(entries) == 1, "missing or ambiguous host memory")
+    available = int(entries[0]) * 1024
+    kind, member = _membership()
+    v2 = kind == "cgroup2"
+    for folder, root in _levels(kind, member):
+        cap = folder / ("memory.max" if v2 else "memory.limit_in_bytes")
+        current = folder / ("memory.current" if v2 else "memory.usage_in_bytes")
+        check(not cap.is_symlink() and not current.is_symlink(), "redirected memory counter")
+        if v2 and not cap.exists() and not current.exists():
+            # The real v2 root and subtrees without the memory controller
+            # have no local counters. Their visible ancestors still count.
+            controllers = folder / "cgroup.controllers"
+            check(
+                controllers.is_file()
+                and not controllers.is_symlink()
+                and (root or "memory" not in controllers.read_text().split()),
+                "missing v2 memory controls",
+            )
+            continue
+        check(cap.is_file() and current.is_file(), "incomplete memory controls")
+        usage = _bytes(current.read_text().strip())
+        limit = cap.read_text().strip()
+        if v2 and limit == "max":
+            continue
+        available = min(available, _bytes(limit) - usage)
+    check(_membership() == (kind, member), "worker changed memory hierarchy")
+    return available
 
 
 def capacity():
     # Include worst-case tmpfs backing in the node-wide minimum, also on overlayfs.
     check(shutil.disk_usage("/tmp").free >= 50 * 2**30, "insufficient scratch space")
-    host = next(
-        int(s.split()[1]) * 1024
-        for s in Path("/proc/meminfo").read_text().splitlines()
-        if s.startswith("MemAvailable:")
-    )
-    mounts = (
-        ("/sys/fs/cgroup", "memory.max", "memory.current"),
-        ("/sys/fs/cgroup/memory", "memory.limit_in_bytes", "memory.usage_in_bytes"),
-    )
-    for base, cap, used in mounts:
-        root = Path(base)
-        if (root / cap).exists():
-            limit = (root / cap).read_text().strip()
-            if limit != "max":
-                host = min(host, int(limit) - int((root / used).read_text()))
     check(
-        host >= 64 * 2**30,
+        _available() >= 64 * 2**30,
         "host memory too low for checkpoint and worst-case witnesses",
     )
 

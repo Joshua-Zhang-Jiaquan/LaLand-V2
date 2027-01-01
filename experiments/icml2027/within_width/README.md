@@ -1,5 +1,11 @@
 # What changed at a fixed training width?
 
+## Final 136 updates at 262K
+
+The [matched comparison](evidence/step-11650.json) spans 570,425,344 more positions. At full width each reader still lost to its 4K crop. F2's penalty fell by 0.00164 nats per target [−0.00062, +0.00386]. F1's fell by 0.00178. The difference in those improvements was −0.00015 [−0.00329, +0.00303]. H2's penalty fell by 0.00319 [+0.00034, +0.00623]. The difference from H1 was −0.00117 [−0.00560, +0.00349]. These paired intervals are exploratory.
+
+On edited facts, F2 lost five correct revisions and gained none. H2 gained one and lost two, finishing with 35 correct answers out of 40. Every reader retained all 40 original facts, and none reproduced them after removal. The [fixed 131K check](../fixed_131/FINAL.md) keeps the length of the input constant across three training stages.
+
 [Observed changes and transitions at 65K](evidence/step-10882.json) · [Interpretation](../stage_65/README.md)
 
 Compare each reader after its initial 120 updates with the same reader at

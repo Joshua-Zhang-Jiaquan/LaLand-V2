@@ -1,5 +1,16 @@
 # Share the forecast that both context lengths already support
 
+## Development comparison at step 11,650
+
+With a 4K neural input, the [component floor](DEVELOPMENT.md) kept every observed span within a quarter bit of excess over the local posterior. The largest excess was 0.1732858 nats. The full posterior breached that limit on 35 of 40 histories. Its largest excess was 11.7875 nats. This is a meaningful difference in worst-case loss on the measured histories.
+
+The component floor reached 4.323627 nats per target. It beat the near posterior on four of 20 pairs. Its joint criterion failed. The [additional projection](../posterior_projection/DEVELOPMENT.md) did not establish a lower mean loss than the matched scalar rule. Both results are exploratory.
+
+~~~sh
+python -BS -m mass_floor.table --development short_report_262/trained-11650.json \
+    --sha256 b86c55aed2877fd1bccff3653a3f726b62f621d3c8503ade544fe5b08a5fca2b | cmp - mass_floor/DEVELOPMENT.md
+~~~
+
 [Registered hypothesis and bound](DESIGN.md) · [Online calculation](reader.py) · [High precision reference](../mass_reference/__init__.py) · [Paired analysis](stats.py)
 
 The [eight-token rule](../interval_copy/README.md) almost eliminated costly spans on the F2 training sample. It also missed many opportunities to copy. This experiment keeps all the matching rules of the original two suffix predictors. It asks how far to move from a near prediction toward the full one while limiting losses on any contiguous span. The primary comparison is a 4K neural input with a 262K index. The older 131K training measurements are descriptive.

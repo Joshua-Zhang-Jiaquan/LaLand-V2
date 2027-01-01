@@ -1,5 +1,9 @@
 # Audit the 4K neural reader with a 262K index
 
+## Step 11,650
+
+The [paired results](TABLES.md) compare ten paths on 10,240 predictions. The 4K neural reader with a 262K index beat the native 262K reader on all 20 reciprocal pairs. Relative to the same 4K reader with a local index, just three pairs improved. Removing those three reverses the mean difference. The joint test and both requirements for distant evidence remain unmet. This finding motivates separate controls for [risk on a contiguous span](../mass_floor/DEVELOPMENT.md) and [a run of consecutive copies](../copy_path/EXPLORATORY.md).
+
 Use the [registered protocol](../short_reader_262/DESIGN.md) and the existing [capture and replay instructions](../short_reader_262/README.md). This package accepts a case-free aggregate for cycle-four F2 at step 11,650. It reads only the specified JSON and public files in this checkout. Supply the SHA-256 of the aggregate bytes from a separate witness. The private archive receipt identifies a different object.
 
 From `experiments/icml2027`, use the following command for the final table. It prints Markdown to stdout only after the checks pass. Save the output beside this README for working relative links.

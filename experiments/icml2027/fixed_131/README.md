@@ -1,5 +1,16 @@
 # Matched 131K histories at three stages
 
+## After the 262K stage
+
+At [step 11,650](FINAL.md), F2's mean 131K loss was 4.48994 versus 4.47043 on the same targets with 4K. All four readers retained a penalty. For F2 the penalty decreased by 0.00315 nats per target over the two longer stages. The simultaneous interval [−0.00833, +0.01464] includes zero. Relative to F1 the estimated improvement was −0.00060 [−0.01208, +0.01089]. These comparisons do not establish that two queries increased the value of the older tokens.
+
+To reproduce the last panel from public records, run the following from `experiments/icml2027`.
+
+~~~sh
+python -B -m fixed_131.table --step 11650 \
+    --sha256 1db191fa275bcc25edc154e6cd0fae42225960d440bdfd85560bd1256365b26e | cmp - fixed_131/FINAL.md
+~~~
+
 [Questions fixed before the 262K endpoints](DESIGN.md) · [Source of promotion decisions](../cycle_four_audit/README.md) · [Comparison during one training width](../within_width/README.md)
 
 Compare a fixed set of development predictions from the 65K, 131K and 262K gates. On the same targets, a change in the 131K loss can reflect the model's general learning. Subtract the change seen at 4K to isolate the change in the measured value of longer input. Compare this change between F2 and F1, and separately between H2 and H1. The additional query and an extra iterative state update are different mechanisms. The comparisons here concern querying.
@@ -12,7 +23,7 @@ The [matched panel](TABLES.md) shows higher loss on full 131K histories for all 
 
 The gain from seeing 131K instead of 4K improved by 0.00025 for F2. Its extra change relative to F1 was −0.00016 with a simultaneous 95% band of [−0.01166, 0.01134]. The corresponding H2 versus H1 estimate, −0.00954, excluded zero pointwise but included zero in the simultaneous band. There is no reliable evidence that a second query learned to make better use of these older tokens.
 
-The four contrasts in each family use the same paired histories at each length. The same examples will be scored at step 11,650 using the mandatory additional 131K report. These measurements are exploratory. Continued training also increases total exposure.
+The four contrasts in each family use the same paired histories at each length. The same examples were scored at step 11,650 using the additional 131K report. These measurements are exploratory. Continued training also increases total exposure.
 
 ## Reproduction
 

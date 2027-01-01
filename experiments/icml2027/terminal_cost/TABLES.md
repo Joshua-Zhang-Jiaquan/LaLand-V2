@@ -34,4 +34,32 @@ Both endpoints cover 7,852,516,352 positions. Overhead compares the two-read end
 | H2 vs H1 | Trainer later | -2.2322% [-2.5814%, -1.8996%] | no / no | no / no | -0.086630 [-0.099226, -0.074510] | -0.087502 [-0.100420, -0.075325] | +0.000872 [-0.001988, +0.003712] |
 | H2 vs H1 | Trainer estimated | -2.2771% [-2.6323%, -1.9401%] | no / no | no / no | -0.088372 [-0.101107, -0.076109] | -0.089413 [-0.102485, -0.077138] | +0.001041 [-0.001800, +0.003838] |
 
+## Interim at step 11,650 after training at width 262,144
+
+Both endpoints cover 8,926,258,176 positions. Overhead compares the two-read endpoint with the one-read endpoint.
+
+| Pair | Clock | One read (h) | Two reads (h) | Overhead | Budget (h) | One-read bracket | Two-read bracket | Caution |
+|---|---|---:|---:|---:|---:|---|---|---|
+| F2 vs F1 | Optimizer | 172.771987 | 175.226402 | +2.454415 h (+1.421%) | 172.771987 | 11,650 · 8,926,258,176 · 172.771987 h (exact) | 11,520 · 8,380,998,656 · 154.660819 h → 11,648 · 8,917,869,568 · 174.908080 h (w 0.894500) | — |
+| F2 vs F1 | Trainer | 183.926019 | 185.677774 | +1.751755 h (+0.952%) | 183.926019 | 11,650 · 8,926,258,176 · 183.926019 h (exact) | 11,520 · 8,380,998,656 · 164.770608 h → 11,648 · 8,917,869,568 · 185.050592 h (w 0.944548) | — |
+| H2 vs H1 | Optimizer | 177.035876 | 179.489427 | +2.453550 h (+1.386%) | 177.035876 | 11,650 · 8,926,258,176 · 177.035876 h (exact) | 11,520 · 8,380,998,656 · 158.539282 h → 11,648 · 8,917,869,568 · 179.166563 h (w 0.896705) | — |
+| H2 vs H1 | Trainer | 187.050707 | 189.524579 | +2.473871 h (+1.323%) | 187.050707 | 11,650 · 8,926,258,176 · 187.050707 h (exact) | 11,520 · 8,380,998,656 · 167.877230 h → 11,648 · 8,917,869,568 · 188.843712 h (w 0.914482) | — |
+
+| Pair | Comparison | Relative gain | Zero (point / lower) | Target (point / lower) | 16K | 4K | 16K minus 4K |
+|---|---|---|---|---|---|---|---|
+| F2 vs F1 | Same positions | +0.3879% [+0.2061%, +0.5658%] | yes / yes | no / no | +0.014360 [+0.007589, +0.021029] | +0.014291 [+0.007642, +0.021014] | +0.000068 [-0.001822, +0.001858] |
+| F2 vs F1 | Optimizer earlier | +0.0204% [-0.2387%, +0.2640%] | yes / no | no / no | +0.000756 [-0.008821, +0.009823] | +0.000551 [-0.008800, +0.009497] | +0.000206 [-0.001746, +0.002014] |
+| F2 vs F1 | Optimizer later | +0.3783% [+0.1969%, +0.5568%] | yes / yes | no / no | +0.014005 [+0.007265, +0.020704] | +0.013929 [+0.007239, +0.020667] | +0.000076 [-0.001805, +0.001872] |
+| F2 vs F1 | Optimizer estimated | +0.3406% [+0.1581%, +0.5211%] | yes / yes | no / no | +0.012607 [+0.005834, +0.019331] | +0.012518 [+0.005772, +0.019291] | +0.000089 [-0.001779, +0.001882] |
+| F2 vs F1 | Trainer earlier | +0.0204% [-0.2387%, +0.2640%] | yes / no | no / no | +0.000756 [-0.008821, +0.009823] | +0.000551 [-0.008800, +0.009497] | +0.000206 [-0.001746, +0.002014] |
+| F2 vs F1 | Trainer later | +0.3783% [+0.1969%, +0.5568%] | yes / yes | no / no | +0.014005 [+0.007265, +0.020704] | +0.013929 [+0.007239, +0.020667] | +0.000076 [-0.001805, +0.001872] |
+| F2 vs F1 | Trainer estimated | +0.3585% [+0.1772%, +0.5378%] | yes / yes | no / no | +0.013270 [+0.006525, +0.019974] | +0.013187 [+0.006468, +0.019938] | +0.000083 [-0.001788, +0.001876] |
+| H2 vs H1 | Same positions | -2.2324% [-2.6138%, -1.8738%] | no / no | no / no | -0.085640 [-0.099107, -0.072541] | -0.086696 [-0.100124, -0.073580] | +0.001056 [-0.001873, +0.003914] |
+| H2 vs H1 | Optimizer earlier | -2.6572% [-3.0774%, -2.2489%] | no / no | no / no | -0.101935 [-0.116964, -0.086975] | -0.102986 [-0.117884, -0.088373] | +0.001051 [-0.001884, +0.003942] |
+| H2 vs H1 | Optimizer later | -2.2518% [-2.6290%, -1.8947%] | no / no | no / no | -0.086384 [-0.099748, -0.073361] | -0.087369 [-0.100659, -0.074352] | +0.000985 [-0.001918, +0.003877] |
+| H2 vs H1 | Optimizer estimated | -2.2937% [-2.6745%, -1.9319%] | no / no | no / no | -0.087990 [-0.101354, -0.074856] | -0.088982 [-0.102273, -0.075912] | +0.000992 [-0.001904, +0.003862] |
+| H2 vs H1 | Trainer earlier | -2.6572% [-3.0774%, -2.2489%] | no / no | no / no | -0.101935 [-0.116964, -0.086975] | -0.102986 [-0.117884, -0.088373] | +0.001051 [-0.001884, +0.003942] |
+| H2 vs H1 | Trainer later | -2.2518% [-2.6290%, -1.8947%] | no / no | no / no | -0.086384 [-0.099748, -0.073361] | -0.087369 [-0.100659, -0.074352] | +0.000985 [-0.001918, +0.003877] |
+| H2 vs H1 | Trainer estimated | -2.2865% [-2.6676%, -1.9263%] | no / no | no / no | -0.087713 [-0.101066, -0.074577] | -0.088704 [-0.102002, -0.075665] | +0.000991 [-0.001901, +0.003865] |
+
 Earlier and later rows are observed comparisons with one reader held at the endpoint. An exact row covers both when their steps coincide. The paired 95% intervals use 10,000 draws of 64 parents each from English, Chinese, mathematics and QA. Each parent contributes 256 scored tokens. Intervals at training seed 42 cover sampling uncertainty only. Timing, interpolation, training variability, model selection and dependence across stages remain unaccounted for. Ordinary 4K and 16K development scores cannot establish longer retrieval, confirmation or eligibility.
