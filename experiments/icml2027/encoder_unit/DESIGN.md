@@ -1,0 +1,17 @@
+# Generated comparison of frozen teacher extraction
+
+This prospective component study grants no training credit or admission. Use an isolated worker on each even rank 0, 2, 4 and 6, with one CPU thread and the indexed H100 default stream. The caller checks the release, exclusive devices, hardware and software identities, [strict settings](../stable_device/settings.py), allocation duration and memory limits. No process group or training path is used.
+
+## Fixed inputs and checks
+
+Build the [generated pilot teacher](../generated_device/build.py) alone from CPU seed 42. Freeze all 199,635,840 FP32 parameters. Before session construction, require the previously verified strict teacher fingerprint `ce631749e26245a2f58904a79bf7d094d07d60accb29d45d1fc1c648cd284c7f`. Use the first generated [131,072-position batch](../generated_step/rows.py) at step 10,883 after checking its published digest. Every rank receives the same two clean int64 rows A and B, indices 0 and 8. Compare the original encoder, [one cast per row](../teacher_cast/README.md), and the [staged encoder](../teacher_replay/README.md) without and with CUDA graph capture. All use uncached BF16 autocast. Each row begins with an eager 4,096-position cut. Only the captured variant replays its remaining 31 cuts.
+
+Before timing, visit each path in that order on A, B, A and retain all three outputs through the comparison. Repeat after timing. Check fresh disjoint storage, full byte equality against separate native target copies, different A and B, stable FP32 teacher and IDs, CPU and device RNG state, session counters, and unchanged stream and precision. Check both timed outputs after each synchronized window too. Require the same teacher, input and target fingerprints on all four ranks. Any mismatch invalidates the measurement.
+
+## Timing
+
+The four orders are native/cast/captured/staged, cast/staged/native/captured, staged/captured/cast/native and captured/native/staged/cast. Rotate the starting order by rank divided by two. Each path occupies every position once and follows each other path once within the four orders. Alternate the input sequence A,B and B,A by round. Each timed call includes autocast, all input and weight refreshes, all encoder cuts and the owned output. Each window retains both results. Measure synchronized host wall time and default-stream CUDA events over the two calls together. No digest, target comparison or RNG check enters a window. Prewarm event handles and use the initial A,B,A pass as warmup. Each staged session sees 14 rows and 434 continuations. Three internal capture warmups and graph construction are setup only.
+
+Report mean and median time per row for both clocks, the ratio of native total time to each path total, and allocator peaks. Record fixture creation, staged initialization, capture, verification and session closure wall time and peaks separately. Timed memory includes both persistent sessions and two cloned target references. Reserved memory includes allocator history. These are shared-process peaks, unsuitable for sizing a standalone worker. All four cards run one generated pair. Clock load, order and cross-worker contention remain possible confounds. This study cannot establish end-to-end throughput, energy savings or training equivalence.
+
+The CPU mirror uses the adjusted legacy tiny teacher, two generated rows of 12,288 positions and the three eager paths. It checks A,B,A twice without timing or simulated CUDA evidence. See [usage](README.md).

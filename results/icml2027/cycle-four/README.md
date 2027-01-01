@@ -430,3 +430,7 @@ Using the final F2 weights with one read scored 3.675709 against F1 at 3.690513 
 ## January 1, 16:22 UTC — Timings and the opening’s values
 
 The [one-read measurement](../../../experiments/icml2027/first_latency/TABLES.md) used the final F2 parameters. A shorter proposal did not consistently shorten a complete CPU request. [Holding addresses fixed](../../../experiments/icml2027/remote_association/TABLES.md) failed to identify a loss benefit from associating remote keys with their values. The separate [eight-card D2 comparison](../../../experiments/icml2027/graph_device/TABLES.md) improved training throughput on generated inputs. No new language model was trained in that trial.
+
+## January 1, 16:42 UTC — How much work can be removed?
+
+Using [one read at prediction time](../../../experiments/icml2027/first_read/) retained the short-window F2 loss advantage. The [paper appendix](../../../paper/icml2027/main.pdf) records this result alongside inconclusive evidence for speed and use of the distant opening. The [next component experiment](../../../experiments/icml2027/reuse_device/DESIGN.md) asks whether avoiding repeated teacher and decoder conversions shortens a generated update. A separate integrated run would have to establish a rate.

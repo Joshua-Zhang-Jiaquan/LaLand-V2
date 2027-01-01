@@ -1033,3 +1033,7 @@ F2 [retained its advantage with one read](../../experiments/icml2027/first_read/
 ## January 1, 16:22 UTC — Complete step replay
 
 D2 reached [137,633 positions/s](../../experiments/icml2027/graph_device/TABLES.md) with replay, **1.7529×** the earlier strict rate. The matched inputs and metrics passed all 120 updates. [One-read F2](../../experiments/icml2027/first_latency/TABLES.md) reduced block preparation without a consistent request-level benefit. [The distant association](../../experiments/icml2027/remote_association/TABLES.md) was inconclusive and [the learned distance](../../experiments/icml2027/quadratic_trial/TABLES.md) failed. [Measurements and decisions](DAY-2027-01-01.md#1622-utc--full-update-replay-and-predictive-memory).
+
+## 2027-01-01 16:42 UTC
+
+The [one-read result and next device protocol](DAY-2027-01-01.md#1642-utc--one-read-and-the-cost-of-repeat-work) are documented. We rebuilt the [paper](../../paper/icml2027/main.pdf) twice and reproduced its new appendix. The next generated comparison has an independent eight-card, 20-minute ceiling. No new training or test data were used.

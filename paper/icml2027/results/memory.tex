@@ -1,0 +1,90 @@
+\subsection{Which reads matter at the final checkpoint?}
+\label{app:memory}
+We reuse development panels at 10B training positions (seed 42).
+All comparisons are exploratory. Loss is in nats per target.
+
+\paragraph{One read per block.}
+On 256 ordinary 16K documents, CPU BF16 loss was 3.690513
+for F1 and 3.675709 for F2 using its first state and original
+pointer bias (Appendix~\ref{app:read-controls}). Both kept direct copying.
+The reduction relative to F1 was 0.4011\% (lower bound
+0.2236\%). Relative to two-read F2 (3.675814),
+dropping the second read changed loss by \(-0.0029\%\) (upper bound
+\(+0.0019\%\), below the exploratory \(0.10\%\) tolerance).
+These one-sided Bonferroni bounds target joint 95\% coverage with
+10,000 paired document draws stratified by domain. Matching reads at
+inference cannot isolate how training changed the weights.
+
+\paragraph{Time on one CPU thread.}
+Eight order-balanced F2 pairs used two generated 16,128-token prefixes.
+The median paired ratio of two-read to one-read CPU time was
+1.124 for block preparation alone and
+1.006 (range 0.917--1.030)
+including prefill and eight forced predictions. Each prediction recomputed
+the 32-slot decoder. This excludes loading and block writeback and
+establishes no end-to-end speedup.
+
+\paragraph{Linear memory at 524K.}
+On the 40 packed histories of Appendix~\ref{app:opening}, we fixed recent
+page addresses and disabled direct copying. In each head we replaced the
+opening's key--value sum with the outer product of key feature totals and
+mean value. On intact inputs, native minus factorized loss was
+\(-0.000059\,[-0.001022,+0.000903]\). The change in exchange penalty
+(factorized minus native, each exchanged minus intact) was
+\(-0.000197\,[-0.001159,+0.000766]\). Both simultaneous 95\% bands span zero.
+Remote keys can still change the share of mass assigned to the opening.
+
+\paragraph{One lookup at three horizons.}
+On the same histories we kept 4K F2 predictions \(P\) fixed, pointer active.
+One prefix lookup supplies three index lengths (Table~\ref{tab:memory}).
+At each length a child forms a Bayesian mixture of \(P\) and a rule averaging
+\(P\) and successor frequencies among the longest of up to four matches
+(4--16 tokens). A miss gives \(P\). The global posterior \(G\) mixes these children. The conditional
+posterior \(K\) keeps separate weights by longest full match (none, 4--7,
+8--15, 16). Starting from uniform priors, we update all three shared
+children, global weights, active bin and outer mixture after each target.
+The posterior over \(G,K\) scored
+4.201022, above \(G\) (4.200811)
+and below \(K\) (4.201332).
+Both distance and adaptation tests failed.
+Omitting the three pairs with the largest gains over exchange left a mean of
+\(-0.01345\).
+
+\begin{table}[!ht]
+\caption{Reference loss minus mixture loss. The first two controls alter
+only the index opening (258,048 positions). The last five test adaptation.
+All within-test and joint 95\% bands span zero. We show joint bands and
+positive/negative/tied pairs. Here and for linear memory the radius
+is the 95th percentile of maximum absolute centered error in 10,000 bootstrap
+draws of ten reciprocal pairs per language.}
+\label{tab:memory}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Reference & Loss & Gain & Joint band & Pairs \\
+\midrule
+Mixture, opening removed & 4.296045 & \(+0.095024\) & \([-0.09475, +0.28480]\) & 6/13/1 \\
+Mixture, opening exchanged & 4.283539 & \(+0.082517\) & \([-0.10726, +0.27229]\) & 7/13/0 \\
+4,096-token child & 4.316198 & \(+0.115176\) & \([-0.07460, +0.30495]\) & 5/15/0 \\
+266,240-token child & 4.302706 & \(+0.101684\) & \([-0.08809, +0.29146]\) & 18/2/0 \\
+524,288-token child & 4.208736 & \(+0.007714\) & \([-0.18206, +0.19749]\) & 18/2/0 \\
+Uniform blend at each token & 4.221393 & \(+0.020371\) & \([-0.16941, +0.21015]\) & 12/8/0 \\
+Global posterior alone & 4.200811 & \(-0.000210\) & \([-0.18999, +0.18957]\) & 6/10/4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Cumulative loss from reset.}
+Write \(C_{jb}\) for the product of child \(j\)'s assigned probabilities
+in bin \(b\) on any prefix of the 256 scored tokens. Using sequence
+probabilities, Bayesian updating gives \(C_j=\prod_b C_{jb}\ge P/2\)
+and \(G=\sum_j C_j/3\). By arithmetic--geometric means,
+\(K=\prod_b(\sum_j C_{jb}/3)\ge(\prod_j C_j)^{1/3}\ge P/2\).
+Children agree on misses. Each of the three other bins retains at least a third
+of any child's likelihood, so \(K\ge C_j/27\).
+Thus \((G+K)/2\ge\max(P/2,5\max_j C_j/27)\).
+Excess loss is at most \(\log 2\) against \(P\) and \(\log(27/5)\)
+against the best fixed child, in cumulative nats. On intact histories the
+largest observed excess over \(P\) was 0.693141.
+These bounds start at reset and need not hold on interior intervals.

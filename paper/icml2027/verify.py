@@ -382,19 +382,24 @@ def verify(source):
     verify_endpoint_language(main, binding, index.load()[index.SHORT])
     check(not set(index.SOURCES) & previous, "Duplicated continuation records")
     previous.update(index.SOURCES)
+    import memory_records as memory
+    memory.verify()
+    check(memory.SHARED <= previous and previous.isdisjoint(memory.SOURCES)
+          and len(memory.SOURCES) == 4, "Changed final reader inputs")
+    previous.update(memory.SOURCES)
     verify_coverage()
     verify_correction()
     verify_gates()
     verify_window()
     for artifact in (
         "gates", "window", "correction", "coverage", "cycle_four", "reach",
-        "long_training", "exposure", "arithmetic", "endpoint", "query", "read_controls", "opening", "index_final", "fixed", "distant", "continuation", "guarded", "serving", "compact",
+        "long_training", "exposure", "arithmetic", "endpoint", "query", "read_controls", "opening", "index_final", "memory", "fixed", "distant", "continuation", "guarded", "serving", "compact",
     ):
         check(appendix.count(r"\input{results/" + artifact + "}") == 1, "Missing control evidence")
     manuscript = expand(main)
     table_count, data_rows = inventory(manuscript)
-    check(table_count == len(tables)+41 and
-          data_rows == n+194+len(q.PINS)+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES),
+    check(table_count == len(tables)+42 and
+          data_rows == n+194+len(memory.CONTROLS)+len(q.PINS)+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES),
           "Table inventory differs from verified row counts")
     bib = (ROOT / "references.bib").read_text()
     entries = re.findall(r"@\w+\{([\w-]+),", bib)
