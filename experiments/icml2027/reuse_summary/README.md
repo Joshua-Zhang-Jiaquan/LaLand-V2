@@ -1,5 +1,7 @@
 # Reproduce the generated component decision
 
+[Measurements](TABLES.md) · [Aggregate](result.json) · [Run report](../reuse_device/README.md)
+
 [Decision rule](../reuse_device/DESIGN.md) · [Frozen teacher](../encoder_unit/DESIGN.md) · [Decoder projections](../refresh_unit/DESIGN.md)
 
 The caller supplies authenticated GPU records in local rank order, even ranks 0, 2, 4, 6 first and odd ranks 1, 3, 5, 7 second. The collector must separately verify the worker release, eight distinct physical H100s with matching capacity and software, allocation and clocks. This package rechecks each source validator, cross-card teacher agreement, timing layout, reported phase durations and the 94.7% allocator cap. It cannot authenticate a launch or give training credit.

@@ -1037,3 +1037,7 @@ D2 reached [137,633 positions/s](../../experiments/icml2027/graph_device/TABLES.
 ## 2027-01-01 16:42 UTC
 
 The [one-read result and next device protocol](DAY-2027-01-01.md#1642-utc--one-read-and-the-cost-of-repeat-work) are documented. We rebuilt the [paper](../../paper/icml2027/main.pdf) twice and reproduced its new appendix. The next generated comparison has an independent eight-card, 20-minute ceiling. No new training or test data were used.
+
+## 2027-01-01 17:08 UTC
+
+The [generated component study](DAY-2027-01-01.md#1708-utc--two-faster-components-and-a-failed-repair) closed after 140 billed seconds on eight H100s. Two independent replays verified all eight reports and 0.3111 H100-hours. Move both changes to the [combined numerical check](../../experiments/icml2027/combined_device/DESIGN.md). A [position repair loop](../../experiments/icml2027/alignment_repair/TABLES.md) failed the joint development criterion.

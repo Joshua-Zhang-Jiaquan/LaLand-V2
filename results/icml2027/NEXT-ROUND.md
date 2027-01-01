@@ -2,6 +2,8 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
+**January 1, 17:08 UTC.** Check the [integrated 131K update](../../experiments/icml2027/combined_device/DESIGN.md) against the prior graph execution. Every teacher target and all five comparisons must match exactly, including after restore. Only then measure an independent 20+100 updates. Preserve all [cost constraints](../../experiments/icml2027/reuse_account/TABLES.md), the standalone 524K hold and the sealed panels. Keep the [keyed predictor](../../experiments/icml2027/copy_path/PRIMARY.md) after the alignment repair failed.
+
 **January 1, 16:42 UTC.** Run the [generated component comparison](../../experiments/icml2027/reuse_device/DESIGN.md) after admission. Qualify a faster path only if it preserves the numbers and passes both order checks on pooled times and all four individual cards. Require exact integrated replay and a new complete-update clock before making a training decision. Keep confirmation sealed and the separate 524K test stopped.
 
 **January 1, 16:22 UTC.** Keep the [10B comparison](../../experiments/icml2027/state_loop/README.md) on hold. [The 131K replay rate](../../experiments/icml2027/graph_device/TABLES.md) is insufficient to validate the combined budget. Compare frozen-teacher and decoder execution on identical generated rows, then require exact full updates before using any new clock. Retain the simpler global posterior as a control after the [conditional update failed](../../experiments/icml2027/horizon_evidence/TABLES.md). Keep the standalone 524K test stopped and confirmation sealed.

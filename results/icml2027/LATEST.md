@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Two faster components and a failed repair](DAY-2027-01-01.md#1708-utc--two-faster-components-and-a-failed-repair)** · [Teacher capture and decoder refresh](../../experiments/icml2027/reuse_summary/TABLES.md) measured **2.665×** and **1.017×** on their respective components. The complete update awaits measurement. [Restarting a distant continuation](../../experiments/icml2027/alignment_repair/TABLES.md) failed the joint criterion.
+
 **[One read and the cost of repeat work](DAY-2027-01-01.md#1642-utc--one-read-and-the-cost-of-repeat-work)** · F2 retained a **0.4011%** development loss advantage at one read. The [36-page paper draft](../../paper/icml2027/main.pdf) includes the controls. A [registered eight-card comparison](../../experiments/icml2027/reuse_device/DESIGN.md) will test two remaining sources of training cost.
 
 **[Full update replay and predictive memory](DAY-2027-01-01.md#1622-utc--full-update-replay-and-predictive-memory)** · [D2 replay](../../experiments/icml2027/graph_device/TABLES.md) reached **137,633 positions/s** on generated 131K rows, **1.7529×** the control. [One read](../../experiments/icml2027/first_latency/TABLES.md) gave no consistent full-request CPU advantage. [Opening associations](../../experiments/icml2027/remote_association/TABLES.md) were inconclusive. The [learned distance](../../experiments/icml2027/quadratic_trial/TABLES.md) failed its test.

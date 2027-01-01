@@ -434,3 +434,7 @@ The [one-read measurement](../../../experiments/icml2027/first_latency/TABLES.md
 ## January 1, 16:42 UTC — How much work can be removed?
 
 Using [one read at prediction time](../../../experiments/icml2027/first_read/) retained the short-window F2 loss advantage. The [paper appendix](../../../paper/icml2027/main.pdf) records this result alongside inconclusive evidence for speed and use of the distant opening. The [next component experiment](../../../experiments/icml2027/reuse_device/DESIGN.md) asks whether avoiding repeated teacher and decoder conversions shortens a generated update. A separate integrated run would have to establish a rate.
+
+## January 1, 17:08 UTC — Can an interrupted copy resume?
+
+With the final F2 scores held fixed, [tracking alternative alignments](../../../experiments/icml2027/alignment_repair/TABLES.md) improved only two of 20 paired comparisons against the keyed baseline. It proposed the true continuation at 55 of 562 active sites. Keep the original predictor. Separately, the [generated D2 measurements](../../../experiments/icml2027/reuse_summary/TABLES.md) favored teacher capture and decoder projection refresh. Neither component study changes the final F2 weights or the training cost already incurred.

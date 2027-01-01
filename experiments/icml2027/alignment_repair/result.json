@@ -1,0 +1,515 @@
+{
+  "activity": {
+    "all": {
+      "exchanged": {
+        "active": 465,
+        "active_histories": 30,
+        "active_pairs": 19,
+        "armed": 161,
+        "covered": 41,
+        "covered_histories": 18,
+        "covered_pairs": 12,
+        "distribution_changed": 49,
+        "distribution_changed_histories": 16,
+        "distribution_changed_pairs": 11,
+        "hypotheses": 1911,
+        "losses_base": 440,
+        "losses_uniform": 3,
+        "post_update": 330,
+        "post_update_histories": 29,
+        "post_update_pairs": 18,
+        "windows": 135,
+        "wins_base": 25,
+        "wins_uniform": 10
+      },
+      "intact": {
+        "active": 562,
+        "active_histories": 34,
+        "active_pairs": 20,
+        "armed": 189,
+        "covered": 55,
+        "covered_histories": 19,
+        "covered_pairs": 12,
+        "distribution_changed": 62,
+        "distribution_changed_histories": 18,
+        "distribution_changed_pairs": 12,
+        "hypotheses": 2325,
+        "losses_base": 529,
+        "losses_uniform": 4,
+        "post_update": 398,
+        "post_update_histories": 34,
+        "post_update_pairs": 20,
+        "windows": 164,
+        "wins_base": 33,
+        "wins_uniform": 11
+      },
+      "joint_active": 209
+    },
+    "chinese": {
+      "exchanged": {
+        "active": 131,
+        "active_histories": 12,
+        "active_pairs": 9,
+        "armed": 40,
+        "covered": 6,
+        "covered_histories": 3,
+        "covered_pairs": 3,
+        "distribution_changed": 9,
+        "distribution_changed_histories": 3,
+        "distribution_changed_pairs": 3,
+        "hypotheses": 489,
+        "losses_base": 126,
+        "losses_uniform": 0,
+        "post_update": 95,
+        "post_update_histories": 12,
+        "post_update_pairs": 9,
+        "windows": 36,
+        "wins_base": 5,
+        "wins_uniform": 3
+      },
+      "intact": {
+        "active": 137,
+        "active_histories": 14,
+        "active_pairs": 10,
+        "armed": 47,
+        "covered": 15,
+        "covered_histories": 4,
+        "covered_pairs": 3,
+        "distribution_changed": 12,
+        "distribution_changed_histories": 4,
+        "distribution_changed_pairs": 3,
+        "hypotheses": 534,
+        "losses_base": 125,
+        "losses_uniform": 2,
+        "post_update": 100,
+        "post_update_histories": 14,
+        "post_update_pairs": 10,
+        "windows": 37,
+        "wins_base": 12,
+        "wins_uniform": 6
+      },
+      "joint_active": 38
+    },
+    "english": {
+      "exchanged": {
+        "active": 334,
+        "active_histories": 18,
+        "active_pairs": 10,
+        "armed": 121,
+        "covered": 35,
+        "covered_histories": 15,
+        "covered_pairs": 9,
+        "distribution_changed": 40,
+        "distribution_changed_histories": 13,
+        "distribution_changed_pairs": 8,
+        "hypotheses": 1422,
+        "losses_base": 314,
+        "losses_uniform": 3,
+        "post_update": 235,
+        "post_update_histories": 17,
+        "post_update_pairs": 9,
+        "windows": 99,
+        "wins_base": 20,
+        "wins_uniform": 7
+      },
+      "intact": {
+        "active": 425,
+        "active_histories": 20,
+        "active_pairs": 10,
+        "armed": 142,
+        "covered": 40,
+        "covered_histories": 15,
+        "covered_pairs": 9,
+        "distribution_changed": 50,
+        "distribution_changed_histories": 14,
+        "distribution_changed_pairs": 9,
+        "hypotheses": 1791,
+        "losses_base": 404,
+        "losses_uniform": 2,
+        "post_update": 298,
+        "post_update_histories": 20,
+        "post_update_pairs": 10,
+        "windows": 127,
+        "wins_base": 21,
+        "wins_uniform": 5
+      },
+      "joint_active": 171
+    }
+  },
+  "arm": "F2",
+  "bootstrap": {
+    "clusters": 20,
+    "draws": 10000,
+    "per_language": 10,
+    "seed": 42
+  },
+  "criteria": {
+    "all_three": false,
+    "positive_lower": []
+  },
+  "design": "48d79404d37cf450dddc7840db49a514c94ae9c7114e95f1abd87dca6e5e8172",
+  "implementation": "f7a0ca9475c78907b345af24ec2bdbd4897611eb75929c2603715be895994507",
+  "max_error": 8.881784197001252e-16,
+  "max_excess": {
+    "exchange": 0.031748698314580714,
+    "repair": 0.031748698314580714,
+    "uniform": 0.031748698314580714
+  },
+  "numpy": "1.26.4",
+  "opening": 258048,
+  "pairs": 20,
+  "parent": "7a389cbb4ad5d81ad0f28232e93bcc671b04c53e7641a634f60b8f01d539769b",
+  "population": "constructed",
+  "positions": 10000000000,
+  "results": {
+    "all": {
+      "contrasts": {
+        "base": {
+          "band95": [
+            -0.001997101373644151,
+            0.0014368395665181896
+          ],
+          "better": 2,
+          "by_domain": {
+            "chinese": 0.0007854739048494431,
+            "english": -0.0013457357119754042
+          },
+          "ci95": [
+            -0.0013359009616292757,
+            0.0014013323858398771
+          ],
+          "excluded": 2,
+          "mean": -0.00028013090356298064,
+          "median": -0.0009921468223308416,
+          "tied": 0,
+          "trimmed": -0.0012036851399903378,
+          "worse": 18
+        },
+        "exchange": {
+          "band95": [
+            -0.0028391934724659963,
+            0.0005947474676963446
+          ],
+          "better": 7,
+          "by_domain": {
+            "chinese": -0.0002530803976128482,
+            "english": -0.0019913656071568033
+          },
+          "ci95": [
+            -0.0027553757169934126,
+            0.0002818621031269991
+          ],
+          "excluded": 3,
+          "mean": -0.0011222230023848257,
+          "median": -6.317532793786995e-06,
+          "tied": 3,
+          "trimmed": -0.0016975137625285797,
+          "worse": 10
+        },
+        "uniform": {
+          "band95": [
+            -0.001635194531739704,
+            0.0017987464084226366
+          ],
+          "better": 6,
+          "by_domain": {
+            "chinese": 5.466147908821384e-05,
+            "english": 0.00010889039759471863
+          },
+          "ci95": [
+            3.6574201591754727e-07,
+            0.00020962642949309718
+          ],
+          "excluded": 3,
+          "mean": 8.177593834146624e-05,
+          "median": 0.0,
+          "tied": 13,
+          "trimmed": 2.870360941611155e-07,
+          "worse": 1
+        }
+      },
+      "levels": {
+        "base": {
+          "by_domain": {
+            "chinese": 4.7790681718417805,
+            "english": 3.5968932410829817
+          },
+          "ci95": [
+            3.9423253725723915,
+            4.407695976937874
+          ],
+          "mean": 4.187980706462382
+        },
+        "exchange": {
+          "by_domain": {
+            "chinese": 4.778029617539319,
+            "english": 3.5962476111878
+          },
+          "ci95": [
+            3.9410148900896145,
+            4.4078049348113675
+          ],
+          "mean": 4.18713861436356
+        },
+        "repair": {
+          "by_domain": {
+            "chinese": 4.778282697936932,
+            "english": 3.598238976794957
+          },
+          "ci95": [
+            3.942140044183968,
+            4.408710300372196
+          ],
+          "mean": 4.188260837365943
+        },
+        "uniform": {
+          "by_domain": {
+            "chinese": 4.778337359416019,
+            "english": 3.598347867192552
+          },
+          "ci95": [
+            3.9422262537128154,
+            4.408766108247633
+          ],
+          "mean": 4.188342613304286
+        }
+      },
+      "radius": 0.0017169704700811703
+    },
+    "first": {
+      "contrasts": {
+        "base": {
+          "band95": [
+            -0.002381152373593531,
+            -0.0003186980408151905
+          ],
+          "better": 1,
+          "by_domain": {
+            "chinese": -0.0007937174578644069,
+            "english": -0.0019061329565443152
+          },
+          "ci95": [
+            -0.002083508326894412,
+            -0.0005767353936027852
+          ],
+          "excluded": 1,
+          "mean": -0.001349925207204361,
+          "median": -0.001984293644660795,
+          "tied": 8,
+          "trimmed": -0.0015665476142063116,
+          "worse": 11
+        },
+        "exchange": {
+          "band95": [
+            -0.0010913615045637704,
+            0.0009710928282145705
+          ],
+          "better": 4,
+          "by_domain": {
+            "chinese": -0.00019842936446607952,
+            "english": 7.816068811687949e-05
+          },
+          "ci95": [
+            -0.0010913615045637483,
+            0.0009710928282145049
+          ],
+          "excluded": 3,
+          "mean": -6.013433817460001e-05,
+          "median": 0.0,
+          "tied": 11,
+          "trimmed": -0.0007003389334099797,
+          "worse": 5
+        },
+        "uniform": {
+          "band95": [
+            -0.0010312271663891705,
+            0.0010312271663891705
+          ],
+          "better": 0,
+          "by_domain": {
+            "chinese": 0.0,
+            "english": 0.0
+          },
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "excluded": 0,
+          "mean": 0.0,
+          "median": 0.0,
+          "tied": 20,
+          "trimmed": 0.0,
+          "worse": 0
+        }
+      },
+      "levels": {
+        "base": {
+          "by_domain": {
+            "chinese": 4.663833334580004,
+            "english": 4.390380742842047
+          },
+          "ci95": [
+            4.26566833885929,
+            4.8000258981101425
+          ],
+          "mean": 4.5271070387110255
+        },
+        "exchange": {
+          "by_domain": {
+            "chinese": 4.664428622673403,
+            "english": 4.392365036486708
+          },
+          "ci95": [
+            4.2672052600845065,
+            4.80121647429694
+          ],
+          "mean": 4.528396829580055
+        },
+        "repair": {
+          "by_domain": {
+            "chinese": 4.6646270520378685,
+            "english": 4.392286875798591
+          },
+          "ci95": [
+            4.2672663455915805,
+            4.801227122070246
+          ],
+          "mean": 4.528456963918231
+        },
+        "uniform": {
+          "by_domain": {
+            "chinese": 4.6646270520378685,
+            "english": 4.392286875798591
+          },
+          "ci95": [
+            4.2672663455915805,
+            4.801227122070246
+          ],
+          "mean": 4.528456963918231
+        }
+      },
+      "radius": 0.0010312271663891705
+    },
+    "later": {
+      "contrasts": {
+        "base": {
+          "band95": [
+            -0.0020180173250602734,
+            0.001526774505266338
+          ],
+          "better": 2,
+          "by_domain": {
+            "chinese": 0.000836415561711501,
+            "english": -0.0013276583815054366
+          },
+          "ci95": [
+            -0.0013434304739967718,
+            0.0015002005929538715
+          ],
+          "excluded": 2,
+          "mean": -0.0002456214098969678,
+          "median": -0.0009433924984023623,
+          "tied": 0,
+          "trimmed": -0.0012012414404651592,
+          "worse": 18
+        },
+        "exchange": {
+          "band95": [
+            -0.002928879842199906,
+            0.0006159119881267057
+          ],
+          "better": 8,
+          "by_domain": {
+            "chinese": -0.00025484333416576633,
+            "english": -0.0020581245199074337
+          },
+          "ci95": [
+            -0.0028339827622772796,
+            0.00028644995965154295
+          ],
+          "excluded": 3,
+          "mean": -0.0011564839270366,
+          "median": -6.52132417355844e-06,
+          "tied": 2,
+          "trimmed": -0.0017575206590915618,
+          "worse": 10
+        },
+        "uniform": {
+          "band95": [
+            -0.0016879820433269306,
+            0.001856809786999681
+          ],
+          "better": 6,
+          "by_domain": {
+            "chinese": 5.642475260723145e-05,
+            "english": 0.00011240299106551888
+          },
+          "ci95": [
+            3.7754014545754446e-07,
+            0.0002163885723798864
+          ],
+          "excluded": 3,
+          "mean": 8.441387183637517e-05,
+          "median": 0.0,
+          "tied": 13,
+          "trimmed": 2.9629532302187595e-07,
+          "worse": 1
+        }
+      },
+      "levels": {
+        "base": {
+          "by_domain": {
+            "chinese": 4.7827854246566766,
+            "english": 3.5712968700584957
+          },
+          "ci95": [
+            3.926817252020972,
+            4.401254588696844
+          ],
+          "mean": 4.177041147357586
+        },
+        "exchange": {
+          "by_domain": {
+            "chinese": 4.7816941657608,
+            "english": 3.570566403920094
+          },
+          "ci95": [
+            3.9255869339662333,
+            4.40103495518811
+          ],
+          "mean": 4.176130284840447
+        },
+        "repair": {
+          "by_domain": {
+            "chinese": 4.781949009094966,
+            "english": 3.572624528440001
+          },
+          "ci95": [
+            3.926846063096798,
+            4.402135008222406
+          ],
+          "mean": 4.177286768767483
+        },
+        "uniform": {
+          "by_domain": {
+            "chinese": 4.782005433847573,
+            "english": 3.5727369314310664
+          },
+          "ci95": [
+            3.9269309940942363,
+            4.402191285042133
+          ],
+          "mean": 4.17737118263932
+        }
+      },
+      "radius": 0.0017723959151633058
+    }
+  },
+  "seed": 42,
+  "select": false,
+  "split": "development",
+  "step": 11778,
+  "targets": 10240,
+  "version": "alignment-repair-v1",
+  "width": 524288
+}
