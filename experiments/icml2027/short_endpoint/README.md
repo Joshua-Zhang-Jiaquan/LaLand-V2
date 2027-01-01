@@ -2,6 +2,14 @@
 
 [Registered protocol](DESIGN.md) · [Final replay](../remote_endpoint/README.md) · [Earlier 262K comparison](../short_reader_262/README.md)
 
+## Final F2 comparison at 10B positions
+
+The [short neural window with the full index](TABLES.md) averaged **4.208736 nats per target**. It improved on the native 524K reader in all 20 English and Chinese pairs, saving 0.252249 [0.056242, 0.448256] with simultaneous coverage across the five contrasts. Against the full neural window with the same index the estimated gain was 0.018774 [−0.177233, +0.214781].
+
+Only four pairs beat the local index. Removing the three largest gains against that control changed the mean gain from +0.107462 to −0.006062. Neither the buffered nor the exchanged control cleared its simultaneous threshold. The joint test therefore failed. This supports measuring the cost of a short neural path plus retrieval. It does not demonstrate that the oldest records help consistently or that the index is cheap to build.
+
+## Setup
+
 Use the same final F2 reader on the same 40 packed development histories. The archived long prediction uses 524,032 prompt tokens. The new short prediction uses 3,840. Both score the next 256 positions with the ordinary decoder, two memory queries and the trained copy head. An additional sparse predictor uses only accepted tokens. It never changes the neural writer, the neural scores or the training decision.
 
 ## What is different from the 262K comparison?

@@ -1,5 +1,11 @@
 # Mixing context lengths with the same weights
 
+## Step 11,778 at 10B positions
+
+The predeclared [524K result](evidence/step-11778.json) was inconclusive. F2’s online mixture saved 0.01649 nats per target versus 4K [−0.01483, +0.04781] and 0.02904 versus full [−0.00228, +0.06036]. It beat 4K on only 11 of 40 histories. Omitting the three largest gains changed the mean versus 4K to −0.00086.
+
+On the 256 ordinary documents the mixture saved 0.01402 versus 4K and 0.01285 versus 16K. The extra gain over F1’s improvement was 0.00007 [−0.00689, +0.00702]. Both views are evaluated and updated only after each observed token. These results do not measure a saving in compute.
+
 ## Sixth stop at 8.926B positions
 
 The [latest 262K evidence](evidence/step-11650.json) shows the same split. On ordinary text the F2 mixture scored 3.67457 nats per token and improved over both fixed views. On the 40 packed histories it scored 4.46845 and beat 4K on 13 histories. Its mean gain over 4K was +0.00198 [−0.01022, +0.01418]. Removing the three largest gains changed the estimate to −0.00058. Neither panel showed a clear additional advantage for F2's second query over F1's single query. Each mixture consumes predictions at both lengths, so this result cannot establish serving efficiency.

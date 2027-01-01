@@ -1,4 +1,10 @@
-# The first 65K qualification
+# How much does a longer window help?
+
+[All stages](SUMMARY.md) · [Study design](DESIGN.md) · [Distance audit](../literal_control/README.md)
+
+At step 11,778, F2’s loss rose by **0.01255 nats per target** [−0.02599, +0.03914] when using 524K instead of 4K on the 40 packed histories. Its 16K gain on 256 ordinary documents was +0.00117 [−0.00657, +0.01052]. The intervals include both signs. All four readers found every original planted fact beyond 262K. The replacement value is local, and the [opening exchange](../remote_endpoint/README.md) asks whether the older history helps with continuation.
+
+## The first 65K qualification
 
 [Matched development results by stage](SUMMARY.md) · [Current training record](../../../results/icml2027/cycle-four/README.md)
 

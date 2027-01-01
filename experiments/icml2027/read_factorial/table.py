@@ -28,6 +28,10 @@ PINS = {
         "bccae1c3e62ae44229bd33242ddede11cd3189c2d91ede39fc4cd58f38e69144",
         "70aa76a3ed40524ceae925a3a5fb6f2fce256f4ca96edff28dd20040671f5270",
     ),
+    11778: (
+        "c857979a45f67b4481f128c1c52814d31277ed89f51447bf7937975bd0d67776",
+        "23ca5bcf215b0d72264bf07d9a9b80f01e761390e5083dbdf0033bc1a002439d",
+    ),
 }
 FIXED = "1db191fa275bcc25edc154e6cd0fae42225960d440bdfd85560bd1256365b26e"
 METRICS = {
@@ -210,14 +214,8 @@ def sensitivity(records):
 def render(window=None, within=None):
     pins = dict(PINS)
     if window is not None or within is not None:
-        check(
-            window != within
-            and all(
-                type(p) is str and len(p) == 64 and set(p) <= set("0123456789abcdef")
-                for p in (window, within)
-            )
-        )
-        pins[11778] = (window, within)
+        check((window, within) == pins[11778])
+    window, within = pins[11778]
     records = {step: endpoint(step, *pair) for step, pair in pins.items()}
     check(len({r[1] for r in records.values()}) == 1)
     short_h, short_f = sensitivity(records)

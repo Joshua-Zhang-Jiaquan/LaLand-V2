@@ -1,5 +1,11 @@
 # What changed at a fixed training width?
 
+## Final eight updates at 524K
+
+The [last 67,108,864 positions](evidence/step-11778.json) changed F2’s gain from the full window by +0.00035 nats per target [−0.00117, +0.00180]. F1 changed by −0.00003. The difference of +0.00038 [−0.00163, +0.00235] is unresolved. H2’s change relative to H1 was −0.00094 [−0.00470, +0.00265].
+
+All four readers ended at 40 of 40 original facts and zero reproductions after removal. F1 started with 39. F2, H1 and H2 each finished with one fewer correct revision than eight updates earlier. The [distance check](../literal_control/TABLES.md) explains why revisions measure how a local correction competes with a distant fact.
+
 ## Final 136 updates at 262K
 
 The [matched comparison](evidence/step-11650.json) spans 570,425,344 more positions. At full width each reader still lost to its 4K crop. F2's penalty fell by 0.00164 nats per target [−0.00062, +0.00386]. F1's fell by 0.00178. The difference in those improvements was −0.00015 [−0.00329, +0.00303]. H2's penalty fell by 0.00319 [+0.00034, +0.00623]. The difference from H1 was −0.00117 [−0.00560, +0.00349]. These paired intervals are exploratory.

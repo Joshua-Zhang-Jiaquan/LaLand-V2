@@ -2,6 +2,12 @@
 
 [Checkpoint comparisons](TABLES.md) · [Effect definitions](../wide_effect/README.md) · [Evidence checks](../wide_save/README.md)
 
+## Four 10B endpoints
+
+At [step 11,778](evidence/all-11778.json) F2 scored 3.67562 nats per target on the common 256-document panel, which uses a 16K window even after the 524K training stage. Compared with F1 the second query saved 0.01506 [0.00846, 0.02172]. In H/L it added 0.08302 [0.07047, 0.09635]. For the flat pair only 0.00015 [−0.00156, 0.00187] of the advantage was specific to extending from 4K to 16K.
+
+These intervals pair the same development targets within a single training seed at equal exposure. See [retained training cost](../terminal_cost/TABLES.md) for the separate interpolated comparison and [long histories](../window_gain/SUMMARY.md) for the full trained window.
+
 ## First 262K profile at step 11,514
 
 F2 led F1 on ordinary 16K text by [0.01607 nats per target](TABLES.md) [0.00920, 0.02288]. At equal exposure the relative reduction was 0.432%. The change in the advantage since the end of 131K training was +0.00168 [−0.00175, 0.00533]. The additional advantage from 4K to 16K was +0.00016 [−0.00171, 0.00195]. The 262K width describes training. The ordinary texts end at 16K.

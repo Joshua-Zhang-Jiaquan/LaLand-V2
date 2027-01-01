@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 import runpy
+import signal
 import subprocess
 import sys
 from time import time_ns
@@ -267,8 +268,47 @@ def running(work, ticket):
         try:
             fcntl.flock(descriptor, fcntl.LOCK_SH | fcntl.LOCK_NB)
         except BlockingIOError:
-            return
+            return data["started_ns"]
         raise ValueError("launcher lock is free")
+
+
+def _remaining(start_ns, minutes, margin):
+    now = time_ns()
+    require(type(start_ns) is int and 0 < start_ns <= now and minutes in (30, 120),
+            "invalid diagnostic clock")
+    remaining = minutes * 60 - margin - (now - start_ns) / 1e9
+    require(remaining > 0, "diagnostic start window elapsed")
+    return remaining
+
+
+def arm_rank(start_ns, minutes):
+    """Fail closed in this disposable rank if its elastic parent hangs."""
+    remaining = _remaining(start_ns, minutes, 75)
+    require(signal.getsignal(signal.SIGALRM) == signal.SIG_DFL
+            and signal.getitimer(signal.ITIMER_REAL) == (0.0, 0.0), "existing rank timer")
+    signal.setitimer(signal.ITIMER_REAL, remaining)
+
+
+def supervise(cmd, source, log, start_ns, minutes):
+    """Bound only this foreground elastic launch. Allow time to stop ranks and seal failure."""
+    timeout = _remaining(start_ns, minutes, 120)
+    child = subprocess.Popen(
+        cmd, cwd=source, env=launch_environment(source), stdin=subprocess.DEVNULL,
+        stdout=log, stderr=subprocess.STDOUT,
+    )
+    try:
+        code = child.wait(timeout=timeout)
+    except subprocess.TimeoutExpired as exc:
+        # Torchrun propagates TERM to its own local workers. Each rank also has
+        # an independent wall timer because elastic can use separate sessions.
+        child.terminate()
+        try:
+            child.wait(timeout=55)
+        except subprocess.TimeoutExpired:
+            child.kill()
+            child.wait(timeout=10)
+        raise TimeoutError("diagnostic exceeded foreground time limit") from exc
+    require(code == 0, "generated diagnostic failed")
 
 
 def completed(work):
@@ -366,16 +406,7 @@ def main():
         try:
             record(a.work / "entered.json", dict(manifest=a.ticket, started_ns=start))
             with (a.work / "worker.log").open("xb") as log:
-                r = subprocess.run(
-                    cmd,
-                    cwd=source,
-                    env=launch_environment(source),
-                    stdin=subprocess.DEVNULL,
-                    stdout=log,
-                    stderr=subprocess.STDOUT,
-                    check=False,
-                )
-            require(r.returncode == 0, "generated diagnostic failed")
+                supervise(cmd, source, log, start, spec()["minutes"])
             completed(a.work)
             status = 0
         finally:

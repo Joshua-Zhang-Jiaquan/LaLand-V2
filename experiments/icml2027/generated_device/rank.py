@@ -32,11 +32,11 @@ def main():
     rank = rank_identity(os.environ)
     source = Path(__file__).resolve().parents[3]
     entry.preflight(args.work, args.pilot, args.ticket, source, initial=False)
-    entry.running(args.work, args.ticket)
+    entry.arm_rank(entry.running(args.work, args.ticket), entry.spec()["minutes"])
     import torch
     from torch import distributed as dist
     from generated_step.rows import Generated, FIRST
-    from .machine import qualified
+    from .machine import qualified, leader_write
     from .trajectory import run
     from .verify_result import validate
 
@@ -66,7 +66,8 @@ def main():
             entry.live(args.pilot)
 
         report = run(device, emit=record_event)
-        if rank == 0:
+
+        def finish():
             entry.require(index == 6, "incomplete instrumentation")
             entry.record(args.work / "report.json", report)
             summary = validate(report)
@@ -78,7 +79,7 @@ def main():
                 summary["exact"],
                 flush=True,
             )
-        dist.barrier()
+        leader_write(dist, finish)
     finally:
         dist.destroy_process_group()
 

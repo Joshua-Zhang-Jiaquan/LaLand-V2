@@ -1,5 +1,16 @@
 # Following the same source passage
 
+## Primary replay at 524K
+
+The [final F2 replay](PRIMARY.md) used the 4K neural window with up to four positions carried forward. The loss was **4.187981** nats per target. Compared with the original full continuation posterior, tracking saved 0.020755 and won on 16 of 20 paired histories. The simultaneous interval of [−0.187044, +0.228555] includes zero. A simpler carry rule that ignores source identity was almost tied. The mean saving over it was 0.000023 and became −0.000834 after removing the three largest gains.
+
+None of the seven simultaneous intervals established a gain. These data leave the marginal contribution of source identity uncertain. The [short-window comparison](../short_endpoint/README.md) separates benefits of adding an index from benefits of tracking positions within it.
+
+~~~sh
+python -BS copy_path/table.py copy_path/trained-11778.json \
+    --sha256 7a389cbb4ad5d81ad0f28232e93bcc671b04c53e7641a634f60b8f01d539769b | cmp - copy_path/PRIMARY.md
+~~~
+
 ## Exploratory replay at 262K
 
 [Tracking continuation positions](EXPLORATORY.md) yielded 4.312675 nats per target for F2. It beat the original full posterior in 16 of 20 pairs. Its mean advantage over carrying the same evidence without a position key was only 0.000106 nats per target [−0.028993, +0.029206] under the family of seven comparisons. Each simultaneous band spans zero. The role of position and the benefit of the oldest entries remain open. Keep both controls in the primary 524K comparison.

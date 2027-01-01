@@ -126,13 +126,31 @@ def _available():
     return available
 
 
+def host_capacity():
+    check(_available() >= 64 * 2**30, "host memory too low for generated measurement")
+
+
 def capacity():
     # Include worst-case tmpfs backing in the node-wide minimum, also on overlayfs.
     check(shutil.disk_usage("/tmp").free >= 50 * 2**30, "insufficient scratch space")
-    check(
-        _available() >= 64 * 2**30,
-        "host memory too low for checkpoint and worst-case witnesses",
-    )
+    host_capacity()
+
+
+def leader_write(group, write):
+    """Fence each rank-zero callback, including a failed write or pause signal."""
+    leader = group.get_rank() == 0
+    done = [False]
+    error = None
+    if leader:
+        try:
+            write()
+            done[0] = True
+        except Exception as exc:
+            error = exc
+    # All ranks use the current device. This is outside optimizer timings.
+    group.broadcast_object_list(done, src=0)
+    if done[0] is not True:
+        raise RuntimeError("rank zero could not commit the observation") from error
 
 
 def full_board(name, capacity):

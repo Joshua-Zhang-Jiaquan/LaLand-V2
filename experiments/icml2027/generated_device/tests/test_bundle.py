@@ -106,6 +106,7 @@ class Bundle(TestCase):
     def test_exit(self):
         for status, end in (
             (1, 10**18 + 21 * 10**9),
+            (0, 10**18 + 1801 * 10**9),
             (0, 10**18 + 20 * 10**9),
             (False, 10**18 + 21 * 10**9),
         ):

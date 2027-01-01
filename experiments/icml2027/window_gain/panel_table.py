@@ -16,6 +16,8 @@ PINS = {
     11394: "c07a29af468f57ca3de0861af3787707e243c222e4fef5fadcfb36527086c48e",
     11514: "d8b45e41034718560142950b49c163f1c5a444960cdfc4d4b29e2a9bd7f5a422",
     11650: "bccae1c3e62ae44229bd33242ddede11cd3189c2d91ede39fc4cd58f38e69144",
+    11770: "0fcc504378a5f78e7cbe9026dab3bf2902cca61b0fb642828146a6b90b3243ac",
+    11778: "c857979a45f67b4481f128c1c52814d31277ed89f51447bf7937975bd0d67776",
 }
 
 
@@ -135,7 +137,7 @@ def report():
             )
     lines += [
         "",
-        "Exact / removed gives the number of correct responses with the original fact and after removal. Latest / stale counts responses after replacing the fact. A response can match neither. These probes measure different abilities from next-token prediction.",
+        "Exact / removed gives the number of correct responses with the original fact and after removal. Latest / stale counts responses after adding a later value for the same key. A response can match neither. These probes measure different abilities from next-token prediction.",
         "",
         "All observations reuse the same seed and suffixes. Across widths the prefix and retrieval distances can change. The [paired design](DESIGN.md) describes the private bootstrap. The public script verifies identities and means. It cannot regenerate intervals from aggregates.",
     ]

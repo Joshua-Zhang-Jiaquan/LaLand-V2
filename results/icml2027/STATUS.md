@@ -1005,3 +1005,11 @@ The [matched stage table](../../experiments/icml2027/stage_results/README.md) an
 F1, F2 and H1 finished all 10,000,000,000 positions and passed the [524K development check](../../experiments/icml2027/gate_margins/DECISIONS.md). H2 was in its 120-update profile at 9.4464B positions. Eight H100s served this last reader and QR7 retained a separate 32. The [settled optimizer time](../../experiments/icml2027/stage_account/TABLES.md) reached 727.8460 H100-hours. [Campaign room](../../experiments/icml2027/qr7_account/TABLES.md) was 4,756:46:32 in hours, minutes and seconds after all open reservations. This includes a full hold for QR7.
 
 F2 leads F1 by 0.01506 nats at equal exposure. Both recovered every distant original. F1 generated eight complete answers and F2 zero on the separate [262K arithmetic task](../../experiments/icml2027/sums_262/README.md). See the [daily measurements](DAY-2027-01-01.md#0846-utc--three-readers-complete-10b-positions).
+
+## 2027-01-01 12:00 UTC
+
+F2 has the best ordinary 16K loss of four completed 10B runs. It saves **0.419%** [0.229%, 0.603%] over F1 at the same estimated optimizer cost. The [common cost analysis](../../experiments/icml2027/terminal_cost/README.md) falls short of the 0.5% target. All four retrieve every distant original fact, but the [new value](../../experiments/icml2027/literal_control/TABLES.md) arrives just 108 tokens before the query. No reliable ordinary benefit specific to using more context emerged.
+
+The [matched 524K replay](../../experiments/icml2027/remote_endpoint/README.md) did not pass the joint language criterion. A [short neural window with a long continuation index](../../experiments/icml2027/short_endpoint/TABLES.md) beat the native long reader in 20 of 20 pairs. Evidence for useful information in the oldest positions remains inconclusive. Qwen3.5-4B still leads on all 16 shared texts.
+
+The [four training records](../../experiments/icml2027/stage_account/TABLES.md) closed with 770.9687 qualifying H100-hours. The next step is an arithmetic and restart diagnostic using generated D2 inputs. The [full report](DAY-2027-01-01.md#1200-utc--four-readers-finish-10b-positions) records why confirmation stays sealed.

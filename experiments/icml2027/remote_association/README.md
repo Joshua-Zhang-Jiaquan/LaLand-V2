@@ -4,11 +4,11 @@ The [design](DESIGN.md) fixes two primary contrasts and the interval rule before
 
 The [observer](observation.py) changes the numerator of the opening's per-head linear memory, with exact addresses fixed and direct copying disabled. The [paired analysis](stats.py) estimates both directions of the exchange and keeps the 20 reciprocal pairs intact. The [entry point](./__main__.py) checks every original score and binding against the earlier aggregate before loading a checkpoint. It stores one private record for four factorized views of a pair. Generated tests cover small direct replays, mass conservation, future mutation, forced pages, the private record codec and the simultaneous interval calculation.
 
-Run in the historical CPU environment with one thread and hidden accelerators. Use the two independently verified boundary digests and the same model, chain and archive used for the registered [matched development calculation](../remote_endpoint/README.md). The earlier archive is read-only. Place the new folder outside both source directories, the repository and the original score archive. From `experiments/icml2027` run
+Run in the [historical CPU environment](../historical_reader/README.md) with one thread and hidden accelerators. Use the two independently verified boundary digests and the same model, chain and archive used for the registered [matched development calculation](../remote_endpoint/README.md). The earlier archive is read-only. Place the new folder outside both source directories, the repository and the original score archive. From `experiments/icml2027` run
 
 ~~~sh
 python -B -m unittest discover -s remote_association/tests
-python -B -m remote_association \
+python -B -c 'from historical_reader import launch; import sys; launch(["-m","remote_association",*sys.argv[1:]])' \
     --root "$ROUND" --pilot "$PILOT" --private "$NATIVE_ARCHIVE" \
     --rows "$ASSOCIATION_ARCHIVE" --pins "$PIN_11650" "$PIN_11778" \
     --checkpoint "$CHECKPOINT" --chain "$CHAIN" \

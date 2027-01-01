@@ -4,9 +4,9 @@
 
 ![Ordinary loss, revised answers, full-context penalty and cost-adjusted gains](stages.svg)
 
-The flat two-query model F2 has the lowest 16K ordinary loss at all three completed endpoints. Its margin over F1 shrinks from **0.359%** at 131K to **0.341%** at 262K at equal retained optimizer cost. Both paired intervals contain the 0.5% target. This comparison uses different trained models. It cannot isolate the effect of changing the query at inference.
+The flat two-query model F2 has the lowest ordinary 16K loss at each of the four endpoints. Estimated at equal retained optimizer cost, its savings over F1 are **0.359%** at 131K, **0.341%** at 262K and **0.419%** at 524K. All three paired intervals contain 0.5%. The final gain is positive and falls short of the target. This comparison uses separately trained models. A [fixed-weight intervention](../read_paths/README.md) asks a different question.
 
-At 262K the high/low two-query reader H2 gives the latest answer on **35 of 40** revisions. F2 does so on **28 of 40**. H2 has worse ordinary loss. Swapping to the full window from the last 4K also raises mean packed-text loss for each of the four readers. The 10B decision remains open.
+All four readers completed 10 billion positions. All solved **40 of 40** original facts at gaps above 262K. H2 gave the latest answer on **37 of 40** revisions and F2 did so on **28 of 40**. The added value is [only 108 tokens away](../literal_control/TABLES.md). H2 has the highest ordinary loss. The full 524K view raised mean packed-text loss for all four readers relative to their 4K views. Each paired interval for that change includes zero. No model qualifies for promotion here.
 
 ## Reading the results
 

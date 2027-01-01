@@ -27,5 +27,6 @@ These are development results at seed 42. Each language requires at least 14 of 
 | [F1](evidence/F1-11778.json) | 11,778 | Pass | 524,288 | Primary | 20 / +20 | 20 / +20 | +0.05504 | None |
 | [F2](evidence/F2-11778.json) | 11,778 | Pass | 524,288 | Primary | 20 / +20 | 20 / +20 | +0.05641 | None |
 | [H1](evidence/H1-11778.json) | 11,778 | Pass | 524,288 | Primary | 20 / +20 | 20 / +20 | +0.04735 | None |
+| [H2](evidence/H2-11778.json) | 11,778 | Pass | 524,288 | Primary | 20 / +20 | 20 / +20 | +0.05590 | None |
 
 A positive margin means the 4K loss stayed below its ceiling. Decision refers to the full boundary. Additional probes share the preceding references. A pass allows hardware qualification for a longer stage when the run is eligible. It cannot demonstrate a natural long-document advantage or establish that the next job started.

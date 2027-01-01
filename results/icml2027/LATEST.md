@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[All four readers completed 10B positions](DAY-2027-01-01.md#1200-utc--four-readers-finish-10b-positions)** · F2 leads in ordinary language modeling by 0.419% [0.229%, 0.603%] over F1 at the same estimated optimizer cost. The [four-stage comparison](../../experiments/icml2027/stage_results/README.md) shows 40/40 original facts for every reader at 524K. The [opening exchange](../../experiments/icml2027/opening_influence/TABLES.md) and [4K reader with a sparse index](../../experiments/icml2027/short_endpoint/TABLES.md) leave the benefit of using more than 262K unresolved. Larger training stays on hold.
+
 **[Three completed 10B runs](DAY-2027-01-01.md#0846-utc--three-readers-complete-10b-positions)** · F2 leads F1 on ordinary text by 0.408% at equal exposure. Both recovered 40 of 40 distant original values. Both located every operand on the [262K arithmetic task](../../experiments/icml2027/sums_262/README.md), where F1 generated 8 of 160 complete sums and F2 generated none. H2 was still training.
 
 **[Three matched stages](../../experiments/icml2027/stage_results/README.md)** · F2 has the lowest ordinary loss. At 262K its cost-adjusted gain over F1 is 0.341% against a 0.5% target. The [revision comparison](../../experiments/icml2027/read_factorial/README.md) favors H/L on average. The [proposed data change](../../experiments/icml2027/paired_tails/README.md) could supply 34.94 times as many long-history targets, mostly from math. All four original training runs were above 9B positions at 06:35 UTC.

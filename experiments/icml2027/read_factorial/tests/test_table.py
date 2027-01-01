@@ -26,6 +26,18 @@ class Tables(TestCase):
         self.assertEqual(table.render(), published)
         self.assertIn("+27.5 points", published)
 
+    def test_10b_endpoint_and_explicit_hashes(self):
+        win, paired = table.PINS[11778]
+        rows, _, _ = table.endpoint(11778, win, paired)
+        for x, y in zip(rows["latest"], (.175, .075, .1, -.05, .25, .2, .0)):
+            self.assertAlmostEqual(x, y)
+        self.assertAlmostEqual(rows["nll_full"][2], -0.2438729286193846)
+        self.assertEqual(table.render(win, paired), table.render())
+        with self.assertRaises(ValueError):
+            table.render(*table.PINS[11650])
+        with self.assertRaises(ValueError):
+            table.render(paired, win)
+
     def test_requires_independent_pins(self):
         win, paired = table.PINS[11650]
         for args in ((win, None), (None, paired), (paired, paired), ("?" * 64, win)):

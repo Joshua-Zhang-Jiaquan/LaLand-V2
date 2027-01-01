@@ -1,7 +1,5 @@
 # Training activity after warmup
 
-Activity records are pending for 524,288 (H2). Missing entries carry no assessment of progress or eligibility.
-
 ## Paired activity on eight H100s
 
 Each reader’s 65,536 baseline appears once. Reader links open the paired records and step links open boundary receipts. After 20 warmups we omit the evaluation update from telemetry. Each observed update has equal weight. A sample contains all eight cards within 100 ms in the same update.
@@ -25,6 +23,7 @@ Gap is endpoint minus periodic busy. Its 95% interval uses 4,000 circular bootst
 | [F1](evidence/F1-524288.json) | 524,288 | [11,770](../boundary_snapshot/evidence/F1-11770.json) | 99/99 | 6,947 | 79.55% | 46.88% | +32.67 [+31.46, +33.87] | -1.08 | -9.99 |
 | [F2](evidence/F2-524288.json) | 524,288 | [11,770](../boundary_snapshot/evidence/F2-11770.json) | 99/99 | 7,057 | 77.84% | 46.35% | +31.48 [+29.50, +33.34] | -2.15 | -7.11 |
 | [H1](evidence/H1-524288.json) | 524,288 | [11,770](../boundary_snapshot/evidence/H1-11770.json) | 99/99 | 7,159 | 82.54% | 45.17% | +37.37 [+36.14, +38.49] | -2.51 | -8.25 |
+| [H2](evidence/H2-524288.json) | 524,288 | [11,770](../boundary_snapshot/evidence/H2-11770.json) | 99/99 | 7,502 | 83.34% | 43.90% | +39.43 [+37.71, +41.03] | -3.85 | -5.60 |
 
 ## Throughput and sampled board use
 
@@ -47,5 +46,6 @@ Eight-card training rates use the 100 measured update durations. The rate ratio 
 | F1 | 524,288 | 59,728 | 0.803× | 8.98 [9.06] | 241.6 | 32.36 | 99/99 | 11.27% |
 | F2 | 524,288 | 58,763 | 0.788× | 9.03 [9.10] | 238.1 | 32.41 | 96/99 | 11.33% |
 | H1 | 524,288 | 57,941 | 0.800× | 9.03 [9.12] | 229.7 | 31.71 | 96/99 | 11.33% |
+| H2 | 524,288 | 55,242 | 0.767× | 9.08 [9.19] | 224.9 | 32.57 | 92/99 | 11.40% |
 
 For each observed update we multiply the sum of the eight boards’ mean sampled power by update duration and divide by physical positions. Polling can miss brief changes. Host and facility energy are excluded. These single-seed comparisons span different training stages. GPU busy alone cannot identify useful throughput or establish a speedup from context length. See the [sampling protocol](README.md).

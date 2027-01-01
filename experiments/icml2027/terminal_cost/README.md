@@ -1,5 +1,11 @@
 # Comparing one and two reads at a common training budget
 
+## Primary comparison at 10 billion positions
+
+At [step 11,778](TABLES.md), F2 used 215.879 retained optimizer H100-hours and F1 used 212.802. At the lower budget, F2 saved **0.4193%** of F1’s ordinary 16K loss [0.2289%, 0.6026%]. The corresponding unadjusted difference was 0.4082% [0.2313%, 0.5848%]. The sign is encouraging. Neither point estimate reaches the 0.5% target, and both intervals include that target.
+
+The common clock interpolates F2 between steps 11,650 and 11,770, with weight 0.985504 on the latter. The early bracket includes zero. Loss saved was 0.015476 nats per target at 16K and 0.015467 at 4K. The difference of 0.000009 [−0.001760, +0.001761] offers little evidence that the second query uses the extra 12K. H2 trails H1 by 2.1813% [1.8390%, 2.5525%] on the same basis. These paired intervals condition on one training seed and the measured clocks.
+
 ## Interim measurement after 262K training
 
 The [step 11,650 comparison](TABLES.md) puts F2 ahead of F1 by 0.3879% at equal positions and by 0.3406% [+0.1581%, +0.5211%] at equal retained optimizer time. The point estimate falls short of the 0.5% target and the interval spans that target. Using the earlier saved F2 checkpoint alone gives +0.0204% [−0.2387%, +0.2640%]. The interpolated value depends on the shape between checkpoints.
@@ -12,7 +18,7 @@ The [design](DESIGN.md) fixes the checkpoint grids, two clocks and estimands bef
 
 F1 reached step 11,394 in 132.87 retained optimizer hours. F2 needed 1.36% more time. Interpolating F2 to F1's time yields [0.3594% lower ordinary 16K loss](TABLES.md) [0.1709%, 0.5397%]. Its estimated additional advantage for extending the scoring input from 4K to 16K was 0.00101 nats [−0.00106, 0.00288]. H2 had 2.285% higher loss than H1 at their common time.
 
-These estimates are interim. The main endpoint remains step 11,778. The [separate comparison](../wide_clock/README.md) fixes an earlier two-read checkpoint and interpolates the one-read control. Here we fix the cheaper stage endpoint and interpolate the more expensive reader. The two estimates address different budgets.
+These estimates preceded the main comparison at step 11,778. The [separate comparison](../wide_clock/README.md) fixes an earlier two-read checkpoint and interpolates the one-read control. Here we fix the cheaper stage endpoint and interpolate the more expensive reader. The two estimates address different budgets.
 
 For a completed stage, use the restricted training mount with the published [ordinary](../wide_language) and [boundary](../boundary_snapshot) receipts. Run from `experiments/icml2027`. Set `ROUND` to the private round-four root and `REVIEW` to your private output directory. The evaluator reads the archived update records, sidecars and development reports. It does not run a model or open the confirmation and test panels.
 
@@ -23,7 +29,7 @@ python -B -m pytest -q --import-mode=importlib -p no:cacheprovider terminal_cost
 python -B -m terminal_cost.run --root "$ROUND" --step 11394 > "$REVIEW/interim-131.json"
 ```
 
-Repeat at 11,650 and 11,778 only after those four-reader grids are complete. Check two independent reconstructions before archiving any results.
+Use steps 11,650 and 11,778 for the other two completed grids. Check two independent reconstructions before archiving any results.
 
 ## Reading the estimates
 

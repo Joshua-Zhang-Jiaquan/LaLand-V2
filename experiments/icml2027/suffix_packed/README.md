@@ -1,5 +1,16 @@
 # Exact continuation candidates in one 64-bit word per position
 
+## Final 524K replay
+
+The [4 MiB array](verified-11778.json) reproduced the ordered reference results for all **20,480 lookups**. Two independent replays each processed 41,943,040 appends across 40 intact and 40 exchanged histories. The 3,481 nonempty lookups returned 7,700 postings. The [tracking experiment](../copy_path/PRIMARY.md) used 1,850 nonempty lookups on intact histories. The array size excludes its header, input storage, and the neural reader. This comparison checks implementation agreement only.
+
+~~~sh
+python -BS -m suffix_packed.panel_check suffix_packed/verified-11778.json \
+    --expected 1b0739e74c5601d76434ff4e09c59e5a2b183da4e054536655d3aa5704b2dc16 \
+    --tracking copy_path/trained-11778.json \
+    --parent 7a389cbb4ad5d81ad0f28232e93bcc671b04c53e7641a634f60b8f01d539769b
+~~~
+
 ## Ordered lookups on the F2 development panel
 
 At step 11,650 the [2 MiB array](verified-11650.json) reproduced all 20,480 lookups after 20,971,520 appends over 40 original and 40 exchanged histories. The two independent runs produced the same aggregate bytes. There were 2,875 nonempty lookups and 6,359 returned postings. The [paired protocol](REPLAY.md) checks posting order and shorter views against the original lookup and a direct scan. It uses the archived [tracking predictions](../copy_path/EXPLORATORY.md). It tests index correctness, without a claim of faster inference or greater accuracy.

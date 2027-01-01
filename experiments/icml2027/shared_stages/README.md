@@ -1,5 +1,19 @@
 # F2 against Qwen3.5-4B on identical text
 
+## All four readers at 10 billion positions
+
+The [final comparison](evidence/all-11778.json) measures identical target bytes on 16 texts with a 4K limit, averaging domain ratios with equal weights. Lower is better. Qwen3.5-4B still leads every reader on every text.
+
+| Model | Native bits/byte | Online cache | Native gap to Qwen [paired 95%] |
+|---|---:|---:|---:|
+| Qwen3.5-4B | 0.56448 | 0.56319 | Reference |
+| F1 | 1.28980 | 1.15781 | +0.72532 [0.60485, 0.88581] |
+| F2 | 1.29786 | 1.16315 | +0.73338 [0.62283, 0.88956] |
+| H1 | 1.32760 | 1.20099 | +0.76312 [0.65668, 0.89941] |
+| H2 | 1.36405 | 1.21836 | +0.79957 [0.68143, 0.95562] |
+
+F1 minus F2 was −0.00807 [−0.03432, +0.00520]. Their ordering on these 16 texts remains uncertain. F2’s [native gap](TRAJECTORY.md) decreased on all 16 since step 9,728. The mean reduction was 0.05797 [0.04378, 0.08566]. With the online cache on both sides the remaining gap was 0.59995 [0.50114, 0.72369]. See the [ordinary 16K panel](../terminal_cost/README.md) for the separate 256-document comparison at equal training cost.
+
 ## All four readers at step 11,650
 
 On the [same 16 development texts](evidence/all-11650.json), Qwen3.5-4B beat every reader on every text. Each score averages the four domain ratios of total loss in bits to total UTF-8 target bytes. Lower is better.

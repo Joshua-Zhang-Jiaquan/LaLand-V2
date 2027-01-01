@@ -28,7 +28,15 @@ Each row uses 40 bilingual constructed histories, 256 ordinary histories capped 
 | [11,650](evidence/windows-11650.json) | F2 | 262,144 | 4.49613 | -0.02570 [-0.04000, -0.01272] | 3.68742 | +0.00157 [-0.00635, +0.01109] | 40 / 0 | 28 / 12 |
 | [11,650](evidence/windows-11650.json) | H1 | 262,144 | 4.72673 | -0.04241 [-0.05984, -0.02569] | 3.83618 | -0.00655 [-0.01471, +0.00309] | 40 / 0 | 30 / 10 |
 | [11,650](evidence/windows-11650.json) | H2 | 262,144 | 4.80329 | -0.04236 [-0.05804, -0.02757] | 3.92182 | -0.00549 [-0.01397, +0.00474] | 40 / 0 | 35 / 5 |
+| [11,770](evidence/windows-11770.json) | F1 | 524,288 | 4.49688 | -0.01481 [-0.04085, +0.02141] | 3.69023 | +0.00118 [-0.00684, +0.01091] | 39 / 0 | 27 / 12 |
+| [11,770](evidence/windows-11770.json) | F2 | 524,288 | 4.47297 | -0.01291 [-0.03994, +0.02623] | 3.67503 | +0.00102 [-0.00685, +0.01052] | 40 / 0 | 29 / 11 |
+| [11,770](evidence/windows-11770.json) | H1 | 524,288 | 4.71281 | -0.03334 [-0.06329, +0.00862] | 3.82464 | -0.00642 [-0.01456, +0.00330] | 40 / 0 | 33 / 7 |
+| [11,770](evidence/windows-11770.json) | H2 | 524,288 | 4.78462 | -0.03161 [-0.06031, +0.00930] | 3.90959 | -0.00557 [-0.01387, +0.00447] | 40 / 0 | 38 / 2 |
+| [11,778](evidence/windows-11778.json) | F1 | 524,288 | 4.48448 | -0.01484 [-0.04064, +0.02138] | 3.69068 | +0.00102 [-0.00693, +0.01062] | 40 / 0 | 27 / 12 |
+| [11,778](evidence/windows-11778.json) | F2 | 524,288 | 4.46085 | -0.01255 [-0.03914, +0.02599] | 3.67562 | +0.00117 [-0.00657, +0.01052] | 40 / 0 | 28 / 12 |
+| [11,778](evidence/windows-11778.json) | H1 | 524,288 | 4.70473 | -0.03122 [-0.06122, +0.01100] | 3.82665 | -0.00634 [-0.01452, +0.00338] | 40 / 0 | 32 / 8 |
+| [11,778](evidence/windows-11778.json) | H2 | 524,288 | 4.77643 | -0.03044 [-0.05890, +0.01042] | 3.90967 | -0.00596 [-0.01425, +0.00398] | 40 / 0 | 37 / 3 |
 
-Exact / removed gives the number of correct responses with the original fact and after removal. Latest / stale counts responses after replacing the fact. A response can match neither. These probes measure different abilities from next-token prediction.
+Exact / removed gives the number of correct responses with the original fact and after removal. Latest / stale counts responses after adding a later value for the same key. A response can match neither. These probes measure different abilities from next-token prediction.
 
 All observations reuse the same seed and suffixes. Across widths the prefix and retrieval distances can change. The [paired design](DESIGN.md) describes the private bootstrap. The public script verifies identities and means. It cannot regenerate intervals from aggregates.

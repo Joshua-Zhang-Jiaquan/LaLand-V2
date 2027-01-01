@@ -1,6 +1,17 @@
 # Measuring the effect of remote matches without new model inference
 
-**Status** · Generated checks passed. The registered final development archive is pending.
+**At 10B training positions, the sparse predictor helped on average.** On the
+[262K neural base](TABLES.md) it saved 0.24792 nats per target [0.08254, 0.48668]
+relative to the neural scores alone. The gain over the local index was
+0.09533 [0.00003, 0.28385]. The gain over an exchanged opening was
+0.08222 [−0.02666, 0.28081]. The second interval includes zero, so the
+registered rule does not establish a benefit from the opening itself.
+
+The dynamic choice reduced the largest observed per-history loss increase
+relative to the local index from 0.01824 to 0.00267. Twenty of forty histories
+still scored worse under the dynamic rule. Its gain over an equal blend was
+uncertain. The [aggregate](trained-11778.json) reproduced byte for byte on
+a second independent pass over the archived observations.
 
 [Fixed protocol](DESIGN.md) · [One-index algorithm](../dual_history/README.md) · [Paired training measurements](../remote_endpoint/README.md) · [Independent likelihood reconstruction](../remote_length_stats/__init__.py)
 
@@ -31,3 +42,15 @@ python -B -c 'from historical_reader import launch; import sys; launch(["-m","re
     --checkpoint "$F2_11778_SHA256" --chain "$FINAL_F2_CHAIN" \
     --receipt "$FINAL_RECEIPT" --expected "$EVIDENCE_SHA"
 ```
+
+## Verify the public result
+
+From the experiment directory with the repository on the module path, run
+
+```sh
+python -BS remote_length/report.py --sha256 480779cba07bfcf9568206855077a24ead999e1c0180ebe42eefb02f90092cd5 | cmp - remote_length/TABLES.md
+```
+
+This checks the original 10B evidence, per-language and per-slot averages,
+risk accounting, match counts and both decisions. The private replay above
+recomputes posting choices and intervals.

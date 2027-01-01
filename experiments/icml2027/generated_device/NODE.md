@@ -2,6 +2,23 @@
 
 This worker implements the [six-update check](README.md). The machine-side entry point runs **one foreground torchrun** with no restarts. It has no scheduling client. It does not carry training weights forward. The authorizing controller must close all four original allocations and authenticate their terminal witnesses, reconcile all queued, running and restarting allocations and the additional QR7 group, check both project balances and reserve 30 minutes on eight H100s at priority 4. Charge the full allocation to diagnosis and assign zero optimizer credit. This uses the original allocation pool. The additional 32-card permission belongs only to QR7.
 
+## Shutdown and failure receipts
+
+The launcher allows up to 28 minutes from entry through comparison before
+requesting shutdown of its own foreground torchrun. An independent POSIX
+timer bounds each local rank at 28 minutes 45 seconds from the same origin.
+The [optional timing study](../sustained_protocol/README.md) uses the same
+margins within its 120 minutes. A board-limit failure stops further numerical
+checks. Rank zero records that event before the ranks leave the group.
+After each observation the writer broadcasts whether recording and
+the pause check both succeeded. A failed callback stops the group.
+The same check covers the final report.
+
+Worker startup, node setup, filesystem hangs and external termination can still
+prevent orderly shutdown. A missing exit record invalidates a result. The
+scheduler cutoff remains independent and the true billed interval must be
+checked separately. Count every charge, including partial runs and overruns.
+
 ## Inputs
 
 Use a clean, published source snapshot in the same format as `ops.controller.freeze`. The host must verify the complete inventory from the reviewed tree. Require a new private mount at the path given by `entry.root_for(pilot)`. Its release directory is named by the full published commit. The worker has a separate, single-use attempt directory at `ledger/generated-d2-131k-s42/001` beneath that mount. It must contain only three private files on first entry.
@@ -24,6 +41,7 @@ Run the synthetic launcher and report tests from `experiments/icml2027` without 
 
 ~~~sh
 python -BS -m unittest discover -s generated_device/tests -p test_entry.py
+python -BS -m unittest discover -s generated_device/tests -p test_supervisor.py
 python -BS -m unittest discover -s generated_device/tests -p test_machine.py
 python -BS -m unittest discover -s generated_device/tests -p test_verify_result.py
 ~~~

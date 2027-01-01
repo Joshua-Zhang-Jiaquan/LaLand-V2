@@ -58,43 +58,54 @@ def paths(step):
     )
 
 
-# Raw public archive digests for the first three completed long stages.
+# Independently retained archive digests for the four completed stages.
 _ARCHIVE = {
     "boundary_snapshot/evidence/F1-10882.json": "12460fb7f06d0780ff9be8c14990ca9dff1f16ea3f83c2cb16fb2d36e8479d8c",
     "boundary_snapshot/evidence/F1-11394.json": "d3a2ee93436ec390ea415bbd02f22b8f9b8cf77bee0f17934768af2248fed522",
     "boundary_snapshot/evidence/F1-11650.json": "80638546077e02cbd4b681636d75250d03f12bac88c60522ae065aed1477c5dc",
+    "boundary_snapshot/evidence/F1-11778.json": "39fd18e04d3bfdf2df6f03906870bb344b1a6e26e670814eab632c6007f1f8c0",
     "boundary_snapshot/evidence/F2-10882.json": "e76c64c4dbc1832f64c345353fbf61b9f9f5174575906b614906b199862b2b01",
     "boundary_snapshot/evidence/F2-11394.json": "fe1771534cf94e7030c0ba689aabf164f032f64ac141c31b52cd8e2673f95ae2",
     "boundary_snapshot/evidence/F2-11650.json": "52421238a8b26aaef92d60b05bcb4845a1b5ec27eeacf219faeadd31c4c11f9d",
+    "boundary_snapshot/evidence/F2-11778.json": "e3b64b76268eebe4867c5109e8d5212e091ad61f9071829bb5876db4a9c54623",
     "boundary_snapshot/evidence/H1-10882.json": "e4bcc8a775165a6b3f64e6ae11e61b20caebe5484940f3b1af5c163a93857811",
     "boundary_snapshot/evidence/H1-11394.json": "104b2e9bac9c45a0a9b41184ec0c9b18c6f1627e36e1df7f3b4784a7dbd19eab",
     "boundary_snapshot/evidence/H1-11650.json": "30726d43cef2328dacafec34f6009544b7f9e606f6a8883e0a32f27a72fed3dd",
+    "boundary_snapshot/evidence/H1-11778.json": "4c8e4de40f5c8f0fe56308d34d53b178aaaa7f3866aeacfd7a2e6f728fd67c36",
     "boundary_snapshot/evidence/H2-10882.json": "882f938e9cf2def7603f88e1720a031dcdc19c085b8936b8b0a6088ea94de92c",
     "boundary_snapshot/evidence/H2-11394.json": "d5ff756c33077eb042a2a66475043ee97bac806fc7e0276b2285cb9fef1bac00",
     "boundary_snapshot/evidence/H2-11650.json": "8c112d05d0141087bb413e3c7245475daf53b391a576e478c5321116c50b0af0",
+    "boundary_snapshot/evidence/H2-11778.json": "bdbf75c5f50e64b63b8ddc425f38e38d9ff414ebea8e79e20aabae449ccb7db5",
     "gate_margins/evidence/F1-10882.json": "b43992720b0c8bd6cffed1c2c4175bf47949d31380f2d74029dbe9fb1c454ee1",
     "gate_margins/evidence/F1-11394.json": "1e035f7923ce0d513707ab89f3ce26a93e23769557ca8447cf59991d74a47f40",
     "gate_margins/evidence/F1-11650.json": "0616203d18e387625402a454cb5f16e196f153e0f163702f124cebbdb0396ada",
+    "gate_margins/evidence/F1-11778.json": "09246ccf768a1b077487b37625cc50ffbe9d7af51e5d5db09dc878dd18f6ac34",
     "gate_margins/evidence/F2-10882.json": "68f06df832539d9f59dbca2ef6113ad25d39587c8eb1e892fd5beb620e592363",
     "gate_margins/evidence/F2-11394.json": "fbecb394f25bb24f3d971a1c28cc5a866e10d33320c588ee531043367f2a327e",
     "gate_margins/evidence/F2-11650.json": "306bf26db505c662f7b4fa0b4ca58840423095072e54d3feb6a49d0fd073afd6",
+    "gate_margins/evidence/F2-11778.json": "d4a11996e52396b04a0023437b39089a8611224a3acd12c5f34f29b3df34e0ff",
     "gate_margins/evidence/H1-10882.json": "87edab69fc13116543a5ab38c82c3f651c6a143ad77ad7839d21fa654afe0148",
     "gate_margins/evidence/H1-11394.json": "5ea2a1dcb8d93fd4523b4d9e2ba10b0a16479d7941af58c0ef7540e00226e45b",
     "gate_margins/evidence/H1-11650.json": "d5b8a63740c912246e008628996193f94b46d527f6f02a32b06db9bf19847126",
+    "gate_margins/evidence/H1-11778.json": "1001d9c463521bed054bf775710607f5a321e0ce11df826fde5e0eeb1208764c",
     "gate_margins/evidence/H2-10882.json": "624b8ec5245f57a40898827bfcbc800698f88f4f426eded7cb8b231ebfc15753",
     "gate_margins/evidence/H2-11394.json": "3a45006099e40cb9b289c17b758f4b09acd7462a6fa9c1b534c03ddc2a1253eb",
     "gate_margins/evidence/H2-11650.json": "855d88d9329d1282cd7e4c3b2a9457de808b20bbf299ae545b0c8129ca769f44",
+    "gate_margins/evidence/H2-11778.json": "ccdfa489916daaa827440d0c807c76979e745abdb719a5ec30857db09ad14890",
     "shared_overlay/paired-9728.json": "788641dff7071ea8d72aa85ad76437de9ea5bfb0f3c953bc68287b7177a998da",
     "shared_stages/evidence/all-10882.json": "cf328d3dcac04e01068e0106b0ce5d236ad5fce3170092a1313cb0b7b62f40f1",
     "shared_stages/evidence/all-11394.json": "27942ffe1dc242d74af05c2a193329386726150268798498e9bf8e8fb47d2682",
     "shared_stages/evidence/all-11650.json": "cb6425304f783cdd62149ac5310db6a812e5a6a29fd5cc3fb1b07fe4020594ba",
+    "shared_stages/evidence/all-11778.json": "1eaeb09b2c068bca45969dbf35ac027b2365cfa9815f042bdcce620632c18e6e",
     "terminal_cost/evidence/step-11394.json": "a26f269ec17099d23b0137fd8dc4ec070ac3e9313d1c6885620a84c7972620fd",
     "terminal_cost/evidence/step-11650.json": "b00ac456e46e5f2e9e80584d6c33e00ae88d8f92d8bb1c77a1b01b24988887c7",
+    "terminal_cost/evidence/step-11778.json": "4b2dee3a03d7a5bf67db520420d0e8efaa2403ab298c1415510a5a2c7a872ac9",
     "window_gain/evidence/windows-10882.json": "882a984de2fc6696a8843069dd297de698118502b0f54d4d7fc57c9193798982",
     "window_gain/evidence/windows-11394.json": "c07a29af468f57ca3de0861af3787707e243c222e4fef5fadcfb36527086c48e",
     "window_gain/evidence/windows-11650.json": "bccae1c3e62ae44229bd33242ddede11cd3189c2d91ede39fc4cd58f38e69144",
+    "window_gain/evidence/windows-11778.json": "c857979a45f67b4481f128c1c52814d31277ed89f51447bf7937975bd0d67776"
 }
-PINS = {n: {k: _ARCHIVE[k] for k in paths(n)} for n in (10882, 11394, 11650)}
+PINS = {n: {k: _ARCHIVE[k] for k in paths(n)} for n in (10882, 11394, 11650, 11778)}
 
 
 def _fields(row, **expected):

@@ -133,6 +133,7 @@ def replay(folder, ticket, expected=None):
     require(
         type(start) is type(end) is int
         and 0 < start < end
+        and end - start <= spec()["minutes"] * 60_000_000_000
         and canonical(data["entered"])
         == canonical(dict(manifest=ticket, started_ns=start))
         and canonical(data["exit"])

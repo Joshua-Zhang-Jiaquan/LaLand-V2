@@ -23,6 +23,7 @@ from vocab_qualify.protocol import check
 
 from .audit import Witnesses, error, merge
 from .build import build, save
+from .machine import leader_write
 from .capture import Capture
 from .telemetry import read_board, summarize
 
@@ -115,6 +116,10 @@ def _update(machine, device, cfg, clock, auditor, step, store, prior):
         rows = train.gather(dict(read_board(device), seconds=seconds))
         peaks = summarize(rows, raw["seconds"])
         readings = dict(rows=rows, peaks=peaks)
+        if not peaks["passed"]:
+            # Every rank has the same board observations. Preserve the reason
+            # before teacher hashing or any multi-GiB scratch comparisons.
+            return None, None, readings
     check(
         not ddp._has_rebuilt_buckets
         and ddp.require_backward_grad_sync
@@ -173,22 +178,18 @@ def _run(device, directory, clock, emit):
             {k: records[k] for k in prior},
         )
         if t is not None and not t["peaks"]["passed"]:
-            if dist.get_rank() == 0:
-                emit(dict(event="memory-limit", name=name, **t))
+            leader_write(dist, lambda: emit(dict(event="memory-limit", name=name, **t)))
             raise RuntimeError("generated update exceeded board margin")
         records[name] = r
         comparisons.update({f"{name}_vs_{key}": v for key, v in b.items()})
         if t is not None:
             timings.append(dict(name=name, **t))
-        if dist.get_rank() == 0:
-            emit(
-                dict(
-                    event=name,
-                    objective=r["metrics"]["objective"],
-                    paired=b,
-                    peaks=None if t is None else t["peaks"],
-                )
-            )
+        leader_write(dist, lambda: emit(dict(
+            event=name,
+            objective=r["metrics"]["objective"],
+            paired=b,
+            peaks=None if t is None else t["peaks"],
+        )))
 
     for prefix in ("n", "c"):
         candidate = prefix == "c"
