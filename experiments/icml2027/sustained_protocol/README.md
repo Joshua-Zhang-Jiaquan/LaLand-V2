@@ -2,6 +2,8 @@
 
 [Fixed arithmetic comparison](../generated_device/README.md) · [Update loop](../sustained_step/RUNNER.md) · [Clock analysis](../sustained_rate/README.md) · [Phase calculations](../state_admission/README.md)
 
+**On hold, January 1.** The [arithmetic result](../diagnostic_summary/TABLES.md) blocks this release. No 120-update rate is available.
+
 ## Decision before measurement
 
 Use one fresh D2 student and a fresh frozen teacher. All data are generated. First finish the four readers and recover their signed-off development decisions and charges. Rebuild the source release, then replay the entire numerical comparison with its initial, update and restart witnesses. All five comparisons must pass. Retain the failure record if any check fails. A timing study requires its own proposal, approval digest, funding check, group inventory, receipt and closure. The numerical and timing records must refer to the same Git commit and release bytes. There is no automatic continuation.

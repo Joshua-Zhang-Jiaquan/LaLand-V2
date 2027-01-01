@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Fixed weights and a hardware check](DAY-2027-01-01.md#1239-utc--checkpoint-evidence-and-a-failed-d2-comparison)** · F2 leads F1 after training. Turning off F2’s [second correction](../../experiments/icml2027/endpoint_correction/TABLES.md) at inference barely changed ordinary development loss. A different [two-step D2 implementation](../../experiments/icml2027/diagnostic_summary/TABLES.md) failed its numerical check. Timing stays on hold. The [working paper](../../paper/icml2027/main.pdf) covers the four completed 10B runs.
+
 **[All four readers completed 10B positions](DAY-2027-01-01.md#1200-utc--four-readers-finish-10b-positions)** · F2 leads in ordinary language modeling by 0.419% [0.229%, 0.603%] over F1 at the same estimated optimizer cost. The [four-stage comparison](../../experiments/icml2027/stage_results/README.md) shows 40/40 original facts for every reader at 524K. The [opening exchange](../../experiments/icml2027/opening_influence/TABLES.md) and [4K reader with a sparse index](../../experiments/icml2027/short_endpoint/TABLES.md) leave the benefit of using more than 262K unresolved. Larger training stays on hold.
 
 **[Three completed 10B runs](DAY-2027-01-01.md#0846-utc--three-readers-complete-10b-positions)** · F2 leads F1 on ordinary text by 0.408% at equal exposure. Both recovered 40 of 40 distant original values. Both located every operand on the [262K arithmetic task](../../experiments/icml2027/sums_262/README.md), where F1 generated 8 of 160 complete sums and F2 generated none. H2 was still training.

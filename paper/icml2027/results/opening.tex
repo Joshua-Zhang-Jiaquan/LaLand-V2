@@ -1,0 +1,78 @@
+\subsection{Does the final reader use text farther than 262K?}
+\label{app:opening}
+We used the 10B F2 weights for every view. The crop retained
+the last 262,144 positions. The exchange replaced the first
+258,048 positions of the 524,288-position input with those of a
+partner in the same language. It kept a 4,096-position buffer
+before the crop. At least 265,984 tokens intervene between every
+replacement and the first prediction. All views score the same
+final 256 positions. Cropping also resets positions, counts and
+memory, while exchanging the opening preserves overall length.
+
+\begin{table*}[t]
+\caption{Final F2 intervention on 40 packed development histories.
+Values are nats per target. Positive values in the first two rows
+favor the intact long view. Brackets give paired 95\% intervals.
+The final columns split the 32 positions of each prediction block.}
+\label{tab:opening}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Contrast & All & English & Chinese & Slot 1 & Slots 2--32 \\
+\midrule
+Crop minus intact & \(+0.01265\,[-0.00532, +0.04523]\) & +0.0322 & -0.0069 & +0.1114 & +0.0095 \\
+Exchange minus intact & \(+0.01426\,[-0.00462, +0.04748]\) & +0.0348 & -0.0063 & +0.1251 & +0.0107 \\
+Crop minus intact, no pointer & \(-0.00008\,[-0.00186, +0.00183]\) & +0.0008 & -0.0010 & -0.0028 & +0.0000 \\
+Exchange minus intact, no pointer & \(+0.00034\,[-0.00264, +0.00288]\) & +0.0016 & -0.0009 & +0.0028 & +0.0003 \\
+Exchange, fixed addresses & \(-0.00065\,[-0.00294, +0.00085]\) & +0.0005 & -0.0018 & +0.0030 & -0.0008 \\
+Exchange, fixed addresses, no pointer & \(-0.00066\,[-0.00308, +0.00092]\) & +0.0005 & -0.0018 & +0.0023 & -0.0007 \\
+Also disable linear memory & \(+0.00000\,[+0.00000, +0.00000]\) & +0.0000 & +0.0000 & +0.0000 & +0.0000 \\
+One minus two queries at 524K & \(+0.00014\,[-0.00021, +0.00048]\) & +0.0002 & +0.0001 & -0.0018 & +0.0002 \\
+Change in exchange contrast with query two & \(+0.00061\,[+0.00015, +0.00106]\) & +0.0006 & +0.0006 & -0.0013 & +0.0007 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The criterion required strictly positive lower limits on both native
+contrasts. The joint criterion failed. Resampling kept both directions of each exchange
+together, with ten pairs per language in each of 10,000 draws.
+The remaining rows are diagnostic. Neither language contains a
+target with 262,144 prior tokens from the same source record.
+These results concern prediction across packed records.
+
+Of 320 blocks per view, the intact and exchanged readers selected
+at least one page in the exchanged region on
+56 and 55
+blocks, respectively. We also translated both crop addresses and
+fixed their order before memory correction and exact reads.
+We disabled direct copying separately. Disabling both linear paths then eliminated every measured difference in decoder inputs and target losses. All contrasts
+use the same CPU BF16 backend. For the intact long view, the
+CPU minus training GPU mean was +0.0001304 nats
+with maximum absolute difference 0.0046803
+per history.
+
+\paragraph{Influence of individual pairs.}
+In a post hoc check, 8 of 20 pairs
+favored the intact view in both comparisons. Dropping a single
+pair reversed both means together in one of the 20 deletions,
+retaining equal weight for each language. The incremental effect
+of the second query on the exchange contrast was positive in
+16 pairs.
+This secondary effect measures sensitivity to the opening.
+The additional gain from length was
+\(+0.00000\,[-0.00056,+0.00059]\) nats per target.
+
+\paragraph{An external index with fixed neural predictions.}
+Using the 262K scores, we applied the continuation predictor
+described below with two available history lengths. The short
+index retained the last 266,240 positions, including the buffer.
+The running posterior over these two predictors reduced loss
+relative to the neural scores alone by \(+0.24792\,[+0.08254,+0.48668]\)
+nats per target. Two separate comparisons were required for a
+distant-history effect. The savings over the short index were
+\(+0.09533\,[+0.00003,+0.28385]\), but savings over the dynamic
+index with an exchanged opening were \(+0.08222\,[-0.02666,+0.28081]\).
+The exchange interval includes zero. The gain over a per-token
+equal blend, \(+0.01148\,[-0.00197,+0.03683]\), also remains uncertain.

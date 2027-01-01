@@ -1,6 +1,6 @@
 # Predictive-state BF16 device candidate
 
-This opt-in module prepares an isolated numerical qualification. It installs methods on a new [state_scale](../state_scale) instance and keeps the existing CPU controls, worker, release and training recipes untouched. **Only the tiny CPU mirror has run.**
+This opt-in module prepares an isolated numerical qualification. It installs methods on a new [state_scale](../state_scale) instance and keeps the existing CPU controls, worker, release and training recipes untouched. **The [D2 hardware comparison](../diagnostic_summary/TABLES.md) failed the numerical gate.**
 
 ## Contract
 
@@ -42,7 +42,7 @@ python -B -m unittest discover -s state_device/tests -v
 
 The [tests](tests/test_candidate.py) compare all four students against state_scale for two updates with an in-memory checkpoint and optimizer restore. They check ordered ordinary and sparse targets, empty segments, teacher supervision, replay, exact row statistics, gradients, clipping, AdamW and operator counts. Separate checks cover fresh gradient storage, noncontiguous upstream values, signed zero, mutated indices and device guards. CUDA rejection tests use metadata and stubs.
 
-Real H100 qualification still requires a matched native comparison including target transfers, device-specific reductions, replay and restart, gradient synchronization and actual peak memory. The inherited [activation and boundary costs](../state_speed/README.md), concurrent CE tensors, teacher and allocator may exceed available memory. No full-size allocation, CUDA kernel, collective, throughput or memory measurement has been performed here.
+The 131K hardware comparison covered target transfers, replay, restart, gradient synchronization and peak memory. Both restarts passed the numerical limit, while three cross-implementation checks failed. The [activation and boundary costs](../state_speed/README.md) still require evaluation at other widths. There is no qualified throughput measurement.
 
 ## Generated distributed restart
 

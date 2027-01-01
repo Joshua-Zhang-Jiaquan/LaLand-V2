@@ -22,21 +22,24 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Can a model improve its predictions by refining a small hidden state
-while reusing the same linear memory and retrieved pages?
-In a 200M-parameter block language model, at equal training exposure
-and parameter count, training with two state updates instead of one
+Can an extra query or state update help a language model
+use a long history? We trained four 200M readers for 10B
+positions each. At equal estimated optimizer cost, a second
+query reduced ordinary 16K loss in the flat reader by
+0.419\% (95\% interval 0.229--0.603\%) and hurt the
+hierarchical reader. All four retrieved every planted fact
+beyond 262K. None showed a clear reduction in packed-text
+loss from extending 4K to 524K. A short reader with a long
+continuation index beat the native long reader in 20 of
+20 pairs, but beat a local index in only four.
+In a separate experiment, training with two state updates instead of one
 reduced causal text loss by 0.55\% at 16K. Exact answers changed
 from 243 to 242. Both models had higher loss at 16K than at 4K.
 At fixed weights, omitting the second update at inference had
 no clear effect on text loss and changed no answer's correctness.
-A separate retrieval control recovered 235 of 512 answers with a
-lexical index and pointer. A second search located complete evidence for
-119 additional indirect queries. In paired replay the reader solved
-none of them and exact answers fell to 209. In a further
-comparison, all four readers recovered every planted fact,
-yet each assigned higher loss to the same target text at 262K
-than at 4K. The benefit of refinement at matched cost remains open.
+A lexical index and pointer recovered 235 of 512 answers.
+A second search covered 119 additional indirect queries, yet
+exact answers fell to 209.
 These comparisons use one training seed and development data.
 \end{abstract}
 
@@ -243,26 +246,30 @@ raising answer NLL relative to separate retrieval
 \input{results/four_way}
 
 Table~\ref{tab:paired-history} separates finding facts from
-tracking revisions. F2 led on ordinary loss and H2 on revisions.
-Full context raised average packed loss in all four readers.
-For a fixed linear bank, even unlimited queries face a bound
-on how many pages can receive large individual weights
-(Appendix~\ref{app:concentration}). On continuous records,
-exchanging distant text changed predictions through linear
-memory, but extending 65K to 131K or going beyond 262K
-gave no consistent gain
-(Appendix~\ref{app:long-training} and Table~\ref{tab:distant}).
+resolving conflicts. H2 gave the most current answers
+but had the highest ordinary loss. All four history gains
+were negative on average, with intervals spanning zero.
+The effect of a second query changed sign between the flat
+and hierarchical models. That interaction was already present
+at 4K (Appendix~\ref{app:query}). For a fixed linear bank
+we bound how many pages can receive large individual weights,
+even with unlimited queries (Appendix~\ref{app:concentration}).
 
-\paragraph{Which part of a long index matters?}
-At step 11,650 we paired the same flat two-query model with
-an index of recent continuations. A 4K neural window with a
-262K index improved on native 262K prediction in all 20
-pairs of histories. Extending the index alone from 4K to 262K
-improved only three pairs. Omitting them reversed the mean
-gain (Table~\ref{tab:continuation}). Thus a gain over native
-prediction can overstate the value of distant history. The
-compact index preserved all tested outputs in a separate
-CPU study (Table~\ref{tab:compact}).
+\paragraph{Does the oldest text help?}
+On packed histories, cropping to 262K and exchanging
+the opening gave uncertain effects. Removing one of 20 pairs
+reversed both means (Table~\ref{tab:opening}). These targets
+lack 262K preceding tokens from the same record. Our small
+continuous-source check also left this question open
+(Table~\ref{tab:distant}).
+
+At 524K, a 4K neural reader with a full continuation index
+beat the native long reader in all 20 pairs. Extending only
+the index from 4K helped four pairs. At 262K those counts
+were 20 and three (Tables~\ref{tab:index-final}
+and~\ref{tab:continuation}). The control used to assess
+a sparse index matters. Keeping a short neural window
+still requires indexing the entire prefix.
 
 \section{Conclusion}
 Training with a second state update improved text loss at equal

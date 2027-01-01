@@ -180,6 +180,38 @@ def verify_concentration(main, appendix):
     )), "Changed concentration bound or assumptions")
 
 
+def verify_endpoint_language(main, data, indexed):
+    """Cross-check the final comparison separately from the early loop pilot."""
+    import endpoint_records as ep
+    raw = " ".join(main.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0].split())
+    step, _, documents = data
+    windows, cost = (documents[k] for k in ep.files(step)[:2])
+    keyed = windows["results"]["injected"]["arms"]
+    gain = windows["results"]["constructed"]["metrics"]["nll"]
+    estimates = [cost["results"][k]["credited_hours"]["effects"]["interpolated"]["relative"]
+                 for k in ("F", "H")]
+    lo, hi = estimates[0]["ci95"]
+    check(cost["positions"] == 10**10 and step == 11778 and cost["trained_width"] == 524288,
+          "Unexpected exposure for the final abstract")
+    check("four 200M readers for 10B positions each" in raw
+          and 0 < lo < estimates[0]["mean"] < hi and estimates[1]["ci95"][1] < 0
+          and ("At equal estimated optimizer cost, a second query reduced ordinary 16K loss "
+               f"in the flat reader by {100 * estimates[0]['mean']:.3f}\\% "
+               f"(95\\% interval {100*lo:.3f}--{100*hi:.3f}\\%) and hurt the hierarchical reader.") in raw,
+          "Recheck the matched budget and interaction in the abstract")
+    check(all(v["all"]["min_gap"] > 262144 and v["all"]["exact"] == v["all"]["n"] == 40
+              for v in keyed.values()) and len(keyed) == 4
+          and all(gain[k+"_gain"]["ci95"][0] < 0 < gain[k+"_gain"]["ci95"][1] for k in keyed)
+          and "All four retrieved every planted fact beyond 262K." in raw
+          and "None showed a clear reduction in packed-text loss from extending 4K to 524K." in raw,
+          "Recheck the scope of the 524K result")
+    comparisons = indexed["results"]["outcomes"]["all"]["contrasts"]
+    check(comparisons["native_long"]["positive"] == indexed["pairs"] == 20
+          and comparisons["local"]["positive"] == 4
+          and "beat the native long reader in 20 of 20 pairs, but beat a local index in only four." in raw,
+          "Changed scope of the index comparison")
+
+
 def verify(source):
     data = load_records(source)
     results = (ROOT / "results/phase_a.tex").read_text()
@@ -276,6 +308,12 @@ def verify(source):
         verify as verify_distant, SOURCES as DISTANT_INPUTS, BOUNDARIES as DISTANT_BOUNDARIES,
     )
     import endpoint_records as endpoint
+    import exposure_records as exposure
+    exposure.verify()
+    import arithmetic_records as arithmetic
+    arithmetic.verify()
+    check(set(arithmetic.BOUNDARIES) <= set(DISTANT_BOUNDARIES),
+          "Changed arithmetic checkpoint inventory")
     import continuation_records as continuation
     continuation.verify()
     verify_compact()
@@ -297,6 +335,7 @@ def verify(source):
         (REACH_INPUTS, 8), (LONG_INPUTS, 9), (INDEX_INPUTS, 5),
         ({d + "/trained-11394.json" for d in SERVING_STUDIES}, 4),
         (COMPACT_INPUTS, 3), (DISTANT_INPUTS, 4), (continuation.SOURCES, 4),
+        (exposure.SOURCES, 3), (arithmetic.SOURCES, 5),
     )
     for group, size in additions:
         check(len(group) == size and previous.isdisjoint(group), "Duplicate or missing input")
@@ -321,19 +360,36 @@ def verify(source):
     overlap = set(endpoint.FIXTURE) | set(BOUNDARIES) | set(DISTANT_BOUNDARIES)
     check(inputs & previous == overlap, "Unexpected shared endpoint records")
     previous.update(inputs)
+    check(not set(paired.HISTORICAL) & previous, "Duplicated literal audit source")
+    previous.update(paired.HISTORICAL)
+    import query_records as q
+    q.verify()
+    missing = {f"within_width/evidence/step-{s}.json" for s in q.PINS if s > 11394}
+    check(q.SHARED - previous == missing and not q.SOURCES & previous,
+          "Unexpected overlap with earlier query records")
+    previous.update(q.SOURCES | missing)
+    import opening_records as op
+    op.verify()
+    check(not op.SOURCES & previous, "Unexpected duplicate opening measurements")
+    previous.update(op.SOURCES)
+    import index_final_records as index
+    index.verify()
+    verify_endpoint_language(main, binding, index.load()[index.SHORT])
+    check(not set(index.SOURCES) & previous, "Duplicated continuation records")
+    previous.update(index.SOURCES)
     verify_coverage()
     verify_correction()
     verify_gates()
     verify_window()
     for artifact in (
         "gates", "window", "correction", "coverage", "cycle_four", "reach",
-        "long_training", "endpoint", "fixed", "distant", "continuation", "guarded", "serving", "compact",
+        "long_training", "exposure", "arithmetic", "endpoint", "query", "opening", "index_final", "fixed", "distant", "continuation", "guarded", "serving", "compact",
     ):
         check(appendix.count(r"\input{results/" + artifact + "}") == 1, "Missing control evidence")
     manuscript = expand(main)
     table_count, data_rows = inventory(manuscript)
-    check(table_count == len(tables)+35 and
-          data_rows == n+154+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES),
+    check(table_count == len(tables)+40 and
+          data_rows == n+188+len(q.PINS)+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES),
           "Table inventory differs from verified row counts")
     bib = (ROOT / "references.bib").read_text()
     entries = re.findall(r"@\w+\{([\w-]+),", bib)

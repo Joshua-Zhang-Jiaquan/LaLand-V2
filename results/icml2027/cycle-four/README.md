@@ -410,3 +410,7 @@ F2 has the best ordinary 16K loss of four completed 10B runs. It saves **0.419%*
 The [matched 524K replay](../../../experiments/icml2027/remote_endpoint/README.md) did not pass the joint language criterion. A [short neural window with a long continuation index](../../../experiments/icml2027/short_endpoint/TABLES.md) beat the native long reader in 20 of 20 pairs. Evidence for useful information in the oldest positions remains inconclusive. Qwen3.5-4B still leads on all 16 shared texts.
 
 The [four training records](../../../experiments/icml2027/stage_account/TABLES.md) closed with 770.9687 qualifying H100-hours. The next step is an arithmetic and restart diagnostic using generated D2 inputs. The [full report](../DAY-2027-01-01.md#1200-utc--four-readers-finish-10b-positions) records why confirmation stays sealed.
+
+## F2 with its trained weights frozen
+
+Using the [second correction](../../../experiments/icml2027/endpoint_correction/TABLES.md) improved 116 documents and worsened 140 at 16K. The saving of −0.000105 nats per target has a paired interval spanning zero. Keep the effect of a second read at inference distinct from differences induced during training. The [working draft](../../../paper/icml2027/main.pdf) covers the four trained endpoints. The [generated D2 numerical check](../../../experiments/icml2027/diagnostic_summary/TABLES.md) concerns a separate proposed training implementation and does not change those checkpoints.

@@ -1,0 +1,638 @@
+{
+  "arm": "D2",
+  "backend": "gloo",
+  "generated": true,
+  "packed": {
+    "initial": {
+      "count": 0,
+      "groups": "4d85d9bc06a12388075da3f0894c6104649707b040aeaa9f24ead96b04bf7059",
+      "moments": null,
+      "trainable": 69,
+      "weights": {
+        "elements": 59107,
+        "sha256": "d3002286010c92da0974cd6461b48cc872cd9b92236f7edb448aa7506fe3a298",
+        "tensors": 73
+      }
+    },
+    "restart_exact": true,
+    "teacher": "0208385876d12fe2485394dccf9d799a7b4dbb349b2dca0145d7253db952e23c",
+    "updates": [
+      {
+        "after": {
+          "clipped": {
+            "elements": 57699,
+            "sha256": "5bb2a72be232a8bad897f4c265569422a4dfc9621121ab758bbeca89bc1a1fe4",
+            "tensors": 69
+          },
+          "count": 1,
+          "groups": "1abccc71f8f2e23c64628b417dc14d644fb3037996852a23d735e704d45d7425",
+          "moments": {
+            "elements": 115467,
+            "sha256": "af85f64c83d4f2ab9b1065f76fda44eced7bc5b6c5335ab2983fcf3801b706d2",
+            "tensors": 207
+          },
+          "trainable": 69,
+          "weights": {
+            "elements": 59107,
+            "sha256": "336b31a46c726a3e2f003f25e8baee10d818434d186d1c72d2833eb1bb72fa1f",
+            "tensors": 73
+          }
+        },
+        "data": "3e354b215a9bd95ebe26d5e7660ac0f2a310ce626996c57a4ace17c2d38cdc98",
+        "metrics": {
+          "answer_count": 32,
+          "answers": 4.396798133850098,
+          "background": 0.16277152299880981,
+          "batch": 8,
+          "denoise": 4.5631059010823565,
+          "grad": 0.23441267013549805,
+          "lr": 4.6875e-06,
+          "objective": 4.566008915106455,
+          "packed": [
+            12,
+            1024,
+            65
+          ],
+          "router": 0.0,
+          "state_loss": 1.121840238571167,
+          "width": 128
+        },
+        "ranks": [
+          [
+            {
+              "gradient": {
+                "elements": 57699,
+                "sha256": "5bb2a72be232a8bad897f4c265569422a4dfc9621121ab758bbeca89bc1a1fe4",
+                "tensors": 69
+              },
+              "inputs": "77329b0d1887e63e39cbbbf31f6bc233cca40cb424270a02fa0264fde9b87ac6",
+              "members": [
+                1,
+                3,
+                6,
+                0
+              ],
+              "seeds": [
+                107,
+                109,
+                112,
+                106
+              ]
+            }
+          ],
+          [
+            {
+              "gradient": {
+                "elements": 57699,
+                "sha256": "5bb2a72be232a8bad897f4c265569422a4dfc9621121ab758bbeca89bc1a1fe4",
+                "tensors": 69
+              },
+              "inputs": "247f67ab661add3bb38709e9970418a1cdcdce78b9d8a451b96d7cb87e8ed25b",
+              "members": [
+                2,
+                4,
+                7,
+                5
+              ],
+              "seeds": [
+                108,
+                110,
+                113,
+                111
+              ]
+            }
+          ]
+        ],
+        "step": 1
+      },
+      {
+        "after": {
+          "clipped": {
+            "elements": 57699,
+            "sha256": "9467e49ccb295181d371f46dff36164c0cebccf6e4ba47915698d2fdc89e0532",
+            "tensors": 69
+          },
+          "count": 2,
+          "groups": "ffcba519e0906fa1a0bf9f0befdfc4d3757b2d652ebc2101da450e54ea10368f",
+          "moments": {
+            "elements": 115467,
+            "sha256": "221cc07f174105f20790689d9e749210fe535d7249b610c1982044b7567aeec7",
+            "tensors": 207
+          },
+          "trainable": 69,
+          "weights": {
+            "elements": 59107,
+            "sha256": "2964dc6af425e2a111643ff611dfaa48ac9dc769e901b05dc8db8a262e7ffe61",
+            "tensors": 73
+          }
+        },
+        "data": "b7ee037a858c25ebf8356541a5bb166ef79714f9afa72a789896c23f85ec0032",
+        "metrics": {
+          "answer_count": 32,
+          "answers": 4.385156154632568,
+          "background": 0.1675901561975479,
+          "batch": 8,
+          "denoise": 4.564441680908203,
+          "grad": 0.22580572962760925,
+          "lr": 9.375e-06,
+          "objective": 4.566766477823257,
+          "packed": [
+            12,
+            1024,
+            65
+          ],
+          "router": 0.0,
+          "state_loss": 1.128907322883606,
+          "width": 128
+        },
+        "ranks": [
+          [
+            {
+              "gradient": {
+                "elements": 57699,
+                "sha256": "9467e49ccb295181d371f46dff36164c0cebccf6e4ba47915698d2fdc89e0532",
+                "tensors": 69
+              },
+              "inputs": "dffde725a7a24311423967db25028d213f0c3c8c07ea99a34342eed639765907",
+              "members": [
+                0,
+                3,
+                5,
+                1
+              ],
+              "seeds": [
+                170,
+                173,
+                175,
+                171
+              ]
+            }
+          ],
+          [
+            {
+              "gradient": {
+                "elements": 57699,
+                "sha256": "9467e49ccb295181d371f46dff36164c0cebccf6e4ba47915698d2fdc89e0532",
+                "tensors": 69
+              },
+              "inputs": "4cc1ca8da51cb877de4f5e3f0e95bb90125920a33ab3a3ba39d8a0c93266017c",
+              "members": [
+                2,
+                4,
+                7,
+                6
+              ],
+              "seeds": [
+                172,
+                174,
+                177,
+                176
+              ]
+            }
+          ]
+        ],
+        "step": 2
+      }
+    ]
+  },
+  "seed": 42,
+  "stream": {
+    "initial": {
+      "count": 0,
+      "groups": "4d85d9bc06a12388075da3f0894c6104649707b040aeaa9f24ead96b04bf7059",
+      "moments": null,
+      "trainable": 69,
+      "weights": {
+        "elements": 59107,
+        "sha256": "d3002286010c92da0974cd6461b48cc872cd9b92236f7edb448aa7506fe3a298",
+        "tensors": 73
+      }
+    },
+    "restart_exact": true,
+    "teacher": "0208385876d12fe2485394dccf9d799a7b4dbb349b2dca0145d7253db952e23c",
+    "updates": [
+      {
+        "after": {
+          "clipped": {
+            "elements": 57699,
+            "sha256": "5d89ca83da0939a205e310274c2ea34ce4fc663d7893db0567e3f11210d78653",
+            "tensors": 69
+          },
+          "count": 1,
+          "groups": "6261acd38478c0de99ac6aeecfebcf43ca2005a5bd5a709182b3638f6823d161",
+          "moments": {
+            "elements": 115467,
+            "sha256": "0878474b0b1b7fa96c446a0c536705bd24d114a865272bbc2d3164be0ae2a9e1",
+            "tensors": 207
+          },
+          "trainable": 69,
+          "weights": {
+            "elements": 59107,
+            "sha256": "2bf24d44aa3bdeff467287c95031cb23400c9733fd1125a3c0d75f675a772b83",
+            "tensors": 73
+          }
+        },
+        "data": "14cf8aa653ca0e577ad22f78cc1c6ac5c5df42ea132a57c0e9e9e3abc4c8242c",
+        "metrics": {
+          "answer_count": 16,
+          "answers": 4.350083827972412,
+          "background": 0.167976513504982,
+          "batch": 4,
+          "denoise": 4.562623659769694,
+          "grad": 0.1690874993801117,
+          "lr": 0.00018131946548956358,
+          "objective": 4.563142314751943,
+          "packed": null,
+          "router": 0.0,
+          "state_loss": 1.1145646572113037,
+          "width": 128
+        },
+        "ranks": [
+          [
+            {
+              "gradient": {
+                "elements": 57699,
+                "sha256": "34d9761ccc8a1efef40986e7fe41e89c6e849a36b4d6baf0fbe72ffe0fe1afc4",
+                "tensors": 69
+              },
+              "inputs": "147cf0e3a8a967b61b0acb787dc019e4937aa3c1d8735d1d59cf2b93411e2bc5",
+              "members": [
+                0
+              ],
+              "seeds": [
+                565482
+              ]
+            },
+            {
+              "gradient": {
+                "elements": 57699,
+                "sha256": "5d89ca83da0939a205e310274c2ea34ce4fc663d7893db0567e3f11210d78653",
+                "tensors": 69
+              },
+              "inputs": "822ea4915c772df0705072bffbb507135e6ca160f1014ab4f50de86c70c8242b",
+              "members": [
+                2
+              ],
+              "seeds": [
+                565484
+              ]
+            }
+          ],
+          [
+            {
+              "gradient": {
+                "elements": 57699,
+                "sha256": "d3607d9acc41c25d2a7d8c4df225d3476cec3b5a1937123141646c2682582a3b",
+                "tensors": 69
+              },
+              "inputs": "f8826c0fe1b84f4063dd6f11286853a0bf7fe8582931d76f514b45bf3810a4da",
+              "members": [
+                1
+              ],
+              "seeds": [
+                565483
+              ]
+            },
+            {
+              "gradient": {
+                "elements": 57699,
+                "sha256": "5d89ca83da0939a205e310274c2ea34ce4fc663d7893db0567e3f11210d78653",
+                "tensors": 69
+              },
+              "inputs": "c37ee9a8de3632bd59ba010f523a724079ea0062e04441251e0e169b0668ef47",
+              "members": [
+                3
+              ],
+              "seeds": [
+                565485
+              ]
+            }
+          ]
+        ],
+        "step": 8835
+      },
+      {
+        "after": {
+          "clipped": {
+            "elements": 57699,
+            "sha256": "b71613669ed19a320623100493071e6136a5269ebdc6baad7eb22fa7d471951e",
+            "tensors": 69
+          },
+          "count": 2,
+          "groups": "0f78c6a860b5ea77163aebdf873c9716b51d7fda3af9e0b03d4dc4cff4b3d7f0",
+          "moments": {
+            "elements": 115467,
+            "sha256": "275c2a99d4147511da73b0a95c3170874b61f5ed26bd687ff57998c91ca785cf",
+            "tensors": 207
+          },
+          "trainable": 69,
+          "weights": {
+            "elements": 59107,
+            "sha256": "924050a993925faf894130dddb7a77b270a7f61d424faf30fb8429a47aac3996",
+            "tensors": 73
+          }
+        },
+        "data": "fdcf81ef79b4536641eb78a3a5781afa69fd92b78f042c331630e656f64865f9",
+        "metrics": {
+          "answer_count": 16,
+          "answers": 4.350064277648926,
+          "background": 0.16337507963180542,
+          "batch": 4,
+          "denoise": 4.562409083048503,
+          "grad": 0.19614171981811523,
+          "lr": 0.00018127517042232204,
+          "objective": 4.56301229317983,
+          "packed": null,
+          "router": 0.0,
+          "state_loss": 1.1220450401306152,
+          "width": 128
+        },
+        "ranks": [
+          [
+            {
+              "gradient": {
+                "elements": 57699,
+                "sha256": "05e7a28ce055a5b2f24701cee727190ce7247d898cde4a463231bb1fa4650693",
+                "tensors": 69
+              },
+              "inputs": "850eb6cc27da1d9dd2817d6fd0e9b21bbfecaa88a19170d62065bc6e1c1ecc57",
+              "members": [
+                0
+              ],
+              "seeds": [
+                565546
+              ]
+            },
+            {
+              "gradient": {
+                "elements": 57699,
+                "sha256": "b71613669ed19a320623100493071e6136a5269ebdc6baad7eb22fa7d471951e",
+                "tensors": 69
+              },
+              "inputs": "2447b2a7e90480a2f637a3b0d7a2ed28d24da5d9a9e3438e70e87b2a5230f1d9",
+              "members": [
+                2
+              ],
+              "seeds": [
+                565548
+              ]
+            }
+          ],
+          [
+            {
+              "gradient": {
+                "elements": 57699,
+                "sha256": "87e1d9b46f842b25aa01e2e35e3421402b2518f71fe08ba53a6754b6c3b76194",
+                "tensors": 69
+              },
+              "inputs": "54f85c26e96ceefae36fb387e7357c7775946a4dc733883bcd9080bba049bc46",
+              "members": [
+                1
+              ],
+              "seeds": [
+                565547
+              ]
+            },
+            {
+              "gradient": {
+                "elements": 57699,
+                "sha256": "b71613669ed19a320623100493071e6136a5269ebdc6baad7eb22fa7d471951e",
+                "tensors": 69
+              },
+              "inputs": "c15e27aac51bd0abad441377c51deea0869dd8c776b1f392d8d04766667014c8",
+              "members": [
+                3
+              ],
+              "seeds": [
+                565549
+              ]
+            }
+          ]
+        ],
+        "step": 8836
+      }
+    ]
+  },
+  "stream_candidate_exact": true,
+  "stream_linked_second": {
+    "initial": {
+      "count": 0,
+      "groups": "4d85d9bc06a12388075da3f0894c6104649707b040aeaa9f24ead96b04bf7059",
+      "moments": null,
+      "trainable": 69,
+      "weights": {
+        "elements": 59107,
+        "sha256": "d3002286010c92da0974cd6461b48cc872cd9b92236f7edb448aa7506fe3a298",
+        "tensors": 73
+      }
+    },
+    "restart_exact": true,
+    "teacher": "0208385876d12fe2485394dccf9d799a7b4dbb349b2dca0145d7253db952e23c",
+    "updates": [
+      {
+        "after": {
+          "clipped": {
+            "elements": 57699,
+            "sha256": "039e2fc1bce545cb7ed9236b5f59ca72b17819b974ad11b714b8d86f15e61820",
+            "tensors": 69
+          },
+          "count": 1,
+          "groups": "0e8b6f060740bda13862565ff4c70f4010ff4c5acf0550aadbe4478b5bda2f7d",
+          "moments": {
+            "elements": 115467,
+            "sha256": "2d87357d45e721fb4c44206a1c0d82cad36c1d3b82e48354503a6eeaadba7c66",
+            "tensors": 207
+          },
+          "trainable": 69,
+          "weights": {
+            "elements": 59107,
+            "sha256": "a1e43be80b7c12b04bdabec445f0ba64ebb3f225cfa6cf818873b5587eb18199",
+            "tensors": 73
+          }
+        },
+        "data": "6fae476d7920d9e27ac02e82d437b48bb775b5d66cbd3c7a0b53d0769d0a4f88",
+        "metrics": {
+          "answer_count": 16,
+          "answers": 4.565995693206787,
+          "background": 0.16791178286075592,
+          "batch": 4,
+          "denoise": 4.56208070119222,
+          "grad": 0.11273293942213058,
+          "lr": 0.00018123087357702826,
+          "objective": 4.57362106959025,
+          "packed": null,
+          "router": 0.0,
+          "state_loss": 1.1344618797302246,
+          "width": 128
+        },
+        "ranks": [
+          [
+            {
+              "gradient": {
+                "elements": 57699,
+                "sha256": "650d6d73369a742159123573da4eeb4c60e8c45f7943524cdaee7167ff13a98f",
+                "tensors": 69
+              },
+              "inputs": "fe1618af356b6c8a407e1451091ebf5b947b5699a68ca514f08c6ed034a1926f",
+              "members": [
+                0
+              ],
+              "seeds": [
+                565610
+              ]
+            },
+            {
+              "gradient": {
+                "elements": 57699,
+                "sha256": "039e2fc1bce545cb7ed9236b5f59ca72b17819b974ad11b714b8d86f15e61820",
+                "tensors": 69
+              },
+              "inputs": "64e7e20707c6c77aa970c7419c56e3e49e06c14852a7ff3f3a08bb0be902f69b",
+              "members": [
+                2
+              ],
+              "seeds": [
+                565612
+              ]
+            }
+          ],
+          [
+            {
+              "gradient": {
+                "elements": 57699,
+                "sha256": "914ca3231bbea04dfff25edcdce18784eaab6ef390478e992c347d7b0c0361c4",
+                "tensors": 69
+              },
+              "inputs": "dcb486f1fc56eb1ff38c8def87b908e2a16d745f92aab3d0a40d8f4cac3b6cab",
+              "members": [
+                1
+              ],
+              "seeds": [
+                565611
+              ]
+            },
+            {
+              "gradient": {
+                "elements": 57699,
+                "sha256": "039e2fc1bce545cb7ed9236b5f59ca72b17819b974ad11b714b8d86f15e61820",
+                "tensors": 69
+              },
+              "inputs": "4a73f43808de12d6c7b9ae6b57c8cee015e6985cb27c02cf42142ff85700fdc6",
+              "members": [
+                3
+              ],
+              "seeds": [
+                565613
+              ]
+            }
+          ]
+        ],
+        "step": 8837
+      },
+      {
+        "after": {
+          "clipped": {
+            "elements": 57699,
+            "sha256": "3710a312eaa13b41712d70ccbbcb58afd8727f4b068342d5df733a9713875fd5",
+            "tensors": 69
+          },
+          "count": 2,
+          "groups": "09a51ba3b38b2a63062cc7b36e432d2d280e99a5d09481a7b76aa07b9dd71204",
+          "moments": {
+            "elements": 115467,
+            "sha256": "ccf14ee3a5180b112e4df64f3da3920df7716bda709a4ef0c67e4fd6f749c0b7",
+            "tensors": 207
+          },
+          "trainable": 69,
+          "weights": {
+            "elements": 59107,
+            "sha256": "5b53a59fa6cdfc331dce5541d92538c09d852f8848635ff83fbbf94db0a19f7b",
+            "tensors": 73
+          }
+        },
+        "data": "2bf48d16c9a88344cbf43716e9190c21a67f6fc185c21fd450548367af4f5758",
+        "metrics": {
+          "answer_count": 16,
+          "answers": 4.349705696105957,
+          "background": 0.1638631522655487,
+          "batch": 4,
+          "denoise": 4.564587593078613,
+          "grad": 0.19338859617710114,
+          "lr": 0.00018118657495852167,
+          "objective": 4.564991035461425,
+          "packed": null,
+          "router": 0.0,
+          "state_loss": 1.1147537231445312,
+          "width": 128
+        },
+        "ranks": [
+          [
+            {
+              "gradient": {
+                "elements": 57699,
+                "sha256": "34a30c3d2f8989772ee83da9f0f5409138cd8669cbb974c229fd305fe4a2afc9",
+                "tensors": 69
+              },
+              "inputs": "ac7922211198738e23a0b65ce59e1b215854e30a6d786b41859f63f8b3357264",
+              "members": [
+                0
+              ],
+              "seeds": [
+                565674
+              ]
+            },
+            {
+              "gradient": {
+                "elements": 57699,
+                "sha256": "3710a312eaa13b41712d70ccbbcb58afd8727f4b068342d5df733a9713875fd5",
+                "tensors": 69
+              },
+              "inputs": "b42b4ed372512b1a151e9f20cf1303491e6c1d94e48084bb457188a281cf4790",
+              "members": [
+                2
+              ],
+              "seeds": [
+                565676
+              ]
+            }
+          ],
+          [
+            {
+              "gradient": {
+                "elements": 57699,
+                "sha256": "3b69bd0a87ff07d875ce374fc93cf3770901e9cb08c0a7d6f6b6575342463f71",
+                "tensors": 69
+              },
+              "inputs": "d02257dcacf17370a835c717c7fac57aeaa7acfeee7ae54ab995c1fb1ff412b0",
+              "members": [
+                1
+              ],
+              "seeds": [
+                565675
+              ]
+            },
+            {
+              "gradient": {
+                "elements": 57699,
+                "sha256": "3710a312eaa13b41712d70ccbbcb58afd8727f4b068342d5df733a9713875fd5",
+                "tensors": 69
+              },
+              "inputs": "32bb4b68cb2054a0b395dec7429d9383ed3f81ebd1645b7a218041635b955c9b",
+              "members": [
+                3
+              ],
+              "seeds": [
+                565677
+              ]
+            }
+          ]
+        ],
+        "step": 8838
+      }
+    ]
+  },
+  "torch": "2.8.0a0+5228986c39.nv25.06",
+  "training_credit": 0,
+  "version": "early-d2-v2",
+  "world": 2
+}

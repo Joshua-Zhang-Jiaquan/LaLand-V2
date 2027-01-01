@@ -2,6 +2,14 @@
 
 [Design](DESIGN.md) · [Paired 10B endpoints](../wide_language/TABLES.md) · [Earlier intervention](../cycle_four_findings/MECHANISM.md)
 
+## Final flat reader
+
+With the [F2 weights fixed](TABLES.md), the live 16K loss was 3.675814 on CPU. Disabling both the state correction and the pointer adjustment gave 3.675709. The estimated saving from using both was **−0.000105 nats per target** [−0.000282, +0.000071], with 116 documents better and 140 worse. At 4K the corresponding saving was −0.000064. The difference across windows was −0.000041 [−0.000280, +0.000191].
+
+Correcting the state alone gave an effect of −0.000106 at 16K. Adjusting just the pointer contributed +0.000002. The full result does not establish a benefit from executing the second query on ordinary text. The [separate training comparison](../terminal_cost/README.md) includes all changes learned during two runs. The [one-read control](../first_read/README.md) compares F2 with both corrections disabled to F1 on the same CPU path.
+
+The mean absolute discrepancy between the CPU and GPU live values was 0.001572 at 16K. Every contrast above uses paired CPU scores on identical targets. These numbers cannot determine GPU latency, benefit at 524K or training-seed variability.
+
 A comparison between F1 and F2 includes everything the two models learned during training. The [scorer](score.py) instead holds a two-query model fixed and switches the state and the pointer bias independently just before decoding. The difference between the two comparisons need not match any particular training mechanism.
 
 For one suffix the scorer builds the prefix once. Two preparations share the prefix. They must agree on the ordered pages and stored memory. Two passes through the decoder give the hidden states. At each of the 64-token vocabulary tiles it evaluates both bias choices and the plain vocabulary loss. Every input is shifted and scored under the standard causal mask. No candidate list is available. A slower reference uses fresh history and direct suffix scoring for every condition. It independently replays the first read inside the original two-query model. The first document in each domain must match that path exactly for both widths and all scores.

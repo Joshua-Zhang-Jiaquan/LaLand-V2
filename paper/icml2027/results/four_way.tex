@@ -7,11 +7,11 @@ repeating the state transition. F uses a flat state and H uses
 a hierarchy. All runs used seed 42 and the same data order.
 
 \begin{table}[!ht]
-\caption{At 8.926B positions per model, 16K loss is mean
-NLL on 256 ordinary texts. History gain is 4K minus 262K
+\caption{At 10B positions per model, 16K loss is mean
+NLL on 256 ordinary texts. History gain is 4K minus 524K
 loss on 40 packed histories with identical suffixes. Both
 use nats per target. Brackets are paired 95\% intervals.
-Edit gives current and stale answers on 40 separate probes.}
+Edit counts current and stale answers on 40 probes. Other errors are omitted.}
 \label{tab:paired-history}
 \centering
 \small
@@ -20,26 +20,32 @@ Edit gives current and stale answers on 40 separate probes.}
 \toprule
 Model & 16K loss & History gain & Edit \\
 \midrule
-F1 & 3.7018 & \(-0.027\,[-0.042,\!-0.015]\) & 25/15 \\
-F2 & 3.6874 & \(-0.026\,[-0.040,\!-0.013]\) & 28/12 \\
-H1 & 3.8362 & \(-0.042\,[-0.060,\!-0.026]\) & 30/10 \\
-H2 & 3.9218 & \(-0.042\,[-0.058,\!-0.028]\) & 35/5 \\
+F1 & 3.6907 & \(-0.015\,[-0.041,\!+0.021]\) & 27/12 \\
+F2 & 3.6756 & \(-0.013\,[-0.039,\!+0.026]\) & 28/12 \\
+H1 & 3.8267 & \(-0.031\,[-0.061,\!+0.011]\) & 32/8 \\
+H2 & 3.9097 & \(-0.030\,[-0.059,\!+0.010]\) & 37/3 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 At equal exposure, F1 minus F2 loss was
-\(+0.01436\) nats on ordinary text, a relative
-reduction of \(+0.388\%\).
-At 172.8 retained optimizer H100-hours per model,
-the interpolated reduction was \(+0.341\%\)
-(\(95\%\) interval \([+0.158,+0.521]\%\)).
+\(+0.01506\) nats on ordinary text, a relative
+reduction of \(+0.408\%\).
+At 212.8 retained optimizer H100-hours per model,
+the interpolated reduction was \(+0.419\%\)
+(\(95\%\) interval \([+0.229,+0.603]\%\)).
+This interpolation is sensitive to its bracket.
 The cost comparison uses saved checkpoints
 (Table~\ref{tab:endpoint}). It excludes inference time.
 On the separate retrieval task, the shortest original
-gap was 13,516 positions. All four recalled each planted value. None reproduced the value after removal.
+gap was 275,660 positions. All four recalled each planted value. None reproduced the value after removal.
+Only 108 tokens separate each revision from the query.
+A rule that copies four tokens after the last exact match
+of the eight-token key solved all 40 revisions using 4K.
+It abstained on every original in that view and solved all
+40 originals with the complete history.
 
-On 16 shared 4K texts, F2 scored 1.302
+On 16 shared 4K texts, F2 scored 1.298
 bits per target byte and Qwen3.5-4B scored
 0.564. These values average loss per
 UTF-8 byte over four domains. Training exposure and model

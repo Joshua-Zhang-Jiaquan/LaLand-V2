@@ -2,7 +2,7 @@
 
 [Compiled working draft](main.pdf) · [Prior work and claim limits](PRIOR_WORK.md) · [Figure generator](figure.py)
 
-The draft has not been submitted. The review footer comes from the official template. The manuscript reports development and synthetic measurements, plus a separate training-only comparison of two rules for accepting copies. The paired development results cover routing, the frozen reader, a protected-search H100 replay, tied and untied state updates, an eight-cell architecture comparison, prefix interventions, fallback after declined lookups and the separate effects of recent state and recent page search. The screens use one training seed. The appendix covers all five autoregressive attention controls, four ways to handle overlap and the timing and coverage of sparse reads with trained embeddings. Synthetic H100 operator checks cover lengths up to 65,536 positions. A separate four-model training comparison now covers 8.926B positions per model through the 262K stage. Confirmation remains outside this draft. Human verification and a final anonymity review are pending. No submission or release is authorized by this directory.
+The draft has not been submitted. The review footer comes from the official template. The manuscript reports development and synthetic measurements, plus a separate training-only comparison of two rules for accepting copies. The paired development results cover routing, the frozen reader, a protected-search H100 replay, tied and untied state updates, an eight-cell architecture comparison, prefix interventions, fallback after declined lookups and the separate effects of recent state and recent page search. The screens use one training seed. The appendix covers all five autoregressive attention controls, four ways to handle overlap and the timing and coverage of sparse reads with trained embeddings. Synthetic H100 operator checks cover lengths up to 65,536 positions. A separate four-model training comparison now covers 10B positions per model through the 524K stage. Confirmation remains outside this draft. Human verification and a final anonymity review are pending. No submission or release is authorized by this directory.
 
 ## Author checks for the 2027 deadline
 
@@ -102,21 +102,31 @@ Run this check from this directory after integration with the published aggregat
 
 [Exact matches at distance](results/guarded.tex) uses five records on the same training histories. The bound concerns cumulative regret against a specified shorter index. It cannot guarantee a gain on most sequences. [Serving cost](results/serving.tex) uses four separate CPU records. It distinguishes one-thread timings under fixed prompts from numerical checks and makes no extrapolation to H100s.
 
-[The four-reader table](results/four_way.tex) and [the common-cost comparison](results/endpoint.tex) use the same verified records. The stage inventory binds the gate receipts, checkpoints, training clocks, ordinary and constructed targets, and shared 4K comparison. The step 11,650 extension adds 31 unique inputs after duplicates. The estimated 0.341% reduction for F2 on ordinary text remains below the 0.5% target. Every reader assigned higher loss to the long packed histories than to the 4K crops.
+[The four-reader table](results/four_way.tex) and [the common-cost comparison](results/endpoint.tex) use the same verified records. The stage inventory binds the gate receipts, checkpoints, training clocks, ordinary and constructed targets, and shared 4K comparison. The final comparison at step 11,778 estimates a 0.419% reduction for F2 over F1 on ordinary text at the same optimizer cost. Its 95% interval [0.229%, 0.603%] spans the 0.5% target. All four packed-text losses rose on average when expanding 4K to 524K. The [literal lookup control](../../experiments/icml2027/literal_control/README.md) separates planted originals beyond 262K from local revisions. The checker reconstructs both distances and validates all three language groupings against the pinned audit and the two checkpoint reports.
 
 The [continuation replay](results/continuation.tex) adds four records on 20 matched pairs. The [two continuous training sources](results/distant.tex) and [serving diagnostics](results/compact.tex) together add nine more, including two checkpoint receipts shared with the earlier studies and counted only once. The small source comparison, ordered index verification and synthetic timing results have different interpretations. No control opens sealed data.
 
 Rebuild the new tables from the published aggregates with these commands. The main check also checks the stage pin file separately. It does not recover private labels, draws or full-precision time series.
 
 ~~~sh
+python -BS exposure_records.py
+python -BS arithmetic_records.py
 python -BS four_way.py | cmp - results/four_way.tex
-python -BS endpoint_records.py --through 11650 --pins endpoints.json --render | cmp - results/endpoint.tex
+python -BS endpoint_records.py --through 11778 --pins endpoints.json --render | cmp - results/endpoint.tex
 python -BS continuation_records.py
-python -BS -m unittest -q test_inventory test_four_way test_endpoint_records test_compact_records test_distant_records test_continuation_records
+python -BS -m unittest -q test_inventory test_query_records test_arithmetic_records test_exposure_records test_four_way test_endpoint_records test_compact_records test_distant_records test_continuation_records
 python -BS verify.py
 ~~~
 
-The checker reads 11 pilot aggregates, one synthetic order probe and 218 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 41 tables and 203 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
+The [arithmetic appendix](results/arithmetic.tex) adds five aggregate files and shares two checkpoint records with the earlier joint retrieval analysis. Rebuild it with `python -BS arithmetic_records.py --render`. The [protocol and replay instructions](../../experiments/icml2027/sums_262/README.md) distinguish the single-prompt predictions from matching with the correct digit set supplied.
+
+The [paired query analysis](results/query.tex) contrasts the second read in flat and H/L models with within-panel simultaneous bands. It reuses the [analysis of four readers](../../experiments/icml2027/reader_interaction/DESIGN.md) and checks earlier point estimates and marginal intervals. Reproduce the table using `python -BS query_records.py | cmp - results/query.tex`.
+
+The [524K comparison](results/opening.tex) links the endpoint to the [neural prefix exchange](../../experiments/icml2027/remote_endpoint/TABLES.md), [sensitivity to single pairs](../../experiments/icml2027/opening_influence/TABLES.md) and the [external index](../../experiments/icml2027/remote_length/TABLES.md). All three refer to the same 40 packed histories and the same F2 checkpoint. Run `python -BS opening_records.py | cmp - results/opening.tex` and `python -BS -m unittest test_opening_records` to check the published measurements and bindings.
+
+The [index controls](results/index_final.tex) compare the small neural window with a full sparse index, local lookup, and two ways to carry matches forward. Run `python -BS index_final_records.py | cmp - results/index_final.tex` and `python -BS -m unittest test_index_final_records` to reconstruct the gains and simultaneous bands. The bootstrap radii are recorded observations.
+
+The checker reads 11 pilot aggregates, one synthetic order probe and 256 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 46 tables and 241 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
 
 | Evidence | Aggregate files | Scope |
 |---|---|---|

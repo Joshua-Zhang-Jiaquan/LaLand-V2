@@ -44,7 +44,7 @@ def render(report):
         "Capacity assumes the retained QR7 holds. Budget checks both the original reservation "
         "and actual bill. This snapshot grants no authority to run work.",
         "",
-        f"Reader evidence SHA-256 `{report['stage_sha256']}`  ",
+        f"Reader evidence SHA-256 `{report['stage_sha256']}`",
         f"Diagnostic export SHA-256 `{report['input_sha256']}`",
     ]
     return "\n".join(lines) + "\n"

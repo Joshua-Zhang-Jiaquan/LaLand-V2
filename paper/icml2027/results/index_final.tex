@@ -1,0 +1,49 @@
+\paragraph{A short neural window with a long continuation index.}
+We used F2 at step 11,778 (seed 42) to predict the last 256 tokens of each
+of 40 packed development histories. All neural scores used CPU BF16.
+Policy A combines a 4K neural window with a 524K index of earlier continuations.
+Policy B uses the same 4K neural scores and mixes a local predictor with one
+that carries credit to successive positions in a matched passage.
+Both retain the learned pointer.
+The recent index retains 266,240 positions including targets.
+Exchange replaces only the first 258,048 positions of the index.
+
+\begin{table}[!ht]
+\caption{Control loss minus policy loss in nats per target. Positive gains
+favor the policy. Each of 10,000 bootstrap draws resamples ten reciprocal
+pairs per language (English and Chinese). For each policy separately,
+the simultaneous band radius is the 95th percentile of the largest
+absolute centered error across its controls within a draw.
+Counts give pairs with positive, negative and tied gains. The tie
+tolerance is zero for A and \(10^{-12}\) for B.}
+\label{tab:index-final}
+\centering
+\footnotesize
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Policy & Control & Control loss & Gain & 95\% band & Pairs \\
+\midrule
+A & 524K neural alone & 4.46098 & \(+0.252249\) & \([+0.05624, +0.44826]\) & 20/0/0 \\
+A & 524K neural with full index & 4.22751 & \(+0.018774\) & \([-0.17723, +0.21478]\) & 16/4/0 \\
+A & 4K neural with 4K index & 4.31620 & \(+0.107462\) & \([-0.08854, +0.30347]\) & 4/16/0 \\
+A & 4K neural with recent index & 4.30271 & \(+0.093970\) & \([-0.10204, +0.28998]\) & 7/12/1 \\
+A & 4K neural with exchanged index & 4.29116 & \(+0.082425\) & \([-0.11358, +0.27843]\) & 7/12/1 \\
+\midrule
+B & 4K index & 4.31620 & \(+0.128217\) & \([-0.07958, +0.33602]\) & 10/10/0 \\
+B & Full index (A) & 4.20874 & \(+0.020755\) & \([-0.18704, +0.22855]\) & 16/4/0 \\
+B & Track within 4K & 4.31255 & \(+0.124569\) & \([-0.08323, +0.33237]\) & 7/13/0 \\
+B & No carry & 4.25334 & \(+0.065362\) & \([-0.14244, +0.27316]\) & 7/13/0 \\
+B & Unkeyed carry & 4.18800 & \(+0.000023\) & \([-0.20778, +0.20782]\) & 13/3/4 \\
+B & Track recent positions & 4.29224 & \(+0.104262\) & \([-0.10354, +0.31206]\) & 8/11/1 \\
+B & Track with exchanged opening & 4.27861 & \(+0.090628\) & \([-0.11717, +0.29843]\) & 9/10/1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Policy A scored 4.20874 and beat the native 524K reader
+on all 20 pairs (Table~\ref{tab:index-final}). Against a 4K index it won
+on only four pairs. Omitting the three largest gains left a mean of
+\(-0.00606\). Policy B scored 4.18798.
+Comparing B with A changes the whole policy. Comparing B with unkeyed
+carry isolates position tracking. All seven bands for B include zero. Neither policy established a benefit from the distant
+opening. Both still index the full input.

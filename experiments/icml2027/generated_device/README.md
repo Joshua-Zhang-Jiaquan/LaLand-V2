@@ -1,5 +1,7 @@
 # A disposable check of predictive state updates
 
+**January 1 hardware result.** [Three comparisons failed](../diagnostic_summary/TABLES.md). Both within-mode restarts passed the preset limits. Keep speed tests on hold and preserve the original result.
+
 The [generated arithmetic check](trajectory.py) tests whether the [streamed candidate](../state_device/README.md) reproduces a native D2 optimizer trajectory and its restart. The native student and frozen teacher both start from fresh CPU FP32 weights, each seeded independently with 42. All inputs come from [generated rows](../generated_step/ROWS.md). No training checkpoints, language data or retrieval annotations are supplied.
 
 This is an implementation check. It has **zero credited hours**. Any GPU allocation would count against the diagnosis and overall budgets, including setup, state comparison and cleanup. It cannot establish a speedup, learning progress or a qualification for further training. The real [student qualification](../state_trial/README.md) still needs a verified parent, a trained teacher, authentic packets and full measurements.
@@ -47,4 +49,4 @@ python -B -m unittest discover -s generated_device/tests
 python -BS -m generated_device.rehearse
 ~~~
 
-The first two independent CPU runs returned the same JSON bytes including the trailing newline, SHA256 `860bb8750187316c8830a65e2134ea4a5acaaac60cee614d75254c057562c0e8`. All five comparisons were exact with maximum absolute error zero. The first and second generated objectives were 4.5731790694 and 4.5580874244 in both the [original driver](../generated_step/DRIVER.md) and this rehearsal. They exercise a small synthetic objective. Hardware results remain pending.
+The first two independent CPU runs returned the same JSON bytes including the trailing newline, SHA256 `860bb8750187316c8830a65e2134ea4a5acaaac60cee614d75254c057562c0e8`. All five comparisons were exact with maximum absolute error zero. The first and second generated objectives were 4.5731790694 and 4.5580874244 in both the [original driver](../generated_step/DRIVER.md) and this rehearsal. They exercise a small synthetic objective. The larger [H100 comparison](../diagnostic_summary/TABLES.md) failed on both fresh updates and the cross-implementation restart.

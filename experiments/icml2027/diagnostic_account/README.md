@@ -1,5 +1,7 @@
 # Generated D2 diagnostic accounting
 
+**January 1.** The [numerical job](TABLES.md) completed all six updates and was billed for 397 seconds on each of eight H100s. The [scientific gate](../diagnostic_summary/TABLES.md) failed. No sustained run followed. The [export](arithmetic.json) preserves the bill even though the study earned no training credit.
+
 This offline report adds terminal charges to [the reader and QR7 account](../qr7_account/README.md).
 All four reader cutoffs must be `11` with no reader holds. The 32 QR7 cards retain their
 full transfer reservations. Previous paid time already includes the QR7 profile.

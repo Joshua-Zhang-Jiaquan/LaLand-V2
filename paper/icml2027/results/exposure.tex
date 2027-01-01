@@ -1,0 +1,58 @@
+\subsection{Distant context within one record}
+\label{app:source-exposure}
+At steps 11,651--11,778, each reader's schedule assigns
+12 ordinary rows of 524,288 positions per update, or
+805,306,368 targets in total. A target qualifies if more
+than 262,144 immediately preceding positions belong to the
+same record in the same row. A contiguous run of length \(n\)
+contributes \(\max(0,n-262{,}145)\) targets.
+Only two records contribute under the original schedule.
+
+\begin{table}[!ht]
+\caption{Qualifying targets per reader. Math is a subset of
+the total. Share uses all ordinary targets at this width.
+The last two rows give upper bounds. All five
+scenarios draw on overlapping records.}
+\label{tab:source-exposure}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Scenario & Total & Math & Share (\%) \\
+\midrule
+Scheduled & 68,056 & 6,366 & 0.00845 \\
+Intact & 2,378,160 & 2,291,896 & 0.29531 \\
+Swapped & 1,362,352 & 1,284,280 & 0.16917 \\
+540 groups & 6,600,873 & 6,245,108 & 0.81967 \\
+645 groups & 6,969,681 & 6,375,120 & 0.86547 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Paired proposal.}
+We kept the training schedule unchanged. Using metadata
+alone (Table~\ref{tab:source-exposure}), we formed
+20 pairs from 59 unused record endings that could
+contribute, matching source tags and crop lengths.
+They would replace 12,795,904 positions across 11 updates,
+preserving all 68,056 original qualifying targets.
+Intact keeps each crop together. Swapped exchanges the
+openings within pairs, preserving the token multiset at
+each position in each update. The two proposals
+share 1,130,496 comparison targets at least
+266,241 positions beyond the last swapped token.
+Math supplies 99.28\% of these targets.
+Histories overlap, and swapping can affect local losses
+at the joins. To isolate distant effects, compare identical
+targets at fixed weights.
+
+\paragraph{Supply bounds.}
+We allowed one window per record up to a record length of
+1,048,576 and kept the domain quotas.
+The original 540 index groups span 528 source and shard
+pairs. Another 105 groups on those same pairs add at most
+368,808 qualifying targets from 10 records.
+These length bounds can include duplicates and excluded text.
+They cover only the represented shards. Record continuity
+alone cannot establish that distant context improves prediction.
