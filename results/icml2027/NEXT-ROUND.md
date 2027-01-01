@@ -2,6 +2,8 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
+**January 1, 04:04 UTC.** Keep the [compact index](../../experiments/icml2027/suffix_packed/README.md) available for memory-constrained development. Check exact equality on the original constructed suffixes before integrating it. Preserve the official reader paths and multiple-comparison rules through the final 10B decision. Report training and serving memory separately.
+
 **January 1, 03:43 UTC.** Keep prompt throughput, decision throughput and language quality separate. Compare [source-specific credit](../../experiments/icml2027/copy_path/DESIGN.md) to the matched scalar and fixed updates. Use all seven simultaneous bands at the final F2 checkpoint. A sparse index with a 524K span can help by copying a local phrase. Require all three distance controls before attributing a gain to distant history.
 
 **January 1, 03:20 UTC.** Require the four-reader record before publishing the 262K short-reader table. Preserve both the scalar and component-wise safeguards. At 10B use the [same F2 replay](../../experiments/icml2027/short_endpoint/DESIGN.md) to separate the value of a short neural prefix from the value of sparse entries more than 262K positions away. No additional long neural pass or standalone evaluation is needed.

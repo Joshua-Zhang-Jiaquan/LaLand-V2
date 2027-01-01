@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[A 4 MiB continuation index at 524K](DAY-2027-01-01.md#0404-utc--four-mib-for-the-524k-continuation-index)** · Both compact variants reproduced the reference outputs. Neither passed the timing criterion. Favor removal on insertion when memory is the constraint. F1 passed 9.28B positions.
+
 **[Most of the CPU saving comes from prefill](DAY-2027-01-01.md#0343-utc--where-the-shorter-reader-saves-time)** · F2 used 58.95% less total process CPU time with a short neural prompt and full 262K index on one generated case. The 64 forced decisions alone saved 0.28%. GPU performance remains unmeasured for this comparison.
 
 **[Three readers have verified 524K starts](DAY-2027-01-01.md#0320-utc--keeping-recent-evidence-while-using-a-longer-index)** · A replay on training histories kept every span within a quarter bit of the nearby predictor. The simpler scalar mixture remained competitive. Final development evidence is pending.

@@ -971,3 +971,7 @@ The [confirmed split](DAY-2027-01-01.md#0143-utc--separate-qr7-capacity-confirme
 ## January 1 at 03:43 UTC
 
 F1, F2 and H1 continued at 524K. H2 reached 11,583 of 11,650 at 262K. The [new measurement](DAY-2027-01-01.md#0343-utc--where-the-shorter-reader-saves-time) shows 58.95% less paired process CPU time for one generated 262K request with a shortened neural prompt. The continuation index still covered the full prompt. Most savings occurred before the first prediction. Preserve the matched training schedule and the separate [source tracking comparison](../../experiments/icml2027/copy_path/README.md).
+
+## January 1 at 04:04 UTC
+
+The [four original runs](DAY-2027-01-01.md#0404-utc--four-mib-for-the-524k-continuation-index) reached 8.7165B–9.2870B positions. Three were at 524K. On generated histories two compact indexes each reproduced exact continuation candidates across 6.35 million prefixes and reduced fixed arrays to 4 MiB. Neither met the CPU timing criterion. The version that removes duplicates on insertion avoided a slow forced miss.

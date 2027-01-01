@@ -368,3 +368,7 @@ The first two H1 updates at 524K passed restart and execution checks. F1, F2 and
 ## January 1 at 03:43 UTC
 
 F1, F2 and H1 were at steps 11,684, 11,677 and 11,665. H2 was at 11,583. The [generated CPU timing](../../../experiments/icml2027/short_time_262/TABLES.md) separates prompt processing from the next 64 decisions. [Tracking the earlier passage](../../../experiments/icml2027/copy_path/DESIGN.md) tests whether carrying confidence between predictions requires keeping each source position. Neither study changes the four original models.
+
+## January 1 at 04:04 UTC
+
+At 524K, F1 was at 11,693 updates, F2 at 11,686 and H1 at 11,674. H2 reached 11,600 of 11,650 at 262K. The [compact continuation study](../../../experiments/icml2027/suffix_packed/README.md) is an isolated implementation comparison. It changes neither the original four readers nor the language-scoring paths.
