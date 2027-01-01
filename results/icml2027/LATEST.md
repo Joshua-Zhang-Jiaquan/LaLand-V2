@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Three completed 10B runs](DAY-2027-01-01.md#0846-utc--three-readers-complete-10b-positions)** · F2 leads F1 on ordinary text by 0.408% at equal exposure. Both recovered 40 of 40 distant original values. Both located every operand on the [262K arithmetic task](../../experiments/icml2027/sums_262/README.md), where F1 generated 8 of 160 complete sums and F2 generated none. H2 was still training.
+
 **[Three matched stages](../../experiments/icml2027/stage_results/README.md)** · F2 has the lowest ordinary loss. At 262K its cost-adjusted gain over F1 is 0.341% against a 0.5% target. The [revision comparison](../../experiments/icml2027/read_factorial/README.md) favors H/L on average. The [proposed data change](../../experiments/icml2027/paired_tails/README.md) could supply 34.94 times as many long-history targets, mostly from math. All four original training runs were above 9B positions at 06:35 UTC.
 
 **[What can another query change?](../../experiments/icml2027/read_envelope/README.md)** · [Appendix J](../../paper/icml2027/main.pdf) bounds the number of background pages able to receive a large raw linear weight. The [four thresholds](../../experiments/icml2027/read_envelope/TABLES.md) apply to a fixed prefix. They imply no limit on exact retrieval or answer accuracy.

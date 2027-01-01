@@ -30,6 +30,12 @@ Device readings include two cloned gradient sets and two retained teacher tensor
 
 A caller owns the group and device. Use a single node with private local scratch, at least 50 GiB free scratch and at least 64 GiB remaining host memory. This covers the temporary checkpoint and three distinct sets of float witnesses with allowance for memory-backed scratch. Persistent campaign artifacts must contain only the diagnostic report and accounting metadata. A process group rebuild is outside this check.
 
+## Pausing and closing a hardware diagnostic
+
+The controller checks private holds before sending the request. Workers cannot read host-only paths. A pause meant to reach a queued or running worker must also be visible on the shared mount. A `pause` entry in the common experiment directory, `round-four`, the diagnostic root, its run ledger or its attempt directory blocks the worker. Even a dangling symlink counts. The standalone test hold must remain in place. The worker checks at admission and rank zero checks after each recorded event. An event boundary can take time. These checks do not cancel a scheduler reservation or prevent a bill.
+
+Keep the request if submission status is unknown and reconcile it with the authenticated scheduler history before taking another action. Charge all actual running time, including a failed comparison. Verify the complete [private bundle](bundle.py) independently before reporting numerical agreement. An exit code alone cannot show which tolerances passed.
+
 ## CPU reproduction
 
 Use one thread per process and hide accelerators. From `experiments/icml2027` run

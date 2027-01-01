@@ -1,6 +1,6 @@
 # How fast would predictive-state students have to train?
 
-The latest closed steps in the [account](../stage_account/TABLES.md) are F1 11,650, F2 11,650, H1 11,650, H2 11,650. The [outlook](../stage_outlook/TABLES.md) prices every remaining interval once. Any timeout makes the corresponding room estimate hypothetical. The budget calculation does not admit a job.
+The latest closed steps in the [account](../stage_account/TABLES.md) are F1 11,778, F2 11,778, H1 11,778, H2 11,650. The [outlook](../stage_outlook/TABLES.md) prices every remaining interval once. Any timeout makes the corresponding room estimate hypothetical. The budget calculation does not admit a job.
 
 The mean column is a lower bound on position-weighted harmonic mean speed at 131K and 262K. The 131K column allows pauses but retains the 300-minute first 262K booking. The last column bounds the **fastest required reading** across those intervals and qualifications with one uninterrupted booking per interval, ideal staggering and zero overhead. Speeds are positions/s per eight-H100 worker, rounded up. For an integer ceiling R, the bound on a continuous reading is strictly above R − 1. Room is in H100-hours.
 

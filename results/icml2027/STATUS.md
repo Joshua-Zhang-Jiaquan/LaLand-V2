@@ -999,3 +999,9 @@ At 06:13 UTC all four original readers were running at 524,288 positions per seq
 At 06:35 UTC F1, F2, H1 and H2 had respectively processed 9.8238B, 9.7651B, 9.6477B and 9.0101B training positions. All four remained in the 524,288-position profile on eight H100s each. QR7 used its own temporary allocation of 32. No additional request was made. Step 11,652 was the latest verified save in each run. The first 524K profile closes at 11,770, eight updates before the 10B endpoint. The standalone test remains stopped and the held-out split stays sealed.
 
 The [matched stage table](../../experiments/icml2027/stage_results/README.md) and [new training data design](../../experiments/icml2027/paired_tails/README.md) distinguish usable history from total training positions. The proposed paired records are overwhelmingly mathematical. Training on them remains a prospective experiment.
+
+## 2027-01-01 08:46 UTC
+
+F1, F2 and H1 finished all 10,000,000,000 positions and passed the [524K development check](../../experiments/icml2027/gate_margins/DECISIONS.md). H2 was in its 120-update profile at 9.4464B positions. Eight H100s served this last reader and QR7 retained a separate 32. The [settled optimizer time](../../experiments/icml2027/stage_account/TABLES.md) reached 727.8460 H100-hours. [Campaign room](../../experiments/icml2027/qr7_account/TABLES.md) was 4,756:46:32 in hours, minutes and seconds after all open reservations. This includes a full hold for QR7.
+
+F2 leads F1 by 0.01506 nats at equal exposure. Both recovered every distant original. F1 generated eight complete answers and F2 zero on the separate [262K arithmetic task](../../experiments/icml2027/sums_262/README.md). See the [daily measurements](DAY-2027-01-01.md#0846-utc--three-readers-complete-10b-positions).

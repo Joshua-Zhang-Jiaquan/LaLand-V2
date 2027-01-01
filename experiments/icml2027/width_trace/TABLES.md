@@ -1,6 +1,6 @@
 # Matrix work and restart checks at longer widths
 
-The [review inventory](pins.json) contains 16 of 24 possible reader and stop combinations. Missing records carry no decision. A completed profile alone gives no development approval.
+The [review inventory](pins.json) contains 22 of 24 possible reader and stop combinations. Missing records carry no decision. A completed profile alone gives no development approval.
 
 ## Logical matrix work
 
@@ -16,6 +16,9 @@ We compare the traced second update with the same reader’s [65,536 reference](
 | [F2](evidence/F2-11514.json) | 262,144 | 11,396 | 256 | Skip last | 4.78086 | 4.78086 | 1.19522 |
 | [H1](evidence/H1-11514.json) | 262,144 | 11,396 | 256 | Skip last | 4.78095 | 4.78095 | 1.19524 |
 | [H2](evidence/H2-11514.json) | 262,144 | 11,396 | 256 | Skip last | 4.78101 | 4.78101 | 1.19525 |
+| [F1](evidence/F1-11770.json) | 524,288 | 11,652 | 256 | Skip last | 9.56151 | 9.56151 | 1.19519 |
+| [F2](evidence/F2-11770.json) | 524,288 | 11,652 | 256 | Skip last | 9.56164 | 9.56164 | 1.19520 |
+| [H1](evidence/H1-11770.json) | 524,288 | 11,652 | 256 | Skip last | 9.56181 | 9.56181 | 1.19523 |
 
 ## Replay diagnostics
 
@@ -39,6 +42,12 @@ Exact counts cover 11,523 sampled values and six scalar checks per rank and upda
 | [F2](evidence/F2-11650.json) | 11,650 | 0 | 0 | 4.66e-10 | 0 | No | Yes |
 | [H1](evidence/H1-11650.json) | 11,650 | 0 | 0 | 1.86e-10 | 0 | No | Yes |
 | [H2](evidence/H2-11650.json) | 11,650 | 0 | 0 | 1.53e-10 | 0 | No | Yes |
+| [F1](evidence/F1-11770.json) | 11,770 | 0 | 0 | 1.14e-10 | 0 | No | Yes |
+| [F2](evidence/F2-11770.json) | 11,770 | 0 | 0 | 1.86e-10 | 0 | No | Yes |
+| [H1](evidence/H1-11770.json) | 11,770 | 0 | 0 | 4.22e-10 | 0 | No | Yes |
+| [F1](evidence/F1-11778.json) | 11,778 | 0 | 0 | 9.37e-11 | 0 | No | Yes |
+| [F2](evidence/F2-11778.json) | 11,778 | 0 | 0 | 1.89e-10 | 0 | No | Yes |
+| [H1](evidence/H1-11778.json) | 11,778 | 0 | 0 | 1.86e-09 | 0 | No | Yes |
 
 ## Allocation clocks
 
@@ -62,3 +71,9 @@ Times are H100-hours. Trainer time runs from one clean exit to the next and equa
 | F2 | [11,650](../boundary_snapshot/evidence/F2-11650.json) | Reported pass | 136 | 58,862 | 21.5353 | 0.7436 | 0.0000 | 22.2790 |
 | H1 | [11,650](../boundary_snapshot/evidence/H1-11650.json) | Reported pass | 136 | 58,250 | 21.7616 | 0.9199 | 0.0000 | 22.6815 |
 | H2 | [11,650](../boundary_snapshot/evidence/H2-11650.json) | Reported pass | 136 | 57,844 | 21.9143 | 1.0930 | 0.0000 | 23.0073 |
+| F1 | [11,770](../boundary_snapshot/evidence/F1-11770.json) | Profile | 120 | 59,609 | 37.5273 | 1.8881 | 0.6560 | 39.4154 |
+| F2 | [11,770](../boundary_snapshot/evidence/F2-11770.json) | Profile | 120 | 58,669 | 38.1282 | 1.7364 | 0.6603 | 39.8646 |
+| H1 | [11,770](../boundary_snapshot/evidence/H1-11770.json) | Profile | 120 | 57,929 | 38.6155 | 1.8526 | 0.6624 | 40.4681 |
+| F1 | [11,778](../boundary_snapshot/evidence/F1-11778.json) | Reported pass | 8 | 59,590 | 2.5026 | 0.8828 | 0.0000 | 3.3854 |
+| F2 | [11,778](../boundary_snapshot/evidence/F2-11778.json) | Reported pass | 8 | 59,087 | 2.5239 | 0.8980 | 0.0000 | 3.4219 |
+| H1 | [11,778](../boundary_snapshot/evidence/H1-11778.json) | Reported pass | 8 | 57,674 | 2.5858 | 1.1048 | 0.0000 | 3.6906 |

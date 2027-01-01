@@ -1,0 +1,47 @@
+{
+  "absolute_tolerance": 1e-11,
+  "backend": "gloo",
+  "coefficient": 0.0125,
+  "dtype": "float64",
+  "seed": 42,
+  "steps": [
+    {
+      "assignment": 4.427429378944547,
+      "control": "different inputs",
+      "max_errors": {
+        "assignment": 0.0,
+        "ce": 1.3322676295501878e-15,
+        "gradient": 9.020562075079397e-17,
+        "parameters": 1.734723475976807e-18
+      },
+      "max_oracle_aux_grad": 2.1901625792203947,
+      "owners": [
+        5,
+        1,
+        6,
+        0
+      ]
+    },
+    {
+      "assignment": 3.1780538303479458,
+      "control": "same input",
+      "max_errors": {
+        "assignment": 4.440892098500626e-16,
+        "ce": 4.440892098500626e-16,
+        "gradient": 8.326672684688674e-17,
+        "parameters": 1.3877787807814457e-17
+      },
+      "max_oracle_aux_grad": 2.409203389719241e-16,
+      "owners": [
+        3,
+        7,
+        4,
+        2
+      ]
+    }
+  ],
+  "torch": "2.8.0a0+5228986c39.nv25.06",
+  "training": false,
+  "version": 1,
+  "world": 8
+}

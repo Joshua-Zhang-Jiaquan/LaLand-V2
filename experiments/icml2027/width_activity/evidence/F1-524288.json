@@ -1,0 +1,343 @@
+{
+  "arm": "F1",
+  "baseline": {
+    "accepted": {
+      "busy_pct": 48.03599570200573,
+      "mean_card_range_pp": 45.568767908309454,
+      "snapshots": 698,
+      "watts": 243.16106196275075
+    },
+    "arm": "F1",
+    "boundary_digest": "5bf894ed532d150d52502e828941a7bdb0aea3eaeeb855e0374b39e0453b55b1",
+    "checkpoint": "a1689d58aea7f43cba0f394f922af74d26d76357eeeb814dcea92c25a613712c",
+    "clock": {
+      "excluded_eval": 1,
+      "inter_update_gap_ms": [
+        2.548694610595703,
+        2.9807090759277344,
+        104.33077812194824
+      ],
+      "max_epoch_vs_charge_delta_ms": 0.0013723037000090699,
+      "median_seconds": 14.1063551902771,
+      "profile_end_busy_pct": 90.59875,
+      "profile_updates": 100,
+      "selected_end_busy_pct": 90.6199494949495
+    },
+    "coverage": {
+      "eligible": 99,
+      "gap_limit_s": 3.0,
+      "max_gap_s": 2.0409998893737793,
+      "missing": 0,
+      "observed": 99,
+      "regular": 99,
+      "sampled_updates_fraction": 1.0
+    },
+    "endpoint_minus_periodic_pp": {
+      "ci95": [
+        41.5188943001443,
+        43.738974567099575
+      ],
+      "mean": 42.66290885040885,
+      "updates": 99,
+      "valid_draws": 4000
+    },
+    "equal_update": {
+      "endpoint_busy_pct": 90.6199494949495,
+      "endpoint_minus_periodic_pp": 42.66290885040885,
+      "estimated_board_mj_per_position": 26.15791410571564,
+      "mean_card_range_pp": 45.56625781625782,
+      "mean_card_used_gib": 8.16552734375,
+      "mean_card_used_pct": 10.252087445898061,
+      "mean_card_watts": 243.23796521765271,
+      "mean_time_skew_ms": 1.3543194219892905,
+      "periodic_busy_pct": 47.95704064454065
+    },
+    "monitor": {
+      "card_points": 5584,
+      "card_timestamp_busy_pct": 48.03599570200573,
+      "crossing_snapshots": 0,
+      "legacy_busy_pct": 48.03599570200573,
+      "legacy_watts": 243.16106196275075,
+      "max_board_skew_ms": 80.99985122680664,
+      "max_spacing_s": 2.0809998512268066,
+      "median_spacing_s": 2.000999927520752,
+      "reassigned_card_points": 0,
+      "skewed_snapshots": 0,
+      "snapshots": 698
+    },
+    "per_card": [
+      {
+        "busy_pct": 45.23881673881674,
+        "capacity_gib": 79.6474609375,
+        "mean_used_gib": 8.2119140625,
+        "mean_watts": 241.49993506493507,
+        "peak_used_gib": 8.2119140625
+      },
+      {
+        "busy_pct": 49.507696007696005,
+        "capacity_gib": 79.6474609375,
+        "mean_used_gib": 8.1923828125,
+        "mean_watts": 251.5559169071669,
+        "peak_used_gib": 8.1923828125
+      },
+      {
+        "busy_pct": 48.91348003848004,
+        "capacity_gib": 79.6474609375,
+        "mean_used_gib": 8.1923828125,
+        "mean_watts": 241.55136303511304,
+        "peak_used_gib": 8.1923828125
+      },
+      {
+        "busy_pct": 47.749098124098126,
+        "capacity_gib": 79.6474609375,
+        "mean_used_gib": 8.1923828125,
+        "mean_watts": 238.27751443001443,
+        "peak_used_gib": 8.1923828125
+      },
+      {
+        "busy_pct": 48.519841269841265,
+        "capacity_gib": 79.6474609375,
+        "mean_used_gib": 8.0751953125,
+        "mean_watts": 243.6879407166907,
+        "peak_used_gib": 8.0751953125
+      },
+      {
+        "busy_pct": 45.87193362193362,
+        "capacity_gib": 79.6474609375,
+        "mean_used_gib": 8.1923828125,
+        "mean_watts": 241.56764430014428,
+        "peak_used_gib": 8.1923828125
+      },
+      {
+        "busy_pct": 49.525072150072155,
+        "capacity_gib": 79.6474609375,
+        "mean_used_gib": 8.1923828125,
+        "mean_watts": 243.02808742183743,
+        "peak_used_gib": 8.1923828125
+      },
+      {
+        "busy_pct": 48.330387205387204,
+        "capacity_gib": 79.6474609375,
+        "mean_used_gib": 8.0751953125,
+        "mean_watts": 244.73531986531984,
+        "peak_used_gib": 8.0751953125
+      }
+    ],
+    "profile": {
+      "first": 8855,
+      "gpu_busy_samples": 100,
+      "last": 8954,
+      "mean_board_fraction": 0.10312449895783228,
+      "mean_gpu_busy": 0.9059875,
+      "measured": 100,
+      "median_seconds": 14.105848345439881,
+      "median_throughput": 74336.25937798788,
+      "peak_board_fraction": 0.10371033287699954,
+      "peak_board_gib": 8.21185302734375,
+      "peak_reserved_gib": 6.625,
+      "stage": 1,
+      "trainer_hours": 3.2745668880574144,
+      "training_throughput": 74395.92431079861,
+      "warmup": 20,
+      "width": 65536
+    },
+    "regular_only": {
+      "endpoint_busy_pct": 90.6199494949495,
+      "endpoint_minus_periodic_pp": 42.66290885040885,
+      "estimated_board_mj_per_position": 26.15791410571564,
+      "mean_card_range_pp": 45.56625781625782,
+      "mean_card_used_gib": 8.16552734375,
+      "mean_card_used_pct": 10.252087445898061,
+      "mean_card_watts": 243.23796521765271,
+      "mean_time_skew_ms": 1.3543194219892905,
+      "periodic_busy_pct": 47.95704064454065
+    },
+    "samples_per_update": [
+      6,
+      7,
+      8
+    ],
+    "sensor_digest": "af1db53ce9dad66c3e7fc29fc9504bbf165f8bdc0c140a456804699a17351ed2",
+    "start": 8835,
+    "stop": 8954,
+    "width": 65536
+  },
+  "cards": 8,
+  "implementation": "2b9134b9894a7a6dd280c05f1a9a12bab7c22a3c8259d741a5b5c63e628d45e0",
+  "positions_per_second_ratio": 0.8028351364334817,
+  "seed": 42,
+  "version": "post-warmup-activity-v1",
+  "wider": {
+    "accepted": {
+      "busy_pct": 46.88338491435152,
+      "mean_card_range_pp": 44.79314812149129,
+      "snapshots": 6947,
+      "watts": 241.5840724413416
+    },
+    "arm": "F1",
+    "boundary_digest": "2d122058978e0aada89a0064ecf29fe8d4ac1dc96576d48ba60a5f92fc853291",
+    "checkpoint": "90b2034e9208962fdbd02ee4ca69673c7340f4b69648ab6903c29a4fcf28b3a9",
+    "clock": {
+      "excluded_eval": 1,
+      "inter_update_gap_ms": [
+        2.979278564453125,
+        4.29844856262207,
+        1688.8401508331299
+      ],
+      "max_epoch_vs_charge_delta_ms": 0.0004833570983464597,
+      "median_seconds": 140.7972469329834,
+      "profile_end_busy_pct": 79.5925,
+      "profile_updates": 100,
+      "selected_end_busy_pct": 79.55176767676768
+    },
+    "coverage": {
+      "eligible": 99,
+      "gap_limit_s": 3.0,
+      "max_gap_s": 2.058000087738037,
+      "missing": 0,
+      "observed": 99,
+      "regular": 99,
+      "sampled_updates_fraction": 1.0
+    },
+    "endpoint_minus_periodic_pp": {
+      "ci95": [
+        31.455970963388285,
+        33.873236682575325
+      ],
+      "mean": 32.673001793516185,
+      "updates": 99,
+      "valid_draws": 4000
+    },
+    "equal_update": {
+      "endpoint_busy_pct": 79.55176767676768,
+      "endpoint_minus_periodic_pp": 32.673001793516185,
+      "estimated_board_mj_per_position": 32.35957104676977,
+      "mean_card_range_pp": 44.78664326759857,
+      "mean_card_used_gib": 8.976806640625,
+      "mean_card_used_pct": 11.270675216714281,
+      "mean_card_watts": 241.59659921669527,
+      "mean_time_skew_ms": 1.1668153798809173,
+      "periodic_busy_pct": 46.87876588325149
+    },
+    "monitor": {
+      "card_points": 55576,
+      "card_timestamp_busy_pct": 46.88338491435152,
+      "crossing_snapshots": 0,
+      "legacy_busy_pct": 46.88338491435152,
+      "legacy_watts": 241.5840724413416,
+      "max_board_skew_ms": 97.0001220703125,
+      "max_spacing_s": 4.001999855041504,
+      "median_spacing_s": 2.000999927520752,
+      "reassigned_card_points": 0,
+      "skewed_snapshots": 0,
+      "snapshots": 6947
+    },
+    "per_card": [
+      {
+        "busy_pct": 45.402715900143946,
+        "capacity_gib": 79.6474609375,
+        "mean_used_gib": 9.0576171875,
+        "mean_watts": 237.45043687332605,
+        "peak_used_gib": 9.0576171875
+      },
+      {
+        "busy_pct": 46.98051783103835,
+        "capacity_gib": 79.6474609375,
+        "mean_used_gib": 8.8603515625,
+        "mean_watts": 250.6919627249664,
+        "peak_used_gib": 8.8603515625
+      },
+      {
+        "busy_pct": 47.791848617690626,
+        "capacity_gib": 79.6474609375,
+        "mean_used_gib": 8.8603515625,
+        "mean_watts": 245.41600508452558,
+        "peak_used_gib": 8.8603515625
+      },
+      {
+        "busy_pct": 47.18360012217943,
+        "capacity_gib": 79.6474609375,
+        "mean_used_gib": 8.9990234375,
+        "mean_watts": 237.23808416330215,
+        "peak_used_gib": 8.9990234375
+      },
+      {
+        "busy_pct": 46.95129836256597,
+        "capacity_gib": 79.6474609375,
+        "mean_used_gib": 9.0400390625,
+        "mean_watts": 234.63505945407476,
+        "peak_used_gib": 9.0400390625
+      },
+      {
+        "busy_pct": 46.25207995152882,
+        "capacity_gib": 79.6474609375,
+        "mean_used_gib": 8.9990234375,
+        "mean_watts": 242.45332707296333,
+        "peak_used_gib": 8.9990234375
+      },
+      {
+        "busy_pct": 47.45190634363935,
+        "capacity_gib": 79.6474609375,
+        "mean_used_gib": 8.9990234375,
+        "mean_watts": 243.59588579640632,
+        "peak_used_gib": 8.9990234375
+      },
+      {
+        "busy_pct": 47.01615993722546,
+        "capacity_gib": 79.6474609375,
+        "mean_used_gib": 8.9990234375,
+        "mean_watts": 241.29203256399765,
+        "peak_used_gib": 8.9990234375
+      }
+    ],
+    "profile": {
+      "first": 11671,
+      "gpu_busy_samples": 100,
+      "last": 11770,
+      "mean_board_fraction": 0.11337042587042587,
+      "mean_gpu_busy": 0.795925,
+      "measured": 100,
+      "median_seconds": 140.79169637244195,
+      "median_throughput": 59581.69571909509,
+      "peak_board_fraction": 0.11439101022434356,
+      "peak_board_gib": 9.05755615234375,
+      "peak_reserved_gib": 7.470703125,
+      "stage": 4,
+      "trainer_hours": 31.390494133488573,
+      "training_throughput": 59727.66204415498,
+      "warmup": 20,
+      "width": 524288
+    },
+    "regular_only": {
+      "endpoint_busy_pct": 79.55176767676768,
+      "endpoint_minus_periodic_pp": 32.673001793516185,
+      "estimated_board_mj_per_position": 32.35957104676977,
+      "mean_card_range_pp": 44.78664326759857,
+      "mean_card_used_gib": 8.976806640625,
+      "mean_card_used_pct": 11.270675216714281,
+      "mean_card_watts": 241.59659921669527,
+      "mean_time_skew_ms": 1.1668153798809173,
+      "periodic_busy_pct": 46.87876588325149
+    },
+    "samples_per_update": [
+      69,
+      70,
+      71
+    ],
+    "sensor_digest": "2aaaa8ff4bba86f3fb78f54ca0e8e257c345d52db6c235c182cf1671dfd43dc9",
+    "start": 11651,
+    "stop": 11770,
+    "width": 524288
+  },
+  "wider_minus_baseline": {
+    "endpoint_busy_pct": -11.068181818181813,
+    "endpoint_minus_periodic_pp": -9.989907056892662,
+    "estimated_board_mj_per_position": 6.201656941054132,
+    "mean_card_range_pp": -0.7796145486592465,
+    "mean_card_used_gib": 0.811279296875,
+    "mean_card_used_pct": 1.0185877708162199,
+    "mean_card_watts": -1.6413660009574471,
+    "mean_time_skew_ms": -0.18750404210837313,
+    "periodic_busy_pct": -1.0782747612891583
+  }
+}

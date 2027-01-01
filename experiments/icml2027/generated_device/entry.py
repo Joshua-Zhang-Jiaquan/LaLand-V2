@@ -148,11 +148,13 @@ def check_review(item):
 def live(pilot):
     root = root_for(pilot)
     runs = root.parent / "round-four"
+    ledger = root / "ledger" / RID
+    sentinels = (root.parent, root, runs, ledger, ledger / "001")
     hold = pilot.parent / "hl-next16" / "hold"
     require(
         hold.resolve() == hold
         and hold.is_file()
-        and not any(os.path.lexists(d / "pause") for d in (root, runs)),
+        and not any(os.path.lexists(d / "pause") for d in sentinels),
         "mounted pause or missing standalone hold",
     )
 

@@ -117,6 +117,28 @@ class Exercise(TestCase):
         with self.assertRaisesRegex(ValueError, "digest"):
             self.check()
 
+    def test_queued_and_active_mount_pauses(self):
+        root = entry.root_for(self.pilot)
+        for folder in (
+            root.parent,
+            root,
+            root.parent / "round-four",
+            self.work.parent,
+            self.work,
+        ):
+            folder.mkdir(parents=True, exist_ok=True)
+            for dangling in (False, True):
+                with self.subTest(where=folder, dangling=dangling):
+                    stop = folder / "pause"
+                    if dangling:
+                        stop.symlink_to("missing")
+                    else:
+                        stop.touch()
+                    with self.assertRaisesRegex(ValueError, "pause"):
+                        entry.live(self.pilot)
+                    stop.unlink()
+                    entry.live(self.pilot)
+
     def test_release_and_pause(self):
         stop = entry.root_for(self.pilot) / "pause"
         stop.symlink_to("absent")

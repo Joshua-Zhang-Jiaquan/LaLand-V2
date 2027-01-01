@@ -1,6 +1,6 @@
 # Training activity after warmup
 
-Activity records are pending for 524,288 (F1, F2, H1, H2). Missing entries carry no assessment of progress or eligibility.
+Activity records are pending for 524,288 (H2). Missing entries carry no assessment of progress or eligibility.
 
 ## Paired activity on eight H100s
 
@@ -22,6 +22,9 @@ Gap is endpoint minus periodic busy. Its 95% interval uses 4,000 circular bootst
 | [F2](evidence/F2-262144.json) | 262,144 | [11,514](../boundary_snapshot/evidence/F2-11514.json) | 99/99 | 3,528 | 84.63% | 46.31% | +38.31 [+37.49, +39.05] | -2.19 | -0.28 |
 | [H1](evidence/H1-262144.json) | 262,144 | [11,514](../boundary_snapshot/evidence/H1-11514.json) | 99/99 | 3,591 | 86.45% | 45.23% | +41.22 [+40.61, +41.81] | -2.45 | -4.39 |
 | [H2](evidence/H2-262144.json) | 262,144 | [11,514](../boundary_snapshot/evidence/H2-11514.json) | 99/99 | 3,584 | 83.28% | 45.21% | +38.07 [+36.72, +39.34] | -2.55 | -6.96 |
+| [F1](evidence/F1-524288.json) | 524,288 | [11,770](../boundary_snapshot/evidence/F1-11770.json) | 99/99 | 6,947 | 79.55% | 46.88% | +32.67 [+31.46, +33.87] | -1.08 | -9.99 |
+| [F2](evidence/F2-524288.json) | 524,288 | [11,770](../boundary_snapshot/evidence/F2-11770.json) | 99/99 | 7,057 | 77.84% | 46.35% | +31.48 [+29.50, +33.34] | -2.15 | -7.11 |
+| [H1](evidence/H1-524288.json) | 524,288 | [11,770](../boundary_snapshot/evidence/H1-11770.json) | 99/99 | 7,159 | 82.54% | 45.17% | +37.37 [+36.14, +38.49] | -2.51 | -8.25 |
 
 ## Throughput and sampled board use
 
@@ -41,5 +44,8 @@ Eight-card training rates use the 100 measured update durations. The rate ratio 
 | F2 | 262,144 | 58,788 | 0.788× | 8.44 [8.47] | 238.5 | 32.46 | 99/99 | 10.59% |
 | H1 | 262,144 | 57,657 | 0.796× | 8.47 [8.51] | 229.5 | 31.85 | 95/99 | 10.63% |
 | H2 | 262,144 | 57,834 | 0.803× | 8.51 [8.55] | 234.7 | 32.46 | 96/99 | 10.68% |
+| F1 | 524,288 | 59,728 | 0.803× | 8.98 [9.06] | 241.6 | 32.36 | 99/99 | 11.27% |
+| F2 | 524,288 | 58,763 | 0.788× | 9.03 [9.10] | 238.1 | 32.41 | 96/99 | 11.33% |
+| H1 | 524,288 | 57,941 | 0.800× | 9.03 [9.12] | 229.7 | 31.71 | 96/99 | 11.33% |
 
 For each observed update we multiply the sum of the eight boards’ mean sampled power by update duration and divide by physical positions. Polling can miss brief changes. Host and facility energy are excluded. These single-seed comparisons span different training stages. GPU busy alone cannot identify useful throughput or establish a speedup from context length. See the [sampling protocol](README.md).

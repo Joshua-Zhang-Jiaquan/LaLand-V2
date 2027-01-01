@@ -1,0 +1,9 @@
+# Are there more groups on the same training shards?
+
+Register this follow-up separately from the [paired training proposal](../paired_tails/README.md). That proposal observes 20 possible pairs of unused suffixes, with no same-tag pair in English or QA. The earlier [size bound](../history_ceiling/README.md) concerns the 540 contributing groups only.
+
+Use a positive list derived from the same authenticated training metadata. A shard qualifies here only as an exact (source, unit directory) pair already represented by an ordinary training record in one of those 540 groups. Check the pinned input index and original source weights. A matching domain or directory prefix is insufficient. The original builder excludes paths at the shard level before drawing from the source. Also exclude the paths recorded in the training provenance as excluded or already sampled. Skip all linked rows. Do not access any panels, initial screen rows, benchmark records, confirmation data or test data.
+
+Compare the index footer against this positive list in memory. Require one unit directory and source per group with target count identically zero and a maximum record length of at least 1,024. Project no columns for unmatched groups. Do not open token files. Verify the 540-group size partitions. If additional groups match, project only their length column and count records between 262,146 and 1,048,576 positions inclusive. Limit any record to one opportunity at width 524,288. Report aggregate counts per domain without group identifiers. Never infer usable training data from these upper counts.
+
+A negative result rules out expanding the size inventory by this one route. It says nothing about the rest of Nex. A positive result still needs all original exclusions and a separate integrity review before any new example can be used.

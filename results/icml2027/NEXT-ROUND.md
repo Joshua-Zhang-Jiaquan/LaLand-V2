@@ -2,6 +2,8 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
+**January 1, 08:46 UTC.** Finish H2 under its original gates and compare all four endpoints at matched cost. Use the [frozen-weight intervention](../../experiments/icml2027/endpoint_correction/README.md) to isolate any immediate benefit of the second read. Report [literal matching](../../experiments/icml2027/literal_control/DESIGN.md) and [unassisted generation](../../experiments/icml2027/sums_262/TABLES.md) separately. An [assignment loss](../../experiments/icml2027/paired_objective/README.md) would require its own ablation because offline assignment already approaches ceiling. Preserve the standalone hold and the independent splits.
+
 **January 1, 06:35 UTC.** Preserve the four controlled runs through the [final comparison](../../experiments/icml2027/stage_results/README.md). A later [paired data study](../../experiments/icml2027/paired_tails/DESIGN.md) should report math and Chinese separately and verify source overlap before building any rows. English and QA still lack matched pairs. The [decoder timing proposal](../../experiments/icml2027/decoder_graph/README.md) needs isolated hardware evidence before any integration.
 
 **January 1, 06:13 UTC.** Separate the effects of reweighting an unchanged linear bank and retrieving different exact pages. Keep the [concentration bound](../../experiments/icml2027/read_envelope/README.md) distinct from language and exact-answer measurements. Require hardware traces before combining [clock reuse](../../experiments/icml2027/row_clock/README.md) with the device candidate.
