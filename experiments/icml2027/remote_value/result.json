@@ -1,0 +1,414 @@
+{
+  "activity": {
+    "both": {
+      "conditional": {
+        "changed": 0.7072671153812126,
+        "eligible": 0.7041073218649897
+      },
+      "counts": {
+        "active": 10058,
+        "affected": 724,
+        "changed": 2674,
+        "changed_remote": 4626,
+        "changed_selected": 4537,
+        "eligible": 2686,
+        "remote": 4668,
+        "selected": 54641,
+        "selected_remote": 4579,
+        "votes": 55293
+      }
+    },
+    "exact": {
+      "conditional": {
+        "changed": 3.4179605922959793,
+        "eligible": 3.411523755022352
+      },
+      "counts": {
+        "active": 1850,
+        "affected": 322,
+        "changed": 530,
+        "changed_remote": 744,
+        "changed_selected": 655,
+        "eligible": 531,
+        "remote": 747,
+        "selected": 3343,
+        "selected_remote": 658,
+        "votes": 3995
+      }
+    },
+    "short": {
+      "conditional": {
+        "changed": 0.03717964207672277,
+        "eligible": 0.036989862001157135
+      },
+      "counts": {
+        "active": 8208,
+        "affected": 402,
+        "changed": 2144,
+        "changed_remote": 3882,
+        "changed_selected": 3882,
+        "eligible": 2155,
+        "remote": 3921,
+        "selected": 51298,
+        "selected_remote": 3921,
+        "votes": 51298
+      }
+    }
+  },
+  "arm": "F2",
+  "audit": {
+    "error": 1.7763568394002505e-15,
+    "interaction": {
+      "by_domain": {
+        "chinese": 0.0,
+        "english": 0.0
+      },
+      "mean": 0.0
+    },
+    "max_interaction": 0.0
+  },
+  "confounds": {
+    "distinct": {
+      "contribution": {
+        "by_domain": {
+          "chinese": 0.0012963016149696099,
+          "english": 0.003172214947394829
+        },
+        "mean": 0.0022342582811822197
+      },
+      "count": 516
+    },
+    "weight": {
+      "contribution": {
+        "by_domain": {
+          "chinese": 0.0006606894224740526,
+          "english": 0.0027874070713593733
+        },
+        "mean": 0.001724048246916713
+      },
+      "count": 396
+    }
+  },
+  "contrasts": {
+    "both": {
+      "band95": [
+        -0.1590915860954296,
+        0.5284728881519458
+      ],
+      "better": 19,
+      "by_domain": {
+        "chinese": 0.010180297158106163,
+        "english": 0.35920100489841
+      },
+      "ci95": [
+        0.00958251533938117,
+        0.5246154979939445
+      ],
+      "excluded": 3,
+      "mean": 0.18469065102825813,
+      "median": 0.0092237541591541,
+      "scale": 0.16026225319744758,
+      "support": {
+        "control_only": {
+          "contribution": {
+            "by_domain": {
+              "chinese": -0.0004842955701540912,
+              "english": -4.787768531466495e-05
+            },
+            "mean": -0.00026608662773437805
+          },
+          "count": 11
+        },
+        "intact_only": {
+          "contribution": {
+            "by_domain": {
+              "chinese": 0.00971026558738284,
+              "english": 0.35423052881804495
+            },
+            "mean": 0.1819703972027139
+          },
+          "count": 413
+        },
+        "neither": {
+          "contribution": {
+            "by_domain": {
+              "chinese": 0.0,
+              "english": 0.0
+            },
+            "mean": 0.0
+          },
+          "count": 6512
+        },
+        "shared": {
+          "contribution": {
+            "by_domain": {
+              "chinese": 0.0009543271408774159,
+              "english": 0.005018353765679698
+            },
+            "mean": 0.0029863404532785567
+          },
+          "count": 3304
+        }
+      },
+      "tied": 0,
+      "trimmed": 0.009738142554155227,
+      "worse": 1
+    },
+    "exact": {
+      "band95": [
+        -0.1677059209378732,
+        0.5215182478747618
+      ],
+      "better": 17,
+      "by_domain": {
+        "chinese": 0.004265095446551046,
+        "english": 0.3495472314903375
+      },
+      "ci95": [
+        0.0034245467123447727,
+        0.5167189634928162
+      ],
+      "excluded": 3,
+      "mean": 0.17690616346844426,
+      "median": 0.0015112866476487035,
+      "scale": 0.16064910621357992,
+      "support": {
+        "control_only": {
+          "contribution": {
+            "by_domain": {
+              "chinese": -0.00031950227243074495,
+              "english": 0.0
+            },
+            "mean": -0.00015975113621537247
+          },
+          "count": 1
+        },
+        "intact_only": {
+          "contribution": {
+            "by_domain": {
+              "chinese": 0.004095379743942697,
+              "english": 0.3477377824779656
+            },
+            "mean": 0.17591658111095415
+          },
+          "count": 288
+        },
+        "neither": {
+          "contribution": {
+            "by_domain": {
+              "chinese": 0.0,
+              "english": 0.0
+            },
+            "mean": 0.0
+          },
+          "count": 6522
+        },
+        "shared": {
+          "contribution": {
+            "by_domain": {
+              "chinese": 0.0004892179750390958,
+              "english": 0.00180944901237188
+            },
+            "mean": 0.0011493334937054882
+          },
+          "count": 3429
+        }
+      },
+      "tied": 2,
+      "trimmed": 0.0034002284144384574,
+      "worse": 1
+    },
+    "recent": {
+      "band95": [
+        -0.10766404310947952,
+        0.3122020461086288
+      ],
+      "better": 8,
+      "by_domain": {
+        "chinese": 0.0009600622128829725,
+        "english": 0.2035779407862663
+      },
+      "ci95": [
+        -0.004607502369462731,
+        0.31006550208084616
+      ],
+      "excluded": 3,
+      "mean": 0.10226900149957463,
+      "median": -0.000622376119128435,
+      "scale": 0.09786527375916332,
+      "support": {
+        "control_only": {
+          "contribution": {
+            "by_domain": {
+              "chinese": -0.0005901618169034459,
+              "english": -0.005122136221679766
+            },
+            "mean": -0.0028561490192916053
+          },
+          "count": 30
+        },
+        "intact_only": {
+          "contribution": {
+            "by_domain": {
+              "chinese": 0.0077196236772401105,
+              "english": 0.20495635939146922
+            },
+            "mean": 0.10633799153435466
+          },
+          "count": 343
+        },
+        "neither": {
+          "contribution": {
+            "by_domain": {
+              "chinese": -0.002740549935091872,
+              "english": -0.007501781896887919
+            },
+            "mean": -0.005121165915989895
+          },
+          "count": 6493
+        },
+        "shared": {
+          "contribution": {
+            "by_domain": {
+              "chinese": -0.00342884971236182,
+              "english": 0.011245499513364865
+            },
+            "mean": 0.003908324900501522
+          },
+          "count": 3374
+        }
+      },
+      "tied": 0,
+      "trimmed": -0.0036888748712825686,
+      "worse": 12
+    },
+    "short": {
+      "band95": [
+        0.0038828988875707782,
+        0.01168607623205688
+      ],
+      "better": 18,
+      "by_domain": {
+        "chinese": 0.005915201711555118,
+        "english": 0.009653773408072542
+      },
+      "ci95": [
+        0.00454266731118588,
+        0.01166802177568274
+      ],
+      "excluded": 3,
+      "mean": 0.0077844875598138295,
+      "median": 0.0056013768852112115,
+      "scale": 0.0018188182056606483,
+      "support": {
+        "control_only": {
+          "contribution": {
+            "by_domain": {
+              "chinese": -0.00016479329772334624,
+              "english": -4.787768531466495e-05
+            },
+            "mean": -0.0001063354915190056
+          },
+          "count": 10
+        },
+        "intact_only": {
+          "contribution": {
+            "by_domain": {
+              "chinese": 0.005614885843440144,
+              "english": 0.006492746340079391
+            },
+            "mean": 0.006053816091759768
+          },
+          "count": 125
+        },
+        "neither": {
+          "contribution": {
+            "by_domain": {
+              "chinese": 0.0,
+              "english": 0.0
+            },
+            "mean": 0.0
+          },
+          "count": 6513
+        },
+        "shared": {
+          "contribution": {
+            "by_domain": {
+              "chinese": 0.0004651091658383202,
+              "english": 0.0032089047533078174
+            },
+            "mean": 0.001837006959573069
+          },
+          "count": 3592
+        }
+      },
+      "tied": 0,
+      "trimmed": 0.005178600808221677,
+      "worse": 2
+    }
+  },
+  "critical": 2.145122948571916,
+  "decision": {
+    "both": "unresolved",
+    "exact": "unresolved",
+    "joint": false,
+    "recent": "unresolved",
+    "short": "gain"
+  },
+  "design": "4c8ba2991f683fd3482c92cc5757da5e9bbebb0b351b85f44dda870571cabfa9",
+  "draws": 10000,
+  "implementation": "f3a566476ef31a2ef9f2a0484cf530cb72906cced5ca88437b3c8b9ac762771c",
+  "levels": {
+    "both": {
+      "by_domain": {
+        "chinese": 4.638777880564493,
+        "english": 3.865123565022303
+      },
+      "mean": 4.2519507227933975
+    },
+    "exact": {
+      "by_domain": {
+        "chinese": 4.632862678852939,
+        "english": 3.8554697916142304
+      },
+      "mean": 4.2441662352335845
+    },
+    "intact": {
+      "by_domain": {
+        "chinese": 4.628597583406387,
+        "english": 3.505922560123893
+      },
+      "mean": 4.06726007176514
+    },
+    "recent": {
+      "by_domain": {
+        "chinese": 4.62955764561927,
+        "english": 3.709500500910159
+      },
+      "mean": 4.169529073264714
+    },
+    "short": {
+      "by_domain": {
+        "chinese": 4.634512785117941,
+        "english": 3.515576333531965
+      },
+      "mean": 4.075044559324954
+    }
+  },
+  "minimum_lag": 265985,
+  "no_gate": 182,
+  "numpy": "1.26.4",
+  "opening": 258048,
+  "pairs": 20,
+  "parent": "cb3ee225a275df0bdd34c63510c8503d510776598cdd823d7b0637acc35364ff",
+  "population": "constructed",
+  "positions": 10000000000,
+  "rotation": 129024,
+  "seed": 42,
+  "select": false,
+  "split": "development",
+  "step": 11778,
+  "targets": 10240,
+  "version": "remote-value-v1",
+  "width": 524288
+}

@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Disrupting distant short matches increased loss](../../experiments/icml2027/remote_value/TABLES.md)** · On 40 packed histories the short-match penalty was 0.007784 nats per target. The combined test and the comparison against a recent-only index remain unresolved. The intervention changes an external copy index while F2 retains its 4K window.
+
 **[The bounded readers are frozen](../../experiments/icml2027/sketch_fit/README.md)** · On 48 training-validation histories the revised query gave the lowest loss, while the single search made 28 more correct predictions. All four policies advance to the fixed development comparison.
 
 **[A known limit on the 524K archive comparison](../../experiments/icml2027/remote_value/LIMIT.md)** · The earlier 20-pair panel cannot establish a joint advantage over a recent-only policy. The [offline replay](../../experiments/icml2027/remote_value/DESIGN.md) will test whether changing only the retrieved words alters predictions.
