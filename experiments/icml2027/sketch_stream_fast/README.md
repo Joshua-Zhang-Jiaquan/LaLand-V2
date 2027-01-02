@@ -8,6 +8,57 @@ IDs. The older 12,288 positions supply lexical IDs only. The last 4,096
 positions supply pre-emission decoder states. The same top-16, trained
 pointer and prefix-only dictionary scores are required on input.
 
+## Results on trained inputs
+
+[Full timing table](TABLES.md) · [Verified aggregate](result.json) · [Integrated follow-up](../sketch_service_pair/DESIGN.md)
+
+For the same learned GR reader, mean process CPU time per 256-token
+replay fell from **846.65 to 277.22 ms**. The optimized implementation
+used 67.26% less process time. All 16 paired requests were faster,
+including all eight in each execution order. The total-time ratio was
+3.0541× on the process clock, 3.0541× on the thread clock and 3.0133×
+on the shared host's wall clock. These are measurements of reader
+replay given precomputed neural states and scores.
+
+| Process CPU phase | Original ms per request | Optimized ms per request | Share of overall savings |
+|---|---:|---:|---:|
+| First and second predictions | 276.28 | 63.69 | 37.33% |
+| Global and local lexical scoring | 275.60 | 63.93 | 37.17% |
+| Combining the probabilities | 99.72 | 33.26 | 11.67% |
+| Three lookup phases | 37.62 | 30.48 | 1.25% |
+
+These four rows cover a subset of recorded phases. Faster scoring of
+the same candidates accounts for most of the savings. The single
+index still takes 7,333,976 bytes and the resolver 992,280 bytes.
+This experiment provides no evidence of a smaller search space,
+lower GPU cost or an improvement in the model's predictions.
+
+### Verification
+
+The frozen flat F2 checkpoint is step 11,778 with both internal queries.
+The 4K neural window and 16K lexical history follow the
+[original replay](../sketch_stream/README.md). Across 64 previously used
+development histories, all 16,384 serial loss values matched byte for
+byte. Greedy predictions, clipping indicators and work counts were
+unchanged. Maximum discrepancies from the independent batch calculation
+were 4.45e−15 for the checked probability and correction fields and
+2.67e−15 nats for loss, rounded up. The 33 clipped rows and 14,290
+changes of second address are properties of the shared algorithm.
+
+All 64 checks passed before timing the first 16 histories. One numerical
+thread on a Xeon CPU Max 9462 ran both implementations after a generated
+warm-up. Each request had 3,861 intervals per clock. There were no
+interrupted pairs, discarded timings or second attempts. Two reductions
+matched byte for byte. A separate check recomputed all per-clock and
+per-order ratios from the integer timestamps, including the medians
+using high-precision division.
+
+This meets the registered criterion for a **separate** comparison with
+the neural network in the clock. The original four-way comparison
+retains its own implementation and decision. The [paired service
+reducer](../sketch_service_pair/report.py) accepts only fresh, audited
+pairs and uses the two prespecified process CPU intervals.
+
 ## Interface
 
 From `experiments/icml2027` set the numerical thread counts before importing

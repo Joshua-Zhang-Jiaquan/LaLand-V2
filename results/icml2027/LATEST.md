@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Trained reader replay took 67.26% less process CPU time](../../experiments/icml2027/sketch_stream_fast/README.md)** · All 16 pairs were faster. Identical losses on 16,384 targets. This covers the reader on precomputed neural inputs.
+
 [Which predictions improved?](../../experiments/icml2027/relay_pair/step-25344/README.md) · The new chart shows paired accuracy and loss for each reader. The [service follow-up](../../experiments/icml2027/sketch_service_pair/DESIGN.md) defines how to measure complete requests if the lookup change qualifies.
 
 **[All four Relay9 training jobs finished](cycle-four/relay9-25344/README.md)** · Follow scored 2.657467 loss. Credit reached 51.758% accuracy. [Against frozen contextual](../../experiments/icml2027/relay_pair/step-25344/README.md), Credit gained 228 correct predictions, with no demonstrated loss reduction.

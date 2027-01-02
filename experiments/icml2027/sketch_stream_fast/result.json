@@ -1,0 +1,1039 @@
+{
+  "marginal_ns": {
+    "optimized": {
+      "process": [
+        272596838,
+        274529814,
+        275004642,
+        276040850,
+        276249703,
+        276455607,
+        276925042,
+        277339667,
+        277361649,
+        277534435,
+        278461953,
+        278518512,
+        278936878,
+        279151174,
+        279863449,
+        280565986
+      ],
+      "thread": [
+        272594674,
+        274526993,
+        275000716,
+        276037440,
+        276246646,
+        276451665,
+        276921340,
+        277336105,
+        277357799,
+        277532510,
+        278459763,
+        278515611,
+        278932600,
+        279148686,
+        279859415,
+        280561863
+      ],
+      "wall": [
+        694365029,
+        805315464,
+        875678238,
+        879796266,
+        885119059,
+        887323240,
+        891562740,
+        900555365,
+        904446287,
+        911944994,
+        998226297,
+        1004063239,
+        1086245041,
+        1100065359,
+        1107455046,
+        1302911700
+      ]
+    },
+    "original": {
+      "process": [
+        840870825,
+        841694989,
+        842367864,
+        842833634,
+        844415597,
+        845098092,
+        845480953,
+        845972212,
+        847005096,
+        847714455,
+        847742208,
+        848566314,
+        848866410,
+        849595521,
+        854061585,
+        854097539
+      ],
+      "thread": [
+        840868000,
+        841692595,
+        842365207,
+        842829974,
+        844411883,
+        845095795,
+        845477738,
+        845953147,
+        847002505,
+        847711715,
+        847740049,
+        848547621,
+        848863923,
+        849591659,
+        854059400,
+        854094731
+      ],
+      "wall": [
+        2517399388,
+        2583567891,
+        2614308557,
+        2618783054,
+        2627242662,
+        2678923268,
+        2683410125,
+        2711597522,
+        2713028324,
+        2789969891,
+        2796104820,
+        2892063673,
+        2986127435,
+        3290621297,
+        3602398302,
+        3801612115
+      ]
+    }
+  },
+  "metrics": {
+    "clocks": {
+      "process": {
+        "by_first": {
+          "optimized": {
+            "median_pair_ratio": 3.0481575585098164,
+            "optimized": {
+              "mean_ns": 277953970.625,
+              "median_ns": 277940080.5,
+              "total_ns": 2223631765
+            },
+            "optimized_faster": 8,
+            "original": {
+              "mean_ns": 847429593.0,
+              "median_ns": 847373652.0,
+              "total_ns": 6779436744
+            },
+            "original_faster": 0,
+            "pairs": 8,
+            "ratio": 3.0488126904411263,
+            "ties": 0
+          },
+          "original": {
+            "median_pair_ratio": 3.0569304837088316,
+            "optimized": {
+              "mean_ns": 276488054.25,
+              "median_ns": 276794685.0,
+              "total_ns": 2211904434
+            },
+            "optimized_faster": 8,
+            "original": {
+              "mean_ns": 845868318.75,
+              "median_ns": 845726582.5,
+              "total_ns": 6766946550
+            },
+            "original_faster": 0,
+            "pairs": 8,
+            "ratio": 3.059330433079642,
+            "ties": 0
+          }
+        },
+        "overall": {
+          "median_pair_ratio": 3.0525072979299517,
+          "optimized": {
+            "mean_ns": 277221012.4375,
+            "median_ns": 277350658.0,
+            "total_ns": 4435536199
+          },
+          "optimized_faster": 16,
+          "original": {
+            "mean_ns": 846648955.875,
+            "median_ns": 846488654.0,
+            "total_ns": 13546383294
+          },
+          "original_faster": 0,
+          "pairs": 16,
+          "ratio": 3.0540576575734084,
+          "ties": 0
+        },
+        "phases": {
+          "optimized": {
+            "commit": {
+              "calls": 4096,
+              "ns": 25511271,
+              "zero": 0
+            },
+            "composition": {
+              "calls": 4096,
+              "ns": 532093447,
+              "zero": 0
+            },
+            "feedback": {
+              "calls": 4096,
+              "ns": 256719476,
+              "zero": 0
+            },
+            "first_prediction": {
+              "calls": 4096,
+              "ns": 484973002,
+              "zero": 0
+            },
+            "global_lexical": {
+              "calls": 4096,
+              "ns": 535925309,
+              "zero": 0
+            },
+            "global_prefill": {
+              "calls": 16,
+              "ns": 19736821,
+              "zero": 0
+            },
+            "global_retrieval": {
+              "calls": 4096,
+              "ns": 160462273,
+              "zero": 0
+            },
+            "init": {
+              "calls": 16,
+              "ns": 27079235,
+              "zero": 0
+            },
+            "local_lexical": {
+              "calls": 4096,
+              "ns": 486917238,
+              "zero": 0
+            },
+            "local_prefill": {
+              "calls": 16,
+              "ns": 10795575,
+              "zero": 0
+            },
+            "local_retrieval": {
+              "calls": 4096,
+              "ns": 142611431,
+              "zero": 0
+            },
+            "native_row": {
+              "calls": 4096,
+              "ns": 302814088,
+              "zero": 0
+            },
+            "observe": {
+              "calls": 4096,
+              "ns": 146940628,
+              "zero": 0
+            },
+            "prompt_projection": {
+              "calls": 240,
+              "ns": 218056008,
+              "zero": 0
+            },
+            "query_projection": {
+              "calls": 4096,
+              "ns": 281972525,
+              "zero": 0
+            },
+            "record": {
+              "calls": 4096,
+              "ns": 63549205,
+              "zero": 0
+            },
+            "release": {
+              "calls": 16,
+              "ns": 270090,
+              "zero": 0
+            },
+            "return": {
+              "calls": 16,
+              "ns": 162446,
+              "zero": 0
+            },
+            "second_prediction": {
+              "calls": 4096,
+              "ns": 534062774,
+              "zero": 0
+            },
+            "second_retrieval": {
+              "calls": 4096,
+              "ns": 184568980,
+              "zero": 0
+            },
+            "trace_commit": {
+              "calls": 4096,
+              "ns": 15368688,
+              "zero": 0
+            },
+            "trace_setup": {
+              "calls": 16,
+              "ns": 4945689,
+              "zero": 0
+            }
+          },
+          "original": {
+            "commit": {
+              "calls": 4096,
+              "ns": 33019881,
+              "zero": 0
+            },
+            "composition": {
+              "calls": 4096,
+              "ns": 1595574248,
+              "zero": 0
+            },
+            "feedback": {
+              "calls": 4096,
+              "ns": 644447251,
+              "zero": 0
+            },
+            "first_prediction": {
+              "calls": 4096,
+              "ns": 2138239513,
+              "zero": 0
+            },
+            "global_lexical": {
+              "calls": 4096,
+              "ns": 2255580168,
+              "zero": 0
+            },
+            "global_prefill": {
+              "calls": 16,
+              "ns": 21444205,
+              "zero": 0
+            },
+            "global_retrieval": {
+              "calls": 4096,
+              "ns": 188281490,
+              "zero": 0
+            },
+            "init": {
+              "calls": 16,
+              "ns": 24374207,
+              "zero": 0
+            },
+            "local_lexical": {
+              "calls": 4096,
+              "ns": 2154067409,
+              "zero": 0
+            },
+            "local_prefill": {
+              "calls": 16,
+              "ns": 11271269,
+              "zero": 0
+            },
+            "local_retrieval": {
+              "calls": 4096,
+              "ns": 186969286,
+              "zero": 0
+            },
+            "native_row": {
+              "calls": 4096,
+              "ns": 308977160,
+              "zero": 0
+            },
+            "observe": {
+              "calls": 4096,
+              "ns": 310607834,
+              "zero": 0
+            },
+            "prompt_projection": {
+              "calls": 240,
+              "ns": 737618357,
+              "zero": 0
+            },
+            "query_projection": {
+              "calls": 4096,
+              "ns": 323854337,
+              "zero": 0
+            },
+            "record": {
+              "calls": 4096,
+              "ns": 78922599,
+              "zero": 0
+            },
+            "release": {
+              "calls": 16,
+              "ns": 256008,
+              "zero": 0
+            },
+            "return": {
+              "calls": 16,
+              "ns": 164170,
+              "zero": 0
+            },
+            "second_prediction": {
+              "calls": 4096,
+              "ns": 2282168565,
+              "zero": 0
+            },
+            "second_retrieval": {
+              "calls": 4096,
+              "ns": 226635241,
+              "zero": 0
+            },
+            "trace_commit": {
+              "calls": 4096,
+              "ns": 18887302,
+              "zero": 0
+            },
+            "trace_setup": {
+              "calls": 16,
+              "ns": 5022794,
+              "zero": 0
+            }
+          }
+        }
+      },
+      "thread": {
+        "by_first": {
+          "optimized": {
+            "median_pair_ratio": 3.048191186442039,
+            "optimized": {
+              "mean_ns": 277950126.125,
+              "median_ns": 277936705.0,
+              "total_ns": 2223601009
+            },
+            "optimized_faster": 8,
+            "original": {
+              "mean_ns": 847427124.75,
+              "median_ns": 847371277.0,
+              "total_ns": 6779416998
+            },
+            "original_faster": 0,
+            "pairs": 8,
+            "ratio": 3.048845980263719,
+            "ties": 0
+          },
+          "original": {
+            "median_pair_ratio": 3.056953828793217,
+            "optimized": {
+              "mean_ns": 276485352.125,
+              "median_ns": 276791375.5,
+              "total_ns": 2211882817
+            },
+            "optimized_faster": 8,
+            "original": {
+              "mean_ns": 845861118.0,
+              "median_ns": 845715442.5,
+              "total_ns": 6766888944
+            },
+            "original_faster": 0,
+            "pairs": 8,
+            "ratio": 3.0593342884131642,
+            "ties": 0
+          }
+        },
+        "overall": {
+          "median_pair_ratio": 3.0525357786208267,
+          "optimized": {
+            "mean_ns": 277217739.125,
+            "median_ns": 277346952.0,
+            "total_ns": 4435483826
+          },
+          "optimized_faster": 16,
+          "original": {
+            "mean_ns": 846644121.375,
+            "median_ns": 846477826.0,
+            "total_ns": 13546305942
+          },
+          "original_faster": 0,
+          "pairs": 16,
+          "ratio": 3.054076279704599,
+          "ties": 0
+        },
+        "phases": {
+          "optimized": {
+            "commit": {
+              "calls": 4096,
+              "ns": 24957183,
+              "zero": 0
+            },
+            "composition": {
+              "calls": 4096,
+              "ns": 532065848,
+              "zero": 0
+            },
+            "feedback": {
+              "calls": 4096,
+              "ns": 256525551,
+              "zero": 0
+            },
+            "first_prediction": {
+              "calls": 4096,
+              "ns": 484873541,
+              "zero": 0
+            },
+            "global_lexical": {
+              "calls": 4096,
+              "ns": 536625296,
+              "zero": 0
+            },
+            "global_prefill": {
+              "calls": 16,
+              "ns": 19744205,
+              "zero": 0
+            },
+            "global_retrieval": {
+              "calls": 4096,
+              "ns": 160070511,
+              "zero": 0
+            },
+            "init": {
+              "calls": 16,
+              "ns": 27072313,
+              "zero": 0
+            },
+            "local_lexical": {
+              "calls": 4096,
+              "ns": 487513435,
+              "zero": 0
+            },
+            "local_prefill": {
+              "calls": 16,
+              "ns": 10785749,
+              "zero": 0
+            },
+            "local_retrieval": {
+              "calls": 4096,
+              "ns": 141976131,
+              "zero": 0
+            },
+            "native_row": {
+              "calls": 4096,
+              "ns": 303395370,
+              "zero": 0
+            },
+            "observe": {
+              "calls": 4096,
+              "ns": 146506302,
+              "zero": 0
+            },
+            "prompt_projection": {
+              "calls": 240,
+              "ns": 218060394,
+              "zero": 0
+            },
+            "query_projection": {
+              "calls": 4096,
+              "ns": 281924006,
+              "zero": 0
+            },
+            "record": {
+              "calls": 4096,
+              "ns": 63879180,
+              "zero": 0
+            },
+            "release": {
+              "calls": 16,
+              "ns": 270237,
+              "zero": 0
+            },
+            "return": {
+              "calls": 16,
+              "ns": 162099,
+              "zero": 0
+            },
+            "second_prediction": {
+              "calls": 4096,
+              "ns": 534541405,
+              "zero": 0
+            },
+            "second_retrieval": {
+              "calls": 4096,
+              "ns": 184376462,
+              "zero": 0
+            },
+            "trace_commit": {
+              "calls": 4096,
+              "ns": 15248522,
+              "zero": 0
+            },
+            "trace_setup": {
+              "calls": 16,
+              "ns": 4910086,
+              "zero": 0
+            }
+          },
+          "original": {
+            "commit": {
+              "calls": 4096,
+              "ns": 32433244,
+              "zero": 0
+            },
+            "composition": {
+              "calls": 4096,
+              "ns": 1595406436,
+              "zero": 0
+            },
+            "feedback": {
+              "calls": 4096,
+              "ns": 642896895,
+              "zero": 0
+            },
+            "first_prediction": {
+              "calls": 4096,
+              "ns": 2138385212,
+              "zero": 0
+            },
+            "global_lexical": {
+              "calls": 4096,
+              "ns": 2258687789,
+              "zero": 0
+            },
+            "global_prefill": {
+              "calls": 16,
+              "ns": 21441028,
+              "zero": 0
+            },
+            "global_retrieval": {
+              "calls": 4096,
+              "ns": 187873827,
+              "zero": 0
+            },
+            "init": {
+              "calls": 16,
+              "ns": 24336679,
+              "zero": 0
+            },
+            "local_lexical": {
+              "calls": 4096,
+              "ns": 2156330495,
+              "zero": 0
+            },
+            "local_prefill": {
+              "calls": 16,
+              "ns": 11249340,
+              "zero": 0
+            },
+            "local_retrieval": {
+              "calls": 4096,
+              "ns": 184053759,
+              "zero": 0
+            },
+            "native_row": {
+              "calls": 4096,
+              "ns": 309376831,
+              "zero": 0
+            },
+            "observe": {
+              "calls": 4096,
+              "ns": 308370002,
+              "zero": 0
+            },
+            "prompt_projection": {
+              "calls": 240,
+              "ns": 737646401,
+              "zero": 0
+            },
+            "query_projection": {
+              "calls": 4096,
+              "ns": 324017502,
+              "zero": 0
+            },
+            "record": {
+              "calls": 4096,
+              "ns": 79316936,
+              "zero": 0
+            },
+            "release": {
+              "calls": 16,
+              "ns": 255399,
+              "zero": 0
+            },
+            "return": {
+              "calls": 16,
+              "ns": 164428,
+              "zero": 0
+            },
+            "second_prediction": {
+              "calls": 4096,
+              "ns": 2284578765,
+              "zero": 0
+            },
+            "second_retrieval": {
+              "calls": 4096,
+              "ns": 225778886,
+              "zero": 0
+            },
+            "trace_commit": {
+              "calls": 4096,
+              "ns": 18714275,
+              "zero": 0
+            },
+            "trace_setup": {
+              "calls": 16,
+              "ns": 4991813,
+              "zero": 0
+            }
+          }
+        }
+      },
+      "wall": {
+        "by_first": {
+          "optimized": {
+            "median_pair_ratio": 2.9739164420257422,
+            "optimized": {
+              "mean_ns": 958829084.0,
+              "median_ns": 908195640.5,
+              "total_ns": 7670632672
+            },
+            "optimized_faster": 8,
+            "original": {
+              "mean_ns": 2896582197.75,
+              "median_ns": 2754566572.0,
+              "total_ns": 23172657582
+            },
+            "original_faster": 0,
+            "pairs": 8,
+            "ratio": 3.0209577974691473,
+            "ties": 0
+          },
+          "original": {
+            "median_pair_ratio": 2.968444124082293,
+            "optimized": {
+              "mean_ns": 945555086.5,
+              "median_ns": 893939302.5,
+              "total_ns": 7564440692
+            },
+            "optimized_faster": 8,
+            "original": {
+              "mean_ns": 2841812592.75,
+              "median_ns": 2695260395.0,
+              "total_ns": 22734500742
+            },
+            "original_faster": 0,
+            "pairs": 8,
+            "ratio": 3.005443715890793,
+            "ties": 0
+          }
+        },
+        "overall": {
+          "median_pair_ratio": 2.968444124082293,
+          "optimized": {
+            "mean_ns": 952192085.25,
+            "median_ns": 902500826.0,
+            "total_ns": 15235073364
+          },
+          "optimized_faster": 16,
+          "original": {
+            "mean_ns": 2869197395.25,
+            "median_ns": 2712312923.0,
+            "total_ns": 45907158324
+          },
+          "original_faster": 0,
+          "pairs": 16,
+          "ratio": 3.0132548250458164,
+          "ties": 0
+        },
+        "phases": {
+          "optimized": {
+            "commit": {
+              "calls": 4096,
+              "ns": 24855697,
+              "zero": 0
+            },
+            "composition": {
+              "calls": 4096,
+              "ns": 1623702508,
+              "zero": 0
+            },
+            "feedback": {
+              "calls": 4096,
+              "ns": 1033822979,
+              "zero": 0
+            },
+            "first_prediction": {
+              "calls": 4096,
+              "ns": 1490255930,
+              "zero": 0
+            },
+            "global_lexical": {
+              "calls": 4096,
+              "ns": 1463188039,
+              "zero": 0
+            },
+            "global_prefill": {
+              "calls": 16,
+              "ns": 19754530,
+              "zero": 0
+            },
+            "global_retrieval": {
+              "calls": 4096,
+              "ns": 737875315,
+              "zero": 0
+            },
+            "init": {
+              "calls": 16,
+              "ns": 97766822,
+              "zero": 0
+            },
+            "local_lexical": {
+              "calls": 4096,
+              "ns": 1483697619,
+              "zero": 0
+            },
+            "local_prefill": {
+              "calls": 16,
+              "ns": 10784898,
+              "zero": 0
+            },
+            "local_retrieval": {
+              "calls": 4096,
+              "ns": 488557377,
+              "zero": 0
+            },
+            "native_row": {
+              "calls": 4096,
+              "ns": 1840154304,
+              "zero": 0
+            },
+            "observe": {
+              "calls": 4096,
+              "ns": 834757883,
+              "zero": 0
+            },
+            "prompt_projection": {
+              "calls": 240,
+              "ns": 844402650,
+              "zero": 0
+            },
+            "query_projection": {
+              "calls": 4096,
+              "ns": 894373552,
+              "zero": 0
+            },
+            "record": {
+              "calls": 4096,
+              "ns": 268251325,
+              "zero": 0
+            },
+            "release": {
+              "calls": 16,
+              "ns": 270069,
+              "zero": 0
+            },
+            "return": {
+              "calls": 16,
+              "ns": 162491,
+              "zero": 0
+            },
+            "second_prediction": {
+              "calls": 4096,
+              "ns": 1452577352,
+              "zero": 0
+            },
+            "second_retrieval": {
+              "calls": 4096,
+              "ns": 605756897,
+              "zero": 0
+            },
+            "trace_commit": {
+              "calls": 4096,
+              "ns": 15199300,
+              "zero": 0
+            },
+            "trace_setup": {
+              "calls": 16,
+              "ns": 4905827,
+              "zero": 0
+            }
+          },
+          "original": {
+            "commit": {
+              "calls": 4096,
+              "ns": 96165879,
+              "zero": 0
+            },
+            "composition": {
+              "calls": 4096,
+              "ns": 7417362432,
+              "zero": 0
+            },
+            "feedback": {
+              "calls": 4096,
+              "ns": 2586220243,
+              "zero": 0
+            },
+            "first_prediction": {
+              "calls": 4096,
+              "ns": 7101317445,
+              "zero": 0
+            },
+            "global_lexical": {
+              "calls": 4096,
+              "ns": 8584910804,
+              "zero": 0
+            },
+            "global_prefill": {
+              "calls": 16,
+              "ns": 163687474,
+              "zero": 0
+            },
+            "global_retrieval": {
+              "calls": 4096,
+              "ns": 756800687,
+              "zero": 0
+            },
+            "init": {
+              "calls": 16,
+              "ns": 94071077,
+              "zero": 0
+            },
+            "local_lexical": {
+              "calls": 4096,
+              "ns": 5781170176,
+              "zero": 0
+            },
+            "local_prefill": {
+              "calls": 16,
+              "ns": 11256166,
+              "zero": 0
+            },
+            "local_retrieval": {
+              "calls": 4096,
+              "ns": 1281907078,
+              "zero": 0
+            },
+            "native_row": {
+              "calls": 4096,
+              "ns": 1012479183,
+              "zero": 0
+            },
+            "observe": {
+              "calls": 4096,
+              "ns": 532082323,
+              "zero": 0
+            },
+            "prompt_projection": {
+              "calls": 240,
+              "ns": 2400776746,
+              "zero": 0
+            },
+            "query_projection": {
+              "calls": 4096,
+              "ns": 1242813485,
+              "zero": 0
+            },
+            "record": {
+              "calls": 4096,
+              "ns": 148136272,
+              "zero": 0
+            },
+            "release": {
+              "calls": 16,
+              "ns": 255112,
+              "zero": 0
+            },
+            "return": {
+              "calls": 16,
+              "ns": 164502,
+              "zero": 0
+            },
+            "second_prediction": {
+              "calls": 4096,
+              "ns": 5873015861,
+              "zero": 0
+            },
+            "second_retrieval": {
+              "calls": 4096,
+              "ns": 798930465,
+              "zero": 0
+            },
+            "trace_commit": {
+              "calls": 4096,
+              "ns": 18646768,
+              "zero": 0
+            },
+            "trace_setup": {
+              "calls": 16,
+              "ns": 4988146,
+              "zero": 0
+            }
+          }
+        }
+      }
+    },
+    "marks_per_request": 3861,
+    "pairs": 16,
+    "process_gate": true
+  },
+  "private_reduction": "ffd5ac0210726dc077b4c973a6bb5224ef746d29ed8445aec07bc37ce601a967",
+  "records": "670945ae6b003ea84c61f4b0e3f5f3d626282660b91279ceab59501e99a6c71b",
+  "reducer": "a31ec3007a9f56ac2d00666355355f7c4c1c2fc29a64a855e92e62072b624dbc",
+  "registered": {
+    "basis": "671a0a273a43ca569f10d74ea3908f932c76d953b4193ec200469ae95039b769",
+    "driver": "bcc0dbd0c4819147ef6c7e41530050c0f06fe21af48d4e909720d41728e77a01",
+    "proof": {
+      "changed": 0,
+      "changed_vectors": 0,
+      "documents": 64,
+      "max_abs_law": 4.440892098500626e-15,
+      "max_abs_nll": 2.6645352591003757e-15,
+      "max_serial": 0.0,
+      "timed": 16,
+      "work": {
+        "adjusted_rows": 0,
+        "changed_codes": 14290,
+        "clipped_entries": 33,
+        "clipped_rows": 33,
+        "entries": 602843,
+        "global_slots": 193147,
+        "index_bytes": 7333976,
+        "local_slots": 861065,
+        "max_width": 77,
+        "projections": 262144,
+        "resolver_bytes": 992280,
+        "targets": 16384
+      }
+    },
+    "receipts": "68f72c3977f926d6184ba6ced0f762234ef42811dbb99b2d38c8a23a8c9f806e"
+  },
+  "source": {
+    "checkpoints": [
+      "2805055a35a59dad8fe65211799d4a41556dc6c00948c544d65b49da75443972",
+      "2f883b147d1621e26228bcfa4ef9fa87aa2616af3d4434560227b7d772b1cd43",
+      "29f934e0d63a0426fc5e08d7ef9fa24a12e3ac7c33624649e732ec8be5646ea6"
+    ],
+    "commit": "b898e0bf953967af1c1a349d23452c98a7844e92017d3bdaeb373ea142586334",
+    "driver": "bcc0dbd0c4819147ef6c7e41530050c0f06fe21af48d4e909720d41728e77a01",
+    "environment": {
+      "cpu": "Intel(R) Xeon(R) CPU Max 9462",
+      "numpy": "1.26.4",
+      "python": "3.12.3"
+    },
+    "input": "f9ea79ec93759fb3d348efce34689acee8d9d5f36ad4799716d24b16e90c543f",
+    "numerical_threads": 1,
+    "old": "42a0b67f392c54b7345aeb4513e254977cfbf14fa85675b4da9c9e7feb877e17",
+    "permission": "c9d7a139aa6d5de68b24ae6cea16d210a72d28e93e6a02dcc7f5fdd7b348edc1",
+    "sequence": "c9d3291bd77574294fc21577b02340da704ff441fba38d7e59710934c8ed8b91",
+    "source": {
+      "confirmation_training/binding.py": "059252014fc81967e9419d16dac4d5e3a86c30950ccdd6c6bc49101072677b5e",
+      "sketch_features/__init__.py": "cfcce8819a1a11d01f65b656009b18503e0721a690d99e94600287e5826e25b0",
+      "sketch_features/pack.cpp": "2a946624231081e57b02a23891648b5a808c43c8d175b32443a334263aa701ae",
+      "sketch_projection/__init__.py": "65216299a55e9361103705727c1dc511edd79354b23d9efbe725a79b2f307540",
+      "sketch_stream/__init__.py": "75f8e8a3ebf29f5d276382728cec1bb976a9adbd11e2a2fdc725f424bab84fe1",
+      "sketch_stream/audit.py": "216803c9dc3f2699d13cde03adccfaab0cf5380a67a79ba64f837f7f47100b13",
+      "sketch_stream_fast/DESIGN.md": "83ec6901936c95098cfc3d8b17c31841a3ef1da9745c036e71d2cee11d5f4ceb",
+      "sketch_stream_fast/__init__.py": "864affa7a0d03e4196421a6319e47d6fb006c2188d9c5e97823b9047255c21c1"
+    }
+  },
+  "starts": [
+    0
+  ],
+  "warm": "a77acfcfc58216b2df4c4dd8f8633e551052f959ec7bd0dea4c264159b243059"
+}
