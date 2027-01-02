@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Test a smaller archive](../../experiments/icml2027/archive_read/DESIGN.md)** · The proposed memory stores 495 KiB of older entries for the same 16K comparison. [Arithmetic](../../experiments/icml2027/archive_work/BUDGET.md) includes the scalar scans. Trained quality and actual serving cost remain open.
+
 **[Aligned older keys helped the 4K decoder](../../experiments/icml2027/crossed_history/README.md)** · With a 16K word history, adding older keys saved 0.140615 nats. The aligned archive beat a rotated control by 0.127495. It still requires 15 MiB of older states and their computation. [All 12 contrasts](../../experiments/icml2027/crossed_history/comparison.svg).
 
 **[The reader mixture improved on both development groups](../../experiments/icml2027/mixture_followup/README.md)** · Fixed F2 and 25% Credit lowered loss by 0.013147 nats on 172 further histories. Plain retained 86% of the improvement. [Paired chart](../../experiments/icml2027/mixture_followup/comparison.svg) · [All comparisons](../../experiments/icml2027/mixture_followup/TABLES.md).
