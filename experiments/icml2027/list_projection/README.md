@@ -7,6 +7,65 @@ close the gap to a more expensive contextual reader. It uses the full
 teacher at prediction time. The next token enters only the separate
 observation step. There is no change to training or deployment.
 
+## Development result
+
+[All 32 comparisons](TABLES.md) · [Aggregate measurements](result.json) · [Earlier membership check](../repeat_support/README.md)
+
+**Improve how the single-search reader scores the words it already
+finds.** Giving that reader the contextual teacher's relative scores on
+its repeated candidates closed 61.60% of its gap to the teacher on
+these 64 histories. Computing those scores still requires the full
+teacher. A learned, low-cost replacement has yet to achieve this result.
+
+| S proposal list on the same 16,384 targets | Nats per target |
+|---|---:|
+| Actual one-search reader S | 2.963880 |
+| Constrain the teacher to the repeated list, with a ±12 limit (C) | 2.764507 |
+| Remove the ±12 limit (J) | 2.758836 |
+| Also separate unlisted repeats from unseen words (Split) | 2.737655 |
+| Unrestricted contextual teacher X | 2.640240 |
+
+C recovered 0.199373 nats, leaving 0.124267. The difference of
+0.075106 had a simultaneous 95% interval of [0.034422, 0.115791].
+This met the scoring criterion in each semantic search variant when
+assessed over all four domains. For the lexical search alone the
+difference remained unresolved. All four variants missed the
+approximate retention criterion.
+
+The S list explicitly covered 12,914 of 15,144 repeated targets.
+Splitting the two residual pools recovered another 0.021180 nats
+after removing the clipping limit. The remaining 0.097416 comprised
+0.094491 on repeats and 0.002925 on unseen words, both divided by
+all targets. Unlisted repeats remain a meaningful source of loss.
+
+An independent calculation replayed 20,000 domain-stratified draws.
+The largest absolute discrepancy in the means and interval limits
+was below 2 × 10⁻¹⁶. Two complete reductions reproduced identical
+aggregate bytes. The ratio above is descriptive and uses the unrounded
+S, C and X means. All these observations reuse development data.
+
+### Check the public summary
+
+From `experiments/icml2027`, recompute the table and check counts.
+Replay of the underlying predictions requires the private histories.
+
+~~~sh
+python -B - <<'PY'
+from pathlib import Path
+import json
+from list_projection import report
+d=Path("list_projection")
+r=json.loads((d/"result.json").read_text())
+s=r["comparison"]
+report.validate(s)
+assert report.render(s)==(d/"TABLES.md").read_text()
+assert all(v["total"]["count"]==16384 and v["repeat"]["count"]==15144
+           and v["unseen"]["count"]==1240 for v in s["groups"]["pooled"].values())
+assert len(s["effects"])==32 and s["primary"]=="S"
+print(s["decisions"])
+PY
+~~~
+
 ## Inputs and reproduction
 
 Use NumPy on one numerical thread. Run the generated tests from
