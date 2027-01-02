@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+[Can one more linear update improve scores?](../../experiments/icml2027/prefix_ridge/README.md) · The next comparison keeps O's candidate list fixed. It includes an independent direct solver, calibration controls and a memory reset at 4K.
+
 [How much can scoring explain?](../../experiments/icml2027/list_projection/README.md) · Applying the contextual teacher's scores to repeated words on the existing single-search list closed 61.60% of the development loss gap. A low-cost model still has to learn those scores.
 
 [Which missing words matter?](../../experiments/icml2027/repeat_support/README.md) · Both readers already listed the answer on positions accounting for 667 of 694 additional repeat hits. [Isolated contextual scoring](../../experiments/icml2027/matched_increment/README.md) used 39.35× the CPU time of calibrated copy on the same inputs.
