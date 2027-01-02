@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[One internal query preserved the fixed mixture](../../experiments/icml2027/query_blend/README.md)** · 2.621971 vs 2.622000 on the 64-document 16K panel. The mixture helped more than the second query. Its one-query cost remains unmeasured.
+
 **[Faster serial reader on generated requests](../../experiments/icml2027/sketch_stream_fast/DESIGN.md)** · The two CPU fixtures ran 3.08× and 2.71× faster. The trained-input comparison requires a full numerical audit before cost measurement.
 
 **[Online trust in distant votes passed the 16K checks](../../experiments/icml2027/vote_state/README.md)** · On 240 histories the rule saved 0.00583 nats over keeping all votes. It did not clearly beat simpler alternatives on 40 packed 524K histories.

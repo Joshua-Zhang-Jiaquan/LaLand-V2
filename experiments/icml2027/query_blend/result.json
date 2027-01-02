@@ -1,0 +1,1727 @@
+{
+  "amendment": {
+    "mass.py": "ce7e90c33f950d8256efe03bd5694af95343423dc2cc71aabff0f9ec2e8c3bb8",
+    "recorded.py": "4e9f7fba4438aed17cb7b4f4ac21ff4b6601fffa645ac4e948d9d617baba296e"
+  },
+  "bindings": {
+    "driver": "900125920e3275939ce608dcfdc1194bde822d95b87a50a559f6dd1ee27d4ac2",
+    "imported": "18724611e13ad977876cce17ee360469c250ae30becbf345b5af2c8ecaf97c0a",
+    "inputs": "7036dfcdb18205cd8f0dc9d6593da01b58df8752d17fbf9ac0767fee4f362183",
+    "measurement": "a6d2b9283678002fc9e3f491b70386f028cfad4c63a8549c8aeaf02118962d3e",
+    "metadata": "edee89dad2d4765718821fb4d19e912b520d2dd0bcea37ddd0ca70cb17885bca",
+    "parameters": "frozen 4 x 46338",
+    "receipts": {
+      "F2-16": "416ef1a048b178ac7aecd3acb2a2b22022a2e533e3848a96a05661cc92e9f075",
+      "F2single-16": "1ef2995c2d55fec3d2a53f20f2a1cba24db3fb0c5ee8aea047709922c85f8d80"
+    },
+    "records": "e0a52c27b0514d965811eaa6b06c0412bb2ddc6eb8fb091b4e5bebd4f700a844",
+    "reported": "43ff40cf450dd8d9603294323f6f840251a726a1fb505b9336ebeb60eef1708b",
+    "source": "405a50e83698bca687b7bbe5b5c99106ad69ebef5113d798b714c9260f0dbd46"
+  },
+  "comparison": {
+    "checks": {
+      "credit_specific": false,
+      "meaningful_blend": true,
+      "single_within_001": true,
+      "useful_external_second_read": false,
+      "useful_second_query": false
+    },
+    "hit": {
+      "critical": 2.829980127500043,
+      "documents": 64,
+      "draws": 20000,
+      "effects": [
+        {
+          "broken": 27,
+          "contrast": "D(contextual)",
+          "descriptive": false,
+          "domains": {
+            "Chinese": -0.00048828125,
+            "English": 0.0,
+            "QA": -0.000732421875,
+            "math": -0.000244140625
+          },
+          "fixed": 21,
+          "losses": 19,
+          "mean": -0.0003662109375,
+          "pointwise": [
+            -0.001220703125,
+            0.00048828125
+          ],
+          "sd": 0.00045145002998453075,
+          "simultaneous": [
+            -0.0016438055509155206,
+            0.0009113836759155206
+          ],
+          "ties": 32,
+          "wins": 13
+        },
+        {
+          "broken": 18,
+          "contrast": "D(mix.credit.final)",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.000732421875,
+            "English": -0.000732421875,
+            "QA": -0.0009765625,
+            "math": 0.00146484375
+          },
+          "fixed": 20,
+          "losses": 13,
+          "mean": 0.0001220703125,
+          "pointwise": [
+            -0.0006103515625,
+            0.0008544921875
+          ],
+          "sd": 0.00038219318818133994,
+          "simultaneous": [
+            -0.0009595288149190763,
+            0.0012036694399190763
+          ],
+          "ties": 38,
+          "wins": 13
+        },
+        {
+          "broken": 20,
+          "contrast": "D(mix.credit.initial)",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.00146484375,
+            "English": -0.000732421875,
+            "QA": -0.000732421875,
+            "math": 0.0
+          },
+          "fixed": 20,
+          "losses": 13,
+          "mean": 0.0,
+          "pointwise": [
+            -0.00067138671875,
+            0.00067138671875
+          ],
+          "sd": 0.0003481389216115606,
+          "simultaneous": [
+            -0.0009852262297700117,
+            0.0009852262297700117
+          ],
+          "ties": 37,
+          "wins": 14
+        },
+        {
+          "broken": 27,
+          "contrast": "D(mix.plain.final)",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.000244140625,
+            "English": -0.001220703125,
+            "QA": -0.000732421875,
+            "math": -0.0009765625
+          },
+          "fixed": 16,
+          "losses": 18,
+          "mean": -0.00067138671875,
+          "pointwise": [
+            -0.0013427734375,
+            6.103515625e-05
+          ],
+          "sd": 0.00035622777386748293,
+          "simultaneous": [
+            -0.0016795042396585559,
+            0.00033673080215855587
+          ],
+          "ties": 39,
+          "wins": 7
+        },
+        {
+          "broken": 15,
+          "contrast": "D(mix.plain.initial)",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.000732421875,
+            "English": -0.00048828125,
+            "QA": 0.0009765625,
+            "math": -0.000244140625
+          },
+          "fixed": 19,
+          "losses": 10,
+          "mean": 0.000244140625,
+          "pointwise": [
+            -0.0003662109375,
+            0.0008544921875
+          ],
+          "sd": 0.00029979988358988014,
+          "simultaneous": [
+            -0.0006042870877861871,
+            0.001092568337786187
+          ],
+          "ties": 41,
+          "wins": 13
+        },
+        {
+          "broken": null,
+          "contrast": "D(mix.credit.final) \u2212 D(contextual)",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.001220703125,
+            "English": -0.000732421875,
+            "QA": -0.000244140625,
+            "math": 0.001708984375
+          },
+          "fixed": null,
+          "losses": 16,
+          "mean": 0.00048828125,
+          "pointwise": [
+            -0.00054931640625,
+            0.00152587890625
+          ],
+          "sd": 0.0005216316147285231,
+          "simultaneous": [
+            -0.0009879258535574792,
+            0.001964488353557479
+          ],
+          "ties": 27,
+          "wins": 21
+        },
+        {
+          "broken": null,
+          "contrast": "D(mix.credit.final) \u2212 D(mix.plain.final)",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.00048828125,
+            "English": 0.00048828125,
+            "QA": -0.000244140625,
+            "math": 0.00244140625
+          },
+          "fixed": null,
+          "losses": 13,
+          "mean": 0.00079345703125,
+          "pointwise": [
+            -0.00018310546875,
+            0.00177001953125
+          ],
+          "sd": 0.0004895968364999102,
+          "simultaneous": [
+            -0.0005920922865316335,
+            0.0021790063490316333
+          ],
+          "ties": 31,
+          "wins": 20
+        },
+        {
+          "broken": 113,
+          "contrast": "Single contextual \u2192 mix.credit.final",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.003173828125,
+            "English": 0.005859375,
+            "QA": 0.005126953125,
+            "math": 0.00537109375
+          },
+          "fixed": 193,
+          "losses": 14,
+          "mean": 0.0048828125,
+          "pointwise": [
+            0.00274658203125,
+            0.00701904296875
+          ],
+          "sd": 0.0010703064185122436,
+          "simultaneous": [
+            0.0018538666052746065,
+            0.007911758394725393
+          ],
+          "ties": 9,
+          "wins": 41
+        },
+        {
+          "broken": 66,
+          "contrast": "Single mix.plain.final \u2192 mix.credit.final",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.000732421875,
+            "English": 0.0009765625,
+            "QA": 0.002197265625,
+            "math": -0.000732421875
+          },
+          "fixed": 79,
+          "losses": 22,
+          "mean": 0.00079345703125,
+          "pointwise": [
+            -0.0006103515625,
+            0.002197265625
+          ],
+          "sd": 0.0007078447985588124,
+          "simultaneous": [
+            -0.0012097296820257103,
+            0.0027966437445257103
+          ],
+          "ties": 12,
+          "wins": 30
+        },
+        {
+          "broken": 41,
+          "contrast": "Single mix.credit.initial \u2192 mix.credit.final",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.0009765625,
+            "English": 0.002685546875,
+            "QA": 0.002685546875,
+            "math": 0.00048828125
+          },
+          "fixed": 69,
+          "losses": 11,
+          "mean": 0.001708984375,
+          "pointwise": [
+            0.0003662109375,
+            0.0030517578125
+          ],
+          "sd": 0.0006876781031615004,
+          "simultaneous": [
+            -0.00023713099106397058,
+            0.003655099741063971
+          ],
+          "ties": 25,
+          "wins": 28
+        },
+        {
+          "broken": 356,
+          "contrast": "Single credit.final \u2192 mix.credit.final",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.002197265625,
+            "English": 0.001220703125,
+            "QA": 0.005615234375,
+            "math": 0.001953125
+          },
+          "fixed": 401,
+          "losses": 21,
+          "mean": 0.00274658203125,
+          "pointwise": [
+            -0.00018310546875,
+            0.00579833984375
+          ],
+          "sd": 0.0015312814572935316,
+          "simultaneous": [
+            -0.0015869140625,
+            0.007080078125
+          ],
+          "ties": 11,
+          "wins": 32
+        },
+        {
+          "broken": 32,
+          "contrast": "Single mix.plain.initial \u2192 mix.plain.final",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.0009765625,
+            "English": 0.00146484375,
+            "QA": 0.0009765625,
+            "math": 0.002685546875
+          },
+          "fixed": 57,
+          "losses": 9,
+          "mean": 0.00152587890625,
+          "pointwise": [
+            0.00048828125,
+            0.00262451171875
+          ],
+          "sd": 0.0005481675695356164,
+          "simultaneous": [
+            -2.5424422075792305e-05,
+            0.0030771822345757923
+          ],
+          "ties": 34,
+          "wins": 21
+        }
+      ],
+      "seed": 177313,
+      "targets": 16384
+    },
+    "levels": [
+      {
+        "correct": 8258,
+        "hit": {
+          "domains": {
+            "Chinese": 0.479736328125,
+            "English": 0.433837890625,
+            "QA": 0.5634765625,
+            "math": 0.5390625
+          },
+          "mean": 0.5040283203125
+        },
+        "loss": {
+          "domains": {
+            "Chinese": 3.208713863852685,
+            "English": 3.1228077238852583,
+            "QA": 1.905998055749408,
+            "math": 2.323320113876988
+          },
+          "mean": 2.6402099393410845
+        },
+        "mode": "single",
+        "path": "contextual"
+      },
+      {
+        "correct": 8211,
+        "hit": {
+          "domains": {
+            "Chinese": 0.473876953125,
+            "English": 0.4345703125,
+            "QA": 0.55810546875,
+            "math": 0.5380859375
+          },
+          "mean": 0.50115966796875
+        },
+        "loss": {
+          "domains": {
+            "Chinese": 3.3405116783211404,
+            "English": 3.2436377544204125,
+            "QA": 2.0148563771266703,
+            "math": 2.400687195194841
+          },
+          "mean": 2.749923251265766
+        },
+        "mode": "single",
+        "path": "credit.initial"
+      },
+      {
+        "correct": 8293,
+        "hit": {
+          "domains": {
+            "Chinese": 0.480712890625,
+            "English": 0.4384765625,
+            "QA": 0.56298828125,
+            "math": 0.54248046875
+          },
+          "mean": 0.50616455078125
+        },
+        "loss": {
+          "domains": {
+            "Chinese": 3.3068285420787857,
+            "English": 3.2168523645084415,
+            "QA": 1.986882887018578,
+            "math": 2.3770571887906407
+          },
+          "mean": 2.7219052455991117
+        },
+        "mode": "single",
+        "path": "credit.final"
+      },
+      {
+        "correct": 8186,
+        "hit": {
+          "domains": {
+            "Chinese": 0.47412109375,
+            "English": 0.4296875,
+            "QA": 0.559814453125,
+            "math": 0.534912109375
+          },
+          "mean": 0.4996337890625
+        },
+        "loss": {
+          "domains": {
+            "Chinese": 3.343857355207536,
+            "English": 3.2554658690230394,
+            "QA": 2.0274884363338908,
+            "math": 2.4148677418668125
+          },
+          "mean": 2.7604198506078195
+        },
+        "mode": "single",
+        "path": "plain.initial"
+      },
+      {
+        "correct": 8242,
+        "hit": {
+          "domains": {
+            "Chinese": 0.47998046875,
+            "English": 0.435302734375,
+            "QA": 0.56103515625,
+            "math": 0.535888671875
+          },
+          "mean": 0.5030517578125
+        },
+        "loss": {
+          "domains": {
+            "Chinese": 3.3149518724808775,
+            "English": 3.22886754607414,
+            "QA": 1.9969890480235284,
+            "math": 2.3895097293082475
+          },
+          "mean": 2.7325795489716986
+        },
+        "mode": "single",
+        "path": "plain.final"
+      },
+      {
+        "correct": 8310,
+        "hit": {
+          "domains": {
+            "Chinese": 0.48193359375,
+            "English": 0.43701171875,
+            "QA": 0.56591796875,
+            "math": 0.5439453125
+          },
+          "mean": 0.5072021484375
+        },
+        "loss": {
+          "domains": {
+            "Chinese": 3.188506912076936,
+            "English": 3.111313123066158,
+            "QA": 1.8983582050768586,
+            "math": 2.3114864188560977
+          },
+          "mean": 2.627416164769013
+        },
+        "mode": "single",
+        "path": "mix.credit.initial"
+      },
+      {
+        "correct": 8338,
+        "hit": {
+          "domains": {
+            "Chinese": 0.48291015625,
+            "English": 0.439697265625,
+            "QA": 0.568603515625,
+            "math": 0.54443359375
+          },
+          "mean": 0.5089111328125
+        },
+        "loss": {
+          "domains": {
+            "Chinese": 3.1817612163914695,
+            "English": 3.1059714002029133,
+            "QA": 1.8924225832474617,
+            "math": 2.307726757155559
+          },
+          "mean": 2.6219704892493505
+        },
+        "mode": "single",
+        "path": "mix.credit.final"
+      },
+      {
+        "correct": 8300,
+        "hit": {
+          "domains": {
+            "Chinese": 0.481201171875,
+            "English": 0.437255859375,
+            "QA": 0.5654296875,
+            "math": 0.54248046875
+          },
+          "mean": 0.506591796875
+        },
+        "loss": {
+          "domains": {
+            "Chinese": 3.1877702872402693,
+            "English": 3.112360849998978,
+            "QA": 1.8988244517003419,
+            "math": 2.3125248084231362
+          },
+          "mean": 2.6278700993406816
+        },
+        "mode": "single",
+        "path": "mix.plain.initial"
+      },
+      {
+        "correct": 8325,
+        "hit": {
+          "domains": {
+            "Chinese": 0.482177734375,
+            "English": 0.438720703125,
+            "QA": 0.56640625,
+            "math": 0.545166015625
+          },
+          "mean": 0.50811767578125
+        },
+        "loss": {
+          "domains": {
+            "Chinese": 3.1839364380043165,
+            "English": 3.1083420129724595,
+            "QA": 1.893802592260367,
+            "math": 2.3098906367120313
+          },
+          "mean": 2.623992919987294
+        },
+        "mode": "single",
+        "path": "mix.plain.final"
+      },
+      {
+        "correct": 8252,
+        "hit": {
+          "domains": {
+            "Chinese": 0.479248046875,
+            "English": 0.433837890625,
+            "QA": 0.562744140625,
+            "math": 0.538818359375
+          },
+          "mean": 0.503662109375
+        },
+        "loss": {
+          "domains": {
+            "Chinese": 3.2099162825023244,
+            "English": 3.1226375644793762,
+            "QA": 1.9060664442935773,
+            "math": 2.3223377984091824
+          },
+          "mean": 2.640239522421115
+        },
+        "mode": "intact",
+        "path": "contextual"
+      },
+      {
+        "correct": 8213,
+        "hit": {
+          "domains": {
+            "Chinese": 0.473388671875,
+            "English": 0.435302734375,
+            "QA": 0.55810546875,
+            "math": 0.538330078125
+          },
+          "mean": 0.50128173828125
+        },
+        "loss": {
+          "domains": {
+            "Chinese": 3.340573493177472,
+            "English": 3.2433015109909293,
+            "QA": 2.016322532238299,
+            "math": 2.40122853606527
+          },
+          "mean": 2.7503565181179925
+        },
+        "mode": "intact",
+        "path": "credit.initial"
+      },
+      {
+        "correct": 8287,
+        "hit": {
+          "domains": {
+            "Chinese": 0.479736328125,
+            "English": 0.43798828125,
+            "QA": 0.5625,
+            "math": 0.54296875
+          },
+          "mean": 0.50579833984375
+        },
+        "loss": {
+          "domains": {
+            "Chinese": 3.306585779083695,
+            "English": 3.2163412490774457,
+            "QA": 1.9875782445924255,
+            "math": 2.3775696955764296
+          },
+          "mean": 2.722018742082499
+        },
+        "mode": "intact",
+        "path": "credit.final"
+      },
+      {
+        "correct": 8181,
+        "hit": {
+          "domains": {
+            "Chinese": 0.47265625,
+            "English": 0.430419921875,
+            "QA": 0.55908203125,
+            "math": 0.53515625
+          },
+          "mean": 0.49932861328125
+        },
+        "loss": {
+          "domains": {
+            "Chinese": 3.3441490646094367,
+            "English": 3.2547881735678317,
+            "QA": 2.029082875088484,
+            "math": 2.4153539825505885
+          },
+          "mean": 2.760843523954085
+        },
+        "mode": "intact",
+        "path": "plain.initial"
+      },
+      {
+        "correct": 8238,
+        "hit": {
+          "domains": {
+            "Chinese": 0.479248046875,
+            "English": 0.4345703125,
+            "QA": 0.560302734375,
+            "math": 0.537109375
+          },
+          "mean": 0.5028076171875
+        },
+        "loss": {
+          "domains": {
+            "Chinese": 3.31511265852715,
+            "English": 3.2281169969838137,
+            "QA": 1.9982888726240684,
+            "math": 2.3900914856127287
+          },
+          "mean": 2.7329025034369403
+        },
+        "mode": "intact",
+        "path": "plain.final"
+      },
+      {
+        "correct": 8310,
+        "hit": {
+          "domains": {
+            "Chinese": 0.4833984375,
+            "English": 0.436279296875,
+            "QA": 0.565185546875,
+            "math": 0.5439453125
+          },
+          "mean": 0.5072021484375
+        },
+        "loss": {
+          "domains": {
+            "Chinese": 3.1895955255938886,
+            "English": 3.1110965621962676,
+            "QA": 1.8985176107142778,
+            "math": 2.3108791285885313
+          },
+          "mean": 2.627522206773241
+        },
+        "mode": "intact",
+        "path": "mix.credit.initial"
+      },
+      {
+        "correct": 8340,
+        "hit": {
+          "domains": {
+            "Chinese": 0.483642578125,
+            "English": 0.43896484375,
+            "QA": 0.567626953125,
+            "math": 0.5458984375
+          },
+          "mean": 0.509033203125
+        },
+        "loss": {
+          "domains": {
+            "Chinese": 3.182751278636109,
+            "English": 3.1057184825659814,
+            "QA": 1.8924510586830139,
+            "math": 2.3070779991165042
+          },
+          "mean": 2.621999704750402
+        },
+        "mode": "intact",
+        "path": "mix.credit.final"
+      },
+      {
+        "correct": 8304,
+        "hit": {
+          "domains": {
+            "Chinese": 0.48193359375,
+            "English": 0.436767578125,
+            "QA": 0.56640625,
+            "math": 0.542236328125
+          },
+          "mean": 0.5068359375
+        },
+        "loss": {
+          "domains": {
+            "Chinese": 3.1889149416703164,
+            "English": 3.1121004154046026,
+            "QA": 1.8990512268693713,
+            "math": 2.3118988206197026
+          },
+          "mean": 2.6279913511409982
+        },
+        "mode": "intact",
+        "path": "mix.plain.initial"
+      },
+      {
+        "correct": 8314,
+        "hit": {
+          "domains": {
+            "Chinese": 0.482421875,
+            "English": 0.4375,
+            "QA": 0.565673828125,
+            "math": 0.544189453125
+          },
+          "mean": 0.5074462890625
+        },
+        "loss": {
+          "domains": {
+            "Chinese": 3.185072587958718,
+            "English": 3.1080787710831554,
+            "QA": 1.8940061306675862,
+            "math": 2.309241242130629
+          },
+          "mean": 2.624099682960022
+        },
+        "mode": "intact",
+        "path": "mix.plain.final"
+      }
+    ],
+    "loss": {
+      "critical": 2.753434824713715,
+      "documents": 64,
+      "draws": 20000,
+      "effects": [
+        {
+          "contrast": "D(contextual)",
+          "descriptive": false,
+          "domains": {
+            "Chinese": -0.0012024186496399276,
+            "English": 0.00017015940588179483,
+            "QA": -6.838854416910258e-05,
+            "math": 0.0009823154678058506
+          },
+          "losses": 30,
+          "mean": -2.9583080030346192e-05,
+          "pointwise": [
+            -0.0004682395112443909,
+            0.0003821441695455629
+          ],
+          "sd": 0.00021772787545318472,
+          "simultaneous": [
+            -0.0006290825946140754,
+            0.000569916434553383
+          ],
+          "ties": 0,
+          "wins": 34
+        },
+        {
+          "contrast": "D(mix.credit.final)",
+          "descriptive": false,
+          "domains": {
+            "Chinese": -0.0009900622446396754,
+            "English": 0.0002529176369320493,
+            "QA": -2.8475435551955804e-05,
+            "math": 0.0006487580390547578
+          },
+          "losses": 27,
+          "mean": -2.9215501051206002e-05,
+          "pointwise": [
+            -0.00045610507427173183,
+            0.0003680717218973398
+          ],
+          "sd": 0.00021077543966925572,
+          "simultaneous": [
+            -0.0006095719368308793,
+            0.0005511409347284672
+          ],
+          "ties": 0,
+          "wins": 37
+        },
+        {
+          "contrast": "D(mix.credit.initial)",
+          "descriptive": false,
+          "domains": {
+            "Chinese": -0.0010886135169527178,
+            "English": 0.00021656086989062617,
+            "QA": -0.00015940563741878613,
+            "math": 0.0006072902675665734
+          },
+          "losses": 29,
+          "mean": -0.00010604200422857617,
+          "pointwise": [
+            -0.0005375652574520004,
+            0.00029273645290355796
+          ],
+          "sd": 0.0002124538566347448,
+          "simultaneous": [
+            -0.0006910198517314175,
+            0.00047893584327426514
+          ],
+          "ties": 0,
+          "wins": 35
+        },
+        {
+          "contrast": "D(mix.plain.final)",
+          "descriptive": false,
+          "domains": {
+            "Chinese": -0.0011361499544016776,
+            "English": 0.0002632418893039189,
+            "QA": -0.00020353840721918593,
+            "math": 0.0006493945814024043
+          },
+          "losses": 29,
+          "mean": -0.00010676297272863515,
+          "pointwise": [
+            -0.0005435804189088887,
+            0.00029439947641751236
+          ],
+          "sd": 0.00021414187733539018,
+          "simultaneous": [
+            -0.0006963886752134711,
+            0.00048286272975620075
+          ],
+          "ties": 0,
+          "wins": 35
+        },
+        {
+          "contrast": "D(mix.plain.initial)",
+          "descriptive": false,
+          "domains": {
+            "Chinese": -0.0011446544300464051,
+            "English": 0.0002604345943755108,
+            "QA": -0.0002267751690298513,
+            "math": 0.0006259878034338913
+          },
+          "losses": 28,
+          "mean": -0.00012125180031671356,
+          "pointwise": [
+            -0.0005546837111377865,
+            0.00027866826840653065
+          ],
+          "sd": 0.00021319016057754785,
+          "simultaneous": [
+            -0.0007082570127372428,
+            0.00046575341210381566
+          ],
+          "ties": 0,
+          "wins": 36
+        },
+        {
+          "contrast": "D(mix.credit.final) \u2212 D(contextual)",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.0002123564050002525,
+            "English": 8.275823105025447e-05,
+            "QA": 3.991310861714675e-05,
+            "math": -0.0003335574287510928
+          },
+          "losses": 32,
+          "mean": 3.6757897914021674e-07,
+          "pointwise": [
+            -0.00012164085166286121,
+            0.00012956074185104224
+          ],
+          "sd": 6.391413453425524e-05,
+          "simultaneous": [
+            -0.00017561582483891565,
+            0.0001763509827971961
+          ],
+          "ties": 0,
+          "wins": 32
+        },
+        {
+          "contrast": "D(mix.credit.final) \u2212 D(mix.plain.final)",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.00014608770976200247,
+            "English": -1.0324252371869653e-05,
+            "QA": 0.00017506297166723015,
+            "math": -6.36542347646382e-07
+          },
+          "losses": 30,
+          "mean": 7.754747167742915e-05,
+          "pointwise": [
+            -7.445705671858943e-06,
+            0.00017689697774720767
+          ],
+          "sd": 4.7068159906899405e-05,
+          "simultaneous": [
+            -5.2051638945421535e-05,
+            0.00020714658230027984
+          ],
+          "ties": 0,
+          "wins": 34
+        },
+        {
+          "contrast": "Single contextual \u2192 mix.credit.final",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.026952647461215555,
+            "English": 0.016836323682344438,
+            "QA": 0.013575472501946084,
+            "math": 0.0155933567214292
+          },
+          "losses": 9,
+          "mean": 0.01823945009173382,
+          "pointwise": [
+            0.012333857580621185,
+            0.025256707777204238
+          ],
+          "sd": 0.0033012441561143862,
+          "simultaneous": [
+            0.009149689467405828,
+            0.02732921071606181
+          ],
+          "ties": 0,
+          "wins": 55
+        },
+        {
+          "contrast": "Single mix.plain.final \u2192 mix.credit.final",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.0021752216128470706,
+            "English": 0.0023706127695458964,
+            "QA": 0.0013800090129050307,
+            "math": 0.00216387955647251
+          },
+          "losses": 23,
+          "mean": 0.002022430737942627,
+          "pointwise": [
+            0.0006530672238139192,
+            0.0034749022283506142
+          ],
+          "sd": 0.0007231674516860352,
+          "simultaneous": [
+            3.123629237082506e-05,
+            0.004013625183514429
+          ],
+          "ties": 0,
+          "wins": 41
+        },
+        {
+          "contrast": "Single mix.credit.initial \u2192 mix.credit.final",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.006745695685466576,
+            "English": 0.005341722863244563,
+            "QA": 0.005935621829396969,
+            "math": 0.00375966170053912
+          },
+          "losses": 9,
+          "mean": 0.005445675519661807,
+          "pointwise": [
+            0.0037953992794478083,
+            0.007258184008439787
+          ],
+          "sd": 0.0008924337992575539,
+          "simultaneous": [
+            0.0029884172180344895,
+            0.007902933821289124
+          ],
+          "ties": 0,
+          "wins": 55
+        },
+        {
+          "contrast": "Single credit.final \u2192 mix.credit.final",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.12506732568731663,
+            "English": 0.11088096430552827,
+            "QA": 0.09446030377111599,
+            "math": 0.06933043163508193
+          },
+          "losses": 2,
+          "mean": 0.0999347563497607,
+          "pointwise": [
+            0.08485724639359644,
+            0.11620763258268431
+          ],
+          "sd": 0.008032746240156685,
+          "simultaneous": [
+            0.07781711311402513,
+            0.12205239958549628
+          ],
+          "ties": 0,
+          "wins": 62
+        },
+        {
+          "contrast": "Single mix.plain.initial \u2192 mix.plain.final",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.00383384923595351,
+            "English": 0.004018837026518707,
+            "QA": 0.005021859439974649,
+            "math": 0.002634171711104928
+          },
+          "losses": 12,
+          "mean": 0.003877179353387949,
+          "pointwise": [
+            0.002834645238342152,
+            0.004914429169198551
+          ],
+          "sd": 0.000530968425359419,
+          "simultaneous": [
+            0.0024151924001799196,
+            0.005339166306595978
+          ],
+          "ties": 0,
+          "wins": 52
+        }
+      ],
+      "seed": 177313,
+      "targets": 16384
+    }
+  },
+  "guards": {
+    "loss": 8.016869728066922e-07,
+    "mass": 3.1309163528447925e-07,
+    "prior": 4.440892098500626e-16,
+    "views": 7,
+    "witness": [
+      {
+        "checked_rows": 126,
+        "equal": true,
+        "outputs": 8,
+        "pivot": 125
+      },
+      {
+        "checked_rows": 126,
+        "equal": true,
+        "outputs": 8,
+        "pivot": 125
+      }
+    ]
+  },
+  "independent": {
+    "hit": {
+      "constant": 0,
+      "critical": 2.829980127500043,
+      "effects": 12,
+      "maximum": 0.0
+    },
+    "loss": {
+      "constant": 0,
+      "critical": 2.753434824713713,
+      "effects": 12,
+      "maximum": 4.163336342344337e-17
+    }
+  },
+  "linked_targets": "b3f2dfcceaaa136553b8755f9e5b7d0d74e98ad469f3908dede69779f44db772",
+  "panel_digest": "f437ea474c7c73c4ac3ee4ff7ea3d2e1ca56430ec136b69ebcb469181ee38501",
+  "precision": {
+    "agreement": true,
+    "audit": {
+      "contrasts": [
+        {
+          "change": 0.0,
+          "clamped_mean": -2.9583080030346192e-05,
+          "contrast": "D(contextual)",
+          "raw_mean": -2.9583080030346192e-05,
+          "replicate_bound": 0.0
+        },
+        {
+          "change": 0.0,
+          "clamped_mean": -2.9215501051206002e-05,
+          "contrast": "D(mix.credit.final)",
+          "raw_mean": -2.9215501051206002e-05,
+          "replicate_bound": 0.0
+        },
+        {
+          "change": 0.0,
+          "clamped_mean": -0.00010604200422857617,
+          "contrast": "D(mix.credit.initial)",
+          "raw_mean": -0.00010604200422857617,
+          "replicate_bound": 0.0
+        },
+        {
+          "change": 0.0,
+          "clamped_mean": -0.00010676297272863515,
+          "contrast": "D(mix.plain.final)",
+          "raw_mean": -0.00010676297272863515,
+          "replicate_bound": 0.0
+        },
+        {
+          "change": 0.0,
+          "clamped_mean": -0.00012125180031671356,
+          "contrast": "D(mix.plain.initial)",
+          "raw_mean": -0.00012125180031671356,
+          "replicate_bound": 0.0
+        },
+        {
+          "change": 0.0,
+          "clamped_mean": 3.6757897914021674e-07,
+          "contrast": "D(mix.credit.final) \u2212 D(contextual)",
+          "raw_mean": 3.6757897914021674e-07,
+          "replicate_bound": 0.0
+        },
+        {
+          "change": 0.0,
+          "clamped_mean": 7.754747167742915e-05,
+          "contrast": "D(mix.credit.final) \u2212 D(mix.plain.final)",
+          "raw_mean": 7.754747167742915e-05,
+          "replicate_bound": 0.0
+        },
+        {
+          "change": 0.0,
+          "clamped_mean": 0.01823945009173382,
+          "contrast": "Single contextual \u2192 mix.credit.final",
+          "raw_mean": 0.01823945009173382,
+          "replicate_bound": 0.0
+        },
+        {
+          "change": 0.0,
+          "clamped_mean": 0.002022430737942627,
+          "contrast": "Single mix.plain.final \u2192 mix.credit.final",
+          "raw_mean": 0.002022430737942627,
+          "replicate_bound": 0.0
+        },
+        {
+          "change": 0.0,
+          "clamped_mean": 0.005445675519661807,
+          "contrast": "Single mix.credit.initial \u2192 mix.credit.final",
+          "raw_mean": 0.005445675519661807,
+          "replicate_bound": 0.0
+        },
+        {
+          "change": 0.0,
+          "clamped_mean": 0.0999347563497607,
+          "contrast": "Single credit.final \u2192 mix.credit.final",
+          "raw_mean": 0.0999347563497607,
+          "replicate_bound": 0.0
+        },
+        {
+          "change": 0.0,
+          "clamped_mean": 0.003877179353387949,
+          "contrast": "Single mix.plain.initial \u2192 mix.plain.final",
+          "raw_mean": 0.003877179353387949,
+          "replicate_bound": 0.0
+        }
+      ],
+      "max_abs_point_change": 0.0,
+      "max_document_mean_lift": 2.9870005412955867e-10,
+      "max_mass_error": 3.1309163528447925e-07,
+      "max_mean_lift": 4.667188345774354e-12,
+      "min_raw_loss": -7.646721385716702e-08,
+      "negative_count": 2,
+      "rationale": "Each target mass is bounded by its nonnegative forecast total, at most 1+e for the measured mode and document error e. Each zero-clipping lift is therefore at most log1p(e)+1e-14 nats. Signed changes use the paired lifts of the supplied FP64 cells. Each stratified replicate averages four within-domain means, each between its domain minimum and maximum. The larger absolute endpoint bounds the change of every replicate mean. The bound is rounded outward from exact arithmetic. Independent FP64 reductions and differences can vary by roundoff. The bound does not cover standardized statistics, confidence limits or decisions.",
+      "replicate_bound": 0.0,
+      "views": [
+        {
+          "clamped_mean": 2.6402099393410845,
+          "mean_lift": 0.0,
+          "mode": "single",
+          "negative_count": 0,
+          "path": "contextual",
+          "raw_mean": 2.6402099393410845
+        },
+        {
+          "clamped_mean": 2.749923251270433,
+          "mean_lift": 4.667188345774354e-12,
+          "mode": "single",
+          "negative_count": 1,
+          "path": "credit.initial",
+          "raw_mean": 2.749923251265766
+        },
+        {
+          "clamped_mean": 2.7219052455991117,
+          "mean_lift": 0.0,
+          "mode": "single",
+          "negative_count": 0,
+          "path": "credit.final",
+          "raw_mean": 2.7219052455991117
+        },
+        {
+          "clamped_mean": 2.7604198506078195,
+          "mean_lift": 0.0,
+          "mode": "single",
+          "negative_count": 0,
+          "path": "plain.initial",
+          "raw_mean": 2.7604198506078195
+        },
+        {
+          "clamped_mean": 2.7325795489716986,
+          "mean_lift": 0.0,
+          "mode": "single",
+          "negative_count": 0,
+          "path": "plain.final",
+          "raw_mean": 2.7325795489716986
+        },
+        {
+          "clamped_mean": 2.627416164769013,
+          "mean_lift": 0.0,
+          "mode": "single",
+          "negative_count": 0,
+          "path": "mix.credit.initial",
+          "raw_mean": 2.627416164769013
+        },
+        {
+          "clamped_mean": 2.6219704892493505,
+          "mean_lift": 0.0,
+          "mode": "single",
+          "negative_count": 0,
+          "path": "mix.credit.final",
+          "raw_mean": 2.6219704892493505
+        },
+        {
+          "clamped_mean": 2.6278700993406816,
+          "mean_lift": 0.0,
+          "mode": "single",
+          "negative_count": 0,
+          "path": "mix.plain.initial",
+          "raw_mean": 2.6278700993406816
+        },
+        {
+          "clamped_mean": 2.623992919987294,
+          "mean_lift": 0.0,
+          "mode": "single",
+          "negative_count": 0,
+          "path": "mix.plain.final",
+          "raw_mean": 2.623992919987294
+        },
+        {
+          "clamped_mean": 2.640239522421115,
+          "mean_lift": 0.0,
+          "mode": "intact",
+          "negative_count": 0,
+          "path": "contextual",
+          "raw_mean": 2.640239522421115
+        },
+        {
+          "clamped_mean": 2.7503565181179925,
+          "mean_lift": 0.0,
+          "mode": "intact",
+          "negative_count": 0,
+          "path": "credit.initial",
+          "raw_mean": 2.7503565181179925
+        },
+        {
+          "clamped_mean": 2.722018742082499,
+          "mean_lift": 0.0,
+          "mode": "intact",
+          "negative_count": 0,
+          "path": "credit.final",
+          "raw_mean": 2.722018742082499
+        },
+        {
+          "clamped_mean": 2.760843523954563,
+          "mean_lift": 4.774525211798196e-13,
+          "mode": "intact",
+          "negative_count": 1,
+          "path": "plain.initial",
+          "raw_mean": 2.760843523954085
+        },
+        {
+          "clamped_mean": 2.7329025034369403,
+          "mean_lift": 0.0,
+          "mode": "intact",
+          "negative_count": 0,
+          "path": "plain.final",
+          "raw_mean": 2.7329025034369403
+        },
+        {
+          "clamped_mean": 2.627522206773241,
+          "mean_lift": 0.0,
+          "mode": "intact",
+          "negative_count": 0,
+          "path": "mix.credit.initial",
+          "raw_mean": 2.627522206773241
+        },
+        {
+          "clamped_mean": 2.621999704750402,
+          "mean_lift": 0.0,
+          "mode": "intact",
+          "negative_count": 0,
+          "path": "mix.credit.final",
+          "raw_mean": 2.621999704750402
+        },
+        {
+          "clamped_mean": 2.6279913511409982,
+          "mean_lift": 0.0,
+          "mode": "intact",
+          "negative_count": 0,
+          "path": "mix.plain.initial",
+          "raw_mean": 2.6279913511409982
+        },
+        {
+          "clamped_mean": 2.624099682960022,
+          "mean_lift": 0.0,
+          "mode": "intact",
+          "negative_count": 0,
+          "path": "mix.plain.final",
+          "raw_mean": 2.624099682960022
+        }
+      ]
+    },
+    "clipped_checks": {
+      "credit_specific": false,
+      "meaningful_blend": true,
+      "single_within_001": true,
+      "useful_external_second_read": false,
+      "useful_second_query": false
+    },
+    "clipped_loss": {
+      "critical": 2.753434824713715,
+      "documents": 64,
+      "draws": 20000,
+      "effects": [
+        {
+          "contrast": "D(contextual)",
+          "descriptive": false,
+          "domains": {
+            "Chinese": -0.0012024186496399276,
+            "English": 0.00017015940588179483,
+            "QA": -6.838854416910258e-05,
+            "math": 0.0009823154678058506
+          },
+          "losses": 30,
+          "mean": -2.9583080030346192e-05,
+          "pointwise": [
+            -0.0004682395112443909,
+            0.0003821441695455629
+          ],
+          "sd": 0.00021772787545318472,
+          "simultaneous": [
+            -0.0006290825946140754,
+            0.000569916434553383
+          ],
+          "ties": 0,
+          "wins": 34
+        },
+        {
+          "contrast": "D(mix.credit.final)",
+          "descriptive": false,
+          "domains": {
+            "Chinese": -0.0009900622446396754,
+            "English": 0.0002529176369320493,
+            "QA": -2.8475435551955804e-05,
+            "math": 0.0006487580390547578
+          },
+          "losses": 27,
+          "mean": -2.9215501051206002e-05,
+          "pointwise": [
+            -0.00045610507427173183,
+            0.0003680717218973398
+          ],
+          "sd": 0.00021077543966925572,
+          "simultaneous": [
+            -0.0006095719368308793,
+            0.0005511409347284672
+          ],
+          "ties": 0,
+          "wins": 37
+        },
+        {
+          "contrast": "D(mix.credit.initial)",
+          "descriptive": false,
+          "domains": {
+            "Chinese": -0.0010886135169527178,
+            "English": 0.00021656086989062617,
+            "QA": -0.00015940563741878613,
+            "math": 0.0006072902675665734
+          },
+          "losses": 29,
+          "mean": -0.00010604200422857617,
+          "pointwise": [
+            -0.0005375652574520004,
+            0.00029273645290355796
+          ],
+          "sd": 0.0002124538566347448,
+          "simultaneous": [
+            -0.0006910198517314175,
+            0.00047893584327426514
+          ],
+          "ties": 0,
+          "wins": 35
+        },
+        {
+          "contrast": "D(mix.plain.final)",
+          "descriptive": false,
+          "domains": {
+            "Chinese": -0.0011361499544016776,
+            "English": 0.0002632418893039189,
+            "QA": -0.00020353840721918593,
+            "math": 0.0006493945814024043
+          },
+          "losses": 29,
+          "mean": -0.00010676297272863515,
+          "pointwise": [
+            -0.0005435804189088887,
+            0.00029439947641751236
+          ],
+          "sd": 0.00021414187733539018,
+          "simultaneous": [
+            -0.0006963886752134711,
+            0.00048286272975620075
+          ],
+          "ties": 0,
+          "wins": 35
+        },
+        {
+          "contrast": "D(mix.plain.initial)",
+          "descriptive": false,
+          "domains": {
+            "Chinese": -0.0011446544300464051,
+            "English": 0.0002604345943755108,
+            "QA": -0.0002267751690298513,
+            "math": 0.0006259878034338913
+          },
+          "losses": 28,
+          "mean": -0.00012125180031671356,
+          "pointwise": [
+            -0.0005546837111377865,
+            0.00027866826840653065
+          ],
+          "sd": 0.00021319016057754785,
+          "simultaneous": [
+            -0.0007082570127372428,
+            0.00046575341210381566
+          ],
+          "ties": 0,
+          "wins": 36
+        },
+        {
+          "contrast": "D(mix.credit.final) \u2212 D(contextual)",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.0002123564050002525,
+            "English": 8.275823105025447e-05,
+            "QA": 3.991310861714675e-05,
+            "math": -0.0003335574287510928
+          },
+          "losses": 32,
+          "mean": 3.6757897914021674e-07,
+          "pointwise": [
+            -0.00012164085166286121,
+            0.00012956074185104224
+          ],
+          "sd": 6.391413453425524e-05,
+          "simultaneous": [
+            -0.00017561582483891565,
+            0.0001763509827971961
+          ],
+          "ties": 0,
+          "wins": 32
+        },
+        {
+          "contrast": "D(mix.credit.final) \u2212 D(mix.plain.final)",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.00014608770976200247,
+            "English": -1.0324252371869653e-05,
+            "QA": 0.00017506297166723015,
+            "math": -6.36542347646382e-07
+          },
+          "losses": 30,
+          "mean": 7.754747167742915e-05,
+          "pointwise": [
+            -7.445705671858943e-06,
+            0.00017689697774720767
+          ],
+          "sd": 4.7068159906899405e-05,
+          "simultaneous": [
+            -5.2051638945421535e-05,
+            0.00020714658230027984
+          ],
+          "ties": 0,
+          "wins": 34
+        },
+        {
+          "contrast": "Single contextual \u2192 mix.credit.final",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.026952647461215555,
+            "English": 0.016836323682344438,
+            "QA": 0.013575472501946084,
+            "math": 0.0155933567214292
+          },
+          "losses": 9,
+          "mean": 0.01823945009173382,
+          "pointwise": [
+            0.012333857580621185,
+            0.025256707777204238
+          ],
+          "sd": 0.0033012441561143862,
+          "simultaneous": [
+            0.009149689467405828,
+            0.02732921071606181
+          ],
+          "ties": 0,
+          "wins": 55
+        },
+        {
+          "contrast": "Single mix.plain.final \u2192 mix.credit.final",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.0021752216128470706,
+            "English": 0.0023706127695458964,
+            "QA": 0.0013800090129050307,
+            "math": 0.00216387955647251
+          },
+          "losses": 23,
+          "mean": 0.002022430737942627,
+          "pointwise": [
+            0.0006530672238139192,
+            0.0034749022283506142
+          ],
+          "sd": 0.0007231674516860352,
+          "simultaneous": [
+            3.123629237082506e-05,
+            0.004013625183514429
+          ],
+          "ties": 0,
+          "wins": 41
+        },
+        {
+          "contrast": "Single mix.credit.initial \u2192 mix.credit.final",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.006745695685466576,
+            "English": 0.005341722863244563,
+            "QA": 0.005935621829396969,
+            "math": 0.00375966170053912
+          },
+          "losses": 9,
+          "mean": 0.005445675519661807,
+          "pointwise": [
+            0.0037953992794478083,
+            0.007258184008439787
+          ],
+          "sd": 0.0008924337992575539,
+          "simultaneous": [
+            0.0029884172180344895,
+            0.007902933821289124
+          ],
+          "ties": 0,
+          "wins": 55
+        },
+        {
+          "contrast": "Single credit.final \u2192 mix.credit.final",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.12506732568731663,
+            "English": 0.11088096430552827,
+            "QA": 0.09446030377111599,
+            "math": 0.06933043163508193
+          },
+          "losses": 2,
+          "mean": 0.0999347563497607,
+          "pointwise": [
+            0.08485724639359644,
+            0.11620763258268431
+          ],
+          "sd": 0.008032746240156685,
+          "simultaneous": [
+            0.07781711311402513,
+            0.12205239958549628
+          ],
+          "ties": 0,
+          "wins": 62
+        },
+        {
+          "contrast": "Single mix.plain.initial \u2192 mix.plain.final",
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.00383384923595351,
+            "English": 0.004018837026518707,
+            "QA": 0.005021859439974649,
+            "math": 0.002634171711104928
+          },
+          "losses": 12,
+          "mean": 0.003877179353387949,
+          "pointwise": [
+            0.002834645238342152,
+            0.004914429169198551
+          ],
+          "sd": 0.000530968425359419,
+          "simultaneous": [
+            0.0024151924001799196,
+            0.005339166306595978
+          ],
+          "ties": 0,
+          "wins": 52
+        }
+      ],
+      "seed": 177313,
+      "targets": 16384
+    }
+  },
+  "previous": {
+    "byte_agreement": true,
+    "count": 46,
+    "original": "3673eeac96c965118cfe20cafa6f280b34f5402a9dec45ce6c8766b93a83b58d",
+    "receipts": "752be84ddd833feffeb54a8151370dc7f6664291c29d2cb4357ff034e2e23cb7"
+  },
+  "support": {
+    "documents": 64,
+    "far_positions": {
+      "changed": 3793,
+      "changed_fraction": 0.23150634765625,
+      "intact": 244709,
+      "intersection": 241532,
+      "iou": 0.9745009118344818,
+      "mean": {
+        "intact": 14.93585205078125,
+        "intersection": 14.741943359375,
+        "single": 14.93377685546875,
+        "union": 15.127685546875
+      },
+      "of_intact": 0.9870172327131409,
+      "retained": 0.987154388474507,
+      "single": 244675,
+      "union": 247852
+    },
+    "far_words": {
+      "changed": 2174,
+      "changed_fraction": 0.1326904296875,
+      "intact": 145396,
+      "intersection": 143900,
+      "iou": 0.9794779294149678,
+      "mean": {
+        "intact": 8.874267578125,
+        "intersection": 8.782958984375,
+        "single": 8.87567138671875,
+        "union": 8.96697998046875
+      },
+      "of_intact": 0.9897108586205948,
+      "retained": 0.9895543223375213,
+      "single": 145419,
+      "union": 146915
+    },
+    "gold": {
+      "both": 12028,
+      "change_pp": {
+        "far_only_net": -0.006103515625,
+        "near_net": 0.018310546875,
+        "net": 0.01220703125
+      },
+      "far_only_net": -1,
+      "gained": 12,
+      "gained_far_only": 7,
+      "intact": 12040,
+      "intact_far": 8650,
+      "intact_far_only": 1626,
+      "lost": 10,
+      "lost_far_only": 8,
+      "near_net": 3,
+      "neither": 4334,
+      "net": 2,
+      "rates": {
+        "both": 0.734130859375,
+        "gained": 0.000732421875,
+        "gained_far_only": 0.00042724609375,
+        "intact": 0.73486328125,
+        "intact_far": 0.5279541015625,
+        "intact_far_only": 0.0992431640625,
+        "lost": 0.0006103515625,
+        "lost_far_only": 0.00048828125,
+        "neither": 0.2645263671875,
+        "single": 0.7347412109375,
+        "single_far": 0.52783203125,
+        "single_far_only": 0.09930419921875
+      },
+      "single": 12038,
+      "single_far": 8648,
+      "single_far_only": 1627
+    },
+    "positions": {
+      "changed": 4869,
+      "changed_fraction": 0.29718017578125,
+      "intact": 603310,
+      "intersection": 598247,
+      "iou": 0.9833701533950069,
+      "mean": {
+        "intact": 36.8231201171875,
+        "intersection": 36.51409912109375,
+        "single": 36.82257080078125,
+        "union": 37.131591796875
+      },
+      "of_intact": 0.9916079627388904,
+      "retained": 0.9916227554736359,
+      "single": 603301,
+      "union": 608364
+    },
+    "targets": 16384,
+    "words": {
+      "changed": 2749,
+      "changed_fraction": 0.16778564453125,
+      "intact": 326176,
+      "intersection": 324110,
+      "iou": 0.9872102196406434,
+      "mean": {
+        "intact": 19.908203125,
+        "intersection": 19.7821044921875,
+        "single": 19.91229248046875,
+        "union": 20.03839111328125
+      },
+      "of_intact": 0.9936659962719513,
+      "retained": 0.9934619286850599,
+      "single": 326243,
+      "union": 328309
+    }
+  }
+}
