@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[First-occurrence analysis registered](../../experiments/icml2027/unseen_pool/DESIGN.md)** · This analysis separates the probability that a token is new to the document from the probability of the correct ID among those new tokens. It uses the existing development panel.
+
 **[One-read deployment gave opposite results across families](../../experiments/icml2027/first_read/README.md)** · At 16K, the first read of H2 had 2.17% higher loss than H1. The first read of flat F2 had 0.40% lower loss than F1. The immediate benefit of a second query remains unresolved.
 
 **[Producing neural keys dominated CPU request time](../../experiments/icml2027/sketch_service/README.md)** · Including the network, the semantic reader used 3.53× native CPU time through 33 supplied tokens. The lexical reader used 1.08×. All four semantic cost checks failed.
