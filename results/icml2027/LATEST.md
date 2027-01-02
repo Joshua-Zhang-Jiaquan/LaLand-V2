@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+[FP32 scoring of the same packed keys](../../experiments/icml2027/nibble_demo/DESIGN.md) can reverse a near tie on generated arrays. The new check follows rounding differences through word selection and target loss before any trained-input timing.
+
 [A stronger copy control](../../experiments/icml2027/new_pairs/DESIGN.md) takes every matching successor at the chosen length. The added page expert cannot reward a continued bigram seen within any earlier page.
 
 [Earlier-score CPU diagnostic](../../experiments/icml2027/rate_kernel/TABLES.md) verified 1,296 returns. The compiled M implementation took 1.97× the dense CPU time on one query and 4.97× on 258. The key storage advantage has yet to translate to lower compute cost.
