@@ -1,5 +1,9 @@
 # Adaptive inference at one read
 
+[Observed results](TABLES.md) · [Aggregate](result.json) · [Protocol](DESIGN.md)
+
+The step 11,778 replay covers 240 development texts. The SHA-256 digest of the aggregate is `502243e7a4d5f35674ffafe32192936ed8724a2671d4b87036254b9e2c336640`.
+
 [Design and decision rule](DESIGN.md) · [Two-query control](../ordinary_backoff/TABLES.md) · [Reader terms](../single_terms/README.md)
 
 The question is whether the single read preserves both the native F2

@@ -1,5 +1,9 @@
 # One-read calibration replay
 
+[Observed results](TABLES.md) · [Aggregate](result.json) · [Protocol](DESIGN.md)
+
+The step 11,778 replay covers 240 development texts. The SHA-256 digest of the aggregate is `42df3723c9907ee92c1e09c3fcfc5ab9d19e36081a5c1f9c5d5b7275e0ddb149`.
+
 [Protocol](DESIGN.md) · [Adaptive parent](../single_backoff/README.md) · [Calibration parent](../calibrated_cache/README.md)
 
 This comparison uses existing 4K neural terms for F1, F2 with one read

@@ -4,6 +4,12 @@
 
 ## Latest development evidence
 
+**[F2 with an external contextual reader](../../experiments/icml2027/context_trial/README.md)** · At 16K the full reader beat calibrated copy on all 64 development texts. It improved loss by 0.40072 nats and accuracy by 4.35 percentage points. Its closest alternative remains statistically tied. Search cost and distant-evidence use are still open.
+
+**[Relay9 through step 2,048](cycle-four/relay9-2048/README.md)** · Credit scored 2.68815 nats and 51.04% top-one accuracy. Its loss difference from Confidence remains unresolved on the 64 reused development documents. An additional external read helped all four trained readers.
+
+**[One internal query and two external reads](DAY-2027-01-02.md#0300-utc--two-different-reasons-to-make-another-query)** · On 240 development texts a single F2 query with calibrated sparse prediction matched intact F2 within 0.0001 nats. On the separate [Relay9 panel](cycle-four/relay9-1024/README.md), Credit gained 0.0242 nats from its second external read at step 1,024. The difference between the two leading trained readers is still unresolved.
+
 **[Faster ordinary-text requests](../../experiments/icml2027/calibrated_latency/TABLES.md)** · A 4K neural prefix and 16K sparse index beat full native prefill through eight accepted tokens by **1.514×** and through request close by **1.136×** on CPU. The [crossed history design](../../experiments/icml2027/width_trial/DESIGN.md) separates the two sources of context.
 
 **[Four training jobs and a contextual reader](DAY-2027-01-02.md)** · F1 made fewer false copies in the QR7 development run. The four original checkpoints are complete. F2 remains the language baseline. A [same-prefix comparison](../../experiments/icml2027/context_trial/DESIGN.md) will test whether a richer external reader beats calibrated sparse lookup.
