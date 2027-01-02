@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Online trust in distant votes passed the 16K checks](../../experiments/icml2027/vote_state/README.md)** · On 240 histories the rule saved 0.00583 nats over keeping all votes. It did not clearly beat simpler alternatives on 40 packed 524K histories.
+
 **[Which repeated words are in reach?](../../experiments/icml2027/repeat_support/DESIGN.md)** · Freeze the candidate-list decomposition and [isolated CPU timing](../../experiments/icml2027/matched_increment/DESIGN.md) before examining the overlap between bounded and contextual lists.
 
 **[A 4K decoder can recover much of the bounded reader's 16K performance](../../experiments/icml2027/sketch_local/README.md)** · Extending lexical memory alone saved 0.07988 nats and added 182 hits. The gap to full-window bounded feedback was 0.01196. The gap to full contextual memory remained 0.32930.
