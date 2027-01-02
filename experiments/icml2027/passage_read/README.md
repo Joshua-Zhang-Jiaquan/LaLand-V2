@@ -20,6 +20,48 @@ positions of a 16K history. For the packed panel every new value
 comes from the first 258,048 positions of a 524K history. Both
 panels use the same 4K neural window as the earlier comparisons.
 
+## The same reader helped at 16K and hurt at 524K
+
+[Ordinary histories](ordinary.md) · [Packed histories](packed.md) · [Ordinary aggregate](ordinary.json) · [Packed aggregate](packed.json)
+
+F2 at step 11,778 kept the same 4K neural window and predicted the same
+final 256 tokens in each comparison. The additional lookup used the
+first 12,288 or 258,048 tokens respectively. Each pair contributed both
+directions of the opening exchange. Positive gains mean lower loss with
+the added read.
+
+| Reused development panel | Pairs | Adaptive NLL | With passages | Gain in nats | Joint 97.5% interval | Pairs improved |
+|---|---:|---:|---:|---:|---:|---:|
+| 16K ordinary | 120 | 3.260517 | 3.249642 | +0.010875 | [+0.006343, +0.015408] | 77 |
+| 524K packed | 20 | 4.064642 | 4.067936 | −0.003294 | [−0.004070, −0.002519] | 0 |
+
+**At 16K**, reading the matching passage halves beat rotating their
+values by 0.003449 nats and using a partner's opening for the new
+lookup by 0.014459. The gains against the recent crop and exchanged
+opening were 0.074551 and 0.077822. All five comparisons survived
+the joint bounds and removal of the three best pairs. Scoring the
+four retrieved blocks equally came within 0.0001041 nats of weighting
+by match strength. That difference remains unresolved.
+
+The ordinary gain came from words without a positive increment in the
+adaptive forecast. Their contribution was +0.018445, offset by −0.007570
+on the remaining words. Both groups lost on the packed panel. The
+groups are defined after scoring and cannot be used as a routing rule.
+
+**At 524K**, the earlier opening ended at least 265,985 positions away.
+All 20 pairs favored the unchanged adaptive forecast. The apparent
+gains of 0.101593 over the recent crop and 0.090227 over full exchange
+fell to −0.003738 and −0.016374 after trimming. Neither interval
+excluded zero. The longer panel consists of concatenated texts.
+The reader has no demonstrated benefit beyond 262,144 positions.
+
+The additional read used four 128-token value blocks at every target.
+Each panel reproduced byte for byte in two fresh processes. Independent
+evidence calculations differed by less than 7 × 10⁻¹⁵ nats. These are
+development measurements of a lexical retrieval mechanism. They do
+not establish semantic reasoning, deployment speed or generalization
+to new documents.
+
 ## Verification
 
 From `experiments/icml2027` in the original CPU environment, run
