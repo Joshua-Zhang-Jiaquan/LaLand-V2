@@ -4,6 +4,10 @@
 
 ## Latest development evidence
 
+**[Credit leads at 4,096](cycle-four/relay9-4096/README.md)** · Among the four trained readers, Credit reached 2.68082 nats and 51.42% top one. Its loss leads over all three alternatives survived adjustment at this step. QR7 F1 still averages below abstention on [command tasks](cycle-four/qr7-61440/README.md).
+
+**[More correct top choices and higher loss](../../experiments/icml2027/relay_pair/step-2048/README.md)** · Credit got 111 more tokens right than offline F2 with contextual reading, but lost 0.04791 nats per target. A [separate history breakdown](../../experiments/icml2027/history_strata/README.md) shows where the offline system improves on calibrated copy and what it gives up on unseen words.
+
 **[F2 with an external contextual reader](../../experiments/icml2027/context_trial/README.md)** · At 16K the full reader beat calibrated copy on all 64 development texts. It improved loss by 0.40072 nats and accuracy by 4.35 percentage points. Its closest alternative remains statistically tied. Search cost and distant-evidence use are still open.
 
 **[Relay9 through step 2,048](cycle-four/relay9-2048/README.md)** · Credit scored 2.68815 nats and 51.04% top-one accuracy. Its loss difference from Confidence remains unresolved on the 64 reused development documents. An additional external read helped all four trained readers.
