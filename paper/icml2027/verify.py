@@ -382,6 +382,21 @@ def verify(source):
     verify_endpoint_language(main, binding, index.load()[index.SHORT])
     check(not set(index.SOURCES) & previous, "Duplicated continuation records")
     previous.update(index.SOURCES)
+    import backoff_records as backoff
+    backoff.verify()
+    check(backoff.SHARED <= previous and previous.isdisjoint(backoff.SOURCES)
+          and len(backoff.SOURCES) == 2, "Changed backoff inputs")
+    previous.update(backoff.SOURCES)
+    import ordinary_records as ordinary
+    ordinary.verify()
+    check(ordinary.SHARED <= previous and previous.isdisjoint(ordinary.SOURCES)
+          and len(ordinary.SOURCES) == 4, "Changed ordinary backoff inputs")
+    previous.update(ordinary.SOURCES)
+    import calibration_records as calibration
+    calibration.verify(main)
+    check(calibration.SHARED <= previous and previous.isdisjoint(calibration.SOURCES)
+          and len(calibration.SOURCES) == 7, "Changed calibration inputs")
+    previous.update(calibration.SOURCES)
     import memory_records as memory
     memory.verify()
     check(memory.SHARED <= previous and previous.isdisjoint(memory.SOURCES)
@@ -393,13 +408,14 @@ def verify(source):
     verify_window()
     for artifact in (
         "gates", "window", "correction", "coverage", "cycle_four", "reach",
-        "long_training", "exposure", "arithmetic", "endpoint", "query", "read_controls", "opening", "index_final", "memory", "fixed", "distant", "continuation", "guarded", "serving", "compact",
+        "long_training", "exposure", "arithmetic", "endpoint", "query", "read_controls", "opening", "index_final", "backoff", "ordinary", "calibration", "memory", "fixed", "distant", "continuation", "guarded", "serving", "compact",
     ):
         check(appendix.count(r"\input{results/" + artifact + "}") == 1, "Missing control evidence")
     manuscript = expand(main)
     table_count, data_rows = inventory(manuscript)
-    check(table_count == len(tables)+42 and
-          data_rows == n+194+len(memory.CONTROLS)+len(q.PINS)+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES),
+    check(table_count == len(tables)+45 and
+          data_rows == n+206+len(backoff.CONTROLS)+len(backoff.READERS)+len(ordinary.CONTRASTS)
+          +len(memory.CONTROLS)+len(q.PINS)+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES),
           "Table inventory differs from verified row counts")
     bib = (ROOT / "references.bib").read_text()
     entries = re.findall(r"@\w+\{([\w-]+),", bib)

@@ -438,3 +438,13 @@ Using [one read at prediction time](../../../experiments/icml2027/first_read/) r
 ## January 1, 17:08 UTC — Can an interrupted copy resume?
 
 With the final F2 scores held fixed, [tracking alternative alignments](../../../experiments/icml2027/alignment_repair/TABLES.md) improved only two of 20 paired comparisons against the keyed baseline. It proposed the true continuation at 55 of 562 active sites. Keep the original predictor. Separately, the [generated D2 measurements](../../../experiments/icml2027/reuse_summary/TABLES.md) favored teacher capture and decoder projection refresh. Neither component study changes the final F2 weights or the training cost already incurred.
+
+## January 2 · Separate retrieval training and ordinary text
+
+[Four QR7 worker histories](../DAY-2027-01-02.md) · [Calibrated reader](../../../experiments/icml2027/calibration_report/README.md) · [Generated D2 timing](../../../experiments/icml2027/combined_device/TABLES.md)
+
+QR7 continues on copies of earlier weights and the four original runs remain closed. F1 reduced false copies late in QR7. On the original 10B checkpoints F2 retains the best average language loss. They measure different outcomes.
+
+With 3,840 prompt tokens for F2 and 16,128 for an external sparse index, calibrated prediction scored 3.26635 nats per target on 240 development histories. Cropping only the index cost 0.05784 nats. On constructed 524K histories it beat a recent-only control in 8 of 20 pairs and all three intervals included zero.
+
+The next [same-prefix comparison](../../../experiments/icml2027/context_trial/DESIGN.md) is on the shifted development panel. The 62-candidate contextual method still scans prior positions. Its deployment cost and the separate contribution of the second read remain open.

@@ -13,6 +13,12 @@ This review accompanies the [working draft](main.pdf). It narrows the claims sup
 | How should recurrence be evaluated? | [Geiping et al.](https://proceedings.neurips.cc/paper_files/paper/2025/hash/3b01972cf31e6fa0fe29e4b8b5c2a0a1-Abstract-Conference.html) vary latent computation by repeating a recurrent block. [Schwethelm et al.](https://arxiv.org/abs/2604.21106v4) find that extra recurrence does not provide a full independent block's worth of capacity in their matched-depth study. | Report equal positions and equal cost separately. Keep the untied-depth comparison. S21 versus S31 at equal exposure is an early development observation. |
 | Can looping improve generalization? | [Zeng et al.](https://arxiv.org/abs/2612.13385v1) report gains from partial weight sharing in a very large mixture-of-experts model fine-tuned on agent trajectories. | Sharing only experts, revisiting trajectories and fine-tuning an existing model differ from training the small, tied state cell. The studies motivate alternative outcomes. They do not determine the winner in this project. |
 
+## Backoff and continuation
+
+[Grave et al.](https://arxiv.org/abs/1612.04426v1) retrieve earlier hidden activations with dot products. [Infini-gram](https://arxiv.org/abs/2401.17377v4) uses suffix arrays over an external corpus to support unbounded n-gram backoff. [Kim et al.](https://arxiv.org/abs/2411.00066v2) combine exact matches and neural similarity within the input. Prior work already establishes prediction from earlier continuations.
+
+The [short-key comparison](results/backoff.tex) isolates the incremental effect of adding one- to three-token suffixes after a four-token miss. Only the baseline comparison has a strictly positive simultaneous lower bound on packed histories. On the 16 shared texts, all four students improved under adaptive backoff. Qwen's gain remains unresolved and it still leads on mean loss. The evidence supports a development measurement with frozen scores. Claims about novelty, learned long-range reasoning or speed need separate evidence.
+
 ## What to claim in the current draft
 
 The strongest result is an intervention in a fixed model. Better evidence coverage and lower answer loss need not improve exact generation. Identify the affected task and the number of independent documents. A counterexample on one model cannot establish how a different backbone will behave.

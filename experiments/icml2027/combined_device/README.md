@@ -1,5 +1,7 @@
 # Combining teacher capture and decoder weight reuse
 
+[Verified full-update timing](TABLES.md) · [Diagnostic charges](../combined_account/TABLES.md) · [Student budget sensitivity](../state_history/COMBINED.md)
+
 [Design and stop rules](DESIGN.md) · [Isolated measurements](../reuse_summary/TABLES.md) · [Worker sessions](../reuse_session/) · [Distributed checks](../reuse_updates/)
 
 Two independent two-process CPU launches reproduced the [reference fingerprint](cpu.json) exactly. Each compared the original decoder replay with a version that refreshes BF16 projections once per row. All five comparisons passed across fresh and restored updates. Each launch also checked two updates through the timing code against its own first two candidate states. These generated CPU runs used one thread on each rank, Gloo, no active GPU and seed 42. The log contained a DDP warning about checking for unused parameters on a pass that used them all. We retained the original policy because different row types can follow different paths.

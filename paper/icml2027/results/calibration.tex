@@ -1,0 +1,82 @@
+\subsection{Which histories help a calibrated copy rule?}
+\label{app:calibration}
+We mixed the frozen 4K reader's probabilities with successor frequencies.
+Each key supplied up to four recent votes. On four-token hits we
+kept all longest ties up to 16 tokens. Otherwise we pooled
+nonempty lists for keys of length one through three in that order.
+After the first histogram, each list with \(n\) votes and \(d\) distinct
+tokens receives weight \(n/(n+d)\) against the running distribution.
+Each branch starts each suffix with uniform weights over copy fractions
+\(0,1/32,1/2,15/16\). After observing a token we multiply the active
+branch's weights by their likelihoods and normalize. We keep no position weights.
+Without votes we use the neural forecast alone. The index still stores positions.
+
+\begin{table}[!ht]
+\caption{F2 at 10B positions. Gains are control minus intact loss
+in nats per target, except for the two changes in effect defined below.
+Wins count positive pairs. Each group has separate simultaneous limits.}
+\label{tab:calibration}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Group & Control or contrast & Gain & Joint 95\% band & Wins \\
+\midrule
+Ordinary & Original adaptive & \(+0.035595\) & \([+0.024807,+0.046384]\) & 105/120 \\
+Ordinary & Crop to 4K & \(+0.057843\) & \([+0.023702,+0.091984]\) & 87/120 \\
+Ordinary & Swap opening & \(+0.063451\) & \([+0.029353,+0.097549]\) & 96/120 \\
+Follow-up & Change in crop effect & \(+0.004393\) & \([-0.001003,+0.009788]\) & 72/120 \\
+Follow-up & Change in swap effect & \(+0.007272\) & \([+0.001825,+0.012718]\) & 84/120 \\
+Follow-up & Fixed rates & \(+0.033212\) & \([+0.017813,+0.048611]\) & 69/120 \\
+Packed & Original adaptive & \(+0.028287\) & \([-0.008655,+0.065228]\) & 12/20 \\
+Packed & Crop to recent & \(+0.102269\) & \([-0.109351,+0.313889]\) & 8/20 \\
+Packed & Swap opening & \(+0.091099\) & \([-0.122847,+0.305046]\) & 10/20 \\
+Endings & Recent only & \(+0.004294\) & \([-0.002624,+0.011212]\) & 7/20 \\
+Endings & Donor opening & \(+0.006655\) & \([-0.000263,+0.013573]\) & 18/20 \\
+Endings & Pooled index & \(+0.002986\) & \([-0.003932,+0.009904]\) & 6/20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Ordinary text.}
+On the 240 documents in Table~\ref{tab:ordinary-backoff}, the intact
+16K lookup scored \(3.266350\).
+Both history controls raised loss (Table~\ref{tab:calibration}).
+Against original adaptive backoff, the 27,130 targets
+with a direct vote contributed \(+0.093404\) and the rest
+\(-0.057808\), each divided by all 61,440 targets.
+
+The descriptive follow-up reused known means. We subtracted
+the original crop or swap effect from its calibrated counterpart.
+The standardized band excluded zero for the swap difference alone. Both unscaled bands span zero.
+Fixed rates use identical pooling with fractions \(1/2\) and \(1/32\), so the difference includes both prior
+choice and adaptation.
+
+\paragraph{Beyond 262K.}
+On 40 constructed 524K histories we rebuilt both lookup branches after
+removing or swapping the first 258,048 tokens. An opening-dependent
+successor is at least 265,969 positions back.
+All three means reversed sign upon dropping each contrast's three
+largest positive pairs. Separately, we scored endings of 40 training
+records whose earlier segments the model had seen. Here a distinct
+predictor adaptively mixed recent backoff with votes from a separate
+opening index at least 266,241 positions back.
+The pooled control uses one index. Of 20 pairs, 19 were math
+and one Chinese. All six bands span zero.
+
+\paragraph{Shared text.}
+On the separate 16 familiar 4K texts, calibration improved all four
+students over adaptive backoff. Gains in bits per UTF-8 target byte
+were \(+0.017026\) \([+0.001974,+0.032077]\) for F2 and \(+0.001470\) \([-0.013581,+0.016521]\) for Qwen3.5-4B.
+Calibrated Qwen retained a lead of \(0.542195\) over calibrated F2
+(pointwise 95\% interval \([0.450406,0.656122]\)).
+
+Bands use 95th percentiles from 10,000 paired bootstrap draws. The first three groups
+resample pairs within domain or language and use the maximum absolute
+centered error scaled by each effect's bootstrap SD across 4, 12 and 3
+contrasts respectively. Endings resample pairs without strata. Shared
+text resamples documents within domain and recomputes each domain's
+bits-to-bytes ratio before averaging. These last two families use unscaled
+maxima across three and five contrasts. These one-seed diagnostics
+cannot establish generalization or attribute gains to the learned loop.

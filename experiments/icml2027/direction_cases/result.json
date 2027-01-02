@@ -1,0 +1,126 @@
+{
+  "arm": "F2",
+  "axes": [
+    [
+      "intact",
+      "donor"
+    ],
+    [
+      "all",
+      "conditional"
+    ],
+    [
+      "gain",
+      "alignment",
+      "kl"
+    ]
+  ],
+  "cases": [
+    {
+      "absent": 223,
+      "historical_rows": [
+        992,
+        1024
+      ],
+      "levels": [
+        [
+          [
+            -0.00025270521833811407,
+            0.00010181668043376999,
+            0.0003545218987718772
+          ],
+          [
+            1.657678419373408e-05,
+            9.525420657837429e-05,
+            7.867742238463319e-05
+          ]
+        ],
+        [
+          [
+            0.0007728690361389833,
+            0.0011615599111618978,
+            0.00038869087502289184
+          ],
+          [
+            0.0002712941277562722,
+            0.00036005300046363514,
+            8.87588727073556e-05
+          ]
+        ]
+      ]
+    },
+    {
+      "absent": 441,
+      "historical_rows": [
+        1024,
+        992
+      ],
+      "levels": [
+        [
+          [
+            0.0005365495338391902,
+            0.0009728639405217725,
+            0.0004363144066825755
+          ],
+          [
+            -0.00012438879116361974,
+            7.458079550273386e-05,
+            0.0001989695866663621
+          ]
+        ],
+        [
+          [
+            0.0002304426846329377,
+            0.0006658502743195193,
+            0.0004354075896865875
+          ],
+          [
+            0.0008780232107929187,
+            0.0010809403942369543,
+            0.00020291718344403247
+          ]
+        ]
+      ]
+    }
+  ],
+  "changed": 3840,
+  "checkpoint": "02ba1903075c6ad63a58e7d42e8b4a278d90d1ba2a1a12478f26df6ae3e5e2aa",
+  "checks": [
+    "recent writes",
+    "FP32 additive reconstruction",
+    "ordered exact pages",
+    "both linear paths disabled",
+    "reset invariance",
+    "direct prefill",
+    "suffix mutation",
+    "original likelihoods at coincident routes"
+  ],
+  "design": "f0bfbcc178ceec6fb7d3215a4860883503714f9be7abf38baa38464e2b38273f",
+  "discarded": 4096,
+  "eligible_for_selection": false,
+  "implementation": "3badaa2d2e42ff0706d3d85fb6181300c84aa56cfc53d4cf195221acd2ac7c5b",
+  "kernel": "e87759dd5ae139e893cd1d43446ebd9ce3f21280c2b0e1a734c688acbdc636ba",
+  "min_kl": 0.0,
+  "minimum_distance": 262145,
+  "panel": "8fd64ff3d5ee8f2bb31e89008a159c6d44dac202880ccafe7d8bba1d0759a918",
+  "parents": 2,
+  "positions": 266240,
+  "receipt": "821377b4cd780ab55c438cdacddce0ae9ce4654b482a373d6d3f289d33ad173e",
+  "schema": "opening-direction-cases-v1",
+  "seed": 42,
+  "source_receipt": "c942eafc7260172f4b4a7901f9b6008bb981cc24fac1f20f9186f95e96330631",
+  "split": "training",
+  "step": 11650,
+  "targets": 2048,
+  "text_vocabulary": 248070,
+  "windows": 8,
+  "work": {
+    "committed": 7979520,
+    "decodes": 66,
+    "mutations": 6,
+    "reconstructed": 7979520,
+    "tiles": 96,
+    "vocab_rows": 6144
+  },
+  "worst_identity": 4.85722573273506e-15
+}

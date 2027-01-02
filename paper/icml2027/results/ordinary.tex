@@ -1,0 +1,67 @@
+\paragraph{Does the gain transfer to other documents?}
+Excluding the 16 shared sources left 240 familiar development
+documents, 60 per domain. We scored 256 tokens each with frozen
+F2 at 10B positions (seed 42).
+Native N4 and N16 start with 3,840 and 16,128 tokens respectively.
+Both retain the trained pointer. All sparse policies reuse N4's
+teacher-forced probabilities. A4 and A16 apply adaptive backoff with
+indices over the short and full prefixes respectively. K4 uses only
+the exact tracker within 4K. X16 swaps the first 12,288 index tokens
+within domain pairs, which can disrupt coherence.
+
+\begin{table}[!ht]
+\caption{Ordinary text loss in nats per target. Gain is left minus
+right. Counts give positive and negative pairs. The simultaneous
+bands use the same maximum error rule across these four gains
+with 10,000 bootstrap draws of 30 reciprocal pairs per domain.}
+\label{tab:ordinary-backoff}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Left & Right & Left loss & Right loss & Gain & Joint 95\% band & Pairs \\
+\midrule
+K4 & A4 & 3.44298 & 3.35540 & \(+0.08758\) & \([+0.02069,+0.15447]\) & 120/0 \\
+A4 & A16 & 3.35540 & 3.30195 & \(+0.05345\) & \([-0.01344,+0.12034]\) & 87/33 \\
+X16 & A16 & 3.35812 & 3.30195 & \(+0.05618\) & \([-0.01071,+0.12307]\) & 94/26 \\
+N16 & A16 & 3.68125 & 3.30195 & \(+0.37931\) & \([+0.31241,+0.44620]\) & 119/1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Short keys helped even within 4K. A16 also beat N16
+(Table~\ref{tab:ordinary-backoff}). That comparison changes both
+neural context and readout. The two tests of additional index history
+had positive pointwise lower bounds. Both simultaneous bands include
+zero, so the joint criterion failed. All policies retain both trained
+reads, leaving the loop's contribution unresolved.
+
+\paragraph{Which predictions improved?}
+Of the K4 to A4 gain, \(0.07064\) nats came from adding
+short keys at fixed prior weights and \(0.01694\) more
+from adapting the copy weights. This split is descriptive.
+At fixed neural scores, N4 (\(3.68187\))
+minus A16 averaged \(+0.37993\) nats per target.
+The 27,130 targets receiving a direct vote for the observed token
+contributed \(+0.44572\), and the remaining 34,310 contributed
+\(-0.06579\), each divided by all 61,440 targets.
+This post hoc split uses the answer and cannot guide prediction.
+
+Separately, we fixed exact pages and disabled the pointer and external
+lookups at step 11,650, before the updates assigned to the two training
+sources in Table~\ref{tab:distant}. Keeping the first chunk's linear
+state raised loss on A and lowered it on B against both a reset and
+a donor opening.
+
+\paragraph{Generated request time.}
+We timed F2 at 10B on one CPU thread with BF16 and batch one.
+Three generated prompts shared a suffix. The initial A16 lookup
+found a full match, a short match or neither. We timed prefill,
+index construction where used, greedy decisions and acceptance
+of eight supplied tokens. A16 took less CPU time than N16
+in all 12 paired blocks.
+The median N16/A16 CPU ratio was \(1.303\times\)
+(95\% interval \([1.182,1.429]\), 10,000 paired bootstrap draws
+within prompt). Four repetitions per prompt measure timing variation.
+The result does not establish speed on natural text, long generations or GPUs.

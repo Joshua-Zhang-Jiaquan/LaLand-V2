@@ -114,7 +114,7 @@ python -BS arithmetic_records.py
 python -BS four_way.py | cmp - results/four_way.tex
 python -BS endpoint_records.py --through 11778 --pins endpoints.json --render | cmp - results/endpoint.tex
 python -BS continuation_records.py
-python -BS -m unittest -q test_inventory test_query_records test_read_control_records test_arithmetic_records test_exposure_records test_four_way test_endpoint_records test_compact_records test_distant_records test_continuation_records
+python -BS -m unittest -q test_inventory test_backoff_records test_ordinary_records test_calibration_records test_query_records test_read_control_records test_arithmetic_records test_exposure_records test_four_way test_endpoint_records test_compact_records test_distant_records test_continuation_records
 python -BS verify.py
 ~~~
 
@@ -128,9 +128,15 @@ The [524K comparison](results/opening.tex) links the endpoint to the [neural pre
 
 The [index controls](results/index_final.tex) compare the small neural window with a full sparse index, local lookup, and two ways to carry matches forward. Run `python -BS index_final_records.py | cmp - results/index_final.tex` and `python -BS -m unittest test_index_final_records` to reconstruct the gains and simultaneous bands. The bootstrap radii are recorded observations.
 
+The [short-key appendix](results/backoff.tex) adds two records and reuses the final exact continuation and shared text controls. Run `python -BS backoff_records.py | cmp - results/backoff.tex` and `python -BS -m unittest test_backoff_records test_inventory`. The renderer verifies both published records and their parents, reconstructs gains and simultaneous bands from the two recorded radii and checks both failed criteria. Recomputing radii or paired percentiles needs the original paired observations.
+
+The [ordinary follow-up](results/ordinary.tex) adds four records. Run `python -BS ordinary_records.py | cmp - results/ordinary.tex` and `python -BS -m unittest test_ordinary_records test_inventory`. The renderer checks 240 development documents in aggregate, reconstructs four simultaneous bands from their published radius and reconciles the vote contributions against the 4K neural baseline. It verifies the two separate training-source signs and recomputes CPU and wall timing summaries from all 48 generated requests. The published [timing record](../../experiments/icml2027/adaptive_latency/result.json) and its SHA-256 bind the 10,000-draw percentile interval. This standard-library check does not repeat the NumPy resampling.
+
 The [final reader diagnostics](results/memory.tex) add four public records. The [equal-read scores](../../experiments/icml2027/first_read/TABLES.md) compare trained weights at the same exposure. The [paired CPU timings](../../experiments/icml2027/first_latency/TABLES.md) use generated inputs. The [linear memory intervention](../../experiments/icml2027/remote_association/TABLES.md) and [sparse horizon mixtures](../../experiments/icml2027/horizon_evidence/README.md) reuse the packed development panel. Run `python -BS memory_records.py | cmp - results/memory.tex` and `python -BS -m unittest test_memory_records test_inventory`. These checks reconcile the pinned aggregate arithmetic, cumulative loss bounds and paired timing summaries. They require no model, timing rerun or private examples.
 
-The checker reads 11 pilot aggregates, one synthetic order probe and 263 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 48 tables and 254 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
+The [calibration appendix](results/calibration.tex) adds five study aggregates and two training-source eligibility records. Run `python -BS calibration_records.py | cmp - results/calibration.tex` and `python -BS -m unittest test_calibration_records test_inventory`. The checker rebuilds effects and joint bands from the measured levels, critical values and scales or radii. The aggregate hashes bind pair counts, bootstrap outputs and eligibility receipts. The [direct follow-up](../../experiments/icml2027/lookup_effect/DESIGN.md) compares history gains using known development means. Only the swap difference excludes zero with the standardized bands. Both unscaled bands include zero.
+
+The checker reads 11 pilot aggregates, one synthetic order probe and 276 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 51 tables and 279 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
 
 | Evidence | Aggregate files | Scope |
 |---|---|---|
@@ -157,6 +163,12 @@ The checker reads 11 pilot aggregates, one synthetic order probe and 263 additio
 | Local loop at inference | s21-loop-generation.json, s21-loop-transitions.json and s21-loop-text.json | Compare projection and tied updates on text and generated answers. |
 | Gates and retrieval | memory-gates.json, six gating endpoints, S15, S17 and paired.json | Rebuild the count interaction and the change from recent to lexical access. |
 | Query timing and index coverage | route-control-37.json, route-control-38.json, coverage-37.json and coverage-38.json | Reconcile indexed and exhaustive rankings, common-pool and key controls, and the first-read counts against GPU aggregates. |
+| Short-key continuation | backoff_state/result.json and backoff_shared/result.json | Keep the four packed controls separate from the five short-text gains. Qwen retains the lowest adaptive loss on the 16 texts. |
+| Calibrated lookup | calibrated_cache, lookup_effect and shared_calibration | The 240 ordinary documents support both history comparisons with 4K neural input. Only the separate 16 shared texts measure gains in bits per byte. Qwen retains the lowest average loss there. |
+| Distant openings | archive_calibration, distant_opening and tail_scope | All joint bands span zero beyond 262K. Separate the 20 constructed pairs from the 20 training-record pairs with a distinct predictor. |
+| Ordinary backoff | ordinary_backoff/result.json and repeat_contribution/result.json | Short keys helped at 4K. Both simultaneous intervals for additional history include zero. The post hoc token split uses the native 4K baseline. |
+| Generated request costs | adaptive_latency/result.json | One CPU thread with three prompts and eight supplied tokens. The ratio uses paired times through eight predictions. |
+| Distant state direction | direction_cases/result.json | Mixed loss effects across two training sources at the earlier F2 checkpoint with direct copying disabled. |
 | Frozen F2 second query | endpoint_correction/evidence/F2.json | Paired CPU development effects at 4K and 16K. Keep GPU drift separate. |
 | Equality from raw pages | pair_access/result.json and pair_probability/result.json | Generated softmax classifiers. Preserve the failures with displaced values, unseen IDs and distractors. |
 | Corrected memory | S08, S18, S19, S20 and paired.json | Check the two subtraction orders, duplication, eviction, mass audit and region bound. |

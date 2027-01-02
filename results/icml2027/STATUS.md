@@ -1041,3 +1041,9 @@ The [one-read result and next device protocol](DAY-2027-01-01.md#1642-utc--one-r
 ## 2027-01-01 17:08 UTC
 
 The [generated component study](DAY-2027-01-01.md#1708-utc--two-faster-components-and-a-failed-repair) closed after 140 billed seconds on eight H100s. Two independent replays verified all eight reports and 0.3111 H100-hours. Move both changes to the [combined numerical check](../../experiments/icml2027/combined_device/DESIGN.md). A [position repair loop](../../experiments/icml2027/alignment_repair/TABLES.md) failed the joint development criterion.
+
+## 2027-01-02 01:54 UTC
+
+[Four QR7 workers](DAY-2027-01-02.md) were running on 32 H100s. F1 led on recent development routing scores. All four recent averages were negative. The original four final checkpoints remain at step 11,778. Retain F2 for language modeling and test a frozen contextual reader against the [same-prefix controls](../../experiments/icml2027/context_trial/DESIGN.md).
+
+The [January 1 timing](../../experiments/icml2027/combined_device/TABLES.md) reached 158,939 positions/s on eight H100s with generated 131K D2 rows. All 120 metrics matched. The [calibrated 16K lookup](../../experiments/icml2027/calibrated_cache/TABLES.md) helped the fixed 4K neural reader on ordinary text. At distances beyond 262K the paired estimates remained uncertain. The [draft](../../paper/icml2027/main.pdf) reports these distinctions.

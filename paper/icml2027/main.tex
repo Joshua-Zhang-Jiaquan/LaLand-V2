@@ -256,29 +256,32 @@ we bound how many pages can receive large individual weights,
 even with unlimited queries (Appendix~\ref{app:concentration}).
 
 \paragraph{Does the oldest text help?}
-On packed histories, cropping to 262K and exchanging
-the opening gave uncertain effects. Removing one of 20 pairs
-reversed both means (Table~\ref{tab:opening}). These targets
-lack 262K preceding tokens from the same record. Our small
-continuous-source check also left this question open
-(Table~\ref{tab:distant}).
+On 240 development documents we held F2's neural input at
+4K and calibrated the weight on successor counts as each suffix
+unfolded. Cropping the lookup from 16K to 4K raised loss by
+0.058 nats per target. Swapping the opening raised it by
+0.063 (Table~\ref{tab:calibration}). The full index still
+requires reading all 16K tokens. This gain isolates the role
+of lookup history under a fixed model. Opening effects
+beyond 262K remained uncertain.
+On packed histories, dropping one pair reversed both native
+crop and swap effects (Table~\ref{tab:opening}). Those targets
+lack 262K earlier tokens from one record (see Table~\ref{tab:distant}).
 
-At 524K, a 4K neural reader with a full continuation index
-beat the native long reader in all 20 pairs. Extending only
-the index from 4K helped four pairs. At 262K those counts
-were 20 and three (Tables~\ref{tab:index-final}
-and~\ref{tab:continuation}). The control used to assess
-a sparse index matters. Keeping a short neural window
-still requires indexing the entire prefix.
+At 524K, a 4K neural reader with the full exact continuation index
+beat the native long reader on all 20 pairs. Extending only the
+index from 4K helped four. At 262K those counts were 20 and three
+(Tables~\ref{tab:index-final} and~\ref{tab:continuation}).
 
 \section{Conclusion}
-Training with a second state update improved text loss at equal
-exposure. Removing that update from a trained model had little effect
-on the same suffixes (Table~\ref{tab:loop-text}). Better evidence
-coverage also failed to guarantee better answers. Distinguishing an
-optimization effect from useful iterative inference requires a shared
-transition with fixed conditioning, matched single-pass controls, and
-end-to-end timing. A benefit from latent denoising remains unestablished.
+At equal exposure, a second state update improved text loss
+during training. Removing it at inference barely changed loss
+on the same suffixes (Table~\ref{tab:loop-text}).
+Wider evidence coverage did not ensure better answers.
+To separate training effects from iterative inference, we need
+a shared transition with fixed conditioning, single-pass
+controls and end-to-end timing. The value of latent denoising
+remains open.
 
 \section*{AI Disclosure Statement}
 Generative AI coding assistants proposed experiments, drafted and tested

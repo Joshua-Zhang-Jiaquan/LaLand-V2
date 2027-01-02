@@ -32,8 +32,8 @@ We verify prompt and target digests across conditions. The initial
 binding reuses a historical seed, so the CPU plan and accelerator
 single-key probes overlap. The linked and single-key documents differ
 within a common corpus. Masked and causal losses condition on
-different inputs. The development intervals exclude training-seed
-variance and multiplicity adjustment. Reuse for diagnostics precludes
+different inputs. Development intervals exclude training-seed variance.
+We specify where they adjust for multiple comparisons. Reuse for diagnostics precludes
 treating these panels as a final test.
 
 \input{results/state_detail}
@@ -68,6 +68,9 @@ treating these panels as a final test.
 \input{results/read_controls}
 \input{results/opening}
 \input{results/index_final}
+\input{results/backoff}
+\input{results/ordinary}
+\input{results/calibration}
 \input{results/memory}
 \input{results/distant}
 \input{results/arithmetic}

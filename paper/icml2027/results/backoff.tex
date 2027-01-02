@@ -1,0 +1,83 @@
+\subsection{Shorter keys after an exact continuation miss}
+\label{app:backoff}
+Continuous caches compare hidden states by dot product
+\citep{grave2017cache}. Infini-gram uses suffix arrays for
+unbounded \(n\)-gram backoff over an external corpus
+\citep{liu2024infinigram}. The Generalized Induction-Head Model
+combines exact and neural similarity matches within the input
+\citep{kim2025induction}. Here we measure the effect of shorter
+exact keys on fixed predictions within each observed prefix.
+
+Use the position tracker \(B\) (Table~\ref{tab:index-final}) on every
+four-token match. On a miss, each shorter expert predicts
+\((31B+R_j)/32\) for a suffix of length \(j=1,2,3\). The empirical
+distribution \(R_j\) counts the four most recent observed successors, including
+duplicates. Use all available successors up to four, and revert to
+\(B\) if none exist.
+
+\begin{table}[!ht]
+\caption{Reference minus adaptive loss. Packed rows compare four controls
+to intact adaptive F2 in nats per target. Each 4K row compares that
+reader's exact baseline to adaptive backoff in bits per UTF-8 target byte.
+Signs count positive, negative and tied gains by pair or text.}
+\label{tab:backoff}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Panel & Control or reader & Reference & Adaptive & Gain & Joint 95\% band & Signs \\
+\midrule
+Packed & Exact keys & 4.18798 & 4.09555 & \(+0.09243\) & \([+0.07059,+0.11428]\) & 20/0/0 \\
+Packed & Fixed prior & 4.11100 & 4.09555 & \(+0.01545\) & \([-0.00639,+0.03730]\) & 17/3/0 \\
+Packed & Recent keys & 4.09513 & 4.09555 & \(-0.00042\) & \([-0.02226,+0.02143]\) & 6/14/0 \\
+Packed & Exchanged opening & 4.09106 & 4.09555 & \(-0.00449\) & \([-0.02634,+0.01736]\) & 9/11/0 \\
+\midrule
+4K & F1 & 1.15117 & 1.11599 & \(+0.03518\) & \([+0.02038,+0.04999]\) & 15/0/1 \\
+4K & F2 & 1.15449 & 1.11984 & \(+0.03465\) & \([+0.01984,+0.04945]\) & 15/0/1 \\
+4K & H1 & 1.19333 & 1.15692 & \(+0.03641\) & \([+0.02160,+0.05121]\) & 15/0/1 \\
+4K & H2 & 1.21041 & 1.17004 & \(+0.04037\) & \([+0.02556,+0.05517]\) & 15/0/1 \\
+4K & Qwen3.5-4B & 0.56279 & 0.56209 & \(+0.00070\) & \([-0.01411,+0.01550]\) & 4/11/1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Updating the mixture.}
+Start each scored suffix with weight \(1/2\) on \(B\) and \(1/6\)
+on each shorter expert. After each accepted token, multiply each weight
+by the probability that expert assigned to it and renormalize. The
+normalizers telescope, so any prefix from reset has at least half the
+likelihood assigned by \(B\). Cumulative excess loss is therefore at most
+\(\log 2\) nats. The fixed control resets every token and loses this guarantee.
+
+\paragraph{Packed histories.}
+We retained all 10,240 targets across 40 packed 524K histories
+using a 4K neural window. Short keys applied only at the
+8,390 misses. Loss fell on 1,728 targets and rose
+on 6,480, yet fell on average in all 20 pairs.
+Only the simultaneous band against \(B\) lay above zero
+(Table~\ref{tab:backoff}). Against the fixed prior, only the
+pointwise interval excluded zero. We held \(B\) fixed and varied
+only the short-key index. Limiting it to the final 266,240 positions
+or swapping the first 258,048 within each pair left the value of
+distant matches unresolved.
+
+\paragraph{Shared text.}
+Here the entire index fits inside 4K. Each reader, including
+Qwen, starts from its own neural probabilities and uses the same
+lookup policy. Backoff improved all four students at 10B training positions.
+Its effect on Qwen3.5-4B was unresolved. Qwen still had the lowest
+loss. The adaptive F2 minus Qwen gap was \(+0.55775\)
+bits per byte (pointwise paired 95\% interval
+\([+0.46507,+0.67259]\)). This panel reuses just 16 texts,
+four each in English, Chinese, math and QA. Each has 3,840
+prefix tokens and 256 targets. We averaged within-domain ratios
+of total bits to target bytes, recomputing denominators in each draw.
+
+Neither panel met its criterion of strictly positive simultaneous
+lower bounds throughout. Within each panel, 10,000 paired bootstrap draws
+resampled ten pairs per language (English and Chinese) or four texts
+per domain. The common radius is the 95th percentile of the
+largest absolute centered error across that panel's gains.
+These development intervals exclude variation across training seeds.
+The comparisons cannot establish a learned attention gain or faster serving.

@@ -2,6 +2,10 @@
 
 [December 30 development report](DAY-2026-12-30.md) · [Iterative reader registration](../../experiments/icml2027/iterative/README.md)
 
+**January 2, 01:58 UTC.** [Scheduling handoff](DAY-2027-01-02.md#0158-utc--one-scheduler-for-method-work) covers the original 32 H100s. Keep the D2 GPU probe on hold. Continue the CPU checks for F2 and F1 on identical targets.
+
+**January 2, 01:54 UTC.** Continue the [fixed development comparison](../../experiments/icml2027/context_trial/DESIGN.md) on the same shifted histories before changing model size. Report the cost of all prefix scans and compare the full reader with a bounded correction. For the training path, qualify [row-local clock reuse](../../experiments/icml2027/clock_device/DESIGN.md) against the [verified combined update](../../experiments/icml2027/combined_device/TABLES.md). The [booking analysis](../../experiments/icml2027/state_history/COMBINED.md) still leaves a gap. Keep the four-student launch on hold.
+
 **January 1, 17:08 UTC.** Check the [integrated 131K update](../../experiments/icml2027/combined_device/DESIGN.md) against the prior graph execution. Every teacher target and all five comparisons must match exactly, including after restore. Only then measure an independent 20+100 updates. Preserve all [cost constraints](../../experiments/icml2027/reuse_account/TABLES.md), the standalone 524K hold and the sealed panels. Keep the [keyed predictor](../../experiments/icml2027/copy_path/PRIMARY.md) after the alignment repair failed.
 
 **January 1, 16:42 UTC.** Run the [generated component comparison](../../experiments/icml2027/reuse_device/DESIGN.md) after admission. Qualify a faster path only if it preserves the numbers and passes both order checks on pooled times and all four individual cards. Require exact integrated replay and a new complete-update clock before making a training decision. Keep confirmation sealed and the separate 524K test stopped.
