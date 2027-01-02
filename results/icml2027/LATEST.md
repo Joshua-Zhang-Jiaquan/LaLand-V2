@@ -4,6 +4,12 @@
 
 ## Latest development evidence
 
+[The streaming inverse](../../experiments/icml2027/ridge_inverse/README.md)
+retained 7,860 correct predictions with and without a correction.
+Correcting the direction matched the direct solver’s loss within
+0.00000013 nats but slightly increased loss relative to the simpler
+inverse. The numerical check warrants measuring CPU cost.
+
 [Sparse teacher transfer](../../experiments/icml2027/list_student/README.md)
 improved on the control that transferred only the probability of
 repeats. The new fit tied ordinary hard-label training at 7,586
