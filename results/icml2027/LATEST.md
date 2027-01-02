@@ -4,6 +4,10 @@
 
 ## Latest development evidence
 
+[Ridge timing plan](../../experiments/icml2027/ridge_cost/DESIGN.md)
+fixes the test of four refinement steps against an exact solve. The
+previous loss result leaves the cost question open.
+
 **[Registered a sparse student for the contextual teacher](../../experiments/icml2027/list_student/DESIGN.md)** · Keep the candidate list and readout size fixed. Compare what the student learns about the ordering of individual words with a control that only changes their combined probability.
 
 **[Four steps passed the fixed-head approximation test](../../experiments/icml2027/ridge_binding/README.md)** · C4 gained 0.005090 nats over C2 on the same 64 histories. Both rotations hurt overall but the test of older associations failed. Measure the cost before adoption.
