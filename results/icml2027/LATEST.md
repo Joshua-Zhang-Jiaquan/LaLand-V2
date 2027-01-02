@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[One index for local and older evidence](../../experiments/icml2027/sketch_shared/README.md)** · The 16K/4K reader uses **7.33 MB** of index storage versus 13.52 MB for two separate indexes and 7.42 MB for the full bounded reader. [Generated parity checks](../../experiments/icml2027/sketch_stream/README.md) precede real quality and timing measurements.
+
 **[One query showed no clear CPU speed advantage](../../experiments/icml2027/query_latency/README.md)** · With a 4K neural crop and 16K lexical memory, one query was faster on **6 of 16** short requests at both registered cuts. Its one extra hit in 528 leaves prediction quality unresolved. The timings exclude the transferred reader.
 
 **[Longer lexical memory with 4K neural input](../../experiments/icml2027/sketch_local/DESIGN.md)** · The comparison tests whether a 16K word index and a short semantic reader improve on both components. It keeps the training-only fits fixed. The [reference implementation](../../experiments/icml2027/sketch_local/README.md) uses fewer projected states and more index storage. Predictive quality and latency remain open.
