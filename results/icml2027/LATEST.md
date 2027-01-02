@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Distant short matches beat scrambling but failed the abstention test](../../experiments/icml2027/remote_abstain/README.md)** · All 20 reciprocal pairs favored intact votes over scrambled words. Only eight favored intact over returning their mass to the native reader. The latter interval spans zero.
+
 **[Repair a numerical dependence on candidate packing](../../experiments/icml2027/sketch_layout/README.md)** · The equality check stopped the first run before aggregation. Recompute every final F and R score in fixed feature order and compare with the original arithmetic. The fitted heads and decision thresholds stay fixed.
 
 **[Freeze a direct test of distant copy votes](../../experiments/icml2027/remote_abstain/DESIGN.md)** · Keep every local vote unchanged. Return the distant mass to F2 or rotate only its words at fixed weights. This follow-up reuses the same 40 development histories.

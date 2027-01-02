@@ -6,6 +6,31 @@ The [allocation](shares.py) assigns a probability share to every winning occurre
 
 The [observer](observe.py) reads the verified parent lists through a private function copy with its original closure. No historical module or caller state is modified. The independent arithmetic compares backward allocation of occurrence mass to forward interpolation of word histograms. The [six paired comparisons](stats.py) include all 10,240 targets. Inferring immediate utility for Short requires both simultaneous lower limits strictly above zero. This diagnostic gives no end-to-end deployment decision.
 
+## What changed when the reader could abstain?
+
+[All six comparisons](TABLES.md) · [Aggregate](result.json) · [Earlier rotation](../remote_value/TABLES.md)
+
+**The short gate failed its two-control test.** Intact votes beat scrambled words on all 20 reciprocal pairs, yet beat abstention on only eight. Both controls preserve the original occurrence weights and every local vote. Positive numbers favor keeping the distant votes.
+
+| Short-match control | Difference in nats per target | Simultaneous 95% interval | Pairs favoring intact |
+| --- | ---: | ---: | ---: |
+| Scramble the distant words | +0.008155 | [+0.003902, +0.012408] | 20 of 20 |
+| Return the distant mass to F2 | +0.001129 | [−0.002588, +0.004846] | 8 of 20 |
+
+On all 10,240 targets, 2,155 predictions had distant short-match votes. In 338 of those predictions a distant vote supported the accepted token. The contribution from those cases was +0.007198 nats per target. The other 1,817 contributed −0.006069 nats per target. This breakdown uses outcomes to explain the small net effect. An online reader cannot use the partition to decide when to abstain.
+
+The exact-match and combined effects remained uncertain. Removing the three most positive pairs reversed the average direction for **all three** abstention comparisons. Returning mass to the native model changes the current prediction while leaving the prior intact. A reader that learns from its own abstentions would follow a different trajectory.
+
+These are exploratory results on the same packed histories that motivated the short gate. The distant votes came from an external index, with a 4K neural input. The result cannot justify a claim that a model understands a 524K document or that retaining this opening consistently improves language modeling.
+
+Both authorized replays produced identical bytes and recovered the earlier rotation aggregate. From `experiments/icml2027` verify the public result with
+
+```bash
+python -BS -m remote_abstain.table remote_abstain/result.json \
+  --sha256 74c1f6ad71401c699e52aa0b1a8eb93d0a57fc448d3737dd84c286f59ba1d840 \
+  | cmp - remote_abstain/TABLES.md
+```
+
 ## Generated checks
 
 Use the original NumPy 1.26.4 environment in `experiments/icml2027`. These tests use generated IDs and artificial probabilities only. They do not require the public parent result.
