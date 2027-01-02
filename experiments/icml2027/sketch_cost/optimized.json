@@ -1,0 +1,1895 @@
+{
+  "audit_maxima": {
+    "max_abs_law": 4.440892098500626e-15,
+    "max_abs_nll": 1.7763568394002505e-15
+  },
+  "discordant": [],
+  "documents": 16,
+  "eligible_prompt_rows": 258048,
+  "limits": [
+    "One pass per cell on the first 16 development documents.",
+    "Timers cover extra reader work given states and scores. Neural costs are excluded.",
+    "Any zero ticks mean unresolved intervals. Shared-host wall times may disagree.",
+    "Working array sizes exclude temporary copies, masks, libraries and runtime overhead."
+  ],
+  "manifest_sha256": "4e606546ff84b8ab13938f1585f5b724a8a8bf27f51b4f364adca378b4d49925",
+  "memory_bytes": {
+    "added_persistent_array_bytes": 0,
+    "dictionary_range": [
+      1008640,
+      4444160
+    ],
+    "packed_max_arrays": {
+      "R": 26220,
+      "S": 18668
+    },
+    "projected_input_block": 1310720,
+    "projection_output_block": 131072,
+    "retained_arrays": {
+      "R": 814336,
+      "S": 343296
+    },
+    "shared_layout": {
+      "fixed_bytes": 2314544,
+      "index_array_bytes": 7424048,
+      "index_bytes": 7424072,
+      "resolver_bytes": 992280
+    },
+    "state_input": 20971520
+  },
+  "order": [
+    [
+      "original/S",
+      "original/R",
+      "projection/S",
+      "projection/R",
+      "features/R",
+      "features/S",
+      "both/R",
+      "both/S"
+    ],
+    [
+      "projection/S",
+      "projection/R",
+      "features/R",
+      "features/S",
+      "both/R",
+      "both/S",
+      "original/S",
+      "original/R"
+    ],
+    [
+      "features/S",
+      "features/R",
+      "both/S",
+      "both/R",
+      "original/R",
+      "original/S",
+      "projection/R",
+      "projection/S"
+    ],
+    [
+      "both/S",
+      "both/R",
+      "original/R",
+      "original/S",
+      "projection/R",
+      "projection/S",
+      "features/S",
+      "features/R"
+    ],
+    [
+      "projection/R",
+      "projection/S",
+      "features/S",
+      "features/R",
+      "both/S",
+      "both/R",
+      "original/R",
+      "original/S"
+    ],
+    [
+      "features/S",
+      "features/R",
+      "both/S",
+      "both/R",
+      "original/R",
+      "original/S",
+      "projection/R",
+      "projection/S"
+    ],
+    [
+      "both/R",
+      "both/S",
+      "original/S",
+      "original/R",
+      "projection/S",
+      "projection/R",
+      "features/R",
+      "features/S"
+    ],
+    [
+      "original/S",
+      "original/R",
+      "projection/S",
+      "projection/R",
+      "features/R",
+      "features/S",
+      "both/R",
+      "both/S"
+    ],
+    [
+      "features/R",
+      "features/S",
+      "both/R",
+      "both/S",
+      "original/S",
+      "original/R",
+      "projection/S",
+      "projection/R"
+    ],
+    [
+      "both/R",
+      "both/S",
+      "original/S",
+      "original/R",
+      "projection/S",
+      "projection/R",
+      "features/R",
+      "features/S"
+    ],
+    [
+      "original/R",
+      "original/S",
+      "projection/R",
+      "projection/S",
+      "features/S",
+      "features/R",
+      "both/S",
+      "both/R"
+    ],
+    [
+      "projection/R",
+      "projection/S",
+      "features/S",
+      "features/R",
+      "both/S",
+      "both/R",
+      "original/R",
+      "original/S"
+    ],
+    [
+      "both/S",
+      "both/R",
+      "original/R",
+      "original/S",
+      "projection/R",
+      "projection/S",
+      "features/S",
+      "features/R"
+    ],
+    [
+      "original/R",
+      "original/S",
+      "projection/R",
+      "projection/S",
+      "features/S",
+      "features/R",
+      "both/S",
+      "both/R"
+    ],
+    [
+      "projection/S",
+      "projection/R",
+      "features/R",
+      "features/S",
+      "both/R",
+      "both/S",
+      "original/S",
+      "original/R"
+    ],
+    [
+      "features/R",
+      "features/S",
+      "both/R",
+      "both/S",
+      "original/S",
+      "original/R",
+      "projection/S",
+      "projection/R"
+    ]
+  ],
+  "policies": {
+    "R": {
+      "changes": {
+        "features_to_both": {
+          "clocks": {
+            "cpu": {
+              "domain_speedup": {
+                "Chinese": 1.3754981536293986,
+                "English": 1.380695305269522,
+                "QA": 1.375183223318234,
+                "math": 1.3831911999277802
+              },
+              "saved_ms_per_request": 131.338733,
+              "speedup": 1.3786352644380628,
+              "ties": 0,
+              "wins": 16
+            },
+            "thread": {
+              "domain_speedup": {
+                "Chinese": 1.3754930347037062,
+                "English": 1.380689820433245,
+                "QA": 1.3751827236039702,
+                "math": 1.3831871487011775
+              },
+              "saved_ms_per_request": 131.3388751875,
+              "speedup": 1.3786314764397634,
+              "ties": 0,
+              "wins": 16
+            },
+            "wall": {
+              "domain_speedup": {
+                "Chinese": 1.2105713614205083,
+                "English": 1.3675136824733916,
+                "QA": 1.2376194996085508,
+                "math": 1.4450198244148553
+              },
+              "saved_ms_per_request": 355.5201515,
+              "speedup": 1.3070436606471063,
+              "ties": 0,
+              "wins": 16
+            }
+          },
+          "discordant": false
+        },
+        "original_to_both": {
+          "clocks": {
+            "cpu": {
+              "domain_speedup": {
+                "Chinese": 1.78783804379288,
+                "English": 1.7924437462422405,
+                "QA": 1.790063068718645,
+                "math": 1.7944057836869112
+              },
+              "saved_ms_per_request": 274.4407294375,
+              "speedup": 1.791182736345893,
+              "ties": 0,
+              "wins": 16
+            },
+            "thread": {
+              "domain_speedup": {
+                "Chinese": 1.7878262903624194,
+                "English": 1.7924266836035452,
+                "QA": 1.7900537647398553,
+                "math": 1.7944011798939479
+              },
+              "saved_ms_per_request": 274.44006625,
+              "speedup": 1.7911720526776187,
+              "ties": 0,
+              "wins": 16
+            },
+            "wall": {
+              "domain_speedup": {
+                "Chinese": 1.5733231915107428,
+                "English": 1.8801860054606656,
+                "QA": 1.7141737899086822,
+                "math": 1.894532399523584
+              },
+              "saved_ms_per_request": 875.4297079375,
+              "speedup": 1.7560616213462577,
+              "ties": 0,
+              "wins": 16
+            }
+          },
+          "discordant": false
+        },
+        "original_to_features": {
+          "clocks": {
+            "cpu": {
+              "domain_speedup": {
+                "Chinese": 1.2997749499521163,
+                "English": 1.2982181799280776,
+                "QA": 1.3016905953806874,
+                "math": 1.2972941006135679
+              },
+              "saved_ms_per_request": 143.1019964375,
+              "speedup": 1.2992433768013227,
+              "ties": 0,
+              "wins": 16
+            },
+            "thread": {
+              "domain_speedup": {
+                "Chinese": 1.2997712422059147,
+                "English": 1.2982109790894973,
+                "QA": 1.3016843027584175,
+                "math": 1.2972945718725795
+              },
+              "saved_ms_per_request": 143.1011910625,
+              "speedup": 1.2992391971951909,
+              "ties": 0,
+              "wins": 16
+            },
+            "wall": {
+              "domain_speedup": {
+                "Chinese": 1.2996534047068276,
+                "English": 1.3748937429715622,
+                "QA": 1.3850571928212685,
+                "math": 1.3110770990915324
+              },
+              "saved_ms_per_request": 519.9095564375,
+              "speedup": 1.343537078537106,
+              "ties": 0,
+              "wins": 16
+            }
+          },
+          "discordant": false
+        },
+        "original_to_projection": {
+          "clocks": {
+            "cpu": {
+              "domain_speedup": {
+                "Chinese": 1.2739743271407786,
+                "English": 1.272503451053556,
+                "QA": 1.274597092942674,
+                "math": 1.2711935151283504
+              },
+              "saved_ms_per_request": 133.2689889375,
+              "speedup": 1.2730665894387294,
+              "ties": 0,
+              "wins": 16
+            },
+            "thread": {
+              "domain_speedup": {
+                "Chinese": 1.2739708558530474,
+                "English": 1.2724974299157163,
+                "QA": 1.2745949820474063,
+                "math": 1.2711930343683795
+              },
+              "saved_ms_per_request": 133.2685134375,
+              "speedup": 1.2730635684091216,
+              "ties": 0,
+              "wins": 16
+            },
+            "wall": {
+              "domain_speedup": {
+                "Chinese": 1.2757169013955203,
+                "English": 1.54522210919488,
+                "QA": 1.3843232664147784,
+                "math": 1.2277986299926367
+              },
+              "saved_ms_per_request": 530.6495739375,
+              "speedup": 1.3531397809177994,
+              "ties": 0,
+              "wins": 15
+            }
+          },
+          "discordant": false
+        },
+        "projection_to_both": {
+          "clocks": {
+            "cpu": {
+              "domain_speedup": {
+                "Chinese": 1.403354844524522,
+                "English": 1.408596373360092,
+                "QA": 1.4044148371513305,
+                "math": 1.411591360663709
+              },
+              "saved_ms_per_request": 141.1717405,
+              "speedup": 1.4069827542450792,
+              "ties": 0,
+              "wins": 16
+            },
+            "thread": {
+              "domain_speedup": {
+                "Chinese": 1.403349442531239,
+                "English": 1.40858962970343,
+                "QA": 1.4044098634881315,
+                "math": 1.41158827289007
+              },
+              "saved_ms_per_request": 141.1715528125,
+              "speedup": 1.4069777009768247,
+              "ties": 0,
+              "wins": 16
+            },
+            "wall": {
+              "domain_speedup": {
+                "Chinese": 1.2332855273687038,
+                "English": 1.216773947429677,
+                "QA": 1.2382756481065111,
+                "math": 1.5430318565634382
+              },
+              "saved_ms_per_request": 344.780134,
+              "speedup": 1.2977680843550154,
+              "ties": 0,
+              "wins": 15
+            }
+          },
+          "discordant": false
+        }
+      },
+      "interaction_ms_per_request": {
+        "cpu": 1.9302559375,
+        "thread": 1.92963825,
+        "wall": 175.1294224375
+      },
+      "timings": {
+        "both": {
+          "calls": {
+            "commit": 4096,
+            "feedback": 4096,
+            "first_features": 4096,
+            "first_prediction": 4096,
+            "first_retrieval": 4096,
+            "init": 16,
+            "native_row": 4096,
+            "observe": 4096,
+            "prefill": 1008,
+            "prompt_projection": 1008,
+            "query_projection": 4096,
+            "record": 4096,
+            "release": 16,
+            "second_features": 4096,
+            "second_prediction": 4096,
+            "second_retrieval": 4096,
+            "trace_commit": 4096,
+            "trace_setup": 16
+          },
+          "times": {
+            "cpu": {
+              "ms_per_request": 346.8740113125,
+              "phase_ns": {
+                "commit": 29445330,
+                "feedback": 623268768,
+                "first_features": 792200624,
+                "first_prediction": 452270585,
+                "first_retrieval": 169820434,
+                "init": 10820324,
+                "native_row": 293793344,
+                "observe": 309332081,
+                "prefill": 75613947,
+                "prompt_projection": 851830167,
+                "query_projection": 261679186,
+                "record": 211731777,
+                "release": 251410,
+                "second_features": 798393155,
+                "second_prediction": 437465581,
+                "second_retrieval": 199589574,
+                "trace_commit": 28473078,
+                "trace_setup": 4004816
+              },
+              "total_ns": 5549984181,
+              "zero_ticks": {
+                "commit": 0,
+                "feedback": 0,
+                "first_features": 0,
+                "first_prediction": 0,
+                "first_retrieval": 0,
+                "init": 0,
+                "native_row": 0,
+                "observe": 0,
+                "prefill": 0,
+                "prompt_projection": 0,
+                "query_projection": 0,
+                "record": 0,
+                "release": 0,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 0,
+                "trace_setup": 0
+              }
+            },
+            "thread": {
+              "ms_per_request": 346.877857125,
+              "phase_ns": {
+                "commit": 30158490,
+                "feedback": 623056464,
+                "first_features": 791136583,
+                "first_prediction": 452632200,
+                "first_retrieval": 170122948,
+                "init": 10867945,
+                "native_row": 293565741,
+                "observe": 309614700,
+                "prefill": 76664698,
+                "prompt_projection": 850789279,
+                "query_projection": 261643271,
+                "record": 211269186,
+                "release": 252234,
+                "second_features": 797627545,
+                "second_prediction": 437795205,
+                "second_retrieval": 200336183,
+                "trace_commit": 28507744,
+                "trace_setup": 4005298
+              },
+              "total_ns": 5550045714,
+              "zero_ticks": {
+                "commit": 0,
+                "feedback": 0,
+                "first_features": 0,
+                "first_prediction": 0,
+                "first_retrieval": 0,
+                "init": 0,
+                "native_row": 0,
+                "observe": 0,
+                "prefill": 0,
+                "prompt_projection": 0,
+                "query_projection": 0,
+                "record": 0,
+                "release": 0,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 0,
+                "trace_setup": 0
+              }
+            },
+            "wall": {
+              "ms_per_request": 1157.8814255625,
+              "phase_ns": {
+                "commit": 29362608,
+                "feedback": 1935401914,
+                "first_features": 3031737372,
+                "first_prediction": 1830707034,
+                "first_retrieval": 443479915,
+                "init": 10813261,
+                "native_row": 1090040582,
+                "observe": 1159495137,
+                "prefill": 75372513,
+                "prompt_projection": 3152689720,
+                "query_projection": 601662608,
+                "record": 849801725,
+                "release": 251583,
+                "second_features": 2192340061,
+                "second_prediction": 1319083707,
+                "second_retrieval": 696445281,
+                "trace_commit": 28387559,
+                "trace_setup": 79030229
+              },
+              "total_ns": 18526102809,
+              "zero_ticks": {
+                "commit": 0,
+                "feedback": 0,
+                "first_features": 0,
+                "first_prediction": 0,
+                "first_retrieval": 0,
+                "init": 0,
+                "native_row": 0,
+                "observe": 0,
+                "prefill": 0,
+                "prompt_projection": 0,
+                "query_projection": 0,
+                "record": 0,
+                "release": 0,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 0,
+                "trace_setup": 0
+              }
+            }
+          }
+        },
+        "features": {
+          "calls": {
+            "commit": 4096,
+            "feedback": 4096,
+            "first_features": 4096,
+            "first_prediction": 4096,
+            "first_retrieval": 4096,
+            "init": 16,
+            "native_row": 4096,
+            "observe": 4096,
+            "prefill": 1008,
+            "prompt_projection": 1008,
+            "query_projection": 4096,
+            "record": 4096,
+            "release": 16,
+            "second_features": 4096,
+            "second_prediction": 4096,
+            "second_retrieval": 4096,
+            "trace_commit": 4096,
+            "trace_setup": 16
+          },
+          "times": {
+            "cpu": {
+              "ms_per_request": 478.2127443125,
+              "phase_ns": {
+                "commit": 29309572,
+                "feedback": 621257881,
+                "first_features": 793089504,
+                "first_prediction": 448882353,
+                "first_retrieval": 169416601,
+                "init": 10313788,
+                "native_row": 293925199,
+                "observe": 308190191,
+                "prefill": 78392218,
+                "prompt_projection": 2967277881,
+                "query_projection": 256932521,
+                "record": 211131072,
+                "release": 226786,
+                "second_features": 795645521,
+                "second_prediction": 435621204,
+                "second_retrieval": 199437799,
+                "trace_commit": 28345828,
+                "trace_setup": 4007990
+              },
+              "total_ns": 7651403909,
+              "zero_ticks": {
+                "commit": 0,
+                "feedback": 0,
+                "first_features": 0,
+                "first_prediction": 0,
+                "first_retrieval": 0,
+                "init": 0,
+                "native_row": 0,
+                "observe": 0,
+                "prefill": 0,
+                "prompt_projection": 0,
+                "query_projection": 0,
+                "record": 0,
+                "release": 0,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 0,
+                "trace_setup": 0
+              }
+            },
+            "thread": {
+              "ms_per_request": 478.2167323125,
+              "phase_ns": {
+                "commit": 30002776,
+                "feedback": 620989706,
+                "first_features": 792088655,
+                "first_prediction": 449206592,
+                "first_retrieval": 169711843,
+                "init": 10363929,
+                "native_row": 293665923,
+                "observe": 308502346,
+                "prefill": 79827146,
+                "prompt_projection": 2965849667,
+                "query_projection": 256924506,
+                "record": 210681332,
+                "release": 227821,
+                "second_features": 794971354,
+                "second_prediction": 435830411,
+                "second_retrieval": 200189612,
+                "trace_commit": 28421144,
+                "trace_setup": 4012954
+              },
+              "total_ns": 7651467717,
+              "zero_ticks": {
+                "commit": 0,
+                "feedback": 0,
+                "first_features": 0,
+                "first_prediction": 0,
+                "first_retrieval": 0,
+                "init": 0,
+                "native_row": 0,
+                "observe": 0,
+                "prefill": 0,
+                "prompt_projection": 0,
+                "query_projection": 0,
+                "record": 0,
+                "release": 0,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 0,
+                "trace_setup": 0
+              }
+            },
+            "wall": {
+              "ms_per_request": 1513.4015770625,
+              "phase_ns": {
+                "commit": 29217706,
+                "feedback": 1885013327,
+                "first_features": 2595390615,
+                "first_prediction": 1751073806,
+                "first_retrieval": 514750249,
+                "init": 10306939,
+                "native_row": 908854040,
+                "observe": 1332786064,
+                "prefill": 145124903,
+                "prompt_projection": 9378667342,
+                "query_projection": 756908617,
+                "record": 690107820,
+                "release": 226712,
+                "second_features": 2106565972,
+                "second_prediction": 1460424293,
+                "second_retrieval": 616736466,
+                "trace_commit": 28267025,
+                "trace_setup": 4003337
+              },
+              "total_ns": 24214425233,
+              "zero_ticks": {
+                "commit": 0,
+                "feedback": 0,
+                "first_features": 0,
+                "first_prediction": 0,
+                "first_retrieval": 0,
+                "init": 0,
+                "native_row": 0,
+                "observe": 0,
+                "prefill": 0,
+                "prompt_projection": 0,
+                "query_projection": 0,
+                "record": 0,
+                "release": 0,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 0,
+                "trace_setup": 0
+              }
+            }
+          }
+        },
+        "original": {
+          "calls": {
+            "commit": 4096,
+            "feedback": 4096,
+            "first_features": 4096,
+            "first_prediction": 4096,
+            "first_retrieval": 4096,
+            "init": 16,
+            "native_row": 4096,
+            "observe": 4096,
+            "prefill": 1008,
+            "prompt_projection": 1008,
+            "query_projection": 4096,
+            "record": 4096,
+            "release": 16,
+            "second_features": 4096,
+            "second_prediction": 4096,
+            "second_retrieval": 4096,
+            "trace_commit": 4096,
+            "trace_setup": 16
+          },
+          "times": {
+            "cpu": {
+              "ms_per_request": 621.31474075,
+              "phase_ns": {
+                "commit": 32683531,
+                "feedback": 637978498,
+                "first_features": 1871512016,
+                "first_prediction": 483093234,
+                "first_retrieval": 184671352,
+                "init": 11030121,
+                "native_row": 299860066,
+                "observe": 308444697,
+                "prefill": 81893156,
+                "prompt_projection": 2975421495,
+                "query_projection": 269026805,
+                "record": 214251611,
+                "release": 239817,
+                "second_features": 1857459984,
+                "second_prediction": 465988762,
+                "second_retrieval": 214053476,
+                "trace_commit": 29319353,
+                "trace_setup": 4107878
+              },
+              "total_ns": 9941035852,
+              "zero_ticks": {
+                "commit": 0,
+                "feedback": 0,
+                "first_features": 0,
+                "first_prediction": 0,
+                "first_retrieval": 0,
+                "init": 0,
+                "native_row": 0,
+                "observe": 0,
+                "prefill": 0,
+                "prompt_projection": 0,
+                "query_projection": 0,
+                "record": 0,
+                "release": 0,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 0,
+                "trace_setup": 0
+              }
+            },
+            "thread": {
+              "ms_per_request": 621.317923375,
+              "phase_ns": {
+                "commit": 33413419,
+                "feedback": 637701743,
+                "first_features": 1869953914,
+                "first_prediction": 484075901,
+                "first_retrieval": 184922692,
+                "init": 11073352,
+                "native_row": 299529315,
+                "observe": 308734517,
+                "prefill": 83346792,
+                "prompt_projection": 2973975080,
+                "query_projection": 269068693,
+                "record": 213776115,
+                "release": 232896,
+                "second_features": 1856022594,
+                "second_prediction": 467024280,
+                "second_retrieval": 214712303,
+                "trace_commit": 29410021,
+                "trace_setup": 4113147
+              },
+              "total_ns": 9941086774,
+              "zero_ticks": {
+                "commit": 0,
+                "feedback": 0,
+                "first_features": 0,
+                "first_prediction": 0,
+                "first_retrieval": 0,
+                "init": 0,
+                "native_row": 0,
+                "observe": 0,
+                "prefill": 0,
+                "prompt_projection": 0,
+                "query_projection": 0,
+                "record": 0,
+                "release": 0,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 0,
+                "trace_setup": 0
+              }
+            },
+            "wall": {
+              "ms_per_request": 2033.3111335,
+              "phase_ns": {
+                "commit": 246345006,
+                "feedback": 2137623046,
+                "first_features": 3883582532,
+                "first_prediction": 1767114361,
+                "first_retrieval": 746416154,
+                "init": 11024901,
+                "native_row": 1578000825,
+                "observe": 1909086117,
+                "prefill": 151175925,
+                "prompt_projection": 9991208188,
+                "query_projection": 1019497266,
+                "record": 958248630,
+                "release": 75006148,
+                "second_features": 4826985344,
+                "second_prediction": 2135109232,
+                "second_retrieval": 923792637,
+                "trace_commit": 168646496,
+                "trace_setup": 4115328
+              },
+              "total_ns": 32532978136,
+              "zero_ticks": {
+                "commit": 0,
+                "feedback": 0,
+                "first_features": 0,
+                "first_prediction": 0,
+                "first_retrieval": 0,
+                "init": 0,
+                "native_row": 0,
+                "observe": 0,
+                "prefill": 0,
+                "prompt_projection": 0,
+                "query_projection": 0,
+                "record": 0,
+                "release": 0,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 0,
+                "trace_setup": 0
+              }
+            }
+          }
+        },
+        "projection": {
+          "calls": {
+            "commit": 4096,
+            "feedback": 4096,
+            "first_features": 4096,
+            "first_prediction": 4096,
+            "first_retrieval": 4096,
+            "init": 16,
+            "native_row": 4096,
+            "observe": 4096,
+            "prefill": 1008,
+            "prompt_projection": 1008,
+            "query_projection": 4096,
+            "record": 4096,
+            "release": 16,
+            "second_features": 4096,
+            "second_prediction": 4096,
+            "second_retrieval": 4096,
+            "trace_commit": 4096,
+            "trace_setup": 16
+          },
+          "times": {
+            "cpu": {
+              "ms_per_request": 488.0457518125,
+              "phase_ns": {
+                "commit": 32296854,
+                "feedback": 638983377,
+                "first_features": 1872522640,
+                "first_prediction": 483420148,
+                "first_retrieval": 184844539,
+                "init": 11077456,
+                "native_row": 300452307,
+                "observe": 308972721,
+                "prefill": 75310624,
+                "prompt_projection": 844285114,
+                "query_projection": 272307620,
+                "record": 213961604,
+                "release": 236706,
+                "second_features": 1859193723,
+                "second_prediction": 464629614,
+                "second_retrieval": 213175628,
+                "trace_commit": 29172817,
+                "trace_setup": 3888537
+              },
+              "total_ns": 7808732029,
+              "zero_ticks": {
+                "commit": 0,
+                "feedback": 0,
+                "first_features": 0,
+                "first_prediction": 0,
+                "first_retrieval": 0,
+                "init": 0,
+                "native_row": 0,
+                "observe": 0,
+                "prefill": 0,
+                "prompt_projection": 0,
+                "query_projection": 0,
+                "record": 0,
+                "release": 0,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 0,
+                "trace_setup": 0
+              }
+            },
+            "thread": {
+              "ms_per_request": 488.0494099375,
+              "phase_ns": {
+                "commit": 33062655,
+                "feedback": 638710699,
+                "first_features": 1870923556,
+                "first_prediction": 484406309,
+                "first_retrieval": 185154066,
+                "init": 11123113,
+                "native_row": 300273011,
+                "observe": 309278283,
+                "prefill": 76251509,
+                "prompt_projection": 843348431,
+                "query_projection": 272249653,
+                "record": 213421524,
+                "release": 237243,
+                "second_features": 1857876685,
+                "second_prediction": 465441358,
+                "second_retrieval": 213905029,
+                "trace_commit": 29233667,
+                "trace_setup": 3893768
+              },
+              "total_ns": 7808790559,
+              "zero_ticks": {
+                "commit": 0,
+                "feedback": 0,
+                "first_features": 0,
+                "first_prediction": 0,
+                "first_retrieval": 0,
+                "init": 0,
+                "native_row": 0,
+                "observe": 0,
+                "prefill": 0,
+                "prompt_projection": 0,
+                "query_projection": 0,
+                "record": 0,
+                "release": 0,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 0,
+                "trace_setup": 0
+              }
+            },
+            "wall": {
+              "ms_per_request": 1502.6615595625,
+              "phase_ns": {
+                "commit": 301061099,
+                "feedback": 2198655009,
+                "first_features": 4048509832,
+                "first_prediction": 1417729749,
+                "first_retrieval": 572451519,
+                "init": 11107342,
+                "native_row": 1105555437,
+                "observe": 1794051586,
+                "prefill": 146566524,
+                "prompt_projection": 2884075196,
+                "query_projection": 727418617,
+                "record": 1557251388,
+                "release": 236660,
+                "second_features": 3614574493,
+                "second_prediction": 2790851912,
+                "second_retrieval": 709885871,
+                "trace_commit": 158719276,
+                "trace_setup": 3883443
+              },
+              "total_ns": 24042584953,
+              "zero_ticks": {
+                "commit": 0,
+                "feedback": 0,
+                "first_features": 0,
+                "first_prediction": 0,
+                "first_retrieval": 0,
+                "init": 0,
+                "native_row": 0,
+                "observe": 0,
+                "prefill": 0,
+                "prompt_projection": 0,
+                "query_projection": 0,
+                "record": 0,
+                "release": 0,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 0,
+                "trace_setup": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "S": {
+      "changes": {
+        "features_to_both": {
+          "clocks": {
+            "cpu": {
+              "domain_speedup": {
+                "Chinese": 1.6347281497853041,
+                "English": 1.6362128927142952,
+                "QA": 1.6256837603030392,
+                "math": 1.6434318584519492
+              },
+              "saved_ms_per_request": 132.17041675,
+              "speedup": 1.6349823263379393,
+              "ties": 0,
+              "wins": 16
+            },
+            "thread": {
+              "domain_speedup": {
+                "Chinese": 1.6347273138163902,
+                "English": 1.6362014989960159,
+                "QA": 1.6256635361185972,
+                "math": 1.6434295841827833
+              },
+              "saved_ms_per_request": 132.171068625,
+              "speedup": 1.6349736001182866,
+              "ties": 0,
+              "wins": 16
+            },
+            "wall": {
+              "domain_speedup": {
+                "Chinese": 1.6658262050022594,
+                "English": 1.529234691033045,
+                "QA": 1.5518166456036184,
+                "math": 1.6763066302605385
+              },
+              "saved_ms_per_request": 392.6077280625,
+              "speedup": 1.603519283076769,
+              "ties": 0,
+              "wins": 16
+            }
+          },
+          "discordant": false
+        },
+        "original_to_both": {
+          "clocks": {
+            "cpu": {
+              "domain_speedup": {
+                "Chinese": 1.9900117068548127,
+                "English": 2.0120729166722806,
+                "QA": 1.9764823510988678,
+                "math": 2.0130306606651778
+              },
+              "saved_ms_per_request": 207.6943895,
+              "speedup": 1.997819859049874,
+              "ties": 0,
+              "wins": 16
+            },
+            "thread": {
+              "domain_speedup": {
+                "Chinese": 1.9899991561304475,
+                "English": 2.0120557426528727,
+                "QA": 1.9764575992189375,
+                "math": 2.0130128025564575
+              },
+              "saved_ms_per_request": 207.694494625,
+              "speedup": 1.997801730354167,
+              "ties": 0,
+              "wins": 16
+            },
+            "wall": {
+              "domain_speedup": {
+                "Chinese": 2.011105290353558,
+                "English": 2.1895097482775703,
+                "QA": 1.868877967923116,
+                "math": 2.165496775034219
+              },
+              "saved_ms_per_request": 682.13819375,
+              "speedup": 2.0485874938909645,
+              "ties": 0,
+              "wins": 16
+            }
+          },
+          "discordant": false
+        },
+        "original_to_features": {
+          "clocks": {
+            "cpu": {
+              "domain_speedup": {
+                "Chinese": 1.2173349477808708,
+                "English": 1.2297133983185253,
+                "QA": 1.2157852587088875,
+                "math": 1.2248945098103288
+              },
+              "saved_ms_per_request": 75.52397275,
+              "speedup": 1.221921379128681,
+              "ties": 0,
+              "wins": 16
+            },
+            "thread": {
+              "domain_speedup": {
+                "Chinese": 1.2173278927386668,
+                "English": 1.2297114651755812,
+                "QA": 1.2157851580640662,
+                "math": 1.2248853385205758
+              },
+              "saved_ms_per_request": 75.523426,
+              "speedup": 1.2219168127299613,
+              "ties": 0,
+              "wins": 16
+            },
+            "wall": {
+              "domain_speedup": {
+                "Chinese": 1.2072719736995794,
+                "English": 1.431768296335528,
+                "QA": 1.204316227189436,
+                "math": 1.2918261706676235
+              },
+              "saved_ms_per_request": 289.5304656875,
+              "speedup": 1.2775571304388784,
+              "ties": 0,
+              "wins": 16
+            }
+          },
+          "discordant": false
+        },
+        "original_to_projection": {
+          "clocks": {
+            "cpu": {
+              "domain_speedup": {
+                "Chinese": 1.459132647785871,
+                "English": 1.450489232220358,
+                "QA": 1.466529381611588,
+                "math": 1.4653089278054547
+              },
+              "saved_ms_per_request": 131.0831470625,
+              "speedup": 1.46032944257763,
+              "ties": 0,
+              "wins": 16
+            },
+            "thread": {
+              "domain_speedup": {
+                "Chinese": 1.4591264757247198,
+                "English": 1.4504760787986828,
+                "QA": 1.466524974844024,
+                "math": 1.4653033548529626
+              },
+              "saved_ms_per_request": 131.0829705,
+              "speedup": 1.4603220835272286,
+              "ties": 0,
+              "wins": 16
+            },
+            "wall": {
+              "domain_speedup": {
+                "Chinese": 1.5645136655911842,
+                "English": 1.480769176084151,
+                "QA": 1.4655174071730466,
+                "math": 1.3028150396224414
+              },
+              "saved_ms_per_request": 413.9758261875,
+              "speedup": 1.4506139326678036,
+              "ties": 0,
+              "wins": 15
+            }
+          },
+          "discordant": false
+        },
+        "projection_to_both": {
+          "clocks": {
+            "cpu": {
+              "domain_speedup": {
+                "Chinese": 1.3638319380177755,
+                "English": 1.3871684614936919,
+                "QA": 1.3477277549849604,
+                "math": 1.373792667516213
+              },
+              "saved_ms_per_request": 76.6112424375,
+              "speedup": 1.3680610695101225,
+              "ties": 0,
+              "wins": 16
+            },
+            "thread": {
+              "domain_speedup": {
+                "Chinese": 1.36382910545301,
+                "English": 1.3871692005560705,
+                "QA": 1.3477149268659052,
+                "math": 1.3737857051166418
+              },
+              "saved_ms_per_request": 76.611524125,
+              "speedup": 1.3680555494502435,
+              "ties": 0,
+              "wins": 16
+            },
+            "wall": {
+              "domain_speedup": {
+                "Chinese": 1.285450766320804,
+                "English": 1.4786300144818398,
+                "QA": 1.2752342338451945,
+                "math": 1.6621674675031266
+              },
+              "saved_ms_per_request": 268.1623675625,
+              "speedup": 1.4122210243241193,
+              "ties": 0,
+              "wins": 15
+            }
+          },
+          "discordant": false
+        }
+      },
+      "interaction_ms_per_request": {
+        "cpu": -1.0872696875,
+        "thread": -1.088098125,
+        "wall": 21.368098125
+      },
+      "timings": {
+        "both": {
+          "calls": {
+            "commit": 4096,
+            "feedback": 0,
+            "first_features": 4096,
+            "first_prediction": 4096,
+            "first_retrieval": 4096,
+            "init": 16,
+            "native_row": 4096,
+            "observe": 4096,
+            "prefill": 1008,
+            "prompt_projection": 1008,
+            "query_projection": 4096,
+            "record": 4096,
+            "release": 16,
+            "second_features": 0,
+            "second_prediction": 0,
+            "second_retrieval": 0,
+            "trace_commit": 4096,
+            "trace_setup": 16
+          },
+          "times": {
+            "cpu": {
+              "ms_per_request": 208.148181875,
+              "phase_ns": {
+                "commit": 28789812,
+                "feedback": 0,
+                "first_features": 782090005,
+                "first_prediction": 439796793,
+                "first_retrieval": 165123205,
+                "init": 10746400,
+                "native_row": 272738394,
+                "observe": 296746061,
+                "prefill": 73770932,
+                "prompt_projection": 857629535,
+                "query_projection": 239665715,
+                "record": 131384716,
+                "release": 218433,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 27536832,
+                "trace_setup": 4134077
+              },
+              "total_ns": 3330370910,
+              "zero_ticks": {
+                "commit": 0,
+                "feedback": 0,
+                "first_features": 0,
+                "first_prediction": 0,
+                "first_retrieval": 0,
+                "init": 0,
+                "native_row": 0,
+                "observe": 0,
+                "prefill": 0,
+                "prompt_projection": 0,
+                "query_projection": 0,
+                "record": 0,
+                "release": 0,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 0,
+                "trace_setup": 0
+              }
+            },
+            "thread": {
+              "ms_per_request": 208.152069,
+              "phase_ns": {
+                "commit": 29436089,
+                "feedback": 0,
+                "first_features": 781082775,
+                "first_prediction": 440176600,
+                "first_retrieval": 165328144,
+                "init": 10796744,
+                "native_row": 272427470,
+                "observe": 297115991,
+                "prefill": 74688729,
+                "prompt_projection": 856714564,
+                "query_projection": 239628266,
+                "record": 131041384,
+                "release": 221082,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 27635427,
+                "trace_setup": 4139839
+              },
+              "total_ns": 3330433104,
+              "zero_ticks": {
+                "commit": 0,
+                "feedback": 0,
+                "first_features": 0,
+                "first_prediction": 0,
+                "first_retrieval": 0,
+                "init": 0,
+                "native_row": 0,
+                "observe": 0,
+                "prefill": 0,
+                "prompt_projection": 0,
+                "query_projection": 0,
+                "record": 0,
+                "release": 0,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 0,
+                "trace_setup": 0
+              }
+            },
+            "wall": {
+              "ms_per_request": 650.530544875,
+              "phase_ns": {
+                "commit": 149033818,
+                "feedback": 0,
+                "first_features": 3047549036,
+                "first_prediction": 1421654891,
+                "first_retrieval": 793185507,
+                "init": 10738082,
+                "native_row": 625394350,
+                "observe": 704613829,
+                "prefill": 73534327,
+                "prompt_projection": 2792836074,
+                "query_projection": 426941327,
+                "record": 263812964,
+                "release": 218337,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 94846414,
+                "trace_setup": 4129762
+              },
+              "total_ns": 10408488718,
+              "zero_ticks": {
+                "commit": 0,
+                "feedback": 0,
+                "first_features": 0,
+                "first_prediction": 0,
+                "first_retrieval": 0,
+                "init": 0,
+                "native_row": 0,
+                "observe": 0,
+                "prefill": 0,
+                "prompt_projection": 0,
+                "query_projection": 0,
+                "record": 0,
+                "release": 0,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 0,
+                "trace_setup": 0
+              }
+            }
+          }
+        },
+        "features": {
+          "calls": {
+            "commit": 4096,
+            "feedback": 0,
+            "first_features": 4096,
+            "first_prediction": 4096,
+            "first_retrieval": 4096,
+            "init": 16,
+            "native_row": 4096,
+            "observe": 4096,
+            "prefill": 1008,
+            "prompt_projection": 1008,
+            "query_projection": 4096,
+            "record": 4096,
+            "release": 16,
+            "second_features": 0,
+            "second_prediction": 0,
+            "second_retrieval": 0,
+            "trace_commit": 4096,
+            "trace_setup": 16
+          },
+          "times": {
+            "cpu": {
+              "ms_per_request": 340.318598625,
+              "phase_ns": {
+                "commit": 28721773,
+                "feedback": 0,
+                "first_features": 779247792,
+                "first_prediction": 438538568,
+                "first_retrieval": 165977233,
+                "init": 10722444,
+                "native_row": 273349117,
+                "observe": 296984203,
+                "prefill": 78918436,
+                "prompt_projection": 2971617633,
+                "query_projection": 237570039,
+                "record": 131641335,
+                "release": 224235,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 27508112,
+                "trace_setup": 4076658
+              },
+              "total_ns": 5445097578,
+              "zero_ticks": {
+                "commit": 0,
+                "feedback": 0,
+                "first_features": 0,
+                "first_prediction": 0,
+                "first_retrieval": 0,
+                "init": 0,
+                "native_row": 0,
+                "observe": 0,
+                "prefill": 0,
+                "prompt_projection": 0,
+                "query_projection": 0,
+                "record": 0,
+                "release": 0,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 0,
+                "trace_setup": 0
+              }
+            },
+            "thread": {
+              "ms_per_request": 340.323137625,
+              "phase_ns": {
+                "commit": 29349456,
+                "feedback": 0,
+                "first_features": 778191230,
+                "first_prediction": 439025863,
+                "first_retrieval": 166226408,
+                "init": 10779542,
+                "native_row": 273038839,
+                "observe": 297220226,
+                "prefill": 80403564,
+                "prompt_projection": 2970135575,
+                "query_projection": 237565137,
+                "record": 131345857,
+                "release": 225645,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 27577640,
+                "trace_setup": 4085220
+              },
+              "total_ns": 5445170202,
+              "zero_ticks": {
+                "commit": 0,
+                "feedback": 0,
+                "first_features": 0,
+                "first_prediction": 0,
+                "first_retrieval": 0,
+                "init": 0,
+                "native_row": 0,
+                "observe": 0,
+                "prefill": 0,
+                "prompt_projection": 0,
+                "query_projection": 0,
+                "record": 0,
+                "release": 0,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 0,
+                "trace_setup": 0
+              }
+            },
+            "wall": {
+              "ms_per_request": 1043.1382729375,
+              "phase_ns": {
+                "commit": 28634919,
+                "feedback": 0,
+                "first_features": 3329654123,
+                "first_prediction": 1065999031,
+                "first_retrieval": 570034865,
+                "init": 10714324,
+                "native_row": 559429584,
+                "observe": 783615173,
+                "prefill": 78573855,
+                "prompt_projection": 9322212391,
+                "query_projection": 579110740,
+                "record": 204317068,
+                "release": 224115,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 153620588,
+                "trace_setup": 4071591
+              },
+              "total_ns": 16690212367,
+              "zero_ticks": {
+                "commit": 0,
+                "feedback": 0,
+                "first_features": 0,
+                "first_prediction": 0,
+                "first_retrieval": 0,
+                "init": 0,
+                "native_row": 0,
+                "observe": 0,
+                "prefill": 0,
+                "prompt_projection": 0,
+                "query_projection": 0,
+                "record": 0,
+                "release": 0,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 0,
+                "trace_setup": 0
+              }
+            }
+          }
+        },
+        "original": {
+          "calls": {
+            "commit": 4096,
+            "feedback": 0,
+            "first_features": 4096,
+            "first_prediction": 4096,
+            "first_retrieval": 4096,
+            "init": 16,
+            "native_row": 4096,
+            "observe": 4096,
+            "prefill": 1008,
+            "prompt_projection": 1008,
+            "query_projection": 4096,
+            "record": 4096,
+            "release": 16,
+            "second_features": 0,
+            "second_prediction": 0,
+            "second_retrieval": 0,
+            "trace_commit": 4096,
+            "trace_setup": 16
+          },
+          "times": {
+            "cpu": {
+              "ms_per_request": 415.842571375,
+              "phase_ns": {
+                "commit": 32034012,
+                "feedback": 0,
+                "first_features": 1866902340,
+                "first_prediction": 482791246,
+                "first_retrieval": 181846949,
+                "init": 9852753,
+                "native_row": 289300198,
+                "observe": 303867938,
+                "prefill": 77916276,
+                "prompt_projection": 2978734587,
+                "query_projection": 259014930,
+                "record": 138112627,
+                "release": 247752,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 28914056,
+                "trace_setup": 3945478
+              },
+              "total_ns": 6653481142,
+              "zero_ticks": {
+                "commit": 0,
+                "feedback": 0,
+                "first_features": 0,
+                "first_prediction": 0,
+                "first_retrieval": 0,
+                "init": 0,
+                "native_row": 0,
+                "observe": 0,
+                "prefill": 0,
+                "prompt_projection": 0,
+                "query_projection": 0,
+                "record": 0,
+                "release": 0,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 0,
+                "trace_setup": 0
+              }
+            },
+            "thread": {
+              "ms_per_request": 415.846563625,
+              "phase_ns": {
+                "commit": 32709292,
+                "feedback": 0,
+                "first_features": 1864667200,
+                "first_prediction": 484422635,
+                "first_retrieval": 182120550,
+                "init": 9900895,
+                "native_row": 288985672,
+                "observe": 304137301,
+                "prefill": 79302725,
+                "prompt_projection": 2977353532,
+                "query_projection": 258956541,
+                "record": 137782186,
+                "release": 247922,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 29005201,
+                "trace_setup": 3953366
+              },
+              "total_ns": 6653545018,
+              "zero_ticks": {
+                "commit": 0,
+                "feedback": 0,
+                "first_features": 0,
+                "first_prediction": 0,
+                "first_retrieval": 0,
+                "init": 0,
+                "native_row": 0,
+                "observe": 0,
+                "prefill": 0,
+                "prompt_projection": 0,
+                "query_projection": 0,
+                "record": 0,
+                "release": 0,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 0,
+                "trace_setup": 0
+              }
+            },
+            "wall": {
+              "ms_per_request": 1332.668738625,
+              "phase_ns": {
+                "commit": 174664506,
+                "feedback": 0,
+                "first_features": 8805956202,
+                "first_prediction": 963949306,
+                "first_retrieval": 181843185,
+                "init": 9846930,
+                "native_row": 420319696,
+                "observe": 373386883,
+                "prefill": 77561990,
+                "prompt_projection": 9819801789,
+                "query_projection": 324193758,
+                "record": 138179815,
+                "release": 247724,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 28807370,
+                "trace_setup": 3940664
+              },
+              "total_ns": 21322699818,
+              "zero_ticks": {
+                "commit": 0,
+                "feedback": 0,
+                "first_features": 0,
+                "first_prediction": 0,
+                "first_retrieval": 0,
+                "init": 0,
+                "native_row": 0,
+                "observe": 0,
+                "prefill": 0,
+                "prompt_projection": 0,
+                "query_projection": 0,
+                "record": 0,
+                "release": 0,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 0,
+                "trace_setup": 0
+              }
+            }
+          }
+        },
+        "projection": {
+          "calls": {
+            "commit": 4096,
+            "feedback": 0,
+            "first_features": 4096,
+            "first_prediction": 4096,
+            "first_retrieval": 4096,
+            "init": 16,
+            "native_row": 4096,
+            "observe": 4096,
+            "prefill": 1008,
+            "prompt_projection": 1008,
+            "query_projection": 4096,
+            "record": 4096,
+            "release": 16,
+            "second_features": 0,
+            "second_prediction": 0,
+            "second_retrieval": 0,
+            "trace_commit": 4096,
+            "trace_setup": 16
+          },
+          "times": {
+            "cpu": {
+              "ms_per_request": 284.7594243125,
+              "phase_ns": {
+                "commit": 32661996,
+                "feedback": 0,
+                "first_features": 1878796369,
+                "first_prediction": 486935434,
+                "first_retrieval": 182138133,
+                "init": 11533519,
+                "native_row": 289044414,
+                "observe": 305325803,
+                "prefill": 75476408,
+                "prompt_projection": 858966636,
+                "query_projection": 262922121,
+                "record": 139255974,
+                "release": 233043,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 28988524,
+                "trace_setup": 3872415
+              },
+              "total_ns": 4556150789,
+              "zero_ticks": {
+                "commit": 0,
+                "feedback": 0,
+                "first_features": 0,
+                "first_prediction": 0,
+                "first_retrieval": 0,
+                "init": 0,
+                "native_row": 0,
+                "observe": 0,
+                "prefill": 0,
+                "prompt_projection": 0,
+                "query_projection": 0,
+                "record": 0,
+                "release": 0,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 0,
+                "trace_setup": 0
+              }
+            },
+            "thread": {
+              "ms_per_request": 284.763593125,
+              "phase_ns": {
+                "commit": 33321914,
+                "feedback": 0,
+                "first_features": 1876505054,
+                "first_prediction": 488653740,
+                "first_retrieval": 182430486,
+                "init": 11586651,
+                "native_row": 288717256,
+                "observe": 305576309,
+                "prefill": 76355195,
+                "prompt_projection": 858092109,
+                "query_projection": 262890031,
+                "record": 138893465,
+                "release": 233782,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 29083006,
+                "trace_setup": 3878492
+              },
+              "total_ns": 4556217490,
+              "zero_ticks": {
+                "commit": 0,
+                "feedback": 0,
+                "first_features": 0,
+                "first_prediction": 0,
+                "first_retrieval": 0,
+                "init": 0,
+                "native_row": 0,
+                "observe": 0,
+                "prefill": 0,
+                "prompt_projection": 0,
+                "query_projection": 0,
+                "record": 0,
+                "release": 0,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 0,
+                "trace_setup": 0
+              }
+            },
+            "wall": {
+              "ms_per_request": 918.6929124375,
+              "phase_ns": {
+                "commit": 32578954,
+                "feedback": 0,
+                "first_features": 8754035770,
+                "first_prediction": 786111272,
+                "first_retrieval": 245078673,
+                "init": 11525556,
+                "native_row": 423537735,
+                "observe": 599240572,
+                "prefill": 285166560,
+                "prompt_projection": 2864767363,
+                "query_projection": 464690773,
+                "record": 199362451,
+                "release": 232946,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 28889679,
+                "trace_setup": 3868295
+              },
+              "total_ns": 14699086599,
+              "zero_ticks": {
+                "commit": 0,
+                "feedback": 0,
+                "first_features": 0,
+                "first_prediction": 0,
+                "first_retrieval": 0,
+                "init": 0,
+                "native_row": 0,
+                "observe": 0,
+                "prefill": 0,
+                "prompt_projection": 0,
+                "query_projection": 0,
+                "record": 0,
+                "release": 0,
+                "second_features": 0,
+                "second_prediction": 0,
+                "second_retrieval": 0,
+                "trace_commit": 0,
+                "trace_setup": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "primary_sha256": "c9a4e131de509e3bcae856b7ae5c34babc75692fead7a90f290f5dcc05726b60",
+  "prompt_rows": 258048,
+  "records_sha256": "329d97ac56716c99cde7596314a9907990cddb6caf2db3192553276562eaf77a",
+  "requests": 128,
+  "source": "12517328e11d54eb1d4a8f9b25be513c47e06e6b5e728b84c2c8911932f89cc2",
+  "targets_per_cell": 4096,
+  "zero_ticks": {
+    "cpu": 0,
+    "thread": 0,
+    "wall": 0
+  }
+}
