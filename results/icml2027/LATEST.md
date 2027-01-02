@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+[The earlier-score clock stopped](../../experiments/icml2027/rate_kernel/INCIDENT.md) when one dense score exceeded the cross-shape error limit. The failure was reproduced twice. The follow-up clock is descriptive only.
+
 [Retrospective repeat analysis](../../experiments/icml2027/interruption_repeats/DESIGN.md) checks how much of the earlier gain is concentrated on long repeated phrases. The labels are computed only after all predictions are fixed.
 
 [A 270,336-token interruption](../../experiments/icml2027/interrupted/README.md) left a mean gain of 0.05569 nats over recent-only memory. The distance criterion failed on split 0. The one-page test stays closed. Both replays used the same 4K neural forecast.

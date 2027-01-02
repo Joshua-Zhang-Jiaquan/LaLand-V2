@@ -2,6 +2,10 @@
 
 [Qualification](../rate_archive/README.md) · [Paired clock design](DESIGN.md) · [Native loop](kernel.cpp) · [Wrapper](engine.py)
 
+**The original clock stopped at its numerical check.** The [incident
+report](INCIDENT.md) records two independent diagnostic replays and a
+separate timing protocol. The first clock cannot justify a larger study.
+
 Parallelize the additions across independent query rows. For a given
 query and event, keep the original order of all 160 additions, with
 FP64 accumulation followed by division by 640 and conversion to FP32.
