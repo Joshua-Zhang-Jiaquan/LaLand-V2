@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+[Second query on fixed hierarchical weights](../../experiments/icml2027/endpoint_correction/README.md) · H2 showed no resolved improvement from applying its second internal correction at 4K or 16K across 256 paired documents.
+
 [Can one more linear update improve scores?](../../experiments/icml2027/prefix_ridge/README.md) · The next comparison keeps O's candidate list fixed. It includes an independent direct solver, calibration controls and a memory reset at 4K.
 
 [How much can scoring explain?](../../experiments/icml2027/list_projection/README.md) · Applying the contextual teacher's scores to repeated words on the existing single-search list closed 61.60% of the development loss gap. A low-cost model still has to learn those scores.
