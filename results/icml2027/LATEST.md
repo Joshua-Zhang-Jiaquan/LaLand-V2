@@ -4,9 +4,10 @@
 
 ## Latest development evidence
 
-[Ridge timing plan](../../experiments/icml2027/ridge_cost/DESIGN.md)
-fixes the test of four refinement steps against an exact solve. The
-previous loss result leaves the cost question open.
+[Paired CPU timing](../../experiments/icml2027/ridge_cost/README.md)
+rules out a cost advantage for this four-step implementation. C4 took
+6.16% longer than the exact solve through scoring. E retained the
+better loss. Two steps took 16.7% less time with a larger loss penalty.
 
 **[Registered a sparse student for the contextual teacher](../../experiments/icml2027/list_student/DESIGN.md)** · Keep the candidate list and readout size fixed. Compare what the student learns about the ordering of individual words with a control that only changes their combined probability.
 
