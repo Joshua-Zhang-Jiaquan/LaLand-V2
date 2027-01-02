@@ -2,9 +2,30 @@
 
 **Active through the four-week research window.** The target is to improve both language prediction and precise retrieval beyond 262,144 tokens while retaining the cost advantages of sparse and linear attention. Compare a repeated-state reader with the strongest eligible single-pass model. Keep the two-model hierarchy and token diffusion as testable options. A negative result is a valid conclusion. The current external target is [Qwen3.5-4B](experiments/icml2027/qwen4b/README.md) with up to 1B student parameters, or 2B total for H/L. The [35B](HL.md#locked-comparison) and [9B](experiments/icml2027/iterative/COMPARISON.md) protocols are historical.
 
+## January 2 development decision
+
+Keep the original flat F2 step 11,778 checkpoint frozen. Run the
+following studies on the training and development partitions. Keep
+confirmation, scale transfer and the standalone 524K test closed.
+
+| Research question | Observations so far | Decision |
+|---|---|---|
+| Which language prediction should we try to match? | The [fixed mixture](experiments/icml2027/mixture_followup/README.md) improved loss on two familiar groups. With one internal query, [the 64-document result](experiments/icml2027/query_blend/README.md) was 2.621971 against 2.622000 with both. | Keep the full contextual and mixed distributions as quality references. Their compute and memory costs are separate questions. |
+| Can cheaper search preserve that gain? | [One 64-slot search](experiments/icml2027/sketch_trial/README.md) reached 2.963880. A change of address on a second search had no resolved advantage over an equal-work control. | [Update a small state](experiments/icml2027/competition/DESIGN.md) over the same candidates. Compare one update, two updates with fixed input probabilities and two with refreshed probabilities. Require controls using identical weights. |
+| What information is worth storing? | [Restoring aligned keys](experiments/icml2027/crossed_history/README.md) saved 0.140615 nats at a fixed 4K neural input and 16K lexical history. The direct change includes both retrieval and scoring. | [Test a compressed archive](experiments/icml2027/archive_read/DESIGN.md) and attribute the repeated-word gap to access and scoring separately. |
+| Does it use distant evidence? | An [online memory update](experiments/icml2027/vote_state/README.md) passed its ordinary 16K tests. Both comparative tests on packed 524K inputs failed. | Keep the distance claim open. Continue to separate context capacity from selective, accurate use of a distant fact. |
+| What does it cost? | [Serial replay](experiments/icml2027/sketch_stream/README.md) verifies a shared index. The [optimized implementation](experiments/icml2027/sketch_stream_fast/DESIGN.md) has only generated timing evidence so far. | Verify forecasts before timing. Count the neural prefill and decoding in a [separate service comparison](experiments/icml2027/sketch_service/DESIGN.md). |
+
+The [evidence log](results/icml2027/DAY-2027-01-02.md) records results
+and failed checks as they arrive. The same 64 histories have informed
+multiple designs. These paired intervals summarize those histories.
+They cannot substitute for replication on independent data.
+
+## Earlier decisions
+
 **January 1 decision.** [Four readers](results/icml2027/cycle-four/README.md) completed 10B positions each through 524,288. At equal estimated optimizer cost the flat two-query model reduced 16K loss by 0.419%, below the 0.5% target. Its [one-read deployment](experiments/icml2027/first_read/TABLES.md) retained a 0.401% advantage over the independently trained one-query reader. All readers recovered all 40 planted facts beyond 262,144, leaving no margin to show a comparative gain on that test. The [opening intervention](experiments/icml2027/remote_endpoint/TABLES.md) did not demonstrate better language modeling from that distance. Keep confirmation and transfer closed.
 
-The [next experiment](experiments/icml2027/state_loop/README.md) tests the predictive state with fixed conditioning. Compare a residual transition with a DDIM update at one and two steps using identical causal language targets. Treat the second query, state iteration, hierarchical writer and token diffusion as separate choices. Qualify per-width costs, optimizer state replay and training credit before another round. The [current development results](results/icml2027/LATEST.md) take precedence over the historical pilot table below.
+The [predictive-state experiment](experiments/icml2027/state_loop/README.md) tests the predictive state with fixed conditioning. Compare a residual transition with a DDIM update at one and two steps using identical causal language targets. Treat the second query, state iteration, hierarchical writer and token diffusion as separate choices. Qualify per-width costs, optimizer state replay and training credit before another round. The [current development results](results/icml2027/LATEST.md) take precedence over the historical pilot table below.
 
 **December 31 update.** [Round four](results/icml2027/DAY-2026-12-31.md) is active with seed 42 only. The main research question is whether linear attention with repeated predictive-state updates improves language likelihood and distant recall at low incremental cost.
 

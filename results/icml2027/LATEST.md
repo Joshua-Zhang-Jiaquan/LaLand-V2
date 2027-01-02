@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[State refinement at fixed retrieval cost](../../experiments/icml2027/competition/DESIGN.md)** · Compare one and two updates on a single sparse candidate list. [Current decisions](../../LONG_GOAL.md) keep quality, cost and distant evidence separate.
+
 **[One internal query preserved the fixed mixture](../../experiments/icml2027/query_blend/README.md)** · 2.621971 vs 2.622000 on the 64-document 16K panel. The mixture helped more than the second query. Its one-query cost remains unmeasured.
 
 **[Faster serial reader on generated requests](../../experiments/icml2027/sketch_stream_fast/DESIGN.md)** · The two CPU fixtures ran 3.08× and 2.71× faster. The trained-input comparison requires a full numerical audit before cost measurement.

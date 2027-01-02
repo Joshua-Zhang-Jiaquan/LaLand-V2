@@ -50,6 +50,26 @@ log probabilities in ID order. The caller supplies aligned current values.
 Never mutate the transform, scores or weights during a request. Only
 `accept` commits a new word, using the original key.
 
+## Aggregate timing checks
+
+[The paired reducer](paired.py) takes 16 complete measurements in
+registered order. Each row contains `index`, `order`, `original` and
+`optimized`. Each implementation has three clocks, and each clock
+has integer nanoseconds and phase counters. Give the reducer fresh
+measurements for both arms after all correctness checks. The recorder
+must check the ordered marks before reducing the clocks.
+
+~~~python
+from sketch_stream_fast.paired import summarize, render
+
+report = summarize(rows)
+table = render(report)
+eligible = report["process_gate"]
+~~~
+
+The gate uses integer totals and wins, so rounding the printed ratios
+cannot affect the decision. The table contains no indexed pairs.
+
 ## Changes to the implementation
 
 - Private [bindings](../confirmation_training/binding.py) reuse the
