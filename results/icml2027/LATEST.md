@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+[Mixed-precision keys](../../experiments/icml2027/rate_archive/README.md) passed all five quality checks on 64 development histories. Loss was 2.646919 against 2.639160 with exact earlier scores. The 160-byte code saves 87.5% of earlier BF16 key storage. Total inference cost remains open.
+
 [One page from the prompt](../../experiments/icml2027/prompt_route/DESIGN.md) tests reducing 23 earlier lookups to at most one per prediction. Real use is conditional on the full page posterior passing both splits. Generated tests alone give no quality or timing evidence.
 
 [Constructed interruption](../../experiments/icml2027/interrupted/DESIGN.md) fixes an assignment of 22 distractor openings per history and nine paired controls before scoring. The minimum relevant lag is 274,177 tokens. The neural forecast remains at 4K.
@@ -23,7 +25,7 @@ Qwen3.5-4B at 0.561 on 16 texts. Keep that gap separate from the
 |---|---|---|
 | Which forecast leads? | The [frozen blend](../../experiments/icml2027/query_blend/README.md) reached 2.622 nats on 64 shifted histories. One internal query preserved its gain. | Include both external forecasts in the cost. |
 | Is the memory operation cheaper? | [Updating an inverse](../../experiments/icml2027/ridge_inverse_cost/README.md) saved a median 21.5% of CPU time within one operation. | Measure the complete path with neural inference and search. |
-| What needs storing? | [40-byte codes](../../experiments/icml2027/dot_code/README.md) lost 0.0444 nats against exact earlier products. | Check the [mixed 160-byte code](../../experiments/icml2027/rate_archive/DESIGN.md) on the same histories. |
+| What needs storing? | [40-byte codes](../../experiments/icml2027/dot_code/README.md) lost 0.0444 nats against exact earlier products. | The [160-byte code](../../experiments/icml2027/rate_archive/TABLES.md) lost 0.00776 on those histories. Measure the cost of reading it. |
 | When do passages help? | [Ordinary 16K](../../experiments/icml2027/passage_read/README.md) improved on a simpler predictor. At [packed 524K](../../experiments/icml2027/passage_trust/README.md) the unchanged predictor beat early stopping on 19 of 20 pairs. [Adding passages to an aligned archive](../../experiments/icml2027/passage_overlap/README.md) also raised loss on a different cut. | Leave the passage addition off. Require robust gains against both a crop and an exchanged opening. |
 
 The original screen rankings below use a different comparison. The
