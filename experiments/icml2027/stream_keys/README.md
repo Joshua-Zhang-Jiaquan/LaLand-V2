@@ -20,6 +20,58 @@ conditions on a prompt. This change removes the need to expose
 its prompt **states** to the semantic search. The storage reduction
 is small because most persistent bytes belong to shared tables.
 
+## End-to-end CPU result
+
+[All times and ratios](SERIAL.md) · [Aggregate records](serial-summary.json) · [Timing protocol](SERVICE.md)
+
+**R0 met all four process CPU limits. It missed the separate
+language-quality criteria.** Starting with empty local memory made
+the prompt inexpensive. On these short forced continuations, the
+learned lexical reader GL matched its cost closely and scored better.
+Keep GL as the low-cost reference.
+
+| Path | Median prompt, ms | Median through release, ms | Nats per token | Correct of 528 |
+|---|---:|---:|---:|---:|
+| N4 · native F2 | 130 | 3,488 | 3.906674 | 180 |
+| C16 · calibrated copy | 134 | 3,394 | 3.560947 | 202 |
+| GL · learned lexical | 135 | 3,683 | 3.485236 | 202 |
+| R0 · add continuation keys | 134 | 3,685 | 3.495943 | 200 |
+
+| Process CPU ratio | Through 8 accepted | Through release |
+|---|---:|---:|
+| R0 / N4 | 1.063 [1.041, 1.080] | 1.066 [1.055, 1.077] |
+| R0 / C16 | 1.087 [1.077, 1.097] | 1.094 [1.084, 1.102] |
+
+The two rows show medians of within-document ratios with central
+98.75% intervals. Every individual ratio at both cuts was at most
+1.30. Relative to GL, R0 used 1.007 times the CPU time through
+release, with a descriptive 95% interval of [0.996, 1.014]. R0
+added 0.010707 nats of loss compared with GL [0.003166, 0.018568]
+and cost two net correct predictions. Its loss was 0.065005 nats
+lower than C16 and 0.410732 lower than N4. The accuracy difference
+against GL remains unresolved.
+
+The serial timing set used the first 33 supplied continuation IDs
+on 16 familiar histories. The longer offline comparison below used
+256 per history across all 64, with a different neural execution.
+One cannot infer the serial quality of a 256-token continuation
+from either measurement alone.
+
+### Checks
+
+All 64 requests used new state on one prepared F2 BF16 CPU replica
+at step 11,778, with both internal queries active. R0 occupied
+7,295,576 logical index bytes. Fresh measurements used the same
+counterbalanced schedule as the [four-reader study](../sketch_service/README.md),
+with R0 taking GR's place. No prior timings entered the analysis.
+The authenticated controls from both prior experiments matched.
+Independent prefill and emission witnesses reconciled the states and
+decisions. R0's timed and untimed losses were identical. No group was
+interrupted. Two reductions agreed byte for byte. An independent
+calculation verified the four decisions and 678 quantities to a
+scaled discrepancy below 1.4 × 10⁻¹⁶. This one-thread experiment
+cannot establish GPU latency or free-generation performance.
+
 ## Development result
 
 [Paired estimates](TABLES.md) · [Reproducible aggregate](result.json)
