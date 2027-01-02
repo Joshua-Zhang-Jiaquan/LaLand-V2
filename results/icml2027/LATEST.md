@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Two solver iterations helped, with a small effect](../../experiments/icml2027/prefix_ridge/README.md)** · T gained 0.007500 nats over the original one-update reader. Keep that original reader under the registered rule. An exact solve gained 0.011907 nats and 21 hits on this panel. The contribution of older memory needs a separate check.
+
 **[Can we skip the expensive prompt work?](../../experiments/icml2027/stream_keys/README.md)** · R0 keeps the lexical index and adds semantic keys only during the continuation. The protocol measures early and late language quality separately and charges the entire request in a fresh CPU comparison.
 
 **[First-occurrence analysis registered](../../experiments/icml2027/unseen_pool/DESIGN.md)** · This analysis separates the probability that a token is new to the document from the probability of the correct ID among those new tokens. It uses the existing development panel.
