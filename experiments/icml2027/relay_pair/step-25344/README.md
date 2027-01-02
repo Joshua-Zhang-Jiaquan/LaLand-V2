@@ -8,6 +8,8 @@ For Follow and Credit the simultaneous loss intervals include zero.
 The individual loss intervals exclude zero. Use the simultaneous family
 when comparing across the readers.
 
+![All four trained readers improve top-choice accuracy. Loss reduction estimates are negative. Follow and Credit have simultaneous loss intervals spanning zero.](changes.svg)
+
 | Trained reader vs frozen contextual | Net hits | Accuracy change in points [joint 95%] | Loss reduction in nats [joint 95%] |
 |---|---:|---:|---:|
 | Plain | +129 | +0.7874 [0.2374, 1.3373] | −0.039774 [−0.059348, −0.020199] |
@@ -48,6 +50,18 @@ of systems on a reused 16K panel under one training seed.
 
 ## Verification
 
+Recreate the [paired figure](changes.svg) entirely from the pinned
+aggregate. The [generator](../endpoint_figure.py) checks both families
+of 12 comparisons. It requires only the Python standard library.
+
+~~~bash
+cd experiments/icml2027/relay_pair
+python -I -B endpoint_figure.py --check
+python -I -B tests/test_endpoint_figure.py
+~~~
+
+Use `--write` to regenerate the SVG.
+
 The [ingest code](../ingest.py) checks the original manifest, checkpoint,
 step 2,048 aggregate, all history and suffix bytes, domain order and
 frozen predictions. It uses the second external read at the registered
@@ -55,8 +69,8 @@ common endpoint, irrespective of any earlier better checkpoint.
 The screen reports document summaries. Net extra hits cannot be
 decomposed into individual corrections and regressions here.
 
-With the authorized private source directories, run from the experiments
-directory and supply a fresh output location.
+With the authorized private source directories, run from
+`experiments/icml2027` and supply a fresh output location.
 
 ~~~bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1

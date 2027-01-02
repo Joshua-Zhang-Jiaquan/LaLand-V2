@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+[Which predictions improved?](../../experiments/icml2027/relay_pair/step-25344/README.md) · The new chart shows paired accuracy and loss for each reader. The [service follow-up](../../experiments/icml2027/sketch_service_pair/DESIGN.md) defines how to measure complete requests if the lookup change qualifies.
+
 **[All four Relay9 training jobs finished](cycle-four/relay9-25344/README.md)** · Follow scored 2.657467 loss. Credit reached 51.758% accuracy. [Against frozen contextual](../../experiments/icml2027/relay_pair/step-25344/README.md), Credit gained 228 correct predictions, with no demonstrated loss reduction.
 
 **[Matched rerankers and independent checks](../../experiments/icml2027/competition/README.md)** · The three paths passed generated gradient checks. All reuse the original bounded list. Their scores on trained inputs are pending.
