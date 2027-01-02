@@ -1,0 +1,134 @@
+{
+  "binding": {
+    "archive": "8090da9040419ce18d1a5b2d703bd0fd7f4bd534657f3634e3bb24425cb76187",
+    "implementation": "24609e6d10bc4b42bafb920e27a07fcc80b19688cf777b6fd0bad542a6a47681",
+    "methods": [
+      "aligned",
+      "rotated",
+      "control"
+    ],
+    "parameters": 6,
+    "penalty": 0.0001,
+    "reader": "8ab309b20031bbb8b28d92287d09b5bba2ab0a34766a4043bc3ff2a5e4318529",
+    "records": "332bcb7937c9f31a9511b7110a1e75ae24d23127fb525a8d73412d3ff4d7aa90",
+    "source": {
+      "binding": {
+        "archive": "7f35eeae56132d89c4d919c1e8bc03f89c3ae2684687287eb8813d5bcdbe2736",
+        "checkpoint": "1b8ba7e38e901de706ecb6e195def900448269bbdb3c4d4db685cbd8920559a5",
+        "development_neural": 4096,
+        "fits": 192,
+        "indices": "057afeb21317d0f91d3768af43edda9ac77c9b7ad908a29af2e8a78a968f1ce1",
+        "lexical": "5a979ecfcea1a327f10c6d2e078a93c98e77a05731fe6e690efdc7b967a661e4",
+        "lexical_width": 16384,
+        "model": "F2",
+        "numpy": "1.26.4",
+        "penalty": 0.0001,
+        "positions": 10000000000,
+        "producer": "9ad00b01de401447e37ddad89d23c8e9f422cdb1279238af0a4e05324ceed966",
+        "release": "6107206af17695f512871a712f20f1ec8e263ef3d974730b819f7ae79b389698",
+        "rows": 49152,
+        "scipy": "1.14.1",
+        "seed": 42,
+        "source": "ff08f0d0150f430d5d8b575caa2639c9c7a05b58c6d433b1bd9c4479037b0496",
+        "step": 11778,
+        "suffix": 256,
+        "table": "62561200204b43cd3aa254686fc100d69537028aaf034368784ba5d57a1a4ac3",
+        "threads": 1,
+        "training_neural": 16384
+      },
+      "folds": {
+        "L_even": {
+          "adjusted": 0,
+          "candidates": 437371,
+          "coefficients": "6a783efe9139d7e30578ef92b0fec7eedc57481e7c617457271e4a719cd3350c",
+          "evaluations": 256,
+          "infinity_norm": 1.3062580857572373e-07,
+          "inputs": "95516d4e0a6381ad11c8074d71fa455b098f54e7690729689dddd0ce7cab571f",
+          "iterations": 235,
+          "loss": 3.5156704146797817,
+          "maximum_adjustment": 0.0,
+          "parameters": 40,
+          "penalized": 3.523070812894068,
+          "positions": 24576,
+          "rows": 96
+        },
+        "L_odd": {
+          "adjusted": 0,
+          "candidates": 440870,
+          "coefficients": "c0a569a971ad0336d776ea05bff1dbeb3805ab4726a9b04f8e834a8f697ed71a",
+          "evaluations": 267,
+          "infinity_norm": 8.466636569743176e-07,
+          "inputs": "3362919884b52ab46091f9a5608dcf78e5e870f00e3f5c282907711f974734dc",
+          "iterations": 246,
+          "loss": 3.540737925693717,
+          "maximum_adjustment": 0.0,
+          "parameters": 40,
+          "penalized": 3.548557604033539,
+          "positions": 24576,
+          "rows": 96
+        }
+      },
+      "records": "c6bdb87e72478548f9eb51a1ab4c817fbcfd26e80cc891a272d583cff0d3d397"
+    },
+    "work": {
+      "breadth": 32,
+      "documents": 192,
+      "entries": 878241,
+      "exposed": 136287,
+      "identical": 0,
+      "indices": 196227,
+      "maximum": 0.0,
+      "multiple": 29363,
+      "positions": 49152,
+      "rows": 35159
+    }
+  },
+  "fits": {
+    "aligned": {
+      "arm": "aligned",
+      "candidates": 878241,
+      "clipped": 0,
+      "coefficients": "3c866916b395d5a1ca1975430e409a3239d6d4e06b930d909b4307f5ad3661b8",
+      "evaluations": 28,
+      "infinity_norm": 2.3045798920790818e-08,
+      "iterations": 24,
+      "loss": 3.527688106940009,
+      "norm": 2.2239281795944676,
+      "parameters": 6,
+      "penalized": 3.5279353997674083,
+      "positions": 49152,
+      "rows": 192
+    },
+    "control": {
+      "arm": "control",
+      "candidates": 878241,
+      "clipped": 0,
+      "coefficients": "783740da9654ebc6e8ece7321bf163c841d66a3f2a6ee8de53fb8a79d94405de",
+      "evaluations": 19,
+      "infinity_norm": 3.0714731010851072e-09,
+      "iterations": 15,
+      "loss": 3.5267238603411637,
+      "norm": 3.7231517571604735,
+      "parameters": 6,
+      "penalized": 3.527416953291506,
+      "positions": 49152,
+      "rows": 192
+    },
+    "rotated": {
+      "arm": "rotated",
+      "candidates": 878241,
+      "clipped": 0,
+      "coefficients": "2c19e2bc81e80b8bbc4a9379065d7b3a457d549b177bc275da7c4eaeccd7ba28",
+      "evaluations": 27,
+      "infinity_norm": 1.678391398322735e-08,
+      "iterations": 21,
+      "loss": 3.5287513544714764,
+      "norm": 1.860155481331306,
+      "parameters": 6,
+      "penalized": 3.5289243633922127,
+      "positions": 49152,
+      "rows": 192
+    }
+  },
+  "records": "8fea14dfd71a6ca360607521fd1071a85cb2371f22f130597dd16428d026f629"
+}

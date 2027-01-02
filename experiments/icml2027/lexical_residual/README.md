@@ -9,7 +9,49 @@ query and the estimated keys of recent prompt positions that offered
 that candidate. It cannot introduce or delete a word. Changing the
 score of some words can still change the normalizer for all words.
 
-## Generated checks
+## A small gain fell short of the target
+
+[All paired comparisons](TABLES.md) · [Fit record](registration.json) · [Training validation](training-validation.json) · [Development result](result.json)
+
+The aligned correction A reduced loss by 0.003984 nats per token on
+64 reused 16K histories. Its simultaneous 95% interval was
+[0.001496, 0.006472], entirely below the 0.010 target. It fixed
+61 predictions and broke 47. A six-weight correction using only
+lexical variables (C) beat A by 0.005263 [0.002505, 0.008020].
+The decision is to stop before timing A. C was a diagnostic control
+and would require a separate evaluation before selection.
+
+| Reader | 48 training-validation histories, NLL | 64 development histories, NLL | Development hits / 16,384 |
+|---|---:|---:|---:|
+| Original lexical (GL) | 3.643494 | 3.004065 | 7,522 |
+| Aligned (A) | 3.642691 | 3.000081 | 7,536 |
+| Lexical variables (C) | 3.640663 | 2.994818 | 7,554 |
+| Rotated and fitted (B) | 3.642862 | 3.003293 | 7,521 |
+| Neural prompt states (GS) | Outside this check | 2.974253 | 7,597 |
+
+The two columns use different histories and neural context lengths.
+Each fitting and training-validation example used a 16K neural trace.
+Each development example used a 4K neural trace and 16K lexical
+history. The improvement of A over rotating and refitting was 0.003213,
+below the required 0.005. Using the aligned coefficients with rotated
+keys cost 0.006419. The gap to GS was 0.025828.
+
+The two upstream fits used 96 histories each. Opposite-fold scoring
+covered all 878,241 candidates and 49,152 fitting positions. On the
+development panel, 49,294 of 291,852 entries had prompt evidence.
+Across 70 edits, 7,050 prefix positions agreed exactly. The independent
+calculation of all eight joint limits differed by at most 8.33 × 10⁻¹⁷.
+All fits, records and reductions reproduced twice.
+
+Two checks initially stopped the private replay. The training receipt
+reader assumed the development limit of 64 histories. Its training
+copy now checks all 192. The reducer also treated the earlier study's
+A and B as shared paths because their labels matched. Only GL, GS
+and PS are shared. All three matched the earlier aggregate and
+per-target records exactly. Both fixes preserved the protocol,
+archived scores and decision thresholds.
+
+## Verification
 
 Run from the repository root with the original NumPy, SciPy, C++17
 and pytest environment.
@@ -21,7 +63,7 @@ python -B -m pytest -p no:cacheprovider --import-mode=importlib -q \
   experiments/icml2027/lexical_residual/tests
 ```
 
-The tests use generated histories. The production comparison requires
+Tests use generated histories and the published aggregates. The production comparison requires
 the original authenticated fitting histories, the frozen lexical
 head, the [PS tables](../prompt_codes/README.md) and the aligned
 [development traces](../sketch_local/README.md). Keep the split

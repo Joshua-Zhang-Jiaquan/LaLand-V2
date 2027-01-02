@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+[Prompt agreement on fixed lexical candidates](../../experiments/icml2027/lexical_residual/README.md) gained 0.00398 nats over GL, below the 0.010 target. Lexical variables alone performed better. Timing and promotion stay closed.
+
 [Earlier passage retrieval](../../experiments/icml2027/passage_read/README.md) lowered loss by 0.01088 nats over the adaptive reader on 120 ordinary 16K pairs. All 20 packed 524K pairs favored leaving it off. These are reused development histories.
 
 [Two-bit event addresses](../../experiments/icml2027/dot_code/README.md) retained some useful information on 64 familiar histories. They lost 0.04441 nats to exact dot products and missed both retention checks.
