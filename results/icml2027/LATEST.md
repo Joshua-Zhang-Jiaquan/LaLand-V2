@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+[Compressing earlier keys](../../experiments/icml2027/archive_report/README.md) · Content grouping helped on 61 of 64 histories against omitting older semantic keys. It missed the retention target. Storing the earlier write surprise in one byte passed its separate check.
+
 [Second query on fixed hierarchical weights](../../experiments/icml2027/endpoint_correction/README.md) · H2 showed no resolved improvement from applying its second internal correction at 4K or 16K across 256 paired documents.
 
 [Can one more linear update improve scores?](../../experiments/icml2027/prefix_ridge/README.md) · The next comparison keeps O's candidate list fixed. It includes an independent direct solver, calibration controls and a memory reset at 4K.
