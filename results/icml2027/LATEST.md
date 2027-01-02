@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+[Prefix-based stopping](../../experiments/icml2027/passage_trust/README.md) preserves the adaptive reader's sparse increments and bounds the extra loss on each 256-token suffix. The design fixes twelve paired comparisons per panel before scoring.
+
 [Prompt agreement on fixed lexical candidates](../../experiments/icml2027/lexical_residual/README.md) gained 0.00398 nats over GL, below the 0.010 target. Lexical variables alone performed better. Timing and promotion stay closed.
 
 [Earlier passage retrieval](../../experiments/icml2027/passage_read/README.md) lowered loss by 0.01088 nats over the adaptive reader on 120 ordinary 16K pairs. All 20 packed 524K pairs favored leaving it off. These are reused development histories.
