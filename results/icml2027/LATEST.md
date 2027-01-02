@@ -4,6 +4,11 @@
 
 ## Latest development evidence
 
+[Regional memory study](../../experiments/icml2027/region_trust/DESIGN.md)
+compares trust in contiguous and interleaved positions on existing
+16K and packed 524K development inputs. The distance criterion also
+requires a positive gain after omitting the three most favorable pairs.
+
 [Paired CPU timing](../../experiments/icml2027/ridge_cost/README.md)
 rules out a cost advantage for this four-step implementation. C4 took
 6.16% longer than the exact solve through scoring. E retained the
