@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+[Retrospective repeat analysis](../../experiments/icml2027/interruption_repeats/DESIGN.md) checks how much of the earlier gain is concentrated on long repeated phrases. The labels are computed only after all predictions are fixed.
+
 [A 270,336-token interruption](../../experiments/icml2027/interrupted/README.md) left a mean gain of 0.05569 nats over recent-only memory. The distance criterion failed on split 0. The one-page test stays closed. Both replays used the same 4K neural forecast.
 
 [The compiled reader study](../../experiments/icml2027/rate_kernel/DESIGN.md) fixes the CPU timing comparison with dense scores after the quality decision. It includes query projection and table formation for a single lookup and a batch of 258.
