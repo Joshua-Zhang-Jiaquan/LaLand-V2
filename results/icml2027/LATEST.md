@@ -4,6 +4,11 @@
 
 ## Latest development evidence
 
+[The next CPU measurement](../../experiments/icml2027/ridge_inverse_cost/DESIGN.md)
+pairs both inverse readers, two iterations and a direct solve on all
+64 histories. The primary test charges every prompt build and the
+common readout. No measured speedup follows from the algorithm alone.
+
 [The streaming inverse](../../experiments/icml2027/ridge_inverse/README.md)
 retained 7,860 correct predictions with and without a correction.
 Correcting the direction matched the direct solver’s loss within
