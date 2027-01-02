@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+[One page from the prompt](../../experiments/icml2027/prompt_route/DESIGN.md) tests reducing 23 earlier lookups to at most one per prediction. Real use is conditional on the full page posterior passing both splits. Generated tests alone give no quality or timing evidence.
+
 [Constructed interruption](../../experiments/icml2027/interrupted/DESIGN.md) fixes an assignment of 22 distractor openings per history and nine paired controls before scoring. The minimum relevant lag is 274,177 tokens. The neural forecast remains at 4K.
 
 [Selective precision](../../experiments/icml2027/sparse_keys/DESIGN.md) will test a second read at half the key-byte lookups of a complete scan. The controls include reading the first 80 bytes everywhere and refining a fixed fraction without ranking.
