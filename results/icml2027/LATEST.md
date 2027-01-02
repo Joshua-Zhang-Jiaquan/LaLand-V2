@@ -4,6 +4,10 @@
 
 ## Latest development evidence
 
+**[One decoder and two probability readers](../../experiments/icml2027/mixture_transfer/README.md)** · A fixed 75% contextual and 25% Credit mixture scored **2.62200 nats**. It beat frozen contextual F2 on 55 of 64 reused documents. Nearby weights remain unresolved. [A separate 112-byte posterior](../../experiments/icml2027/mass_feedback/README.md) improved predictions on unseen words but increased overall loss.
+
+**[Four trained readers at step 6,400](cycle-four/relay9-6400/README.md)** · Follow and Credit are close at **2.67620** and **2.67667** nats. Their ranking remains uncertain. All four native predictions have deteriorated since step zero. [The next matched comparison](../../experiments/icml2027/sketch_trial/DESIGN.md) holds the search budget fixed and tests whether changing a query retrieves more useful evidence.
+
 **[Credit leads at 4,096](cycle-four/relay9-4096/README.md)** · Among the four trained readers, Credit reached 2.68082 nats and 51.42% top one. Its loss leads over all three alternatives survived adjustment at this step. QR7 F1 still averages below abstention on [command tasks](cycle-four/qr7-61440/README.md).
 
 **[More correct top choices and higher loss](../../experiments/icml2027/relay_pair/step-2048/README.md)** · Credit got 111 more tokens right than offline F2 with contextual reading, but lost 0.04791 nats per target. A [separate history breakdown](../../experiments/icml2027/history_strata/README.md) shows where the offline system improves on calibrated copy and what it gives up on unseen words.
