@@ -1,0 +1,5169 @@
+{
+  "base": "416ef1a048b178ac7aecd3acb2a2b22022a2e533e3848a96a05661cc92e9f075",
+  "binding": {
+    "admission": "7207e0377f451e0f745ff0ad1f5b14a9ae401e9209d5b1e80d77cf3d5dc19cad",
+    "amendment": "d8e80dce7fffc29aaa5561e05ef2aa1115b88cebccbdcc3202f9fbf7118d3dff",
+    "coefficients": "3589b7a8cc62d199ba1cdd20f68ce05d5e41c71644d8575741ee9d5b2e83a122",
+    "first_prefix": "f9bc7be105c1f4db25f6859561425a07558e522d8703644875bc3549e6ae4c71",
+    "fit": "2805055a35a59dad8fe65211799d4a41556dc6c00948c544d65b49da75443972",
+    "frequency": "57bee0bc42266839debb1d8d96478aa3c05989a75470d9225d25cab1e272580e",
+    "layout": "3e09614bbdeacded5d342bd1d21e42b2dd4c46cfed471541ad2712a2cdaf1033",
+    "measurement": "0f2e63064fd6e1034983fe42b33ee6025404ddd217a9609637a625efce835fbf",
+    "model": "1b8ba7e38e901de706ecb6e195def900448269bbdb3c4d4db685cbd8920559a5",
+    "prefix": "de966dd35e4ab4ad0942754ef96b67b54b5b417e2d18065c04cb920debe61f27",
+    "seed": 42,
+    "source": "f338651082de868258ca7d8a6d41e0c08296ba2132f95239d7012c1251b8d9c5",
+    "step": 11778,
+    "targets": "b3f2dfcceaaa136553b8755f9e5b7d0d74e98ad469f3908dede69779f44db772",
+    "transform": "128a66244b0ab8abe5809be1ad232b0414ef655d951a7d0adb9e1ee55df4e78e"
+  },
+  "controls": {
+    "answers": 16384,
+    "changed_addresses": 14847,
+    "controls": {
+      "F": {
+        "candidates": 707273,
+        "clipped": 0,
+        "distinct": 553876,
+        "index_bytes": 7424072,
+        "maximum_candidates": 83,
+        "maximum_loss_error": 0.0,
+        "maximum_repair": 0.0,
+        "native_ties": 173,
+        "postings": 1070410,
+        "probability_repairs": 0,
+        "rounding_changes": 0,
+        "unique": 902329,
+        "zero_clipped": 0
+      },
+      "L": {
+        "candidates": 292039,
+        "clipped": 0,
+        "distinct": 81428,
+        "index_bytes": 7424072,
+        "maximum_candidates": 32,
+        "maximum_loss_error": 0.0,
+        "maximum_repair": 0.0,
+        "native_ties": 173,
+        "postings": 193118,
+        "probability_repairs": 0,
+        "rounding_changes": 0,
+        "unique": 149191,
+        "zero_clipped": 0
+      },
+      "R": {
+        "candidates": 705699,
+        "clipped": 0,
+        "distinct": 553079,
+        "index_bytes": 7424072,
+        "maximum_candidates": 83,
+        "maximum_loss_error": 0.0,
+        "maximum_repair": 0.0,
+        "native_ties": 173,
+        "postings": 1090608,
+        "probability_repairs": 0,
+        "rounding_changes": 0,
+        "unique": 906223,
+        "zero_clipped": 0
+      },
+      "S": {
+        "candidates": 516668,
+        "clipped": 0,
+        "distinct": 344117,
+        "index_bytes": 7424072,
+        "maximum_candidates": 58,
+        "maximum_loss_error": 0.0,
+        "maximum_repair": 0.0,
+        "native_ties": 173,
+        "postings": 629502,
+        "probability_repairs": 0,
+        "rounding_changes": 0,
+        "unique": 541173,
+        "zero_clipped": 0
+      }
+    }
+  },
+  "counts": {
+    "candidate_changes": 13680,
+    "code_changes": 14847,
+    "key_changes": 14227,
+    "occupied": {
+      "F": 443632,
+      "P": 376302,
+      "R": 463894
+    },
+    "placebo_same_keys_on_active": 0,
+    "posting_changes": 14193,
+    "table_posting_changes": [
+      8165,
+      8402,
+      8342,
+      8288
+    ],
+    "tables": [
+      8218,
+      8446,
+      8398,
+      8334
+    ],
+    "targets": 16384
+  },
+  "crosschecks": [
+    {
+      "constant": 0,
+      "critical": 2.63977678916138,
+      "effects": 7,
+      "maximum": 3.3306690738754696e-16
+    },
+    {
+      "constant": 0,
+      "critical": 2.6812578990472566,
+      "effects": 13,
+      "maximum": 6.938893903907228e-17
+    }
+  ],
+  "intervention": {
+    "checks": {
+      "address": false,
+      "distant_lookup": false
+    },
+    "coverage": {
+      "all": {
+        "domains": {
+          "Chinese": {
+            "targets": 4096
+          },
+          "English": {
+            "targets": 4096
+          },
+          "QA": {
+            "targets": 4096
+          },
+          "math": {
+            "targets": 4096
+          }
+        },
+        "targets": 16384
+      },
+      "changed": {
+        "domains": {
+          "Chinese": {
+            "targets": 3327
+          },
+          "English": {
+            "targets": 3487
+          },
+          "QA": {
+            "targets": 3757
+          },
+          "math": {
+            "targets": 3656
+          }
+        },
+        "targets": 14227
+      },
+      "early": {
+        "domains": {
+          "Chinese": {
+            "targets": 306
+          },
+          "English": {
+            "targets": 322
+          },
+          "QA": {
+            "targets": 134
+          },
+          "math": {
+            "targets": 208
+          }
+        },
+        "targets": 970
+      },
+      "f_only": {
+        "domains": {
+          "Chinese": {
+            "targets": 11
+          },
+          "English": {
+            "targets": 13
+          },
+          "QA": {
+            "targets": 12
+          },
+          "math": {
+            "targets": 12
+          }
+        },
+        "targets": 48
+      },
+      "found_f": {
+        "domains": {
+          "Chinese": {
+            "targets": 3063
+          },
+          "English": {
+            "targets": 3109
+          },
+          "QA": {
+            "targets": 3671
+          },
+          "math": {
+            "targets": 3497
+          }
+        },
+        "targets": 13340
+      },
+      "found_r": {
+        "domains": {
+          "Chinese": {
+            "targets": 3065
+          },
+          "English": {
+            "targets": 3119
+          },
+          "QA": {
+            "targets": 3671
+          },
+          "math": {
+            "targets": 3496
+          }
+        },
+        "targets": 13351
+      },
+      "postings": {
+        "domains": {
+          "Chinese": {
+            "targets": 3313
+          },
+          "English": {
+            "targets": 3479
+          },
+          "QA": {
+            "targets": 3752
+          },
+          "math": {
+            "targets": 3649
+          }
+        },
+        "targets": 14193
+      },
+      "r_only": {
+        "domains": {
+          "Chinese": {
+            "targets": 13
+          },
+          "English": {
+            "targets": 23
+          },
+          "QA": {
+            "targets": 12
+          },
+          "math": {
+            "targets": 11
+          }
+        },
+        "targets": 59
+      },
+      "recent": {
+        "domains": {
+          "Chinese": {
+            "targets": 3401
+          },
+          "English": {
+            "targets": 3374
+          },
+          "QA": {
+            "targets": 3830
+          },
+          "math": {
+            "targets": 3569
+          }
+        },
+        "targets": 14174
+      },
+      "unseen": {
+        "domains": {
+          "Chinese": {
+            "targets": 389
+          },
+          "English": {
+            "targets": 400
+          },
+          "QA": {
+            "targets": 132
+          },
+          "math": {
+            "targets": 319
+          }
+        },
+        "targets": 1240
+      }
+    },
+    "critical": 2.681257899047256,
+    "diagnostics": [
+      {
+        "control": "FF",
+        "groups": {
+          "all": {
+            "control_hit_rate": 0.46258544921875,
+            "control_hits": 7579,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.421875,
+                "control_hits": 1728,
+                "gain": -0.0009755973364274533,
+                "hit_change_pp": 0.09765625,
+                "hit_rate": 0.4228515625,
+                "hits": 1732,
+                "nll": 3.5965316202397313,
+                "regressions": 7,
+                "targets": 4096,
+                "wins": 11
+              },
+              "English": {
+                "control_hit_rate": 0.405517578125,
+                "control_hits": 1661,
+                "gain": 0.005871234763710924,
+                "hit_change_pp": 0.0732421875,
+                "hit_rate": 0.40625,
+                "hits": 1664,
+                "nll": 3.41236623639497,
+                "regressions": 19,
+                "targets": 4096,
+                "wins": 22
+              },
+              "QA": {
+                "control_hit_rate": 0.520263671875,
+                "control_hits": 2131,
+                "gain": -0.003793286396697349,
+                "hit_change_pp": -0.0732421875,
+                "hit_rate": 0.51953125,
+                "hits": 2128,
+                "nll": 2.24138790974074,
+                "regressions": 29,
+                "targets": 4096,
+                "wins": 26
+              },
+              "math": {
+                "control_hit_rate": 0.502685546875,
+                "control_hits": 2059,
+                "gain": -0.0010457183246370646,
+                "hit_change_pp": -0.1953125,
+                "hit_rate": 0.500732421875,
+                "hits": 2051,
+                "nll": 2.58126277155654,
+                "regressions": 21,
+                "targets": 4096,
+                "wins": 13
+              }
+            },
+            "gain": 1.4158176487264265e-05,
+            "hit_change_pp": -0.0244140625,
+            "hit_rate": 0.46234130859375,
+            "hits": 7575,
+            "nll": 2.9578871344829953,
+            "regressions": 76,
+            "targets": 16384,
+            "wins": 72
+          },
+          "changed": {
+            "control_hit_rate": 0.488999789133338,
+            "control_hits": 6957,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.46558461076044483,
+                "control_hits": 1549,
+                "gain": -0.0012010960895722407,
+                "hit_change_pp": 0.12022843402464684,
+                "hit_rate": 0.4667868951006913,
+                "hits": 1553,
+                "nll": 3.2859399952879835,
+                "regressions": 7,
+                "targets": 3327,
+                "wins": 11
+              },
+              "English": {
+                "control_hit_rate": 0.43131631775164897,
+                "control_hits": 1504,
+                "gain": 0.006896638254132475,
+                "hit_change_pp": 0.08603383997705764,
+                "hit_rate": 0.43217665615141954,
+                "hits": 1507,
+                "nll": 3.193908569979903,
+                "regressions": 19,
+                "targets": 3487,
+                "wins": 22
+              },
+              "QA": {
+                "control_hit_rate": 0.5307426137875965,
+                "control_hits": 1994,
+                "gain": -0.004135560575158996,
+                "hit_change_pp": -0.07985094490284801,
+                "hit_rate": 0.529944104338568,
+                "hits": 1991,
+                "nll": 2.1764410905647957,
+                "regressions": 29,
+                "targets": 3757,
+                "wins": 26
+              },
+              "math": {
+                "control_hit_rate": 0.5224288840262582,
+                "control_hits": 1910,
+                "gain": -0.001171570639418331,
+                "hit_change_pp": -0.2188183807439825,
+                "hit_rate": 0.5202407002188184,
+                "hits": 1902,
+                "nll": 2.4419907001252503,
+                "regressions": 21,
+                "targets": 3656,
+                "wins": 13
+              }
+            },
+            "gain": 1.6304741939082524e-05,
+            "hit_change_pp": -0.028115554930765445,
+            "hit_rate": 0.48871863358403034,
+            "hits": 6953,
+            "nll": 2.753517166286139,
+            "regressions": 76,
+            "targets": 14227,
+            "wins": 72
+          },
+          "early": {
+            "control_hit_rate": 0.13917525773195877,
+            "control_hits": 135,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.17320261437908496,
+                "control_hits": 53,
+                "gain": -0.0026469054244390383,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.17320261437908496,
+                "hits": 53,
+                "nll": 6.25188454036014,
+                "regressions": 0,
+                "targets": 306,
+                "wins": 0
+              },
+              "English": {
+                "control_hit_rate": 0.10248447204968944,
+                "control_hits": 33,
+                "gain": 0.020403519137349793,
+                "hit_change_pp": 0.3105590062111801,
+                "hit_rate": 0.10559006211180125,
+                "hits": 34,
+                "nll": 6.18886871076047,
+                "regressions": 0,
+                "targets": 322,
+                "wins": 1
+              },
+              "QA": {
+                "control_hit_rate": 0.12686567164179105,
+                "control_hits": 17,
+                "gain": -0.0022315990243636516,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.12686567164179105,
+                "hits": 17,
+                "nll": 5.239434128763724,
+                "regressions": 0,
+                "targets": 134,
+                "wins": 0
+              },
+              "math": {
+                "control_hit_rate": 0.15384615384615385,
+                "control_hits": 32,
+                "gain": 0.014411202593393437,
+                "hit_change_pp": -0.4807692307692308,
+                "hit_rate": 0.14903846153846154,
+                "hits": 31,
+                "nll": 5.449757307108625,
+                "regressions": 1,
+                "targets": 208,
+                "wins": 0
+              }
+            },
+            "gain": 0.008720078322174633,
+            "hit_change_pp": 0.0,
+            "hit_rate": 0.13917525773195877,
+            "hits": 135,
+            "nll": 5.919099059121657,
+            "regressions": 1,
+            "targets": 970,
+            "wins": 1
+          },
+          "f_only": {
+            "control_hit_rate": 0.0,
+            "control_hits": 0,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": -1.9909297997236584,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 7.86247470419066,
+                "regressions": 0,
+                "targets": 11,
+                "wins": 0
+              },
+              "English": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": -1.929383042852535,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 7.84882658201746,
+                "regressions": 0,
+                "targets": 13,
+                "wins": 0
+              },
+              "QA": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": -2.4731224571441763,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 8.857078696321901,
+                "regressions": 0,
+                "targets": 12,
+                "wins": 0
+              },
+              "math": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": -1.6547518166362867,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 7.435101123155353,
+                "regressions": 0,
+                "targets": 12,
+                "wins": 0
+              }
+            },
+            "gain": -2.0107645549876825,
+            "hit_change_pp": 0.0,
+            "hit_rate": 0.0,
+            "hits": 0,
+            "nll": 8.000585940542734,
+            "regressions": 0,
+            "targets": 48,
+            "wins": 0
+          },
+          "postings": {
+            "control_hit_rate": 0.48974846755442825,
+            "control_hits": 6951,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.46664654391789917,
+                "control_hits": 1546,
+                "gain": -0.0012061716540920152,
+                "hit_change_pp": 0.12073649260488983,
+                "hit_rate": 0.46785390884394806,
+                "hits": 1550,
+                "nll": 3.27413625816945,
+                "regressions": 7,
+                "targets": 3313,
+                "wins": 11
+              },
+              "English": {
+                "control_hit_rate": 0.43202069560218453,
+                "control_hits": 1503,
+                "gain": 0.006912497152101162,
+                "hit_change_pp": 0.0862316757688991,
+                "hit_rate": 0.43288301235987353,
+                "hits": 1506,
+                "nll": 3.1897306182438587,
+                "regressions": 19,
+                "targets": 3479,
+                "wins": 22
+              },
+              "QA": {
+                "control_hit_rate": 0.5314498933901919,
+                "control_hits": 1994,
+                "gain": -0.0041410717166504105,
+                "hit_change_pp": -0.07995735607675906,
+                "hit_rate": 0.5306503198294243,
+                "hits": 1991,
+                "nll": 2.1756424287238234,
+                "regressions": 29,
+                "targets": 3752,
+                "wins": 26
+              },
+              "math": {
+                "control_hit_rate": 0.5228829816388052,
+                "control_hits": 1908,
+                "gain": -0.0011738181029633925,
+                "hit_change_pp": -0.21923814743765416,
+                "hit_rate": 0.5206906001644286,
+                "hits": 1900,
+                "nll": 2.4384370047250186,
+                "regressions": 21,
+                "targets": 3649,
+                "wins": 13
+              }
+            },
+            "gain": 1.6343800716362083e-05,
+            "hit_change_pp": -0.02818290706686395,
+            "hit_rate": 0.4894666384837596,
+            "hits": 6947,
+            "nll": 2.7481965241315542,
+            "regressions": 76,
+            "targets": 14193,
+            "wins": 72
+          },
+          "r_only": {
+            "control_hit_rate": 0.0,
+            "control_hits": 0,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": 1.6700139910510516,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 5.708042414685449,
+                "regressions": 0,
+                "targets": 13,
+                "wins": 0
+              },
+              "English": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": 2.1896103194013166,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 5.702294714959646,
+                "regressions": 0,
+                "targets": 23,
+                "wins": 0
+              },
+              "QA": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": 1.543245157501685,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 5.06045076745127,
+                "regressions": 0,
+                "targets": 12,
+                "wins": 0
+              },
+              "math": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": 1.7559158339931158,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 5.4133233842732,
+                "regressions": 0,
+                "targets": 11,
+                "wins": 0
+              }
+            },
+            "gain": 1.8628005982006521,
+            "hit_change_pp": 0.0,
+            "hit_rate": 0.0,
+            "hits": 0,
+            "nll": 5.519140614769545,
+            "regressions": 0,
+            "targets": 59,
+            "wins": 0
+          },
+          "recent": {
+            "control_hit_rate": 0.5198250317482714,
+            "control_hits": 7368,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.49044398706262865,
+                "control_hits": 1668,
+                "gain": -0.0009205336132404986,
+                "hit_change_pp": 0.11761246692149367,
+                "hit_rate": 0.49162011173184356,
+                "hits": 1672,
+                "nll": 2.740544206259713,
+                "regressions": 7,
+                "targets": 3401,
+                "wins": 11
+              },
+              "English": {
+                "control_hit_rate": 0.47717842323651455,
+                "control_hits": 1610,
+                "gain": 0.005513758817024809,
+                "hit_change_pp": 0.05927682276229994,
+                "hit_rate": 0.47777119146413755,
+                "hits": 1612,
+                "nll": 2.5838358042784293,
+                "regressions": 19,
+                "targets": 3374,
+                "wins": 21
+              },
+              "QA": {
+                "control_hit_rate": 0.5490861618798956,
+                "control_hits": 2103,
+                "gain": -0.003943990224997865,
+                "hit_change_pp": -0.0783289817232376,
+                "hit_rate": 0.5483028720626631,
+                "hits": 2100,
+                "nll": 1.9883794068064908,
+                "regressions": 29,
+                "targets": 3830,
+                "wins": 26
+              },
+              "math": {
+                "control_hit_rate": 0.5567385822359204,
+                "control_hits": 1987,
+                "gain": -0.001956194621985569,
+                "hit_change_pp": -0.1961333706920706,
+                "hit_rate": 0.5547772485289997,
+                "hits": 1980,
+                "nll": 2.0466649330404705,
+                "regressions": 20,
+                "targets": 3569,
+                "wins": 13
+              }
+            },
+            "gain": -0.0004666610510510477,
+            "hit_change_pp": -0.02822068576266403,
+            "hit_rate": 0.5195428248906448,
+            "hits": 7364,
+            "nll": 2.3252781941029355,
+            "regressions": 75,
+            "targets": 14174,
+            "wins": 71
+          },
+          "unseen": {
+            "control_hit_rate": 0.06129032258064516,
+            "control_hits": 76,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.017994858611825194,
+                "control_hits": 7,
+                "gain": -0.0001423105694024857,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.017994858611825194,
+                "hits": 7,
+                "nll": 8.99158355183149,
+                "regressions": 0,
+                "targets": 389,
+                "wins": 0
+              },
+              "English": {
+                "control_hit_rate": 0.045,
+                "control_hits": 18,
+                "gain": -0.002811944546770979,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.045,
+                "hits": 18,
+                "nll": 8.165935939433764,
+                "regressions": 0,
+                "targets": 400,
+                "wins": 0
+              },
+              "QA": {
+                "control_hit_rate": 0.08333333333333333,
+                "control_hits": 11,
+                "gain": -0.0010059412868620864,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.08333333333333333,
+                "hits": 11,
+                "nll": 6.538996795264189,
+                "regressions": 0,
+                "targets": 132,
+                "wins": 0
+              },
+              "math": {
+                "control_hit_rate": 0.12539184952978055,
+                "control_hits": 40,
+                "gain": -0.0009377234836136655,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.12539184952978055,
+                "hits": 40,
+                "nll": 6.692023969892025,
+                "regressions": 0,
+                "targets": 319,
+                "wins": 0
+              }
+            },
+            "gain": -0.0013000440897939624,
+            "hit_change_pp": 0.0,
+            "hit_rate": 0.06129032258064516,
+            "hits": 76,
+            "nll": 7.872583549037406,
+            "regressions": 0,
+            "targets": 1240,
+            "wins": 0
+          }
+        },
+        "reader": "RF"
+      },
+      {
+        "control": "FR",
+        "groups": {
+          "all": {
+            "control_hit_rate": 0.4627685546875,
+            "control_hits": 7582,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.421142578125,
+                "control_hits": 1725,
+                "gain": -0.0009509849714460862,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.421142578125,
+                "hits": 1725,
+                "nll": 3.5960864931515037,
+                "regressions": 9,
+                "targets": 4096,
+                "wins": 9
+              },
+              "English": {
+                "control_hit_rate": 0.406494140625,
+                "control_hits": 1665,
+                "gain": 0.005891440768929411,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.406494140625,
+                "hits": 1665,
+                "nll": 3.4122089557533073,
+                "regressions": 21,
+                "targets": 4096,
+                "wins": 21
+              },
+              "QA": {
+                "control_hit_rate": 0.520751953125,
+                "control_hits": 2133,
+                "gain": -0.0037249313883856256,
+                "hit_change_pp": -0.1708984375,
+                "hit_rate": 0.51904296875,
+                "hits": 2126,
+                "nll": 2.2408038999792925,
+                "regressions": 29,
+                "targets": 4096,
+                "wins": 22
+              },
+              "math": {
+                "control_hit_rate": 0.502685546875,
+                "control_hits": 2059,
+                "gain": -0.0008955655077142125,
+                "hit_change_pp": -0.1708984375,
+                "hit_rate": 0.5009765625,
+                "hits": 2052,
+                "nll": 2.5812337938865495,
+                "regressions": 18,
+                "targets": 4096,
+                "wins": 11
+              }
+            },
+            "gain": 7.998972534587162e-05,
+            "hit_change_pp": -0.08544921875,
+            "hit_rate": 0.4619140625,
+            "hits": 7568,
+            "nll": 2.957583285692663,
+            "regressions": 77,
+            "targets": 16384,
+            "wins": 63
+          },
+          "changed": {
+            "control_hit_rate": 0.48928094468264566,
+            "control_hits": 6961,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.46528403967538323,
+                "control_hits": 1548,
+                "gain": -0.0011707948431148685,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.46528403967538323,
+                "hits": 1548,
+                "nll": 3.285440772967349,
+                "regressions": 9,
+                "targets": 3327,
+                "wins": 9
+              },
+              "English": {
+                "control_hit_rate": 0.43217665615141954,
+                "control_hits": 1507,
+                "gain": 0.006920373211796635,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.43217665615141954,
+                "hits": 1507,
+                "nll": 3.193811979616822,
+                "regressions": 21,
+                "targets": 3487,
+                "wins": 21
+              },
+              "QA": {
+                "control_hit_rate": 0.5312749534202822,
+                "control_hits": 1996,
+                "gain": -0.004061037787284408,
+                "hit_change_pp": -0.18631887143997872,
+                "hit_rate": 0.5294117647058824,
+                "hits": 1989,
+                "nll": 2.175828378182106,
+                "regressions": 29,
+                "targets": 3757,
+                "wins": 22
+              },
+              "math": {
+                "control_hit_rate": 0.5224288840262582,
+                "control_hits": 1910,
+                "gain": -0.0010033469145507145,
+                "hit_change_pp": -0.19146608315098468,
+                "hit_rate": 0.5205142231947484,
+                "hits": 1903,
+                "nll": 2.441918230995652,
+                "regressions": 18,
+                "targets": 3656,
+                "wins": 11
+              }
+            },
+            "gain": 9.211721797053238e-05,
+            "hit_change_pp": -0.09840444225767907,
+            "hit_rate": 0.4882969002600689,
+            "hits": 6947,
+            "nll": 2.7531963234649965,
+            "regressions": 77,
+            "targets": 14227,
+            "wins": 63
+          },
+          "early": {
+            "control_hit_rate": 0.13917525773195877,
+            "control_hits": 135,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.17320261437908496,
+                "control_hits": 53,
+                "gain": -0.002621397644947176,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.17320261437908496,
+                "hits": 53,
+                "nll": 6.249600389656335,
+                "regressions": 0,
+                "targets": 306,
+                "wins": 0
+              },
+              "English": {
+                "control_hit_rate": 0.10248447204968944,
+                "control_hits": 33,
+                "gain": 0.020390359063787316,
+                "hit_change_pp": 0.3105590062111801,
+                "hit_rate": 0.10559006211180125,
+                "hits": 34,
+                "nll": 6.186697821802397,
+                "regressions": 0,
+                "targets": 322,
+                "wins": 1
+              },
+              "QA": {
+                "control_hit_rate": 0.12686567164179105,
+                "control_hits": 17,
+                "gain": -0.002401257607223208,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.12686567164179105,
+                "hits": 17,
+                "nll": 5.236949950373791,
+                "regressions": 0,
+                "targets": 134,
+                "wins": 0
+              },
+              "math": {
+                "control_hit_rate": 0.15384615384615385,
+                "control_hits": 32,
+                "gain": 0.014156695530812344,
+                "hit_change_pp": -0.4807692307692308,
+                "hit_rate": 0.14903846153846154,
+                "hits": 31,
+                "nll": 5.44674960790196,
+                "regressions": 1,
+                "targets": 208,
+                "wins": 0
+              }
+            },
+            "gain": 0.00864574442291416,
+            "hit_change_pp": 0.0,
+            "hit_rate": 0.13917525773195877,
+            "hits": 135,
+            "nll": 5.9166697212875325,
+            "regressions": 1,
+            "targets": 970,
+            "wins": 1
+          },
+          "f_only": {
+            "control_hit_rate": 0.0,
+            "control_hits": 0,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": -1.998504609060655,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 7.859204250724957,
+                "regressions": 0,
+                "targets": 11,
+                "wins": 0
+              },
+              "English": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": -1.9342954602616007,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 7.844141168003365,
+                "regressions": 0,
+                "targets": 13,
+                "wins": 0
+              },
+              "QA": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": -2.47681340801458,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 8.851719806621334,
+                "regressions": 0,
+                "targets": 12,
+                "wins": 0
+              },
+              "math": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": -1.658197801202429,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 7.430922251506593,
+                "regressions": 0,
+                "targets": 12,
+                "wins": 0
+              }
+            },
+            "gain": -2.015615129034836,
+            "hit_change_pp": 0.0,
+            "hit_rate": 0.0,
+            "hits": 0,
+            "nll": 7.996183054990695,
+            "regressions": 0,
+            "targets": 48,
+            "wins": 0
+          },
+          "postings": {
+            "control_hit_rate": 0.4900302966250969,
+            "control_hits": 6955,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.46634470268638695,
+                "control_hits": 1545,
+                "gain": -0.0011757423613169844,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.46634470268638695,
+                "hits": 1545,
+                "nll": 3.2736350650392154,
+                "regressions": 9,
+                "targets": 3313,
+                "wins": 9
+              },
+              "English": {
+                "control_hit_rate": 0.43288301235987353,
+                "control_hits": 1506,
+                "gain": 0.006936286688569955,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.43288301235987353,
+                "hits": 1506,
+                "nll": 3.1896327140895546,
+                "regressions": 21,
+                "targets": 3479,
+                "wins": 21
+              },
+              "QA": {
+                "control_hit_rate": 0.5319829424307037,
+                "control_hits": 1996,
+                "gain": -0.004066449618024393,
+                "hit_change_pp": -0.1865671641791045,
+                "hit_rate": 0.5301172707889126,
+                "hits": 1989,
+                "nll": 2.1750337250417435,
+                "regressions": 29,
+                "targets": 3752,
+                "wins": 22
+              },
+              "math": {
+                "control_hit_rate": 0.5228829816388052,
+                "control_hits": 1908,
+                "gain": -0.0010052716688400693,
+                "hit_change_pp": -0.1918333790079474,
+                "hit_rate": 0.5209646478487256,
+                "hits": 1901,
+                "nll": 2.438366233306155,
+                "regressions": 18,
+                "targets": 3649,
+                "wins": 11
+              }
+            },
+            "gain": 9.233788910496497e-05,
+            "hit_change_pp": -0.09864017473402381,
+            "hit_rate": 0.4890438948777566,
+            "hits": 6941,
+            "nll": 2.747876425314117,
+            "regressions": 77,
+            "targets": 14193,
+            "wins": 63
+          },
+          "r_only": {
+            "control_hit_rate": 0.0,
+            "control_hits": 0,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": 1.6704545252608383,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 5.704446716311277,
+                "regressions": 0,
+                "targets": 13,
+                "wins": 0
+              },
+              "English": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": 2.191580315938734,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 5.695001454087787,
+                "regressions": 0,
+                "targets": 23,
+                "wins": 0
+              },
+              "QA": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": 1.544542158628703,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 5.05388586780965,
+                "regressions": 0,
+                "targets": 12,
+                "wins": 0
+              },
+              "math": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": 1.7579300993300768,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 5.402212650308869,
+                "regressions": 0,
+                "targets": 11,
+                "wins": 0
+              }
+            },
+            "gain": 1.8643049676467296,
+            "hit_change_pp": 0.0,
+            "hit_rate": 0.0,
+            "hits": 0,
+            "nll": 5.512098480053884,
+            "regressions": 0,
+            "targets": 59,
+            "wins": 0
+          },
+          "recent": {
+            "control_hit_rate": 0.5200366868914915,
+            "control_hits": 7371,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.48956189356071744,
+                "control_hits": 1665,
+                "gain": -0.0008860517391197564,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.48956189356071744,
+                "hits": 1665,
+                "nll": 2.740408211908055,
+                "regressions": 9,
+                "targets": 3401,
+                "wins": 9
+              },
+              "English": {
+                "control_hit_rate": 0.47836395969176054,
+                "control_hits": 1614,
+                "gain": 0.005554179696121138,
+                "hit_change_pp": -0.02963841138114997,
+                "hit_rate": 0.47806757557794904,
+                "hits": 1613,
+                "nll": 2.5841365283516233,
+                "regressions": 21,
+                "targets": 3374,
+                "wins": 20
+              },
+              "QA": {
+                "control_hit_rate": 0.5496083550913838,
+                "control_hits": 2105,
+                "gain": -0.003852529844918992,
+                "hit_change_pp": -0.18276762402088773,
+                "hit_rate": 0.547780678851175,
+                "hits": 2098,
+                "nll": 1.987990002351626,
+                "regressions": 29,
+                "targets": 3830,
+                "wins": 22
+              },
+              "math": {
+                "control_hit_rate": 0.5567385822359204,
+                "control_hits": 1987,
+                "gain": -0.001750392833351411,
+                "hit_change_pp": -0.16811431773606053,
+                "hit_rate": 0.5550574390585599,
+                "hits": 1981,
+                "nll": 2.047128143366642,
+                "regressions": 17,
+                "targets": 3569,
+                "wins": 11
+              }
+            },
+            "gain": -0.0003722309156416323,
+            "hit_change_pp": -0.09877240016932412,
+            "hit_rate": 0.5190489628897982,
+            "hits": 7357,
+            "nll": 2.325328561312258,
+            "regressions": 76,
+            "targets": 14174,
+            "wins": 62
+          },
+          "unseen": {
+            "control_hit_rate": 0.06129032258064516,
+            "control_hits": 76,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.017994858611825194,
+                "control_hits": 7,
+                "gain": -0.00020469099985356436,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.017994858611825194,
+                "hits": 7,
+                "nll": 8.989882334227323,
+                "regressions": 0,
+                "targets": 389,
+                "wins": 0
+              },
+              "English": {
+                "control_hit_rate": 0.045,
+                "control_hits": 18,
+                "gain": -0.0029353913092934115,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.045,
+                "hits": 18,
+                "nll": 8.163536343716991,
+                "regressions": 0,
+                "targets": 400,
+                "wins": 0
+              },
+              "QA": {
+                "control_hit_rate": 0.08333333333333333,
+                "control_hits": 11,
+                "gain": -0.0013663722834839026,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.08333333333333333,
+                "hits": 11,
+                "nll": 6.534695242108839,
+                "regressions": 0,
+                "targets": 132,
+                "wins": 0
+              },
+              "math": {
+                "control_hit_rate": 0.12539184952978055,
+                "control_hits": 40,
+                "gain": -0.0011463227829943393,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.12539184952978055,
+                "hits": 40,
+                "nll": 6.688430588213646,
+                "regressions": 0,
+                "targets": 319,
+                "wins": 0
+              }
+            },
+            "gain": -0.0014514672837544116,
+            "hit_change_pp": 0.0,
+            "hit_rate": 0.06129032258064516,
+            "hits": 76,
+            "nll": 7.869893463790117,
+            "regressions": 0,
+            "targets": 1240,
+            "wins": 0
+          }
+        },
+        "reader": "RR"
+      },
+      {
+        "control": "FF",
+        "groups": {
+          "all": {
+            "control_hit_rate": 0.46258544921875,
+            "control_hits": 7579,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.421875,
+                "control_hits": 1728,
+                "gain": -0.0005304702482006384,
+                "hit_change_pp": -0.0732421875,
+                "hit_rate": 0.421142578125,
+                "hits": 1725,
+                "nll": 3.5960864931515037,
+                "regressions": 13,
+                "targets": 4096,
+                "wins": 10
+              },
+              "English": {
+                "control_hit_rate": 0.405517578125,
+                "control_hits": 1661,
+                "gain": 0.006028515405373817,
+                "hit_change_pp": 0.09765625,
+                "hit_rate": 0.406494140625,
+                "hits": 1665,
+                "nll": 3.4122089557533073,
+                "regressions": 20,
+                "targets": 4096,
+                "wins": 24
+              },
+              "QA": {
+                "control_hit_rate": 0.520263671875,
+                "control_hits": 2131,
+                "gain": -0.003209276635249703,
+                "hit_change_pp": -0.1220703125,
+                "hit_rate": 0.51904296875,
+                "hits": 2126,
+                "nll": 2.2408038999792925,
+                "regressions": 30,
+                "targets": 4096,
+                "wins": 25
+              },
+              "math": {
+                "control_hit_rate": 0.502685546875,
+                "control_hits": 2059,
+                "gain": -0.001016740654645991,
+                "hit_change_pp": -0.1708984375,
+                "hit_rate": 0.5009765625,
+                "hits": 2052,
+                "nll": 2.5812337938865495,
+                "regressions": 20,
+                "targets": 4096,
+                "wins": 13
+              }
+            },
+            "gain": 0.0003180069668193712,
+            "hit_change_pp": -0.067138671875,
+            "hit_rate": 0.4619140625,
+            "hits": 7568,
+            "nll": 2.957583285692663,
+            "regressions": 83,
+            "targets": 16384,
+            "wins": 72
+          },
+          "changed": {
+            "control_hit_rate": 0.488999789133338,
+            "control_hits": 6957,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.46558461076044483,
+                "control_hits": 1549,
+                "gain": -0.0007018737689373155,
+                "hit_change_pp": -0.03005710850616171,
+                "hit_rate": 0.46528403967538323,
+                "hits": 1548,
+                "nll": 3.285440772967349,
+                "regressions": 11,
+                "targets": 3327,
+                "wins": 10
+              },
+              "English": {
+                "control_hit_rate": 0.43131631775164897,
+                "control_hits": 1504,
+                "gain": 0.006993228617213619,
+                "hit_change_pp": 0.08603383997705764,
+                "hit_rate": 0.43217665615141954,
+                "hits": 1507,
+                "nll": 3.193811979616822,
+                "regressions": 20,
+                "targets": 3487,
+                "wins": 23
+              },
+              "QA": {
+                "control_hit_rate": 0.5307426137875965,
+                "control_hits": 1994,
+                "gain": -0.0035228481924689243,
+                "hit_change_pp": -0.13308490817141336,
+                "hit_rate": 0.5294117647058824,
+                "hits": 1989,
+                "nll": 2.175828378182106,
+                "regressions": 29,
+                "targets": 3757,
+                "wins": 24
+              },
+              "math": {
+                "control_hit_rate": 0.5224288840262582,
+                "control_hits": 1910,
+                "gain": -0.0010991015098204579,
+                "hit_change_pp": -0.19146608315098468,
+                "hit_rate": 0.5205142231947484,
+                "hits": 1903,
+                "nll": 2.441918230995652,
+                "regressions": 20,
+                "targets": 3656,
+                "wins": 13
+              }
+            },
+            "gain": 0.00033714756308147185,
+            "hit_change_pp": -0.07028888732691362,
+            "hit_rate": 0.4882969002600689,
+            "hits": 6947,
+            "nll": 2.7531963234649965,
+            "regressions": 80,
+            "targets": 14227,
+            "wins": 70
+          },
+          "early": {
+            "control_hit_rate": 0.13917525773195877,
+            "control_hits": 135,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.17320261437908496,
+                "control_hits": 53,
+                "gain": -0.00036275472063425124,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.17320261437908496,
+                "hits": 53,
+                "nll": 6.249600389656335,
+                "regressions": 0,
+                "targets": 306,
+                "wins": 0
+              },
+              "English": {
+                "control_hit_rate": 0.10248447204968944,
+                "control_hits": 33,
+                "gain": 0.02257440809542072,
+                "hit_change_pp": 0.3105590062111801,
+                "hit_rate": 0.10559006211180125,
+                "hits": 34,
+                "nll": 6.186697821802397,
+                "regressions": 0,
+                "targets": 322,
+                "wins": 1
+              },
+              "QA": {
+                "control_hit_rate": 0.12686567164179105,
+                "control_hits": 17,
+                "gain": 0.0002525793655685198,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.12686567164179105,
+                "hits": 17,
+                "nll": 5.236949950373791,
+                "regressions": 0,
+                "targets": 134,
+                "wins": 0
+              },
+              "math": {
+                "control_hit_rate": 0.15384615384615385,
+                "control_hits": 32,
+                "gain": 0.017418901800056865,
+                "hit_change_pp": -0.4807692307692308,
+                "hit_rate": 0.14903846153846154,
+                "hits": 31,
+                "nll": 5.44674960790196,
+                "regressions": 1,
+                "targets": 208,
+                "wins": 0
+              }
+            },
+            "gain": 0.011149416156298353,
+            "hit_change_pp": 0.0,
+            "hit_rate": 0.13917525773195877,
+            "hits": 135,
+            "nll": 5.9166697212875325,
+            "regressions": 1,
+            "targets": 970,
+            "wins": 1
+          },
+          "f_only": {
+            "control_hit_rate": 0.0,
+            "control_hits": 0,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": -1.9876593462579542,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 7.859204250724957,
+                "regressions": 0,
+                "targets": 11,
+                "wins": 0
+              },
+              "English": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": -1.9246976288384388,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 7.844141168003365,
+                "regressions": 0,
+                "targets": 13,
+                "wins": 0
+              },
+              "QA": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": -2.4677635674436087,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 8.851719806621334,
+                "regressions": 0,
+                "targets": 12,
+                "wins": 0
+              },
+              "math": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": -1.6505729449875268,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 7.430922251506593,
+                "regressions": 0,
+                "targets": 12,
+                "wins": 0
+              }
+            },
+            "gain": -2.0063616694356425,
+            "hit_change_pp": 0.0,
+            "hit_rate": 0.0,
+            "hits": 0,
+            "nll": 7.996183054990695,
+            "regressions": 0,
+            "targets": 48,
+            "wins": 0
+          },
+          "postings": {
+            "control_hit_rate": 0.48974846755442825,
+            "control_hits": 6951,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.46664654391789917,
+                "control_hits": 1546,
+                "gain": -0.0007049785238568975,
+                "hit_change_pp": -0.03018412315122246,
+                "hit_rate": 0.46634470268638695,
+                "hits": 1545,
+                "nll": 3.2736350650392154,
+                "regressions": 11,
+                "targets": 3313,
+                "wins": 10
+              },
+              "English": {
+                "control_hit_rate": 0.43202069560218453,
+                "control_hits": 1503,
+                "gain": 0.007010401306405097,
+                "hit_change_pp": 0.0862316757688991,
+                "hit_rate": 0.43288301235987353,
+                "hits": 1506,
+                "nll": 3.1896327140895546,
+                "regressions": 20,
+                "targets": 3479,
+                "wins": 23
+              },
+              "QA": {
+                "control_hit_rate": 0.5314498933901919,
+                "control_hits": 1994,
+                "gain": -0.003532368034570818,
+                "hit_change_pp": -0.13326226012793177,
+                "hit_rate": 0.5301172707889126,
+                "hits": 1989,
+                "nll": 2.1750337250417435,
+                "regressions": 29,
+                "targets": 3752,
+                "wins": 24
+              },
+              "math": {
+                "control_hit_rate": 0.5228829816388052,
+                "control_hits": 1908,
+                "gain": -0.0011030466840996596,
+                "hit_change_pp": -0.1918333790079474,
+                "hit_rate": 0.5209646478487256,
+                "hits": 1901,
+                "nll": 2.438366233306155,
+                "regressions": 20,
+                "targets": 3649,
+                "wins": 13
+              }
+            },
+            "gain": 0.0003364426181537423,
+            "hit_change_pp": -0.07045726766715987,
+            "hit_rate": 0.4890438948777566,
+            "hits": 6941,
+            "nll": 2.747876425314117,
+            "regressions": 80,
+            "targets": 14193,
+            "wins": 70
+          },
+          "r_only": {
+            "control_hit_rate": 0.0,
+            "control_hits": 0,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": 1.673609689425224,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 5.704446716311277,
+                "regressions": 0,
+                "targets": 13,
+                "wins": 0
+              },
+              "English": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": 2.196903580273176,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 5.695001454087787,
+                "regressions": 0,
+                "targets": 23,
+                "wins": 0
+              },
+              "QA": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": 1.5498100571433044,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 5.05388586780965,
+                "regressions": 0,
+                "targets": 12,
+                "wins": 0
+              },
+              "math": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": 1.767026567957445,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 5.402212650308869,
+                "regressions": 0,
+                "targets": 11,
+                "wins": 0
+              }
+            },
+            "gain": 1.869842732916314,
+            "hit_change_pp": 0.0,
+            "hit_rate": 0.0,
+            "hits": 0,
+            "nll": 5.512098480053884,
+            "regressions": 0,
+            "targets": 59,
+            "wins": 0
+          },
+          "recent": {
+            "control_hit_rate": 0.5198250317482714,
+            "control_hits": 7368,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.49044398706262865,
+                "control_hits": 1668,
+                "gain": -0.0007845392615814694,
+                "hit_change_pp": -0.08820935019112026,
+                "hit_rate": 0.48956189356071744,
+                "hits": 1665,
+                "nll": 2.740408211908055,
+                "regressions": 13,
+                "targets": 3401,
+                "wins": 10
+              },
+              "English": {
+                "control_hit_rate": 0.47717842323651455,
+                "control_hits": 1610,
+                "gain": 0.005213034743830804,
+                "hit_change_pp": 0.08891523414344991,
+                "hit_rate": 0.47806757557794904,
+                "hits": 1613,
+                "nll": 2.5841365283516233,
+                "regressions": 20,
+                "targets": 3374,
+                "wins": 23
+              },
+              "QA": {
+                "control_hit_rate": 0.5490861618798956,
+                "control_hits": 2103,
+                "gain": -0.003554585770132954,
+                "hit_change_pp": -0.13054830287206268,
+                "hit_rate": 0.547780678851175,
+                "hits": 2098,
+                "nll": 1.987990002351626,
+                "regressions": 30,
+                "targets": 3830,
+                "wins": 25
+              },
+              "math": {
+                "control_hit_rate": 0.5567385822359204,
+                "control_hits": 1987,
+                "gain": -0.0024194049481568738,
+                "hit_change_pp": -0.16811431773606053,
+                "hit_rate": 0.5550574390585599,
+                "hits": 1981,
+                "nll": 2.047128143366642,
+                "regressions": 19,
+                "targets": 3569,
+                "wins": 13
+              }
+            },
+            "gain": -0.0005170282603735386,
+            "hit_change_pp": -0.07760688584732608,
+            "hit_rate": 0.5190489628897982,
+            "hits": 7357,
+            "nll": 2.325328561312258,
+            "regressions": 82,
+            "targets": 14174,
+            "wins": 71
+          },
+          "unseen": {
+            "control_hit_rate": 0.06129032258064516,
+            "control_hits": 76,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.017994858611825194,
+                "control_hits": 7,
+                "gain": 0.0015589070347630932,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.017994858611825194,
+                "hits": 7,
+                "nll": 8.989882334227323,
+                "regressions": 0,
+                "targets": 389,
+                "wins": 0
+              },
+              "English": {
+                "control_hit_rate": 0.045,
+                "control_hits": 18,
+                "gain": -0.00041234882999863096,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.045,
+                "hits": 18,
+                "nll": 8.163536343716991,
+                "regressions": 0,
+                "targets": 400,
+                "wins": 0
+              },
+              "QA": {
+                "control_hit_rate": 0.08333333333333333,
+                "control_hits": 11,
+                "gain": 0.0032956118684866636,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.08333333333333333,
+                "hits": 11,
+                "nll": 6.534695242108839,
+                "regressions": 0,
+                "targets": 132,
+                "wins": 0
+              },
+              "math": {
+                "control_hit_rate": 0.12539184952978055,
+                "control_hits": 40,
+                "gain": 0.002655658194765127,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.12539184952978055,
+                "hits": 40,
+                "nll": 6.688430588213646,
+                "regressions": 0,
+                "targets": 319,
+                "wins": 0
+              }
+            },
+            "gain": 0.001390041157494924,
+            "hit_change_pp": 0.0,
+            "hit_rate": 0.06129032258064516,
+            "hits": 76,
+            "nll": 7.869893463790117,
+            "regressions": 0,
+            "targets": 1240,
+            "wins": 0
+          }
+        },
+        "reader": "RR"
+      },
+      {
+        "control": "R4",
+        "groups": {
+          "all": {
+            "control_hit_rate": 0.4503173828125,
+            "control_hits": 7378,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.3974609375,
+                "control_hits": 1628,
+                "gain": 0.19996461272899682,
+                "hit_change_pp": 2.3681640625,
+                "hit_rate": 0.421142578125,
+                "hits": 1725,
+                "nll": 3.5960864931515037,
+                "regressions": 57,
+                "targets": 4096,
+                "wins": 154
+              },
+              "English": {
+                "control_hit_rate": 0.4013671875,
+                "control_hits": 1644,
+                "gain": 0.030802845875161567,
+                "hit_change_pp": 0.5126953125,
+                "hit_rate": 0.406494140625,
+                "hits": 1665,
+                "nll": 3.4122089557533073,
+                "regressions": 60,
+                "targets": 4096,
+                "wins": 81
+              },
+              "QA": {
+                "control_hit_rate": 0.5029296875,
+                "control_hits": 2060,
+                "gain": 0.0790633311095775,
+                "hit_change_pp": 1.611328125,
+                "hit_rate": 0.51904296875,
+                "hits": 2126,
+                "nll": 2.2408038999792925,
+                "regressions": 75,
+                "targets": 4096,
+                "wins": 141
+              },
+              "math": {
+                "control_hit_rate": 0.49951171875,
+                "control_hits": 2046,
+                "gain": 0.027603468632376883,
+                "hit_change_pp": 0.146484375,
+                "hit_rate": 0.5009765625,
+                "hits": 2052,
+                "nll": 2.5812337938865495,
+                "regressions": 58,
+                "targets": 4096,
+                "wins": 64
+              }
+            },
+            "gain": 0.08435856458652818,
+            "hit_change_pp": 1.15966796875,
+            "hit_rate": 0.4619140625,
+            "hits": 7568,
+            "nll": 2.957583285692663,
+            "regressions": 250,
+            "targets": 16384,
+            "wins": 440
+          },
+          "changed": {
+            "control_hit_rate": 0.47578547831587825,
+            "control_hits": 6769,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.436429215509468,
+                "control_hits": 1452,
+                "gain": 0.2159846454937369,
+                "hit_change_pp": 2.885482416591524,
+                "hit_rate": 0.46528403967538323,
+                "hits": 1548,
+                "nll": 3.285440772967349,
+                "regressions": 48,
+                "targets": 3327,
+                "wins": 144
+              },
+              "English": {
+                "control_hit_rate": 0.4267278462862059,
+                "control_hits": 1488,
+                "gain": 0.03338775595806706,
+                "hit_change_pp": 0.5448809865213651,
+                "hit_rate": 0.43217665615141954,
+                "hits": 1507,
+                "nll": 3.193811979616822,
+                "regressions": 56,
+                "targets": 3487,
+                "wins": 75
+              },
+              "QA": {
+                "control_hit_rate": 0.5131754059089699,
+                "control_hits": 1928,
+                "gain": 0.0792419652392931,
+                "hit_change_pp": 1.6236358796912431,
+                "hit_rate": 0.5294117647058824,
+                "hits": 1989,
+                "nll": 2.175828378182106,
+                "regressions": 68,
+                "targets": 3757,
+                "wins": 129
+              },
+              "math": {
+                "control_hit_rate": 0.5199671772428884,
+                "control_hits": 1901,
+                "gain": 0.02293242305066274,
+                "hit_change_pp": 0.05470459518599562,
+                "hit_rate": 0.5205142231947484,
+                "hits": 1903,
+                "nll": 2.441918230995652,
+                "regressions": 53,
+                "targets": 3656,
+                "wins": 55
+              }
+            },
+            "gain": 0.0855104394925627,
+            "hit_change_pp": 1.2511421944190624,
+            "hit_rate": 0.4882969002600689,
+            "hits": 6947,
+            "nll": 2.7531963234649965,
+            "regressions": 225,
+            "targets": 14227,
+            "wins": 403
+          },
+          "early": {
+            "control_hit_rate": 0.09690721649484536,
+            "control_hits": 94,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.08496732026143791,
+                "control_hits": 26,
+                "gain": 0.8838010991070258,
+                "hit_change_pp": 8.823529411764707,
+                "hit_rate": 0.17320261437908496,
+                "hits": 53,
+                "nll": 6.249600389656335,
+                "regressions": 0,
+                "targets": 306,
+                "wins": 27
+              },
+              "English": {
+                "control_hit_rate": 0.07453416149068323,
+                "control_hits": 24,
+                "gain": 0.27692091501742583,
+                "hit_change_pp": 3.1055900621118013,
+                "hit_rate": 0.10559006211180125,
+                "hits": 34,
+                "nll": 6.186697821802397,
+                "regressions": 0,
+                "targets": 322,
+                "wins": 10
+              },
+              "QA": {
+                "control_hit_rate": 0.13432835820895522,
+                "control_hits": 18,
+                "gain": 0.13671254217714884,
+                "hit_change_pp": -0.746268656716418,
+                "hit_rate": 0.12686567164179105,
+                "hits": 17,
+                "nll": 5.236949950373791,
+                "regressions": 5,
+                "targets": 134,
+                "wins": 4
+              },
+              "math": {
+                "control_hit_rate": 0.125,
+                "control_hits": 26,
+                "gain": 0.19275991089650016,
+                "hit_change_pp": 2.4038461538461537,
+                "hit_rate": 0.14903846153846154,
+                "hits": 31,
+                "nll": 5.44674960790196,
+                "regressions": 0,
+                "targets": 208,
+                "wins": 5
+              }
+            },
+            "gain": 0.4309538279181144,
+            "hit_change_pp": 4.22680412371134,
+            "hit_rate": 0.13917525773195877,
+            "hits": 135,
+            "nll": 5.9166697212875325,
+            "regressions": 5,
+            "targets": 970,
+            "wins": 46
+          },
+          "f_only": {
+            "control_hit_rate": 0.0,
+            "control_hits": 0,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": -0.08054454299947235,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 7.859204250724957,
+                "regressions": 0,
+                "targets": 11,
+                "wins": 0
+              },
+              "English": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": -0.3797380763346824,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 7.844141168003365,
+                "regressions": 0,
+                "targets": 13,
+                "wins": 0
+              },
+              "QA": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": -0.2741261624180731,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 8.851719806621334,
+                "regressions": 0,
+                "targets": 12,
+                "wins": 0
+              },
+              "math": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": -0.2808714945402559,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 7.430922251506593,
+                "regressions": 0,
+                "targets": 12,
+                "wins": 0
+              }
+            },
+            "gain": -0.2600532676842711,
+            "hit_change_pp": 0.0,
+            "hit_rate": 0.0,
+            "hits": 0,
+            "nll": 7.996183054990695,
+            "regressions": 0,
+            "targets": 48,
+            "wins": 0
+          },
+          "postings": {
+            "control_hit_rate": 0.47657295850066933,
+            "control_hits": 6764,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.43766978569272563,
+                "control_hits": 1450,
+                "gain": 0.21475145451178812,
+                "hit_change_pp": 2.8674916993661332,
+                "hit_rate": 0.46634470268638695,
+                "hits": 1545,
+                "nll": 3.2736350650392154,
+                "regressions": 48,
+                "targets": 3313,
+                "wins": 143
+              },
+              "English": {
+                "control_hit_rate": 0.42742167289450994,
+                "control_hits": 1487,
+                "gain": 0.03276607384757235,
+                "hit_change_pp": 0.546133946536361,
+                "hit_rate": 0.43288301235987353,
+                "hits": 1506,
+                "nll": 3.1896327140895546,
+                "regressions": 56,
+                "targets": 3479,
+                "wins": 75
+              },
+              "QA": {
+                "control_hit_rate": 0.5138592750533049,
+                "control_hits": 1928,
+                "gain": 0.07932652967170692,
+                "hit_change_pp": 1.6257995735607675,
+                "hit_rate": 0.5301172707889126,
+                "hits": 1989,
+                "nll": 2.1750337250417435,
+                "regressions": 68,
+                "targets": 3752,
+                "wins": 129
+              },
+              "math": {
+                "control_hit_rate": 0.5204165524801315,
+                "control_hits": 1899,
+                "gain": 0.02306761088005213,
+                "hit_change_pp": 0.05480953685941354,
+                "hit_rate": 0.5209646478487256,
+                "hits": 1901,
+                "nll": 2.438366233306155,
+                "regressions": 53,
+                "targets": 3649,
+                "wins": 55
+              }
+            },
+            "gain": 0.08506105764410714,
+            "hit_change_pp": 1.2470936377087296,
+            "hit_rate": 0.4890438948777566,
+            "hits": 6941,
+            "nll": 2.747876425314117,
+            "regressions": 225,
+            "targets": 14193,
+            "wins": 402
+          },
+          "r_only": {
+            "control_hit_rate": 0.0,
+            "control_hits": 0,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": 0.05513942976884439,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 5.704446716311277,
+                "regressions": 0,
+                "targets": 13,
+                "wins": 0
+              },
+              "English": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": 0.7580667549620326,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 5.695001454087787,
+                "regressions": 0,
+                "targets": 23,
+                "wins": 0
+              },
+              "QA": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": 0.6363755998680302,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 5.05388586780965,
+                "regressions": 0,
+                "targets": 12,
+                "wins": 0
+              },
+              "math": {
+                "control_hit_rate": 0.0,
+                "control_hits": 0,
+                "gain": 0.6528719757400434,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.0,
+                "hits": 0,
+                "nll": 5.402212650308869,
+                "regressions": 0,
+                "targets": 11,
+                "wins": 0
+              }
+            },
+            "gain": 0.5588211336047213,
+            "hit_change_pp": 0.0,
+            "hit_rate": 0.0,
+            "hits": 0,
+            "nll": 5.512098480053884,
+            "regressions": 0,
+            "targets": 59,
+            "wins": 0
+          },
+          "recent": {
+            "control_hit_rate": 0.5083956540143926,
+            "control_hits": 7206,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.468979711849456,
+                "control_hits": 1595,
+                "gain": 0.16875296504643475,
+                "hit_change_pp": 2.0582181711261396,
+                "hit_rate": 0.48956189356071744,
+                "hits": 1665,
+                "nll": 2.740408211908055,
+                "regressions": 57,
+                "targets": 3401,
+                "wins": 127
+              },
+              "English": {
+                "control_hit_rate": 0.4748073503260225,
+                "control_hits": 1602,
+                "gain": 0.02157894455301326,
+                "hit_change_pp": 0.3260225251926497,
+                "hit_rate": 0.47806757557794904,
+                "hits": 1613,
+                "nll": 2.5841365283516233,
+                "regressions": 60,
+                "targets": 3374,
+                "wins": 71
+              },
+              "QA": {
+                "control_hit_rate": 0.5300261096605744,
+                "control_hits": 2030,
+                "gain": 0.08522486864707374,
+                "hit_change_pp": 1.7754569190600522,
+                "hit_rate": 0.547780678851175,
+                "hits": 2098,
+                "nll": 1.987990002351626,
+                "regressions": 69,
+                "targets": 3830,
+                "wins": 137
+              },
+              "math": {
+                "control_hit_rate": 0.5544970579994396,
+                "control_hits": 1979,
+                "gain": 0.02732421903605352,
+                "hit_change_pp": 0.05603810591202017,
+                "hit_rate": 0.5550574390585599,
+                "hits": 1981,
+                "nll": 2.047128143366642,
+                "regressions": 57,
+                "targets": 3569,
+                "wins": 59
+              }
+            },
+            "gain": 0.07553743316655558,
+            "hit_change_pp": 1.0653308875405672,
+            "hit_rate": 0.5190489628897982,
+            "hits": 7357,
+            "nll": 2.325328561312258,
+            "regressions": 243,
+            "targets": 14174,
+            "wins": 394
+          },
+          "unseen": {
+            "control_hit_rate": 0.06290322580645161,
+            "control_hits": 78,
+            "domains": {
+              "Chinese": {
+                "control_hit_rate": 0.017994858611825194,
+                "control_hits": 7,
+                "gain": -0.06508204810206539,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.017994858611825194,
+                "hits": 7,
+                "nll": 8.989882334227323,
+                "regressions": 0,
+                "targets": 389,
+                "wins": 0
+              },
+              "English": {
+                "control_hit_rate": 0.045,
+                "control_hits": 18,
+                "gain": -0.08951859213204022,
+                "hit_change_pp": 0.0,
+                "hit_rate": 0.045,
+                "hits": 18,
+                "nll": 8.163536343716991,
+                "regressions": 0,
+                "targets": 400,
+                "wins": 0
+              },
+              "QA": {
+                "control_hit_rate": 0.09090909090909091,
+                "control_hits": 12,
+                "gain": -0.15823729806970396,
+                "hit_change_pp": -0.7575757575757576,
+                "hit_rate": 0.08333333333333333,
+                "hits": 11,
+                "nll": 6.534695242108839,
+                "regressions": 1,
+                "targets": 132,
+                "wins": 0
+              },
+              "math": {
+                "control_hit_rate": 0.12852664576802508,
+                "control_hits": 41,
+                "gain": -0.07696047551075659,
+                "hit_change_pp": -0.31347962382445144,
+                "hit_rate": 0.12539184952978055,
+                "hits": 40,
+                "nll": 6.688430588213646,
+                "regressions": 1,
+                "targets": 319,
+                "wins": 0
+              }
+            },
+            "gain": -0.08593715209488047,
+            "hit_change_pp": -0.16129032258064516,
+            "hit_rate": 0.06129032258064516,
+            "hits": 76,
+            "nll": 7.869893463790117,
+            "regressions": 2,
+            "targets": 1240,
+            "wins": 0
+          }
+        },
+        "reader": "RR"
+      }
+    ],
+    "documents": 64,
+    "draws": 20000,
+    "effects": [
+      {
+        "contrast": "FF-RF",
+        "descriptive": false,
+        "domains": {
+          "Chinese": -0.0009755973364274529,
+          "English": 0.005871234763710924,
+          "QA": -0.0037932863966973493,
+          "math": -0.0010457183246370648
+        },
+        "mean": 1.415817648726432e-05,
+        "number": 1,
+        "pointwise": [
+          -0.003031041696648441,
+          0.002992273900893165
+        ],
+        "sd": 0.0015401624677018235,
+        "simultaneous": [
+          -0.0041154146058543645,
+          0.004143730958828893
+        ]
+      },
+      {
+        "contrast": "FR-RR",
+        "descriptive": false,
+        "domains": {
+          "Chinese": -0.0009509849714460859,
+          "English": 0.005891440768929412,
+          "QA": -0.0037249313883856256,
+          "math": -0.0008955655077142125
+        },
+        "mean": 7.998972534587167e-05,
+        "number": 2,
+        "pointwise": [
+          -0.0029864917208693802,
+          0.0030799001339394086
+        ],
+        "sd": 0.0015479082533386636,
+        "simultaneous": [
+          -0.004070351505918861,
+          0.004230330956610605
+        ]
+      },
+      {
+        "contrast": "PF-RF",
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.003647297014646284,
+          "English": 0.006334454545940761,
+          "QA": 0.0015249723912483127,
+          "math": 0.002115704410906084
+        },
+        "mean": 0.0034056070906853604,
+        "number": 3,
+        "pointwise": [
+          0.0012782631843074913,
+          0.005650422959255783
+        ],
+        "sd": 0.0011158401452474203,
+        "simultaneous": [
+          0.0004137518871666769,
+          0.006397462294204044
+        ]
+      },
+      {
+        "contrast": "PR-RR",
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.0036898406063631045,
+          "English": 0.00638704805486616,
+          "QA": 0.0015916382089262559,
+          "math": 0.0022023366347756583
+        },
+        "mean": 0.003467715876232795,
+        "number": 4,
+        "pointwise": [
+          0.0013408829236617934,
+          0.005711302848646321
+        ],
+        "sd": 0.001115671218139409,
+        "simultaneous": [
+          0.0004763136098568303,
+          0.00645911814260876
+        ]
+      },
+      {
+        "contrast": "FF-FR",
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.00042051472324544756,
+          "English": 0.0001370746364444059,
+          "QA": 0.0005156547531359213,
+          "math": -0.00012117514693177911
+        },
+        "mean": 0.0002380172414734989,
+        "number": 5,
+        "pointwise": [
+          7.065461740782195e-05,
+          0.00041504739232366323
+        ],
+        "sd": 8.780366414248137e-05,
+        "simultaneous": [
+          2.5929734261784135e-06,
+          0.00047344150952081937
+        ]
+      },
+      {
+        "contrast": "RF-RR",
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.0004451270882268147,
+          "English": 0.00015728064166289395,
+          "QA": 0.0005840097614476451,
+          "math": 2.8977669991073896e-05
+        },
+        "mean": 0.0003038487903321069,
+        "number": 6,
+        "pointwise": [
+          0.00014114572417652353,
+          0.0004770402371762859
+        ],
+        "sd": 8.584809409104647e-05,
+        "simultaneous": [
+          7.366790993233645e-05,
+          0.0005340296707318774
+        ]
+      },
+      {
+        "contrast": "L4-L",
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.19140380986003375,
+          "English": 0.033434204453227305,
+          "QA": 0.07543415357507316,
+          "math": 0.0229733146242451
+        },
+        "mean": 0.08081137062814484,
+        "number": 7,
+        "pointwise": [
+          0.04219717769772507,
+          0.12951834187872624
+        ],
+        "sd": 0.02267782493514907,
+        "simultaneous": [
+          0.020006273387565568,
+          0.14161646786872412
+        ]
+      },
+      {
+        "contrast": "S4-S",
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.20116680885630261,
+          "English": 0.03108981218201688,
+          "QA": 0.08197893917859131,
+          "math": 0.02613518288402396
+        },
+        "mean": 0.08509268577523368,
+        "number": 8,
+        "pointwise": [
+          0.043808704110765935,
+          0.13717375189585632
+        ],
+        "sd": 0.02419547606256739,
+        "simultaneous": [
+          0.020218374461266064,
+          0.1499669970892013
+        ]
+      },
+      {
+        "contrast": "F4-FF",
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.1993715496150698,
+          "English": 0.03141585374909434,
+          "QA": 0.08213926436113315,
+          "math": 0.02617651191021338
+        },
+        "mean": 0.08477579490887766,
+        "number": 9,
+        "pointwise": [
+          0.04348165966743014,
+          0.13724291102061378
+        ],
+        "sd": 0.024286610340260598,
+        "simultaneous": [
+          0.019657129092971154,
+          0.14989446072478416
+        ]
+      },
+      {
+        "contrast": "R4-RR",
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.19996461272899685,
+          "English": 0.030802845875161567,
+          "QA": 0.0790633311095775,
+          "math": 0.027603468632376883
+        },
+        "mean": 0.08435856458652821,
+        "number": 10,
+        "pointwise": [
+          0.04318305312380345,
+          0.13616235138137153
+        ],
+        "sd": 0.024033472194025796,
+        "simultaneous": [
+          0.019918627424763954,
+          0.14879850174829246
+        ]
+      },
+      {
+        "contrast": "(R4-RR)-(F4-FF)",
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.0005930631139270267,
+          "English": -0.0006130078739327793,
+          "QA": -0.0030759332515556516,
+          "math": 0.001426956722163504
+        },
+        "mean": -0.00041723032234947544,
+        "number": 11,
+        "pointwise": [
+          -0.002849364511368204,
+          0.0020825739816328673
+        ],
+        "sd": 0.0012721560801434342,
+        "simultaneous": [
+          -0.003828208861055053,
+          0.002993748216356102
+        ]
+      },
+      {
+        "contrast": "(R4-RR) \u00d7 early",
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.06602615632977292,
+          "English": 0.021769661776272244,
+          "QA": 0.004472529455990709,
+          "math": 0.009788589225212899
+        },
+        "mean": 0.025514234196812192,
+        "number": 12,
+        "pointwise": [
+          0.010041704640749738,
+          0.04734842520472216
+        ],
+        "sd": 0.009809693331846656,
+        "simultaneous": [
+          -0.0007880835364328515,
+          0.051816551930057235
+        ]
+      },
+      {
+        "contrast": "((R4-RR)-(F4-FF)) \u00d7 early",
+        "descriptive": false,
+        "domains": {
+          "Chinese": -6.879062526511673e-05,
+          "English": 0.0016395909949579808,
+          "QA": -5.0228014573125835e-05,
+          "math": 0.000908299938734056
+        },
+        "mean": 0.0006072180734634486,
+        "number": 13,
+        "pointwise": [
+          -8.159167550774807e-05,
+          0.0013881549308331935
+        ],
+        "sd": 0.0003748442831397191,
+        "simultaneous": [
+          -0.0003978361216176294,
+          0.0016122722685445266
+        ]
+      }
+    ],
+    "readers": {
+      "F4": {
+        "domains": {
+          "Chinese": {
+            "hit_rate": 0.3984375,
+            "hits": 1632,
+            "nll": 3.7949275725183726,
+            "targets": 4096
+          },
+          "English": {
+            "hit_rate": 0.400146484375,
+            "hits": 1639,
+            "nll": 3.449653324907775,
+            "targets": 4096
+          },
+          "QA": {
+            "hit_rate": 0.5009765625,
+            "hits": 2052,
+            "nll": 2.3197338877051754,
+            "targets": 4096
+          },
+          "math": {
+            "hit_rate": 0.499755859375,
+            "hits": 2047,
+            "nll": 2.606393565142117,
+            "targets": 4096
+          }
+        },
+        "hit_rate": 0.4498291015625,
+        "hits": 7370,
+        "nll": 3.0426770875683604,
+        "targets": 16384
+      },
+      "FF": {
+        "domains": {
+          "Chinese": {
+            "hit_rate": 0.421875,
+            "hits": 1728,
+            "nll": 3.5955560229033035,
+            "targets": 4096
+          },
+          "English": {
+            "hit_rate": 0.405517578125,
+            "hits": 1661,
+            "nll": 3.418237471158681,
+            "targets": 4096
+          },
+          "QA": {
+            "hit_rate": 0.520263671875,
+            "hits": 2131,
+            "nll": 2.2375946233440427,
+            "targets": 4096
+          },
+          "math": {
+            "hit_rate": 0.502685546875,
+            "hits": 2059,
+            "nll": 2.5802170532319035,
+            "targets": 4096
+          }
+        },
+        "hit_rate": 0.46258544921875,
+        "hits": 7579,
+        "nll": 2.9579012926594825,
+        "targets": 16384
+      },
+      "FR": {
+        "domains": {
+          "Chinese": {
+            "hit_rate": 0.421142578125,
+            "hits": 1725,
+            "nll": 3.5951355081800576,
+            "targets": 4096
+          },
+          "English": {
+            "hit_rate": 0.406494140625,
+            "hits": 1665,
+            "nll": 3.4181003965222367,
+            "targets": 4096
+          },
+          "QA": {
+            "hit_rate": 0.520751953125,
+            "hits": 2133,
+            "nll": 2.2370789685909065,
+            "targets": 4096
+          },
+          "math": {
+            "hit_rate": 0.502685546875,
+            "hits": 2059,
+            "nll": 2.580338228378835,
+            "targets": 4096
+          }
+        },
+        "hit_rate": 0.4627685546875,
+        "hits": 7582,
+        "nll": 2.957663275418009,
+        "targets": 16384
+      },
+      "L": {
+        "domains": {
+          "Chinese": {
+            "hit_rate": 0.420166015625,
+            "hits": 1721,
+            "nll": 3.6727779936703735,
+            "targets": 4096
+          },
+          "English": {
+            "hit_rate": 0.406982421875,
+            "hits": 1667,
+            "nll": 3.433776320212121,
+            "targets": 4096
+          },
+          "QA": {
+            "hit_rate": 0.512939453125,
+            "hits": 2101,
+            "nll": 2.2873826620890645,
+            "targets": 4096
+          },
+          "math": {
+            "hit_rate": 0.493408203125,
+            "hits": 2021,
+            "nll": 2.6287086398174253,
+            "targets": 4096
+          }
+        },
+        "hit_rate": 0.4583740234375,
+        "hits": 7510,
+        "nll": 3.0056614039472462,
+        "targets": 16384
+      },
+      "L4": {
+        "domains": {
+          "Chinese": {
+            "hit_rate": 0.396728515625,
+            "hits": 1625,
+            "nll": 3.864181803530407,
+            "targets": 4096
+          },
+          "English": {
+            "hit_rate": 0.400146484375,
+            "hits": 1639,
+            "nll": 3.467210524665348,
+            "targets": 4096
+          },
+          "QA": {
+            "hit_rate": 0.49755859375,
+            "hits": 2038,
+            "nll": 2.3628168156641376,
+            "targets": 4096
+          },
+          "math": {
+            "hit_rate": 0.4931640625,
+            "hits": 2020,
+            "nll": 2.6516819544416705,
+            "targets": 4096
+          }
+        },
+        "hit_rate": 0.4468994140625,
+        "hits": 7322,
+        "nll": 3.086472774575391,
+        "targets": 16384
+      },
+      "PF": {
+        "domains": {
+          "Chinese": {
+            "hit_rate": 0.421630859375,
+            "hits": 1727,
+            "nll": 3.600178917254377,
+            "targets": 4096
+          },
+          "English": {
+            "hit_rate": 0.4072265625,
+            "hits": 1668,
+            "nll": 3.418700690940911,
+            "targets": 4096
+          },
+          "QA": {
+            "hit_rate": 0.5185546875,
+            "hits": 2124,
+            "nll": 2.2429128821319884,
+            "targets": 4096
+          },
+          "math": {
+            "hit_rate": 0.502197265625,
+            "hits": 2057,
+            "nll": 2.5833784759674465,
+            "targets": 4096
+          }
+        },
+        "hit_rate": 0.46240234375,
+        "hits": 7576,
+        "nll": 2.961292741573681,
+        "targets": 16384
+      },
+      "PR": {
+        "domains": {
+          "Chinese": {
+            "hit_rate": 0.420654296875,
+            "hits": 1723,
+            "nll": 3.599776333757867,
+            "targets": 4096
+          },
+          "English": {
+            "hit_rate": 0.408203125,
+            "hits": 1672,
+            "nll": 3.4185960038081733,
+            "targets": 4096
+          },
+          "QA": {
+            "hit_rate": 0.5185546875,
+            "hits": 2124,
+            "nll": 2.2423955381882186,
+            "targets": 4096
+          },
+          "math": {
+            "hit_rate": 0.50244140625,
+            "hits": 2058,
+            "nll": 2.583436130521325,
+            "targets": 4096
+          }
+        },
+        "hit_rate": 0.46246337890625,
+        "hits": 7577,
+        "nll": 2.9610510015688964,
+        "targets": 16384
+      },
+      "R4": {
+        "domains": {
+          "Chinese": {
+            "hit_rate": 0.3974609375,
+            "hits": 1628,
+            "nll": 3.796051105880501,
+            "targets": 4096
+          },
+          "English": {
+            "hit_rate": 0.4013671875,
+            "hits": 1644,
+            "nll": 3.4430118016284688,
+            "targets": 4096
+          },
+          "QA": {
+            "hit_rate": 0.5029296875,
+            "hits": 2060,
+            "nll": 2.31986723108887,
+            "targets": 4096
+          },
+          "math": {
+            "hit_rate": 0.49951171875,
+            "hits": 2046,
+            "nll": 2.608837262518926,
+            "targets": 4096
+          }
+        },
+        "hit_rate": 0.4503173828125,
+        "hits": 7378,
+        "nll": 3.0419418502791915,
+        "targets": 16384
+      },
+      "RF": {
+        "domains": {
+          "Chinese": {
+            "hit_rate": 0.4228515625,
+            "hits": 1732,
+            "nll": 3.5965316202397313,
+            "targets": 4096
+          },
+          "English": {
+            "hit_rate": 0.40625,
+            "hits": 1664,
+            "nll": 3.41236623639497,
+            "targets": 4096
+          },
+          "QA": {
+            "hit_rate": 0.51953125,
+            "hits": 2128,
+            "nll": 2.24138790974074,
+            "targets": 4096
+          },
+          "math": {
+            "hit_rate": 0.500732421875,
+            "hits": 2051,
+            "nll": 2.58126277155654,
+            "targets": 4096
+          }
+        },
+        "hit_rate": 0.46234130859375,
+        "hits": 7575,
+        "nll": 2.9578871344829953,
+        "targets": 16384
+      },
+      "RR": {
+        "domains": {
+          "Chinese": {
+            "hit_rate": 0.421142578125,
+            "hits": 1725,
+            "nll": 3.5960864931515037,
+            "targets": 4096
+          },
+          "English": {
+            "hit_rate": 0.406494140625,
+            "hits": 1665,
+            "nll": 3.4122089557533073,
+            "targets": 4096
+          },
+          "QA": {
+            "hit_rate": 0.51904296875,
+            "hits": 2126,
+            "nll": 2.2408038999792925,
+            "targets": 4096
+          },
+          "math": {
+            "hit_rate": 0.5009765625,
+            "hits": 2052,
+            "nll": 2.5812337938865495,
+            "targets": 4096
+          }
+        },
+        "hit_rate": 0.4619140625,
+        "hits": 7568,
+        "nll": 2.957583285692663,
+        "targets": 16384
+      },
+      "S": {
+        "domains": {
+          "Chinese": {
+            "hit_rate": 0.422607421875,
+            "hits": 1731,
+            "nll": 3.607097614889985,
+            "targets": 4096
+          },
+          "English": {
+            "hit_rate": 0.408203125,
+            "hits": 1672,
+            "nll": 3.419337202905896,
+            "targets": 4096
+          },
+          "QA": {
+            "hit_rate": 0.518798828125,
+            "hits": 2125,
+            "nll": 2.2430634049992193,
+            "targets": 4096
+          },
+          "math": {
+            "hit_rate": 0.50244140625,
+            "hits": 2058,
+            "nll": 2.5860216342221007,
+            "targets": 4096
+          }
+        },
+        "hit_rate": 0.4630126953125,
+        "hits": 7586,
+        "nll": 2.9638799642543003,
+        "targets": 16384
+      },
+      "S4": {
+        "domains": {
+          "Chinese": {
+            "hit_rate": 0.399169921875,
+            "hits": 1635,
+            "nll": 3.8082644237462877,
+            "targets": 4096
+          },
+          "English": {
+            "hit_rate": 0.403076171875,
+            "hits": 1651,
+            "nll": 3.4504270150879126,
+            "targets": 4096
+          },
+          "QA": {
+            "hit_rate": 0.50390625,
+            "hits": 2064,
+            "nll": 2.3250423441778114,
+            "targets": 4096
+          },
+          "math": {
+            "hit_rate": 0.500244140625,
+            "hits": 2049,
+            "nll": 2.6121568171061247,
+            "targets": 4096
+          }
+        },
+        "hit_rate": 0.45159912109375,
+        "hits": 7399,
+        "nll": 3.048972650029534,
+        "targets": 16384
+      }
+    },
+    "seed": 177313,
+    "shapley": {
+      "address": {
+        "domains": {
+          "Chinese": -0.0009632911539367692,
+          "English": 0.005881337766320167,
+          "QA": -0.003759108892541488,
+          "math": -0.0009706419161756388
+        },
+        "mean": 4.707395091656794e-05
+      },
+      "total": {
+        "domains": {
+          "Chinese": -0.0005304702482006383,
+          "English": 0.006028515405373817,
+          "QA": -0.003209276635249703,
+          "math": -0.001016740654645991
+        },
+        "mean": 0.0003180069668193711
+      },
+      "weights": {
+        "domains": {
+          "Chinese": 0.00043282090573613116,
+          "English": 0.0001471776390536499,
+          "QA": 0.0005498322572917832,
+          "math": -4.6098738470352595e-05
+        },
+        "mean": 0.00027093301590280295
+      }
+    },
+    "targets": 16384
+  },
+  "original": {
+    "checks": {
+      "calibrated": true,
+      "feedback": false,
+      "retention": false
+    },
+    "critical": 2.639776789161376,
+    "diagnostics": {
+      "F": {
+        "repeated": {
+          "domains": {
+            "Chinese": {
+              "hit_change_pp": 12.489884003237119,
+              "hit_rate": 0.4642568114378203,
+              "hits": 1721,
+              "nll": 3.029330139455349,
+              "regressions": 75,
+              "targets": 3707,
+              "wins": 538
+            },
+            "English": {
+              "hit_change_pp": 4.653679653679654,
+              "hit_rate": 0.44453463203463206,
+              "hits": 1643,
+              "nll": 2.904721613612327,
+              "regressions": 111,
+              "targets": 3696,
+              "wins": 283
+            },
+            "QA": {
+              "hit_change_pp": 8.350151362260343,
+              "hit_rate": 0.5348133198789102,
+              "hits": 2120,
+              "nll": 2.094392730699342,
+              "regressions": 129,
+              "targets": 3964,
+              "wins": 460
+            },
+            "math": {
+              "hit_change_pp": 6.85729414879534,
+              "hit_rate": 0.534551231135822,
+              "hits": 2019,
+              "nll": 2.2330189402789498,
+              "regressions": 128,
+              "targets": 3777,
+              "wins": 387
+            }
+          },
+          "hit_change_pp": 8.089012150026413,
+          "hit_rate": 0.4954437400950872,
+          "hits": 7503,
+          "nll": 2.555590546275616,
+          "regressions": 443,
+          "targets": 15144,
+          "wins": 1668
+        },
+        "reserved": {
+          "domains": {
+            "Chinese": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.4145263077577575,
+              "regressions": 0,
+              "targets": 21,
+              "wins": 0
+            },
+            "English": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.29403098265729,
+              "regressions": 0,
+              "targets": 23,
+              "wins": 0
+            },
+            "QA": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.3434163719198065,
+              "regressions": 0,
+              "targets": 28,
+              "wins": 0
+            },
+            "math": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.101624209719067,
+              "regressions": 0,
+              "targets": 17,
+              "wins": 0
+            }
+          },
+          "hit_change_pp": 0.0,
+          "hit_rate": 0.0,
+          "hits": 0,
+          "nll": 5.301247584752912,
+          "regressions": 0,
+          "targets": 89,
+          "wins": 0
+        },
+        "unsupported": {
+          "domains": {
+            "Chinese": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 8.71652884401595,
+              "regressions": 0,
+              "targets": 1033,
+              "wins": 0
+            },
+            "English": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 8.224304442559045,
+              "regressions": 0,
+              "targets": 987,
+              "wins": 0
+            },
+            "QA": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 7.835261060864767,
+              "regressions": 0,
+              "targets": 425,
+              "wins": 0
+            },
+            "math": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 8.120311480195642,
+              "regressions": 0,
+              "targets": 599,
+              "wins": 0
+            }
+          },
+          "hit_change_pp": 0.0,
+          "hit_rate": 0.0,
+          "hits": 0,
+          "nll": 8.316562190597558,
+          "regressions": 0,
+          "targets": 3044,
+          "wins": 0
+        }
+      },
+      "L": {
+        "repeated": {
+          "domains": {
+            "Chinese": {
+              "hit_change_pp": 12.30105206366334,
+              "hit_rate": 0.4623684920420825,
+              "hits": 1714,
+              "nll": 3.125512053323272,
+              "regressions": 59,
+              "targets": 3707,
+              "wins": 515
+            },
+            "English": {
+              "hit_change_pp": 4.843073593073593,
+              "hit_rate": 0.44642857142857145,
+              "hits": 1650,
+              "nll": 2.9310388117924333,
+              "regressions": 97,
+              "targets": 3696,
+              "wins": 276
+            },
+            "QA": {
+              "hit_change_pp": 7.618567103935419,
+              "hit_rate": 0.527497477295661,
+              "hits": 2091,
+              "nll": 2.149791063815771,
+              "regressions": 139,
+              "targets": 3964,
+              "wins": 441
+            },
+            "math": {
+              "hit_change_pp": 5.904156738151973,
+              "hit_rate": 0.5250198570293884,
+              "hits": 1983,
+              "nll": 2.292755868556116,
+              "regressions": 130,
+              "targets": 3777,
+              "wins": 353
+            }
+          },
+          "hit_change_pp": 7.659799260433175,
+          "hit_rate": 0.4911516111991548,
+          "hits": 7438,
+          "nll": 2.6149566377810602,
+          "regressions": 425,
+          "targets": 15144,
+          "wins": 1585
+        },
+        "reserved": {
+          "domains": {
+            "Chinese": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.22451618925525,
+              "regressions": 0,
+              "targets": 21,
+              "wins": 0
+            },
+            "English": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.142265266539438,
+              "regressions": 0,
+              "targets": 23,
+              "wins": 0
+            },
+            "QA": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.1979662889959375,
+              "regressions": 0,
+              "targets": 28,
+              "wins": 0
+            },
+            "math": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 4.9447970496792735,
+              "regressions": 0,
+              "targets": 17,
+              "wins": 0
+            }
+          },
+          "hit_change_pp": 0.0,
+          "hit_rate": 0.0,
+          "hits": 0,
+          "nll": 5.14147805664271,
+          "regressions": 0,
+          "targets": 89,
+          "wins": 0
+        },
+        "unsupported": {
+          "domains": {
+            "Chinese": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 8.45947939572055,
+              "regressions": 0,
+              "targets": 1192,
+              "wins": 0
+            },
+            "English": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 8.045835012310873,
+              "regressions": 0,
+              "targets": 1081,
+              "wins": 0
+            },
+            "QA": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 7.578911688824868,
+              "regressions": 0,
+              "targets": 538,
+              "wins": 0
+            },
+            "math": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 7.8990697523040305,
+              "regressions": 0,
+              "targets": 699,
+              "wins": 0
+            }
+          },
+          "hit_change_pp": 0.0,
+          "hit_rate": 0.0,
+          "hits": 0,
+          "nll": 8.0855132004146,
+          "regressions": 0,
+          "targets": 3510,
+          "wins": 0
+        }
+      },
+      "R": {
+        "repeated": {
+          "domains": {
+            "Chinese": {
+              "hit_change_pp": 12.408956029134071,
+              "hit_rate": 0.46344753169678987,
+              "hits": 1718,
+              "nll": 3.030079861865155,
+              "regressions": 74,
+              "targets": 3707,
+              "wins": 534
+            },
+            "English": {
+              "hit_change_pp": 4.761904761904762,
+              "hit_rate": 0.44561688311688313,
+              "hits": 1647,
+              "nll": 2.897996034978017,
+              "regressions": 112,
+              "targets": 3696,
+              "wins": 288
+            },
+            "QA": {
+              "hit_change_pp": 8.22401614530777,
+              "hit_rate": 0.5335519677093845,
+              "hits": 2115,
+              "nll": 2.097818618152577,
+              "regressions": 130,
+              "targets": 3964,
+              "wins": 456
+            },
+            "math": {
+              "hit_change_pp": 6.671961874503574,
+              "hit_rate": 0.5326979083929044,
+              "hits": 2012,
+              "nll": 2.2343458464705197,
+              "regressions": 128,
+              "targets": 3777,
+              "wins": 380
+            }
+          },
+          "hit_change_pp": 8.016376122556789,
+          "hit_rate": 0.49471737982039093,
+          "hits": 7492,
+          "nll": 2.5553603181252544,
+          "regressions": 444,
+          "targets": 15144,
+          "wins": 1658
+        },
+        "reserved": {
+          "domains": {
+            "Chinese": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.414103845879525,
+              "regressions": 0,
+              "targets": 21,
+              "wins": 0
+            },
+            "English": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.2802040048714085,
+              "regressions": 0,
+              "targets": 23,
+              "wins": 0
+            },
+            "QA": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.33718811537019,
+              "regressions": 0,
+              "targets": 28,
+              "wins": 0
+            },
+            "math": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.1100143481245635,
+              "regressions": 0,
+              "targets": 17,
+              "wins": 0
+            }
+          },
+          "hit_change_pp": 0.0,
+          "hit_rate": 0.0,
+          "hits": 0,
+          "nll": 5.2972177980224195,
+          "regressions": 0,
+          "targets": 89,
+          "wins": 0
+        },
+        "unsupported": {
+          "domains": {
+            "Chinese": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 8.721026997555956,
+              "regressions": 0,
+              "targets": 1031,
+              "wins": 0
+            },
+            "English": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 8.226068622027574,
+              "regressions": 0,
+              "targets": 977,
+              "wins": 0
+            },
+            "QA": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 7.894656584918084,
+              "regressions": 0,
+              "targets": 425,
+              "wins": 0
+            },
+            "math": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 8.122987231552226,
+              "regressions": 0,
+              "targets": 600,
+              "wins": 0
+            }
+          },
+          "hit_change_pp": 0.0,
+          "hit_rate": 0.0,
+          "hits": 0,
+          "nll": 8.327487393907896,
+          "regressions": 0,
+          "targets": 3033,
+          "wins": 0
+        }
+      },
+      "S": {
+        "repeated": {
+          "domains": {
+            "Chinese": {
+              "hit_change_pp": 12.570811977340167,
+              "hit_rate": 0.46506609117885084,
+              "hits": 1724,
+              "nll": 3.045534379150441,
+              "regressions": 78,
+              "targets": 3707,
+              "wins": 544
+            },
+            "English": {
+              "hit_change_pp": 4.951298701298701,
+              "hit_rate": 0.4475108225108225,
+              "hits": 1654,
+              "nll": 2.9090209811881076,
+              "regressions": 113,
+              "targets": 3696,
+              "wins": 296
+            },
+            "QA": {
+              "hit_change_pp": 8.198789101917255,
+              "hit_rate": 0.5332996972754793,
+              "hits": 2114,
+              "nll": 2.1009731877313365,
+              "regressions": 138,
+              "targets": 3964,
+              "wins": 463
+            },
+            "math": {
+              "hit_change_pp": 6.830818109610802,
+              "hit_rate": 0.5342864707439767,
+              "hits": 2018,
+              "nll": 2.2420496209625767,
+              "regressions": 130,
+              "targets": 3777,
+              "wins": 388
+            }
+          },
+          "hit_change_pp": 8.135235076597992,
+          "hit_rate": 0.49590596936080295,
+          "hits": 7510,
+          "nll": 2.5645811294588348,
+          "regressions": 459,
+          "targets": 15144,
+          "wins": 1691
+        },
+        "reserved": {
+          "domains": {
+            "Chinese": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.366753658194214,
+              "regressions": 0,
+              "targets": 21,
+              "wins": 0
+            },
+            "English": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.244510014606902,
+              "regressions": 0,
+              "targets": 23,
+              "wins": 0
+            },
+            "QA": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.311587305032643,
+              "regressions": 0,
+              "targets": 28,
+              "wins": 0
+            },
+            "math": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.07620056656882,
+              "regressions": 0,
+              "targets": 17,
+              "wins": 0
+            }
+          },
+          "hit_change_pp": 0.0,
+          "hit_rate": 0.0,
+          "hits": 0,
+          "nll": 5.262307992478889,
+          "regressions": 0,
+          "targets": 89,
+          "wins": 0
+        },
+        "unsupported": {
+          "domains": {
+            "Chinese": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 8.627346500687224,
+              "regressions": 0,
+              "targets": 1093,
+              "wins": 0
+            },
+            "English": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 8.153283301651275,
+              "regressions": 0,
+              "targets": 1024,
+              "wins": 0
+            },
+            "QA": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 7.7833421927264155,
+              "regressions": 0,
+              "targets": 458,
+              "wins": 0
+            },
+            "math": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 8.060339867521611,
+              "regressions": 0,
+              "targets": 632,
+              "wins": 0
+            }
+          },
+          "hit_change_pp": 0.0,
+          "hit_rate": 0.0,
+          "hits": 0,
+          "nll": 8.243703569281072,
+          "regressions": 0,
+          "targets": 3207,
+          "wins": 0
+        }
+      }
+    },
+    "documents": 64,
+    "draws": 20000,
+    "effects": [
+      {
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.8330853384424594,
+          "English": 0.3761690252809058,
+          "QA": 0.4869966103827001,
+          "math": 0.3927897722584246
+        },
+        "left": "native",
+        "mean": 0.5222601865911224,
+        "pointwise": [
+          0.40208174940274993,
+          0.6503355445674095
+        ],
+        "right": "R",
+        "sd": 0.06340129734477157,
+        "simultaneous": [
+          0.35489491345767565,
+          0.6896254597245691
+        ]
+      },
+      {
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.05998298944526161,
+          "English": 0.032913349220263566,
+          "QA": 0.14918566942062592,
+          "math": 0.09142402362486662
+        },
+        "left": "calibrated",
+        "mean": 0.08337650792775442,
+        "pointwise": [
+          0.0564269708887286,
+          0.10971413971174322
+        ],
+        "right": "R",
+        "sd": 0.013478337795650374,
+        "simultaneous": [
+          0.047796704658320054,
+          0.11895631119718877
+        ]
+      },
+      {
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.06568037878038818,
+          "English": 0.014439117306225019,
+          "QA": 0.04431925708984463,
+          "math": 0.042687005595325046
+        },
+        "left": "L",
+        "mean": 0.04178143969294572,
+        "pointwise": [
+          0.03043716536934151,
+          0.05402103735270159
+        ],
+        "right": "S",
+        "sd": 0.006011984805100838,
+        "simultaneous": [
+          0.025911141747649646,
+          0.05765173763824179
+        ]
+      },
+      {
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.011541591986681848,
+          "English": 0.0010997317472149883,
+          "QA": 0.005468781655177083,
+          "math": 0.005804580990197315
+        },
+        "left": "S",
+        "mean": 0.005978671594817809,
+        "pointwise": [
+          0.0019388461266995015,
+          0.010075268939596885
+        ],
+        "right": "F",
+        "sd": 0.00206654235606859,
+        "simultaneous": [
+          0.0005234610494490814,
+          0.011433882140186537
+        ]
+      },
+      {
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.011011121738481223,
+          "English": 0.007128247152588808,
+          "QA": 0.002259505019927368,
+          "math": 0.004787840335551312
+        },
+        "left": "S",
+        "mean": 0.006296678561637178,
+        "pointwise": [
+          0.0023588366143591512,
+          0.010372537784564645
+        ],
+        "right": "R",
+        "sd": 0.0020585734042008934,
+        "simultaneous": [
+          0.0008625042704427394,
+          0.011730852852831616
+        ]
+      },
+      {
+        "descriptive": false,
+        "domains": {
+          "Chinese": -0.0005304702482006255,
+          "English": 0.0060285154053738195,
+          "QA": -0.0032092766352497144,
+          "math": -0.0010167406546460033
+        },
+        "left": "F",
+        "mean": 0.00031800696681936916,
+        "pointwise": [
+          -0.002747707497675688,
+          0.0033335046976410397
+        ],
+        "right": "R",
+        "sd": 0.0015507393709525334,
+        "simultaneous": [
+          -0.003775598830659842,
+          0.004411612764298581
+        ]
+      },
+      {
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.3861702106491792,
+          "English": 0.289571391273931,
+          "QA": 0.33473745568571533,
+          "math": 0.2588959954773671
+        },
+        "left": "R",
+        "mean": 0.3173437632715481,
+        "pointwise": [
+          0.2756403101324433,
+          0.3639769003740277
+        ],
+        "right": "contextual",
+        "sd": 0.022654171965547962,
+        "simultaneous": [
+          0.25754180593922427,
+          0.37714572060387197
+        ]
+      }
+    ],
+    "readers": {
+      "F": {
+        "domains": {
+          "Chinese": {
+            "hit_change_pp": 11.2548828125,
+            "hit_rate": 0.421875,
+            "hits": 1728,
+            "nll": 3.5955560229033035,
+            "regressions": 78,
+            "targets": 4096,
+            "wins": 539
+          },
+          "English": {
+            "hit_change_pp": 4.19921875,
+            "hit_rate": 0.405517578125,
+            "hits": 1661,
+            "nll": 3.418237471158681,
+            "regressions": 111,
+            "targets": 4096,
+            "wins": 283
+          },
+          "QA": {
+            "hit_change_pp": 8.0078125,
+            "hit_rate": 0.520263671875,
+            "hits": 2131,
+            "nll": 2.2375946233440427,
+            "regressions": 132,
+            "targets": 4096,
+            "wins": 460
+          },
+          "math": {
+            "hit_change_pp": 6.2744140625,
+            "hit_rate": 0.502685546875,
+            "hits": 2059,
+            "nll": 2.580217053231903,
+            "regressions": 130,
+            "targets": 4096,
+            "wins": 387
+          }
+        },
+        "hit_change_pp": 7.43408203125,
+        "hit_rate": 0.46258544921875,
+        "hits": 7579,
+        "nll": 2.9579012926594825,
+        "regressions": 451,
+        "targets": 16384,
+        "wins": 1669
+      },
+      "L": {
+        "domains": {
+          "Chinese": {
+            "hit_change_pp": 11.083984375,
+            "hit_rate": 0.420166015625,
+            "hits": 1721,
+            "nll": 3.6727779936703735,
+            "regressions": 62,
+            "targets": 4096,
+            "wins": 516
+          },
+          "English": {
+            "hit_change_pp": 4.345703125,
+            "hit_rate": 0.406982421875,
+            "hits": 1667,
+            "nll": 3.433776320212121,
+            "regressions": 98,
+            "targets": 4096,
+            "wins": 276
+          },
+          "QA": {
+            "hit_change_pp": 7.275390625,
+            "hit_rate": 0.512939453125,
+            "hits": 2101,
+            "nll": 2.2873826620890645,
+            "regressions": 143,
+            "targets": 4096,
+            "wins": 441
+          },
+          "math": {
+            "hit_change_pp": 5.3466796875,
+            "hit_rate": 0.493408203125,
+            "hits": 2021,
+            "nll": 2.6287086398174253,
+            "regressions": 134,
+            "targets": 4096,
+            "wins": 353
+          }
+        },
+        "hit_change_pp": 7.012939453125,
+        "hit_rate": 0.4583740234375,
+        "hits": 7510,
+        "nll": 3.0056614039472462,
+        "regressions": 437,
+        "targets": 16384,
+        "wins": 1586
+      },
+      "R": {
+        "domains": {
+          "Chinese": {
+            "hit_change_pp": 11.181640625,
+            "hit_rate": 0.421142578125,
+            "hits": 1725,
+            "nll": 3.596086493151504,
+            "regressions": 77,
+            "targets": 4096,
+            "wins": 535
+          },
+          "English": {
+            "hit_change_pp": 4.296875,
+            "hit_rate": 0.406494140625,
+            "hits": 1665,
+            "nll": 3.4122089557533073,
+            "regressions": 112,
+            "targets": 4096,
+            "wins": 288
+          },
+          "QA": {
+            "hit_change_pp": 7.8857421875,
+            "hit_rate": 0.51904296875,
+            "hits": 2126,
+            "nll": 2.2408038999792925,
+            "regressions": 133,
+            "targets": 4096,
+            "wins": 456
+          },
+          "math": {
+            "hit_change_pp": 6.103515625,
+            "hit_rate": 0.5009765625,
+            "hits": 2052,
+            "nll": 2.5812337938865495,
+            "regressions": 130,
+            "targets": 4096,
+            "wins": 380
+          }
+        },
+        "hit_change_pp": 7.366943359375,
+        "hit_rate": 0.4619140625,
+        "hits": 7568,
+        "nll": 2.957583285692663,
+        "regressions": 452,
+        "targets": 16384,
+        "wins": 1659
+      },
+      "S": {
+        "domains": {
+          "Chinese": {
+            "hit_change_pp": 11.328125,
+            "hit_rate": 0.422607421875,
+            "hits": 1731,
+            "nll": 3.607097614889985,
+            "regressions": 81,
+            "targets": 4096,
+            "wins": 545
+          },
+          "English": {
+            "hit_change_pp": 4.4677734375,
+            "hit_rate": 0.408203125,
+            "hits": 1672,
+            "nll": 3.419337202905896,
+            "regressions": 113,
+            "targets": 4096,
+            "wins": 296
+          },
+          "QA": {
+            "hit_change_pp": 7.861328125,
+            "hit_rate": 0.518798828125,
+            "hits": 2125,
+            "nll": 2.2430634049992193,
+            "regressions": 141,
+            "targets": 4096,
+            "wins": 463
+          },
+          "math": {
+            "hit_change_pp": 6.25,
+            "hit_rate": 0.50244140625,
+            "hits": 2058,
+            "nll": 2.5860216342221007,
+            "regressions": 132,
+            "targets": 4096,
+            "wins": 388
+          }
+        },
+        "hit_change_pp": 7.476806640625,
+        "hit_rate": 0.4630126953125,
+        "hits": 7586,
+        "nll": 2.9638799642543003,
+        "regressions": 467,
+        "targets": 16384,
+        "wins": 1692
+      },
+      "calibrated": {
+        "domains": {
+          "Chinese": {
+            "hit_change_pp": 12.744140625,
+            "hit_rate": 0.436767578125,
+            "hits": 1789,
+            "nll": 3.6560694825967657,
+            "regressions": 76,
+            "targets": 4096,
+            "wins": 598
+          },
+          "English": {
+            "hit_change_pp": 4.2724609375,
+            "hit_rate": 0.40625,
+            "hits": 1664,
+            "nll": 3.445122304973571,
+            "regressions": 67,
+            "targets": 4096,
+            "wins": 242
+          },
+          "QA": {
+            "hit_change_pp": 6.34765625,
+            "hit_rate": 0.503662109375,
+            "hits": 2063,
+            "nll": 2.3899895693999182,
+            "regressions": 160,
+            "targets": 4096,
+            "wins": 420
+          },
+          "math": {
+            "hit_change_pp": 5.3955078125,
+            "hit_rate": 0.493896484375,
+            "hits": 2023,
+            "nll": 2.672657817511416,
+            "regressions": 173,
+            "targets": 4096,
+            "wins": 394
+          }
+        },
+        "hit_change_pp": 7.18994140625,
+        "hit_rate": 0.46014404296875,
+        "hits": 7539,
+        "nll": 3.040959793620418,
+        "regressions": 476,
+        "targets": 16384,
+        "wins": 1654
+      },
+      "contextual": {
+        "domains": {
+          "Chinese": {
+            "hit_change_pp": 16.9921875,
+            "hit_rate": 0.479248046875,
+            "hits": 1963,
+            "nll": 3.209916282502325,
+            "regressions": 107,
+            "targets": 4096,
+            "wins": 803
+          },
+          "English": {
+            "hit_change_pp": 7.03125,
+            "hit_rate": 0.433837890625,
+            "hits": 1777,
+            "nll": 3.1226375644793762,
+            "regressions": 125,
+            "targets": 4096,
+            "wins": 413
+          },
+          "QA": {
+            "hit_change_pp": 12.255859375,
+            "hit_rate": 0.562744140625,
+            "hits": 2305,
+            "nll": 1.906066444293577,
+            "regressions": 161,
+            "targets": 4096,
+            "wins": 663
+          },
+          "math": {
+            "hit_change_pp": 9.8876953125,
+            "hit_rate": 0.538818359375,
+            "hits": 2207,
+            "nll": 2.3223377984091824,
+            "regressions": 166,
+            "targets": 4096,
+            "wins": 571
+          }
+        },
+        "hit_change_pp": 11.541748046875,
+        "hit_rate": 0.503662109375,
+        "hits": 8252,
+        "nll": 2.640239522421115,
+        "regressions": 559,
+        "targets": 16384,
+        "wins": 2450
+      },
+      "native": {
+        "domains": {
+          "Chinese": {
+            "hit_change_pp": 0.0,
+            "hit_rate": 0.309326171875,
+            "hits": 1267,
+            "nll": 4.429171831593964,
+            "regressions": 0,
+            "targets": 4096,
+            "wins": 0
+          },
+          "English": {
+            "hit_change_pp": 0.0,
+            "hit_rate": 0.363525390625,
+            "hits": 1489,
+            "nll": 3.788377981034213,
+            "regressions": 0,
+            "targets": 4096,
+            "wins": 0
+          },
+          "QA": {
+            "hit_change_pp": 0.0,
+            "hit_rate": 0.440185546875,
+            "hits": 1803,
+            "nll": 2.7278005103619924,
+            "regressions": 0,
+            "targets": 4096,
+            "wins": 0
+          },
+          "math": {
+            "hit_change_pp": 0.0,
+            "hit_rate": 0.43994140625,
+            "hits": 1802,
+            "nll": 2.974023566144974,
+            "regressions": 0,
+            "targets": 4096,
+            "wins": 0
+          }
+        },
+        "hit_change_pp": 0.0,
+        "hit_rate": 0.38824462890625,
+        "hits": 6361,
+        "nll": 3.479843472283785,
+        "regressions": 0,
+        "targets": 16384,
+        "wins": 0
+      }
+    },
+    "seed": 177313,
+    "targets": 16384
+  },
+  "precision": {
+    "byte_changes": {
+      "F": 6159,
+      "R": 6229
+    },
+    "heads_compared": 13332,
+    "maximum": {
+      "adjustment": 0.0,
+      "delta": 5.329070518200751e-15,
+      "listed": 8.881784197001252e-16,
+      "logz": 3.552713678800501e-15,
+      "nll": 4.440892098500626e-15,
+      "residual": 4.440892098500626e-16,
+      "scale": 0.0
+    },
+    "maximum_primary": {
+      "F": 3.552713678800501e-15,
+      "R": 4.440892098500626e-15
+    },
+    "same_postings": 6666,
+    "targets": 163840
+  },
+  "prefix": {
+    "comparisons": 180480,
+    "maximum_error": 0.0,
+    "mutations": 448,
+    "native_mass_error": 6.590283874174929e-13
+  },
+  "primary": {
+    "checks": {
+      "calibrated": true,
+      "feedback": false,
+      "retention": false
+    },
+    "critical": 2.6397767891613793,
+    "diagnostics": {
+      "F": {
+        "repeated": {
+          "domains": {
+            "Chinese": {
+              "hit_change_pp": 12.489884003237119,
+              "hit_rate": 0.4642568114378203,
+              "hits": 1721,
+              "nll": 3.029330139455349,
+              "regressions": 75,
+              "targets": 3707,
+              "wins": 538
+            },
+            "English": {
+              "hit_change_pp": 4.653679653679654,
+              "hit_rate": 0.44453463203463206,
+              "hits": 1643,
+              "nll": 2.904721613612327,
+              "regressions": 111,
+              "targets": 3696,
+              "wins": 283
+            },
+            "QA": {
+              "hit_change_pp": 8.350151362260343,
+              "hit_rate": 0.5348133198789102,
+              "hits": 2120,
+              "nll": 2.094392730699342,
+              "regressions": 129,
+              "targets": 3964,
+              "wins": 460
+            },
+            "math": {
+              "hit_change_pp": 6.85729414879534,
+              "hit_rate": 0.534551231135822,
+              "hits": 2019,
+              "nll": 2.2330189402789498,
+              "regressions": 128,
+              "targets": 3777,
+              "wins": 387
+            }
+          },
+          "hit_change_pp": 8.089012150026413,
+          "hit_rate": 0.4954437400950872,
+          "hits": 7503,
+          "nll": 2.5555905462756154,
+          "regressions": 443,
+          "targets": 15144,
+          "wins": 1668
+        },
+        "reserved": {
+          "domains": {
+            "Chinese": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.4145263077577575,
+              "regressions": 0,
+              "targets": 21,
+              "wins": 0
+            },
+            "English": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.29403098265729,
+              "regressions": 0,
+              "targets": 23,
+              "wins": 0
+            },
+            "QA": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.3434163719198065,
+              "regressions": 0,
+              "targets": 28,
+              "wins": 0
+            },
+            "math": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.101624209719067,
+              "regressions": 0,
+              "targets": 17,
+              "wins": 0
+            }
+          },
+          "hit_change_pp": 0.0,
+          "hit_rate": 0.0,
+          "hits": 0,
+          "nll": 5.301247584752912,
+          "regressions": 0,
+          "targets": 89,
+          "wins": 0
+        },
+        "unsupported": {
+          "domains": {
+            "Chinese": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 8.71652884401595,
+              "regressions": 0,
+              "targets": 1033,
+              "wins": 0
+            },
+            "English": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 8.224304442559045,
+              "regressions": 0,
+              "targets": 987,
+              "wins": 0
+            },
+            "QA": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 7.835261060864767,
+              "regressions": 0,
+              "targets": 425,
+              "wins": 0
+            },
+            "math": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 8.120311480195642,
+              "regressions": 0,
+              "targets": 599,
+              "wins": 0
+            }
+          },
+          "hit_change_pp": 0.0,
+          "hit_rate": 0.0,
+          "hits": 0,
+          "nll": 8.31656219059756,
+          "regressions": 0,
+          "targets": 3044,
+          "wins": 0
+        }
+      },
+      "L": {
+        "repeated": {
+          "domains": {
+            "Chinese": {
+              "hit_change_pp": 12.30105206366334,
+              "hit_rate": 0.4623684920420825,
+              "hits": 1714,
+              "nll": 3.125512053323272,
+              "regressions": 59,
+              "targets": 3707,
+              "wins": 515
+            },
+            "English": {
+              "hit_change_pp": 4.843073593073593,
+              "hit_rate": 0.44642857142857145,
+              "hits": 1650,
+              "nll": 2.9310388117924333,
+              "regressions": 97,
+              "targets": 3696,
+              "wins": 276
+            },
+            "QA": {
+              "hit_change_pp": 7.618567103935419,
+              "hit_rate": 0.527497477295661,
+              "hits": 2091,
+              "nll": 2.149791063815771,
+              "regressions": 139,
+              "targets": 3964,
+              "wins": 441
+            },
+            "math": {
+              "hit_change_pp": 5.904156738151973,
+              "hit_rate": 0.5250198570293884,
+              "hits": 1983,
+              "nll": 2.292755868556116,
+              "regressions": 130,
+              "targets": 3777,
+              "wins": 353
+            }
+          },
+          "hit_change_pp": 7.659799260433175,
+          "hit_rate": 0.4911516111991548,
+          "hits": 7438,
+          "nll": 2.6149566377810602,
+          "regressions": 425,
+          "targets": 15144,
+          "wins": 1585
+        },
+        "reserved": {
+          "domains": {
+            "Chinese": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.22451618925525,
+              "regressions": 0,
+              "targets": 21,
+              "wins": 0
+            },
+            "English": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.142265266539438,
+              "regressions": 0,
+              "targets": 23,
+              "wins": 0
+            },
+            "QA": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.1979662889959375,
+              "regressions": 0,
+              "targets": 28,
+              "wins": 0
+            },
+            "math": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 4.9447970496792735,
+              "regressions": 0,
+              "targets": 17,
+              "wins": 0
+            }
+          },
+          "hit_change_pp": 0.0,
+          "hit_rate": 0.0,
+          "hits": 0,
+          "nll": 5.14147805664271,
+          "regressions": 0,
+          "targets": 89,
+          "wins": 0
+        },
+        "unsupported": {
+          "domains": {
+            "Chinese": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 8.45947939572055,
+              "regressions": 0,
+              "targets": 1192,
+              "wins": 0
+            },
+            "English": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 8.045835012310873,
+              "regressions": 0,
+              "targets": 1081,
+              "wins": 0
+            },
+            "QA": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 7.578911688824868,
+              "regressions": 0,
+              "targets": 538,
+              "wins": 0
+            },
+            "math": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 7.8990697523040305,
+              "regressions": 0,
+              "targets": 699,
+              "wins": 0
+            }
+          },
+          "hit_change_pp": 0.0,
+          "hit_rate": 0.0,
+          "hits": 0,
+          "nll": 8.0855132004146,
+          "regressions": 0,
+          "targets": 3510,
+          "wins": 0
+        }
+      },
+      "R": {
+        "repeated": {
+          "domains": {
+            "Chinese": {
+              "hit_change_pp": 12.408956029134071,
+              "hit_rate": 0.46344753169678987,
+              "hits": 1718,
+              "nll": 3.0300798618651554,
+              "regressions": 74,
+              "targets": 3707,
+              "wins": 534
+            },
+            "English": {
+              "hit_change_pp": 4.761904761904762,
+              "hit_rate": 0.44561688311688313,
+              "hits": 1647,
+              "nll": 2.897996034978017,
+              "regressions": 112,
+              "targets": 3696,
+              "wins": 288
+            },
+            "QA": {
+              "hit_change_pp": 8.22401614530777,
+              "hit_rate": 0.5335519677093845,
+              "hits": 2115,
+              "nll": 2.097818618152577,
+              "regressions": 130,
+              "targets": 3964,
+              "wins": 456
+            },
+            "math": {
+              "hit_change_pp": 6.671961874503574,
+              "hit_rate": 0.5326979083929044,
+              "hits": 2012,
+              "nll": 2.2343458464705197,
+              "regressions": 128,
+              "targets": 3777,
+              "wins": 380
+            }
+          },
+          "hit_change_pp": 8.016376122556789,
+          "hit_rate": 0.49471737982039093,
+          "hits": 7492,
+          "nll": 2.5553603181252544,
+          "regressions": 444,
+          "targets": 15144,
+          "wins": 1658
+        },
+        "reserved": {
+          "domains": {
+            "Chinese": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.414103845879525,
+              "regressions": 0,
+              "targets": 21,
+              "wins": 0
+            },
+            "English": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.2802040048714085,
+              "regressions": 0,
+              "targets": 23,
+              "wins": 0
+            },
+            "QA": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.33718811537019,
+              "regressions": 0,
+              "targets": 28,
+              "wins": 0
+            },
+            "math": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.1100143481245635,
+              "regressions": 0,
+              "targets": 17,
+              "wins": 0
+            }
+          },
+          "hit_change_pp": 0.0,
+          "hit_rate": 0.0,
+          "hits": 0,
+          "nll": 5.2972177980224195,
+          "regressions": 0,
+          "targets": 89,
+          "wins": 0
+        },
+        "unsupported": {
+          "domains": {
+            "Chinese": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 8.721026997555956,
+              "regressions": 0,
+              "targets": 1031,
+              "wins": 0
+            },
+            "English": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 8.226068622027574,
+              "regressions": 0,
+              "targets": 977,
+              "wins": 0
+            },
+            "QA": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 7.894656584918084,
+              "regressions": 0,
+              "targets": 425,
+              "wins": 0
+            },
+            "math": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 8.122987231552226,
+              "regressions": 0,
+              "targets": 600,
+              "wins": 0
+            }
+          },
+          "hit_change_pp": 0.0,
+          "hit_rate": 0.0,
+          "hits": 0,
+          "nll": 8.327487393907896,
+          "regressions": 0,
+          "targets": 3033,
+          "wins": 0
+        }
+      },
+      "S": {
+        "repeated": {
+          "domains": {
+            "Chinese": {
+              "hit_change_pp": 12.570811977340167,
+              "hit_rate": 0.46506609117885084,
+              "hits": 1724,
+              "nll": 3.045534379150441,
+              "regressions": 78,
+              "targets": 3707,
+              "wins": 544
+            },
+            "English": {
+              "hit_change_pp": 4.951298701298701,
+              "hit_rate": 0.4475108225108225,
+              "hits": 1654,
+              "nll": 2.9090209811881076,
+              "regressions": 113,
+              "targets": 3696,
+              "wins": 296
+            },
+            "QA": {
+              "hit_change_pp": 8.198789101917255,
+              "hit_rate": 0.5332996972754793,
+              "hits": 2114,
+              "nll": 2.1009731877313365,
+              "regressions": 138,
+              "targets": 3964,
+              "wins": 463
+            },
+            "math": {
+              "hit_change_pp": 6.830818109610802,
+              "hit_rate": 0.5342864707439767,
+              "hits": 2018,
+              "nll": 2.2420496209625767,
+              "regressions": 130,
+              "targets": 3777,
+              "wins": 388
+            }
+          },
+          "hit_change_pp": 8.135235076597992,
+          "hit_rate": 0.49590596936080295,
+          "hits": 7510,
+          "nll": 2.5645811294588348,
+          "regressions": 459,
+          "targets": 15144,
+          "wins": 1691
+        },
+        "reserved": {
+          "domains": {
+            "Chinese": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.366753658194214,
+              "regressions": 0,
+              "targets": 21,
+              "wins": 0
+            },
+            "English": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.244510014606902,
+              "regressions": 0,
+              "targets": 23,
+              "wins": 0
+            },
+            "QA": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.311587305032643,
+              "regressions": 0,
+              "targets": 28,
+              "wins": 0
+            },
+            "math": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 5.07620056656882,
+              "regressions": 0,
+              "targets": 17,
+              "wins": 0
+            }
+          },
+          "hit_change_pp": 0.0,
+          "hit_rate": 0.0,
+          "hits": 0,
+          "nll": 5.262307992478889,
+          "regressions": 0,
+          "targets": 89,
+          "wins": 0
+        },
+        "unsupported": {
+          "domains": {
+            "Chinese": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 8.627346500687224,
+              "regressions": 0,
+              "targets": 1093,
+              "wins": 0
+            },
+            "English": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 8.153283301651275,
+              "regressions": 0,
+              "targets": 1024,
+              "wins": 0
+            },
+            "QA": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 7.7833421927264155,
+              "regressions": 0,
+              "targets": 458,
+              "wins": 0
+            },
+            "math": {
+              "hit_change_pp": 0.0,
+              "hit_rate": 0.0,
+              "hits": 0,
+              "nll": 8.060339867521611,
+              "regressions": 0,
+              "targets": 632,
+              "wins": 0
+            }
+          },
+          "hit_change_pp": 0.0,
+          "hit_rate": 0.0,
+          "hits": 0,
+          "nll": 8.243703569281072,
+          "regressions": 0,
+          "targets": 3207,
+          "wins": 0
+        }
+      }
+    },
+    "documents": 64,
+    "draws": 20000,
+    "effects": [
+      {
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.8330853384424592,
+          "English": 0.3761690252809058,
+          "QA": 0.4869966103827001,
+          "math": 0.3927897722584246
+        },
+        "left": "native",
+        "mean": 0.5222601865911224,
+        "pointwise": [
+          0.4020817494027499,
+          0.6503355445674095
+        ],
+        "right": "R",
+        "sd": 0.06340129734477157,
+        "simultaneous": [
+          0.35489491345767543,
+          0.6896254597245693
+        ]
+      },
+      {
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.05998298944526161,
+          "English": 0.03291334922026356,
+          "QA": 0.14918566942062592,
+          "math": 0.09142402362486664
+        },
+        "left": "calibrated",
+        "mean": 0.08337650792775442,
+        "pointwise": [
+          0.056426970888728605,
+          0.10971413971174322
+        ],
+        "right": "R",
+        "sd": 0.013478337795650374,
+        "simultaneous": [
+          0.04779670465832001,
+          0.11895631119718883
+        ]
+      },
+      {
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.06568037878038818,
+          "English": 0.014439117306225019,
+          "QA": 0.04431925708984463,
+          "math": 0.042687005595325046
+        },
+        "left": "L",
+        "mean": 0.04178143969294572,
+        "pointwise": [
+          0.03043716536934151,
+          0.05402103735270159
+        ],
+        "right": "S",
+        "sd": 0.006011984805100838,
+        "simultaneous": [
+          0.02591114174764963,
+          0.05765173763824181
+        ]
+      },
+      {
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.01154159198668186,
+          "English": 0.0010997317472149824,
+          "QA": 0.005468781655177087,
+          "math": 0.0058045809901973115
+        },
+        "left": "S",
+        "mean": 0.00597867159481781,
+        "pointwise": [
+          0.0019388461266995063,
+          0.01007526893959689
+        ],
+        "right": "F",
+        "sd": 0.0020665423560685906,
+        "simultaneous": [
+          0.0005234610494490744,
+          0.011433882140186546
+        ]
+      },
+      {
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.011011121738481223,
+          "English": 0.007128247152588802,
+          "QA": 0.002259505019927382,
+          "math": 0.004787840335551322
+        },
+        "left": "S",
+        "mean": 0.006296678561637182,
+        "pointwise": [
+          0.0023588366143591556,
+          0.01037253778456466
+        ],
+        "right": "R",
+        "sd": 0.0020585734042008934,
+        "simultaneous": [
+          0.0008625042704427377,
+          0.011730852852831626
+        ]
+      },
+      {
+        "descriptive": false,
+        "domains": {
+          "Chinese": -0.0005304702482006383,
+          "English": 0.006028515405373817,
+          "QA": -0.003209276635249703,
+          "math": -0.001016740654645991
+        },
+        "left": "F",
+        "mean": 0.0003180069668193711,
+        "pointwise": [
+          -0.0027477074976756783,
+          0.0033335046976410445
+        ],
+        "right": "R",
+        "sd": 0.001550739370952534,
+        "simultaneous": [
+          -0.0037755988306598463,
+          0.0044116127642985885
+        ]
+      },
+      {
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.38617021064917917,
+          "English": 0.289571391273931,
+          "QA": 0.33473745568571533,
+          "math": 0.2588959954773671
+        },
+        "left": "R",
+        "mean": 0.3173437632715482,
+        "pointwise": [
+          0.2756403101324433,
+          0.3639769003740277
+        ],
+        "right": "contextual",
+        "sd": 0.02265417196554796,
+        "simultaneous": [
+          0.25754180593922427,
+          0.3771457206038721
+        ]
+      }
+    ],
+    "readers": {
+      "F": {
+        "domains": {
+          "Chinese": {
+            "hit_change_pp": 11.2548828125,
+            "hit_rate": 0.421875,
+            "hits": 1728,
+            "nll": 3.5955560229033035,
+            "regressions": 78,
+            "targets": 4096,
+            "wins": 539
+          },
+          "English": {
+            "hit_change_pp": 4.19921875,
+            "hit_rate": 0.405517578125,
+            "hits": 1661,
+            "nll": 3.418237471158681,
+            "regressions": 111,
+            "targets": 4096,
+            "wins": 283
+          },
+          "QA": {
+            "hit_change_pp": 8.0078125,
+            "hit_rate": 0.520263671875,
+            "hits": 2131,
+            "nll": 2.2375946233440427,
+            "regressions": 132,
+            "targets": 4096,
+            "wins": 460
+          },
+          "math": {
+            "hit_change_pp": 6.2744140625,
+            "hit_rate": 0.502685546875,
+            "hits": 2059,
+            "nll": 2.5802170532319035,
+            "regressions": 130,
+            "targets": 4096,
+            "wins": 387
+          }
+        },
+        "hit_change_pp": 7.43408203125,
+        "hit_rate": 0.46258544921875,
+        "hits": 7579,
+        "nll": 2.9579012926594825,
+        "regressions": 451,
+        "targets": 16384,
+        "wins": 1669
+      },
+      "L": {
+        "domains": {
+          "Chinese": {
+            "hit_change_pp": 11.083984375,
+            "hit_rate": 0.420166015625,
+            "hits": 1721,
+            "nll": 3.6727779936703735,
+            "regressions": 62,
+            "targets": 4096,
+            "wins": 516
+          },
+          "English": {
+            "hit_change_pp": 4.345703125,
+            "hit_rate": 0.406982421875,
+            "hits": 1667,
+            "nll": 3.433776320212121,
+            "regressions": 98,
+            "targets": 4096,
+            "wins": 276
+          },
+          "QA": {
+            "hit_change_pp": 7.275390625,
+            "hit_rate": 0.512939453125,
+            "hits": 2101,
+            "nll": 2.2873826620890645,
+            "regressions": 143,
+            "targets": 4096,
+            "wins": 441
+          },
+          "math": {
+            "hit_change_pp": 5.3466796875,
+            "hit_rate": 0.493408203125,
+            "hits": 2021,
+            "nll": 2.6287086398174253,
+            "regressions": 134,
+            "targets": 4096,
+            "wins": 353
+          }
+        },
+        "hit_change_pp": 7.012939453125,
+        "hit_rate": 0.4583740234375,
+        "hits": 7510,
+        "nll": 3.0056614039472462,
+        "regressions": 437,
+        "targets": 16384,
+        "wins": 1586
+      },
+      "R": {
+        "domains": {
+          "Chinese": {
+            "hit_change_pp": 11.181640625,
+            "hit_rate": 0.421142578125,
+            "hits": 1725,
+            "nll": 3.5960864931515037,
+            "regressions": 77,
+            "targets": 4096,
+            "wins": 535
+          },
+          "English": {
+            "hit_change_pp": 4.296875,
+            "hit_rate": 0.406494140625,
+            "hits": 1665,
+            "nll": 3.4122089557533073,
+            "regressions": 112,
+            "targets": 4096,
+            "wins": 288
+          },
+          "QA": {
+            "hit_change_pp": 7.8857421875,
+            "hit_rate": 0.51904296875,
+            "hits": 2126,
+            "nll": 2.2408038999792925,
+            "regressions": 133,
+            "targets": 4096,
+            "wins": 456
+          },
+          "math": {
+            "hit_change_pp": 6.103515625,
+            "hit_rate": 0.5009765625,
+            "hits": 2052,
+            "nll": 2.5812337938865495,
+            "regressions": 130,
+            "targets": 4096,
+            "wins": 380
+          }
+        },
+        "hit_change_pp": 7.366943359375,
+        "hit_rate": 0.4619140625,
+        "hits": 7568,
+        "nll": 2.957583285692663,
+        "regressions": 452,
+        "targets": 16384,
+        "wins": 1659
+      },
+      "S": {
+        "domains": {
+          "Chinese": {
+            "hit_change_pp": 11.328125,
+            "hit_rate": 0.422607421875,
+            "hits": 1731,
+            "nll": 3.607097614889985,
+            "regressions": 81,
+            "targets": 4096,
+            "wins": 545
+          },
+          "English": {
+            "hit_change_pp": 4.4677734375,
+            "hit_rate": 0.408203125,
+            "hits": 1672,
+            "nll": 3.419337202905896,
+            "regressions": 113,
+            "targets": 4096,
+            "wins": 296
+          },
+          "QA": {
+            "hit_change_pp": 7.861328125,
+            "hit_rate": 0.518798828125,
+            "hits": 2125,
+            "nll": 2.2430634049992193,
+            "regressions": 141,
+            "targets": 4096,
+            "wins": 463
+          },
+          "math": {
+            "hit_change_pp": 6.25,
+            "hit_rate": 0.50244140625,
+            "hits": 2058,
+            "nll": 2.5860216342221007,
+            "regressions": 132,
+            "targets": 4096,
+            "wins": 388
+          }
+        },
+        "hit_change_pp": 7.476806640625,
+        "hit_rate": 0.4630126953125,
+        "hits": 7586,
+        "nll": 2.9638799642543003,
+        "regressions": 467,
+        "targets": 16384,
+        "wins": 1692
+      },
+      "calibrated": {
+        "domains": {
+          "Chinese": {
+            "hit_change_pp": 12.744140625,
+            "hit_rate": 0.436767578125,
+            "hits": 1789,
+            "nll": 3.6560694825967657,
+            "regressions": 76,
+            "targets": 4096,
+            "wins": 598
+          },
+          "English": {
+            "hit_change_pp": 4.2724609375,
+            "hit_rate": 0.40625,
+            "hits": 1664,
+            "nll": 3.445122304973571,
+            "regressions": 67,
+            "targets": 4096,
+            "wins": 242
+          },
+          "QA": {
+            "hit_change_pp": 6.34765625,
+            "hit_rate": 0.503662109375,
+            "hits": 2063,
+            "nll": 2.3899895693999182,
+            "regressions": 160,
+            "targets": 4096,
+            "wins": 420
+          },
+          "math": {
+            "hit_change_pp": 5.3955078125,
+            "hit_rate": 0.493896484375,
+            "hits": 2023,
+            "nll": 2.672657817511416,
+            "regressions": 173,
+            "targets": 4096,
+            "wins": 394
+          }
+        },
+        "hit_change_pp": 7.18994140625,
+        "hit_rate": 0.46014404296875,
+        "hits": 7539,
+        "nll": 3.040959793620418,
+        "regressions": 476,
+        "targets": 16384,
+        "wins": 1654
+      },
+      "contextual": {
+        "domains": {
+          "Chinese": {
+            "hit_change_pp": 16.9921875,
+            "hit_rate": 0.479248046875,
+            "hits": 1963,
+            "nll": 3.209916282502325,
+            "regressions": 107,
+            "targets": 4096,
+            "wins": 803
+          },
+          "English": {
+            "hit_change_pp": 7.03125,
+            "hit_rate": 0.433837890625,
+            "hits": 1777,
+            "nll": 3.1226375644793762,
+            "regressions": 125,
+            "targets": 4096,
+            "wins": 413
+          },
+          "QA": {
+            "hit_change_pp": 12.255859375,
+            "hit_rate": 0.562744140625,
+            "hits": 2305,
+            "nll": 1.906066444293577,
+            "regressions": 161,
+            "targets": 4096,
+            "wins": 663
+          },
+          "math": {
+            "hit_change_pp": 9.8876953125,
+            "hit_rate": 0.538818359375,
+            "hits": 2207,
+            "nll": 2.3223377984091824,
+            "regressions": 166,
+            "targets": 4096,
+            "wins": 571
+          }
+        },
+        "hit_change_pp": 11.541748046875,
+        "hit_rate": 0.503662109375,
+        "hits": 8252,
+        "nll": 2.640239522421115,
+        "regressions": 559,
+        "targets": 16384,
+        "wins": 2450
+      },
+      "native": {
+        "domains": {
+          "Chinese": {
+            "hit_change_pp": 0.0,
+            "hit_rate": 0.309326171875,
+            "hits": 1267,
+            "nll": 4.429171831593964,
+            "regressions": 0,
+            "targets": 4096,
+            "wins": 0
+          },
+          "English": {
+            "hit_change_pp": 0.0,
+            "hit_rate": 0.363525390625,
+            "hits": 1489,
+            "nll": 3.788377981034213,
+            "regressions": 0,
+            "targets": 4096,
+            "wins": 0
+          },
+          "QA": {
+            "hit_change_pp": 0.0,
+            "hit_rate": 0.440185546875,
+            "hits": 1803,
+            "nll": 2.7278005103619924,
+            "regressions": 0,
+            "targets": 4096,
+            "wins": 0
+          },
+          "math": {
+            "hit_change_pp": 0.0,
+            "hit_rate": 0.43994140625,
+            "hits": 1802,
+            "nll": 2.974023566144974,
+            "regressions": 0,
+            "targets": 4096,
+            "wins": 0
+          }
+        },
+        "hit_change_pp": 0.0,
+        "hit_rate": 0.38824462890625,
+        "hits": 6361,
+        "nll": 3.479843472283785,
+        "regressions": 0,
+        "targets": 16384,
+        "wins": 0
+      }
+    },
+    "seed": 177313,
+    "targets": 16384
+  },
+  "records": "79ded6742171cdc9b50c30c7512394840d28cebf5a471680fce669529abc27c9"
+}

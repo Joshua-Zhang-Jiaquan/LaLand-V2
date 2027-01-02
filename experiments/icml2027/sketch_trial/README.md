@@ -4,9 +4,63 @@
 
 The full contextual F2 reader has a strong loss result at 16K but still searches the prefix. This experiment fixes the number of postings inspected at each forecast. It compares two ways to spend the **same 96 slots** after the same first prediction. F uses the original query and R feeds the first prediction back into the query. Only the key for the last 32 slots differs. Each arm learns its own final coefficients on the same training rows. The [second internal F2 query](../refinement_trial/DESIGN.md) stays enabled in all four policies.
 
-## What has been established
+## Bounded reader decision at 16K
 
-The implementation, generated checks and probability law are available. No fitted quality or serving speed is established here. The [native index](../sketch_index/README.md) uses 7,424,072 bytes at 16,384 positions. At capacity 524,288 its layout would need 13,518,920 bytes. This second number is an allocation formula. Decoder costs, projection constants, workspaces and adapters are separate. The model still has to calculate probabilities and select the native leading words.
+**Keep the bounded single search as the low-cost baseline.** On 64 familiar development histories, adding semantic keys to lexical lookup helped. A second search also lowered loss, but using feedback to pick its address gave no clear additional benefit. The full contextual reader still leads by a large margin.
+
+[Primary comparisons](PRIMARY.md) · [Address and history controls](INTERVENTION.md) · [Aggregate record](result.json) · [Frozen fit](../sketch_fit/README.md) · [Implementation cost](../sketch_cost/README.md)
+
+### Results on the same accepted words
+
+The seed 42 F2 checkpoint at step 11,778 saw the full 16K context in all rows. Each document contributed the final 256 next-token predictions. There were 16 documents per domain and 16,384 predictions per row. Lower loss is better. Greedy hits are descriptive.
+
+| External reader | Posting limit per prediction | Loss in nats | Greedy hits |
+|---|---:|---:|---:|
+| Native F2 | — | 3.479843 | 6,361 |
+| Calibrated copy | — | 3.040960 | 7,539 |
+| L · Lexical | 32 | 3.005661 | 7,510 |
+| S · One semantic lookup | 64 | 2.963880 | **7,586** |
+| F · Two, original address | 96 | 2.957901 | 7,579 |
+| R · Two, feedback address | 96 | **2.957583** | 7,568 |
+| Full contextual reference | — | 2.640240 | 8,252 |
+
+Bold entries identify the best bounded point estimates. Their different rankings matter for the design. S gave 18 more hits than R and used fewer lookups. The cap covers postings, before deduplication and up to 15 native candidates. The index payload was 7,424,072 bytes per 16K history. None of these counts measure full request time, training cost or hardware memory.
+
+### Which component helped?
+
+* **Searching by content.** Moving from L to S saved 0.041781 nats per target [0.025911, 0.057652]. The second lookup with the original query saved another 0.005979 [0.000523, 0.011434]. These compare complete policies with separately fitted coefficients.
+* **Revising the query.** F minus R was 0.000318 [−0.003776, 0.004412]. The joint interval spans zero and the observed mean missed 0.002. In the [factorial comparison](../sketch_intervention/DESIGN.md), the address changed posting sets on 14,193 targets. Holding the scorer fixed gave gains of 0.000014 and 0.000080. Neither cleared its joint interval. The descriptive split assigned 0.000047 to address choice and 0.000271 to the scorer. Only English favored R over F on average.
+* **Competition with other readers.** R beat calibrated copy by 0.083377 [0.047797, 0.118956]. It trailed the full contextual reader by 0.317344 [0.257542, 0.377146], well outside the 0.05 retention margin. The readers differ in both evidence and scoring. This gap alone cannot identify the missing feature.
+* **External memory length.** Holding the 16K neural input fixed, R improved by 0.084359 [0.019919, 0.148799] over an external index rebuilt from the final 4K. For the 970 targets seen only before that crop, R got 135 correct versus 94. Their loss gain, weighted across all targets, was 0.025514 [−0.000788, 0.051817]. This misses the registered attribution check. These comparisons concern external lookup, with no change to the decoder window.
+
+Intervals are simultaneous 95% bands within each registered family of seven or thirteen effects, using 20,000 paired document draws stratified by domain. There is no correction across successive research decisions on these familiar histories. No held-out or training decision follows. A [separate comparison](../sketch_local/DESIGN.md) combines a shorter neural window with longer lexical memory.
+
+### Where R loses to contextual memory
+
+A follow-up split uses the [same checkpoint and accepted targets](../context_trial/result.json), [unseen-word loss](../mass_feedback/result.json) and [greedy changes](../history_strata/result.json). A repeat has already occurred in the accepted prefix. The contribution weights each conditional loss difference by that group's share of all targets.
+
+| Accepted target | Count | R loss | Contextual loss | R hits | Contextual hits | Contribution to R minus contextual |
+|---|---:|---:|---:|---:|---:|---:|
+| Repeat | 15,144 | 2.555360 | 2.184825 | 7,492 | 8,186 | +0.342491 |
+| First occurrence | 1,240 | 7.869893 | 8.202167 | 76 | 66 | −0.025148 |
+
+R lost 694 net hits on repeats and gained ten on first occurrences. This descriptive split was calculated after the main result, without paired intervals. It motivates checking whether the correct repeated word made each candidate list and how the readers scored shared candidates. A listed word is distinct from a word receiving probability through a residual group. The placebo matches address bit changes but occupied 376,302 slots, compared with 463,894 for R.
+
+### Audit and reproduction
+
+The [first attempt](../sketch_layout/README.md) stopped on a floating-point discrepancy when identical postings were packed differently. Both complete replays used a fixed feature order for the final F and R logits. At equal postings, 13,332 paired head checks passed. Compared with the original arithmetic over all 64 histories, the largest primary loss difference was below 4.5 × 10⁻¹⁵ nats. Greedy decisions and all primary decisions agreed. All 448 suffix changes preserved the 180,480 checked prefix comparisons exactly. The previously recorded CPU timings describe their own implementation.
+
+From `experiments/icml2027` run the following to reproduce both tables from the public record.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B -m sketch_trial.check_result
+```
+
+The verifier checks the result, fitted record and numerical implementation digests, domain means, hit identities, intervals and criteria. Two reductions of the authenticated records matched byte for byte. An independent calculation reproduced all 20 joint comparisons within 4 × 10⁻¹⁶ in the stored checks. Raw evidence, model traces, fitting records and document-level resampling inputs remain private.
+
+## Index budget and costs
+
+The [native index](../sketch_index/README.md) uses 7,424,072 bytes at 16,384 positions. At capacity 524,288 its layout would need 13,518,920 bytes. This second number is an allocation formula. Decoder costs, projection constants, workspaces and adapters are separate. The model still has to calculate probabilities and select the native leading words.
 
 The batch evaluator has the entire projected matrix and the offline score table for auditing. Its allocation and repeated prefill costs do not describe serial decoding. Use the one-index [serial version](../sketch_clock/README.md) for timing. Only a real end-to-end measurement can establish deployment cost.
 
