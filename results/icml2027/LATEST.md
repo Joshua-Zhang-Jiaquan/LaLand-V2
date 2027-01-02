@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+[Additional mass on unseen bigrams](../../experiments/icml2027/new_pairs/README.md) raised loss by 0.001539 nats versus the full copy control. Both splits favored copying alone. Neither path met its distance criterion.
+
 [FP32 scoring of the same packed keys](../../experiments/icml2027/nibble_demo/DESIGN.md) can reverse a near tie on generated arrays. The new check follows rounding differences through word selection and target loss before any trained-input timing.
 
 [A stronger copy control](../../experiments/icml2027/new_pairs/DESIGN.md) takes every matching successor at the chosen length. The added page expert cannot reward a continued bigram seen within any earlier page.
