@@ -1,0 +1,130 @@
+{
+  "book": "1de450f147dc10b7eeacdcd9ea9504d8aeb80c31d304672b0c16ccbf057e8245",
+  "clock": {
+    "advance": false,
+    "clocks": {
+      "batch": {
+        "cpu": {
+          "milliseconds": {
+            "Compiled": 167.04470175,
+            "Python": 743.159367,
+            "Q": 33.63624125
+          },
+          "ratios": {
+            "Python": {
+              "faster": 8,
+              "maximum": 0.24813431982148973,
+              "median": 0.2221981574498282,
+              "minimum": 0.1868275496496983
+            },
+            "Q": {
+              "faster": 0,
+              "maximum": 5.446922807502585,
+              "median": 4.965455276345592,
+              "minimum": 4.100351302774573
+            }
+          }
+        },
+        "wall": {
+          "milliseconds": {
+            "Compiled": 226.69249050000002,
+            "Python": 1004.66110725,
+            "Q": 35.7280545
+          },
+          "ratios": {
+            "Python": {
+              "faster": 8,
+              "maximum": 0.2552738396525253,
+              "median": 0.22732336831459019,
+              "minimum": 0.19223813120486546
+            },
+            "Q": {
+              "faster": 0,
+              "maximum": 7.456928021326456,
+              "median": 5.017947408866391,
+              "minimum": 4.011176105929996
+            }
+          }
+        }
+      },
+      "single": {
+        "cpu": {
+          "milliseconds": {
+            "Compiled": 2.40066534375,
+            "Python": 4.59295596875,
+            "Q": 1.2142208124999998
+          },
+          "ratios": {
+            "Python": {
+              "faster": 8,
+              "maximum": 0.533330196369623,
+              "median": 0.5245817390505133,
+              "minimum": 0.5106575982620026
+            },
+            "Q": {
+              "faster": 0,
+              "maximum": 2.0607007776729485,
+              "median": 1.9739981620920157,
+              "minimum": 1.8891241060506259
+            }
+          }
+        },
+        "wall": {
+          "milliseconds": {
+            "Compiled": 2.43758378125,
+            "Python": 5.14275515625,
+            "Q": 1.2169025
+          },
+          "ratios": {
+            "Python": {
+              "faster": 8,
+              "maximum": 0.5793843172892912,
+              "median": 0.4717094986406222,
+              "minimum": 0.2716570806062014
+            },
+            "Q": {
+              "faster": 0,
+              "maximum": 2.1698001817540282,
+              "median": 2.0227052426990344,
+              "minimum": 1.7610195472708747
+            }
+          }
+        }
+      }
+    },
+    "compared": 1296,
+    "diagnostic": true,
+    "histories": 8,
+    "incident": "2bf37507e3ef3e5a870e408f3b6049368c934f8ec6598bd6239a023ce9f1d057",
+    "orders": 6,
+    "repeats": {
+      "batch": 1,
+      "single": 8
+    }
+  },
+  "environment": {
+    "blas": "openblas64 0.3.23.dev",
+    "compiler": "13.3.0",
+    "cpu": "Intel(R) Xeon(R) CPU Max 9462",
+    "flags": [
+      "g++",
+      "-std=c++17",
+      "-O3",
+      "-march=native",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic",
+      "-fPIC",
+      "-shared"
+    ],
+    "numpy": "1.26.4",
+    "threads": 1
+  },
+  "independent": 2.842170943040401e-14,
+  "measurements": "07b18d2bad9a4bf878a1a03fdffc1663e95d4713219a6f3d89131c670ab7d08c",
+  "parent": "a808311e877247f07bddf1daf81b05b328109ac3b4bdf8a0f20627e333666790",
+  "protocol": "81df8a383c70f56fbfb15e673d8c518b64c5799eaae5d9ad2cbfaf63b9874a8f"
+}

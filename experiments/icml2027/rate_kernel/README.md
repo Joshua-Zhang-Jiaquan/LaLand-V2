@@ -19,6 +19,31 @@ can coexist at 5 MiB each. This excludes the 960 KiB of base tables, query
 projections, output, any contiguous input copy and other runtime storage.
 The operation still visits every earlier event.
 
+## Descriptive cost on one CPU thread
+
+[Timing table](TABLES.md) · [Aggregate](clock.json) · [Failed comparison](INCIDENT.md)
+
+The diagnostic clock started again at the first of eight histories.
+It reproduced the original cross-shape discrepancy, preserved the
+unpadded dense operation and verified all 1,296 measured returns
+byte for byte within shape. Two reductions from these same clocks
+gave identical results. The independent reduction used rational
+arithmetic on integer durations and differed from the floating-point
+summaries by at most 2.85 × 10⁻¹⁴ in milliseconds or ratios.
+
+For a single query the median paired CPU ratio of compiled to Python
+was **0.525**. For 258 queries it was **0.222**. Against warm dense Q
+the ratios were **1.974** and **4.966**. All eight histories showed
+the same direction for both shapes. The compiled method retains
+the [smaller keys](../rate_archive/BUDGET.md). That storage reduction
+did not translate to a CPU saving against the warm dense score
+operation in this sample. Leave the larger reader clock closed.
+
+These are diagnostics on a shared host, using one CPU thread and
+the software versions in the aggregate. No claim about end-to-end
+latency, accelerator performance or extrapolation to longer archives
+follows from the ratios.
+
 ## Reproduction
 
 Use the [earlier CPU environment](../rate_archive/README.md#reproduction)
