@@ -4,6 +4,12 @@
 
 ## Latest development evidence
 
+[Regional updates](../../experiments/icml2027/region_trust/README.md)
+preserved the ordinary 16K opening benefit against cropping and
+exchange. Neither comparison was reliable on packed 524K histories.
+Weighting contiguous regions failed the location criterion on
+both panels.
+
 A [cheaper way to prepare the prompt](../../experiments/icml2027/prompt_codes/DESIGN.md)
 will test whether three tables indexed by earlier tokens can replace
 3,840 neural keys. The trained scoring heads stay fixed. The study

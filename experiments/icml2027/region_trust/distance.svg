@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="582" viewBox="0 0 1200 582"
+     role="img" aria-labelledby="title" aria-describedby="description" lang="en" xml:lang="en"
+     font-family="DejaVu Sans, Arial, sans-serif">
+<title id="title">How the opening affects prediction loss</title>
+<desc id="description">Positive gains favor the region reader with the original opening. Both panels use the same 4K neural window. Gain is comparator loss minus intact region loss in nats per token. Bands are simultaneous within each panel. Trimmed means omit up to three pairs with the largest positive gains. Ordinary 16K, 120 reciprocal pairs. Recent-only lookup mean +0.0622, 97.5% simultaneous band +0.0199 to +0.1045, trimmed mean +0.0422 after removing 3 pairs. Exchanged opening mean +0.0620, 97.5% simultaneous band +0.0198 to +0.1043, trimmed mean +0.0421 after removing 3 pairs. Packed 524K, 20 reciprocal pairs. Recent-only lookup mean +0.1051, 97.5% simultaneous band −0.1777 to +0.3879, trimmed mean −0.0008 after removing 3 pairs. Exchanged opening mean +0.0909, 97.5% simultaneous band −0.1951 to +0.3770, trimmed mean −0.0162 after removing 3 pairs.</desc>
+<rect width="1200" height="582" fill="white"/>
+<text x="26" y="42" fill="#142e40" font-size="32" text-anchor="start" font-weight="bold">How the opening affects prediction loss</text>
+<text x="28" y="76" fill="#42586a" font-size="19" text-anchor="start">Positive gains favor the region reader with the original opening. Both panels use the same 4K neural window.</text>
+<line x1="24" y1="95" x2="1176" y2="95" stroke="#b6c6d0" stroke-width="1.5"/>
+<text x="28" y="126" fill="#142e40" font-size="18" text-anchor="start" font-weight="bold">Comparator</text>
+<text x="485" y="126" fill="#142e40" font-size="18" text-anchor="middle" font-weight="bold">Gain in nats per token</text>
+<circle cx="748" cy="120" r="7" fill="#105d87" stroke="white" stroke-width="1.5"/>
+<text x="763" y="126" fill="#105d87" font-size="18" text-anchor="start" font-weight="bold">Mean</text>
+<line x1="844" y1="120" x2="870" y2="120" stroke="#105d87" stroke-width="3.5"/>
+<line x1="844" y1="111" x2="844" y2="129" stroke="#105d87" stroke-width="2.5"/>
+<line x1="870" y1="111" x2="870" y2="129" stroke="#105d87" stroke-width="2.5"/>
+<text x="882" y="126" fill="#142e40" font-size="18" text-anchor="start" font-weight="bold">97.5% joint band</text>
+<polygon points="1077,113 1084,120 1077,127 1070,120" fill="white" stroke="#a33f12" stroke-width="3"/>
+<text x="1092" y="126" fill="#a33f12" font-size="18" text-anchor="start" font-weight="bold">Trimmed</text>
+<g id="ordinary">
+<rect x="24" y="144" width="1152" height="36" fill="#e8eff4"/>
+<text x="35" y="169" fill="#142e40" font-size="20" text-anchor="start" font-weight="bold">Ordinary 16K</text>
+<text x="1164" y="169" fill="#42586a" font-size="18" text-anchor="end">120 reciprocal pairs</text>
+<line x1="24" y1="249" x2="1176" y2="249" stroke="#dae3ea" stroke-width="1"/>
+<line x1="275.0" y1="180" x2="275.0" y2="318" stroke="#c9d6e0" stroke-width="1.4"/>
+<line x1="345.0" y1="180" x2="345.0" y2="318" stroke="#c9d6e0" stroke-width="1.4"/>
+<line x1="415.0" y1="180" x2="415.0" y2="318" stroke="#42586a" stroke-width="2.5"/>
+<line x1="485.0" y1="180" x2="485.0" y2="318" stroke="#c9d6e0" stroke-width="1.4"/>
+<line x1="555.0" y1="180" x2="555.0" y2="318" stroke="#c9d6e0" stroke-width="1.4"/>
+<line x1="625.0" y1="180" x2="625.0" y2="318" stroke="#c9d6e0" stroke-width="1.4"/>
+<line x1="695.0" y1="180" x2="695.0" y2="318" stroke="#c9d6e0" stroke-width="1.4"/>
+<g id="ordinary-recent">
+<text x="28" y="221" fill="#142e40" font-size="20" text-anchor="start">Recent-only lookup</text>
+<line x1="428.9" y1="206" x2="488.12" y2="206" stroke="#105d87" stroke-width="3.5"/>
+<line x1="428.9" y1="197" x2="428.9" y2="215" stroke="#105d87" stroke-width="2.5"/>
+<line x1="488.12" y1="197" x2="488.12" y2="215" stroke="#105d87" stroke-width="2.5"/>
+<circle cx="458.51" cy="206" r="7" fill="#105d87" stroke="white" stroke-width="1.5"/>
+<polygon points="444.508,219 451.508,226 444.508,233 437.508,226" fill="white" stroke="#a33f12" stroke-width="3"/>
+<text x="783" y="221" fill="#105d87" font-size="20" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace">+0.0622</text>
+<text x="949" y="221" fill="#142e40" font-size="19" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace">[+0.0199, +0.1045]</text>
+<text x="1127" y="221" fill="#a33f12" font-size="20" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace">+0.0422</text>
+</g>
+<g id="ordinary-exchange_region">
+<text x="28" y="290" fill="#142e40" font-size="20" text-anchor="start">Exchanged opening</text>
+<line x1="428.84" y1="275" x2="488.006" y2="275" stroke="#105d87" stroke-width="3.5"/>
+<line x1="428.84" y1="266" x2="428.84" y2="284" stroke="#105d87" stroke-width="2.5"/>
+<line x1="488.006" y1="266" x2="488.006" y2="284" stroke="#105d87" stroke-width="2.5"/>
+<circle cx="458.423" cy="275" r="7" fill="#105d87" stroke="white" stroke-width="1.5"/>
+<polygon points="444.44,288 451.44,295 444.44,302 437.44,295" fill="white" stroke="#a33f12" stroke-width="3"/>
+<text x="783" y="290" fill="#105d87" font-size="20" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace">+0.0620</text>
+<text x="949" y="290" fill="#142e40" font-size="19" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace">[+0.0198, +0.1043]</text>
+<text x="1127" y="290" fill="#a33f12" font-size="20" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace">+0.0421</text>
+</g>
+</g>
+<g id="packed">
+<rect x="24" y="318" width="1152" height="36" fill="#e8eff4"/>
+<text x="35" y="343" fill="#142e40" font-size="20" text-anchor="start" font-weight="bold">Packed 524K</text>
+<text x="1164" y="343" fill="#42586a" font-size="18" text-anchor="end">20 reciprocal pairs</text>
+<line x1="24" y1="423" x2="1176" y2="423" stroke="#dae3ea" stroke-width="1"/>
+<line x1="275.0" y1="354" x2="275.0" y2="492" stroke="#c9d6e0" stroke-width="1.4"/>
+<line x1="345.0" y1="354" x2="345.0" y2="492" stroke="#c9d6e0" stroke-width="1.4"/>
+<line x1="415.0" y1="354" x2="415.0" y2="492" stroke="#42586a" stroke-width="2.5"/>
+<line x1="485.0" y1="354" x2="485.0" y2="492" stroke="#c9d6e0" stroke-width="1.4"/>
+<line x1="555.0" y1="354" x2="555.0" y2="492" stroke="#c9d6e0" stroke-width="1.4"/>
+<line x1="625.0" y1="354" x2="625.0" y2="492" stroke="#c9d6e0" stroke-width="1.4"/>
+<line x1="695.0" y1="354" x2="695.0" y2="492" stroke="#c9d6e0" stroke-width="1.4"/>
+<g id="packed-recent">
+<text x="28" y="395" fill="#142e40" font-size="20" text-anchor="start">Recent-only lookup</text>
+<line x1="290.631" y1="380" x2="686.561" y2="380" stroke="#105d87" stroke-width="3.5"/>
+<line x1="290.631" y1="371" x2="290.631" y2="389" stroke="#105d87" stroke-width="2.5"/>
+<line x1="686.561" y1="371" x2="686.561" y2="389" stroke="#105d87" stroke-width="2.5"/>
+<circle cx="488.596" cy="380" r="7" fill="#105d87" stroke="white" stroke-width="1.5"/>
+<polygon points="414.416,393 421.416,400 414.416,407 407.416,400" fill="white" stroke="#a33f12" stroke-width="3"/>
+<text x="783" y="395" fill="#105d87" font-size="20" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace">+0.1051</text>
+<text x="949" y="395" fill="#142e40" font-size="19" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace">[−0.1777, +0.3879]</text>
+<text x="1127" y="395" fill="#a33f12" font-size="20" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace">−0.0008</text>
+</g>
+<g id="packed-exchange_region">
+<text x="28" y="464" fill="#142e40" font-size="20" text-anchor="start">Exchanged opening</text>
+<line x1="278.419" y1="449" x2="678.879" y2="449" stroke="#105d87" stroke-width="3.5"/>
+<line x1="278.419" y1="440" x2="278.419" y2="458" stroke="#105d87" stroke-width="2.5"/>
+<line x1="678.879" y1="440" x2="678.879" y2="458" stroke="#105d87" stroke-width="2.5"/>
+<circle cx="478.649" cy="449" r="7" fill="#105d87" stroke="white" stroke-width="1.5"/>
+<polygon points="403.627,462 410.627,469 403.627,476 396.627,469" fill="white" stroke="#a33f12" stroke-width="3"/>
+<text x="783" y="464" fill="#105d87" font-size="20" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace">+0.0909</text>
+<text x="949" y="464" fill="#142e40" font-size="19" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace">[−0.1951, +0.3770]</text>
+<text x="1127" y="464" fill="#a33f12" font-size="20" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace">−0.0162</text>
+</g>
+</g>
+<line x1="240" y1="492" x2="730" y2="492" stroke="#8499a8" stroke-width="1.5"/>
+<text x="275.0" y="517" fill="#142e40" font-size="18" text-anchor="middle">−0.2</text>
+<text x="345.0" y="517" fill="#142e40" font-size="18" text-anchor="middle">−0.1</text>
+<text x="415.0" y="517" fill="#142e40" font-size="18" text-anchor="middle" font-weight="bold">0</text>
+<text x="485.0" y="517" fill="#142e40" font-size="18" text-anchor="middle">+0.1</text>
+<text x="555.0" y="517" fill="#142e40" font-size="18" text-anchor="middle">+0.2</text>
+<text x="625.0" y="517" fill="#142e40" font-size="18" text-anchor="middle">+0.3</text>
+<text x="695.0" y="517" fill="#142e40" font-size="18" text-anchor="middle">+0.4</text>
+<line x1="24" y1="535" x2="1176" y2="535" stroke="#b6c6d0" stroke-width="1.5"/>
+<text x="28" y="563" fill="#42586a" font-size="18" text-anchor="start">Bands are simultaneous within each panel. Trimmed means omit up to three pairs with the largest positive gains.</text>
+</svg>
