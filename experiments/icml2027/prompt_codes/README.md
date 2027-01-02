@@ -14,6 +14,47 @@ vectors. When active decoding begins, the original neural query
 searches the resulting index. The token at an address cannot affect
 the key under which that token was stored.
 
+## Result with the scoring heads fixed
+
+[All nine contrasts](TABLES.md) · [Fit record](registration.json) · [Training validation](training-validation.json) · [Development record](result.json)
+
+The additional history improved the inferred keys. On the 48
+training-validation histories, the three-stage encoder PS agreed
+with the neural key on 69.91% of bits, compared with 66.15% using
+only the preceding token. The two complete fits produced identical
+tables. Of 3,096,576 fitting prompt positions, 765,336 contained an
+ID outside the 4,096 learned slots.
+
+On 64 familiar development histories the agreement fell to 67.36%
+and 64.27%, respectively. The comparison uses the same final 256
+supplied tokens in each history. Lower loss is better.
+
+| Reader | Mean loss in nats | Correct out of 16,384 |
+|---|---:|---:|
+| GL, lexical lookup | 3.004065 | 7,522 |
+| GS, local neural prompt keys | 2.974253 | 7,597 |
+| P1, last token alone | 3.083070 | 7,288 |
+| PS, three lag ranges | 3.063221 | 7,339 |
+| B, rotated PS bits | 3.143221 | 7,129 |
+| PR, second query with revised address | 3.063767 | 7,311 |
+
+PS gained 0.019849 nats over P1 and 0.080000 over B. Both joint
+intervals exclude zero. **PS still lost to lexical lookup** by 0.059156
+[0.025485, 0.092827] and to GS by 0.088969 [0.049676, 0.128261].
+It lost 183 and 258 correct predictions respectively. Changing
+the query changed the returned positions on 12,440 rows. Neither
+comparison of revised addresses established a loss benefit.
+The registered timing trial stays closed.
+
+All 70 causal edits preserved the predictions through the edited
+position. Every loss before an edit also matched. Replaying the
+encoded histories and the original three controls reproduced all
+arrays. Two reductions agreed byte for byte. Independent resampling
+counts reproduced all nine effects within 7 × 10⁻¹⁷. These results
+concern a direct replacement with heads trained on the earlier
+neural keys. Training the head on the inferred keys is a separate
+experiment.
+
 ## Reproduction
 
 Run from the repository root with NumPy, pytest and a C++17 compiler.

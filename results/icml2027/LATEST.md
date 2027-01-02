@@ -4,6 +4,11 @@
 
 ## Latest development evidence
 
+[Prompt keys predicted from token IDs](../../experiments/icml2027/prompt_codes/README.md)
+lost 183 correct predictions to lexical lookup on the same 16,384
+targets. Earlier tokens helped address prediction. Revising the
+address did not establish a gain. Skip the timing trial.
+
 [Remembering signed prediction errors](../../experiments/icml2027/signed_error/README.md)
 helped on the reused suffixes. The vector tied the scalar correction
 at 7,872 correct predictions and missed its gain criterion. Keep
