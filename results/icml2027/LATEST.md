@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[All four Relay9 training jobs finished](cycle-four/relay9-25344/README.md)** · Follow scored 2.657467 loss. Credit reached 51.758% accuracy. [Against frozen contextual](../../experiments/icml2027/relay_pair/step-25344/README.md), Credit gained 228 correct predictions, with no demonstrated loss reduction.
+
 **[Matched rerankers and independent checks](../../experiments/icml2027/competition/README.md)** · The three paths passed generated gradient checks. All reuse the original bounded list. Their scores on trained inputs are pending.
 
 **[State refinement at fixed retrieval cost](../../experiments/icml2027/competition/DESIGN.md)** · Compare one and two updates on a single sparse candidate list. [Current decisions](../../LONG_GOAL.md) keep quality, cost and distant evidence separate.

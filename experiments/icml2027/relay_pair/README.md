@@ -1,6 +1,6 @@
 # Relay9 paired comparisons with frozen references
 
-[Protocol](DESIGN.md) · [Step 2,048](step-2048/README.md) · [Contributions by history](../history_strata/README.md)
+[Protocol](DESIGN.md) · [Endpoint at 25,344](step-25344/README.md) · [Step 2,048](step-2048/README.md) · [Contributions by history](../history_strata/README.md)
 
 ```python
 from relay_pair import summarize, render
