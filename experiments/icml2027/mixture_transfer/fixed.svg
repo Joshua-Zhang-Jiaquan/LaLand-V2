@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 632" width="1080" height="632" font-family="DejaVu Sans,sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Loss saved with 75% contextual and 25% Credit after both reads</title>
+<desc id="d">The largest gain is against contextual alone. None of the differences with the other blends reaches 0.01 nats per target.</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="32" y="33" font-size="13" fill="#485f6c" font-weight="700" text-anchor="start">LALAND-V2    /    ONE FROZEN F2 DECODER    /    16K DEVELOPMENT</text>
+<text x="32" y="81" font-size="31" fill="#102837" font-weight="700" text-anchor="start">How much does Credit add?</text>
+<text x="32" y="116" font-size="16" fill="#485f6c" font-weight="400" text-anchor="start">The selected blend uses 75% contextual and 25% Credit after two external reads.</text>
+<text x="1048" y="77" font-size="32" fill="#007560" font-weight="700" text-anchor="end">2.62200</text>
+<text x="1048" y="107" font-size="14" fill="#485f6c" font-weight="400" text-anchor="end">nats per target</text>
+<path d="M32 138 L1048 138" fill="none" stroke="#d8e2e6" stroke-width="1"/>
+<text x="32" y="171" font-size="15" fill="#102837" font-weight="700" text-anchor="start">Comparison</text>
+<text x="277" y="171" font-size="15" fill="#102837" font-weight="700" text-anchor="start">Loss reduction in nats per target</text>
+<text x="850" y="171" font-size="15" fill="#102837" font-weight="700" text-anchor="end">Mean</text>
+<text x="1048" y="171" font-size="15" fill="#102837" font-weight="700" text-anchor="end">Documents won</text>
+<path d="M277.0 201 L277.0 436" fill="none" stroke="#d8e2e6" stroke-width="1"/>
+<text x="277.0" y="457" font-size="12" fill="#485f6c" font-weight="400" text-anchor="middle">0.000</text>
+<path d="M365.5 201 L365.5 436" fill="none" stroke="#d8e2e6" stroke-width="1"/>
+<text x="365.5" y="457" font-size="12" fill="#485f6c" font-weight="400" text-anchor="middle">0.005</text>
+<path d="M454.0 201 L454.0 436" fill="none" stroke="#9f5b19" stroke-width="1.6" stroke-dasharray="5 5"/>
+<text x="454.0" y="457" font-size="12" fill="#485f6c" font-weight="400" text-anchor="middle">0.010</text>
+<path d="M542.5 201 L542.5 436" fill="none" stroke="#d8e2e6" stroke-width="1"/>
+<text x="542.5" y="457" font-size="12" fill="#485f6c" font-weight="400" text-anchor="middle">0.015</text>
+<path d="M631.0 201 L631.0 436" fill="none" stroke="#d8e2e6" stroke-width="1"/>
+<text x="631.0" y="457" font-size="12" fill="#485f6c" font-weight="400" text-anchor="middle">0.020</text>
+<path d="M719.5 201 L719.5 436" fill="none" stroke="#d8e2e6" stroke-width="1"/>
+<text x="719.5" y="457" font-size="12" fill="#485f6c" font-weight="400" text-anchor="middle">0.025</text>
+<text x="462.0" y="212" font-size="12" fill="#93500d" font-weight="700" text-anchor="start">0.010 threshold</text>
+<g><title>Contextual only · 0.018240 [0.012272, 0.025311]</title>
+<text x="32" y="237" font-size="15" fill="#102837" font-weight="700" text-anchor="start">Contextual only</text>
+<path d="M494.22 232 L725.01 232" fill="none" stroke="#007560" stroke-width="2.5"/>
+<path d="M494.22 226 L494.22 238" fill="none" stroke="#007560" stroke-width="2"/>
+<path d="M725.01 226 L725.01 238" fill="none" stroke="#007560" stroke-width="2"/>
+<circle cx="599.84" cy="232" r="6" fill="#007560" stroke="white"/>
+<text x="850" y="237" font-size="15" fill="#007560" font-weight="700" text-anchor="end">+0.01824</text>
+<text x="1048" y="237" font-size="15" fill="#102837" font-weight="400" text-anchor="end">55 / 64</text>
+</g>
+<g><title>Credit, first read · 0.005523 [0.003851, 0.007354]</title>
+<text x="32" y="284" font-size="15" fill="#102837" font-weight="400" text-anchor="start">Credit, first read</text>
+<path d="M345.17 279 L407.17 279" fill="none" stroke="#1c6398" stroke-width="2.5"/>
+<path d="M345.17 273 L345.17 285" fill="none" stroke="#1c6398" stroke-width="2"/>
+<path d="M407.17 273 L407.17 285" fill="none" stroke="#1c6398" stroke-width="2"/>
+<circle cx="374.75" cy="279" r="6" fill="#1c6398" stroke="white"/>
+<text x="850" y="284" font-size="15" fill="#1c6398" font-weight="700" text-anchor="end">+0.00552</text>
+<text x="1048" y="284" font-size="15" fill="#102837" font-weight="400" text-anchor="end">55 / 64</text>
+</g>
+<g><title>Plain, final read · 0.002100 [0.000751, 0.003533]</title>
+<text x="32" y="331" font-size="15" fill="#102837" font-weight="400" text-anchor="start">Plain, final read</text>
+<path d="M290.3 326 L339.54 326" fill="none" stroke="#1c6398" stroke-width="2.5"/>
+<path d="M290.3 320 L290.3 332" fill="none" stroke="#1c6398" stroke-width="2"/>
+<path d="M339.54 320 L339.54 332" fill="none" stroke="#1c6398" stroke-width="2"/>
+<circle cx="314.17" cy="326" r="6" fill="#1c6398" stroke="white"/>
+<text x="850" y="331" font-size="15" fill="#1c6398" font-weight="700" text-anchor="end">+0.00210</text>
+<text x="1048" y="331" font-size="15" fill="#102837" font-weight="400" text-anchor="end">40 / 64</text>
+</g>
+<g><title>Confidence, final read · 0.003184 [0.001812, 0.004808]</title>
+<text x="32" y="378" font-size="15" fill="#102837" font-weight="400" text-anchor="start">Confidence, final read</text>
+<path d="M309.07 373 L362.09 373" fill="none" stroke="#1c6398" stroke-width="2.5"/>
+<path d="M309.07 367 L309.07 379" fill="none" stroke="#1c6398" stroke-width="2"/>
+<path d="M362.09 367 L362.09 379" fill="none" stroke="#1c6398" stroke-width="2"/>
+<circle cx="333.35" cy="373" r="6" fill="#1c6398" stroke="white"/>
+<text x="850" y="378" font-size="15" fill="#1c6398" font-weight="700" text-anchor="end">+0.00318</text>
+<text x="1048" y="378" font-size="15" fill="#102837" font-weight="400" text-anchor="end">46 / 64</text>
+</g>
+<g><title>Follow, final read · 0.002419 [0.001172, 0.003896]</title>
+<text x="32" y="425" font-size="15" fill="#102837" font-weight="400" text-anchor="start">Follow, final read</text>
+<path d="M297.75 420 L345.95 420" fill="none" stroke="#1c6398" stroke-width="2.5"/>
+<path d="M297.75 414 L297.75 426" fill="none" stroke="#1c6398" stroke-width="2"/>
+<path d="M345.95 414 L345.95 426" fill="none" stroke="#1c6398" stroke-width="2"/>
+<circle cx="319.81" cy="420" r="6" fill="#1c6398" stroke="white"/>
+<text x="850" y="425" font-size="15" fill="#1c6398" font-weight="700" text-anchor="end">+0.00242</text>
+<text x="1048" y="425" font-size="15" fill="#102837" font-weight="400" text-anchor="end">43 / 64</text>
+</g>
+<path d="M32 481 L1048 481" fill="none" stroke="#d8e2e6" stroke-width="1"/>
+<text x="32" y="528" font-size="31" fill="#007560" font-weight="700" text-anchor="start">88.5%</text>
+<text x="168" y="512" font-size="16" fill="#102837" font-weight="700" text-anchor="start">of the observed gain over contextual alone is already present with Plain.</text>
+<text x="168" y="540" font-size="15" fill="#485f6c" font-weight="400" text-anchor="start">All four blends use the same mixture fractions. Changing the head has a smaller effect.</text>
+<path d="M32 566 L1048 566" fill="none" stroke="#d8e2e6" stroke-width="1"/>
+<text x="32" y="591" font-size="13" fill="#485f6c" font-weight="400" text-anchor="start">Whiskers show paired pointwise 95% intervals across the same 64 documents. The dashed line marks the minimum practical gain.</text>
+<text x="32" y="615" font-size="13" fill="#485f6c" font-weight="400" text-anchor="start">One seed   ·   16,384 predictions   ·   A document win means lower average loss. These counts do not measure top-one accuracy.</text>
+</svg>

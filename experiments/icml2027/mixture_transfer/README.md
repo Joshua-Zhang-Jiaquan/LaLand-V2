@@ -19,6 +19,16 @@ The advantage does not single out a precise setting. Nine alternatives remained 
 3. Each forecast mixes probabilities before taking the negative logarithm. For true-token losses `a` and `b`, the mixture loss is `-log(0.75 exp(-a) + 0.25 exp(-b))`. A single neural pass can supply both readers. This experiment transferred the sparse head without transferring its decoder updates. Its results differ from those of the [jointly trained model](../../../results/icml2027/cycle-four/relay9-4096/README.md).
 4. The source reports 20,000 within-domain document bootstrap draws for pointwise intervals and 100,000 shared sign flips for two-sided tests. Holm adjustment covers the 39 comparisons. Multiply those probabilities by two for the two planned groups, capping at one. Against contextual alone the adjusted value is 0.000780. A positive result requires at least 0.01 nats gain, positive interval lower limit and adjusted probability below 0.05. Very small differences can fail the size requirement even when statistically detectable.
 
+## What remains at fixed mixture weight
+
+![Fixed-weight comparison with pointwise intervals](fixed.svg)
+
+The [follow-up](MIXTURE_CHECK.md) uses the same F2 states for all four transferred heads, always at 25%. [All 18 paired comparisons](FIXED.md) use the same 64 documents. With Plain after two reads the mixture already scores **2.624100**. Switching from Plain to Credit saves **0.002100** nats [0.000751, 0.003533], adjusted p = 0.008900. Thus Plain preserves 88.5% of the observed 0.018240 improvement over contextual. That number is descriptive. It is sensitive to the chosen comparator.
+
+Within Credit, going from the first to the second external read saves **0.005523** nats [0.003851, 0.007354]. All four heads improve on the second read. Credit has a lower mean loss than every other final blend in every domain. None of its increments over the other blends reaches 0.01 nats. These comparisons do not isolate a change of query address, and they do not intervene on F2's internal second read.
+
+The [source aggregate](mix-fixed-primary.json) comes from a second calculation using the archived probabilities. The [fixed-weight audit](fixed.py) checks all 16 means, 18 contrasts, four domain identities per contrast, effect thresholds and multiplicity adjustments. Eight unadjusted comparisons, including the pointwise intervals and document counts, exactly match the corresponding earlier results. The revised adjusted p for contextual is 0.000360 because this follow-up has 18 comparisons instead of 39. Keep both families. Neither is independent replication. The source program `mix_fixed.py` had SHA-256 `20544bd88aa16537d2a328e47ef9b31b4aa2b01c1006607b0039b9e5a7171a39`.
+
 ## Evidence boundary
 
 This is an analysis of assigned probabilities for a supplied sequence. The recorded true-word probabilities do not determine which word wins after mixing. The component accuracies cannot be averaged to estimate that result. Both heads still incur search and scoring work. No natural 524K claim, distant-evidence result, top-one improvement or end-to-end speedup follows. The other 172 development documents require a separate report. Sealed evaluations remain outside this work.
@@ -32,6 +42,9 @@ Run from the experiment directory with NumPy, SciPy and pytest installed.
 ~~~bash
 python -B -m pytest -q -p no:cacheprovider --import-mode=importlib mixture_transfer/tests
 python -B -m mixture_transfer.audit | cmp - mixture_transfer/TABLES.md
+python -B -m mixture_transfer.fixed | cmp - mixture_transfer/FIXED.md
+python -B -m mixture_transfer.fixed_figure | cmp - mixture_transfer/fixed.svg
+python -B -m mixture_transfer.fixed_figure --html > fixed-weights.html
 python -B -m mixture_transfer.figure | cmp - mixture_transfer/weights.svg
 python -B -m mixture_transfer.figure --html > mixture-weights.html
 ~~~

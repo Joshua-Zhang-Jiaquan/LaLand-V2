@@ -1,0 +1,15 @@
+# What the common-state blend adds at fixed weight
+
+The [likelihood comparison](mix-primary.json) already showed an improvement over the individual readers on the first 64 development histories. It did not measure the most likely word for a blend or substitute the other trained heads at the same fraction. This is a follow-up question after inspecting those results. Preserve every earlier registered choice and result.
+
+Use the same 64 histories, then the 172 remaining development histories separately. Do not tune on either. Keep F2 step 11,778 and the preselected 75% contextual and 25% sparse mixture. Use each of the four step 4,096 heads on that same frozen F2 pass, before and after its second update. All eight blends have identical mixture fractions. Also score the transferred Credit final exit alone, native F2, edit, complete lexical, neural cache, shared, alternative context and contextual. Retain other mixture weights in the earlier likelihood study.
+
+## Numerical checks
+
+Keep a probability for each individually observed word. Add every matching proposal probability, including multiple locations for one word. For words never observed before the prediction, the contextual reader changes log probabilities by a factor that is constant within each of its existing novelty groups. The sparse reader preserves relative probabilities in all these groups. Consequently the initial largest word in each group is also its largest word under the mixture. Compare the adjusted maxima with every observed word. Keep the previous rule that the unknown word wins an exact tie across those two supports. Break other ties by earlier observation or lower word ID within the unseen support.
+
+Check these reductions against full vocabulary enumeration on generated fixtures, including ties and duplicate proposals. Verify the sum, realized probabilities and predicted winners of the prior contextual reader. Reproduce earlier mixture losses and use exactly the same source and checkpoint hashes as the earlier reader transfer. Keep the combined argmax comparison independent of which word was observed. No data outside the registered development histories enter this check.
+
+## Reporting
+
+Compare the selected Credit final blend with all 15 other forecasts. Also estimate the effect of the second read within each remaining blend. Use the same two-sided sign tests, domain-stratified bootstrap and Holm procedure as the original mixture study, with 18 contrasts per group and a factor of two for the two groups. Report loss and accuracy families separately. Count corrected and regressed decisions, gains by domain, paired 95% intervals and gains after excluding the best history. Require .01 nats, a positive lower bound and adjusted p below .05 for a material likelihood improvement. For the secondary accuracy check report positive lower bounds and adjusted p below .05. Distinguish a gain over contextual from an incremental effect of the second read within the selected mixture. The study cannot measure latency or show an advantage across training seeds.

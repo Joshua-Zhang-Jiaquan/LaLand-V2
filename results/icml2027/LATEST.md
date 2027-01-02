@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[What remains with matched mixture weights](../../experiments/icml2027/mixture_transfer/FIXED.md)** · Plain retains 88.5% of the selected blend's loss improvement over contextual F2. Credit saves a further **0.00210 nats**. Its second external read saves **0.00552** over its first. The [address and history controls](../../experiments/icml2027/sketch_intervention/DESIGN.md) test whether the search itself adds useful information at a fixed budget.
+
 **[One decoder and two probability readers](../../experiments/icml2027/mixture_transfer/README.md)** · A fixed 75% contextual and 25% Credit mixture scored **2.62200 nats**. It beat frozen contextual F2 on 55 of 64 reused documents. Nearby weights remain unresolved. [A separate 112-byte posterior](../../experiments/icml2027/mass_feedback/README.md) improved predictions on unseen words but increased overall loss.
 
 **[Four trained readers at step 6,400](cycle-four/relay9-6400/README.md)** · Follow and Credit are close at **2.67620** and **2.67667** nats. Their ranking remains uncertain. All four native predictions have deteriorated since step zero. [The next matched comparison](../../experiments/icml2027/sketch_trial/DESIGN.md) holds the search budget fixed and tests whether changing a query retrieves more useful evidence.
