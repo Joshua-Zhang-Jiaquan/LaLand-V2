@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+[Passage selection versus word counts](../../experiments/icml2027/passage_overlap/README.md) fixes 17 comparisons across three increasingly strong readers on a common 64-history panel.
+
 [Prefix-based stopping](../../experiments/icml2027/passage_trust/README.md) preserves the adaptive reader's sparse increments and bounds the extra loss on each 256-token suffix. The design fixes twelve paired comparisons per panel before scoring.
 
 [Prompt agreement on fixed lexical candidates](../../experiments/icml2027/lexical_residual/README.md) gained 0.00398 nats over GL, below the 0.010 target. Lexical variables alone performed better. Timing and promotion stay closed.
