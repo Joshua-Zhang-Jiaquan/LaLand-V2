@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[The reader mixture improved on both development groups](../../experiments/icml2027/mixture_followup/README.md)** · Fixed F2 and 25% Credit lowered loss by 0.013147 nats on 172 further histories. Plain retained 86% of the improvement. [Paired chart](../../experiments/icml2027/mixture_followup/comparison.svg) · [All comparisons](../../experiments/icml2027/mixture_followup/TABLES.md).
+
 **[Measure the cost of producing the keys](../../experiments/icml2027/sketch_service/DESIGN.md)** · Ordinary F2 skips prompt decoding. The combined reader pays for all 3,840 local prompt states. The [four-path CPU check](../../experiments/icml2027/sketch_service/README.md) passed on a generated F2. Trained timings are pending.
 
 **[One index for local and older evidence](../../experiments/icml2027/sketch_shared/README.md)** · The 16K/4K reader uses **7.33 MB** of index storage versus 13.52 MB for two separate indexes and 7.42 MB for the full bounded reader. [Generated parity checks](../../experiments/icml2027/sketch_stream/README.md) precede real quality and timing measurements.
