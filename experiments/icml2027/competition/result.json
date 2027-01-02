@@ -1,0 +1,1551 @@
+{
+  "binding": {
+    "driver": "3498ad9e6e108026daaa2e1b83fb47fad6eca964e1a964f4eccbedf2c3cc5ecd",
+    "input": "2f883b147d1621e26228bcfa4ef9fa87aa2616af3d4434560227b7d772b1cd43",
+    "model": {
+      "fixed": "44b169ce6814a8a688aa2f1e5931437c4238979af3bfb9eb85e601e4275ecbc3",
+      "once": "d536b1db4ccff744a8ff5bdb3d856d443b7404879ebc0c647665bbd6257af2ce",
+      "update": "ca8125d6e3638bc97a2a86a072873fa9006350ff9fd687e45845019283660f7f"
+    },
+    "order": "0:64",
+    "prior": {
+      "admission": "7207e0377f451e0f745ff0ad1f5b14a9ae401e9209d5b1e80d77cf3d5dc19cad",
+      "amendment": "d8e80dce7fffc29aaa5561e05ef2aa1115b88cebccbdcc3202f9fbf7118d3dff",
+      "coefficients": "3589b7a8cc62d199ba1cdd20f68ce05d5e41c71644d8575741ee9d5b2e83a122",
+      "first_prefix": "f9bc7be105c1f4db25f6859561425a07558e522d8703644875bc3549e6ae4c71",
+      "fit": "2805055a35a59dad8fe65211799d4a41556dc6c00948c544d65b49da75443972",
+      "frequency": "57bee0bc42266839debb1d8d96478aa3c05989a75470d9225d25cab1e272580e",
+      "layout": "3e09614bbdeacded5d342bd1d21e42b2dd4c46cfed471541ad2712a2cdaf1033",
+      "measurement": "0f2e63064fd6e1034983fe42b33ee6025404ddd217a9609637a625efce835fbf",
+      "model": "1b8ba7e38e901de706ecb6e195def900448269bbdb3c4d4db685cbd8920559a5",
+      "prefix": "de966dd35e4ab4ad0942754ef96b67b54b5b417e2d18065c04cb920debe61f27",
+      "seed": 42,
+      "source": "f338651082de868258ca7d8a6d41e0c08296ba2132f95239d7012c1251b8d9c5",
+      "step": 11778,
+      "targets": "b3f2dfcceaaa136553b8755f9e5b7d0d74e98ad469f3908dede69779f44db772",
+      "transform": "128a66244b0ab8abe5809be1ad232b0414ef655d951a7d0adb9e1ee55df4e78e"
+    },
+    "sources": {
+      "competition/DESIGN.md": "26e0ec635beeb5f9d77bc8f2cb52dae41e5ea57d18358669839fb244cb143e34",
+      "competition/__init__.py": "1ddb9ad9077555828978b1214e4bee5e4756e47c4e6dd940e189f229e7b9084e",
+      "competition/training.py": "522dc93a512bdd6cc149ea217f62b1d46ccbe130ce812871999c994d17bba677",
+      "competition_report/__init__.py": "461ff86920bc6e121253221106f6ba5a6a447fae36a7186e972e5dde7816d428"
+    },
+    "train_validation": "201e6d8fa16d22222fdcad045cd6bd15c505c8a115839ad435e4703aa79deda6"
+  },
+  "comparison": {
+    "decisions": {
+      "fixed_pool_over_S": true,
+      "one_step_fallback": true,
+      "refresh_over_R": true,
+      "refresh_priority": false
+    },
+    "hit": {
+      "critical": 2.7047176074123507,
+      "documents": 64,
+      "draws": 20000,
+      "effects": [
+        {
+          "by_domain": {
+            "Chinese": {
+              "losses": 1,
+              "ties": 0,
+              "transitions": {
+                "gains": 187,
+                "losses": 79
+              },
+              "wins": 15
+            },
+            "English": {
+              "losses": 3,
+              "ties": 3,
+              "transitions": {
+                "gains": 121,
+                "losses": 77
+              },
+              "wins": 10
+            },
+            "QA": {
+              "losses": 4,
+              "ties": 1,
+              "transitions": {
+                "gains": 157,
+                "losses": 85
+              },
+              "wins": 11
+            },
+            "math": {
+              "losses": 6,
+              "ties": 4,
+              "transitions": {
+                "gains": 128,
+                "losses": 99
+              },
+              "wins": 6
+            }
+          },
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.0263671875,
+            "English": 0.0107421875,
+            "QA": 0.017578125,
+            "math": 0.007080078125
+          },
+          "label": "S->O",
+          "left": "S",
+          "losses": 14,
+          "mean": 0.01544189453125,
+          "pointwise": [
+            0.0098876953125,
+            0.0211181640625
+          ],
+          "right": "O",
+          "sd": 0.0028823618982610445,
+          "simultaneous": [
+            0.007645919554088866,
+            0.023237869508411134
+          ],
+          "ties": 8,
+          "transitions": {
+            "gains": 593,
+            "losses": 340
+          },
+          "wins": 42
+        },
+        {
+          "by_domain": {
+            "Chinese": {
+              "losses": 0,
+              "ties": 1,
+              "transitions": {
+                "gains": 185,
+                "losses": 80
+              },
+              "wins": 15
+            },
+            "English": {
+              "losses": 4,
+              "ties": 1,
+              "transitions": {
+                "gains": 128,
+                "losses": 79
+              },
+              "wins": 11
+            },
+            "QA": {
+              "losses": 4,
+              "ties": 1,
+              "transitions": {
+                "gains": 159,
+                "losses": 74
+              },
+              "wins": 11
+            },
+            "math": {
+              "losses": 7,
+              "ties": 1,
+              "transitions": {
+                "gains": 121,
+                "losses": 93
+              },
+              "wins": 8
+            }
+          },
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.025634765625,
+            "English": 0.011962890625,
+            "QA": 0.020751953125,
+            "math": 0.0068359375
+          },
+          "label": "S->F",
+          "left": "S",
+          "losses": 15,
+          "mean": 0.01629638671875,
+          "pointwise": [
+            0.010986328125,
+            0.0218505859375
+          ],
+          "right": "F",
+          "sd": 0.0027758385270007253,
+          "simultaneous": [
+            0.008788527379437574,
+            0.023804246058062424
+          ],
+          "ties": 4,
+          "transitions": {
+            "gains": 593,
+            "losses": 326
+          },
+          "wins": 45
+        },
+        {
+          "by_domain": {
+            "Chinese": {
+              "losses": 2,
+              "ties": 1,
+              "transitions": {
+                "gains": 168,
+                "losses": 74
+              },
+              "wins": 13
+            },
+            "English": {
+              "losses": 3,
+              "ties": 2,
+              "transitions": {
+                "gains": 127,
+                "losses": 76
+              },
+              "wins": 11
+            },
+            "QA": {
+              "losses": 3,
+              "ties": 1,
+              "transitions": {
+                "gains": 158,
+                "losses": 75
+              },
+              "wins": 12
+            },
+            "math": {
+              "losses": 7,
+              "ties": 0,
+              "transitions": {
+                "gains": 130,
+                "losses": 93
+              },
+              "wins": 9
+            }
+          },
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.02294921875,
+            "English": 0.012451171875,
+            "QA": 0.020263671875,
+            "math": 0.009033203125
+          },
+          "label": "S->U",
+          "left": "S",
+          "losses": 15,
+          "mean": 0.01617431640625,
+          "pointwise": [
+            0.01055908203125,
+            0.02191162109375
+          ],
+          "right": "U",
+          "sd": 0.0029243912967386702,
+          "simultaneous": [
+            0.008264663774997481,
+            0.02408396903750252
+          ],
+          "ties": 4,
+          "transitions": {
+            "gains": 583,
+            "losses": 318
+          },
+          "wins": 45
+        },
+        {
+          "by_domain": {
+            "Chinese": {
+              "losses": 8,
+              "ties": 4,
+              "transitions": {
+                "gains": 24,
+                "losses": 27
+              },
+              "wins": 4
+            },
+            "English": {
+              "losses": 5,
+              "ties": 5,
+              "transitions": {
+                "gains": 33,
+                "losses": 28
+              },
+              "wins": 6
+            },
+            "QA": {
+              "losses": 3,
+              "ties": 3,
+              "transitions": {
+                "gains": 39,
+                "losses": 26
+              },
+              "wins": 10
+            },
+            "math": {
+              "losses": 5,
+              "ties": 4,
+              "transitions": {
+                "gains": 27,
+                "losses": 28
+              },
+              "wins": 7
+            }
+          },
+          "descriptive": false,
+          "domains": {
+            "Chinese": -0.000732421875,
+            "English": 0.001220703125,
+            "QA": 0.003173828125,
+            "math": -0.000244140625
+          },
+          "label": "O->F",
+          "left": "O",
+          "losses": 21,
+          "mean": 0.0008544921875,
+          "pointwise": [
+            -0.00091552734375,
+            0.00262451171875
+          ],
+          "right": "F",
+          "sd": 0.0008944376801400063,
+          "simultaneous": [
+            -0.001564709154707731,
+            0.003273693529707731
+          ],
+          "ties": 16,
+          "transitions": {
+            "gains": 123,
+            "losses": 109
+          },
+          "wins": 27
+        },
+        {
+          "by_domain": {
+            "Chinese": {
+              "losses": 9,
+              "ties": 1,
+              "transitions": {
+                "gains": 24,
+                "losses": 38
+              },
+              "wins": 6
+            },
+            "English": {
+              "losses": 4,
+              "ties": 5,
+              "transitions": {
+                "gains": 44,
+                "losses": 37
+              },
+              "wins": 7
+            },
+            "QA": {
+              "losses": 4,
+              "ties": 3,
+              "transitions": {
+                "gains": 37,
+                "losses": 26
+              },
+              "wins": 9
+            },
+            "math": {
+              "losses": 7,
+              "ties": 0,
+              "transitions": {
+                "gains": 41,
+                "losses": 33
+              },
+              "wins": 9
+            }
+          },
+          "descriptive": false,
+          "domains": {
+            "Chinese": -0.00341796875,
+            "English": 0.001708984375,
+            "QA": 0.002685546875,
+            "math": 0.001953125
+          },
+          "label": "O->U",
+          "left": "O",
+          "losses": 24,
+          "mean": 0.000732421875,
+          "pointwise": [
+            -0.00146484375,
+            0.0029296875
+          ],
+          "right": "U",
+          "sd": 0.0011201292333435703,
+          "simultaneous": [
+            -0.002297211385001652,
+            0.003762055135001652
+          ],
+          "ties": 9,
+          "transitions": {
+            "gains": 146,
+            "losses": 134
+          },
+          "wins": 31
+        },
+        {
+          "by_domain": {
+            "Chinese": {
+              "losses": 8,
+              "ties": 5,
+              "transitions": {
+                "gains": 21,
+                "losses": 32
+              },
+              "wins": 3
+            },
+            "English": {
+              "losses": 7,
+              "ties": 3,
+              "transitions": {
+                "gains": 35,
+                "losses": 33
+              },
+              "wins": 6
+            },
+            "QA": {
+              "losses": 8,
+              "ties": 0,
+              "transitions": {
+                "gains": 27,
+                "losses": 29
+              },
+              "wins": 8
+            },
+            "math": {
+              "losses": 5,
+              "ties": 3,
+              "transitions": {
+                "gains": 39,
+                "losses": 30
+              },
+              "wins": 8
+            }
+          },
+          "descriptive": false,
+          "domains": {
+            "Chinese": -0.002685546875,
+            "English": 0.00048828125,
+            "QA": -0.00048828125,
+            "math": 0.002197265625
+          },
+          "label": "F->U",
+          "left": "F",
+          "losses": 28,
+          "mean": -0.0001220703125,
+          "pointwise": [
+            -0.001953125,
+            0.001708984375
+          ],
+          "right": "U",
+          "sd": 0.0009413893877645817,
+          "simultaneous": [
+            -0.002668262765017997,
+            0.002424122140017997
+          ],
+          "ties": 11,
+          "transitions": {
+            "gains": 122,
+            "losses": 124
+          },
+          "wins": 25
+        },
+        {
+          "by_domain": {
+            "Chinese": {
+              "losses": 1,
+              "ties": 0,
+              "transitions": {
+                "gains": 294,
+                "losses": 114
+              },
+              "wins": 15
+            },
+            "English": {
+              "losses": 1,
+              "ties": 0,
+              "transitions": {
+                "gains": 344,
+                "losses": 117
+              },
+              "wins": 15
+            },
+            "QA": {
+              "losses": 0,
+              "ties": 0,
+              "transitions": {
+                "gains": 327,
+                "losses": 137
+              },
+              "wins": 16
+            },
+            "math": {
+              "losses": 0,
+              "ties": 1,
+              "transitions": {
+                "gains": 342,
+                "losses": 160
+              },
+              "wins": 15
+            }
+          },
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.0439453125,
+            "English": 0.055419921875,
+            "QA": 0.04638671875,
+            "math": 0.04443359375
+          },
+          "label": "A->U",
+          "left": "A",
+          "losses": 2,
+          "mean": 0.04754638671875,
+          "pointwise": [
+            0.04107666015625,
+            0.0538330078125
+          ],
+          "right": "U",
+          "sd": 0.00327079803519368,
+          "simultaneous": [
+            0.03869980168267193,
+            0.05639297175482807
+          ],
+          "ties": 1,
+          "transitions": {
+            "gains": 1307,
+            "losses": 528
+          },
+          "wins": 61
+        },
+        {
+          "by_domain": {
+            "Chinese": {
+              "losses": 7,
+              "ties": 2,
+              "transitions": {
+                "gains": 31,
+                "losses": 35
+              },
+              "wins": 7
+            },
+            "English": {
+              "losses": 3,
+              "ties": 3,
+              "transitions": {
+                "gains": 54,
+                "losses": 33
+              },
+              "wins": 10
+            },
+            "QA": {
+              "losses": 7,
+              "ties": 2,
+              "transitions": {
+                "gains": 34,
+                "losses": 36
+              },
+              "wins": 7
+            },
+            "math": {
+              "losses": 8,
+              "ties": 2,
+              "transitions": {
+                "gains": 37,
+                "losses": 46
+              },
+              "wins": 6
+            }
+          },
+          "descriptive": false,
+          "domains": {
+            "Chinese": -0.0009765625,
+            "English": 0.005126953125,
+            "QA": -0.00048828125,
+            "math": -0.002197265625
+          },
+          "label": "B->U",
+          "left": "B",
+          "losses": 25,
+          "mean": 0.0003662109375,
+          "pointwise": [
+            -0.001708984375,
+            0.00244140625
+          ],
+          "right": "U",
+          "sd": 0.0010516524616437561,
+          "simultaneous": [
+            -0.002478211992386409,
+            0.003210633867386409
+          ],
+          "ties": 9,
+          "transitions": {
+            "gains": 156,
+            "losses": 150
+          },
+          "wins": 30
+        },
+        {
+          "by_domain": {
+            "Chinese": {
+              "losses": 1,
+              "ties": 0,
+              "transitions": {
+                "gains": 175,
+                "losses": 75
+              },
+              "wins": 15
+            },
+            "English": {
+              "losses": 3,
+              "ties": 1,
+              "transitions": {
+                "gains": 134,
+                "losses": 76
+              },
+              "wins": 12
+            },
+            "QA": {
+              "losses": 3,
+              "ties": 1,
+              "transitions": {
+                "gains": 163,
+                "losses": 81
+              },
+              "wins": 12
+            },
+            "math": {
+              "losses": 7,
+              "ties": 0,
+              "transitions": {
+                "gains": 140,
+                "losses": 97
+              },
+              "wins": 9
+            }
+          },
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.0244140625,
+            "English": 0.01416015625,
+            "QA": 0.02001953125,
+            "math": 0.010498046875
+          },
+          "label": "R->U",
+          "left": "R",
+          "losses": 14,
+          "mean": 0.01727294921875,
+          "pointwise": [
+            0.01190185546875,
+            0.0228271484375
+          ],
+          "right": "U",
+          "sd": 0.0028207730486692734,
+          "simultaneous": [
+            0.0096435546875,
+            0.02490234375
+          ],
+          "ties": 2,
+          "transitions": {
+            "gains": 612,
+            "losses": 329
+          },
+          "wins": 48
+        },
+        {
+          "by_domain": {
+            "Chinese": {
+              "losses": 15,
+              "ties": 0,
+              "transitions": {
+                "gains": 111,
+                "losses": 249
+              },
+              "wins": 1
+            },
+            "English": {
+              "losses": 13,
+              "ties": 1,
+              "transitions": {
+                "gains": 117,
+                "losses": 171
+              },
+              "wins": 2
+            },
+            "QA": {
+              "losses": 12,
+              "ties": 1,
+              "transitions": {
+                "gains": 133,
+                "losses": 230
+              },
+              "wins": 3
+            },
+            "math": {
+              "losses": 15,
+              "ties": 0,
+              "transitions": {
+                "gains": 114,
+                "losses": 226
+              },
+              "wins": 1
+            }
+          },
+          "descriptive": false,
+          "domains": {
+            "Chinese": -0.03369140625,
+            "English": -0.01318359375,
+            "QA": -0.023681640625,
+            "math": -0.02734375
+          },
+          "label": "X->U",
+          "left": "X",
+          "losses": 55,
+          "mean": -0.02447509765625,
+          "pointwise": [
+            -0.03057861328125,
+            -0.0186767578125
+          ],
+          "right": "U",
+          "sd": 0.0030168820248491564,
+          "simultaneous": [
+            -0.03263491158834534,
+            -0.01631528372415466
+          ],
+          "ties": 2,
+          "transitions": {
+            "gains": 475,
+            "losses": 876
+          },
+          "wins": 7
+        }
+      ],
+      "seed": 177313,
+      "targets": 16384
+    },
+    "loss": {
+      "critical": 2.648637291945714,
+      "documents": 64,
+      "draws": 20000,
+      "effects": [
+        {
+          "by_domain": {
+            "Chinese": {
+              "losses": 1,
+              "ties": 0,
+              "wins": 15
+            },
+            "English": {
+              "losses": 0,
+              "ties": 0,
+              "wins": 16
+            },
+            "QA": {
+              "losses": 1,
+              "ties": 0,
+              "wins": 15
+            },
+            "math": {
+              "losses": 0,
+              "ties": 0,
+              "wins": 16
+            }
+          },
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.09713207979187855,
+            "English": 0.07759035260596484,
+            "QA": 0.0581660848264812,
+            "math": 0.05795736232574107
+          },
+          "label": "S->O",
+          "left": "S",
+          "losses": 2,
+          "mean": 0.07271146988751642,
+          "pointwise": [
+            0.058567946747939095,
+            0.08839833182884965
+          ],
+          "right": "O",
+          "sd": 0.007658503522534563,
+          "simultaneous": [
+            0.05242687185723376,
+            0.09299606791779907
+          ],
+          "ties": 0,
+          "wins": 62
+        },
+        {
+          "by_domain": {
+            "Chinese": {
+              "losses": 1,
+              "ties": 0,
+              "wins": 15
+            },
+            "English": {
+              "losses": 0,
+              "ties": 0,
+              "wins": 16
+            },
+            "QA": {
+              "losses": 1,
+              "ties": 0,
+              "wins": 15
+            },
+            "math": {
+              "losses": 1,
+              "ties": 0,
+              "wins": 15
+            }
+          },
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.09354033545030233,
+            "English": 0.07500326765714486,
+            "QA": 0.06252059248904374,
+            "math": 0.05564828103515633
+          },
+          "label": "S->F",
+          "left": "S",
+          "losses": 3,
+          "mean": 0.07167811915791181,
+          "pointwise": [
+            0.05833852471191577,
+            0.08634659058528579
+          ],
+          "right": "F",
+          "sd": 0.007208335264107068,
+          "simultaneous": [
+            0.052585853564550464,
+            0.09077038475127315
+          ],
+          "ties": 0,
+          "wins": 61
+        },
+        {
+          "by_domain": {
+            "Chinese": {
+              "losses": 1,
+              "ties": 0,
+              "wins": 15
+            },
+            "English": {
+              "losses": 0,
+              "ties": 0,
+              "wins": 16
+            },
+            "QA": {
+              "losses": 1,
+              "ties": 0,
+              "wins": 15
+            },
+            "math": {
+              "losses": 0,
+              "ties": 0,
+              "wins": 16
+            }
+          },
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.10392723284750993,
+            "English": 0.08102051649869976,
+            "QA": 0.06471144175834245,
+            "math": 0.05960623217433918
+          },
+          "label": "S->U",
+          "left": "S",
+          "losses": 2,
+          "mean": 0.07731635581972282,
+          "pointwise": [
+            0.06278566333844329,
+            0.09341503539042295
+          ],
+          "right": "U",
+          "sd": 0.007853272104706207,
+          "simultaneous": [
+            0.05651588645940095,
+            0.09811682518004469
+          ],
+          "ties": 0,
+          "wins": 62
+        },
+        {
+          "by_domain": {
+            "Chinese": {
+              "losses": 8,
+              "ties": 0,
+              "wins": 8
+            },
+            "English": {
+              "losses": 8,
+              "ties": 0,
+              "wins": 8
+            },
+            "QA": {
+              "losses": 5,
+              "ties": 0,
+              "wins": 11
+            },
+            "math": {
+              "losses": 12,
+              "ties": 0,
+              "wins": 4
+            }
+          },
+          "descriptive": false,
+          "domains": {
+            "Chinese": -0.003591744341576221,
+            "English": -0.0025870849488199626,
+            "QA": 0.00435450766256254,
+            "math": -0.0023090812905847426
+          },
+          "label": "O->F",
+          "left": "O",
+          "losses": 33,
+          "mean": -0.0010333507296045963,
+          "pointwise": [
+            -0.003445196778716184,
+            0.001298518702338398
+          ],
+          "right": "F",
+          "sd": 0.001213841913576345,
+          "simultaneous": [
+            -0.00424837768842965,
+            0.002181676229220458
+          ],
+          "ties": 0,
+          "wins": 31
+        },
+        {
+          "by_domain": {
+            "Chinese": {
+              "losses": 3,
+              "ties": 0,
+              "wins": 13
+            },
+            "English": {
+              "losses": 4,
+              "ties": 0,
+              "wins": 12
+            },
+            "QA": {
+              "losses": 4,
+              "ties": 0,
+              "wins": 12
+            },
+            "math": {
+              "losses": 7,
+              "ties": 0,
+              "wins": 9
+            }
+          },
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.006795153055631374,
+            "English": 0.003430163892734933,
+            "QA": 0.006545356931861259,
+            "math": 0.0016488698485981053
+          },
+          "label": "O->U",
+          "left": "O",
+          "losses": 18,
+          "mean": 0.0046048859322064175,
+          "pointwise": [
+            0.002331350680156258,
+            0.007002964220262225
+          ],
+          "right": "U",
+          "sd": 0.0011872850627664099,
+          "simultaneous": [
+            0.0014601984387931964,
+            0.0077495734256196385
+          ],
+          "ties": 0,
+          "wins": 46
+        },
+        {
+          "by_domain": {
+            "Chinese": {
+              "losses": 2,
+              "ties": 0,
+              "wins": 14
+            },
+            "English": {
+              "losses": 6,
+              "ties": 0,
+              "wins": 10
+            },
+            "QA": {
+              "losses": 5,
+              "ties": 0,
+              "wins": 11
+            },
+            "math": {
+              "losses": 3,
+              "ties": 0,
+              "wins": 13
+            }
+          },
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.010386897397207594,
+            "English": 0.006017248841554896,
+            "QA": 0.0021908492692987187,
+            "math": 0.003957951139182847
+          },
+          "label": "F->U",
+          "left": "F",
+          "losses": 16,
+          "mean": 0.0056382366618110144,
+          "pointwise": [
+            0.003025510144720834,
+            0.008299923024094824
+          ],
+          "right": "U",
+          "sd": 0.001346949521201701,
+          "simultaneous": [
+            0.0020706559295877646,
+            0.009205817394034265
+          ],
+          "ties": 0,
+          "wins": 48
+        },
+        {
+          "by_domain": {
+            "Chinese": {
+              "losses": 0,
+              "ties": 0,
+              "wins": 16
+            },
+            "English": {
+              "losses": 0,
+              "ties": 0,
+              "wins": 16
+            },
+            "QA": {
+              "losses": 1,
+              "ties": 0,
+              "wins": 15
+            },
+            "math": {
+              "losses": 0,
+              "ties": 0,
+              "wins": 16
+            }
+          },
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.4047637262337891,
+            "English": 0.38795069340166666,
+            "QA": 0.2664408581593172,
+            "math": 0.29485621720918564
+          },
+          "label": "A->U",
+          "left": "A",
+          "losses": 1,
+          "mean": 0.33850287375098964,
+          "pointwise": [
+            0.30694125466697836,
+            0.36961368623294283
+          ],
+          "right": "U",
+          "sd": 0.015985500439750198,
+          "simultaneous": [
+            0.29616308115585266,
+            0.3808426663461266
+          ],
+          "ties": 0,
+          "wins": 63
+        },
+        {
+          "by_domain": {
+            "Chinese": {
+              "losses": 5,
+              "ties": 0,
+              "wins": 11
+            },
+            "English": {
+              "losses": 0,
+              "ties": 0,
+              "wins": 16
+            },
+            "QA": {
+              "losses": 5,
+              "ties": 0,
+              "wins": 11
+            },
+            "math": {
+              "losses": 6,
+              "ties": 0,
+              "wins": 10
+            }
+          },
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.027291345903426852,
+            "English": 0.03474423355508925,
+            "QA": 0.012033910558834352,
+            "math": 0.004672517895518021
+          },
+          "label": "B->U",
+          "left": "B",
+          "losses": 16,
+          "mean": 0.01968550197821712,
+          "pointwise": [
+            0.013457104725488772,
+            0.026016766570058098
+          ],
+          "right": "U",
+          "sd": 0.003213036586462041,
+          "simultaneous": [
+            0.011175333454927798,
+            0.02819567050150644
+          ],
+          "ties": 0,
+          "wins": 48
+        },
+        {
+          "by_domain": {
+            "Chinese": {
+              "losses": 1,
+              "ties": 0,
+              "wins": 15
+            },
+            "English": {
+              "losses": 1,
+              "ties": 0,
+              "wins": 15
+            },
+            "QA": {
+              "losses": 1,
+              "ties": 0,
+              "wins": 15
+            },
+            "math": {
+              "losses": 1,
+              "ties": 0,
+              "wins": 15
+            }
+          },
+          "descriptive": false,
+          "domains": {
+            "Chinese": 0.0929161111090287,
+            "English": 0.07389226934611096,
+            "QA": 0.062451936738415065,
+            "math": 0.05481839183878786
+          },
+          "label": "R->U",
+          "left": "R",
+          "losses": 4,
+          "mean": 0.07101967725808565,
+          "pointwise": [
+            0.05560265694281462,
+            0.08804805595085533
+          ],
+          "right": "U",
+          "sd": 0.008321616408975543,
+          "simultaneous": [
+            0.04897873370800565,
+            0.09306062080816566
+          ],
+          "ties": 0,
+          "wins": 60
+        },
+        {
+          "by_domain": {
+            "Chinese": {
+              "losses": 16,
+              "ties": 0,
+              "wins": 0
+            },
+            "English": {
+              "losses": 16,
+              "ties": 0,
+              "wins": 0
+            },
+            "QA": {
+              "losses": 16,
+              "ties": 0,
+              "wins": 0
+            },
+            "math": {
+              "losses": 16,
+              "ties": 0,
+              "wins": 0
+            }
+          },
+          "descriptive": false,
+          "domains": {
+            "Chinese": -0.2932540995401505,
+            "English": -0.21567912192782007,
+            "QA": -0.27228551894730024,
+            "math": -0.20407760363857919
+          },
+          "label": "X->U",
+          "left": "X",
+          "losses": 64,
+          "mean": -0.2463240860134625,
+          "pointwise": [
+            -0.2795227715138885,
+            -0.21586485152694426
+          ],
+          "right": "U",
+          "sd": 0.01634531801904263,
+          "simultaneous": [
+            -0.28961690486741104,
+            -0.20303126715951395
+          ],
+          "ties": 0,
+          "wins": 0
+        }
+      ],
+      "seed": 177313,
+      "targets": 16384
+    },
+    "material": {
+      "A->U": true,
+      "B->U": true,
+      "F->U": false,
+      "O->F": false,
+      "O->U": false,
+      "R->U": true,
+      "S->F": true,
+      "S->O": true,
+      "S->U": true,
+      "X->U": false
+    },
+    "protocol": "MAIN-COMPETITION",
+    "readers": {
+      "A": {
+        "documents": 64,
+        "domains": {
+          "Chinese": {
+            "documents": 16,
+            "hit_rate": 0.401611328125,
+            "hits": 1645,
+            "nll": 3.9079341082762644,
+            "targets": 4096
+          },
+          "English": {
+            "documents": 16,
+            "hit_rate": 0.365234375,
+            "hits": 1496,
+            "nll": 3.726267379808863,
+            "targets": 4096
+          },
+          "QA": {
+            "documents": 16,
+            "hit_rate": 0.49267578125,
+            "hits": 2018,
+            "nll": 2.4447928214001946,
+            "targets": 4096
+          },
+          "math": {
+            "documents": 16,
+            "hit_rate": 0.467041015625,
+            "hits": 1913,
+            "nll": 2.8212716192569474,
+            "targets": 4096
+          }
+        },
+        "hit_rate": 0.431640625,
+        "hits": 7072,
+        "nll": 3.225066482185567,
+        "targets": 16384
+      },
+      "B": {
+        "documents": 64,
+        "domains": {
+          "Chinese": {
+            "documents": 16,
+            "hit_rate": 0.446533203125,
+            "hits": 1829,
+            "nll": 3.5304617279459016,
+            "targets": 4096
+          },
+          "English": {
+            "documents": 16,
+            "hit_rate": 0.41552734375,
+            "hits": 1702,
+            "nll": 3.373060919962285,
+            "targets": 4096
+          },
+          "QA": {
+            "documents": 16,
+            "hit_rate": 0.53955078125,
+            "hits": 2210,
+            "nll": 2.1903858737997117,
+            "targets": 4096
+          },
+          "math": {
+            "documents": 16,
+            "hit_rate": 0.513671875,
+            "hits": 2104,
+            "nll": 2.5310879199432796,
+            "targets": 4096
+          }
+        },
+        "hit_rate": 0.47882080078125,
+        "hits": 7845,
+        "nll": 2.9062491104127943,
+        "targets": 16384
+      },
+      "F": {
+        "documents": 64,
+        "domains": {
+          "Chinese": {
+            "documents": 16,
+            "hit_rate": 0.4482421875,
+            "hits": 1836,
+            "nll": 3.5135572794396825,
+            "targets": 4096
+          },
+          "English": {
+            "documents": 16,
+            "hit_rate": 0.420166015625,
+            "hits": 1721,
+            "nll": 3.344333935248751,
+            "targets": 4096
+          },
+          "QA": {
+            "documents": 16,
+            "hit_rate": 0.53955078125,
+            "hits": 2210,
+            "nll": 2.1805428125101765,
+            "targets": 4096
+          },
+          "math": {
+            "documents": 16,
+            "hit_rate": 0.50927734375,
+            "hits": 2086,
+            "nll": 2.5303733531869446,
+            "targets": 4096
+          }
+        },
+        "hit_rate": 0.47930908203125,
+        "hits": 7853,
+        "nll": 2.892201845096389,
+        "targets": 16384
+      },
+      "O": {
+        "documents": 64,
+        "domains": {
+          "Chinese": {
+            "documents": 16,
+            "hit_rate": 0.448974609375,
+            "hits": 1839,
+            "nll": 3.5099655350981065,
+            "targets": 4096
+          },
+          "English": {
+            "documents": 16,
+            "hit_rate": 0.4189453125,
+            "hits": 1716,
+            "nll": 3.3417468502999315,
+            "targets": 4096
+          },
+          "QA": {
+            "documents": 16,
+            "hit_rate": 0.536376953125,
+            "hits": 2197,
+            "nll": 2.1848973201727384,
+            "targets": 4096
+          },
+          "math": {
+            "documents": 16,
+            "hit_rate": 0.509521484375,
+            "hits": 2087,
+            "nll": 2.5280642718963593,
+            "targets": 4096
+          }
+        },
+        "hit_rate": 0.47845458984375,
+        "hits": 7839,
+        "nll": 2.8911684943667844,
+        "targets": 16384
+      },
+      "R": {
+        "documents": 64,
+        "domains": {
+          "Chinese": {
+            "documents": 16,
+            "hit_rate": 0.421142578125,
+            "hits": 1725,
+            "nll": 3.5960864931515037,
+            "targets": 4096
+          },
+          "English": {
+            "documents": 16,
+            "hit_rate": 0.406494140625,
+            "hits": 1665,
+            "nll": 3.4122089557533073,
+            "targets": 4096
+          },
+          "QA": {
+            "documents": 16,
+            "hit_rate": 0.51904296875,
+            "hits": 2126,
+            "nll": 2.2408038999792925,
+            "targets": 4096
+          },
+          "math": {
+            "documents": 16,
+            "hit_rate": 0.5009765625,
+            "hits": 2052,
+            "nll": 2.5812337938865495,
+            "targets": 4096
+          }
+        },
+        "hit_rate": 0.4619140625,
+        "hits": 7568,
+        "nll": 2.957583285692663,
+        "targets": 16384
+      },
+      "S": {
+        "documents": 64,
+        "domains": {
+          "Chinese": {
+            "documents": 16,
+            "hit_rate": 0.422607421875,
+            "hits": 1731,
+            "nll": 3.607097614889985,
+            "targets": 4096
+          },
+          "English": {
+            "documents": 16,
+            "hit_rate": 0.408203125,
+            "hits": 1672,
+            "nll": 3.419337202905896,
+            "targets": 4096
+          },
+          "QA": {
+            "documents": 16,
+            "hit_rate": 0.518798828125,
+            "hits": 2125,
+            "nll": 2.2430634049992193,
+            "targets": 4096
+          },
+          "math": {
+            "documents": 16,
+            "hit_rate": 0.50244140625,
+            "hits": 2058,
+            "nll": 2.5860216342221007,
+            "targets": 4096
+          }
+        },
+        "hit_rate": 0.4630126953125,
+        "hits": 7586,
+        "nll": 2.9638799642543003,
+        "targets": 16384
+      },
+      "U": {
+        "documents": 64,
+        "domains": {
+          "Chinese": {
+            "documents": 16,
+            "hit_rate": 0.445556640625,
+            "hits": 1825,
+            "nll": 3.5031703820424753,
+            "targets": 4096
+          },
+          "English": {
+            "documents": 16,
+            "hit_rate": 0.420654296875,
+            "hits": 1723,
+            "nll": 3.3383166864071967,
+            "targets": 4096
+          },
+          "QA": {
+            "documents": 16,
+            "hit_rate": 0.5390625,
+            "hits": 2208,
+            "nll": 2.1783519632408774,
+            "targets": 4096
+          },
+          "math": {
+            "documents": 16,
+            "hit_rate": 0.511474609375,
+            "hits": 2095,
+            "nll": 2.5264154020477614,
+            "targets": 4096
+          }
+        },
+        "hit_rate": 0.47918701171875,
+        "hits": 7851,
+        "nll": 2.886563608434578,
+        "targets": 16384
+      },
+      "X": {
+        "documents": 64,
+        "domains": {
+          "Chinese": {
+            "documents": 16,
+            "hit_rate": 0.479248046875,
+            "hits": 1963,
+            "nll": 3.209916282502325,
+            "targets": 4096
+          },
+          "English": {
+            "documents": 16,
+            "hit_rate": 0.433837890625,
+            "hits": 1777,
+            "nll": 3.1226375644793762,
+            "targets": 4096
+          },
+          "QA": {
+            "documents": 16,
+            "hit_rate": 0.562744140625,
+            "hits": 2305,
+            "nll": 1.906066444293577,
+            "targets": 4096
+          },
+          "math": {
+            "documents": 16,
+            "hit_rate": 0.538818359375,
+            "hits": 2207,
+            "nll": 2.3223377984091824,
+            "targets": 4096
+          }
+        },
+        "hit_rate": 0.503662109375,
+        "hits": 8252,
+        "nll": 2.640239522421115,
+        "targets": 16384
+      }
+    },
+    "sha256": "025451aeb2e9d135cb8ddf486a55d7d0a559ec72423a9582829f27b420cf616b"
+  },
+  "independent": {
+    "hit": {
+      "constant": 0,
+      "critical": 2.7047176074123507,
+      "effects": 10,
+      "maximum": 0.0
+    },
+    "loss": {
+      "constant": 0,
+      "critical": 2.6486372919457097,
+      "effects": 10,
+      "maximum": 2.220446049250313e-16
+    }
+  },
+  "linked_targets": "b3f2dfcceaaa136553b8755f9e5b7d0d74e98ad469f3908dede69779f44db772",
+  "panel_digest": "f437ea474c7c73c4ac3ee4ff7ea3d2e1ca56430ec136b69ebcb469181ee38501",
+  "records": "1c2d9532137122ae750b14f8d450463a587b6428c8937a119bf55150ef8e9447",
+  "reducer": "38a88e30f2c0b464278094fdb940f894278c9dc1a2e314395cd58754a3257bf5",
+  "work": {
+    "candidates": 516668,
+    "clips": {
+      "A": 0,
+      "B": 0,
+      "F": 0,
+      "O": 0,
+      "S": 0,
+      "U": 0
+    },
+    "comparisons": 42300,
+    "mass": 8.881784197001252e-16,
+    "max_width": 58,
+    "mutations": 70,
+    "postings": 629502,
+    "prefix": 0.0,
+    "refresh_changed": 1184,
+    "vs_stable": 0.0
+  }
+}

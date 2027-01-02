@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Use one learned update on the existing candidates](../../experiments/icml2027/competition/README.md)** · It retained 94.04% of the two-update loss gain on 64 histories. Refreshing the first prediction improved loss by another 0.004605 nats, below the prespecified threshold.
+
 [Which part of the teacher fits into one lookup?](../../experiments/icml2027/list_projection/DESIGN.md) · Registered three probability assignments on the existing lists. The projection is a diagnostic that requires the teacher.
 
 **[Trained reader replay took 67.26% less process CPU time](../../experiments/icml2027/sketch_stream_fast/README.md)** · All 16 pairs were faster. Identical losses on 16,384 targets. This covers the reader on precomputed neural inputs.
