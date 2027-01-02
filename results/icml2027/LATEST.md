@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+[Which part of the teacher fits into one lookup?](../../experiments/icml2027/list_projection/DESIGN.md) · Registered three probability assignments on the existing lists. The projection is a diagnostic that requires the teacher.
+
 **[Trained reader replay took 67.26% less process CPU time](../../experiments/icml2027/sketch_stream_fast/README.md)** · All 16 pairs were faster. Identical losses on 16,384 targets. This covers the reader on precomputed neural inputs.
 
 [Which predictions improved?](../../experiments/icml2027/relay_pair/step-25344/README.md) · The new chart shows paired accuracy and loss for each reader. The [service follow-up](../../experiments/icml2027/sketch_service_pair/DESIGN.md) defines how to measure complete requests if the lookup change qualifies.
