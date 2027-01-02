@@ -4,23 +4,30 @@
 
 ## January 2 development decision
 
-Keep the original flat F2 step 11,778 checkpoint frozen. Run the
-following studies on the training and development partitions. Keep
-confirmation, scale transfer and the standalone 524K test closed.
+Keep flat F2 at step 11,778 frozen. An overall advantage for a model
+trained with two reads would not show that it used a longer history.
+At the [last common optimizer budget](experiments/icml2027/terminal_cost/TABLES.md),
+F2 reduced loss relative to F1 by 0.015476 nats at 16K and by
+0.015467 at 4K. The difference was 0.000009 [−0.001760, +0.001761].
+Continue with matched changes to the reader. Keep confirmation, scale
+transfer and the standalone 524K test closed.
 
-| Research question | Observations so far | Decision |
+| Research question | Evidence | Decision |
 |---|---|---|
-| Which language prediction should we try to match? | The [fixed mixture](experiments/icml2027/mixture_followup/README.md) improved loss on two familiar groups. With one internal query, [the 64-document result](experiments/icml2027/query_blend/README.md) was 2.621971 against 2.622000 with both. | Keep the full contextual and mixed distributions as quality references. Their compute and memory costs are separate questions. |
-| Can cheaper search preserve that gain? | [One 64-slot search](experiments/icml2027/sketch_trial/README.md) reached 2.963880. A change of address on a second search had no resolved advantage over an equal-work control. | [Update a small state](experiments/icml2027/competition/DESIGN.md) over the same candidates. Compare one update, two updates with fixed input probabilities and two with refreshed probabilities. Require controls using identical weights. |
-| What information is worth storing? | [Restoring aligned keys](experiments/icml2027/crossed_history/README.md) saved 0.140615 nats at a fixed 4K neural input and 16K lexical history. The direct change includes both retrieval and scoring. | [Test a compressed archive](experiments/icml2027/archive_read/DESIGN.md) and attribute the repeated-word gap to access and scoring separately. |
-| Does it use distant evidence? | An [online memory update](experiments/icml2027/vote_state/README.md) passed its ordinary 16K tests. Both comparative tests on packed 524K inputs failed. | Keep the distance claim open. Continue to separate context capacity from selective, accurate use of a distant fact. |
+| Which prediction should we try to match? | With one internal query, the [frozen probability blend](experiments/icml2027/query_blend/README.md) scored 2.621971 nats on 64 histories. With both it scored 2.622000. | Retain the single-query version as a candidate. Both versions use two external forecasts and their own evidence processing. Measure total cost before recommending deployment. |
 | How does joint training change prediction? | [Four trained readers](experiments/icml2027/relay_pair/step-25344/README.md) gained 129 to 228 correct choices against the frozen contextual system. Their mean losses were higher. | Keep Follow and Credit as controls. Track loss and top-choice accuracy separately. Treat unequal training budgets as a limitation. |
-| What does it cost? | [Single-index replay](experiments/icml2027/sketch_stream_fast/README.md) on trained inputs reduced process CPU time by 67.26%. All 16 pairs were faster, with no loss changes on 64 histories. | Verify the [four-path service comparison](experiments/icml2027/sketch_service/DESIGN.md), then [measure both implementations with the network](experiments/icml2027/sketch_service_pair/DESIGN.md). |
+| Does refining a bounded score help? | [One update](experiments/icml2027/competition/README.md) recovered 94.04% of the observed improvement from two. Refreshing the probabilities added 0.004605 nats over one fitted update, below the 0.010 target. | Keep O as the one-update baseline. Test [transfer from a stronger teacher](experiments/icml2027/list_student/DESIGN.md) on the existing one-search lists. |
+| Can a repeated read save time? | [Four steps](experiments/icml2027/ridge_binding/README.md) gained 0.005090 nats over two. Their [paired CPU time](experiments/icml2027/ridge_cost/README.md) exceeded a direct solve by 6.16%. | Use the exact solve for quality and two steps as the lower-cost control. Check [one correction to an inverse memory](experiments/icml2027/ridge_inverse/DESIGN.md) before another timing trial. |
+| What information is worth storing? | With a 4K neural reader and 16K lexical history, [clustered keys](experiments/icml2027/archive_report/README.md) saved 0.089263 nats over omitting the old keys and lost 0.051352 versus the aligned archive. | Keep the old association available in the reference. Test [individual dot products](experiments/icml2027/dot_code/DESIGN.md) at a similar storage budget. |
+| Does it use distant evidence? | [Online trust](experiments/icml2027/vote_state/README.md) passed on ordinary 16K histories. Both packed 524K decisions failed. | [Compare contiguous and interleaved memory](experiments/icml2027/region_trust/DESIGN.md) on the same earlier development records. Require gains against recent-only history and exchanged openings. Test sensitivity to the three strongest pairs. |
+| What is inexpensive with the model included? | [Removing prompt keys](experiments/icml2027/stream_keys/README.md) met all four short CPU cost limits but missed the quality criteria. The learned lexical path GL retained two more correct predictions on 528 forced positions. | Retain GL for measured cost and score it alongside each candidate. Separately report initialization, short continuation and total cost. Exclude claims about GPU cost and long generation from this CPU panel. |
 
-The [evidence log](results/icml2027/DAY-2027-01-02.md) records results
-and failed checks as they arrive. The same 64 histories have informed
-multiple designs. These paired intervals summarize those histories.
-They cannot substitute for replication on independent data.
+The [working paper](paper/icml2027/main.pdf) covers the trained reader,
+the 64-history comparisons and implementation costs. The
+[evidence log](results/icml2027/DAY-2027-01-02.md) records results
+and failed checks as they arrive. Reuse of the same documents limits
+all follow-up conclusions. Replication on independent evidence is
+required before promotion.
 
 ## Earlier decisions
 

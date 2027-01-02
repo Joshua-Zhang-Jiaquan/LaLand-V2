@@ -191,6 +191,16 @@ def verify_endpoint_language(main, data, indexed):
     estimates = [cost["results"][k]["credited_hours"]["effects"]["interpolated"]["relative"]
                  for k in ("F", "H")]
     lo, hi = estimates[0]["ci95"]
+    paired = cost["results"]["F"]["credited_hours"]["effects"]["interpolated"]
+    contrast = paired["context"]
+    left, right = contrast["ci95"]
+    body = " ".join(main.split())
+    check(abs(paired["long"]["mean"] - paired["short"]["mean"] - contrast["mean"]) < 1.e-12
+          and left < 0 < right and
+          (f"F2's loss reduction over F1 at 16K exceeded its 4K reduction by "
+           f"\\({contrast['mean']:.6f}\\) nats per target "
+           f"\\([{left:.6f},{right:+.6f}]\\)") in body,
+          "Incorrect estimate of differential benefit at 16K")
     check(cost["positions"] == 10**10 and step == 11778 and cost["trained_width"] == 524288,
           "Unexpected exposure for the final abstract")
     check("four 200M readers for 10B positions each" in raw
@@ -442,7 +452,14 @@ def verify(source):
     import history_records as history
     import query_intervention_records as intervention
     import blend_records as blend
-    for section, count in ((context, 1), (history, 2), (intervention, 2), (blend, 7)):
+    import reader_endpoint_records as reader_endpoint
+    import reranker_records as reranker
+    import archive_records as compressed
+    import service_cost_records as service_cost
+    import ridge_records as ridge
+    for section, count in ((context, 1), (history, 2), (intervention, 2), (blend, 7),
+                           (reader_endpoint, 6), (reranker, 10), (compressed, 6),
+                           (service_cost, 4), (ridge, 8)):
         section.verify()
         check(section.SHARED <= previous and previous.isdisjoint(section.SOURCES)
               and len(section.SOURCES) == count, f"Changed external inputs in {section.__name__}")
@@ -460,13 +477,14 @@ def verify(source):
     for artifact in (
         "gates", "window", "correction", "coverage", "cycle_four", "reach",
         "long_training", "exposure", "arithmetic", "endpoint", "query", "read_controls", "opening", "index_final", "backoff", "ordinary", "calibration",
-        "context", "history", "query_intervention", "blend", "memory", "fixed", "distant", "continuation", "guarded", "serving", "compact",
+        "context", "history", "query_intervention", "blend", "reader_endpoint", "reranker",
+        "archive", "service_cost", "ridge", "memory", "fixed", "distant", "continuation", "guarded", "serving", "compact",
     ):
         check(appendix.count(r"\input{results/" + artifact + "}") == 1, "Missing control evidence")
     manuscript = expand(main)
     table_count, data_rows = inventory(manuscript)
-    check(table_count == len(tables)+49 and
-          data_rows == n+229+len(backoff.CONTROLS)+len(backoff.READERS)+len(ordinary.CONTRASTS)
+    check(table_count == len(tables)+54 and
+          data_rows == n+258+len(backoff.CONTROLS)+len(backoff.READERS)+len(ordinary.CONTRASTS)
           +len(memory.CONTROLS)+len(q.PINS)+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES),
           "Table inventory differs from verified row counts")
     bib = (ROOT / "references.bib").read_text()

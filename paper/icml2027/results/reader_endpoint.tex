@@ -1,0 +1,68 @@
+\subsection{Query count at transfer and a separate joint training endpoint}
+\label{app:reader-endpoint}
+Both studies scored the same final 256 tokens of 64 familiar 16K
+development histories. Each study used 20,000 paired bootstrap
+draws of 16 histories per domain. We report simultaneous 95\%
+intervals from the maximum absolute standardized deviation across
+12 contrasts per metric, separately for each study and checkpoint.
+The aggregates support arithmetic checks. Replaying the bootstrap
+requires the underlying history scores.
+
+\paragraph{One internal query with frozen readers.}
+We kept the step-4,096 heads and the 75/25 contextual--Credit
+probability blend in Appendix~\ref{app:blend} fixed. We ran F2 with one
+internal query instead of two throughout the prefix and suffix,
+rebuilding the external reader inputs. Credit still made two external reads.
+Single minus intact loss was \(-0.000029\) nats per target \([-0.000610,0.000551]\).
+The upper limit fell below the prespecified 0.001-nat margin.
+One query gave 8,338 correct predictions and two gave 8,340.
+The accuracy difference (two minus one) was 0.012 percentage points \([-0.096,0.120]\).
+
+With one query, the blend saved \(0.01824\) nats \([0.00915,0.02733]\) over
+contextual alone and \(0.09993\) \([0.07782,0.12205]\) over Credit alone.
+Both met the rule of a mean saving of at least 0.01 nats and
+a positive lower limit. Credit's second external read saved
+\(0.00545\) nats \([0.00299,0.00790]\), and replacing Plain with Credit saved
+\(0.00202\) \([0.00003,0.00401]\). Neither reached 0.01 nats.
+
+Two auxiliary first-read losses before blending were slightly
+negative, \(-7.65\times10^{-8}\) for single-query Credit and \(-7.82\times10^{-9}\) for intact
+Plain. The maximum mass error was \(3.13\times10^{-7}\) against a limit of
+\(5\times10^{-6}\). Setting both losses to zero left every
+paired loss contrast, interval and decision unchanged.
+
+\paragraph{Joint training at the final common step.}
+Each arm further trained F2, its pointer and an external head
+for 9,965,666,304 positions on repeated packets. We compared the second
+external read at step 25,344 with frozen contextual F2 at step
+11,778 (2.64024 nats, 8,252 correct). Table~\ref{tab:reader-endpoint}
+shows four comparisons from the family crossing four arms with
+three frozen references. We kept this endpoint separate from the
+transfer experiment.
+
+\begin{table}[!ht]
+\caption{Final joint checkpoints. Loss differences are frozen
+minus trained in nats per target. Accuracy differences are trained
+minus frozen in percentage points. Positive values favor training.}
+\label{tab:reader-endpoint}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Arm & NLL & Correct & Loss difference [95\% limits] & Accuracy difference [95\% limits] \\
+\midrule
+Plain & 2.68001 & 8,381 & \(-0.03977\) \([-0.05935,-0.02020]\) & \(+0.787\) \([0.237,1.337]\) \\
+Confidence & 2.66304 & 8,437 & \(-0.02280\) \([-0.04086,-0.00474]\) & \(+1.129\) \([0.568,1.691]\) \\
+Follow & 2.65747 & 8,442 & \(-0.01723\) \([-0.03612,0.00167]\) & \(+1.160\) \([0.624,1.695]\) \\
+Credit & 2.65818 & 8,480 & \(-0.01794\) \([-0.03644,0.00055]\) & \(+1.392\) \([0.845,1.939]\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All four accuracy intervals favor training. Mean loss increased
+in every arm, with intervals excluding zero only for Plain and
+Confidence. At step zero, the native GPU implementation scored
++0.000174 nats and +0.049 percentage points relative to the CPU
+implementation. These comparisons cover one seed on reused histories.
+They do not establish a speedup or use of distant evidence.

@@ -1,0 +1,77 @@
+\subsection{Solver depth and older word associations}
+\label{app:ridge}
+We froze F2 at step 11,778 and kept the same sparse lists of at
+most 79 candidates. After \(t\) accepted tokens, let \(q_t\)
+denote the normalized 64-dimensional address for the next
+prediction. Zero addresses stay zero.
+The direct reader E solves
+\[
+\left(0.25I+\frac{64}{\max(64,t)}
+\sum_{j<t}q_j q_j^\top\right)v=q_t .
+\]
+For a candidate seen \(c\) times, we take the addresses preceding
+its occurrences and dot \(v\) with their sum divided by
+\(\sqrt{c}\), their mean and the most recent address.
+Unseen words receive three zeros.
+
+On 192 training histories we fitted D, T and E separately as
+56-coefficient corrections to the original one-update reader O.
+D reuses existing features. T uses two conjugate gradient
+iterations. To isolate solver depth we held E's scoring weights
+fixed and took two iterations (C2) or four (C4).
+
+\begin{table}[!ht]
+\caption{Mean loss in nats per target and excess over E on the
+final 256 tokens of 64 reused 16K development histories. Joint
+95\% intervals cover 14 loss contrasts using 20,000 paired
+bootstrap draws of histories within domains.}
+\label{tab:ridge}
+\centering
+\begin{tabular}{@{}l@{\quad}r@{\quad}r@{\quad}r@{}}
+\toprule
+Read & Loss & Excess & Joint 95\% interval \\
+\midrule
+O & 2.891168 & 0.011907 & \([0.007268,0.016545]\) \\
+D & 2.888659 & 0.009397 & \([0.005251,0.013544]\) \\
+T & 2.883669 & 0.004407 & \([0.002558,0.006255]\) \\
+C2 & 2.884830 & 0.005568 & \([0.002913,0.008222]\) \\
+C4 & 2.879740 & 0.000478 & \([0.000144,0.000813]\) \\
+E & 2.879262 & --- & --- \\
+P & 2.882600 & 0.003338 & \([-0.001413,0.008089]\) \\
+L & 2.886586 & 0.007324 & \([0.001908,0.012740]\) \\
+R & 2.886566 & 0.007305 & \([0.001851,0.012759]\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+C4 reduced C2 loss on 50 histories, saving 0.005090 nats per
+target \([0.002647,0.007532]\) on average. This exceeded 0.002 with a positive
+lower bound. The C4 gap to E had an upper limit of 0.000813,
+below 0.002 (Table~\ref{tab:ridge}). E averaged 0.239022 nats
+above the full contextual reader, a descriptive gap.
+
+With E's weights, P drops the first 12,288 tokens from the added
+memory, changing counts and the Gram matrix. L and R rotate those
+keys by \(+4{,}096\) and \(-4{,}096\) positions against fixed
+words, preserving both statistics. Both rotations raised loss.
+The crop interval includes zero. All three increases fell short
+of the 0.010 threshold.
+
+For the 946 targets last seen over 4,096 positions earlier,
+the crop added 0.005041 nats \([0.001461,0.008622]\) when divided
+by all 16,384 targets. Both rotation intervals included
+zero, leaving evidence for useful older associations inconclusive.
+
+On the same 64 histories we timed all six solver orders on one
+CPU thread. Median process times through scoring were 41.976\,ms
+for C4 and 39.490\,ms for E. Pairing the six-trial medians
+within each history gave a median C4/E ratio of 1.061571
+(95\% bootstrap interval \([1.060428,1.063224]\)). C4 was faster on
+0/64 histories. The test required 10\% median savings,
+an upper limit below one and at least 48 wins. C4 met none.
+The descriptive C2/E ratio was 0.832992.
+
+Timing includes prompt ingestion, memory reads and writes, and
+batched scoring. It excludes F2, key projection, candidate search,
+O, I/O, reference checks and output release. End-to-end
+generation cost remains open.

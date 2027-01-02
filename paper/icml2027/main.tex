@@ -251,7 +251,10 @@ but had the highest ordinary loss. All four history gains
 were negative on average, with intervals spanning zero.
 The effect of training with two queries changed sign between the flat
 and hierarchical models. That interaction was already present
-at 4K (Appendix~\ref{app:query}). For a fixed linear bank
+at 4K (Appendix~\ref{app:query}). At the final matched budget in
+Table~\ref{tab:endpoint}, F2's loss reduction over F1 at 16K
+exceeded its 4K reduction by \(0.000009\) nats per target
+\([-0.001760,+0.001761]\). For a fixed linear bank
 we bound how many pages can receive large individual weights,
 even with unlimited queries (Appendix~\ref{app:concentration}).
 
@@ -286,8 +289,13 @@ Removing F2's second neural query changed loss by less than
 (Table~\ref{tab:query-intervention}). Mixing in a second
 external forecast at weight 0.25 reduced loss to 2.622 and
 added 88 correct next tokens (Table~\ref{tab:blend}).
-Both forecasts use the same decoder. This offline comparison
-leaves the cost of long search open.
+One internal query retained the blend's gain
+(Appendix~\ref{app:reader-endpoint}). A bounded search
+and compressed keys each raised loss in separate studies
+(Tables~\ref{tab:reranker} and~\ref{tab:archive}). On CPU,
+omitting prompt keys missed the quality target and four
+iterations took longer than a direct solve
+(Appendices~\ref{app:service-cost} and~\ref{app:ridge}).
 
 \section{Conclusion}
 At equal exposure, a second state update improved text loss
@@ -300,25 +308,21 @@ did not ensure better answers. The value of latent denoising
 and the cost of the combined reader remain open.
 
 \section*{AI Disclosure Statement}
-Generative AI coding assistants proposed experiments, drafted and tested
-model and evaluation code, helped operate development runs, checked
-literature metadata, and prepared result summaries and this manuscript.
-Checks included deterministic tests, checkpoint and prompt identity
-checks, replay of historical outcomes, and comparisons with aggregate
-measurement records. Programmatic targets and scorers determine the
-reported metrics. No generative judge scored the answers. Human
-verification of the draft and its supporting evidence remains pending.
+AI coding assistants proposed experiments, wrote and tested model
+and evaluation code, helped run jobs, checked literature metadata,
+summarized results and drafted this paper. Checks included
+checkpoint and prompt identity, deterministic replay and aggregate
+reconciliation. Programmatic scorers produced the metrics. No
+generative judge scored answers. Human verification is pending.
 
 \section*{Impact Statement}
-A model that can access long records but fails to use corrections can
-return stale information with unwarranted confidence. A copy mechanism
-can also disclose sensitive passages from its context. Evaluation should
-include deletion, revision and unrelated-key controls, with access and
-data rights reviewed before releasing prompts or checkpoints. Larger
-context windows increase storage and energy requirements. Measuring
-host memory, transfer and energy alongside accuracy can help distinguish
-a useful reduction in cost from moving that cost to another system.
+Long records can expose private passages and leave outdated facts
+in circulation. Test deletion, revision and unrelated keys. Review
+access and data rights before releasing prompts or checkpoints.
+Report memory, transfers and energy alongside accuracy to capture
+costs shifted to external storage.
 
+\clearpage
 \bibliography{references}
 \bibliographystyle{icml2027}
 

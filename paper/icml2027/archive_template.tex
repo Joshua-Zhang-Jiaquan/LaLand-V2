@@ -1,0 +1,60 @@
+\subsection{How much can earlier keys be compressed?}
+\label{app:archive}
+Each reader in Table~\ref{tab:archive} scored the final 256 tokens
+of 64 reused development histories with frozen F2. The neural window
+covered 4,096 positions and word lookup covered 16,384, both restricted
+to the accepted prefix. RL used only recent neural keys. When both
+semantic lookups assigned zero mass to a word, RL set the share of
+the confidence-weighted lookup to \(1/2\). RA also used 12,288 earlier
+keys from a separate neural pass. These keys score past events by
+dot product and help estimate which other words could have appeared
+there, a quantity called opportunity.
+
+D kept RA's dot products and original write surprise, a measure of
+how unexpected each accepted word was. It restricted opportunity
+estimates to the recent window. Q rounded D's surprise to one byte.
+Cluster kept that byte and replaced each closed page of 128 earlier
+keys with four means of 32 keys grouped by content. ClusterAll also
+used those means to extend opportunity estimates to all 16,384 positions.
+
+\begin{table}[!ht]
+\caption{Loss in nats per target. Differences use unrounded values.
+Positive loss differences and net gains in correct predictions favor
+the right reader. The simultaneous 95\%
+intervals cover all 20 contrasts, with five shown. They use 20,000
+paired document resamples within English, Chinese, math and QA.}
+\label{tab:archive}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Contrast & Left loss & Right loss & Difference & Joint interval & Net correct \\
+\midrule
+@ROWS@
+\bottomrule
+\end{tabular}
+\end{table}
+
+ClusterAll recovered @SHARE@\% of RA's @SAVING@-nat gain over RL.
+Retention required an upper bound below 0.020 nats for the excess
+loss over RA. Even the lower bound was @LOW@. For one-byte surprise
+alone, the upper bound of @HIGH@ met the separate 0.002-nat tolerance.
+With surprise precision and local opportunity estimates held fixed,
+grouping keys added @COST@ nats. The interval for extending the
+opportunity window spanned zero.
+
+In a retrospective breakdown of the gain over RL, @FAR@ targets
+last seen more than 4,096 positions back contributed \(@PART@\) nats.
+The remaining targets contributed \(@REST@\) nats. Both contributions
+divide the summed gain by all 16,384 targets. This split leaves factual
+recall unresolved.
+
+\paragraph{Storage and work.}
+ClusterAll's 384 BF16 means, two-bit selectors and surprise bytes
+occupied @SMALL@ KiB. RA's earlier keys occupied @ORIGINAL@ MiB. Including
+recent keys and word IDs brings the totals to @KEPT@ and @FULL@ bytes,
+respectively. ClusterAll required
+@PRODUCTS@\% of RA's multiply--accumulate operations for the
+two similarity products. Both paths still scan the earlier positions. These counts
+exclude the earlier neural pass, archive construction and scalar work.

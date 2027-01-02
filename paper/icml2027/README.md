@@ -142,18 +142,25 @@ The [contextual reader](results/context.tex) scored 2.640240 nats per target. It
 
 The [transferred blend](results/blend.tex) combines two external forecasts on one decoder and adds 88 correct next-token predictions. These are offline, teacher-forced comparisons on the same 64 reused texts. Conditioning, normalization, the alternative fit and the candidate search all incur costs. A 62-token shortlist limits one stage of the computation. We have no serving-speed claim for this path.
 
-Use the following checks from `paper/icml2027`. They reconcile the four inserts against twelve additional inputs. The blend also reads the pinned contextual baseline. The main checker links the 16K F2 score receipts, the source hashes and the shifted suffixes. The detailed pilot routing and recovery counts are checked in the corresponding body sections.
+### Follow-up comparisons
+
+The [joint endpoint](results/reader_endpoint.tex) separates a frozen external blend from later training. The [sparse update](results/reranker.tex) and [archive study](results/archive.tex) measure the quality lost when the candidate set or the representation of past states changes. The [service comparison](results/service_cost.tex) measures whole requests for 33 supplied tokens. The [ridge comparison](results/ridge.tex) times a separate reader operation with prepared inputs. The latter cannot establish an end-to-end speedup. Both use CPU timing.
+
+At the final common optimizer budget, F2's gain over F1 differed by just 0.000009 nats between 16K and 4K. The interval spans zero. The verification script recomputes that comparison from the already pinned endpoint. Keep the role of additional context separate from the overall gain at each width.
+
+Use the following checks from `paper/icml2027`. They reconcile nine inserts against 46 additional inputs. The blend also reads the pinned contextual baseline. The main checker links the 16K F2 score receipts, the source hashes and the shifted suffixes. The detailed pilot routing and recovery counts are checked in the corresponding body sections.
 
 ```bash
-for name in context history query_intervention blend
+for name in context history query_intervention blend reader_endpoint reranker archive service_cost ridge
 do
   python -BS "${name}_records.py" | cmp - "results/${name}.tex"
 done
-python -BS -m unittest -q test_context_records test_history_records test_query_intervention_records test_blend_records test_inventory
+python -BS -m unittest -q test_context_records test_history_records test_query_intervention_records test_blend_records \
+  test_reader_endpoint_records test_reranker_records test_archive_records test_service_cost_records test_ridge_records test_inventory
 python -BS verify.py
 ```
 
-The checker reads 11 pilot aggregates, one synthetic order probe and 288 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 55 tables and 302 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
+The checker reads 11 pilot aggregates, one synthetic order probe and 322 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 60 tables and 331 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
 
 | Evidence | Aggregate files | Scope |
 |---|---|---|

@@ -1,0 +1,54 @@
+\subsection{Serial CPU cost and local prompt keys}
+\label{app:service-cost}
+On one CPU thread, prepared BF16 F2 (step 11,778) scored
+33 supplied tokens per reader on 16 matched development
+histories. Process time starts at state creation and includes
+prefill, prediction and acceptance through token 8 or cleanup
+after token 33 (release). GPU inference and free generation
+remain unmeasured.
+
+N4 uses F2 alone on the last 3,840 prompt tokens. C16 adds
+calibrated copy over all 16,128 prompt tokens. GR and R0 add
+lexical lookup over the same full prompt to N4. GR builds local
+keys for the last 3,840 prompt tokens. R0 builds local keys
+only for accepted continuations. Median prefill took
+@GR_SECONDS@ seconds for GR and @R0_SECONDS@ for R0 in separate
+trials.
+
+\begin{table}[!ht]
+\caption{Median paired CPU time ratios with 98.75\% intervals.
+Each reader used controls timed in its own trial. Values above
+one indicate higher cost.}
+\label{tab:service-cost}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Ratio & Through token 8 & Through release \\
+\midrule
+@ROWS@
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 30\% overhead cap applied to the upper bound and at least
+12 of 16 pairs per comparison (Table~\ref{tab:service-cost}).
+GR missed all four checks. R0 passed all four with median
+overheads of @OVERHEAD@.
+
+Optimizing lookup preserved GR scores in a fresh paired trial.
+Median ratios of original to optimized time were @EIGHT@ at
+eight tokens and @RELEASE@ at release (97.5\% intervals).
+Optimized lookup won @WINS_EIGHT@ and @WINS_RELEASE@ of 16
+pairs, respectively. At eight tokens it missed both speedup
+criteria, a lower limit above one and at least 12 wins.
+Timing intervals use 10,000 paired bootstrap draws within domains.
+
+R0 failed the quality check on 64 reused histories with 256
+targets each. Gains over lexical lookup alone (@LEXICAL@ nats
+per target) and calibrated copy (@COPY@) each needed to reach
+0.010 with a positive lower limit. R0 tied lexical lookup at
+@HITS@ correct predictions. Its excess loss over GR was @EXCESS@,
+with an upper limit above the 0.020 retention margin.
+Joint 95\% intervals cover 13 loss contrasts using 20,000
+bootstrap draws. Recomputing limits requires per-history scores.

@@ -1,0 +1,68 @@
+\subsection{How much does a second scoring update add?}
+\label{app:reranker}
+We froze F2 at step 11,778 with both internal neural queries enabled.
+The external reader S searches up to 32 lexical and 32 semantic postings
+once. Adding native candidates leaves at most 79 distinct words.
+Each new scorer keeps this list and the 40 input features per word.
+It pools 16-dimensional word states weighted by their forecast
+probabilities, leaving unlisted mass out of the sum without rescaling.
+A shared nonlinear update combines that pool with each word's state
+and revises its score. Only the last forecast enters the loss.
+
+We fit three scorers separately, each with 1,168 new parameters,
+for 32 passes over the same 49,152 training targets. O updates once.
+Here F updates twice using S's probabilities both times. U updates twice
+and uses its first forecast for the second pool. F and U compute
+both forecasts and both sums. A stops U after one update and B
+reuses S's probabilities twice, both with U's fitted weights.
+R changes the search address on a second lookup. X is the full
+contextual reader (Table~\ref{tab:reranker}).
+
+\begin{table}[!ht]
+\caption{Final 256 targets on each of 64 reused 16K development histories.
+U attained @LOSS@ nats per target and @HITS@ correct predictions.
+Positive gains favor U. Hit gains are in percentage points (pp).
+Each metric has simultaneous 95\% intervals
+over ten paired contrasts, including S to O, S to F and O to F
+alongside the seven shown. We resampled documents within each of
+four domains 20,000 times. Gains use unrounded values.}
+\label{tab:reranker}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Reader & NLL & Correct & NLL decrease to U (nats) & Hit gain to U (pp) \\
+\midrule
+@ROWS@
+\bottomrule
+\end{tabular}
+\end{table}
+
+O saved @SO@ nats over S, retaining @SHARE@\% of U's gain.
+U gained @TRAINED@ nats and @EXTRA@ correct predictions over O,
+with the hit interval spanning zero. The @TRUNCATED@-nat gap from A
+to U measures truncation of a scorer trained for two updates.
+Training for one update closed most of that gap. Likewise, the loss
+gain from refreshing the pool was @FROZEN@ nats with U's weights
+fixed (B to U) and @REFIT@ after separate fits (F to U).
+Both gains over the separately fitted controls O and F fell below
+the registered 0.01-nat threshold for prioritizing U, favoring O
+for follow-up.
+
+\paragraph{Scoring and coverage.}
+In a separate breakdown of the R to X loss gap, @BOTH@ repeated
+targets listed by both readers contributed @SHARED@ nats and @ONLY@
+listed only by X contributed @MISSING@ nats, each divided by all
+16,384 targets. Their difference was \(@DELTA@\) nats under
+a joint 95\% band over 40 loss and hit contrasts. This motivates
+studying scores on listed words. Group sizes, competing words and
+residual probabilities also differ, precluding causal attribution.
+
+\paragraph{Scope of the timing comparison.}
+A separate warmed, single-thread CPU replay used preloaded F2 outputs
+for these histories. Calibrated copy took @COPY@ and X took @CONTEXT@
+microseconds of process time per target, a ratio of @RATIO@ in total
+process time. These clocks exclude input loading and the neural pass.
+They provide no timing for O, F or U and no estimate of serving
+speed or neural operation counts.

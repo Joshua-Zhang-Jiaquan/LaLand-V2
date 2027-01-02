@@ -4,6 +4,12 @@
 
 ## Latest development evidence
 
+[The updated working paper](../../paper/icml2027/main.pdf) and
+[decision log](../../LONG_GOAL.md) now separate training gains,
+context length and inference cost. At equal estimated optimizer
+cost, the advantage of F2 over F1 differed by only 0.000009 nats
+between 16K and 4K. The 95% interval includes zero.
+
 [Streaming inverse protocol](../../experiments/icml2027/ridge_inverse/DESIGN.md)
 fixes two numerical tests against matched direct solves and predictions.
 The bound on read directions makes no guarantee about prediction loss.
