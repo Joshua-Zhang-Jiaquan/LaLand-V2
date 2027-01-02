@@ -28,6 +28,13 @@ class InventoryTest(unittest.TestCase):
             with self.subTest(word=word), self.assertRaises(ValueError):
                 v.verify_endpoint_language(self.main.replace(word, "changed"), data, scores)
 
+    def test_followup_claims(self):
+        v.verify_followups(self.main)
+        for word in ("0.0444", "21.5", "excluding neural", "separate paired histories",
+                     "0.0109", "0.0033", "19 of 20 packed pairs"):
+            with self.subTest(word=word), self.assertRaisesRegex(ValueError, "follow-up claims"):
+                v.verify_followups(self.main.replace(word, "changed"))
+
     def test_external_claims(self):
         v.verify_external_language(self.main)
         for word in ("64 reused 16K histories", "2.622", "0.153 nats", "0.001 nats in either direction",
@@ -37,7 +44,7 @@ class InventoryTest(unittest.TestCase):
 
     def test_rendered_counts(self):
         self.assertNotIn(r"\input{", self.text)
-        self.assertEqual(v.inventory(self.text), (60, 331))
+        self.assertEqual(v.inventory(self.text), (68, 392))
 
     def test_recursive_results(self):
         for label in ("tab:readspan", "tab:decline", "tab:loop-effect", "tab:loop-text", "tab:gates", "tab:window", "tab:coverage", "tab:correction", "tab:decoder", "tab:trainedvalues", "tab:shared", "tab:ordinary-share", "app:operators", "app:reach", "tab:reach", "tab:remote",
@@ -46,6 +53,10 @@ class InventoryTest(unittest.TestCase):
                       "tab:query-intervention", "app:blend", "tab:blend", "app:reader-endpoint", "tab:reader-endpoint",
                       "app:reranker", "tab:reranker", "app:archive", "tab:archive",
                       "app:service-cost", "tab:service-cost", "app:ridge", "tab:ridge",
+                      "app:streaming", "tab:streaming-time", "tab:streaming-loss",
+                      "app:addresses", "tab:address-rates", "tab:prompt-bits",
+                      "app:passage", "tab:opening-votes", "tab:passage-read",
+                      "app:retrieval", "tab:passage-trust", "tab:passage-overlap",
                       "tab:memory", "app:memory", "app:opening", "tab:continuation", "tab:compact", "tab:distant", "app:arithmetic", "tab:arithmetic", "tab:source-exposure", "app:source-exposure", "tab:long-training", "tab:source-change", "tab:guarded", "tab:serving"):
             self.assertEqual(self.text.count("\\label{" + label + "}"), 1)
 

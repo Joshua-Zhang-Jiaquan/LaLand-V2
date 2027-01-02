@@ -144,23 +144,29 @@ The [transferred blend](results/blend.tex) combines two external forecasts on on
 
 ### Follow-up comparisons
 
+Four additions separate the latest findings. The [inverse update](results/streaming.tex) saved process CPU time for the memory and scoring operation. That operation excludes neural inference and search. The [key comparisons](results/addresses.tex) measure the cost in prediction loss of using 40 bytes per earlier key. The [opening comparisons](results/passage.tex) test earlier passages on ordinary and packed histories. The [stopping and overlap comparisons](results/retrieval.tex) report the tradeoff between skipping queries and retaining quality. The shifted histories in the overlap check require a separate comparison.
+
+The main checker links each new number in the body to its source. The generators check the reported intervals against published aggregates. Underlying bootstrap draws, trimmed pairs and per-prefix maxima cannot all be reconstructed from those aggregates.
+
 The [joint endpoint](results/reader_endpoint.tex) separates a frozen external blend from later training. The [sparse update](results/reranker.tex) and [archive study](results/archive.tex) measure the quality lost when the candidate set or the representation of past states changes. The [service comparison](results/service_cost.tex) measures whole requests for 33 supplied tokens. The [ridge comparison](results/ridge.tex) times a separate reader operation with prepared inputs. The latter cannot establish an end-to-end speedup. Both use CPU timing.
 
 At the final common optimizer budget, F2's gain over F1 differed by just 0.000009 nats between 16K and 4K. The interval spans zero. The verification script recomputes that comparison from the already pinned endpoint. Keep the role of additional context separate from the overall gain at each width.
 
-Use the following checks from `paper/icml2027`. They reconcile nine inserts against 46 additional inputs. The blend also reads the pinned contextual baseline. The main checker links the 16K F2 score receipts, the source hashes and the shifted suffixes. The detailed pilot routing and recovery counts are checked in the corresponding body sections.
+Use the following checks from `paper/icml2027`. They reconcile thirteen inserts against 86 additional inputs. The blend also reads the pinned contextual baseline. The main checker links the 16K F2 score receipts, the source hashes and the shifted suffixes. The detailed pilot routing and recovery counts are checked in the corresponding body sections.
 
 ```bash
-for name in context history query_intervention blend reader_endpoint reranker archive service_cost ridge
+for name in context history query_intervention blend reader_endpoint reranker archive service_cost ridge \
+  streaming addresses passage retrieval
 do
   python -BS "${name}_records.py" | cmp - "results/${name}.tex"
 done
 python -BS -m unittest -q test_context_records test_history_records test_query_intervention_records test_blend_records \
-  test_reader_endpoint_records test_reranker_records test_archive_records test_service_cost_records test_ridge_records test_inventory
+  test_reader_endpoint_records test_reranker_records test_archive_records test_service_cost_records test_ridge_records \
+  test_streaming_records test_addresses_records test_passage_records test_retrieval_records test_inventory
 python -BS verify.py
 ```
 
-The checker reads 11 pilot aggregates, one synthetic order probe and 322 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 60 tables and 331 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
+The checker reads 11 pilot aggregates, one synthetic order probe and 362 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 68 tables and 392 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
 
 | Evidence | Aggregate files | Scope |
 |---|---|---|
@@ -196,6 +202,10 @@ The checker reads 11 pilot aggregates, one synthetic order probe and 322 additio
 | Generated request costs | adaptive_latency/result.json | One CPU thread with three prompts and eight supplied tokens. The ratio uses paired times through eight predictions. |
 | Distant state direction | direction_cases/result.json | Mixed loss effects across two training sources at the earlier F2 checkpoint with direct copying disabled. |
 | Frozen F2 second query | endpoint_correction/evidence/F2.json | Paired CPU development effects at 4K and 16K. Keep GPU drift separate. |
+| Online inverse and fitted corrections | ridge_inverse, ridge_inverse_cost, signed_error, list_student | Keep prompt construction and updates in the memory timing. Report failures to transfer the stronger teacher. |
+| Precision and representation | dot_code, prompt_codes, lexical_residual | Compare like histories and charge all shared tables. Separate budget failures from prediction losses. |
+| Evidence in the opening | vote_state, region_trust, passage_read, passage_trust | Reused development pairs. Require useful intact evidence and robust distance comparisons together. |
+| Adding passages to matched readers | passage_overlap | Preserve the shift in the evaluation cut and keep the three anchors distinct. |
 | Equality from raw pages | pair_access/result.json and pair_probability/result.json | Generated softmax classifiers. Preserve the failures with displaced values, unseen IDs and distractors. |
 | Corrected memory | S08, S18, S19, S20 and paired.json | Check the two subtraction orders, duplication, eviction, mass audit and region bound. |
 | Ordinary text and local reach | ar-control-34.json through ar-control-38.json, attention-34-35.json, window-reach.json, S34 through S38 and query-timing.json | Contrast autoregressive readers. Verify call counts, the window reach bound and the synthetic first-route timing test. |

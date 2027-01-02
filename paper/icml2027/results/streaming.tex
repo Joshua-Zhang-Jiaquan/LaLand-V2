@@ -1,0 +1,107 @@
+\subsection{Updating the inverse and learning from earlier errors}
+\label{app:streaming}
+We reused the 64 development histories in
+Section~\ref{app:ridge} with F2 fixed at step 11,778 and seed 42.
+Each history supplied a 16,128-token prompt and 256 scored tokens.
+All comparisons use the same 16,384 targets.
+
+\paragraph{One inverse per history.}
+Let \(G\) be the sum of outer products of committed keys and
+\(t\) the number of accepted tokens since the prompt.
+I0 maintains \(B=(G+63I)^{-1}\) by a rank-one update after each
+prediction. For a query \(q\), I1 replaces \(Bq\) with
+\(Bq-(t/256)B^2q\) to approximate the change in regularization.
+Both retain E's length scaling and scoring weights.
+The correction reduced the largest relative direction error
+from 1.129305\% to 0.013945\%. I0 had slightly lower loss.
+I1's upper loss gap to E was below the 0.0001 tolerance.
+These direction errors can grow with the ratio of continuation
+length to prompt length.
+
+\begin{table}[!ht]
+\caption{Loss in nats per target and median process CPU time
+through scoring on one thread. Each history contributes the
+median of eight calls per solver. Time/E is the median of
+within-history ratios. Wins count histories faster than E.}
+\label{tab:streaming-time}
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Solver & Loss & CPU (ms) & Time/E & 95\% interval & Wins \\
+\midrule
+E & 2.879261929 & 39.798 & 1 & --- & --- \\
+C2 & 2.884829673 & 33.067 & 0.831778 & \([0.829700,0.836242]\) & 64/64 \\
+I0 & 2.879235212 & 30.470 & 0.768421 & \([0.765327,0.770200]\) & 64/64 \\
+I1 & 2.879262058 & 31.223 & 0.785423 & \([0.783523,0.788887]\) & 64/64 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Only I1/E determined the timing decision
+(Table~\ref{tab:streaming-time}). It met the 10\% median savings
+threshold, with an upper limit below one and at least 48 wins.
+I0 had the shortest median time. The clock covers fresh prompt
+construction, all reads and writes, and batched scoring. It
+excludes F2, key projection, candidate search, the O forecast,
+data loading and verification. Full generation cost remains open.
+
+\paragraph{Errors on offered words.}
+A separate experiment kept E's direct solve. Memory started empty
+at each continuation. For each listed word we recorded its
+indicator of acceptance minus E's probability, after scoring.
+We fitted two 56-coefficient corrections. Both use the cumulative
+error and a variance scale.
+The scalar reader also uses the latest error. The vector reader
+accumulates error times key and queries the sum with
+E's direction. The vector and scalar readers reserved 11,174,412
+and 981,516 additional bytes, respectively.
+
+Both readers gained 12 correct predictions over E.
+Holding the variance feature fixed, the vector reader reduced
+loss relative to writing only hits or only expectations.
+The upper limit on its gain over the scalar reader fell below
+the 0.010 target. Cyclically shifting errors among a word's past
+keys increased loss with fixed weights. The interval included
+zero after refitting. These results leave the value of pairing
+errors with their original keys unresolved.
+
+\paragraph{Training on teacher probabilities.}
+We also fitted a 40-feature reader on a single sparse list.
+The student mixed equal parts hard labels and projected
+contextual teacher targets. The mass control retained the
+teacher's total probability for listed repeats and used native
+odds among them. The student improved on this control.
+Against hard labels alone, its interval spanned zero and excluded
+the targeted gain of 0.010 nats (Table~\ref{tab:streaming-loss}).
+Both readers attained 7,586 correct predictions.
+The error and student studies used 192 training histories and
+48 for training validation. These development comparisons
+do not establish semantic retrieval or transfer to longer texts.
+
+\begin{table}[!ht]
+\caption{Paired loss differences in nats per target. Positive
+values favor the second reader. Fixed counts its corrections
+of the first reader's errors and lost counts new errors. Joint intervals cover five inverse contrasts
+and eleven contrasts each for error memory and student training,
+separately. Both tables use 20,000 bootstrap draws of histories
+within domains. Timing intervals are pointwise.}
+\label{tab:streaming-loss}
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+First minus second & Difference & Joint 95\% interval & Fixed & Lost \\
+\midrule
+I0 \(-\) E & \(-0.000026716\) & \([-0.000047831,-0.000005602]\) & 0 & 0 \\
+I1 \(-\) E & \(+0.000000129\) & \([0.000000026,0.000000232]\) & 0 & 0 \\
+I0 \(-\) I1 & \(-0.000026845\) & \([-0.000048061,-0.000005630]\) & 0 & 0 \\
+E \(-\) scalar & \(+0.004371\) & \([0.001803,0.006939]\) & 105 & 93 \\
+E \(-\) vector & \(+0.004076\) & \([0.001591,0.006561]\) & 96 & 84 \\
+Scalar \(-\) vector & \(-0.000295\) & \([-0.001574,0.000984]\) & 50 & 50 \\
+Refitted shift \(-\) vector & \(+0.000571\) & \([-0.000043,0.001186]\) & 38 & 30 \\
+Fixed shift \(-\) vector & \(+0.000901\) & \([0.000019,0.001784]\) & 39 & 33 \\
+Hard labels \(-\) student & \(-0.000373\) & \([-0.000994,0.000247]\) & 29 & 29 \\
+Mass control \(-\) student & \(+0.075752\) & \([0.044879,0.106625]\) & 563 & 237 \\
+O \(-\) student & \(-0.073085\) & \([-0.093085,-0.053085]\) & 338 & 591 \\
+\bottomrule
+\end{tabular}
+\end{table}

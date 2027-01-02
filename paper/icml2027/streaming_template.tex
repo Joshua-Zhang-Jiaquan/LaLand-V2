@@ -1,0 +1,94 @@
+\subsection{Updating the inverse and learning from earlier errors}
+\label{app:streaming}
+We reused the 64 development histories in
+Section~\ref{app:ridge} with F2 fixed at step 11,778 and seed 42.
+Each history supplied a 16,128-token prompt and 256 scored tokens.
+All comparisons use the same @TARGETS@ targets.
+
+\paragraph{One inverse per history.}
+Let \(G\) be the sum of outer products of committed keys and
+\(t\) the number of accepted tokens since the prompt.
+I0 maintains \(B=(G+63I)^{-1}\) by a rank-one update after each
+prediction. For a query \(q\), I1 replaces \(Bq\) with
+\(Bq-(t/256)B^2q\) to approximate the change in regularization.
+Both retain E's length scaling and scoring weights.
+The correction reduced the largest relative direction error
+from @MAX_ZERO@\% to @MAX_ONE@\%. I0 had slightly lower loss.
+I1's upper loss gap to E was below the 0.0001 tolerance.
+These direction errors can grow with the ratio of continuation
+length to prompt length.
+
+\begin{table}[!ht]
+\caption{Loss in nats per target and median process CPU time
+through scoring on one thread. Each history contributes the
+median of eight calls per solver. Time/E is the median of
+within-history ratios. Wins count histories faster than E.}
+\label{tab:streaming-time}
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Solver & Loss & CPU (ms) & Time/E & 95\% interval & Wins \\
+\midrule
+@CLOCK_ROWS@
+\bottomrule
+\end{tabular}
+\end{table}
+
+Only I1/E determined the timing decision
+(Table~\ref{tab:streaming-time}). It met the 10\% median savings
+threshold, with an upper limit below one and at least 48 wins.
+I0 had the shortest median time. The clock covers fresh prompt
+construction, all reads and writes, and batched scoring. It
+excludes F2, key projection, candidate search, the O forecast,
+data loading and verification. Full generation cost remains open.
+
+\paragraph{Errors on offered words.}
+A separate experiment kept E's direct solve. Memory started empty
+at each continuation. For each listed word we recorded its
+indicator of acceptance minus E's probability, after scoring.
+We fitted two 56-coefficient corrections. Both use the cumulative
+error and a variance scale.
+The scalar reader also uses the latest error. The vector reader
+accumulates error times key and queries the sum with
+E's direction. The vector and scalar readers reserved @VECTOR_BYTES@
+and @SCALAR_BYTES@ additional bytes, respectively.
+
+Both readers gained @GAIN_HITS@ correct predictions over E.
+Holding the variance feature fixed, the vector reader reduced
+loss relative to writing only hits or only expectations.
+The upper limit on its gain over the scalar reader fell below
+the 0.010 target. Cyclically shifting errors among a word's past
+keys increased loss with fixed weights. The interval included
+zero after refitting. These results leave the value of pairing
+errors with their original keys unresolved.
+
+\paragraph{Training on teacher probabilities.}
+We also fitted a 40-feature reader on a single sparse list.
+The student mixed equal parts hard labels and projected
+contextual teacher targets. The mass control retained the
+teacher's total probability for listed repeats and used native
+odds among them. The student improved on this control.
+Against hard labels alone, its interval spanned zero and excluded
+the targeted gain of 0.010 nats (Table~\ref{tab:streaming-loss}).
+Both readers attained @STUDENT_HITS@ correct predictions.
+The error and student studies used 192 training histories and
+48 for training validation. These development comparisons
+do not establish semantic retrieval or transfer to longer texts.
+
+\begin{table}[!ht]
+\caption{Paired loss differences in nats per target. Positive
+values favor the second reader. Fixed counts its corrections
+of the first reader's errors and lost counts new errors. Joint intervals cover five inverse contrasts
+and eleven contrasts each for error memory and student training,
+separately. Both tables use 20,000 bootstrap draws of histories
+within domains. Timing intervals are pointwise.}
+\label{tab:streaming-loss}
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+First minus second & Difference & Joint 95\% interval & Fixed & Lost \\
+\midrule
+@LOSS_ROWS@
+\bottomrule
+\end{tabular}
+\end{table}

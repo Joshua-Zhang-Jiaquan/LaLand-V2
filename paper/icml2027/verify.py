@@ -263,6 +263,31 @@ def verify_external_language(main):
           "External reader text differs from the scored panel")
 
 
+def verify_followups(main):
+    """Pin each headline to its own reader, timing boundary and comparison panel."""
+    import addresses_records as a
+    import streaming_records as s
+    import passage_records as p
+    import retrieval_records as r
+    gap = a.load()[a.DOT]["comparison"]["effects"][2]
+    median = s.load()[s.TIME]["clocks"]["clocks"]["cpu"]["score"]["ratios"]["I1/E"]["median"]
+    panels = p.load()
+    ordinary, packed = (panels[f"{p.READ}/{k}.json"] for k in ("ordinary", "packed"))
+    gain, loss = (v["comparison"]["effects"]["safe"]["mean"] for v in (ordinary, packed))
+    guard = r.load()["passage_trust/packed.json"]
+    n = guard["source"]["pairs"]
+    lost = guard["comparison"]["effects"]["safe"]["worse"]
+    plain = " ".join(main.split())
+    check((gap["left"], gap["right"]) == ("C2", "Q") and gap["mean"] > 0 and
+          f"40-byte key per older event raised loss by {gap['mean']:.4f} nats over exact scores" in plain
+          and 0 < median < 1 and
+          f"updating an inverse saved a median {100 * (1 - median):.1f}\\% of CPU time, "
+          "excluding neural inference and search" in plain and gain > 0 > loss and
+          f"saved {gain:.4f} nats at 16K and cost {-loss:.4f} at 524K." in plain and
+          f"the unchanged reader still won on {lost} of {n} packed pairs" in plain and
+          "On separate paired histories" in plain, "Unexpected follow-up claims")
+
+
 def verify(source):
     data = load_records(source)
     results = (ROOT / "results/phase_a.tex").read_text()
@@ -457,14 +482,20 @@ def verify(source):
     import archive_records as compressed
     import service_cost_records as service_cost
     import ridge_records as ridge
+    import streaming_records as streaming
+    import addresses_records as addresses
+    import passage_records as passage
+    import retrieval_records as retrieval
     for section, count in ((context, 1), (history, 2), (intervention, 2), (blend, 7),
                            (reader_endpoint, 6), (reranker, 10), (compressed, 6),
-                           (service_cost, 4), (ridge, 8)):
+                           (service_cost, 4), (ridge, 8), (streaming, 12),
+                           (addresses, 12), (passage, 11), (retrieval, 5)):
         section.verify()
         check(section.SHARED <= previous and previous.isdisjoint(section.SOURCES)
               and len(section.SOURCES) == count, f"Changed external inputs in {section.__name__}")
         previous.update(section.SOURCES)
     verify_external_language(main)
+    verify_followups(main)
     import memory_records as memory
     memory.verify()
     check(memory.SHARED <= previous and previous.isdisjoint(memory.SOURCES)
@@ -478,13 +509,14 @@ def verify(source):
         "gates", "window", "correction", "coverage", "cycle_four", "reach",
         "long_training", "exposure", "arithmetic", "endpoint", "query", "read_controls", "opening", "index_final", "backoff", "ordinary", "calibration",
         "context", "history", "query_intervention", "blend", "reader_endpoint", "reranker",
-        "archive", "service_cost", "ridge", "memory", "fixed", "distant", "continuation", "guarded", "serving", "compact",
+        "archive", "service_cost", "ridge", "streaming", "addresses", "passage", "retrieval",
+        "memory", "fixed", "distant", "continuation", "guarded", "serving", "compact",
     ):
         check(appendix.count(r"\input{results/" + artifact + "}") == 1, "Missing control evidence")
     manuscript = expand(main)
     table_count, data_rows = inventory(manuscript)
-    check(table_count == len(tables)+54 and
-          data_rows == n+258+len(backoff.CONTROLS)+len(backoff.READERS)+len(ordinary.CONTRASTS)
+    check(table_count == len(tables)+62 and
+          data_rows == n+319+len(backoff.CONTROLS)+len(backoff.READERS)+len(ordinary.CONTRASTS)
           +len(memory.CONTROLS)+len(q.PINS)+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES),
           "Table inventory differs from verified row counts")
     bib = (ROOT / "references.bib").read_text()

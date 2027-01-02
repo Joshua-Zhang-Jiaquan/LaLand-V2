@@ -290,12 +290,18 @@ Removing F2's second neural query changed loss by less than
 external forecast at weight 0.25 reduced loss to 2.622 and
 added 88 correct next tokens (Table~\ref{tab:blend}).
 One internal query retained the blend's gain
-(Appendix~\ref{app:reader-endpoint}). A bounded search
-and compressed keys each raised loss in separate studies
-(Tables~\ref{tab:reranker} and~\ref{tab:archive}). On CPU,
-omitting prompt keys missed the quality target and four
-iterations took longer than a direct solve
-(Appendices~\ref{app:service-cost} and~\ref{app:ridge}).
+(Appendix~\ref{app:reader-endpoint}). A 40-byte key per
+older event raised loss by 0.0444 nats over exact scores
+(Table~\ref{tab:address-rates}). In a separate memory
+operation, updating an inverse saved a median 21.5\% of
+CPU time, excluding neural inference and search
+(Table~\ref{tab:streaming-time}).
+
+On separate paired histories, adding passages to an
+adaptive reader saved 0.0109 nats at 16K and cost 0.0033
+at 524K. With early stopping, the unchanged reader still
+won on 19 of 20 packed pairs (Appendices~\ref{app:passage}
+and~\ref{app:retrieval}).
 
 \section{Conclusion}
 At equal exposure, a second state update improved text loss

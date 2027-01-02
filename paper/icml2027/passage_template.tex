@@ -1,0 +1,104 @@
+\subsection{When do opening passages help prediction?}
+\label{app:passage}
+We reused two development panels with a fixed 4K neural window
+(F2, step 11,778, seed 42). Each reader predicted the same final
+256 tokens and updated only after observing each token. The
+ordinary panel paired 240 histories of length 16K within English,
+Chinese, math and QA. The packed panel paired 40 concatenated
+histories of length 524K within English and Chinese. Opening swaps
+ran in both directions. Removing the first 12,288 or 258,048 tokens
+left 4,096 or 266,240 positions, respectively, for lexical lookup.
+
+We averaged the two directions of each pair and resampled pairs
+within domains 10,000 times. Each study used the 97.5th percentile
+of the maximum absolute standardized deviation within each panel.
+This targets 95\% joint coverage across the two panels of each
+study. Both tables report differences in mean log loss in nats per
+token. Positive differences favor the second reader.
+
+\paragraph{Reweighting earlier matches.}
+Keep uses the calibrated phrase matches. Returning an opening
+match's probability to the neural model leaves local votes intact.
+Pool learns one retention probability from earlier outcomes.
+Safe mixes three rules by predictive likelihood. Two learn separate
+probabilities for exact and short matches, one allowing switches.
+The third keeps half of each opening vote. Region learns a probability
+per 4,096 consecutive positions. Stripe interleaves positions across
+the same number of groups.
+
+\begin{table}[!ht]
+\caption{Trust in opening votes. The first two rows come from
+the Safe study and the last two from the Region study. Joint
+intervals use all ten contrasts in each study and panel.}
+\label{tab:opening-votes}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Contrast & 16K & Joint interval & 524K & Joint interval \\
+\midrule
+@VOTES@
+\bottomrule
+\end{tabular}
+\end{table}
+
+Safe beat Keep on both panels (Table~\ref{tab:opening-votes}).
+Only at 16K did it clear the 0.002 gain over Keep with positive
+lower limits against keeping, returning, halving and pooling.
+Region needed the same gain over Pool and positive lower limits
+against Pool and Stripe. It fell short on both panels. At 16K
+Safe beat Region by @GAP@ nats. Only at 16K did both readers
+beat cropping and exchanging the opening with positive lower
+limits. Region also required both gains to survive trimming.
+
+\paragraph{Adding words from passages.}
+We split the opening into blocks of 256 tokens. A block's first
+half supplied a set of keys and its second half a word histogram.
+We queried with distinct tokens in \([t-144,t-16)\), giving rare
+matches more weight. Each key pointed to its four most recent
+blocks or all if fewer. We weighted the top four histograms by
+score and mixed the result into Safe. Starting with equal prior
+weights, we updated the probabilities of mixture rates \(0,1/128,1/32,1/8\) by likelihood.
+
+Rotate shifted the selected histograms by half the opening,
+preserving ranks. Donor changed only the passage lookup to use
+the partner's opening. Exchange also changed the opening for Safe.
+Crop used the calibrated recent lookup alone. Equal gave the same
+four histograms uniform weights.
+
+\begin{table}[!ht]
+\caption{Comparator minus passage reader. Joint intervals cover
+seven contrasts per panel, six shown. The trimmed mean removes up
+to three pairs with the largest positive gains separately for each
+row. Wins count pairs favoring the passage reader before trimming.}
+\label{tab:passage-read}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Panel & Comparator & Gain & Joint interval & Trimmed & Wins \\
+\midrule
+@ROWS@
+\bottomrule
+\end{tabular}
+\end{table}
+
+At 16K, loss fell from @ORDINARY@ (Table~\ref{tab:passage-read}).
+The reader cleared the required 0.002 gain over Safe and passed
+both tests. Gains against Safe, Rotate and Donor tested passage
+association. Gains against Crop and Exchange tested distance. All
+five had positive lower limits and stayed positive after trimming.
+Targets without a positive sparse increment under Safe contributed
+\(@ABSENT@\) nats and the rest \(@PRESENT@\),
+both divided by all targets. This split uses the observed word.
+Neither panel resolved the small gain from weighting by score.
+
+At 524K, loss rose from @PACKED@. All @WORSE@ pairs favored Safe.
+Neither test passed. Both intervals against Crop and Exchange
+included zero, and the gains reversed sign after trimming.
+Opening words were at least @LAG@ positions away. These packed
+histories leave the benefit of lexical evidence beyond 262,144
+positions unresolved. They cannot establish comprehension of a
+continuous document at that length.

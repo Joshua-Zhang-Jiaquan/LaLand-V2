@@ -1,0 +1,111 @@
+\subsection{Compressing earlier keys and predicting local keys}
+\label{app:addresses}
+We reused 64 development histories with F2 at step 11,778
+(seed 42). Each comparison shown uses a 4K neural window and
+16K lexical history. We scored the final 256 tokens in order,
+revealing each after prediction. Joint 95\% intervals use the
+maximum absolute standardized deviation in 20,000 paired bootstrap
+draws of whole histories within English, Chinese, math and QA.
+We computed the intervals separately for each study.
+
+\paragraph{Earlier events.}
+RL uses local keys. RA adds 12,288 earlier keys from a separate
+neural pass. Q keeps exact dot products and one byte of write
+surprise. It uses recent keys to estimate which other words could
+have appeared. We projected each earlier key onto 160 principal
+axes fitted on 192 training prompts and stored two bits per axis
+(Code). The rotation shifts codes by 6,144 positions, keeping
+words and surprise fixed. Cluster uses one mean per 32 keys.
+ClusterAll also uses older keys to estimate word opportunities.
+
+\begin{table}[!ht]
+\caption{Earlier keys, six of 13 paired contrasts. Both tables
+report left minus right loss in nats per target and right minus
+left correct predictions out of 16,384. Positive values favor
+the right reader. Intervals apply to loss only.}
+\label{tab:address-rates}
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Contrast & Difference & Joint 95\% interval & Net correct \\
+\midrule
+RL \(-\) Code & \(+0.094710\) & \([+0.075003,+0.114417]\) & \(+69\) \\
+Code \(-\) RA & \(+0.045905\) & \([+0.027074,+0.064737]\) & \(+91\) \\
+Code \(-\) Q & \(+0.044411\) & \([+0.026172,+0.062650]\) & \(+83\) \\
+Cluster \(-\) Code & \(+0.005176\) & \([-0.001673,+0.012025]\) & \(+4\) \\
+ClusterAll \(-\) Code & \(+0.005447\) & \([-0.001462,+0.012356]\) & \(+7\) \\
+Rotated \(-\) Code & \(+0.013275\) & \([+0.006827,+0.019724]\) & \(-8\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The code beat RL by more than the required 0.010 nats and
+rotation by more than 0.005, with positive lower limits
+(Table~\ref{tab:address-rates}). Its gains over both grouping
+controls reached 0.005, but their intervals included zero.
+Even the lower limits on excess loss over RA and Q exceeded
+the 0.020 tolerance. We retained Q as the quality reference.
+Against Q, projection accounted for
+0.023850 nats and quantization for another 0.020561.
+
+At 40 bytes plus one surprise byte per event, the codes used
+503,808 bytes per archive and Cluster used 506,880.
+The codes also required a shared
+416,648-byte codebook. Each of 258 queries still visited every
+older position, totaling 126,812,160 table lookups and additions
+apart from projection and table construction.
+
+\paragraph{Local prompt keys.}
+The lexical baseline uses word matches alone. The neural
+control adds a local lookup with 3,840 prompt keys. We replaced
+those keys with 64-bit codes predicted from earlier tokens at
+lags 1, 2--4 and 5--16. We held the active neural queries and
+scoring weights fixed, allowing the proposed words to change.
+Training used 16K neural traces, with
+192 histories for fitting and 48 for validation. Development
+used separate 4K neural traces.
+
+We then kept the lexical candidates fixed and fitted six
+weights to rescore them using agreement between query bits
+and predicted keys at matching prompt positions. A control
+used six lexical features on the same candidates. Two more
+controls rotated the prompt bits by 16 places, either refitting
+the weights or keeping them fixed.
+
+\begin{table}[!ht]
+\caption{Local prompt keys. The first two rows belong to the
+nine substitution contrasts. The remaining five belong to the
+eight contrasts testing a correction to a fixed lexical list.}
+\label{tab:prompt-bits}
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Contrast & Difference & Joint 95\% interval & Net correct \\
+\midrule
+Lexical \(-\) Predicted & \(-0.059156\) & \([-0.092827,-0.025485]\) & \(-183\) \\
+Neural \(-\) Predicted & \(-0.088969\) & \([-0.128261,-0.049676]\) & \(-258\) \\
+Lexical \(-\) Agreement & \(+0.003984\) & \([+0.001496,+0.006472]\) & \(+14\) \\
+Lexical refit \(-\) Agreement & \(-0.005263\) & \([-0.008020,-0.002505]\) & \(-18\) \\
+Rotated, refit \(-\) Agreement & \(+0.003213\) & \([+0.001369,+0.005056]\) & \(+15\) \\
+Rotated, fixed \(-\) Agreement & \(+0.006419\) & \([+0.003826,+0.009013]\) & \(+7\) \\
+Neural \(-\) Agreement & \(-0.025828\) & \([-0.039834,-0.011822]\) & \(-61\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both trials required a gain of 0.010 over the lexical baseline
+with a positive lower limit and no fewer correct predictions.
+Direct replacement lost on both metrics (Table~\ref{tab:prompt-bits}).
+Rescoring improved both, but its upper limit of 0.006472 excluded
+the target gain. We also required gains of 0.005 with positive
+lower limits over the lexical and rotated refits. The lexical
+refit won, and the gain over the rotated refit fell short.
+With fixed weights, rotating the keys raised loss. Both lower
+limits against neural keys fell below the required \(-0.020\).
+Neither trial qualified for timing. The correction uses
+2,069,004 bytes of shared tables and 30,720 bytes of codes per
+prompt. It also requires a query projection and up to 32
+comparisons of 64-bit codes per prediction. These counts
+do not establish a speedup.

@@ -1,0 +1,124 @@
+\subsection{When to stop retrieving passages}
+\label{app:retrieval}
+Both studies used F2 at step 11,778 with seed 42, a 4K neural
+window and 256 supplied targets per suffix. All losses are in nats
+per target. We used only earlier accepted tokens to update the
+forecast. These are repeated development comparisons.
+
+\paragraph{A bound on cumulative loss.}
+Write the adaptive forecast Safe as \(P=S+aN\), where \(S\)
+contains the sparse increments and \(N\) is the neural distribution.
+Guard preserves \(S\). It uses the mean histogram \(H\) of the four
+selected passage halves and predicts with a mixture of
+\(S+a[(1-r)N+rH]\) for \(r\in\{0,1/128,1/32,1/8\}\).
+Weights \(w_r\) start equal and update by likelihood. Before each
+lookup we require \(w_0\leq\sum_{r>0}w_r(1-r)\). On refusal we use
+Safe for the rest of the suffix.
+
+Each expert assigns at least \((1-r)P\) to every token, so even a
+miss leaves posterior weight \(w_0\leq1/2\). Skips freeze the weights.
+Since \(4w_0\) equals the likelihood of the accepted prefix under
+Safe divided by its likelihood under Guard, cumulative excess loss
+is at most \(\log 2\) on every prefix. This bounds average harm over
+the suffix by 0.002708 nats per token.
+
+\begin{table}[!ht]
+\caption{Comparator minus Guard. Positive differences favor Guard.
+Joint intervals cover 12 contrasts per panel using 10,000 draws of
+reciprocal pairs within domains and the 97.5th percentile of the
+maximum absolute standardized deviation.}
+\label{tab:passage-trust}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Comparator & Ordinary 16K & Joint interval & Packed 524K & Joint interval \\
+\midrule
+Safe & \(+0.009191\) & \([+0.004572,+0.013811]\) & \(-0.002372\) & \([-0.002950,-0.001795]\) \\
+Rotate & \(+0.002919\) & \([-0.000042,+0.005879]\) & \(+0.000199\) & \([-0.000406,+0.000804]\) \\
+Donor & \(+0.011690\) & \([+0.007052,+0.016328]\) & \(-0.000405\) & \([-0.001314,+0.000504]\) \\
+Crop & \(+0.072867\) & \([+0.030447,+0.115288]\) & \(+0.102515\) & \([-0.197482,+0.402511]\) \\
+Exchange & \(+0.075064\) & \([+0.032716,+0.117412]\) & \(+0.090049\) & \([-0.212858,+0.392956]\) \\
+Score & \(-0.001684\) & \([-0.003000,-0.000368]\) & \(+0.000922\) & \([+0.000236,+0.001608]\) \\
+Equal & \(-0.001580\) & \([-0.002845,-0.000315]\) & \(+0.000945\) & \([+0.000275,+0.001615]\) \\
+First 41 & \(+0.007350\) & \([+0.003247,+0.011453]\) & \(-0.000861\) & \([-0.001723,+0.000001]\) \\
+Prior & \(-0.001541\) & \([-0.002584,-0.000497]\) & \(-0.000759\) & \([-0.001220,-0.000298]\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We reused the 120 ordinary and 20 packed pairs of the earlier
+passage study. Rotate shifts values by half the opening. Donor
+uses the partner's opening for retrieval and Exchange also changes
+Safe. Crop uses the recent calibrated lookup. Score and Equal mix
+passages into all of \(P\) on every step, weighting by score or
+uniformly. A fixed schedule reads only the first 41 positions.
+Prior reads throughout with half its initial weight on the zero rate,
+which also bounds cumulative excess loss by \(\log 2\).
+
+At 16K, Guard beat Safe, Crop and Exchange, yet the interval against
+Rotate included zero (Table~\ref{tab:passage-trust}). This left the
+role of passage alignment unresolved. Retention required the lower
+limit and trimmed gain against both Score and Equal to exceed
+\(-0.002\). Both lower limits fell short. At 524K, Guard retained
+quality against those two readers but lost to Safe on 19 pairs.
+The gains against Crop and Exchange turned negative after removing
+up to three favorable pairs with the largest gains in each comparison.
+These packed histories leave the benefit beyond 262,144 positions
+unresolved. Prior beat Guard on both panels while querying at
+every step.
+
+Guard stopped early on 140 of 240 suffixes and made 37,243 of 61,440 lookups at 16K.
+At 524K it stopped early on 36 of 40 suffixes and made 3,834 of 10,240 lookups.
+Both cuts reduced lookups and value tokens by at least a quarter.
+Neither met all quality requirements for timing. Each history still
+required its full opening index.
+
+\paragraph{Selection versus counts on a different cut.}
+The next study used 64 shifted 16K histories, with different target
+positions from the 240 ordinary histories above. We paired scores
+only within this cut. Copy uses calibrated phrase matches. RL, the
+primary reader, adds local contextual keys. RA also uses archived
+keys from the first 12,288 positions. Each reader uses 16K lexical
+history. We mixed the mean of four selected histograms into the
+full forecast. The two count controls used all 48 value halves or
+the entire opening (Counts).
+
+\begin{table}[!ht]
+\caption{The first six rows compare a base or count forecast
+(left) with passage selection (right) on that reader. The last two
+compare gains over the base. Differences subtract right from left.
+Wins count positive differences among 64 histories. Joint 95\%
+intervals use the maximum standardized absolute deviation over
+17 effects on 20,000 draws of whole histories within domains.}
+\label{tab:passage-overlap}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Comparison & Left & Right & Difference & Joint interval & Wins \\
+\midrule
+Copy, Base & 3.034984 & 3.025006 & \(+0.009978\) & \([-0.000070,+0.020026]\) & 25 \\
+RL, Base & 2.778280 & 2.779464 & \(-0.001183\) & \([-0.005373,+0.003006]\) & 6 \\
+RA, Base & 2.637665 & 2.641179 & \(-0.003513\) & \([-0.004654,-0.002372]\) & 4 \\
+Copy, Counts & 3.019184 & 3.025006 & \(-0.005823\) & \([-0.014616,+0.002971]\) & 19 \\
+RL, Counts & 2.779286 & 2.779464 & \(-0.000178\) & \([-0.004276,+0.003920]\) & 14 \\
+RA, Counts & 2.641008 & 2.641179 & \(-0.000171\) & \([-0.001184,+0.000842]\) & 25 \\
+Copy \(-\) RL & \(+0.009978\) & \(-0.001183\) & \(+0.011161\) & \([+0.003180,+0.019143]\) & 51 \\
+RL \(-\) RA & \(-0.001183\) & \(-0.003513\) & \(+0.002330\) & \([-0.001234,+0.005894]\) & 58 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The gain for Copy exceeded that for RL, although both individual
+intervals included zero. The difference between RL and RA remained
+unresolved (Table~\ref{tab:passage-overlap}). We required a gain of
+0.002 over the base and positive lower limits against the base,
+rotated values and both count controls. No reader passed. Both
+count controls had lower mean loss than selection on every reader,
+with intervals spanning zero. Selection raised RA's loss. Applying
+the stop rule to the full mixture skipped 73.16\%
+of RA's lookups and recovered 0.001291 nats, leaving loss at 2.639888,
+still above RA alone. These counts do not measure latency.
