@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+[The next storage comparison](../../experiments/icml2027/rate_archive/DESIGN.md) holds the reader fixed and gives earlier keys 160 bytes each. It tests whether preserving more directions and spending more bits on the leading ones can recover the loss of the 40-byte archive.
+
 [Prefix-based stopping](../../experiments/icml2027/passage_trust/README.md) skipped 39% of passage lookups at 16K and 63% at 524K. Neither panel passed the quality checks. At 524K the intact forecast still won on 19 of 20 pairs.
 
 [Matched passage controls](../../experiments/icml2027/passage_overlap/README.md) found only 6 of 64 histories improved when adding passage retrieval to the local contextual reader. With archived keys, average loss increased by 0.00351 nats. Leave this addition off.
