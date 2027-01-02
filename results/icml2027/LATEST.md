@@ -4,6 +4,12 @@
 
 ## Latest development evidence
 
+[Sparse teacher transfer](../../experiments/icml2027/list_student/README.md)
+improved on the control that transferred only the probability of
+repeats. The new fit tied ordinary hard-label training at 7,586
+correct predictions and showed no clear loss advantage. The earlier
+one-update reader remains ahead by 0.073085 nats.
+
 [The updated working paper](../../paper/icml2027/main.pdf) and
 [decision log](../../LONG_GOAL.md) now separate training gains,
 context length and inference cost. At equal estimated optimizer
