@@ -23,7 +23,7 @@ training-validation histories, the three-stage encoder PS agreed
 with the neural key on 69.91% of bits, compared with 66.15% using
 only the preceding token. The two complete fits produced identical
 tables. Of 3,096,576 fitting prompt positions, 765,336 contained an
-ID outside the 4,096 learned slots.
+ID without a dedicated slot. These IDs shared slot zero.
 
 On 64 familiar development histories the agreement fell to 67.36%
 and 64.27%, respectively. The comparison uses the same final 256

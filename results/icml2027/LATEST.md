@@ -4,6 +4,11 @@
 
 ## Latest development evidence
 
+The [passage reader protocol](../../experiments/icml2027/passage_read/DESIGN.md)
+asks whether older passages can suggest words missing from precise
+phrase matches. Its tests separately change the stored values, the
+opening searched for them and the opening used for the base forecast.
+
 [Prompt keys predicted from token IDs](../../experiments/icml2027/prompt_codes/README.md)
 lost 183 correct predictions to lexical lookup on the same 16,384
 targets. Earlier tokens helped address prediction. Revising the
