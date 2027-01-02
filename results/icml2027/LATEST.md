@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+[A stronger copy control](../../experiments/icml2027/new_pairs/DESIGN.md) takes every matching successor at the chosen length. The added page expert cannot reward a continued bigram seen within any earlier page.
+
 [Earlier-score CPU diagnostic](../../experiments/icml2027/rate_kernel/TABLES.md) verified 1,296 returns. The compiled M implementation took 1.97× the dense CPU time on one query and 4.97× on 258. The key storage advantage has yet to translate to lower compute cost.
 
 [Repeated text across the interruption](../../experiments/icml2027/interruption_repeats/README.md) accounted for the net gain over recent memory. The 23.29% of positions in shared spans of at least five tokens contributed +0.056652 nats. The rest contributed −0.000963.
