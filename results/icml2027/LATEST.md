@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Independent checks for the reader comparison](../../experiments/icml2027/query_blend/README.md)** · The second calculation checks full-vocabulary greedy predictions and probabilities. The [retrieval diagnostic](../../experiments/icml2027/query_support/README.md) measures changes to the positions and words available to the two readers. These are checks on the method. Trained scores are pending.
+
 **[Testing whether the blend keeps its gain with one neural query](../../experiments/icml2027/query_blend/DESIGN.md)** · Compare the two neural query counts at fixed F2 weights and fixed 75/25 mixture. Use Plain alongside Credit and separate each head's initial and final external reads. This study measures prediction quality on familiar text. The [serial CPU comparison](../../experiments/icml2027/query_latency/DESIGN.md) covers different, simpler forecasts.
 
 **[Updated paper and evidence](../../paper/icml2027/main.pdf)** · Tables 45–48 separate the 16K contextual reader, longer lookup, the frozen query and the two-reader mixture. The main text remains eight pages. [Reproduction checks](../../paper/icml2027/README.md) cover 55 tables and 302 rows. This is an unsubmitted working draft.
