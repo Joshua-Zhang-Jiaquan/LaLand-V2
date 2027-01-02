@@ -1,6 +1,6 @@
 # Keep neural and lexical history separate
 
-[Study design](DESIGN.md) · [Aligned measurements](../history_profile/README.md) · [Short input adapter](../crossed_capture/README.md) · [Semantic ablation](../semantic_crop/README.md)
+[Study design](DESIGN.md) · [Missing semantic features](MISSING.md) · [Aligned measurements](../history_profile/README.md) · [Short input adapter](../crossed_capture/README.md) · [Semantic ablation](../semantic_crop/README.md)
 
 The known F2 result at 4K neural input and 16K lookup, 3.034984 nats, concerns calibrated copy. This study tests whether a contextual reader also benefits from access to older words with a short neural history. It distinguishes three cases.
 

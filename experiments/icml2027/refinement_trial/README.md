@@ -1,6 +1,6 @@
 # Counting the neural reads
 
-[Registered comparison](DESIGN.md) · [Width controls](../width_trial/README.md) · [Single read on the larger sample](../single_backoff/TABLES.md)
+[Registered results](TABLES.md) · [Checkpoint comparison and repeat distances](../query_profile/README.md) · [Registered comparison](DESIGN.md) · [Width controls](../width_trial/README.md) · [Single read on the larger sample](../single_backoff/TABLES.md)
 
 The intervention changes the number of query projections inside a frozen F2. Both arms keep the trained pointer. Count the entire prompt and scored suffix, including the extra preparation used to test prefix invariance. Feed the returned view to the same causal trace function each time. The trace function must call the five-argument `prepare` on the view for every segment.
 

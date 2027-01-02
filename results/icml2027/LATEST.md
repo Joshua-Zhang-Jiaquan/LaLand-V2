@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[One neural query retains F2's observed quality](../../experiments/icml2027/query_profile/README.md)** · At 16K the second query changed contextual loss from **2.640210 to 2.640240**. Its simultaneous upper limit on improvement is **0.000579 nats**, below the 0.01 target. The equal-query F1 versus F2 comparison remains unresolved. [Numerical clarification for cropped histories](../../experiments/icml2027/crossed_history/MISSING.md).
+
 **[Testing a short model with a long lexical store](../../experiments/icml2027/crossed_history/README.md)** · The next comparison holds F2 at 4K while varying whether the older 12K positions supply words, neural states or both. The [equal-query comparison](../../experiments/icml2027/query_profile/DESIGN.md) asks which trained weights to serve if the second neural query is removed.
 
 **[Longer lookup with short neural input](../../experiments/icml2027/history_profile/README.md)** · With a 4K neural input, 16K calibrated lookup saved **0.08584 nats** on F2. The full contextual reader gained **0.15290** by extending both inputs. It lost ground on unseen tokens. The [75/25 blend](../../experiments/icml2027/mixture_transfer/GREEDY.md) corrected 195 contextual mistakes and introduced 107 for **50.903%** top-one accuracy.
