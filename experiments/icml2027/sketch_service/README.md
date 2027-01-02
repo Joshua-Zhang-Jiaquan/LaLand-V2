@@ -9,6 +9,67 @@ prediction. GR has to produce a key for each local prompt word. Its clock
 includes that extra pass through the decoder as part of a single full
 prefill. Neither path reuses another request's carry.
 
+## The semantic reader missed the CPU budget
+
+[Four-path results](TABLES.md) · [Aggregate measurements](summary.json) · [Paired implementation follow-up](../sketch_service_pair/DESIGN.md)
+
+Preparing the prompt dominated the cost of the semantic reader. It took
+8.189 seconds of median process CPU time before the first prediction,
+compared with about 0.14 seconds for the other three readers. The first
+pass builds 3,840 address keys. Each of the other readers can commit the
+prompt without predicting those hidden states.
+
+| Path | Median prefill, ms | Median through release, ms | Nats per token | Correct of 528 |
+|---|---:|---:|---:|---:|
+| N4 · native | 140 | 3,357 | 3.906674 | 180 |
+| C16 · calibrated lexical copy | 142 | 3,439 | 3.560947 | 202 |
+| GL · learned lexical lookup | 140 | 3,610 | 3.485236 | 202 |
+| GR · lexical and semantic lookup | 8,189 | 11,767 | 3.465813 | 200 |
+
+All four paths ran the original flat F2 at step 11,778. Each started
+with a fresh 3,840-token neural prompt and accepted the same first 33
+continuation IDs on each of 16 familiar documents. C16, GL and GR had
+the full 16,128 prompt IDs for lexical access. Timing includes a block
+commit and release, with one CPU thread and batch size one.
+
+**Cost.** Median paired GR/N4 was 9.914 at eight tokens and 3.527 through
+release. Against C16 the ratios were 9.666 and 3.469. All four upper
+confidence limits exceeded 1.30. Zero of 16 requests met the threshold
+in each comparison. These are medians of paired ratios, which can differ
+from ratios of the time medians above.
+
+**Language modeling.** GR reduced loss against native by 0.440862
+nats per token [0.276068, 0.616564] and against calibrated copy by
+0.095135 [0.057129, 0.137405]. The difference against GL was
+0.019423 [−0.009713, 0.048975]. GL had two more greedy hits than
+GR. That accuracy difference is also unresolved. These are descriptive
+paired 95% intervals over this short, reused panel.
+
+**Next comparison.** GL used 1.078 times native CPU time through
+release, with a descriptive interval of [1.067, 1.097]. Keep GL as the
+low-cost comparator. A faster index by itself leaves prompt key
+production in the request. Test that implementation separately, then
+check whether accumulating keys as the continuation arrives can preserve
+useful information at lower startup cost.
+
+## Integrity and scope
+
+One shared-host memory interruption occurred while running the fourth
+group. A guard ended the process before that group was saved. We checked
+the first three complete groups and resumed at the fourth, repeating all
+four paths in it. Both preparations used the identical compiled library
+and weight layout. All 16 complete groups enter the estimates. No timing
+was replaced after a group passed its checks.
+
+The instrumented and ordinary neural emissions matched. Maximum
+discrepancies were below 3.56 × 10⁻¹⁵ for the learned reader computations and
+1.78 × 10⁻¹⁵ nats for loss and the calibrated reference. Two reductions
+of the checked receipts agreed byte for byte. An independent calculation
+using bootstrap multiplicities reproduced 678 statistics and all four
+decisions. The aggregate retains both setups, timing cuts and clock
+types. These CPU results provide no GPU throughput, generation-quality
+or long-distance accuracy estimate.
+
 ## Generated checks
 
 Run from `experiments/icml2027` on Linux with Python, NumPy and a C++17

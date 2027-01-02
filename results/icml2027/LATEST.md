@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Producing neural keys dominated CPU request time](../../experiments/icml2027/sketch_service/README.md)** · Including the network, the semantic reader used 3.53× native CPU time through 33 supplied tokens. The lexical reader used 1.08×. All four semantic cost checks failed.
+
 [An address for every earlier event](../../experiments/icml2027/dot_code/README.md) · Four ways to spend 40 bytes on an individual key. The two-bit version is fixed as primary before measuring trained quality.
 
 [Compressing earlier keys](../../experiments/icml2027/archive_report/README.md) · Content grouping helped on 61 of 64 histories against omitting older semantic keys. It missed the retention target. Storing the earlier write surprise in one byte passed its separate check.
