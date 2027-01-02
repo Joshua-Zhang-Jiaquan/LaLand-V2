@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ch-title ch-desc" viewBox="0 0 1280 1096" width="1280" height="1096" font-family="DejaVu Sans,Arial,sans-serif" style="width:100%;height:auto;display:block">
+<title id="ch-title">What changes with older words and archived keys?</title><desc id="ch-desc">Frozen F2   /   64 reused development histories   /   256 targets each   /   16,384 paired predictions Loss on the left minus loss on the right, in nats per target. Positive values favor the right reader. RL, RA and RP all use a 4K neural input and 16K lexical lookup. Only the earlier semantic keys change. L4 − LX   0.37114173535715755 [0.2708542899269489, 0.47142918078736623] S4 − SX   0.12474678133724716 [0.04626821266512178, 0.20322535000937253] R4 − RL   0.01485510650959284 [-0.04679632389532455, 0.07650653691451023] A4 − AL   -0.05306682851625046 [-0.1105060164108048, 0.0043723593783038806] RL − RA   0.14061501947567157 [0.10710377962894733, 0.17412625932239578] AL − AA   0.20531202936667883 [0.15756098558243894, 0.2530630731509187] RP − RA   0.12749457626678118 [0.10205580039370671, 0.15293335213985565] AP − AA   0.15366820643833973 [0.12513957921486726, 0.1821968336618122] RL − R16   0.13804096286962494 [0.10419595938807794, 0.17188596635117195] RA − R16   -0.002574056606046613 [-0.006278734857412427, 0.0011306216453192013] C4_16 − RL   0.2567039153204562 [0.19271133120530148, 0.32069649943561096] SX − RL   0.017766333246976726 [-0.017803105255601928, 0.05333577174955538] Older words with local keys. Mean ≥ 0.010 and lower &gt; 0. Unmet. RL − R16 tolerance. Upper &lt; 0.050. Unmet. Adding archived keys. Mean ≥ 0.010 and lower &gt; 0. Met. Archive alignment. Both lower bounds &gt; 0. Met. Beyond the shared gate. Mean ≥ 0.010 and lower &gt; 0. Unmet. Joint 95% bands cover all 12 contrasts using 20,000 paired history resamples within domains. Checks use unrounded bounds. Hollow points mark constant contrasts, which cannot pass. The tolerance concerns only row 9. One seed and reused text cannot establish causal use of distant evidence, held-out performance or a serving speedup.</desc>
+<rect width="1280" height="1096" fill="#fff"/>
+<text x="32" y="32" text-anchor="start" fill="#006b5a" font-size="15" font-weight="700">Frozen F2   /   64 reused development histories   /   256 targets each   /   16,384 paired predictions</text>
+<text x="32" y="76" text-anchor="start" fill="#102837" font-size="32" font-weight="700">What changes with older words and archived keys?</text>
+<text x="32" y="106" text-anchor="start" fill="#465d6b" font-size="16" font-weight="400">RL, RA and RP all use a 4K neural input and 16K lexical lookup. Only the earlier semantic keys change.</text>
+<rect x="32" y="126" width="1216" height="65" rx="5" fill="#edf4f6"/>
+<text x="48" y="151" text-anchor="start" fill="#102837" font-size="16" font-weight="700">RL   Local keys</text>
+<text x="48" y="174" text-anchor="start" fill="#465d6b" font-size="14" font-weight="400">Only the most recent 4K keys</text>
+<text x="352" y="151" text-anchor="start" fill="#102837" font-size="16" font-weight="700">RA   Aligned archive</text>
+<text x="352" y="174" text-anchor="start" fill="#465d6b" font-size="14" font-weight="400">Add 12,288 earlier keys</text>
+<text x="656" y="151" text-anchor="start" fill="#102837" font-size="16" font-weight="700">RP   Rotated placebo</text>
+<text x="656" y="174" text-anchor="start" fill="#465d6b" font-size="14" font-weight="400">Rotate older keys by 6,144</text>
+<text x="960" y="151" text-anchor="start" fill="#102837" font-size="16" font-weight="700">R16   Full reader</text>
+<text x="960" y="174" text-anchor="start" fill="#465d6b" font-size="14" font-weight="400">16K neural input and keys</text>
+<text x="32" y="220" text-anchor="start" fill="#465d6b" font-size="13" font-weight="700">Row</text>
+<text x="85" y="220" text-anchor="start" fill="#102837" font-size="14" font-weight="700">Contrast</text>
+<text x="222" y="220" text-anchor="start" fill="#102837" font-size="14" font-weight="700">Comparison</text>
+<text x="671" y="220" text-anchor="middle" fill="#102837" font-size="14" font-weight="700">Nats per target</text>
+<rect x="32" y="574" width="1216" height="34" rx="4" fill="#eaf3fc"/>
+<path d="M32 408H1248 M32 566H1248" stroke="#cedce1"/>
+<g transform="translate(440 0)"><path d="M0.0 256V716" stroke="#cedce1" stroke-width="1"/>
+<text x="0.0" y="247" text-anchor="middle" fill="#465d6b" font-size="12" font-weight="400" font-family="DejaVu Sans Mono,monospace">-0.2</text>
+<path d="M66.0 256V716" stroke="#cedce1" stroke-width="1"/>
+<text x="66.0" y="247" text-anchor="middle" fill="#465d6b" font-size="12" font-weight="400" font-family="DejaVu Sans Mono,monospace">-0.1</text>
+<path d="M132.0 256V716" stroke="#465d6b" stroke-width="1.7"/>
+<text x="132.0" y="247" text-anchor="middle" fill="#465d6b" font-size="12" font-weight="700" font-family="DejaVu Sans Mono,monospace">0</text>
+<path d="M198.0 256V716" stroke="#cedce1" stroke-width="1"/>
+<text x="198.0" y="247" text-anchor="middle" fill="#465d6b" font-size="12" font-weight="400" font-family="DejaVu Sans Mono,monospace">0.1</text>
+<path d="M264.0 256V716" stroke="#cedce1" stroke-width="1"/>
+<text x="264.0" y="247" text-anchor="middle" fill="#465d6b" font-size="12" font-weight="400" font-family="DejaVu Sans Mono,monospace">0.2</text>
+<path d="M330.0 256V716" stroke="#cedce1" stroke-width="1"/>
+<text x="330.0" y="247" text-anchor="middle" fill="#465d6b" font-size="12" font-weight="400" font-family="DejaVu Sans Mono,monospace">0.3</text>
+<path d="M396.0 256V716" stroke="#cedce1" stroke-width="1"/>
+<text x="396.0" y="247" text-anchor="middle" fill="#465d6b" font-size="12" font-weight="400" font-family="DejaVu Sans Mono,monospace">0.4</text>
+<path d="M462.0 256V716" stroke="#cedce1" stroke-width="1"/>
+<text x="462.0" y="247" text-anchor="middle" fill="#465d6b" font-size="12" font-weight="400" font-family="DejaVu Sans Mono,monospace">0.5</text></g>
+<text x="969" y="220" text-anchor="middle" fill="#102837" font-size="14" font-weight="700">Mean</text>
+<text x="1086" y="220" text-anchor="middle" fill="#102837" font-size="14" font-weight="700">Lower</text>
+<text x="1203" y="220" text-anchor="middle" fill="#102837" font-size="14" font-weight="700">Upper</text>
+<text x="1144" y="244" text-anchor="middle" fill="#465d6b" font-size="13" font-weight="400">Joint 95% bounds</text>
+<text x="48" y="280" text-anchor="middle" fill="#465d6b" font-size="14" font-weight="400">1</text>
+<text x="85" y="280" text-anchor="start" fill="#102837" font-size="15" font-weight="700">L4 − LX</text>
+<text x="222" y="280" text-anchor="start" fill="#465d6b" font-size="14" font-weight="400">Extend lexical lookup</text>
+<g transform="translate(440 0)"><g><title>L4 − LX   0.37114173535715755 [0.2708542899269489, 0.47142918078736623]</title><path class="band" d="M310.764 275H443.143 M310.764 269v12 M443.143 269v12" stroke="#006b5a" stroke-width="2.5" fill="none"/><circle cx="376.954" cy="275" r="5.6" fill="#006b5a" stroke="white" stroke-width="1.7"/></g></g>
+<text x="969" y="280" text-anchor="middle" fill="#102837" font-size="14" font-weight="700" font-family="DejaVu Sans Mono,monospace">+0.371142</text>
+<text x="1086" y="280" text-anchor="middle" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">+0.270854</text>
+<text x="1203" y="280" text-anchor="middle" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">+0.471429</text>
+<text x="48" y="316" text-anchor="middle" fill="#465d6b" font-size="14" font-weight="400">2</text>
+<text x="85" y="316" text-anchor="start" fill="#102837" font-size="15" font-weight="700">S4 − SX</text>
+<text x="222" y="316" text-anchor="start" fill="#465d6b" font-size="14" font-weight="400">Extend lookup with gate</text>
+<g transform="translate(440 0)"><g><title>S4 − SX   0.12474678133724716 [0.04626821266512178, 0.20322535000937253]</title><path class="band" d="M162.537 311H266.129 M162.537 305v12 M266.129 305v12" stroke="#006b5a" stroke-width="2.5" fill="none"/><circle cx="214.333" cy="311" r="5.6" fill="#006b5a" stroke="white" stroke-width="1.7"/></g></g>
+<text x="969" y="316" text-anchor="middle" fill="#102837" font-size="14" font-weight="700" font-family="DejaVu Sans Mono,monospace">+0.124747</text>
+<text x="1086" y="316" text-anchor="middle" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">+0.046268</text>
+<text x="1203" y="316" text-anchor="middle" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">+0.203225</text>
+<text x="48" y="352" text-anchor="middle" fill="#465d6b" font-size="14" font-weight="400">3</text>
+<text x="85" y="352" text-anchor="start" fill="#102837" font-size="15" font-weight="700">R4 − RL</text>
+<text x="222" y="352" text-anchor="start" fill="#465d6b" font-size="14" font-weight="400">Older words, local keys</text>
+<g transform="translate(440 0)"><g><title>R4 − RL   0.01485510650959284 [-0.04679632389532455, 0.07650653691451023]</title><path class="band" d="M101.114 347H182.494 M101.114 341v12 M182.494 341v12" stroke="#006b5a" stroke-width="2.5" fill="none"/><circle cx="141.804" cy="347" r="5.6" fill="#006b5a" stroke="white" stroke-width="1.7"/></g></g>
+<text x="969" y="352" text-anchor="middle" fill="#102837" font-size="14" font-weight="700" font-family="DejaVu Sans Mono,monospace">+0.014855</text>
+<text x="1086" y="352" text-anchor="middle" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">-0.046796</text>
+<text x="1203" y="352" text-anchor="middle" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">+0.076507</text>
+<text x="48" y="388" text-anchor="middle" fill="#465d6b" font-size="14" font-weight="400">4</text>
+<text x="85" y="388" text-anchor="start" fill="#102837" font-size="15" font-weight="700">A4 − AL</text>
+<text x="222" y="388" text-anchor="start" fill="#465d6b" font-size="14" font-weight="400">Same, separate confidence</text>
+<g transform="translate(440 0)"><g><title>A4 − AL   -0.05306682851625046 [-0.1105060164108048, 0.0043723593783038806]</title><path class="band" d="M59.066 383H134.886 M59.066 377v12 M134.886 377v12" stroke="#006b5a" stroke-width="2.5" fill="none"/><circle cx="96.976" cy="383" r="5.6" fill="#006b5a" stroke="white" stroke-width="1.7"/></g></g>
+<text x="969" y="388" text-anchor="middle" fill="#102837" font-size="14" font-weight="700" font-family="DejaVu Sans Mono,monospace">-0.053067</text>
+<text x="1086" y="388" text-anchor="middle" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">-0.110506</text>
+<text x="1203" y="388" text-anchor="middle" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">+0.004372</text>
+<text x="48" y="438" text-anchor="middle" fill="#465d6b" font-size="14" font-weight="400">5</text>
+<text x="85" y="438" text-anchor="start" fill="#102837" font-size="15" font-weight="700">RL − RA</text>
+<text x="222" y="438" text-anchor="start" fill="#465d6b" font-size="14" font-weight="400">Add aligned older keys</text>
+<g transform="translate(440 0)"><g><title>RL − RA   0.14061501947567157 [0.10710377962894733, 0.17412625932239578]</title><path class="band" d="M202.688 433H246.923 M202.688 427v12 M246.923 427v12" stroke="#006b5a" stroke-width="2.5" fill="none"/><circle cx="224.806" cy="433" r="5.6" fill="#006b5a" stroke="white" stroke-width="1.7"/></g></g>
+<text x="969" y="438" text-anchor="middle" fill="#102837" font-size="14" font-weight="700" font-family="DejaVu Sans Mono,monospace">+0.140615</text>
+<text x="1086" y="438" text-anchor="middle" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">+0.107104</text>
+<text x="1203" y="438" text-anchor="middle" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">+0.174126</text>
+<text x="48" y="474" text-anchor="middle" fill="#465d6b" font-size="14" font-weight="400">6</text>
+<text x="85" y="474" text-anchor="start" fill="#102837" font-size="15" font-weight="700">AL − AA</text>
+<text x="222" y="474" text-anchor="start" fill="#465d6b" font-size="14" font-weight="400">Same, separate confidence</text>
+<g transform="translate(440 0)"><g><title>AL − AA   0.20531202936667883 [0.15756098558243894, 0.2530630731509187]</title><path class="band" d="M235.990 469H299.022 M235.990 463v12 M299.022 463v12" stroke="#006b5a" stroke-width="2.5" fill="none"/><circle cx="267.506" cy="469" r="5.6" fill="#006b5a" stroke="white" stroke-width="1.7"/></g></g>
+<text x="969" y="474" text-anchor="middle" fill="#102837" font-size="14" font-weight="700" font-family="DejaVu Sans Mono,monospace">+0.205312</text>
+<text x="1086" y="474" text-anchor="middle" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">+0.157561</text>
+<text x="1203" y="474" text-anchor="middle" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">+0.253063</text>
+<text x="48" y="510" text-anchor="middle" fill="#465d6b" font-size="14" font-weight="400">7</text>
+<text x="85" y="510" text-anchor="start" fill="#102837" font-size="15" font-weight="700">RP − RA</text>
+<text x="222" y="510" text-anchor="start" fill="#465d6b" font-size="14" font-weight="400">Realign the rotated keys</text>
+<g transform="translate(440 0)"><g><title>RP − RA   0.12749457626678118 [0.10205580039370671, 0.15293335213985565]</title><path class="band" d="M199.357 505H232.936 M199.357 499v12 M232.936 499v12" stroke="#006b5a" stroke-width="2.5" fill="none"/><circle cx="216.146" cy="505" r="5.6" fill="#006b5a" stroke="white" stroke-width="1.7"/></g></g>
+<text x="969" y="510" text-anchor="middle" fill="#102837" font-size="14" font-weight="700" font-family="DejaVu Sans Mono,monospace">+0.127495</text>
+<text x="1086" y="510" text-anchor="middle" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">+0.102056</text>
+<text x="1203" y="510" text-anchor="middle" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">+0.152933</text>
+<text x="48" y="546" text-anchor="middle" fill="#465d6b" font-size="14" font-weight="400">8</text>
+<text x="85" y="546" text-anchor="start" fill="#102837" font-size="15" font-weight="700">AP − AA</text>
+<text x="222" y="546" text-anchor="start" fill="#465d6b" font-size="14" font-weight="400">Same, separate confidence</text>
+<g transform="translate(440 0)"><g><title>AP − AA   0.15366820643833973 [0.12513957921486726, 0.1821968336618122]</title><path class="band" d="M214.592 541H252.250 M214.592 535v12 M252.250 535v12" stroke="#006b5a" stroke-width="2.5" fill="none"/><circle cx="233.421" cy="541" r="5.6" fill="#006b5a" stroke="white" stroke-width="1.7"/></g></g>
+<text x="969" y="546" text-anchor="middle" fill="#102837" font-size="14" font-weight="700" font-family="DejaVu Sans Mono,monospace">+0.153668</text>
+<text x="1086" y="546" text-anchor="middle" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">+0.125140</text>
+<text x="1203" y="546" text-anchor="middle" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">+0.182197</text>
+<text x="48" y="596" text-anchor="middle" fill="#465d6b" font-size="14" font-weight="400">9</text>
+<text x="85" y="596" text-anchor="start" fill="#1c6090" font-size="15" font-weight="700">RL − R16</text>
+<text x="222" y="596" text-anchor="start" fill="#465d6b" font-size="14" font-weight="400">Local keys vs full reader</text>
+<g transform="translate(440 0)"><g><title>RL − R16   0.13804096286962494 [0.10419595938807794, 0.17188596635117195]</title><path class="band" d="M200.769 591H245.445 M200.769 585v12 M245.445 585v12" stroke="#1c6090" stroke-width="2.5" fill="none"/><circle cx="223.107" cy="591" r="5.6" fill="#1c6090" stroke="white" stroke-width="1.7"/></g></g>
+<text x="969" y="596" text-anchor="middle" fill="#1c6090" font-size="14" font-weight="700" font-family="DejaVu Sans Mono,monospace">+0.138041</text>
+<text x="1086" y="596" text-anchor="middle" fill="#1c6090" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">+0.104196</text>
+<text x="1203" y="596" text-anchor="middle" fill="#1c6090" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">+0.171886</text>
+<text x="48" y="632" text-anchor="middle" fill="#465d6b" font-size="14" font-weight="400">10</text>
+<text x="85" y="632" text-anchor="start" fill="#102837" font-size="15" font-weight="700">RA − R16</text>
+<text x="222" y="632" text-anchor="start" fill="#465d6b" font-size="14" font-weight="400">Archive vs full reader</text>
+<g transform="translate(440 0)"><g><title>RA − R16   -0.002574056606046613 [-0.006278734857412427, 0.0011306216453192013]</title><path class="band" d="M127.856 627H132.746 M127.856 621v12 M132.746 621v12" stroke="#006b5a" stroke-width="2.5" fill="none"/><circle cx="130.301" cy="627" r="5.6" fill="#006b5a" stroke="white" stroke-width="1.7"/></g></g>
+<text x="969" y="632" text-anchor="middle" fill="#102837" font-size="14" font-weight="700" font-family="DejaVu Sans Mono,monospace">-0.002574</text>
+<text x="1086" y="632" text-anchor="middle" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">-0.006279</text>
+<text x="1203" y="632" text-anchor="middle" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">+0.001131</text>
+<text x="48" y="668" text-anchor="middle" fill="#465d6b" font-size="14" font-weight="400">11</text>
+<text x="85" y="668" text-anchor="start" fill="#102837" font-size="15" font-weight="700">C4_16 − RL</text>
+<text x="222" y="668" text-anchor="start" fill="#465d6b" font-size="14" font-weight="400">Against calibrated copy</text>
+<g transform="translate(440 0)"><g><title>C4_16 − RL   0.2567039153204562 [0.19271133120530148, 0.32069649943561096]</title><path class="band" d="M259.189 663H343.660 M259.189 657v12 M343.660 657v12" stroke="#006b5a" stroke-width="2.5" fill="none"/><circle cx="301.425" cy="663" r="5.6" fill="#006b5a" stroke="white" stroke-width="1.7"/></g></g>
+<text x="969" y="668" text-anchor="middle" fill="#102837" font-size="14" font-weight="700" font-family="DejaVu Sans Mono,monospace">+0.256704</text>
+<text x="1086" y="668" text-anchor="middle" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">+0.192711</text>
+<text x="1203" y="668" text-anchor="middle" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">+0.320696</text>
+<text x="48" y="704" text-anchor="middle" fill="#465d6b" font-size="14" font-weight="400">12</text>
+<text x="85" y="704" text-anchor="start" fill="#102837" font-size="15" font-weight="700">SX − RL</text>
+<text x="222" y="704" text-anchor="start" fill="#465d6b" font-size="14" font-weight="400">Against the shared gate</text>
+<g transform="translate(440 0)"><g><title>SX − RL   0.017766333246976726 [-0.017803105255601928, 0.05333577174955538]</title><path class="band" d="M120.250 699H167.202 M120.250 693v12 M167.202 693v12" stroke="#006b5a" stroke-width="2.5" fill="none"/><circle cx="143.726" cy="699" r="5.6" fill="#006b5a" stroke="white" stroke-width="1.7"/></g></g>
+<text x="969" y="704" text-anchor="middle" fill="#102837" font-size="14" font-weight="700" font-family="DejaVu Sans Mono,monospace">+0.017766</text>
+<text x="1086" y="704" text-anchor="middle" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">-0.017803</text>
+<text x="1203" y="704" text-anchor="middle" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">+0.053336</text>
+<text x="32" y="741" text-anchor="start" fill="#465d6b" font-size="15" font-weight="400">Loss on the left minus loss on the right, in nats per target. Positive values favor the right reader.</text>
+<path d="M32 761H1248" stroke="#8aa6b1"/>
+<text x="32" y="797" text-anchor="start" fill="#102837" font-size="20" font-weight="700">Five development checks</text>
+<text x="349" y="797" text-anchor="start" fill="#465d6b" font-size="14" font-weight="700">Rows</text>
+<text x="468" y="797" text-anchor="start" fill="#465d6b" font-size="14" font-weight="700">Criterion</text>
+<text x="792" y="797" text-anchor="start" fill="#465d6b" font-size="14" font-weight="700">Observed</text>
+<text x="1202" y="797" text-anchor="middle" fill="#465d6b" font-size="14" font-weight="700">Result</text>
+<text x="44" y="831" text-anchor="start" fill="#102837" font-size="15" font-weight="700">Older words with local keys</text>
+<text x="349" y="831" text-anchor="start" fill="#102837" font-size="15" font-weight="400">3</text>
+<text x="468" y="831" text-anchor="start" fill="#102837" font-size="15" font-weight="400">Mean ≥ 0.010 and lower &gt; 0</text>
+<text x="792" y="831" text-anchor="start" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">+0.014855 and -0.046796</text>
+<text x="1202" y="831" text-anchor="middle" fill="#914910" font-size="15" font-weight="700">Unmet</text>
+<rect x="32" y="842" width="1216" height="31" fill="#eaf3fc"/>
+<text x="44" y="864" text-anchor="start" fill="#1c6090" font-size="15" font-weight="700">RL − R16 tolerance</text>
+<text x="349" y="864" text-anchor="start" fill="#102837" font-size="15" font-weight="400">9</text>
+<text x="468" y="864" text-anchor="start" fill="#102837" font-size="15" font-weight="400">Upper &lt; 0.050</text>
+<text x="792" y="864" text-anchor="start" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">Upper +0.171886</text>
+<text x="1202" y="864" text-anchor="middle" fill="#914910" font-size="15" font-weight="700">Unmet</text>
+<text x="44" y="897" text-anchor="start" fill="#102837" font-size="15" font-weight="700">Adding archived keys</text>
+<text x="349" y="897" text-anchor="start" fill="#102837" font-size="15" font-weight="400">5</text>
+<text x="468" y="897" text-anchor="start" fill="#102837" font-size="15" font-weight="400">Mean ≥ 0.010 and lower &gt; 0</text>
+<text x="792" y="897" text-anchor="start" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">+0.140615 and +0.107104</text>
+<text x="1202" y="897" text-anchor="middle" fill="#006b5a" font-size="15" font-weight="700">Met</text>
+<text x="44" y="930" text-anchor="start" fill="#102837" font-size="15" font-weight="700">Archive alignment</text>
+<text x="349" y="930" text-anchor="start" fill="#102837" font-size="15" font-weight="400">5 and 7</text>
+<text x="468" y="930" text-anchor="start" fill="#102837" font-size="15" font-weight="400">Both lower bounds &gt; 0</text>
+<text x="792" y="930" text-anchor="start" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">+0.107104 and +0.102056</text>
+<text x="1202" y="930" text-anchor="middle" fill="#006b5a" font-size="15" font-weight="700">Met</text>
+<text x="44" y="963" text-anchor="start" fill="#102837" font-size="15" font-weight="700">Beyond the shared gate</text>
+<text x="349" y="963" text-anchor="start" fill="#102837" font-size="15" font-weight="400">12</text>
+<text x="468" y="963" text-anchor="start" fill="#102837" font-size="15" font-weight="400">Mean ≥ 0.010 and lower &gt; 0</text>
+<text x="792" y="963" text-anchor="start" fill="#102837" font-size="14" font-weight="400" font-family="DejaVu Sans Mono,monospace">+0.017766 and -0.017803</text>
+<text x="1202" y="963" text-anchor="middle" fill="#914910" font-size="15" font-weight="700">Unmet</text>
+<path d="M32 984H1248" stroke="#8aa6b1"/>
+<text x="32" y="1011" text-anchor="start" fill="#465d6b" font-size="15" font-weight="400">Joint 95% bands cover all 12 contrasts using 20,000 paired history resamples within domains.</text>
+<text x="32" y="1038" text-anchor="start" fill="#465d6b" font-size="15" font-weight="400">Checks use unrounded bounds. Hollow points mark constant contrasts, which cannot pass. The tolerance concerns only row 9.</text>
+<text x="32" y="1065" text-anchor="start" fill="#465d6b" font-size="15" font-weight="400">One seed and reused text cannot establish causal use of distant evidence, held-out performance or a serving speedup.</text>
+</svg>

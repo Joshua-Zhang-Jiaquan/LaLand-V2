@@ -10,6 +10,72 @@ The known F2 result at 4K neural input and 16K lookup, 3.034984 nats, concerns c
 
 The three controls with separate confidence coefficients use the same interventions. Compare each with the earlier aligned reader and record the lexical and shared-gate results at the same short neural width.
 
+## Evidence from the same 64 development histories
+
+[All 21 paths](PRIMARY.md) · [Missing-key sensitivity](SENSITIVITY.md) · [Work and memory](WORK.md) · [Aggregate](result.json)
+
+**Keep an aligned archive as a quality reference.** With 4K of neural input,
+adding the aligned earlier keys reduced loss by 0.140615 nats per target,
+with a simultaneous 95% interval of [0.107104, 0.174126]. It improved 63 of
+64 histories, and all four domain means. Keeping the same keys and shifting
+their alignment by 6,144 positions gave up 0.127495 [0.102056, 0.152933].
+The corresponding two contrasts also favored aligned keys with the
+separately fitted confidence alternative.
+
+| Reader | Neural input | Earlier keys | Loss | Greedy hits |
+|---|---|---|---:|---:|
+| R4 | 4K | None, lexical lookup also short | 2.793136 | 7,962 |
+| RL | 4K | None, lexical lookup extended to 16K | 2.778280 | 8,106 |
+| RP | 4K | Rotated | 2.765160 | 8,070 |
+| RA | 4K | Aligned | **2.637665** | **8,266** |
+| R16 | 16K | Full sequence | 2.640240 | 8,252 |
+
+The last four rows have the same 16K word history. All use frozen F2 at
+step 11,778 and the same 16,384 next-token targets under accepted prefixes.
+RA minus R16 was −0.002574 [−0.006279, +0.001131]. That contrast does not
+resolve an advantage for either approach. With no earlier keys, RL exceeded
+R16 by 0.138041 [0.104196, 0.171886] and missed the 0.05 tolerance. The gains
+from R4 to RL and from the shared lexical gate SX to RL were also unresolved.
+The five decisions held for all three missing-share conventions.
+
+![Simultaneous intervals and the five registered decisions](comparison.svg)
+
+### Two different effects on distant repeats
+
+There were 946 targets whose last occurrence lay more than 4,096 positions
+back. Restoring the archive to RL improved their loss by 2.110150 nats
+**within this subset**, with 99 newly correct predictions and no losses.
+They contributed 0.121839 of the 0.140615 overall improvement. RL itself
+had lost 0.95392 nats on these targets versus R4. The local path gives no
+semantic mass to older-only words. Part of the gain may be a recovery from
+that support restriction.
+
+For the aligned versus rotated comparison the same distant group contributed
+only 0.016072 of 0.127495. Targets with an occurrence inside the crop
+contributed 0.125535 and unseen targets contributed −0.014569. These slices
+are descriptive. Neither contrast establishes exact distant reasoning.
+The rotation changes several derived reader features together.
+
+### Cost and interpretation
+
+RA requires 12,288 earlier hidden vectors. These came from the earlier
+causal portion of the full F2 pass. They cost **15 MiB** at BF16 in addition
+to the 5 MiB local keys and require prior neural work. The two dense
+similarity products require four times as many multiply-accumulates as
+on the local path. This measurement provides a quality target for a compressed
+or sparse archive. It establishes no end-to-end savings, performance on
+fresh texts or success at 262K.
+
+The two aggregate reductions were byte identical. Bootstrap frequencies
+independently reproduced each paired family. See [the checks](verify.py)
+and [sensitivity](SENSITIVITY.md) for the 91 prefix comparisons. To rebuild
+and verify the public reports from the experiment directory, run
+
+~~~sh
+python -B -m crossed_history.release
+python -B -m crossed_history.release --html crossed-64.html
+~~~
+
 ## Replay contract
 
 1. Authenticate the [same 64 texts](../context_trial/DESIGN.md), frozen F2 checkpoint and original transfer model choices. Recreate the matched 4K and 16K scores. No renormalization or prompt-dependent fitting is allowed.
