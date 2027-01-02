@@ -4,6 +4,11 @@
 
 ## Latest development evidence
 
+The [signed error experiment](../../experiments/icml2027/signed_error/DESIGN.md)
+fixes a comparison between storing the errors for a word and storing
+the contexts in which those errors occurred. The comparison reuses the
+same development histories. It has no result yet.
+
 [Updating the inverse](../../experiments/icml2027/ridge_inverse_cost/README.md)
 saved 21.46% of CPU time through scoring for the corrected read
 against a direct solve on prepared inputs. All 64 histories favored
