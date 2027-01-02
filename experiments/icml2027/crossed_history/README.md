@@ -30,6 +30,20 @@ markdown = render(report)
 
 The input losses are FP64 and hits Boolean. The reducer checks shapes, counts, decision rules and width-specific contributions. It cannot authenticate inputs or prove a record causal. Keep individual traces and identities private.
 
+## Work and missing probability mass
+
+Use [the cost reducer](cost.py) on the 64 ordered private records after authenticating the first complete scoring pass. Keep timing pairs in wall and process CPU seconds. Include the starting residual support for the local keys under all three missing-feature values, archived keys and the permuted control. Verify that changing the value leaves starting support and masses fixed.
+
+```python
+from crossed_history import cost
+
+rows = [{k: r[k] for k in ("index", "times", "work", "gates")} for r in records]
+work = cost.summarize(rows)
+print(cost.render(work))
+```
+
+These offline stages share computations and include diagnostic work. Use the results to quantify work, buffer dimensions and exposure to the missing feature. A deployment speed comparison requires separate matched requests.
+
 ## Generated tests
 
 From `experiments/icml2027` with Python and NumPy, run

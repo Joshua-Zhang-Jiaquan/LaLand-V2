@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Testing whether the blend keeps its gain with one neural query](../../experiments/icml2027/query_blend/DESIGN.md)** · Compare the two neural query counts at fixed F2 weights and fixed 75/25 mixture. Use Plain alongside Credit and separate each head's initial and final external reads. This study measures prediction quality on familiar text. The [serial CPU comparison](../../experiments/icml2027/query_latency/DESIGN.md) covers different, simpler forecasts.
+
 **[Updated paper and evidence](../../paper/icml2027/main.pdf)** · Tables 45–48 separate the 16K contextual reader, longer lookup, the frozen query and the two-reader mixture. The main text remains eight pages. [Reproduction checks](../../paper/icml2027/README.md) cover 55 tables and 302 rows. This is an unsubmitted working draft.
 
 **[One neural query retains F2's observed quality](../../experiments/icml2027/query_profile/README.md)** · At 16K the second query changed contextual loss from **2.640210 to 2.640240**. Its simultaneous upper limit on improvement is **0.000579 nats**, below the 0.01 target. The equal-query F1 versus F2 comparison remains unresolved. [Numerical clarification for cropped histories](../../experiments/icml2027/crossed_history/MISSING.md).
