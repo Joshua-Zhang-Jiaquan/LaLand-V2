@@ -4,6 +4,11 @@
 
 ## Latest development evidence
 
+The [lexical scoring study](../../experiments/icml2027/lexical_residual/DESIGN.md)
+keeps the candidate list fixed to test what agreement with prompt
+keys adds to word ranking. The three corrections have equal capacity.
+All use the same native predictions and postings.
+
 The [passage reader protocol](../../experiments/icml2027/passage_read/DESIGN.md)
 asks whether older passages can suggest words missing from precise
 phrase matches. Its tests separately change the stored values, the
