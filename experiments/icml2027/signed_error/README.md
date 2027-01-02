@@ -14,6 +14,55 @@ E, so none of the new fitted heads alter their own future inputs.
 Memory starts empty after the prompt. Even a successful result would
 test online adaptation during the last 256 positions.
 
+## Result on the reused histories
+
+[Paired results](TABLES.md) · [Aggregate record](result.json) · [Six fits](registration.json) · [Training validation](training-validation.json)
+
+The scalar correction **L** and the signed vector **M** each gained
+12 correct predictions over E on the same 16,384 targets. They made
+different decisions. M fixed 50 L errors and introduced 50 new ones.
+
+| Reader | Mean loss in nats | Correct | Additional reserved bytes |
+|---|---:|---:|---:|
+| E, fixed reader | 2.879262 | 7,860 | 0 |
+| L, three scalars per word | 2.874891 | 7,872 | 981,516 |
+| M, scalars plus signed vector | 2.875186 | 7,872 | 11,174,412 |
+
+L gained 0.004371 nats over E with a joint 95% interval of
+[0.001803, 0.006939]. M gained 0.004076 [0.001591, 0.006561].
+M also beat both one-sided writes using either expected mass alone
+or observed hits alone. The pairing test failed. Shifting the errors
+and refitting the head cost only 0.000571 nats with a joint interval
+that crossed zero. With the head held fixed, shifting cost 0.000901
+[0.000019, 0.001784].
+
+The gain of M over L was −0.000295 [−0.001574, 0.000984]. Even its
+upper limit fell below the 0.010 target on these histories.
+**Do not advance M to timing.** Keep L as the inexpensive comparison.
+These decisions concern adaptation during a supplied continuation.
+They give no evidence of access beyond 262K or of a runtime benefit.
+
+## Checks on the measurements
+
+All six fits on 192 histories repeated exactly. The 48 training
+validation histories and 64 development histories were replayed in
+full. The development run used 516,668 offered entries, of which
+391,074 had at least two earlier offers. A shift could affect
+16,229 of 16,384 rows. The observed number of active words ranged
+from 80 to 2,271, with a mean of 1,238.625. Every altered prefix
+check passed. Direct summation and streaming calculations agreed
+within 3 × 10⁻¹⁴. The independent bootstrap calculation differed
+by at most 3.5 × 10⁻¹⁸ across the eleven effects.
+
+The first completed scoring pass failed an import check meant for
+the fitting phase. The rerun kept that check before development
+and verified the loaded evaluation code by digest afterward. Every
+array and summary agreed exactly with the first pass. A subsequent
+reducer required unsigned IDs for the occurrence groups. Range
+checks and a byte-exact round trip verified the integer conversion.
+An independent occurrence scan agreed on all 16,384 labels. Both
+final reductions produced identical records and tables.
+
 ## Reproduction
 
 Run the generated cases from the repository root with NumPy, SciPy

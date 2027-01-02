@@ -4,6 +4,11 @@
 
 ## Latest development evidence
 
+[Remembering signed prediction errors](../../experiments/icml2027/signed_error/README.md)
+helped on the reused suffixes. The vector tied the scalar correction
+at 7,872 correct predictions and missed its gain criterion. Keep
+the scalar comparison and skip timing the larger memory.
+
 [Regional updates](../../experiments/icml2027/region_trust/README.md)
 preserved the ordinary 16K opening benefit against cropping and
 exchange. Neither comparison was reliable on packed 524K histories.
