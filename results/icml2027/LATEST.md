@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[The bounded readers are frozen](../../experiments/icml2027/sketch_fit/README.md)** · On 48 training-validation histories the revised query gave the lowest loss, while the single search made 28 more correct predictions. All four policies advance to the fixed development comparison.
+
 **[A known limit on the 524K archive comparison](../../experiments/icml2027/remote_value/LIMIT.md)** · The earlier 20-pair panel cannot establish a joint advantage over a recent-only policy. The [offline replay](../../experiments/icml2027/remote_value/DESIGN.md) will test whether changing only the retrieved words alters predictions.
 
 **[Follow has the lowest loss, Credit the most hits](cycle-four/relay9-19200/README.md)** · After 7.55B additional training positions per reader, their differences remain unresolved. Confidence, Follow and Credit each lead Plain on loss and accuracy across the same 64 histories.
