@@ -1,0 +1,14 @@
+# How much of a two-query model's advantage survives one query?
+
+Keep all [registered fixed-weight tests](../refinement_trial/DESIGN.md) in their original family. This supplement asks which **checkpoint** to serve at one query and whether the effect of the second query changes with input length. It is an exploratory analysis written after reviewing the [F1 and F2 history results](../history_profile/README.md) and the [native replay](../first_read/README.md). The single-query captures have started. The complete fixed-weight comparison on all 64 matched texts is still unavailable. Do not use these additional results to change a threshold or choose a new model on the same panel.
+
+Use the same 64 familiar shifted development histories, 256 accepted predictions each, at 4K and 16K including the suffix. Keep each trained pointer and the original external readers. The four forecasts are native, calibrated, contextual and the separately fitted contextual alternative. The single-query F2 intervention covers the full supplied prefix and suffix. Use fixed seed-42 checkpoints at 10B positions. F1 and F2 began as separate training runs. A cross-checkpoint difference may reflect their learned representations or training trajectories.
+
+Report a second simultaneous family of twelve contrasts with the original stratified paired bootstrap settings.
+
+1. Eight comparisons use loss from F1 minus loss from F2 served with one query. A positive number favors F2 at equal neural query count. Report corrected and lost top-one predictions, four domain means and counts of document wins, ties and losses.
+2. The four remaining comparisons subtract the 4K loss benefit of the second F2 query from its 16K benefit. A positive difference indicates that the additional query helps more at 16K. It does not imply that the query helps at either length.
+
+For each reader and width verify the identity **F1 − intact F2 = (F1 − single F2) + (single F2 − intact F2)** on matched document means. Verify the analogous identity on net hits. Report the fixed-weight effect on each of the [four repeat groups](../history_profile/DESIGN.md) as a contribution to overall loss. Use the same 16K history to define groups even when the neural input is 4K. These groups are for analysis after prediction. Reproduce the full aligned F1 and intact F2 summaries and retain the 4K calibrated index comparison on the 16K neural input descriptively.
+
+Projection counts include the alternative suffix for a causal check. They show the intervention took effect. They cannot measure serial latency or the cost of reusing precomputed states. Use the [separate serial experiment](../query_latency/DESIGN.md) for the cost question. The two-query external reader and the second internal neural query are different operations. Never attribute a result about one to the other.

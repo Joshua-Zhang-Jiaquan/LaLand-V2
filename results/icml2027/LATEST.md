@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Testing a short model with a long lexical store](../../experiments/icml2027/crossed_history/README.md)** · The next comparison holds F2 at 4K while varying whether the older 12K positions supply words, neural states or both. The [equal-query comparison](../../experiments/icml2027/query_profile/DESIGN.md) asks which trained weights to serve if the second neural query is removed.
+
 **[Longer lookup with short neural input](../../experiments/icml2027/history_profile/README.md)** · With a 4K neural input, 16K calibrated lookup saved **0.08584 nats** on F2. The full contextual reader gained **0.15290** by extending both inputs. It lost ground on unseen tokens. The [75/25 blend](../../experiments/icml2027/mixture_transfer/GREEDY.md) corrected 195 contextual mistakes and introduced 107 for **50.903%** top-one accuracy.
 
 **[What remains with matched mixture weights](../../experiments/icml2027/mixture_transfer/FIXED.md)** · Plain retains 88.5% of the selected blend's loss improvement over contextual F2. Credit saves a further **0.00210 nats**. Its second external read saves **0.00552** over its first. The [address and history controls](../../experiments/icml2027/sketch_intervention/DESIGN.md) test whether the search itself adds useful information at a fixed budget.
