@@ -4,6 +4,10 @@
 
 ## Latest development evidence
 
+[Streaming inverse protocol](../../experiments/icml2027/ridge_inverse/DESIGN.md)
+fixes two numerical tests against matched direct solves and predictions.
+The bound on read directions makes no guarantee about prediction loss.
+
 [Regional memory study](../../experiments/icml2027/region_trust/DESIGN.md)
 compares trust in contiguous and interleaved positions on existing
 16K and packed 524K development inputs. The distance criterion also
