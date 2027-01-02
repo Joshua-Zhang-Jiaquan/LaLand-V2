@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Repair a numerical dependence on candidate packing](../../experiments/icml2027/sketch_layout/README.md)** · The equality check stopped the first run before aggregation. Recompute every final F and R score in fixed feature order and compare with the original arithmetic. The fitted heads and decision thresholds stay fixed.
+
 **[Freeze a direct test of distant copy votes](../../experiments/icml2027/remote_abstain/DESIGN.md)** · Keep every local vote unchanged. Return the distant mass to F2 or rotate only its words at fixed weights. This follow-up reuses the same 40 development histories.
 
 **[CPU cost of the bounded reader](../../experiments/icml2027/sketch_cost/README.md)** · Prompt projection and feature packing cut the single-search time to 208.15 ms and the feedback time to 346.87 ms per request. The second search still costs 138.73 ms extra on this 16K schedule. These measurements exclude model inference.
