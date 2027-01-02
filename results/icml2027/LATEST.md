@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Measure the cost of producing the keys](../../experiments/icml2027/sketch_service/DESIGN.md)** · Ordinary F2 skips prompt decoding. The combined reader pays for all 3,840 local prompt states. The [four-path CPU check](../../experiments/icml2027/sketch_service/README.md) passed on a generated F2. Trained timings are pending.
+
 **[One index for local and older evidence](../../experiments/icml2027/sketch_shared/README.md)** · The 16K/4K reader uses **7.33 MB** of index storage versus 13.52 MB for two separate indexes and 7.42 MB for the full bounded reader. [Generated parity checks](../../experiments/icml2027/sketch_stream/README.md) precede real quality and timing measurements.
 
 **[One query showed no clear CPU speed advantage](../../experiments/icml2027/query_latency/README.md)** · With a 4K neural crop and 16K lexical memory, one query was faster on **6 of 16** short requests at both registered cuts. Its one extra hit in 528 leaves prediction quality unresolved. The timings exclude the transferred reader.
