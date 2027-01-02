@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+[Two-bit event addresses](../../experiments/icml2027/dot_code/README.md) retained some useful information on 64 familiar histories. They lost 0.04441 nats to exact dot products and missed both retention checks.
+
 The [lexical scoring study](../../experiments/icml2027/lexical_residual/DESIGN.md)
 keeps the candidate list fixed to test what agreement with prompt
 keys adds to word ranking. The three corrections have equal capacity.

@@ -17,6 +17,47 @@ cover that difference in array payload. The [budget](BUDGET.md)
 distinguishes writing, querying, table construction and lookup. The
 current implementation scans earlier positions for every query.
 
+## Result on the reused development histories
+
+[All 13 contrasts](TABLES.md) · [Training receipt](training.json) · [Aggregate result](result.json)
+
+**Keep Q as the quality reference.** Compressing the older keys helped
+relative to removing them, but left a measurable gap to the original
+scores. Each of the 64 F2 histories contributed its last 256 tokens.
+The mean NLL is in nats per token.
+
+| Reader | Mean NLL | Greedy correct |
+|---|---:|---:|
+| Local keys only (RL) | 2.778280 | 8,106 |
+| Grouped older keys (Cluster) | 2.688747 | 8,171 |
+| Two bits per coordinate (C2) | 2.683571 | 8,175 |
+| Exact projection (Z) | 2.663009 | 8,230 |
+| Exact dot products (Q) | 2.639160 | 8,258 |
+| Full aligned archive (RA) | 2.637665 | 8,266 |
+
+C2 gained 0.09471 over RL. Rotating the code addresses cost 0.01328.
+Its advantage of 0.00518 over Cluster was unresolved. Against Q the
+0.04441 loss split between projection (0.02385) and quantization
+(0.02056). Even exact projected keys left a mean gap larger than the
+0.020 tolerance for the full code. Rescaling recovered 0.00533.
+Neither retention check passed. Every older event still enters a read.
+
+The 192-prompt fit reproduced twice. Two passes over all 64 histories
+and seven input edits gave identical records. All six prior controls
+are present for each intact history. The edit check uses the five
+available short-window controls because the archived edits lack R16.
+An initial check requested R16 on those edits and stopped. Correcting
+that lookup left all intact comparisons and the seven new paths
+unchanged. The maximum dense-product discrepancy was 1.20 × 10⁻⁷ or
+less. Prefix forecasts agreed within 3.56 × 10⁻¹⁵ nats on 49 checks.
+An independent reduction reproduced all simultaneous limits within
+2.78 × 10⁻¹⁷. The aggregate includes process timings from the observed
+runs. These include evaluation work and cannot establish serving speed.
+
+These exploratory results use familiar histories. They support keeping
+some older address information. They do not establish a memory or
+throughput advantage at long context.
+
 ## Running the experiment
 
 From the experiment directory, use the same environment as
