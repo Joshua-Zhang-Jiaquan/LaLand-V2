@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Freeze the test of online trust in distant evidence](../../experiments/icml2027/vote_state/DESIGN.md)** · Update the share given to distant words from previously accepted predictions. Compare the same rule on 240 ordinary histories and 40 packed histories. No additional model pass or new training is involved.
+
 **[Distant short matches beat scrambling but failed the abstention test](../../experiments/icml2027/remote_abstain/README.md)** · All 20 reciprocal pairs favored intact votes over scrambled words. Only eight favored intact over returning their mass to the native reader. The latter interval spans zero.
 
 **[Repair a numerical dependence on candidate packing](../../experiments/icml2027/sketch_layout/README.md)** · The equality check stopped the first run before aggregation. Recompute every final F and R score in fixed feature order and compare with the original arithmetic. The fitted heads and decision thresholds stay fixed.
