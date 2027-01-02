@@ -15,6 +15,13 @@ passing aggregate can reach the private loader. The original study
 must also reproduce exactly. The generated tests require neither
 the trained model nor the original histories.
 
+## Development status
+
+**Closed.** The [parent comparison](../interrupted/TABLES.md) missed
+its distance criterion on split 0. The verified result was rejected
+before opening the development inputs for this experiment. Only the
+generated checks ran. No real page-selection or serving result follows.
+
 ## Cost boundaries
 
 A lookup visits one mask per distinct prompt ID and expands at most
