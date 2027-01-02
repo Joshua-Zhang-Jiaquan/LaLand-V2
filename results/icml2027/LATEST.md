@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Four steps passed the fixed-head approximation test](../../experiments/icml2027/ridge_binding/README.md)** · C4 gained 0.005090 nats over C2 on the same 64 histories. Both rotations hurt overall but the test of older associations failed. Measure the cost before adoption.
+
 **[R0 met the CPU budget but missed the quality target](../../experiments/icml2027/stream_keys/README.md)** · Through 33 supplied tokens, it used 1.066 times the native CPU time. Lexical search alone scored better at similar cost. Keep GL as the low-cost reference.
 
 **[Faster GR scoring saved about 0.9% through release](../../experiments/icml2027/sketch_service_pair/README.md)** · The eight-token comparison missed the speed criterion. All 528 predictions and losses agreed exactly. Both implementations still pay for the prompt states.

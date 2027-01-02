@@ -1,0 +1,2762 @@
+{
+  "binding": {
+    "base": {
+      "developer": "572444726241249221292b76c1753d59cd1e5d7b3878ad07eacdd7e87c9db221",
+      "documents": 64,
+      "input": "a469e1fb88d7792c8bd5deda458199fdfbeea069b9248c8a9a1ea9c25dbd5106",
+      "model": "F2",
+      "positions": 10000000000,
+      "registration": "b8fe63cc4bf350c7ddd1766a8c7f135c197598764423eb5f4a2249c4194f79f5",
+      "seed": 42,
+      "step": 11778,
+      "targets": 16384,
+      "training_validation": "83b773484314179db46b165d00a8aa75b8ddb7a3277bbcec45777bbb6e151f80"
+    },
+    "commit": "d443fbdd078cf0eff2c45fef491719236f3df8a5961d830bc6335e3a08a9ea1c",
+    "driver": "5e1d7fe15c87aea20e0e6d34015221967e3e0fca6a6774cd8f915f66e8de66e4",
+    "panel": "f437ea474c7c73c4ac3ee4ff7ea3d2e1ca56430ec136b69ebcb469181ee38501",
+    "prior": "8cc8c5dbab30b20f21274833d3396554fe55ac7063f0d73c47810ce7d3be7583",
+    "records": "db2e7d5d2d20d43fbb19e62e840423c56bbada2c10e4634417b720f9d4ca889f",
+    "sources": {
+      "archive_report/report.py": "e7318632a7f0f151f47c05053df103efdb0f4873e6368113f2a6cdc1de21c9b1",
+      "crossed_history/__init__.py": "29ea588fb9753649361b3aa48a5b1dfc7a0eabc9c9fa5205b7f07c6d8456a9d2",
+      "crossed_history/report.py": "f46c75751069b01d5d25edec295a824cd0733f6ce4b0190680851d197910e756",
+      "history_profile/__init__.py": "2c798e40e7087a0b45c33bbbcf394c26415c1d29f4725993d38e6365aad0d82a",
+      "prefix_ridge/__init__.py": "7d3267533ee993a38ef8ec0c437248cc9253107cd939b9a41396bc24c2eb8fd3",
+      "prefix_ridge/panel.py": "95d1682ea933ed727feb5649e2b13f9c3a8d4d0b9873f108233ef1fa506110d6",
+      "prefix_ridge/reference.py": "7c90c0c94b0ffe2c26377837e19d0012eb01cd32fe3fbba4f2b8f85af3b678f9",
+      "prefix_ridge/registration.json": "b8fe63cc4bf350c7ddd1766a8c7f135c197598764423eb5f4a2249c4194f79f5",
+      "prefix_ridge/report.py": "2c387d90721e95e9eea1d592d87ab7d6cd44a11300db63b1e37adcac64c394bd",
+      "prefix_ridge/result.json": "8cc8c5dbab30b20f21274833d3396554fe55ac7063f0d73c47810ce7d3be7583",
+      "prefix_ridge/scoring.py": "50610dc05e87db0871e511a1cf9ee16b28e5b782ef5dd677bc80c25130640335",
+      "prefix_ridge/training-validation.json": "83b773484314179db46b165d00a8aa75b8ddb7a3277bbcec45777bbb6e151f80",
+      "ridge_binding/DESIGN.md": "6904578bac12341fe9f4c6cea8bab40852d7742d1be1f774982d434b2320e62d",
+      "ridge_binding/__init__.py": "2a9e74895f0c8e637f673a968311b1808478cf9cb7354b2f31913d3786576fdf",
+      "ridge_binding/report.py": "11ab9f12297a95b32312353f4f66e57d3fa17155984660ce0da6ec7520072afd",
+      "ridge_binding/trace.py": "5025f85c75a29d1c25ec8b748895fd3c41646648ce291533691735d86e375310",
+      "stream_keys/report.py": "98ed287cb15f2bb8df6f1d856d4aaf1ce9b192499180720c77a5e65541dbcbdc",
+      "width_trial/__init__.py": "bc39a0a5636e57f90abcca5cf4664838fa7d3766834a84f64a0b7fdeeaed0296"
+    },
+    "targets": "b3f2dfcceaaa136553b8755f9e5b7d0d74e98ad469f3908dede69779f44db772"
+  },
+  "comparison": {
+    "checks": {
+      "C4_improves": true,
+      "C4_retains": true,
+      "L": false,
+      "L_far": false,
+      "P": false,
+      "P_far": true,
+      "R": false,
+      "R_far": false,
+      "four_step": true,
+      "older_binding": false
+    },
+    "critical": 2.720867429522355,
+    "documents": 64,
+    "draws": 20000,
+    "effects": [
+      {
+        "broken": 106,
+        "by_domain": {
+          "Chinese": {
+            "broken": 27,
+            "fixed": 22,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 4.4477693107112e-05,
+                "fixed": 0,
+                "gain": 0.030363438494455126,
+                "targets": 6
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.0038323576964137333,
+                "fixed": 3,
+                "gain": 0.05232445708170217,
+                "targets": 300
+              },
+              "inside": {
+                "broken": 27,
+                "contribution": 0.014073776501449076,
+                "fixed": 18,
+                "gain": 0.016949776109948668,
+                "targets": 3401
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": -0.0010190936843946694,
+                "fixed": 1,
+                "gain": -0.010730611134397341,
+                "targets": 389
+              }
+            },
+            "losses": 1,
+            "ties": 0,
+            "wins": 15
+          },
+          "English": {
+            "broken": 25,
+            "fixed": 41,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 5.328273782403406e-06,
+                "fixed": 0,
+                "gain": 0.0024249566014138166,
+                "targets": 9
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.001453810151841851,
+                "fixed": 3,
+                "gain": 0.01902494051739368,
+                "targets": 313
+              },
+              "inside": {
+                "broken": 25,
+                "contribution": 0.012174294657230723,
+                "fixed": 37,
+                "gain": 0.014779463816246901,
+                "targets": 3374
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": -0.0030705003252553664,
+                "fixed": 1,
+                "gain": -0.03144192333061495,
+                "targets": 400
+              }
+            },
+            "losses": 5,
+            "ties": 0,
+            "wins": 11
+          },
+          "QA": {
+            "broken": 32,
+            "fixed": 25,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 0.000111455978142672,
+                "fixed": 0,
+                "gain": 0.07608728107873075,
+                "targets": 6
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.0005303699256866448,
+                "fixed": 0,
+                "gain": 0.016971837621972633,
+                "targets": 128
+              },
+              "inside": {
+                "broken": 31,
+                "contribution": 0.01183639876602113,
+                "fixed": 25,
+                "gain": 0.01265845674820432,
+                "targets": 3830
+              },
+              "unseen": {
+                "broken": 1,
+                "contribution": -0.0015816614465117367,
+                "fixed": 0,
+                "gain": -0.04907943397660662,
+                "targets": 132
+              }
+            },
+            "losses": 2,
+            "ties": 0,
+            "wins": 14
+          },
+          "math": {
+            "broken": 22,
+            "fixed": 39,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": -1.2686357007793655e-05,
+                "fixed": 1,
+                "gain": -0.017321106101307604,
+                "targets": 3
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.0014923664865991654,
+                "fixed": 4,
+                "gain": 0.029818210385903324,
+                "targets": 205
+              },
+              "inside": {
+                "broken": 21,
+                "contribution": 0.0123712676812475,
+                "fixed": 33,
+                "gain": 0.014198014127876088,
+                "targets": 3569
+              },
+              "unseen": {
+                "broken": 1,
+                "contribution": -0.004615699557070774,
+                "fixed": 1,
+                "gain": -0.05926616108389307,
+                "targets": 319
+              }
+            },
+            "losses": 3,
+            "ties": 0,
+            "wins": 13
+          }
+        },
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.016931518206575253,
+          "English": 0.010562932757599612,
+          "QA": 0.01089656322333871,
+          "math": 0.009235248253768095
+        },
+        "fixed": 127,
+        "groups": {
+          "boundary": {
+            "broken": 0,
+            "contribution": 3.7143897006098434e-05,
+            "fixed": 1,
+            "gain": 0.025356900356163198,
+            "targets": 24
+          },
+          "far": {
+            "broken": 0,
+            "contribution": 0.0018272260651353487,
+            "fixed": 10,
+            "gain": 0.03164616474754498,
+            "targets": 946
+          },
+          "inside": {
+            "broken": 104,
+            "contribution": 0.012613934401487108,
+            "fixed": 113,
+            "gain": 0.014580690082825228,
+            "targets": 14174
+          },
+          "unseen": {
+            "broken": 2,
+            "contribution": -0.002571738753308137,
+            "fixed": 3,
+            "gain": -0.03398013526951654,
+            "targets": 1240
+          }
+        },
+        "left": "O",
+        "losses": 11,
+        "mean": 0.011906565610320418,
+        "pointwise": [
+          0.008633973349091354,
+          0.015323291502446436
+        ],
+        "right": "E",
+        "sd": 0.0017046394978636839,
+        "simultaneous": [
+          0.0072684675215057785,
+          0.016544663699135057
+        ],
+        "ties": 0,
+        "wins": 53
+      },
+      {
+        "broken": 102,
+        "by_domain": {
+          "Chinese": {
+            "broken": 31,
+            "fixed": 18,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 5.255402635903178e-05,
+                "fixed": 0,
+                "gain": 0.03587688199443236,
+                "targets": 6
+              },
+              "far": {
+                "broken": 1,
+                "contribution": 0.004447606372488321,
+                "fixed": 2,
+                "gain": 0.06072465233904054,
+                "targets": 300
+              },
+              "inside": {
+                "broken": 30,
+                "contribution": 0.008239397289270022,
+                "fixed": 15,
+                "gain": 0.009923131813246108,
+                "targets": 3401
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": 0.0021904417604417512,
+                "fixed": 1,
+                "gain": 0.023064394474985636,
+                "targets": 389
+              }
+            },
+            "losses": 3,
+            "ties": 0,
+            "wins": 13
+          },
+          "English": {
+            "broken": 21,
+            "fixed": 29,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 3.824735304548243e-05,
+                "fixed": 0,
+                "gain": 0.017406795341588448,
+                "targets": 9
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.00266723425523997,
+                "fixed": 3,
+                "gain": 0.034904126228316026,
+                "targets": 313
+              },
+              "inside": {
+                "broken": 21,
+                "contribution": 0.007704384049946984,
+                "fixed": 25,
+                "gain": 0.00935304003218223,
+                "targets": 3374
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": -0.0004515610723411487,
+                "fixed": 1,
+                "gain": -0.004623985380773363,
+                "targets": 400
+              }
+            },
+            "losses": 2,
+            "ties": 0,
+            "wins": 14
+          },
+          "QA": {
+            "broken": 23,
+            "fixed": 26,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 7.820850597538742e-05,
+                "fixed": 0,
+                "gain": 0.053390340079197816,
+                "targets": 6
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.0015392543121863196,
+                "fixed": 0,
+                "gain": 0.04925613798996223,
+                "targets": 128
+              },
+              "inside": {
+                "broken": 22,
+                "contribution": 0.0069379831600983235,
+                "fixed": 26,
+                "gain": 0.007419837865212202,
+                "targets": 3830
+              },
+              "unseen": {
+                "broken": 1,
+                "contribution": -0.0007409575772778894,
+                "fixed": 0,
+                "gain": -0.022992138155532083,
+                "targets": 132
+              }
+            },
+            "losses": 2,
+            "ties": 0,
+            "wins": 14
+          },
+          "math": {
+            "broken": 27,
+            "fixed": 34,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": -1.7188751119856334e-05,
+                "fixed": 1,
+                "gain": -0.023468374862310515,
+                "targets": 3
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.0018983068622783726,
+                "fixed": 4,
+                "gain": 0.037929097111669335,
+                "targets": 205
+              },
+              "inside": {
+                "broken": 26,
+                "contribution": 0.006131321919056718,
+                "fixed": 28,
+                "gain": 0.007036675421814603,
+                "targets": 3569
+              },
+              "unseen": {
+                "broken": 1,
+                "contribution": -0.0031261752337235754,
+                "fixed": 1,
+                "gain": -0.040140481997905215,
+                "targets": 319
+              }
+            },
+            "losses": 5,
+            "ties": 0,
+            "wins": 11
+          }
+        },
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.014929999448559127,
+          "English": 0.009958304585891288,
+          "QA": 0.00781448840098214,
+          "math": 0.00488626479649166
+        },
+        "fixed": 107,
+        "groups": {
+          "boundary": {
+            "broken": 0,
+            "contribution": 3.795528356501133e-05,
+            "fixed": 1,
+            "gain": 0.0259108069137144,
+            "targets": 24
+          },
+          "far": {
+            "broken": 1,
+            "contribution": 0.002638100450548246,
+            "fixed": 9,
+            "gain": 0.04568989194691592,
+            "targets": 946
+          },
+          "inside": {
+            "broken": 99,
+            "contribution": 0.007253271604593012,
+            "fixed": 94,
+            "gain": 0.008384196554935228,
+            "targets": 14174
+          },
+          "unseen": {
+            "broken": 2,
+            "contribution": -0.0005320630307252155,
+            "fixed": 3,
+            "gain": -0.007030097335001557,
+            "targets": 1240
+          }
+        },
+        "left": "D",
+        "losses": 12,
+        "mean": 0.009397264307981053,
+        "pointwise": [
+          0.006506444387894555,
+          0.012494255092637354
+        ],
+        "right": "E",
+        "sd": 0.0015239677345861404,
+        "simultaneous": [
+          0.005250750135302654,
+          0.013543778480659453
+        ],
+        "ties": 0,
+        "wins": 52
+      },
+      {
+        "broken": 37,
+        "by_domain": {
+          "Chinese": {
+            "broken": 5,
+            "fixed": 13,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 4.3459331661408656e-05,
+                "fixed": 0,
+                "gain": 0.029668237080854976,
+                "targets": 6
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.0009597507880111358,
+                "fixed": 1,
+                "gain": 0.013103797425645375,
+                "targets": 300
+              },
+              "inside": {
+                "broken": 5,
+                "contribution": 0.004400402331482848,
+                "fixed": 11,
+                "gain": 0.005299631858204572,
+                "targets": 3401
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": -0.00019780295413877365,
+                "fixed": 1,
+                "gain": -0.0020827786636308915,
+                "targets": 389
+              }
+            },
+            "losses": 3,
+            "ties": 0,
+            "wins": 13
+          },
+          "English": {
+            "broken": 11,
+            "fixed": 18,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": -1.488698960225071e-05,
+                "fixed": 0,
+                "gain": -0.0067752343789798785,
+                "targets": 9
+              },
+              "far": {
+                "broken": 0,
+                "contribution": -0.00010361149290685624,
+                "fixed": 2,
+                "gain": -0.0013558871404040994,
+                "targets": 313
+              },
+              "inside": {
+                "broken": 11,
+                "contribution": 0.004734704701277157,
+                "fixed": 16,
+                "gain": 0.005747880988865215,
+                "targets": 3374
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": -0.0006764053325568075,
+                "fixed": 0,
+                "gain": -0.006926390605381709,
+                "targets": 400
+              }
+            },
+            "losses": 4,
+            "ties": 0,
+            "wins": 12
+          },
+          "QA": {
+            "broken": 12,
+            "fixed": 9,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 1.5484732913627862e-06,
+                "fixed": 0,
+                "gain": 0.0010570911002369954,
+                "targets": 6
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.00010218368047640016,
+                "fixed": 0,
+                "gain": 0.003269877775244805,
+                "targets": 128
+              },
+              "inside": {
+                "broken": 12,
+                "contribution": 0.005617726468900007,
+                "fixed": 9,
+                "gain": 0.006007887106165647,
+                "targets": 3830
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": -0.00040486560973456234,
+                "fixed": 0,
+                "gain": -0.012563102556611874,
+                "targets": 132
+              }
+            },
+            "losses": 1,
+            "ties": 0,
+            "wins": 15
+          },
+          "math": {
+            "broken": 9,
+            "fixed": 14,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": -1.2565554713004425e-05,
+                "fixed": 0,
+                "gain": -0.01715617070148871,
+                "targets": 3
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.0001996873336188702,
+                "fixed": 1,
+                "gain": 0.003989850334160451,
+                "targets": 205
+              },
+              "inside": {
+                "broken": 8,
+                "contribution": 0.0034033285334968324,
+                "fixed": 12,
+                "gain": 0.003905865416980394,
+                "targets": 3569
+              },
+              "unseen": {
+                "broken": 1,
+                "contribution": -0.0004262125546665258,
+                "fixed": 1,
+                "gain": -0.005472622645498713,
+                "targets": 319
+              }
+            },
+            "losses": 4,
+            "ties": 0,
+            "wins": 12
+          }
+        },
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.0052058094970166184,
+          "English": 0.003939800886211243,
+          "QA": 0.005316593012933208,
+          "math": 0.0031642377577361727
+        },
+        "fixed": 54,
+        "groups": {
+          "boundary": {
+            "broken": 0,
+            "contribution": 4.388815159379077e-06,
+            "fixed": 0,
+            "gain": 0.00299609781546945,
+            "targets": 24
+          },
+          "far": {
+            "broken": 0,
+            "contribution": 0.0002895025772998875,
+            "fixed": 4,
+            "gain": 0.005013964298606085,
+            "targets": 946
+          },
+          "inside": {
+            "broken": 36,
+            "contribution": 0.0045390405087892115,
+            "fixed": 48,
+            "gain": 0.005246764476929761,
+            "targets": 14174
+          },
+          "unseen": {
+            "broken": 1,
+            "contribution": -0.00042632161277416736,
+            "fixed": 2,
+            "gain": -0.005632946212654805,
+            "targets": 1240
+          }
+        },
+        "left": "T",
+        "losses": 12,
+        "mean": 0.0044066102884743105,
+        "pointwise": [
+          0.0031313858152428194,
+          0.00578961401650964
+        ],
+        "right": "E",
+        "sd": 0.0006793757021149759,
+        "simultaneous": [
+          0.0025581190681807906,
+          0.006255101508767831
+        ],
+        "ties": 0,
+        "wins": 52
+      },
+      {
+        "broken": 85,
+        "by_domain": {
+          "Chinese": {
+            "broken": 21,
+            "fixed": 35,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 9.286921990163421e-08,
+                "fixed": 0,
+                "gain": 6.339872078618229e-05,
+                "targets": 6
+              },
+              "far": {
+                "broken": 1,
+                "contribution": 0.0016493453380184032,
+                "fixed": 4,
+                "gain": 0.022519061681744598,
+                "targets": 300
+              },
+              "inside": {
+                "broken": 20,
+                "contribution": 0.0365168013598565,
+                "fixed": 30,
+                "gain": 0.04397907038223235,
+                "targets": 3401
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": -0.007569330767671717,
+                "fixed": 1,
+                "gain": -0.07970174504982867,
+                "targets": 389
+              }
+            },
+            "losses": 3,
+            "ties": 0,
+            "wins": 13
+          },
+          "English": {
+            "broken": 17,
+            "fixed": 35,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 2.4385276709182075e-05,
+                "fixed": 0,
+                "gain": 0.011098010377867753,
+                "targets": 9
+              },
+              "far": {
+                "broken": 0,
+                "contribution": -4.358934756013813e-05,
+                "fixed": 3,
+                "gain": -0.0005704216217454498,
+                "targets": 313
+              },
+              "inside": {
+                "broken": 16,
+                "contribution": 0.018623752830386055,
+                "fixed": 32,
+                "gain": 0.022609037223847446,
+                "targets": 3374
+              },
+              "unseen": {
+                "broken": 1,
+                "contribution": -0.004888504854073436,
+                "fixed": 0,
+                "gain": -0.05005828970571199,
+                "targets": 400
+              }
+            },
+            "losses": 2,
+            "ties": 0,
+            "wins": 14
+          },
+          "QA": {
+            "broken": 31,
+            "fixed": 25,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 0.00015877196616390543,
+                "fixed": 0,
+                "gain": 0.10838832890122611,
+                "targets": 6
+              },
+              "far": {
+                "broken": 0,
+                "contribution": -0.00013491718939460717,
+                "fixed": 0,
+                "gain": -0.0043173500606274295,
+                "targets": 128
+              },
+              "inside": {
+                "broken": 30,
+                "contribution": 0.011554588409365366,
+                "fixed": 25,
+                "gain": 0.012357074184010584,
+                "targets": 3830
+              },
+              "unseen": {
+                "broken": 1,
+                "contribution": -0.0030011155388119616,
+                "fixed": 0,
+                "gain": -0.09312552459828632,
+                "targets": 132
+              }
+            },
+            "losses": 4,
+            "ties": 0,
+            "wins": 12
+          },
+          "math": {
+            "broken": 16,
+            "fixed": 38,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": -6.2608000688092156e-06,
+                "fixed": 0,
+                "gain": -0.00854807902728085,
+                "targets": 3
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.00045510584513430133,
+                "fixed": 4,
+                "gain": 0.009093236788634626,
+                "targets": 205
+              },
+              "inside": {
+                "broken": 15,
+                "contribution": 0.01797996243986216,
+                "fixed": 34,
+                "gain": 0.020634891048942394,
+                "targets": 3569
+              },
+              "unseen": {
+                "broken": 1,
+                "contribution": -0.006443881940853091,
+                "fixed": 0,
+                "gain": -0.0827402521308284,
+                "targets": 319
+              }
+            },
+            "losses": 2,
+            "ties": 0,
+            "wins": 14
+          }
+        },
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.030596908799423086,
+          "English": 0.013716043905461665,
+          "QA": 0.008577327647322702,
+          "math": 0.011984925544074564
+        },
+        "fixed": 133,
+        "groups": {
+          "boundary": {
+            "broken": 0,
+            "contribution": 4.4247328006044985e-05,
+            "fixed": 0,
+            "gain": 0.030206175918793376,
+            "targets": 24
+          },
+          "far": {
+            "broken": 1,
+            "contribution": 0.0004814861615494897,
+            "fixed": 11,
+            "gain": 0.00833897385922499,
+            "targets": 946
+          },
+          "inside": {
+            "broken": 81,
+            "contribution": 0.021168776259867517,
+            "fixed": 121,
+            "gain": 0.024469396799892015,
+            "targets": 14174
+          },
+          "unseen": {
+            "broken": 3,
+            "contribution": -0.005475708275352551,
+            "fixed": 1,
+            "gain": -0.0723500035349808,
+            "targets": 1240
+          }
+        },
+        "left": "C1",
+        "losses": 11,
+        "mean": 0.016218801474070503,
+        "pointwise": [
+          0.011129763971652773,
+          0.021497337133997138
+        ],
+        "right": "E",
+        "sd": 0.0026326861604543676,
+        "simultaneous": [
+          0.00905561144793595,
+          0.023381991500205056
+        ],
+        "ties": 0,
+        "wins": 53
+      },
+      {
+        "broken": 44,
+        "by_domain": {
+          "Chinese": {
+            "broken": 5,
+            "fixed": 12,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": -7.139366503019964e-06,
+                "fixed": 0,
+                "gain": -0.0048738075327282955,
+                "targets": 6
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.0014421848377178545,
+                "fixed": 1,
+                "gain": 0.01969063031764111,
+                "targets": 300
+              },
+              "inside": {
+                "broken": 5,
+                "contribution": 0.008925841044315205,
+                "fixed": 11,
+                "gain": 0.010749851490007374,
+                "targets": 3401
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": -0.0022097403483546576,
+                "fixed": 0,
+                "gain": -0.023267600171878348,
+                "targets": 389
+              }
+            },
+            "losses": 3,
+            "ties": 0,
+            "wins": 13
+          },
+          "English": {
+            "broken": 10,
+            "fixed": 21,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": -3.123269881400814e-06,
+                "fixed": 0,
+                "gain": -0.0014214348260241927,
+                "targets": 9
+              },
+              "far": {
+                "broken": 0,
+                "contribution": -2.0556755682168233e-05,
+                "fixed": 3,
+                "gain": -0.000269011090332783,
+                "targets": 313
+              },
+              "inside": {
+                "broken": 10,
+                "contribution": 0.008209805175604042,
+                "fixed": 18,
+                "gain": 0.009966615885973373,
+                "targets": 3374
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": -0.0018674852815498593,
+                "fixed": 0,
+                "gain": -0.01912304928307056,
+                "targets": 400
+              }
+            },
+            "losses": 3,
+            "ties": 0,
+            "wins": 13
+          },
+          "QA": {
+            "broken": 17,
+            "fixed": 11,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 3.500929680780231e-05,
+                "fixed": 0,
+                "gain": 0.02389967995412638,
+                "targets": 6
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.00022830035592379542,
+                "fixed": 0,
+                "gain": 0.0073056113895614535,
+                "targets": 128
+              },
+              "inside": {
+                "broken": 16,
+                "contribution": 0.004560425547468759,
+                "fixed": 11,
+                "gain": 0.004877154841366067,
+                "targets": 3830
+              },
+              "unseen": {
+                "broken": 1,
+                "contribution": -0.0009365583744305669,
+                "fixed": 0,
+                "gain": -0.0290616901641485,
+                "targets": 132
+              }
+            },
+            "losses": 4,
+            "ties": 0,
+            "wins": 12
+          },
+          "math": {
+            "broken": 12,
+            "fixed": 22,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": -1.3099568194107756e-05,
+                "fixed": 0,
+                "gain": -0.017885277107688457,
+                "targets": 3
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.0002886030938917723,
+                "fixed": 2,
+                "gain": 0.005766430597954631,
+                "targets": 205
+              },
+              "inside": {
+                "broken": 11,
+                "contribution": 0.005964802423505367,
+                "fixed": 20,
+                "gain": 0.006845567589430648,
+                "targets": 3569
+              },
+              "unseen": {
+                "broken": 1,
+                "contribution": -0.0023262902684820985,
+                "fixed": 0,
+                "gain": -0.02986985874514945,
+                "targets": 319
+              }
+            },
+            "losses": 3,
+            "ties": 0,
+            "wins": 13
+          }
+        },
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.00815114616717538,
+          "English": 0.006318639868490612,
+          "QA": 0.003887176825769789,
+          "math": 0.0039140156807209335
+        },
+        "fixed": 66,
+        "groups": {
+          "boundary": {
+            "broken": 0,
+            "contribution": 2.9117730573184444e-06,
+            "fixed": 0,
+            "gain": 0.001987770407129391,
+            "targets": 24
+          },
+          "far": {
+            "broken": 0,
+            "contribution": 0.00048463288296281357,
+            "fixed": 6,
+            "gain": 0.008393472679136087,
+            "targets": 946
+          },
+          "inside": {
+            "broken": 42,
+            "contribution": 0.006915218547723343,
+            "fixed": 60,
+            "gain": 0.007993434505848685,
+            "targets": 14174
+          },
+          "unseen": {
+            "broken": 2,
+            "contribution": -0.0018350185682042956,
+            "fixed": 0,
+            "gain": -0.024245922759241274,
+            "targets": 1240
+          }
+        },
+        "left": "C2",
+        "losses": 13,
+        "mean": 0.005567744635539179,
+        "pointwise": [
+          0.003698697227617987,
+          0.0075371267930160754
+        ],
+        "right": "E",
+        "sd": 0.0009755662243450424,
+        "simultaneous": [
+          0.0029133582703766542,
+          0.008222131000701703
+        ],
+        "ties": 0,
+        "wins": 51
+      },
+      {
+        "broken": 10,
+        "by_domain": {
+          "Chinese": {
+            "broken": 1,
+            "fixed": 3,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": -1.9814933689391208e-06,
+                "fixed": 0,
+                "gain": -0.001352699473195773,
+                "targets": 6
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.00012493522274642643,
+                "fixed": 0,
+                "gain": 0.001705782241231209,
+                "targets": 300
+              },
+              "inside": {
+                "broken": 1,
+                "contribution": 0.000454516165553222,
+                "fixed": 2,
+                "gain": 0.0005473972990608637,
+                "targets": 3401
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": -0.00012522539488613962,
+                "fixed": 1,
+                "gain": -0.0013185686824000718,
+                "targets": 389
+              }
+            },
+            "losses": 4,
+            "ties": 0,
+            "wins": 12
+          },
+          "English": {
+            "broken": 6,
+            "fixed": 3,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 1.4160359886249098e-06,
+                "fixed": 0,
+                "gain": 0.0006444537121564034,
+                "targets": 9
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 4.1499857186870994e-05,
+                "fixed": 0,
+                "gain": 0.0005430780033144523,
+                "targets": 313
+              },
+              "inside": {
+                "broken": 6,
+                "contribution": 0.000403298099774405,
+                "fixed": 3,
+                "gain": 0.0004895995900047311,
+                "targets": 3374
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": -9.370872886726729e-05,
+                "fixed": 0,
+                "gain": -0.000959577383600817,
+                "targets": 400
+              }
+            },
+            "losses": 6,
+            "ties": 0,
+            "wins": 10
+          },
+          "QA": {
+            "broken": 1,
+            "fixed": 2,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 3.46297508160235e-06,
+                "fixed": 0,
+                "gain": 0.0023640576557072044,
+                "targets": 6
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 1.684852942090734e-05,
+                "fixed": 0,
+                "gain": 0.0005391529414690349,
+                "targets": 128
+              },
+              "inside": {
+                "broken": 1,
+                "contribution": 0.0004345930790651708,
+                "fixed": 2,
+                "gain": 0.0004647763059663028,
+                "targets": 3830
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": -5.6907469356638234e-05,
+                "fixed": 0,
+                "gain": -0.0017658560188241682,
+                "targets": 132
+              }
+            },
+            "losses": 5,
+            "ties": 0,
+            "wins": 11
+          },
+          "math": {
+            "broken": 2,
+            "fixed": 5,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": -1.4430638659081128e-06,
+                "fixed": 0,
+                "gain": -0.00197026319825321,
+                "targets": 3
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 2.0047014727315958e-05,
+                "fixed": 0,
+                "gain": 0.00040054913328334713,
+                "targets": 205
+              },
+              "inside": {
+                "broken": 2,
+                "contribution": 0.0009048390820330608,
+                "fixed": 5,
+                "gain": 0.0010384479910359812,
+                "targets": 3569
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": -0.00021322475121655625,
+                "fixed": 0,
+                "gain": -0.002737832542266503,
+                "targets": 319
+              }
+            },
+            "losses": 5,
+            "ties": 0,
+            "wins": 11
+          }
+        },
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.00045224450004456964,
+          "English": 0.0003525052640826336,
+          "QA": 0.0003979971142110423,
+          "math": 0.0007102182816779124
+        },
+        "fixed": 13,
+        "groups": {
+          "boundary": {
+            "broken": 0,
+            "contribution": 3.6361345884500654e-07,
+            "fixed": 0,
+            "gain": 0.0002482267879048578,
+            "targets": 24
+          },
+          "far": {
+            "broken": 0,
+            "contribution": 5.0832656020380173e-05,
+            "fixed": 0,
+            "gain": 0.000880382913570728,
+            "targets": 946
+          },
+          "inside": {
+            "broken": 10,
+            "contribution": 0.0005493116066064647,
+            "fixed": 12,
+            "gain": 0.0006349598816593987,
+            "targets": 14174
+          },
+          "unseen": {
+            "broken": 0,
+            "contribution": -0.00012226658608165036,
+            "fixed": 1,
+            "gain": -0.0016154965696465802,
+            "targets": 1240
+          }
+        },
+        "left": "C4",
+        "losses": 20,
+        "mean": 0.00047824129000403946,
+        "pointwise": [
+          0.00023745932907411998,
+          0.0007210929743976558
+        ],
+        "right": "E",
+        "sd": 0.00012300712275715178,
+        "simultaneous": [
+          0.0001435552160948471,
+          0.0008129273639132318
+        ],
+        "ties": 0,
+        "wins": 44
+      },
+      {
+        "broken": 0,
+        "by_domain": {
+          "Chinese": {
+            "broken": 0,
+            "fixed": 0,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 7.146302763251836e-08,
+                "fixed": 0,
+                "gain": 4.87854268637992e-05,
+                "targets": 6
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 2.2821101275345224e-08,
+                "fixed": 0,
+                "gain": 3.115841027460468e-07,
+                "targets": 300
+              },
+              "inside": {
+                "broken": 0,
+                "contribution": -1.2193594639664433e-05,
+                "fixed": 0,
+                "gain": -1.468537596120715e-05,
+                "targets": 3401
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": 3.1985265051848064e-06,
+                "fixed": 0,
+                "gain": 3.367908628595621e-05,
+                "targets": 389
+              }
+            },
+            "losses": 9,
+            "ties": 0,
+            "wins": 7
+          },
+          "English": {
+            "broken": 0,
+            "fixed": 0,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": -5.415490846562765e-07,
+                "fixed": 0,
+                "gain": -0.00024646500563912314,
+                "targets": 9
+              },
+              "far": {
+                "broken": 0,
+                "contribution": -3.7125548904595097e-06,
+                "fixed": 0,
+                "gain": -4.8583465914767256e-05,
+                "targets": 313
+              },
+              "inside": {
+                "broken": 0,
+                "contribution": 5.581049890723964e-06,
+                "fixed": 0,
+                "gain": 6.775335018495956e-06,
+                "targets": 3374
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": -2.120622264208687e-06,
+                "fixed": 0,
+                "gain": -2.1715171985496955e-05,
+                "targets": 400
+              }
+            },
+            "losses": 8,
+            "ties": 0,
+            "wins": 8
+          },
+          "QA": {
+            "broken": 0,
+            "fixed": 0,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": -6.022322540373375e-08,
+                "fixed": 0,
+                "gain": -4.111238854228224e-05,
+                "targets": 6
+              },
+              "far": {
+                "broken": 0,
+                "contribution": -1.4149587413095924e-06,
+                "fixed": 0,
+                "gain": -4.5278679721906957e-05,
+                "targets": 128
+              },
+              "inside": {
+                "broken": 0,
+                "contribution": -1.2980098764580347e-05,
+                "fixed": 0,
+                "gain": -1.3881588652668695e-05,
+                "targets": 3830
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": -1.9052008548536058e-06,
+                "fixed": 0,
+                "gain": -5.911895985969977e-05,
+                "targets": 132
+              }
+            },
+            "losses": 10,
+            "ties": 0,
+            "wins": 6
+          },
+          "math": {
+            "broken": 0,
+            "fixed": 0,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 4.222212678598055e-07,
+                "fixed": 0,
+                "gain": 0.0005764727710512544,
+                "targets": 3
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 5.467138060256919e-07,
+                "fixed": 0,
+                "gain": 1.09236085340548e-05,
+                "targets": 205
+              },
+              "inside": {
+                "broken": 0,
+                "contribution": -6.769863902106399e-06,
+                "fixed": 0,
+                "gain": -7.769504775294988e-06,
+                "targets": 3569
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": -3.4652868415831853e-06,
+                "fixed": 0,
+                "gain": -4.4494717564654313e-05,
+                "targets": 319
+              }
+            },
+            "losses": 7,
+            "ties": 0,
+            "wins": 9
+          }
+        },
+        "descriptive": false,
+        "domains": {
+          "Chinese": -8.900784005571763e-06,
+          "English": -7.936763486005098e-07,
+          "QA": -1.636048158614728e-05,
+          "math": -9.266215669804087e-06
+        },
+        "fixed": 0,
+        "groups": {
+          "boundary": {
+            "broken": 0,
+            "contribution": -2.702200364192159e-08,
+            "fixed": 0,
+            "gain": -1.844702115288514e-05,
+            "targets": 24
+          },
+          "far": {
+            "broken": 0,
+            "contribution": -1.1394946811170163e-06,
+            "fixed": 0,
+            "gain": -1.9735180608267647e-05,
+            "targets": 946
+          },
+          "inside": {
+            "broken": 0,
+            "contribution": -6.590626853906805e-06,
+            "fixed": 0,
+            "gain": -7.618232705969316e-06,
+            "targets": 14174
+          },
+          "unseen": {
+            "broken": 0,
+            "contribution": -1.073145863865168e-06,
+            "fixed": 0,
+            "gain": -1.4179372446424929e-05,
+            "targets": 1240
+          }
+        },
+        "left": "C8",
+        "losses": 34,
+        "mean": -8.83028940253091e-06,
+        "pointwise": [
+          -1.8538122470554542e-05,
+          5.243704657868029e-07
+        ],
+        "right": "E",
+        "sd": 4.878522884306194e-06,
+        "simultaneous": [
+          -2.2104103422619092e-05,
+          4.443524617557271e-06
+        ],
+        "ties": 0,
+        "wins": 30
+      },
+      {
+        "broken": 43,
+        "by_domain": {
+          "Chinese": {
+            "broken": 7,
+            "fixed": 12,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": -5.157873134080843e-06,
+                "fixed": 0,
+                "gain": -0.003521108059532522,
+                "targets": 6
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.001317249614971428,
+                "fixed": 1,
+                "gain": 0.017984848076409897,
+                "targets": 300
+              },
+              "inside": {
+                "broken": 6,
+                "contribution": 0.008471324878761982,
+                "fixed": 11,
+                "gain": 0.01020245419094651,
+                "targets": 3401
+              },
+              "unseen": {
+                "broken": 1,
+                "contribution": -0.0020845149534685185,
+                "fixed": 0,
+                "gain": -0.02194903148947828,
+                "targets": 389
+              }
+            },
+            "losses": 5,
+            "ties": 0,
+            "wins": 11
+          },
+          "English": {
+            "broken": 8,
+            "fixed": 22,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": -4.539305870025724e-06,
+                "fixed": 0,
+                "gain": -0.002065888538180596,
+                "targets": 9
+              },
+              "far": {
+                "broken": 0,
+                "contribution": -6.205661286903916e-05,
+                "fixed": 3,
+                "gain": -0.0008120890936472345,
+                "targets": 313
+              },
+              "inside": {
+                "broken": 8,
+                "contribution": 0.007806507075829635,
+                "fixed": 19,
+                "gain": 0.009477016295968638,
+                "targets": 3374
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": -0.0017737765526825919,
+                "fixed": 0,
+                "gain": -0.018163471899469742,
+                "targets": 400
+              }
+            },
+            "losses": 2,
+            "ties": 0,
+            "wins": 14
+          },
+          "QA": {
+            "broken": 16,
+            "fixed": 9,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 3.154632172619996e-05,
+                "fixed": 0,
+                "gain": 0.021535622298419172,
+                "targets": 6
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.0002114518265028881,
+                "fixed": 0,
+                "gain": 0.0067664584480924194,
+                "targets": 128
+              },
+              "inside": {
+                "broken": 15,
+                "contribution": 0.004125832468403588,
+                "fixed": 9,
+                "gain": 0.004412378535399764,
+                "targets": 3830
+              },
+              "unseen": {
+                "broken": 1,
+                "contribution": -0.0008796509050739287,
+                "fixed": 0,
+                "gain": -0.027295834145324334,
+                "targets": 132
+              }
+            },
+            "losses": 5,
+            "ties": 0,
+            "wins": 11
+          },
+          "math": {
+            "broken": 12,
+            "fixed": 19,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": -1.1656504328199643e-05,
+                "fixed": 0,
+                "gain": -0.015915013909435245,
+                "targets": 3
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.00026855607916445633,
+                "fixed": 2,
+                "gain": 0.0053658814646712835,
+                "targets": 205
+              },
+              "inside": {
+                "broken": 11,
+                "contribution": 0.005059963341472307,
+                "fixed": 17,
+                "gain": 0.0058071195983946675,
+                "targets": 3569
+              },
+              "unseen": {
+                "broken": 1,
+                "contribution": -0.002113065517265542,
+                "fixed": 0,
+                "gain": -0.027132026202882947,
+                "targets": 319
+              }
+            },
+            "losses": 2,
+            "ties": 0,
+            "wins": 14
+          }
+        },
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.007698901667130812,
+          "English": 0.005966134604407978,
+          "QA": 0.0034891797115587466,
+          "math": 0.0032037973990430217
+        },
+        "fixed": 62,
+        "groups": {
+          "boundary": {
+            "broken": 0,
+            "contribution": 2.548159598473438e-06,
+            "fixed": 0,
+            "gain": 0.0017395436192245335,
+            "targets": 24
+          },
+          "far": {
+            "broken": 0,
+            "contribution": 0.0004338002269424333,
+            "fixed": 6,
+            "gain": 0.0075130897655653565,
+            "targets": 946
+          },
+          "inside": {
+            "broken": 40,
+            "contribution": 0.006365906941116878,
+            "fixed": 56,
+            "gain": 0.007358474624189286,
+            "targets": 14174
+          },
+          "unseen": {
+            "broken": 3,
+            "contribution": -0.0017127519821226451,
+            "fixed": 0,
+            "gain": -0.022630426189594693,
+            "targets": 1240
+          }
+        },
+        "left": "C2",
+        "losses": 14,
+        "mean": 0.005089503345535139,
+        "pointwise": [
+          0.0033785653372018476,
+          0.006892153247524274
+        ],
+        "right": "C4",
+        "sd": 0.0008977242753268853,
+        "simultaneous": [
+          0.0026469146041066577,
+          0.007532092086963621
+        ],
+        "ties": 0,
+        "wins": 50
+      },
+      {
+        "broken": 76,
+        "by_domain": {
+          "Chinese": {
+            "broken": 22,
+            "fixed": 23,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 0.00017228029203552992,
+                "fixed": 0,
+                "gain": 0.1176100126962551,
+                "targets": 6
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.008036618504374319,
+                "fixed": 4,
+                "gain": 0.10972663131305736,
+                "targets": 300
+              },
+              "inside": {
+                "broken": 22,
+                "contribution": 0.0010398260944193966,
+                "fixed": 18,
+                "gain": 0.0012523162842522342,
+                "targets": 3401
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": -0.003708169518433658,
+                "fixed": 1,
+                "gain": -0.039045404492298874,
+                "targets": 389
+              }
+            },
+            "losses": 9,
+            "ties": 0,
+            "wins": 7
+          },
+          "English": {
+            "broken": 15,
+            "fixed": 31,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 0.000125730210079089,
+                "fixed": 0,
+                "gain": 0.057221215609327615,
+                "targets": 9
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.0049680129767464935,
+                "fixed": 4,
+                "gain": 0.06501271933787105,
+                "targets": 313
+              },
+              "inside": {
+                "broken": 15,
+                "contribution": 0.00041461209720801266,
+                "fixed": 27,
+                "gain": 0.0005033346621707231,
+                "targets": 3374
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": -0.0033502192300276664,
+                "fixed": 0,
+                "gain": -0.03430624491548331,
+                "targets": 400
+              }
+            },
+            "losses": 9,
+            "ties": 0,
+            "wins": 7
+          },
+          "QA": {
+            "broken": 20,
+            "fixed": 17,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 0.00025653445798643024,
+                "fixed": 0,
+                "gain": 0.17512752331873638,
+                "targets": 6
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.0030073567919787375,
+                "fixed": 1,
+                "gain": 0.0962354173433196,
+                "targets": 128
+              },
+              "inside": {
+                "broken": 19,
+                "contribution": 0.0014075287256309162,
+                "fixed": 16,
+                "gain": 0.0015052839843823062,
+                "targets": 3830
+              },
+              "unseen": {
+                "broken": 1,
+                "contribution": -0.0014552947353668414,
+                "fixed": 0,
+                "gain": -0.04515823663683775,
+                "targets": 132
+              }
+            },
+            "losses": 6,
+            "ties": 0,
+            "wins": 10
+          },
+          "math": {
+            "broken": 19,
+            "fixed": 19,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 2.072904781025391e-05,
+                "fixed": 1,
+                "gain": 0.028302059943600005,
+                "targets": 3
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.004153626831562471,
+                "fixed": 4,
+                "gain": 0.08299149025404821,
+                "targets": 205
+              },
+              "inside": {
+                "broken": 18,
+                "contribution": 0.001184777758807072,
+                "fixed": 14,
+                "gain": 0.0013597225273392455,
+                "targets": 3569
+              },
+              "unseen": {
+                "broken": 1,
+                "contribution": -0.002921028451011212,
+                "fixed": 0,
+                "gain": -0.03750637158414396,
+                "targets": 319
+              }
+            },
+            "losses": 6,
+            "ties": 0,
+            "wins": 10
+          }
+        },
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.005540555372395589,
+          "English": 0.0021581360540059297,
+          "QA": 0.003216125240229243,
+          "math": 0.002438105187168585
+        },
+        "fixed": 90,
+        "groups": {
+          "boundary": {
+            "broken": 0,
+            "contribution": 0.00014381850197782577,
+            "fixed": 1,
+            "gain": 0.09818009735019573,
+            "targets": 24
+          },
+          "far": {
+            "broken": 0,
+            "contribution": 0.005041403776165505,
+            "fixed": 13,
+            "gain": 0.08731327639397002,
+            "targets": 946
+          },
+          "inside": {
+            "broken": 74,
+            "contribution": 0.0010116861690163494,
+            "fixed": 75,
+            "gain": 0.0011694275570173465,
+            "targets": 14174
+          },
+          "unseen": {
+            "broken": 2,
+            "contribution": -0.002858677983709844,
+            "fixed": 1,
+            "gain": -0.03777143555250168,
+            "targets": 1240
+          }
+        },
+        "left": "P",
+        "losses": 30,
+        "mean": 0.0033382304634498364,
+        "pointwise": [
+          0.0003237140319231184,
+          0.007102782107536059
+        ],
+        "right": "E",
+        "sd": 0.001746227330898953,
+        "simultaneous": [
+          -0.001413022605734881,
+          0.008089483532634554
+        ],
+        "ties": 0,
+        "wins": 34
+      },
+      {
+        "broken": 88,
+        "by_domain": {
+          "Chinese": {
+            "broken": 17,
+            "fixed": 21,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 0.00011916370418280862,
+                "fixed": 0,
+                "gain": 0.08134908872213069,
+                "targets": 6
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.0060921459598322,
+                "fixed": 4,
+                "gain": 0.08317809950490897,
+                "targets": 300
+              },
+              "inside": {
+                "broken": 17,
+                "contribution": 0.007826869047391572,
+                "fixed": 16,
+                "gain": 0.009426302739816489,
+                "targets": 3401
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": -0.0033945685021542996,
+                "fixed": 1,
+                "gain": -0.03574332284016455,
+                "targets": 389
+              }
+            },
+            "losses": 5,
+            "ties": 0,
+            "wins": 11
+          },
+          "English": {
+            "broken": 17,
+            "fixed": 36,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 3.2079706977349454e-05,
+                "fixed": 0,
+                "gain": 0.014599831086580374,
+                "targets": 9
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.0016765130133128338,
+                "fixed": 4,
+                "gain": 0.021939288506483603,
+                "targets": 313
+              },
+              "inside": {
+                "broken": 17,
+                "contribution": 0.007869320797025507,
+                "fixed": 32,
+                "gain": 0.009553271483288819,
+                "targets": 3374
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": -0.006023804410279533,
+                "fixed": 0,
+                "gain": -0.06168375716126242,
+                "targets": 400
+              }
+            },
+            "losses": 10,
+            "ties": 0,
+            "wins": 6
+          },
+          "QA": {
+            "broken": 34,
+            "fixed": 25,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 0.00022670175595490864,
+                "fixed": 0,
+                "gain": 0.15476173206521762,
+                "targets": 6
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.0012736276668070604,
+                "fixed": 1,
+                "gain": 0.04075608533782593,
+                "targets": 128
+              },
+              "inside": {
+                "broken": 33,
+                "contribution": 0.009651218860922564,
+                "fixed": 24,
+                "gain": 0.010321512390166794,
+                "targets": 3830
+              },
+              "unseen": {
+                "broken": 1,
+                "contribution": -0.002418157238758325,
+                "fixed": 0,
+                "gain": -0.07503615189359165,
+                "targets": 132
+              }
+            },
+            "losses": 1,
+            "ties": 0,
+            "wins": 15
+          },
+          "math": {
+            "broken": 20,
+            "fixed": 30,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 4.8085182275891495e-06,
+                "fixed": 0,
+                "gain": 0.006565230220068385,
+                "targets": 3
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.002814286138477337,
+                "fixed": 4,
+                "gain": 0.05623080986928376,
+                "targets": 205
+              },
+              "inside": {
+                "broken": 19,
+                "contribution": 0.007074945661754747,
+                "fixed": 26,
+                "gain": 0.0081196350323753,
+                "targets": 3569
+              },
+              "unseen": {
+                "broken": 1,
+                "contribution": -0.003530182693554288,
+                "fixed": 0,
+                "gain": -0.04532798844137418,
+                "targets": 319
+              }
+            },
+            "losses": 4,
+            "ties": 0,
+            "wins": 12
+          }
+        },
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.010643610209252283,
+          "English": 0.0035541091070361557,
+          "QA": 0.008733391044926207,
+          "math": 0.006363857624905385
+        },
+        "fixed": 112,
+        "groups": {
+          "boundary": {
+            "broken": 0,
+            "contribution": 9.568842133566397e-05,
+            "fixed": 0,
+            "gain": 0.06532329563181327,
+            "targets": 24
+          },
+          "far": {
+            "broken": 0,
+            "contribution": 0.002964143194607358,
+            "fixed": 13,
+            "gain": 0.051336704123094025,
+            "targets": 946
+          },
+          "inside": {
+            "broken": 86,
+            "contribution": 0.0081055885917736,
+            "fixed": 98,
+            "gain": 0.00936940620062217,
+            "targets": 14174
+          },
+          "unseen": {
+            "broken": 2,
+            "contribution": -0.003841678211186612,
+            "fixed": 1,
+            "gain": -0.050759722429097945,
+            "targets": 1240
+          }
+        },
+        "left": "L",
+        "losses": 20,
+        "mean": 0.007323741996530007,
+        "pointwise": [
+          0.00376468278844555,
+          0.011587583921805292
+        ],
+        "right": "E",
+        "sd": 0.001990552654421553,
+        "simultaneous": [
+          0.0019077121123651352,
+          0.012739771880694879
+        ],
+        "ties": 0,
+        "wins": 44
+      },
+      {
+        "broken": 90,
+        "by_domain": {
+          "Chinese": {
+            "broken": 19,
+            "fixed": 20,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 0.00013864264833478478,
+                "fixed": 0,
+                "gain": 0.0946467145965464,
+                "targets": 6
+              },
+              "far": {
+                "broken": 1,
+                "contribution": 0.0057211521068463046,
+                "fixed": 4,
+                "gain": 0.07811279676547488,
+                "targets": 300
+              },
+              "inside": {
+                "broken": 18,
+                "contribution": 0.008194950558744755,
+                "fixed": 15,
+                "gain": 0.009869602319499711,
+                "targets": 3401
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": -0.0034205439965503273,
+                "fixed": 1,
+                "gain": -0.03601683344439625,
+                "targets": 389
+              }
+            },
+            "losses": 4,
+            "ties": 0,
+            "wins": 12
+          },
+          "English": {
+            "broken": 17,
+            "fixed": 31,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 2.184370363253062e-05,
+                "fixed": 0,
+                "gain": 0.009941312230982824,
+                "targets": 9
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.00200302630808159,
+                "fixed": 3,
+                "gain": 0.026212127022051734,
+                "targets": 313
+              },
+              "inside": {
+                "broken": 17,
+                "contribution": 0.007973774492716622,
+                "fixed": 28,
+                "gain": 0.009680077155354856,
+                "targets": 3374
+              },
+              "unseen": {
+                "broken": 0,
+                "contribution": -0.006107916972787203,
+                "fixed": 0,
+                "gain": -0.06254506980134096,
+                "targets": 400
+              }
+            },
+            "losses": 10,
+            "ties": 0,
+            "wins": 6
+          },
+          "QA": {
+            "broken": 32,
+            "fixed": 24,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 0.00019200918103492504,
+                "fixed": 0,
+                "gain": 0.13107826758650884,
+                "targets": 6
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.0011777160152678565,
+                "fixed": 1,
+                "gain": 0.03768691248857141,
+                "targets": 128
+              },
+              "inside": {
+                "broken": 31,
+                "contribution": 0.009349282968510432,
+                "fixed": 23,
+                "gain": 0.009998606537602801,
+                "targets": 3830
+              },
+              "unseen": {
+                "broken": 1,
+                "contribution": -0.002399756563791093,
+                "fixed": 0,
+                "gain": -0.07446517337339634,
+                "targets": 132
+              }
+            },
+            "losses": 1,
+            "ties": 0,
+            "wins": 15
+          },
+          "math": {
+            "broken": 22,
+            "fixed": 34,
+            "groups": {
+              "boundary": {
+                "broken": 0,
+                "contribution": 7.3633728162458015e-06,
+                "fixed": 1,
+                "gain": 0.010053458351780934,
+                "targets": 3
+              },
+              "far": {
+                "broken": 0,
+                "contribution": 0.0026140847891835558,
+                "fixed": 4,
+                "gain": 0.05223068925119924,
+                "targets": 205
+              },
+              "inside": {
+                "broken": 21,
+                "contribution": 0.007308057710733914,
+                "fixed": 29,
+                "gain": 0.008387168501867782,
+                "targets": 3569
+              },
+              "unseen": {
+                "broken": 1,
+                "contribution": -0.0035555289636730438,
+                "fixed": 0,
+                "gain": -0.04565343772791469,
+                "targets": 319
+              }
+            },
+            "losses": 4,
+            "ties": 0,
+            "wins": 12
+          }
+        },
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.010634201317375518,
+          "English": 0.003890727531643539,
+          "QA": 0.00831925160102212,
+          "math": 0.006373976909060672
+        },
+        "fixed": 109,
+        "groups": {
+          "boundary": {
+            "broken": 0,
+            "contribution": 8.996472645462155e-05,
+            "fixed": 1,
+            "gain": 0.06141591992635498,
+            "targets": 24
+          },
+          "far": {
+            "broken": 1,
+            "contribution": 0.002878994804844827,
+            "fixed": 12,
+            "gain": 0.049861998818792434,
+            "targets": 946
+          },
+          "inside": {
+            "broken": 87,
+            "contribution": 0.008206516432676432,
+            "fixed": 95,
+            "gain": 0.0094860706387026,
+            "targets": 14174
+          },
+          "unseen": {
+            "broken": 2,
+            "contribution": -0.003870936624200417,
+            "fixed": 1,
+            "gain": -0.051146311008790024,
+            "targets": 1240
+          }
+        },
+        "left": "R",
+        "losses": 19,
+        "mean": 0.007304539339775463,
+        "pointwise": [
+          0.0037152874454400766,
+          0.011581853168252288
+        ],
+        "right": "E",
+        "sd": 0.002004520067296957,
+        "simultaneous": [
+          0.0018505059768432128,
+          0.012758572702707712
+        ],
+        "ties": 0,
+        "wins": 45
+      },
+      {
+        "broken": 0,
+        "by_domain": {
+          "Chinese": {
+            "broken": 0,
+            "denominator": 4096,
+            "fixed": 4,
+            "losses": 2,
+            "targets": 300,
+            "ties": 1,
+            "wins": 13
+          },
+          "English": {
+            "broken": 0,
+            "denominator": 4096,
+            "fixed": 4,
+            "losses": 3,
+            "targets": 313,
+            "ties": 0,
+            "wins": 13
+          },
+          "QA": {
+            "broken": 0,
+            "denominator": 4096,
+            "fixed": 1,
+            "losses": 3,
+            "targets": 128,
+            "ties": 1,
+            "wins": 12
+          },
+          "math": {
+            "broken": 0,
+            "denominator": 4096,
+            "fixed": 4,
+            "losses": 5,
+            "targets": 205,
+            "ties": 1,
+            "wins": 10
+          }
+        },
+        "denominator": 16384,
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.008036618504374319,
+          "English": 0.0049680129767464935,
+          "QA": 0.0030073567919787375,
+          "math": 0.004153626831562471
+        },
+        "fixed": 13,
+        "group": "far",
+        "left": "P",
+        "losses": 13,
+        "mean": 0.005041403776165506,
+        "pointwise": [
+          0.002892777666958732,
+          0.007948698085190114
+        ],
+        "right": "E",
+        "sd": 0.00131607785586611,
+        "simultaneous": [
+          0.0014605304034237903,
+          0.008622277148907221
+        ],
+        "targets": 946,
+        "ties": 3,
+        "wins": 48
+      },
+      {
+        "broken": 0,
+        "by_domain": {
+          "Chinese": {
+            "broken": 0,
+            "denominator": 4096,
+            "fixed": 4,
+            "losses": 3,
+            "targets": 300,
+            "ties": 1,
+            "wins": 12
+          },
+          "English": {
+            "broken": 0,
+            "denominator": 4096,
+            "fixed": 4,
+            "losses": 9,
+            "targets": 313,
+            "ties": 0,
+            "wins": 7
+          },
+          "QA": {
+            "broken": 0,
+            "denominator": 4096,
+            "fixed": 1,
+            "losses": 7,
+            "targets": 128,
+            "ties": 1,
+            "wins": 8
+          },
+          "math": {
+            "broken": 0,
+            "denominator": 4096,
+            "fixed": 4,
+            "losses": 5,
+            "targets": 205,
+            "ties": 1,
+            "wins": 10
+          }
+        },
+        "denominator": 16384,
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.0060921459598322,
+          "English": 0.001676513013312834,
+          "QA": 0.0012736276668070604,
+          "math": 0.002814286138477337
+        },
+        "fixed": 13,
+        "group": "far",
+        "left": "L",
+        "losses": 24,
+        "mean": 0.002964143194607358,
+        "pointwise": [
+          0.0010506212885047674,
+          0.005635652268640943
+        ],
+        "right": "E",
+        "sd": 0.0012016077652506978,
+        "simultaneous": [
+          -0.0003052722369244099,
+          0.006233558626139125
+        ],
+        "targets": 946,
+        "ties": 3,
+        "wins": 37
+      },
+      {
+        "broken": 1,
+        "by_domain": {
+          "Chinese": {
+            "broken": 1,
+            "denominator": 4096,
+            "fixed": 4,
+            "losses": 3,
+            "targets": 300,
+            "ties": 1,
+            "wins": 12
+          },
+          "English": {
+            "broken": 0,
+            "denominator": 4096,
+            "fixed": 3,
+            "losses": 6,
+            "targets": 313,
+            "ties": 0,
+            "wins": 10
+          },
+          "QA": {
+            "broken": 0,
+            "denominator": 4096,
+            "fixed": 1,
+            "losses": 7,
+            "targets": 128,
+            "ties": 1,
+            "wins": 8
+          },
+          "math": {
+            "broken": 0,
+            "denominator": 4096,
+            "fixed": 4,
+            "losses": 6,
+            "targets": 205,
+            "ties": 1,
+            "wins": 9
+          }
+        },
+        "denominator": 16384,
+        "descriptive": false,
+        "domains": {
+          "Chinese": 0.0057211521068463046,
+          "English": 0.00200302630808159,
+          "QA": 0.0011777160152678565,
+          "math": 0.0026140847891835558
+        },
+        "fixed": 12,
+        "group": "far",
+        "left": "R",
+        "losses": 22,
+        "mean": 0.0028789948048448264,
+        "pointwise": [
+          0.0009834920568681286,
+          0.005458527460678291
+        ],
+        "right": "E",
+        "sd": 0.001168274611096337,
+        "simultaneous": [
+          -0.0002997255332250928,
+          0.006057715142914746
+        ],
+        "targets": 946,
+        "ties": 3,
+        "wins": 39
+      }
+    ],
+    "interactions": [],
+    "losses": [
+      {
+        "by_domain": {
+          "Chinese": 1839,
+          "English": 1716,
+          "QA": 2197,
+          "math": 2087
+        },
+        "correct": 7839,
+        "domains": {
+          "Chinese": 3.5099655350981065,
+          "English": 3.3417468502999315,
+          "QA": 2.1848973201727384,
+          "math": 2.5280642718963593
+        },
+        "mean": 2.891168494366784,
+        "path": "O"
+      },
+      {
+        "by_domain": {
+          "Chinese": 1847,
+          "English": 1724,
+          "QA": 2187,
+          "math": 2097
+        },
+        "correct": 7855,
+        "domains": {
+          "Chinese": 3.5079640163400905,
+          "English": 3.341142222128223,
+          "QA": 2.181815245350382,
+          "math": 2.5237152884390834
+        },
+        "mean": 2.8886591930644445,
+        "path": "D"
+      },
+      {
+        "by_domain": {
+          "Chinese": 1826,
+          "English": 1725,
+          "QA": 2193,
+          "math": 2099
+        },
+        "correct": 7843,
+        "domains": {
+          "Chinese": 3.498239826388548,
+          "English": 3.3351237184285427,
+          "QA": 2.179317349962333,
+          "math": 2.5219932614003273
+        },
+        "mean": 2.8836685390449377,
+        "path": "T"
+      },
+      {
+        "by_domain": {
+          "Chinese": 1820,
+          "English": 1714,
+          "QA": 2196,
+          "math": 2082
+        },
+        "correct": 7812,
+        "domains": {
+          "Chinese": 3.523630925690955,
+          "English": 3.3448999614477932,
+          "QA": 2.182578084596723,
+          "math": 2.530813949186666
+        },
+        "mean": 2.895480730230534,
+        "path": "C1"
+      },
+      {
+        "by_domain": {
+          "Chinese": 1827,
+          "English": 1721,
+          "QA": 2196,
+          "math": 2094
+        },
+        "correct": 7838,
+        "domains": {
+          "Chinese": 3.501185163058707,
+          "English": 3.337502557410822,
+          "QA": 2.1778879337751693,
+          "math": 2.522743039323312
+        },
+        "mean": 2.8848296733920025,
+        "path": "C2"
+      },
+      {
+        "by_domain": {
+          "Chinese": 1832,
+          "English": 1735,
+          "QA": 2189,
+          "math": 2101
+        },
+        "correct": 7857,
+        "domains": {
+          "Chinese": 3.4934862613915763,
+          "English": 3.331536422806414,
+          "QA": 2.1743987540636107,
+          "math": 2.5195392419242695
+        },
+        "mean": 2.8797401700464675,
+        "path": "C4"
+      },
+      {
+        "by_domain": {
+          "Chinese": 1834,
+          "English": 1732,
+          "QA": 2190,
+          "math": 2104
+        },
+        "correct": 7860,
+        "domains": {
+          "Chinese": 3.4930251161075256,
+          "English": 3.331183123865983,
+          "QA": 2.1739843964678136,
+          "math": 2.5188197574269218
+        },
+        "mean": 2.879253098467061,
+        "path": "C8"
+      },
+      {
+        "by_domain": {
+          "Chinese": 1834,
+          "English": 1732,
+          "QA": 2190,
+          "math": 2104
+        },
+        "correct": 7860,
+        "domains": {
+          "Chinese": 3.4930340168915315,
+          "English": 3.3311839175423312,
+          "QA": 2.1740007569494,
+          "math": 2.518829023642591
+        },
+        "mean": 2.879261928756464,
+        "path": "E"
+      },
+      {
+        "by_domain": {
+          "Chinese": 1833,
+          "English": 1716,
+          "QA": 2193,
+          "math": 2104
+        },
+        "correct": 7846,
+        "domains": {
+          "Chinese": 3.498574572263927,
+          "English": 3.333342053596337,
+          "QA": 2.1772168821896294,
+          "math": 2.5212671288297597
+        },
+        "mean": 2.8826001592199137,
+        "path": "P"
+      },
+      {
+        "by_domain": {
+          "Chinese": 1830,
+          "English": 1713,
+          "QA": 2199,
+          "math": 2094
+        },
+        "correct": 7836,
+        "domains": {
+          "Chinese": 3.5036776271007835,
+          "English": 3.334738026649368,
+          "QA": 2.182734147994326,
+          "math": 2.525192881267497
+        },
+        "mean": 2.8865856707529938,
+        "path": "L"
+      },
+      {
+        "by_domain": {
+          "Chinese": 1833,
+          "English": 1718,
+          "QA": 2198,
+          "math": 2092
+        },
+        "correct": 7841,
+        "domains": {
+          "Chinese": 3.503668218208907,
+          "English": 3.335074645073975,
+          "QA": 2.1823200085504224,
+          "math": 2.525203000551652
+        },
+        "mean": 2.8865664680962393,
+        "path": "R"
+      }
+    ],
+    "seed": 177313,
+    "targets": 16384
+  },
+  "independent": {
+    "constant": 0,
+    "critical": 2.720867429522351,
+    "effects": 14,
+    "maximum": 1.5612511283791264e-17
+  },
+  "linked_targets": "b3f2dfcceaaa136553b8755f9e5b7d0d74e98ad469f3908dede69779f44db772",
+  "panel_digest": "f437ea474c7c73c4ac3ee4ff7ea3d2e1ca56430ec136b69ebcb469181ee38501",
+  "records": "00aab75f2227825e238a2edb97166d81bee60b9cb1d038d517392ef945a6f2a3",
+  "reducer": "b0337258c4682458df9885803ea2437cac331a552ad9f850c76a8dc72c1531a4",
+  "verification": {
+    "clipped": {
+      "C1": 0,
+      "C2": 0,
+      "C4": 0,
+      "C8": 0,
+      "D": 0,
+      "E": 0,
+      "L": 0,
+      "O": 0,
+      "P": 0,
+      "R": 0,
+      "T": 0
+    },
+    "direct": 64,
+    "edits": 70,
+    "entries": 516668,
+    "maxima": {
+      "compat_all": 0.0,
+      "compatibility_max_error": 5.502542865798432e-15,
+      "direct_max_error": 1.509903313490213e-14,
+      "full_bytes": 6015988,
+      "normalization": 1.1102230246251565e-15,
+      "rotation_bytes": 9943040,
+      "short_bytes": 2894980
+    },
+    "worst": {
+      "prefix": 0.0,
+      "replay": 0.0,
+      "signal_prefix": 0.0
+    }
+  }
+}
