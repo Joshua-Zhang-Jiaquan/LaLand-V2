@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+[Constructed interruption](../../experiments/icml2027/interrupted/DESIGN.md) fixes an assignment of 22 distractor openings per history and nine paired controls before scoring. The minimum relevant lag is 274,177 tokens. The neural forecast remains at 4K.
+
 [Selective precision](../../experiments/icml2027/sparse_keys/DESIGN.md) will test a second read at half the key-byte lookups of a complete scan. The controls include reading the first 80 bytes everywhere and refining a fixed fraction without ranking.
 
 [January 2 research decisions](../../LONG_GOAL.md) · [Working paper](../../paper/icml2027/main.pdf) · [Daily evidence](DAY-2027-01-02.md) · [Earlier updates](DEVELOPMENT-LOG.md)
