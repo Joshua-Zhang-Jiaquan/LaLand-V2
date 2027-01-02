@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[A 4K decoder can recover much of the bounded reader's 16K performance](../../experiments/icml2027/sketch_local/README.md)** · Extending lexical memory alone saved 0.07988 nats and added 182 hits. The gap to full-window bounded feedback was 0.01196. The gap to full contextual memory remained 0.32930.
+
 **[The first semantic lookup helped, revising its address remains unproven](../../experiments/icml2027/sketch_trial/README.md)** · On 64 histories, one lookup saved 0.04178 nats over lexical memory. Feedback saved only 0.00032 over a second fixed query. The full contextual reader retained a 0.31734 lead.
 
 **[Freeze the test of online trust in distant evidence](../../experiments/icml2027/vote_state/DESIGN.md)** · Update the share given to distant words from previously accepted predictions. Compare the same rule on 240 ordinary histories and 40 packed histories. No additional model pass or new training is involved.

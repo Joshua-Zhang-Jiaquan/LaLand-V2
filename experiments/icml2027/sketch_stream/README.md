@@ -6,6 +6,18 @@ and 4,096 local context codes. The decoder starts fresh on the 4,096-token
 crop. All native scores, including scores for older lexical candidates, must
 come from that short pass.
 
+## Verified shared-index measurements
+
+[All checks and timings](TABLES.md) · [Reader comparison](../sketch_local/README.md) · [Clock aggregation](../sketch_stream_report/__init__.py)
+
+All 64 development documents passed comparison with the reference implementation. The discrete results agreed on 16,384 accepted targets, and maximum continuous error stayed below 10⁻¹². The shared index occupies 7,333,976 bytes for this layout. This saves 6,187,056 bytes compared with storing both reference indexes. The [inventory](TABLES.md#storage-per-request) separates model inputs, the trace resolver, coefficients and temporary working storage.
+
+We timed one replay each on the first 16 documents, with four per domain. The median was **846.42 ms of process CPU** and 3,045.47 ms elapsed on a shared host. The timed stage begins with accepted IDs, 4K states and native scores in memory. It includes constructing both parts of the index and consuming 256 predictions. It excludes the decoder, disk input and full vocabulary scoring. No full request speedup follows from these timings.
+
+The two lexical scoring phases consumed 4.466 CPU seconds across all 16 replays, the first and second semantic predictions together used 4.442 seconds and combining the corrections used 1.600 seconds. All three retrievals together used 0.599 seconds. Optimize repeated candidate scoring first and retest against both numerical and prefix controls.
+
+Repeating the reduction of the same clocks produced identical bytes. The private timing summary has SHA-256 `42a0b67f392c54b7345aeb4513e254977cfbf14fa85675b4da9c9e7feb877e17`. The linked measurement receipt has SHA-256 `c9d7a139aa6d5de68b24ae6cea16d210a72d28e93e6a02dcc7f5fdd7b348edc1`. The public table contains aggregate times only.
+
 ## Prediction and acceptance
 
 Use the original fitted transform and the four frozen FP64 heads. The F head
