@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 import math
 from pathlib import Path
+from typing import NamedTuple
 
 
 HERE = Path(__file__).resolve().parent
@@ -26,6 +27,16 @@ FORECASTS = ("native", "edit", "complete", "cache", "shared", "context_alternati
 PAIRS = (tuple((ARM, b) for b in FORECASTS if b != ARM)
          + tuple((h + ".final", h + ".initial") for h in HEADS[:-1]))
 TESTS = {a + " vs " + b: (a, b) for a, b in PAIRS}
+
+
+class Panel(NamedTuple):
+    documents: int
+    study: str
+    source: str
+    inputs: str
+
+
+FIRST = Panel(DOCS, STUDY, SOURCE, PRIMARY)
 
 
 def require(ok, message):
@@ -64,14 +75,15 @@ def entries():
             json.loads(pinned("mix-fixed-primary.json", FIXED)))
 
 
-def records(report, fixed):
+def records(report, fixed, panel=FIRST):
+    total = panel.documents * WIDTH
     keys(report, ("id", "source", "reader", "documents", "records", "accuracy",
                   "loss", "errors", "mean_seconds", "maximum"))
-    require(report["id"] == STUDY and report["source"] == SOURCE and report["reader"] == ARM
-            and count(report["documents"], DOCS) == DOCS, "different source or panel")
+    require(report["id"] == panel.study and report["source"] == panel.source and report["reader"] == ARM
+            and count(report["documents"], panel.documents) == panel.documents, "different source or panel")
     keys(fixed, ("protocol", "inputs", "n", "means", "loss"))
-    require(fixed["protocol"] == CHECK and fixed["inputs"] == PRIMARY
-            and count(fixed["n"], DOCS) == DOCS, "different fixed comparison")
+    require(fixed["protocol"] == CHECK and fixed["inputs"] == panel.inputs
+            and count(fixed["n"], panel.documents) == panel.documents, "different fixed comparison")
     keys(fixed["means"], FORECASTS)
     keys(fixed["loss"], TESTS)
     times = report["mean_seconds"]
@@ -81,34 +93,35 @@ def records(report, fixed):
     keys(scores, FORECASTS)
     for key, rec in scores.items():
         keys(rec, ("right", "accuracy", "nll"))
-        hits = count(rec["right"], N)
-        require(number(rec["accuracy"]) == hits / N, "incorrect hit fraction")
+        hits = count(rec["right"], total)
+        require(number(rec["accuracy"]) == hits / total, "incorrect hit fraction")
         # A wrong argmax leaves at most half of the probability on the target.
-        require(number(rec["nll"]) >= (1 - hits / N) * math.log(2), "impossible NLL")
+        require(number(rec["nll"]) >= (1 - hits / total) * math.log(2), "impossible NLL")
     gap = max(abs(v["nll"] - number(fixed["means"][k])) for k, v in scores.items())
     require(gap <= 4.2e-10 and gap <= number(report["maximum"]) <= 1.5e-5,
             "inconsistent dense reconstruction")
     return scores
 
 
-def pair_counts(rows, scores, errors):
+def pair_counts(rows, scores, errors, documents=DOCS):
     """Check the four cells of each paired correctness table and the document totals."""
+    total = documents * WIDTH
     keys(errors, TESTS)
     shared = {}
     for key, (a, b) in TESTS.items():
         changes = errors[key]
         keys(changes, ("rescued", "lost"))
-        rescued, lost = (count(changes[k], N) for k in ("rescued", "lost"))
+        rescued, lost = (count(changes[k], total) for k in ("rescued", "lost"))
         common = scores[a]["right"] - rescued
-        require(common == scores[b]["right"] - lost and 0 <= common <= N - rescued - lost,
+        require(common == scores[b]["right"] - lost and 0 <= common <= total - rescued - lost,
                 "impossible correction table")
         shared[a, b] = common
 
         row = rows[key]
         wins, defeats = row["wins"], row["losses"]
         net = rescued - lost
-        require(row["mean"] == net / N, "inconsistent gain")
-        removed = net - row["without_best"] * (DOCS - 1) * WIDTH
+        require(row["mean"] == net / total, "inconsistent gain")
+        removed = net - row["without_best"] * (documents - 1) * WIDTH
         best = round(removed)
         close(removed, best, 1e-10)
         require(-WIDTH <= best <= WIDTH and (best > 0) == (wins > 0)
@@ -116,8 +129,13 @@ def pair_counts(rows, scores, errors):
         require(rescued >= wins + max(best - 1, 0) and lost >= defeats
                 and net <= wins * best - defeats, "infeasible document counts")
 
-        changes_by_domain = [v * (N // 4) for v in row["domains"].values()]
-        require(all(x.is_integer() and abs(x) <= N // 4 for x in map(float, changes_by_domain))
+        # The 43-history domain mean need not have an exact binary representation.
+        shares = row["domains"].values()
+        changes_by_domain = [round(v * (total // 4)) for v in shares]
+        require(all(v == x / (total // 4)
+                    for v, x in zip(shares, changes_by_domain, strict=True))
+                and sum(changes_by_domain) == net
+                and all(abs(x) <= total // 4 for x in changes_by_domain)
                 and sum(max(x, 0) for x in changes_by_domain) <= rescued
                 and sum(max(-x, 0) for x in changes_by_domain) <= lost, "invalid domain counts")
         min_wins = sum(math.ceil(x / max(best, 1)) for x in changes_by_domain if x > 0)
@@ -127,7 +145,7 @@ def pair_counts(rows, scores, errors):
         # adjacent integer totals at multiples of 1/40 of a hit.
         for q in row["ci95"]:
             require(-1 <= q <= 1, "invalid accuracy interval")
-            close(q * N * 40, round(q * N * 40), 1e-7)
+            close(q * total * 40, round(q * total * 40), 1e-7)
 
     # Each triple shares the same positions. An integer all-correct count must
     # exist that makes all eight cells of its joint correctness table nonnegative.
@@ -135,22 +153,22 @@ def pair_counts(rows, scores, errors):
         ca, cb, ab = shared[ARM, a], shared[ARM, b], shared[a, b]
         w, x, y = (scores[k]["right"] for k in (ARM, a, b))
         lower = max(0, ca + cb - w, ca + ab - x, cb + ab - y)
-        upper = min(ca, cb, ab, N - w - x - y + ca + cb + ab)
+        upper = min(ca, cb, ab, total - w - x - y + ca + cb + ab)
         require(lower <= upper, "incompatible overlapping corrections")
 
 
-def row_fields(row):
+def row_fields(row, documents=DOCS):
     keys(row, ("mean", "ci95", "p", "holm", "adjusted", "wins", "losses",
                "ties", "without_best", "domains", "meets"))
     keys(row["domains"], DOMAINS)
     values = [number(v) for v in row["domains"].values()]
     close(math.fsum(values) / 4, row["mean"])
-    require(sum(count(row[k], DOCS) for k in ("wins", "losses", "ties")) == DOCS,
+    require(sum(count(row[k], documents) for k in ("wins", "losses", "ties")) == documents,
             "wrong number of documents")
     ci = row["ci95"]
     require(type(ci) is list and len(ci) == 2 and number(ci[0]) <= number(ci[1]),
             "invalid interval")
-    best = DOCS * row["mean"] - (DOCS - 1) * number(row["without_best"])
+    best = documents * row["mean"] - (documents - 1) * number(row["without_best"])
     require(best + 1e-11 >= max(*values, ci[1]), "impossible omission of best history")
     p = number(row["p"])
     numerator = round(p * 100001)
@@ -158,11 +176,11 @@ def row_fields(row):
             "wrong sign-flip probability grid")
 
 
-def family(rows, scores, metric):
+def family(rows, scores, metric, documents=DOCS):
     keys(rows, TESTS)
     for key, (a, b) in TESTS.items():
         row = rows[key]
-        row_fields(row)
+        row_fields(row, documents)
         if metric == "accuracy":
             close(row["mean"], scores[a]["accuracy"] - scores[b]["accuracy"])
         else:
@@ -184,17 +202,17 @@ def family(rows, scores, metric):
             close(first - second, rows[a + " vs " + b]["domains"][d])
 
 
-def verify(report, fixed):
+def verify(report, fixed, panel=FIRST):
     """Check aggregate consistency without reconstructing the private predictions."""
-    scores = records(report, fixed)
+    scores = records(report, fixed, panel)
     for metric in ("loss", "accuracy"):
-        family(report[metric], scores, metric)
-    pair_counts(report["accuracy"], scores, report["errors"])
+        family(report[metric], scores, metric, panel.documents)
+    pair_counts(report["accuracy"], scores, report["errors"], panel.documents)
     # The independent realized-target calculation differs slightly in floating
     # point. Document signs, test probabilities and decisions must agree exactly.
     for key, row in report["loss"].items():
         old = fixed["loss"][key]
-        row_fields(old)
+        row_fields(old, panel.documents)
         for k in ("p", "holm", "adjusted", "wins", "losses", "ties", "meets"):
             require(row[k] == old[k] and type(row[k]) is type(old[k]),
                     "changed fixed-weight comparison")

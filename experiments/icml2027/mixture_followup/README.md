@@ -1,12 +1,15 @@
 # The frozen blend on 172 more development histories
 
-[All comparisons](TABLES.md) · [First 64](../mixture_transfer/README.md) · [Source checks](__init__.py) · [Fixed-weight comparison](../mixture_transfer/MIXTURE_CHECK.md)
+[Loss comparisons](TABLES.md) · [Greedy predictions](GREEDY.md) · [First 64](../mixture_transfer/README.md) · [Source checks](__init__.py) · [Fixed-weight comparison](../mixture_transfer/MIXTURE_CHECK.md)
 
 **The two readers helped together on both groups.** On the next 172 histories
 the mixture reduced loss from 2.832652 to **2.819505 nats per target**. It won
 on 147 of 172 histories. Dropping the largest gain left 0.012873 nats. This
 is the second part of a reused development set, with reader selection done
 earlier on 48 separate training-validation histories.
+
+Across 44,032 next tokens, the blend also got [205 more choices right](GREEDY.md)
+than contextual alone. Its one-hit lead over Follow was inconclusive.
 
 ![Paired gains using the same reader mixture in both groups](comparison.svg)
 
