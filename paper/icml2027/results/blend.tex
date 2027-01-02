@@ -1,0 +1,54 @@
+\subsection{Two probability readers on one frozen decoder}
+\label{app:blend}
+We compared 137 rules at F2 step 8,834 on 48 training-side
+validation histories (512 targets each). The lowest mean loss
+came from \(0.75\,p_{\mathrm{context}}+0.25\,p_{\mathrm{Credit}}\)
+after Credit's second external read. We fixed this choice and
+transferred the 46,338-parameter Credit head from step 4,096
+to frozen F2 at step 11,778. Both readers use the same states
+and true prefix. We mix probabilities before taking the log or
+choosing the most likely token. As a matched control we substitute
+the Plain head from the same step (Table~\ref{tab:blend}).
+
+\begin{table}[!ht]
+\caption{Final 256 targets on each of 64 reused 16K development
+histories. NLL is in nats per target. Each blend assigns 25\%
+to the indicated head.}
+\label{tab:blend}
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Forecast & NLL & Correct & Top-1 (\%) \\
+\midrule
+Contextual & 2.640240 & 8,252 & 50.366 \\
+Credit alone & 2.722019 & 8,287 & 50.580 \\
+Plain blend, read 1 & 2.627991 & 8,304 & 50.684 \\
+Plain blend, read 2 & 2.624100 & 8,314 & 50.745 \\
+Credit blend, read 1 & 2.627522 & 8,310 & 50.720 \\
+Credit blend, read 2 & 2.622000 & 8,340 & 50.903 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The selected blend reduced loss relative to contextual alone
+on 55 histories, saving 0.018240 nats per target
+\([0.012272,0.025311]\) across all 64.
+It corrected 195 errors and introduced 107, gaining
+0.537 percentage points \([0.342,0.739]\).
+At the same weight and read count, Plain retained 88.5\%
+of the loss gain. Credit's additional 0.002100 nats \([0.000751,0.003533]\)
+fell below the 0.01-nat threshold. Its 26 extra correct
+predictions were inconclusive (adjusted \(p=0.284\)).
+
+Intervals are pointwise 95\% paired bootstrap limits over histories
+within domains. We applied Holm correction to two-sided sign-flip
+\(p\)-values over 39 initial loss contrasts and separately over 18
+follow-up contrasts per metric. We doubled each adjusted value
+for the two planned groups, capping it at one.
+Recomputing intervals and raw tests requires
+per-history outcomes beyond the public aggregates. The 64 histories
+informed learning-rate choices. These estimates exclude the other
+172 development histories and all sealed test outcomes.
+This comparison cannot isolate the effect of the decoder loop
+or establish a speedup.

@@ -22,24 +22,24 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Can an extra query or state update help a language model
-use a long history? We trained four 200M readers for 10B
-positions each. At equal estimated optimizer cost, a second
-query reduced ordinary 16K loss in the flat reader by
+When does a language model with linear attention benefit
+from a second read? We trained four 200M readers for 10B
+positions each. At equal estimated optimizer cost, training
+with a second query reduced ordinary 16K loss in the flat reader by
 0.419\% (95\% interval 0.229--0.603\%) and hurt the
-hierarchical reader. All four retrieved every planted fact
-beyond 262K. None showed a clear reduction in packed-text
-loss from extending 4K to 524K. A short reader with a long
-continuation index beat the native long reader in 20 of
-20 pairs, but beat a local index in only four.
-In a separate experiment, training with two state updates instead of one
-reduced causal text loss by 0.55\% at 16K. Exact answers changed
-from 243 to 242. Both models had higher loss at 16K than at 4K.
+hierarchical reader. On 64 reused 16K histories, turning off
+that query at inference left contextual loss nearly unchanged.
+Combining two external forecasts on the frozen flat model
+reduced loss from 2.640 to 2.622 nats.
+In a separate pilot, training with two state updates instead of one
+reduced causal text loss by 0.55\% at 16K.
 At fixed weights, omitting the second update at inference had
 no clear effect on text loss and changed no answer's correctness.
-A lexical index and pointer recovered 235 of 512 answers.
-A second search covered 119 additional indirect queries, yet
-exact answers fell to 209.
+We also tested the four readers on distant evidence.
+All four retrieved every planted fact beyond 262K.
+None showed a clear reduction in packed-text loss from
+extending 4K to 524K. A short reader with a long continuation index
+beat the native long reader in 20 of 20 pairs, but beat a local index in only four.
 These comparisons use one training seed and development data.
 \end{abstract}
 
@@ -249,7 +249,7 @@ Table~\ref{tab:paired-history} separates finding facts from
 resolving conflicts. H2 gave the most current answers
 but had the highest ordinary loss. All four history gains
 were negative on average, with intervals spanning zero.
-The effect of a second query changed sign between the flat
+The effect of training with two queries changed sign between the flat
 and hierarchical models. That interaction was already present
 at 4K (Appendix~\ref{app:query}). For a fixed linear bank
 we bound how many pages can receive large individual weights,
@@ -273,15 +273,31 @@ beat the native long reader on all 20 pairs. Extending only the
 index from 4K helped four. At 262K those counts were 20 and three
 (Tables~\ref{tab:index-final} and~\ref{tab:continuation}).
 
+\paragraph{Moving computation to the reader.}
+On 64 reused development histories at 16K, we froze F2 and
+rescored 256 targets per history. A contextual reader combined
+phrase matches and state similarities for up to 62 candidate
+tokens and two residual groups. It reduced loss from 3.041
+with calibrated copy to 2.640 nats. Extending both its lexical
+and neural inputs from 4K saved 0.153 nats
+(Tables~\ref{tab:context} and~\ref{tab:history}).
+Removing F2's second neural query changed loss by less than
+0.001 nats in either direction within the joint interval
+(Table~\ref{tab:query-intervention}). Mixing in a second
+external forecast at weight 0.25 reduced loss to 2.622 and
+added 88 correct next tokens (Table~\ref{tab:blend}).
+Both forecasts use the same decoder. This offline comparison
+leaves the cost of long search open.
+
 \section{Conclusion}
 At equal exposure, a second state update improved text loss
 during training. Removing it at inference barely changed loss
 on the same suffixes (Table~\ref{tab:loop-text}).
-Wider evidence coverage did not ensure better answers.
-To separate training effects from iterative inference, we need
-a shared transition with fixed conditioning, single-pass
-controls and end-to-end timing. The value of latent denoising
-remains open.
+The frozen query comparison also points to the training
+history as a possible source of the gap. External reading
+improved next-token prediction, while wider evidence coverage
+did not ensure better answers. The value of latent denoising
+and the cost of the combined reader remain open.
 
 \section*{AI Disclosure Statement}
 Generative AI coding assistants proposed experiments, drafted and tested

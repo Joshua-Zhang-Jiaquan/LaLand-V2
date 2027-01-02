@@ -1,0 +1,64 @@
+\subsection{What does an external contextual reader add?}
+\label{app:context}
+We froze flat F2 at step 11,778 after 10B training positions (seed 42).
+We shifted the evaluation cut by 768 tokens from the 240-document
+comparison (Table~\ref{tab:ordinary-backoff}) and took the first 16
+eligible histories in each of English, Chinese, math and QA. These 64
+familiar development texts require their own controls. All readers used
+F2's native probabilities and trained pointer. We supplied 16,128 prompt
+tokens and scored 256 more under the true prefix. This comparison did
+not test free generation.
+
+\paragraph{From positions to words.}
+The external reader combined repeated phrases with similarities to
+earlier decoder states. It adjusted probabilities for up to 62
+candidate token IDs and two residual groups covering other seen IDs
+and unseen IDs. It compared surprise at write and read time.
+The separate address control used distinct write and read confidences.
+Both readers used the same candidate IDs, residual groups, states,
+context and earlier opportunities to predict each word. Their fitted
+weights and coefficient counts differed. We checked the original six comparisons before adding
+calibrated copy (Appendix~\ref{app:calibration}).
+
+\begin{table}[!ht]
+\caption{The contextual reader scored @@LOSS@@ nats per target and
+@@TOP@@ top-one accuracy. Gain is control loss minus contextual loss.
+The interval and adjusted \(p\) refer to that gain. The last columns give
+control accuracy and the number of predictions the contextual reader
+corrected or changed from correct to incorrect over @@TOTAL@@ positions.}
+\label{tab:context}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Control & Loss & Gain & Pointwise 95\% interval & Holm \(p\) & Top one & Fixed / broken \\
+\midrule
+@@ROWS@@
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Paired comparisons.}
+We resampled documents within domains 20,000 times for percentile
+intervals. We used 100,000 paired sign flips for two-sided tests and
+applied Holm correction separately to the seven loss and seven accuracy
+comparisons. We required a loss gain of at least 0.01 nats, a positive
+lower limit and adjusted \(p<0.05\). The contextual reader met this
+criterion against six controls (Table~\ref{tab:context}).
+It reduced loss against calibrated copy on all @@WINS@@ documents.
+The accuracy gain was \(@@COPY_ACC@@\) percentage points (pointwise
+95\% interval @@COPY_CI@@). Rounding of stored log probabilities
+left @@AMBIGUOUS@@ calibrated decisions ambiguous.
+
+\paragraph{Attribution and cost.}
+Against the separate address control, both intervals spanned zero.
+The net gain was @@NET@@ correct tokens, or \(@@ALT_ACC@@\) percentage
+points (95\% interval @@ALT_CI@@). The comparison leaves the address
+rule unresolved and does not isolate F2's second neural query.
+
+The shortlist limits the final correction. The offline reference
+kept a @@MIB@@\,MiB BF16 state array per text and searched earlier
+positions. Its @@SECONDS@@\,s median CPU time per text covers shared
+work for all @@METHODS@@ external forecasts. This timing cannot
+establish the serving cost of one reader.

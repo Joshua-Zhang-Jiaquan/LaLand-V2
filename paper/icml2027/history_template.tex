@@ -1,0 +1,62 @@
+\subsection{Which history does the reader need?}
+\label{app:history}
+We scored the same final 256 tokens at two widths on 64 reused development
+documents, 16 each in English, Chinese, math and QA. We shifted the cut by
+768 tokens from the 240-document comparison and reset state at each crop.
+Widths 4 and 16 denote 4,096 and 16,384 positions including targets.
+The flat readers F1 and F2 trained separately with one and two queries
+for 10B positions each (seed 42), so their difference cannot isolate a query.
+
+Let \(N(n)\) denote native loss with the trained pointer and \(C(n,h)\)
+the calibrated copy loss (Appendix~\ref{app:calibration}) at neural width
+\(n\) and lookup width \(h\). The index updates after each prediction.
+For \(C(4,16)\) we used the short model's target probability and report
+loss alone. The contextual reader \(R(n)\) combines phrase matches and
+decoder states at width \(n\).
+
+\begin{table}[!ht]
+\caption{Loss differences in nats per target. Positive values favor the
+second path. Joint 95\% bands use 20,000 paired document resamples within
+domains and the 95th percentile of the maximum absolute centered error
+in bootstrap standard deviations across all twelve contrasts.}
+\label{tab:history}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Loss difference & F1 & Joint band & F2 & Joint band \\
+\midrule
+@@ROWS@@
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Holding one input fixed.}
+Longer lookup reduced loss at both neural widths for both readers
+(Table~\ref{tab:history}). With full lookup F2 scored \(@@SHORT@@\)
+at 4K and \(@@FULL@@\) at 16K. The band for the short path's excess
+loss spans zero with upper limit \(@@UPPER@@\), below the prespecified
+0.01 margin. This path beat native 16K but trailed \(R(16)\)
+by \(@@GAP@@\) nats.
+
+\paragraph{Where the contextual gain occurred.}
+Extending both inputs reduced F2 contextual loss from \(@@FROM@@\)
+to \(@@TO@@\). After scoring we grouped targets by last occurrence
+and divided each group's summed gain by all @@TOTAL@@ targets.
+The @@FAR_N@@ repeats more than 4,096 positions back contributed
+\(@@FAR@@\) nats and the @@UNSEEN_N@@ targets unseen in the full
+prefix contributed \(@@UNSEEN@@\). Repeats inside the crop contributed
+\(@@INSIDE@@\) and the @@BOUNDARY_N@@ just outside it but within
+4,096 positions contributed \(@@BOUNDARY@@\). This split cannot
+identify which evidence the reader used.
+
+\paragraph{Opportunity correction.}
+We redistributed copy probability using observed and expected counts
+from earlier proposals. At F2 16K, gains were @@ORIGINAL@@ over
+calibrated copy and @@COUNTS@@ over observed counts alone.
+Both joint 95\% bands in this separate family of eight contrasts span zero.
+
+We evaluated \(R\) only at matched widths. The crossed neural and lexical
+inputs here concern calibrated copy only. The longer lookup still
+reads the full prefix. These losses establish no serving speedup.

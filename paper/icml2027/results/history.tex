@@ -1,0 +1,67 @@
+\subsection{Which history does the reader need?}
+\label{app:history}
+We scored the same final 256 tokens at two widths on 64 reused development
+documents, 16 each in English, Chinese, math and QA. We shifted the cut by
+768 tokens from the 240-document comparison and reset state at each crop.
+Widths 4 and 16 denote 4,096 and 16,384 positions including targets.
+The flat readers F1 and F2 trained separately with one and two queries
+for 10B positions each (seed 42), so their difference cannot isolate a query.
+
+Let \(N(n)\) denote native loss with the trained pointer and \(C(n,h)\)
+the calibrated copy loss (Appendix~\ref{app:calibration}) at neural width
+\(n\) and lookup width \(h\). The index updates after each prediction.
+For \(C(4,16)\) we used the short model's target probability and report
+loss alone. The contextual reader \(R(n)\) combines phrase matches and
+decoder states at width \(n\).
+
+\begin{table}[!ht]
+\caption{Loss differences in nats per target. Positive values favor the
+second path. Joint 95\% bands use 20,000 paired document resamples within
+domains and the 95th percentile of the maximum absolute centered error
+in bootstrap standard deviations across all twelve contrasts.}
+\label{tab:history}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Loss difference & F1 & Joint band & F2 & Joint band \\
+\midrule
+\(C(4,4)-C(4,16)\) & \(+0.089102\) & \([+0.014264,+0.163939]\) & \(+0.085842\) & \([+0.012927,+0.158756]\) \\
+\(C(16,4)-C(16,16)\) & \(+0.082926\) & \([+0.011397,+0.154456]\) & \(+0.079518\) & \([+0.009534,+0.149501]\) \\
+\(C(4,16)-C(16,16)\) & \(-0.007290\) & \([-0.013846,-0.000734]\) & \(-0.005975\) & \([-0.012276,+0.000325]\) \\
+\(N(16)-C(4,16)\) & \(+0.455353\) & \([+0.288113,+0.622593]\) & \(+0.444859\) & \([+0.279436,+0.610282]\) \\
+\(C(4,16)-R(16)\) & \(+0.391842\) & \([+0.329420,+0.454264]\) & \(+0.394745\) & \([+0.331138,+0.458351]\) \\
+\(R(4)-R(16)\) & \(+0.150754\) & \([+0.067774,+0.233733]\) & \(+0.152896\) & \([+0.071117,+0.234675]\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Holding one input fixed.}
+Longer lookup reduced loss at both neural widths for both readers
+(Table~\ref{tab:history}). With full lookup F2 scored \(3.034984\)
+at 4K and \(3.040960\) at 16K. The band for the short path's excess
+loss spans zero with upper limit \(0.000325\), below the prespecified
+0.01 margin. This path beat native 16K but trailed \(R(16)\)
+by \(0.394745\) nats.
+
+\paragraph{Where the contextual gain occurred.}
+Extending both inputs reduced F2 contextual loss from \(2.793136\)
+to \(2.640240\). After scoring we grouped targets by last occurrence
+and divided each group's summed gain by all 16,384 targets.
+The 946 repeats more than 4,096 positions back contributed
+\(+0.067063\) nats and the 1,240 targets unseen in the full
+prefix contributed \(-0.017445\). Repeats inside the crop contributed
+\(+0.101288\) and the 24 just outside it but within
+4,096 positions contributed \(+0.001990\). This split cannot
+identify which evidence the reader used.
+
+\paragraph{Opportunity correction.}
+We redistributed copy probability using observed and expected counts
+from earlier proposals. At F2 16K, gains were \(+0.000262\) \([-0.000254,+0.000779]\) over
+calibrated copy and \(-0.000288\) \([-0.000921,+0.000345]\) over observed counts alone.
+Both joint 95\% bands in this separate family of eight contrasts span zero.
+
+We evaluated \(R\) only at matched widths. The crossed neural and lexical
+inputs here concern calibrated copy only. The longer lookup still
+reads the full prefix. These losses establish no serving speedup.

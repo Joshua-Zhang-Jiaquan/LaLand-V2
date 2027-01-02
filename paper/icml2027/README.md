@@ -136,7 +136,24 @@ The [final reader diagnostics](results/memory.tex) add four public records. The 
 
 The [calibration appendix](results/calibration.tex) adds five study aggregates and two training-source eligibility records. Run `python -BS calibration_records.py | cmp - results/calibration.tex` and `python -BS -m unittest test_calibration_records test_inventory`. The checker rebuilds effects and joint bands from the measured levels, critical values and scales or radii. The aggregate hashes bind pair counts, bootstrap outputs and eligibility receipts. The [direct follow-up](../../experiments/icml2027/lookup_effect/DESIGN.md) compares history gains using known development means. Only the swap difference excludes zero with the standardized bands. Both unscaled bands include zero.
 
-The checker reads 11 pilot aggregates, one synthetic order probe and 276 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 51 tables and 279 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
+### The matched 64-history panel
+
+The [contextual reader](results/context.tex) scored 2.640240 nats per target. Its advantage over calibrated copy was 0.400720. Its comparison against a separate confidence fit remains unresolved. The [history analysis](results/history.tex) separates providing the decoder with more tokens from providing them to the lookup. The [neural intervention](results/query_intervention.tex) then changes the number of trained F2 queries at inference, holding the external reader fixed. The 16K benefit of adding that neural query had a simultaneous upper limit below 0.001 nats.
+
+The [transferred blend](results/blend.tex) combines two external forecasts on one decoder and adds 88 correct next-token predictions. These are offline, teacher-forced comparisons on the same 64 reused texts. Conditioning, normalization, the alternative fit and the candidate search all incur costs. A 62-token shortlist limits one stage of the computation. We have no serving-speed claim for this path.
+
+Use the following checks from `paper/icml2027`. They reconcile the four inserts against twelve additional inputs. The blend also reads the pinned contextual baseline. The main checker links the 16K F2 score receipts, the source hashes and the shifted suffixes. The detailed pilot routing and recovery counts are checked in the corresponding body sections.
+
+```bash
+for name in context history query_intervention blend
+do
+  python -BS "${name}_records.py" | cmp - "results/${name}.tex"
+done
+python -BS -m unittest -q test_context_records test_history_records test_query_intervention_records test_blend_records test_inventory
+python -BS verify.py
+```
+
+The checker reads 11 pilot aggregates, one synthetic order probe and 288 additional unique records. It verifies their hashes, reconstructs the measured rows, expands the TeX inputs and checks the 55 tables and 302 rows in the draft. It also checks pilot identities, abstract effect sizes, bibliography keys and cross-references. It does not reproduce the original per-document resampling, verify all prose or replace PDF review. Update pins only after independently verifying changed records. Keep aggregate hashes and this working log out of an anonymous supplement if they could identify the source.
 
 | Evidence | Aggregate files | Scope |
 |---|---|---|
@@ -165,6 +182,8 @@ The checker reads 11 pilot aggregates, one synthetic order probe and 276 additio
 | Query timing and index coverage | route-control-37.json, route-control-38.json, coverage-37.json and coverage-38.json | Reconcile indexed and exhaustive rankings, common-pool and key controls, and the first-read counts against GPU aggregates. |
 | Short-key continuation | backoff_state/result.json and backoff_shared/result.json | Keep the four packed controls separate from the five short-text gains. Qwen retains the lowest adaptive loss on the 16 texts. |
 | Calibrated lookup | calibrated_cache, lookup_effect and shared_calibration | The 240 ordinary documents support both history comparisons with 4K neural input. Only the separate 16 shared texts measure gains in bits per byte. Qwen retains the lowest average loss there. |
+| Shifted development comparison | context_trial, history_profile, refinement_trial and query_profile | Hold model, reader or lookup fixed in separate tests. The 64 histories have a different cut from the 240-history study. |
+| Frozen external blend | mixture_transfer | Fixed coefficients, single hidden-state stream and true prefix. Compare the trained variants at the same mixture weight. |
 | Distant openings | archive_calibration, distant_opening and tail_scope | All joint bands span zero beyond 262K. Separate the 20 constructed pairs from the 20 training-record pairs with a distinct predictor. |
 | Ordinary backoff | ordinary_backoff/result.json and repeat_contribution/result.json | Short keys helped at 4K. Both simultaneous intervals for additional history include zero. The post hoc token split uses the native 4K baseline. |
 | Generated request costs | adaptive_latency/result.json | One CPU thread with three prompts and eight supplied tokens. The ratio uses paired times through eight predictions. |

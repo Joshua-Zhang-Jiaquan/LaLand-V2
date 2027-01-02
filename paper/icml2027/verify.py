@@ -195,7 +195,7 @@ def verify_endpoint_language(main, data, indexed):
           "Unexpected exposure for the final abstract")
     check("four 200M readers for 10B positions each" in raw
           and 0 < lo < estimates[0]["mean"] < hi and estimates[1]["ci95"][1] < 0
-          and ("At equal estimated optimizer cost, a second query reduced ordinary 16K loss "
+          and ("At equal estimated optimizer cost, training with a second query reduced ordinary 16K loss "
                f"in the flat reader by {100 * estimates[0]['mean']:.3f}\\% "
                f"(95\\% interval {100*lo:.3f}--{100*hi:.3f}\\%) and hurt the hierarchical reader.") in raw,
           "Recheck the matched budget and interaction in the abstract")
@@ -210,6 +210,47 @@ def verify_endpoint_language(main, data, indexed):
           and comparisons["local"]["positive"] == 4
           and "beat the native long reader in 20 of 20 pairs, but beat a local index in only four." in raw,
           "Changed scope of the index comparison")
+
+
+def verify_external_language(main):
+    """Link the same 64 development histories across four distinct comparisons."""
+    import blend_records as blend
+    import history_records as histories
+    import query_intervention_records as item
+    b = blend.load()
+    source = b[blend.CONTEXT]
+    h = histories.load()["history_profile/result.json"]
+    q = item.load()[item.PRIMARY]
+    check(h["receipt_hashes"]["F2-16"] == q["receipt_hashes"]["F2-16"]
+          == source["score_receipts"]
+          and h["archive"] == q["archive"] == source["archive"]
+          and h["linked_targets"] == q["linked_targets"] == source["target_hash"]
+          and h["panel_digest"] == q["panel_digest"]
+          and q["model_step"] == h["model_step"] == source["step"] == 11778,
+          "Different external reader evidence")
+    trial = q["intervention"]["effects"][8]
+    width = h["histories"]["effects"][11]
+    hand = source["results"]["nll"]
+    selected = b[blend.PRIMARY]["means"][blend.PICK]
+    counts = b[blend.GREEDY]["records"]
+    delta = counts[blend.ARM]["right"] - counts["contextual"]["right"]
+    contextual = hand["contextual"]
+    check((width["model"], width["left"], width["right"]) == ("F2", "R4", "R16")
+          and width["simultaneous"][0] > 0 and (trial["width"], trial["contrast"]) == (16, "contextual")
+          and -.001 < trial["simultaneous"][0] < 0 < trial["simultaneous"][1] < .001
+          and b[blend.PRIMARY]["histories"] == 64 and b[blend.PRIMARY]["targets"] == 16384
+          and abs(b[blend.PRIMARY]["means"]["contextual"] - contextual) < 1.e-12,
+          "Revisit the query and external reader interpretation")
+    plain = " ".join(main.split())
+    abstract = plain.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0]
+    check("On 64 reused 16K histories, turning off that query at inference "
+          "left contextual loss nearly unchanged." in abstract and
+          (f"reduced loss from {contextual:.3f} to {selected:.3f} nats.") in abstract and
+          (f"from {hand['calibrated']:.3f} with calibrated copy to {contextual:.3f} nats.") in plain and
+          (f"from 4K saved {width['mean']:.3f} nats") in plain and
+          "changed loss by less than 0.001 nats in either direction within the joint interval" in plain and
+          (f"at weight 0.25 reduced loss to {selected:.3f} and added {delta} correct next tokens") in plain,
+          "External reader text differs from the scored panel")
 
 
 def verify(source):
@@ -397,6 +438,16 @@ def verify(source):
     check(calibration.SHARED <= previous and previous.isdisjoint(calibration.SOURCES)
           and len(calibration.SOURCES) == 7, "Changed calibration inputs")
     previous.update(calibration.SOURCES)
+    import context_records as context
+    import history_records as history
+    import query_intervention_records as intervention
+    import blend_records as blend
+    for section, count in ((context, 1), (history, 2), (intervention, 2), (blend, 7)):
+        section.verify()
+        check(section.SHARED <= previous and previous.isdisjoint(section.SOURCES)
+              and len(section.SOURCES) == count, f"Changed external inputs in {section.__name__}")
+        previous.update(section.SOURCES)
+    verify_external_language(main)
     import memory_records as memory
     memory.verify()
     check(memory.SHARED <= previous and previous.isdisjoint(memory.SOURCES)
@@ -408,13 +459,14 @@ def verify(source):
     verify_window()
     for artifact in (
         "gates", "window", "correction", "coverage", "cycle_four", "reach",
-        "long_training", "exposure", "arithmetic", "endpoint", "query", "read_controls", "opening", "index_final", "backoff", "ordinary", "calibration", "memory", "fixed", "distant", "continuation", "guarded", "serving", "compact",
+        "long_training", "exposure", "arithmetic", "endpoint", "query", "read_controls", "opening", "index_final", "backoff", "ordinary", "calibration",
+        "context", "history", "query_intervention", "blend", "memory", "fixed", "distant", "continuation", "guarded", "serving", "compact",
     ):
         check(appendix.count(r"\input{results/" + artifact + "}") == 1, "Missing control evidence")
     manuscript = expand(main)
     table_count, data_rows = inventory(manuscript)
-    check(table_count == len(tables)+45 and
-          data_rows == n+206+len(backoff.CONTROLS)+len(backoff.READERS)+len(ordinary.CONTRASTS)
+    check(table_count == len(tables)+49 and
+          data_rows == n+229+len(backoff.CONTROLS)+len(backoff.READERS)+len(ordinary.CONTRASTS)
           +len(memory.CONTROLS)+len(q.PINS)+len(ARMS)+len(CELLS)+len(PREFIX)+len(FLAT)+len(MATCHES),
           "Table inventory differs from verified row counts")
     bib = (ROOT / "references.bib").read_text()

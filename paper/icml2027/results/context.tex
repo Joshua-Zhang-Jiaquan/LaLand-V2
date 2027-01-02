@@ -1,0 +1,70 @@
+\subsection{What does an external contextual reader add?}
+\label{app:context}
+We froze flat F2 at step 11,778 after 10B training positions (seed 42).
+We shifted the evaluation cut by 768 tokens from the 240-document
+comparison (Table~\ref{tab:ordinary-backoff}) and took the first 16
+eligible histories in each of English, Chinese, math and QA. These 64
+familiar development texts require their own controls. All readers used
+F2's native probabilities and trained pointer. We supplied 16,128 prompt
+tokens and scored 256 more under the true prefix. This comparison did
+not test free generation.
+
+\paragraph{From positions to words.}
+The external reader combined repeated phrases with similarities to
+earlier decoder states. It adjusted probabilities for up to 62
+candidate token IDs and two residual groups covering other seen IDs
+and unseen IDs. It compared surprise at write and read time.
+The separate address control used distinct write and read confidences.
+Both readers used the same candidate IDs, residual groups, states,
+context and earlier opportunities to predict each word. Their fitted
+weights and coefficient counts differed. We checked the original six comparisons before adding
+calibrated copy (Appendix~\ref{app:calibration}).
+
+\begin{table}[!ht]
+\caption{The contextual reader scored 2.640240 nats per target and
+50.366\% top-one accuracy. Gain is control loss minus contextual loss.
+The interval and adjusted \(p\) refer to that gain. The last columns give
+control accuracy and the number of predictions the contextual reader
+corrected or changed from correct to incorrect over 16,384 positions.}
+\label{tab:context}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Control & Loss & Gain & Pointwise 95\% interval & Holm \(p\) & Top one & Fixed / broken \\
+\midrule
+Native F2 & 3.479843 & \(+0.839604\) & \([+0.689683,+0.998864]\) & 0.000070 & 38.824\% & 2,450 / 559 \\
+Sparse edit & 2.917741 & \(+0.277502\) & \([+0.240565,+0.319152]\) & 0.000070 & 47.992\% & 874 / 485 \\
+Full lexical & 2.823799 & \(+0.183560\) & \([+0.160339,+0.209235]\) & 0.000070 & 48.083\% & 839 / 465 \\
+Shared gate & 2.798497 & \(+0.158257\) & \([+0.132834,+0.185399]\) & 0.000070 & 48.340\% & 775 / 443 \\
+Neural cache & 2.934823 & \(+0.294584\) & \([+0.243835,+0.351439]\) & 0.000070 & 44.867\% & 1,368 / 467 \\
+Separate address & 2.642820 & \(+0.002580\) & \([-0.001963,+0.007158]\) & 0.284547 & 50.317\% & 236 / 228 \\
+Calibrated copy & 3.040960 & \(+0.400720\) & \([+0.354115,+0.449251]\) & 0.000070 & 46.014\% & 1,254 / 541 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Paired comparisons.}
+We resampled documents within domains 20,000 times for percentile
+intervals. We used 100,000 paired sign flips for two-sided tests and
+applied Holm correction separately to the seven loss and seven accuracy
+comparisons. We required a loss gain of at least 0.01 nats, a positive
+lower limit and adjusted \(p<0.05\). The contextual reader met this
+criterion against six controls (Table~\ref{tab:context}).
+It reduced loss against calibrated copy on all 64 documents.
+The accuracy gain was \(+4.3518\) percentage points (pointwise
+95\% interval \([+3.7415,+4.9866]\)). Rounding of stored log probabilities
+left 13 calibrated decisions ambiguous.
+
+\paragraph{Attribution and cost.}
+Against the separate address control, both intervals spanned zero.
+The net gain was 8 correct tokens, or \(+0.0488\) percentage
+points (95\% interval \([-0.1770,+0.2687]\)). The comparison leaves the address
+rule unresolved and does not isolate F2's second neural query.
+
+The shortlist limits the final correction. The offline reference
+kept a 20\,MiB BF16 state array per text and searched earlier
+positions. Its 3.4917\,s median CPU time per text covers shared
+work for all 25 external forecasts. This timing cannot
+establish the serving cost of one reader.

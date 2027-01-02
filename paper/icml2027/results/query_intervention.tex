@@ -1,0 +1,53 @@
+\subsection{Removing the second neural query at fixed weights}
+\label{app:query-intervention}
+We used F2 at step 11,778 (10B positions, seed 42).
+Across the entire prompt and suffix, the single-query run
+omitted the second query's changes to both the latent state and
+pointer bias. We kept the trained pointer and recomputed the
+stored states and scores. We held the external reader's query
+count and weights fixed. At both widths, the identity wrapper
+reproduced intact F2 and disabling feedback matched the
+single-query path on a full document. Including the prefix
+check, projection counts fell from 12 to 6 at 4K and 36 to 18
+at 16K. These counts do not measure end-to-end speed.
+
+\begin{table*}[t]
+\caption{Paired loss differences in \(10^{-3}\) nats per target with joint
+95\% limits within each family. \(D\) is single-query minus
+intact F2 loss. Positive \(D\) favors the second neural query.
+\(E\) is F1 minus single-query F2 loss at equal query count.}
+\label{tab:query-intervention}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Reader & \(D\), 4K & \(D\), 16K & \(E\), 16K \\
+\midrule
+Native & \(+0.244\,[-0.209,+0.697]\) & \(+0.029\,[-0.433,+0.490]\) & \(+14.045\,[-2.598,+30.687]\) \\
+Calibrated & \(+0.270\,[-0.111,+0.651]\) & \(-0.005\,[-0.387,+0.378]\) & \(+4.899\,[-10.362,+20.159]\) \\
+Contextual & \(+0.338\,[-0.365,+1.042]\) & \(-0.030\,[-0.638,+0.579]\) & \(+6.511\,[-6.493,+19.516]\) \\
+Separate fit & \(+0.035\,[-0.464,+0.534]\) & \(-0.065\,[-0.678,+0.549]\) & \(+6.486\,[-6.810,+19.781]\) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+All joint intervals include zero. At 16K the contextual reader
+fell short of the required 0.01-nat gain and its lower limit
+was negative. Synergy also required a positive lower limit for
+\(D_{\mathrm{context}}-D_{\mathrm{native}}\).
+The estimate was \(-0.0000582\) nats \([-0.0006535,+0.0005372]\).
+The second query corrected 21 greedy predictions and
+introduced 27 errors, leaving single-query F2 ahead by 6 of
+16,384 predictions under the true prefix.
+
+Table~\ref{tab:query-intervention} uses the final 256 targets on
+each of 64 reused development histories. We drew 20,000 paired
+resamples within domains. Each family used the maximum
+absolute standardized deviation across 12 contrasts. The first
+covered four \(D\) values and two interactions per width.
+The exploratory supplement covered \(E\) at both widths and
+the four changes in \(D\) across widths. These intervals
+condition on the fitted weights and this sample. F1 and F2
+trained separately. Their difference cannot isolate the
+effect of training with a second query.

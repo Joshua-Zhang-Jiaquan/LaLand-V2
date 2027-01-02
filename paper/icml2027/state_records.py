@@ -494,15 +494,23 @@ def verify_abstract(main, base=BASE):
     replay = json.loads((base / "screens/conditional-h100.json").read_bytes())
     stats = replay["results"]["linked"]["overall"]["counts"]
     abstract = " ".join(main.split(r"\begin{abstract}")[1].split(r"\end{abstract}")[0].split())
-    check(
-        f"{stats['lexical']['exact']} of {stats['queries']} answers" in abstract
-        and f"{stats['complete_gains']} additional indirect queries" in abstract
-        and f"exact answers fell to {stats['protected']['exact']}" in abstract
-        and f"reduced causal text loss by {gain(arms)}" + r"\% at 16K" in abstract
-        and f"from {exact(endpoint(arms[31]))} to {exact(endpoint(arms[21]))}" in abstract
-        and "higher loss at 16K than at 4K" in abstract,
-        "abstract disagrees with the pinned measurements",
-    )
+    check(f"reduced causal text loss by {gain(arms)}" + r"\% at 16K" in abstract,
+          "abstract disagrees with the pinned depth comparison")
+    # The detailed pilot counts now appear in the body. Verify the exact
+    # numerical claims in the rendered inserts against the original sources.
+    check(all(r"\input{results/" + k + "}" in main for k in ("routing", "state")),
+          "missing body comparisons")
+    routing, state = (" ".join((ART / name).read_text().split())
+                      for name in ("routing.tex", "state.tex"))
+    check((f"Exact answers fell from {stats['lexical']['exact']} "
+           f"to {stats['protected']['exact']}") in routing
+          and f"of {stats['queries']}" in routing
+          and f"None of the {stats['complete_gains']} newly complete indirect queries" in routing,
+          "linked evidence differs from the pinned H100 replay")
+    check((f"One update produced {exact(endpoint(arms[31]))} exact answers "
+           f"and two produced {exact(endpoint(arms[21]))}.") in state
+          and "Both models incurred higher loss with the longer prefix" in state,
+          "depth controls differ from the pinned pilot")
 
 
 def verify(base=BASE):
