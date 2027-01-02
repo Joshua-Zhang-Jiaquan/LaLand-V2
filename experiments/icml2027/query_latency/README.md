@@ -10,6 +10,52 @@ index all 16,128 IDs. N4 keeps the same neural crop without the external
 index. Each new request starts with fresh history. Use only the same
 16 familiar development documents and their 33 supplied continuations.
 
+## Measured result · January 2
+
+**Neither of the two primary CPU comparisons resolved a speed benefit
+for one query.** F2 opened two blocks on each 33-token continuation.
+Cutting four query projections to two left all 33 prediction, scoring
+and acceptance steps in place. The experiment cannot distinguish a
+small effect from measurement noise.
+
+| C16 CPU cut | Median q2/q1 | Paired 97.5% interval | q1 faster |
+|---|---:|---:|---:|
+| Through prediction and acceptance 8 | 0.982514 | [0.947234, 1.017267] | 6/16 |
+| Through release | 0.985400 | [0.977784, 1.004775] | 6/16 |
+
+These ratios are medians of paired ratios. A value above one favors
+q1. Both require a lower bound above one and 12 strict wins. For C16,
+q1 scored 219/528 versus 218/528 with intact F2. Mean q1 minus q2 loss
+was −0.000648 nats with a descriptive interval of [−0.002324, 0.001039].
+The [longer prediction panel](../query_profile/README.md) addresses
+quality on other cuts. Neither result establishes equivalent predictions.
+The transferred external reader was absent from these clocks.
+
+[Aggregate](result.json) · [All clocks and losses](TABLES.md)
+
+Run from `experiments/icml2027` to regenerate the public table.
+
+~~~sh
+python -B -m query_latency.table query_latency/result.json \
+  --sha256 80e250d4aa47480a7c76061227eb11ceb9382271d1d85312f87976a330f79321 \
+  | cmp - query_latency/TABLES.md
+~~~
+
+The [protocol](DESIGN.md) and measurement code were frozen at
+`7c384bc`. During capture the first worker exited by signal and two
+later attempts stopped under shared memory pressure. One launch lacked
+initial headroom. The three captures that saved complete groups supplied
+10, 4 and 2 documents. Each retained group contains all four requests.
+The table includes those three preparations. Times exclude failed work
+and wall times include host contention. These clocks describe the
+retained requests on one host.
+
+Receipt replay reproduced the aggregate byte for byte. A separate
+calculation used bootstrap document frequencies and weighted order
+statistics to reproduce all 32 paired time ratios and intervals, 48
+absolute medians, both loss differences, hit counts and decisions.
+The per-document receipts remain private.
+
 ## What changes
 
 The shared [query view](../read_time_131/__init__.py) passes one explicit

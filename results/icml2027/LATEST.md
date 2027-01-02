@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[One query showed no clear CPU speed advantage](../../experiments/icml2027/query_latency/README.md)** · With a 4K neural crop and 16K lexical memory, one query was faster on **6 of 16** short requests at both registered cuts. Its one extra hit in 528 leaves prediction quality unresolved. The timings exclude the transferred reader.
+
 **[Longer lexical memory with 4K neural input](../../experiments/icml2027/sketch_local/DESIGN.md)** · The comparison tests whether a 16K word index and a short semantic reader improve on both components. It keeps the training-only fits fixed. The [reference implementation](../../experiments/icml2027/sketch_local/README.md) uses fewer projected states and more index storage. Predictive quality and latency remain open.
 
 **[All four trained readers improve on the second external read](cycle-four/relay9-12800/README.md)** · At the 5.03B-position mark Credit scored **2.663397 nats and 51.57%** top one. Follow at 2.664349 remains close. Training gives the second output seven times the loss weight of the first. [Paired intervals](cycle-four/relay9-12800/TABLES.md) describe the 64 reused histories.
