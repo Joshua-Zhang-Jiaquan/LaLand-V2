@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+[Repeated text across the interruption](../../experiments/icml2027/interruption_repeats/README.md) accounted for the net gain over recent memory. The 23.29% of positions in shared spans of at least five tokens contributed +0.056652 nats. The rest contributed −0.000963.
+
 [The earlier-score clock stopped](../../experiments/icml2027/rate_kernel/INCIDENT.md) when one dense score exceeded the cross-shape error limit. The failure was reproduced twice. The follow-up clock is descriptive only.
 
 [Retrospective repeat analysis](../../experiments/icml2027/interruption_repeats/DESIGN.md) checks how much of the earlier gain is concentrated on long repeated phrases. The labels are computed only after all predictions are fixed.
