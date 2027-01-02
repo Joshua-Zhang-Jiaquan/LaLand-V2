@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+[Which missing words matter?](../../experiments/icml2027/repeat_support/README.md) · Both readers already listed the answer on positions accounting for 667 of 694 additional repeat hits. [Isolated contextual scoring](../../experiments/icml2027/matched_increment/README.md) used 39.35× the CPU time of calibrated copy on the same inputs.
+
 **[Use one learned update on the existing candidates](../../experiments/icml2027/competition/README.md)** · It retained 94.04% of the two-update loss gain on 64 histories. Refreshing the first prediction improved loss by another 0.004605 nats, below the prespecified threshold.
 
 [Which part of the teacher fits into one lookup?](../../experiments/icml2027/list_projection/DESIGN.md) · Registered three probability assignments on the existing lists. The projection is a diagnostic that requires the teacher.
