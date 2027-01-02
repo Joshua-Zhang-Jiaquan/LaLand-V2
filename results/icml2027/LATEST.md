@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Faster ordinary-text requests](../../experiments/icml2027/calibrated_latency/TABLES.md)** · A 4K neural prefix and 16K sparse index beat full native prefill through eight accepted tokens by **1.514×** and through request close by **1.136×** on CPU. The [crossed history design](../../experiments/icml2027/width_trial/DESIGN.md) separates the two sources of context.
+
 **[Four training jobs and a contextual reader](DAY-2027-01-02.md)** · F1 made fewer false copies in the QR7 development run. The four original checkpoints are complete. F2 remains the language baseline. A [same-prefix comparison](../../experiments/icml2027/context_trial/DESIGN.md) will test whether a richer external reader beats calibrated sparse lookup.
 
 **[Calibrated lookup and complete D2 updates](DAY-2027-01-01.md#2055-utc--calibrated-lookup-and-complete-d2-updates)** · [Calibration](../../experiments/icml2027/calibration_report/README.md) reduced 16K loss by 0.03560 nats with the same 4K neural input. [Generated timing](../../experiments/icml2027/combined_device/TABLES.md) improved 15.48%. The [38-page paper draft](../../paper/icml2027/main.pdf) separates ordinary gains from uncertainty beyond 262K.
