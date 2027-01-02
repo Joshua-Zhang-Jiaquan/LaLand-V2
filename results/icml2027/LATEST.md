@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+[The compiled reader study](../../experiments/icml2027/rate_kernel/DESIGN.md) fixes the CPU timing comparison with dense scores after the quality decision. It includes query projection and table formation for a single lookup and a batch of 258.
+
 [Mixed-precision keys](../../experiments/icml2027/rate_archive/README.md) passed all five quality checks on 64 development histories. Loss was 2.646919 against 2.639160 with exact earlier scores. The 160-byte code saves 87.5% of earlier BF16 key storage. Total inference cost remains open.
 
 [One page from the prompt](../../experiments/icml2027/prompt_route/DESIGN.md) tests reducing 23 earlier lookups to at most one per prediction. Real use is conditional on the full page posterior passing both splits. Generated tests alone give no quality or timing evidence.
