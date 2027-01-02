@@ -20,6 +20,50 @@ conditions on a prompt. This change removes the need to expose
 its prompt **states** to the semantic search. The storage reduction
 is small because most persistent bytes belong to shared tables.
 
+## Development result
+
+[Paired estimates](TABLES.md) · [Reproducible aggregate](result.json)
+
+**An empty local index lost most of the advantage of GR.** On the
+same 64 histories it gave R0 a loss of 3.002074 nats, compared with
+3.004065 for GL and 2.969543 for GR. Both GL and R0 got 7,522 of
+16,384 tokens right. R0 fixed 212 GL errors and introduced 212
+others. The designated quality and revision criteria both failed.
+
+| Comparison | Loss reduction | Simultaneous 95% interval |
+|---|---:|---:|
+| R0 over GL | +0.001991 | [−0.008537, +0.012519] |
+| R0 over GR | −0.032531 | [−0.047682, −0.017379] |
+| R0 over calibrated copy | +0.032910 | [−0.007398, +0.073219] |
+| R0 over F0 | −0.000776 | [−0.002574, +0.001023] |
+| R0 over GL on the first 32 positions | −0.011693 | [−0.026890, +0.003505] |
+| R0 over GL on the next 224 positions | +0.003946 | [−0.007127, +0.015019] |
+
+We also counted the contributions from two kinds of targets to the
+**overall** GL minus R0 difference. The 946 distant repeats cost
+0.003196 nats per target [0.001979, 0.004413]. The 1,240 first
+occurrences cost 0.004750 [0.003161, 0.006339]. Both divide by
+16,384. Neither result identifies the source of the harm. The change
+removed local prompt counts, lexical matches and semantic keys together.
+All three search variants lost quality relative to their corresponding
+prompt-initialized readers.
+
+## Integrity and cost boundary
+
+Both one-row implementations matched the offline reference on all
+16,384 forecasts with maximum absolute discrepancies below 5.4 × 10⁻¹⁵.
+The eight prefix changes gave zero discrepancy. Both passes and both
+aggregate reductions agreed. Independent recomputation reproduced
+all 13 joint contrasts within 2.8 × 10⁻¹⁷.
+
+Across the panel the R0 composition had 349,078 listed entries with
+at most 53 per position. There were 22 clipped changes, no residual
+repairs and no clipped target losses. The combined live index requires
+7,295,576 bytes, saving 38,400 versus GR. The offline reference builds
+two distinct indexes for comparison. Any time advantage would come
+from avoiding work during prefill. These quality checks did not time
+a full request. The [serial benchmark](SERVICE.md) remains separate.
+
 ## Reproduce the language check
 
 Use the same aligned IDs, short-model columns and frozen weights as

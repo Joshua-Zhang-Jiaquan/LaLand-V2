@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Skipping all local prompt keys cost 0.032531 nats](../../experiments/icml2027/stream_keys/README.md)** · R0 tied lexical search in overall correct predictions and lost quality on distant repeats. It did not retain GR's quality. The change also reset local counts and lexical history.
+
 **[Feedback changed the probability of a new token](../../experiments/icml2027/unseen_pool/README.md)** · On first occurrences, refreshing the same head reduced loss by 0.230209 nats at 16K. We found no reliable improvement in choosing the correct new ID. All 72 effects were checked independently.
 
 **[Older key associations and solver depth](../../experiments/icml2027/ridge_binding/README.md)** · The next study keeps the exact scorer fixed while comparing 1, 2, 4 and 8 iterations. Two rotations and a crop test the contribution of older memory.
