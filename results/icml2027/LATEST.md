@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Feedback changed the probability of a new token](../../experiments/icml2027/unseen_pool/README.md)** · On first occurrences, refreshing the same head reduced loss by 0.230209 nats at 16K. We found no reliable improvement in choosing the correct new ID. All 72 effects were checked independently.
+
 **[Older key associations and solver depth](../../experiments/icml2027/ridge_binding/README.md)** · The next study keeps the exact scorer fixed while comparing 1, 2, 4 and 8 iterations. Two rotations and a crop test the contribution of older memory.
 
 **[Two solver iterations helped, with a small effect](../../experiments/icml2027/prefix_ridge/README.md)** · T gained 0.007500 nats over the original one-update reader. Keep that original reader under the registered rule. An exact solve gained 0.011907 nats and 21 hits on this panel. The contribution of older memory needs a separate check.
