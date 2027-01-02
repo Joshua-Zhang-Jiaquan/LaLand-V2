@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[All four trained readers improve on the second external read](cycle-four/relay9-12800/README.md)** · At the 5.03B-position mark Credit scored **2.663397 nats and 51.57%** top one. Follow at 2.664349 remains close. Training gives the second output seven times the loss weight of the first. [Paired intervals](cycle-four/relay9-12800/TABLES.md) describe the 64 reused histories.
+
 **[Independent checks for the reader comparison](../../experiments/icml2027/query_blend/README.md)** · The second calculation checks full-vocabulary greedy predictions and probabilities. The [retrieval diagnostic](../../experiments/icml2027/query_support/README.md) measures changes to the positions and words available to the two readers. These are checks on the method. Trained scores are pending.
 
 **[Testing whether the blend keeps its gain with one neural query](../../experiments/icml2027/query_blend/DESIGN.md)** · Compare the two neural query counts at fixed F2 weights and fixed 75/25 mixture. Use Plain alongside Credit and separate each head's initial and final external reads. This study measures prediction quality on familiar text. The [serial CPU comparison](../../experiments/icml2027/query_latency/DESIGN.md) covers different, simpler forecasts.
