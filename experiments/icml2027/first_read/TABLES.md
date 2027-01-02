@@ -19,3 +19,20 @@ With a single read in each model, the 16K reduction was +0.4011% (lower bound +0
 Both exploratory conditions passed.
 
 Native F1 CPU minus training GPU loss in nats per target. 4K mean -0.0000726, largest absolute difference 0.0046620. 16K mean -0.0001709, largest absolute difference 0.0108299.
+
+## H1 and H2 · descriptive
+
+Positive loss differences favor using the reader on the right. Extra gain compares the long and short differences. All losses are nats per target.
+
+| Copy | Input | One | Live | Off | One − Live | One − Off | Off − Live |
+|---|---|---:|---:|---:|---:|---:|---:|
+| On | 4K | 3.820167 | 3.903516 | 3.903623 | -0.083349 [-0.096559, -0.070932] | -0.083456 [-0.096647, -0.071043] | +0.000107 [-0.000036, +0.000257] |
+| On | 16K | 3.826634 | 3.909654 | 3.909515 | -0.083021 [-0.096424, -0.070474] | -0.082881 [-0.096309, -0.070336] | -0.000140 [-0.000304, +0.000023] |
+| On | Extra gain | — | — | — | +0.000328 [-0.002288, +0.002886] | +0.000575 [-0.002069, +0.003141] | -0.000247 [-0.000471, -0.000022] |
+| Off | 4K | 3.959761 | 4.054615 | 4.054751 | -0.094854 [-0.109998, -0.080262] | -0.094990 [-0.110160, -0.080439] | +0.000136 [-0.000020, +0.000299] |
+| Off | 16K | 3.971036 | 4.064753 | 4.064617 | -0.093717 [-0.108397, -0.079482] | -0.093581 [-0.108253, -0.079329] | -0.000135 [-0.000309, +0.000035] |
+| Off | Extra gain | — | — | — | +0.001137 [-0.001367, +0.003695] | +0.001408 [-0.001092, +0.003966] | -0.000272 [-0.000517, -0.000029] |
+
+With a single read in each model, the 16K reduction was -2.1659% (lower bound -2.5451%). Removing the correction changed loss by -0.0036% (upper bound +0.0006%).
+
+Native H1 CPU minus training GPU loss in nats per target. 4K mean -0.0001434, largest absolute difference 0.0049734. 16K mean -0.0000169, largest absolute difference 0.0068765.

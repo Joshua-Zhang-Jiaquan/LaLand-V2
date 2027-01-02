@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[One-read deployment gave opposite results across families](../../experiments/icml2027/first_read/README.md)** · At 16K, the first read of H2 had 2.17% higher loss than H1. The first read of flat F2 had 0.40% lower loss than F1. The immediate benefit of a second query remains unresolved.
+
 **[Producing neural keys dominated CPU request time](../../experiments/icml2027/sketch_service/README.md)** · Including the network, the semantic reader used 3.53× native CPU time through 33 supplied tokens. The lexical reader used 1.08×. All four semantic cost checks failed.
 
 [An address for every earlier event](../../experiments/icml2027/dot_code/README.md) · Four ways to spend 40 bytes on an individual key. The two-bit version is fixed as primary before measuring trained quality.
