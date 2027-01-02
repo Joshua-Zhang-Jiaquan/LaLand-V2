@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Older key associations and solver depth](../../experiments/icml2027/ridge_binding/README.md)** · The next study keeps the exact scorer fixed while comparing 1, 2, 4 and 8 iterations. Two rotations and a crop test the contribution of older memory.
+
 **[Two solver iterations helped, with a small effect](../../experiments/icml2027/prefix_ridge/README.md)** · T gained 0.007500 nats over the original one-update reader. Keep that original reader under the registered rule. An exact solve gained 0.011907 nats and 21 hits on this panel. The contribution of older memory needs a separate check.
 
 **[Can we skip the expensive prompt work?](../../experiments/icml2027/stream_keys/README.md)** · R0 keeps the lexical index and adds semantic keys only during the continuation. The protocol measures early and late language quality separately and charges the entire request in a fresh CPU comparison.
