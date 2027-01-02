@@ -1,6 +1,6 @@
 # One frozen F2 decoder with two probability readers
 
-[All 39 comparisons](TABLES.md) · [Training-side choice](mix-choice.json) · [Development results](mix-primary.json) · [Head fingerprints](mix-heads.json) · [Original F2 replay](../context_trial/README.md)
+[Greedy comparison](GREEDY.md) · [All 39 comparisons](TABLES.md) · [Training-side choice](mix-choice.json) · [Development results](mix-primary.json) · [Head fingerprints](mix-heads.json) · [Original F2 replay](../context_trial/README.md)
 
 **Working language candidate.** Transfer the 46,338-parameter Credit reader from Relay9 step 4,096 to the original F2 checkpoint at step 11,778. Use the contextual and Credit distributions on the **same** accepted prefix and decoder states. Give the contextual reader three quarters of the probability and Credit one quarter. The reported loss is **2.622000 nats** over 16,384 predictions. The frozen contextual baseline scored 2.640240 and the transferred Credit reader alone scored 2.722019.
 
@@ -29,9 +29,15 @@ Within Credit, going from the first to the second external read saves **0.005523
 
 The [source aggregate](mix-fixed-primary.json) comes from a second calculation using the archived probabilities. The [fixed-weight audit](fixed.py) checks all 16 means, 18 contrasts, four domain identities per contrast, effect thresholds and multiplicity adjustments. Eight unadjusted comparisons, including the pointwise intervals and document counts, exactly match the corresponding earlier results. The revised adjusted p for contextual is 0.000360 because this follow-up has 18 comparisons instead of 39. Keep both families. Neither is independent replication. The source program `mix_fixed.py` had SHA-256 `20544bd88aa16537d2a328e47ef9b31b4aa2b01c1006607b0039b9e5a7171a39`.
 
+## Greedy predictions on the same text
+
+The [second comparison](GREEDY.md) reconstructs the mixture over its complete support before choosing a word. The selected blend predicted **8,340 of 16,384 tokens correctly**. Contextual alone got 8,252 right. The blend corrected 195 errors and introduced 107 for a net increase of **0.537 percentage points** [0.342, 0.739]. Forty-one texts improved, 11 tied and 12 declined. The adjusted p value is 0.00036. The difference from the Plain blend is just 26 tokens and misses the adjusted criterion. This supports the combination on these texts. It leaves the choice of head open.
+
+The [public verifier](greedy.py) checks the 16 forecasts, 18 paired correctness tables and both 18-comparison adjustments against the [aggregate](mix-dense-primary.json). It reproduces the earlier fixed-weight mean losses to within 4.18 × 10⁻¹⁰ nats. The underlying document intervals and raw sign tests require private records.
+
 ## Evidence boundary
 
-This is an analysis of assigned probabilities for a supplied sequence. The recorded true-word probabilities do not determine which word wins after mixing. The component accuracies cannot be averaged to estimate that result. Both heads still incur search and scoring work. No natural 524K claim, distant-evidence result, top-one improvement or end-to-end speedup follows. The other 172 development documents require a separate report. Sealed evaluations remain outside this work.
+Each prediction conditions on the accepted sequence. The two readers still incur search and scoring costs. The experiment cannot establish free generation quality, natural 524K performance, dependence on distant evidence or an end-to-end speedup. The other 172 development documents require a separate report. Sealed evaluations remain outside this work.
 
 The source is METHOD's Relay10 transfer study. Its manifest digest is `96c30c5a094966456cc5a0cdafaa6151d36840b375a32c4412736f8833dee066`. All 15 recorded files matched the manifest. This directory preserves the three aggregate records, [probability rule](combine.py) and [selection procedure](mix_choice.py). The source weights and individual outcomes stay private.
 

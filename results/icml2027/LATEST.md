@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Longer lookup with short neural input](../../experiments/icml2027/history_profile/README.md)** · With a 4K neural input, 16K calibrated lookup saved **0.08584 nats** on F2. The full contextual reader gained **0.15290** by extending both inputs. It lost ground on unseen tokens. The [75/25 blend](../../experiments/icml2027/mixture_transfer/GREEDY.md) corrected 195 contextual mistakes and introduced 107 for **50.903%** top-one accuracy.
+
 **[What remains with matched mixture weights](../../experiments/icml2027/mixture_transfer/FIXED.md)** · Plain retains 88.5% of the selected blend's loss improvement over contextual F2. Credit saves a further **0.00210 nats**. Its second external read saves **0.00552** over its first. The [address and history controls](../../experiments/icml2027/sketch_intervention/DESIGN.md) test whether the search itself adds useful information at a fixed budget.
 
 **[One decoder and two probability readers](../../experiments/icml2027/mixture_transfer/README.md)** · A fixed 75% contextual and 25% Credit mixture scored **2.62200 nats**. It beat frozen contextual F2 on 55 of 64 reused documents. Nearby weights remain unresolved. [A separate 112-byte posterior](../../experiments/icml2027/mass_feedback/README.md) improved predictions on unseen words but increased overall loss.
