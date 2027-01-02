@@ -4,6 +4,11 @@
 
 ## Latest development evidence
 
+A [cheaper way to prepare the prompt](../../experiments/icml2027/prompt_codes/DESIGN.md)
+will test whether three tables indexed by earlier tokens can replace
+3,840 neural keys. The trained scoring heads stay fixed. The study
+preserves the word counts lost by starting from empty memory.
+
 The [signed error experiment](../../experiments/icml2027/signed_error/DESIGN.md)
 fixes a comparison between storing the errors for a word and storing
 the contexts in which those errors occurred. The comparison reuses the
