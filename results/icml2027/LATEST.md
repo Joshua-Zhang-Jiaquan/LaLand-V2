@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+[Matched passage controls](../../experiments/icml2027/passage_overlap/README.md) found only 6 of 64 histories improved when adding passage retrieval to the local contextual reader. With archived keys, average loss increased by 0.00351 nats. Leave this addition off.
+
 [Passage selection versus word counts](../../experiments/icml2027/passage_overlap/README.md) fixes 17 comparisons across three increasingly strong readers on a common 64-history panel.
 
 [Prefix-based stopping](../../experiments/icml2027/passage_trust/README.md) preserves the adaptive reader's sparse increments and bounds the extra loss on each 256-token suffix. The design fixes twelve paired comparisons per panel before scoring.
