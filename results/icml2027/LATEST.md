@@ -4,6 +4,8 @@
 
 ## Latest development evidence
 
+**[Faster GR scoring saved about 0.9% through release](../../experiments/icml2027/sketch_service_pair/README.md)** · The eight-token comparison missed the speed criterion. All 528 predictions and losses agreed exactly. Both implementations still pay for the prompt states.
+
 **[Skipping all local prompt keys cost 0.032531 nats](../../experiments/icml2027/stream_keys/README.md)** · R0 tied lexical search in overall correct predictions and lost quality on distant repeats. It did not retain GR's quality. The change also reset local counts and lexical history.
 
 **[Feedback changed the probability of a new token](../../experiments/icml2027/unseen_pool/README.md)** · On first occurrences, refreshing the same head reduced loss by 0.230209 nats at 16K. We found no reliable improvement in choosing the correct new ID. All 72 effects were checked independently.
